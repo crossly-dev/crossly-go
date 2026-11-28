@@ -149,33 +149,356 @@ func (v *NullableCreateDetectedEventEventConfirmRequest) UnmarshalJSON(src []byt
 	return json.Unmarshal(src, &v.value)
 }
 
-// CreateDetectedEventEventUndoResponse struct for CreateDetectedEventEventUndoResponse
-type CreateDetectedEventEventUndoResponse struct {
-	Data CreateDetectedEventEventUndoResponseData `json:"data"`
+// CreateDetectedEventEventDismissRequest struct for CreateDetectedEventEventDismissRequest
+type CreateDetectedEventEventDismissRequest struct {
+	Reason *string `json:"reason,omitempty"`
 }
 
-// NewCreateDetectedEventEventUndoResponse instantiates a new CreateDetectedEventEventUndoResponse object
+// NewCreateDetectedEventEventDismissRequest instantiates a new CreateDetectedEventEventDismissRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateDetectedEventEventUndoResponse(data CreateDetectedEventEventUndoResponseData) *CreateDetectedEventEventUndoResponse {
-	this := CreateDetectedEventEventUndoResponse{}
+func NewCreateDetectedEventEventDismissRequest() *CreateDetectedEventEventDismissRequest {
+	this := CreateDetectedEventEventDismissRequest{}
+	return &this
+}
+
+// NewCreateDetectedEventEventDismissRequestWithDefaults instantiates a new CreateDetectedEventEventDismissRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDetectedEventEventDismissRequestWithDefaults() *CreateDetectedEventEventDismissRequest {
+	this := CreateDetectedEventEventDismissRequest{}
+	return &this
+}
+
+// GetReason returns the Reason field value if set, zero value otherwise.
+func (o *CreateDetectedEventEventDismissRequest) GetReason() string {
+	if o == nil || o.Reason == nil {
+		var ret string
+		return ret
+	}
+	return *o.Reason
+}
+
+// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDetectedEventEventDismissRequest) GetReasonOk() (*string, bool) {
+	if o == nil || o.Reason == nil {
+		return nil, false
+	}
+	return o.Reason, true
+}
+
+// HasReason returns a boolean if a field has been set.
+func (o *CreateDetectedEventEventDismissRequest) HasReason() bool {
+	if o != nil && o.Reason != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReason gets a reference to the given string and assigns it to the Reason field.
+func (o *CreateDetectedEventEventDismissRequest) SetReason(v string) {
+	o.Reason = &v
+}
+
+func (o CreateDetectedEventEventDismissRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Reason != nil {
+		toSerialize["reason"] = o.Reason
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDetectedEventEventDismissRequest struct {
+	value *CreateDetectedEventEventDismissRequest
+	isSet bool
+}
+
+func (v NullableCreateDetectedEventEventDismissRequest) Get() *CreateDetectedEventEventDismissRequest {
+	return v.value
+}
+
+func (v *NullableCreateDetectedEventEventDismissRequest) Set(val *CreateDetectedEventEventDismissRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDetectedEventEventDismissRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDetectedEventEventDismissRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDetectedEventEventDismissRequest(val *CreateDetectedEventEventDismissRequest) *NullableCreateDetectedEventEventDismissRequest {
+	return &NullableCreateDetectedEventEventDismissRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateDetectedEventEventDismissRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDetectedEventEventDismissRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDetectedEventEventRejectRequest struct for CreateDetectedEventEventRejectRequest
+type CreateDetectedEventEventRejectRequest struct {
+	ItemId *string `json:"itemId,omitempty"`
+}
+
+// NewCreateDetectedEventEventRejectRequest instantiates a new CreateDetectedEventEventRejectRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDetectedEventEventRejectRequest() *CreateDetectedEventEventRejectRequest {
+	this := CreateDetectedEventEventRejectRequest{}
+	return &this
+}
+
+// NewCreateDetectedEventEventRejectRequestWithDefaults instantiates a new CreateDetectedEventEventRejectRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDetectedEventEventRejectRequestWithDefaults() *CreateDetectedEventEventRejectRequest {
+	this := CreateDetectedEventEventRejectRequest{}
+	return &this
+}
+
+// GetItemId returns the ItemId field value if set, zero value otherwise.
+func (o *CreateDetectedEventEventRejectRequest) GetItemId() string {
+	if o == nil || o.ItemId == nil {
+		var ret string
+		return ret
+	}
+	return *o.ItemId
+}
+
+// GetItemIdOk returns a tuple with the ItemId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDetectedEventEventRejectRequest) GetItemIdOk() (*string, bool) {
+	if o == nil || o.ItemId == nil {
+		return nil, false
+	}
+	return o.ItemId, true
+}
+
+// HasItemId returns a boolean if a field has been set.
+func (o *CreateDetectedEventEventRejectRequest) HasItemId() bool {
+	if o != nil && o.ItemId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetItemId gets a reference to the given string and assigns it to the ItemId field.
+func (o *CreateDetectedEventEventRejectRequest) SetItemId(v string) {
+	o.ItemId = &v
+}
+
+func (o CreateDetectedEventEventRejectRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ItemId != nil {
+		toSerialize["itemId"] = o.ItemId
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDetectedEventEventRejectRequest struct {
+	value *CreateDetectedEventEventRejectRequest
+	isSet bool
+}
+
+func (v NullableCreateDetectedEventEventRejectRequest) Get() *CreateDetectedEventEventRejectRequest {
+	return v.value
+}
+
+func (v *NullableCreateDetectedEventEventRejectRequest) Set(val *CreateDetectedEventEventRejectRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDetectedEventEventRejectRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDetectedEventEventRejectRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDetectedEventEventRejectRequest(val *CreateDetectedEventEventRejectRequest) *NullableCreateDetectedEventEventRejectRequest {
+	return &NullableCreateDetectedEventEventRejectRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateDetectedEventEventRejectRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDetectedEventEventRejectRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDetectedEventRuleCopyRequest struct for CreateDetectedEventRuleCopyRequest
+type CreateDetectedEventRuleCopyRequest struct {
+	StorefrontIds []string `json:"storefrontIds"`
+	Overwrite *bool `json:"overwrite,omitempty"`
+}
+
+// NewCreateDetectedEventRuleCopyRequest instantiates a new CreateDetectedEventRuleCopyRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDetectedEventRuleCopyRequest(storefrontIds []string) *CreateDetectedEventRuleCopyRequest {
+	this := CreateDetectedEventRuleCopyRequest{}
+	this.StorefrontIds = storefrontIds
+	return &this
+}
+
+// NewCreateDetectedEventRuleCopyRequestWithDefaults instantiates a new CreateDetectedEventRuleCopyRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDetectedEventRuleCopyRequestWithDefaults() *CreateDetectedEventRuleCopyRequest {
+	this := CreateDetectedEventRuleCopyRequest{}
+	return &this
+}
+
+// GetStorefrontIds returns the StorefrontIds field value
+func (o *CreateDetectedEventRuleCopyRequest) GetStorefrontIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.StorefrontIds
+}
+
+// GetStorefrontIdsOk returns a tuple with the StorefrontIds field value
+// and a boolean to check if the value has been set.
+func (o *CreateDetectedEventRuleCopyRequest) GetStorefrontIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StorefrontIds, true
+}
+
+// SetStorefrontIds sets field value
+func (o *CreateDetectedEventRuleCopyRequest) SetStorefrontIds(v []string) {
+	o.StorefrontIds = v
+}
+
+// GetOverwrite returns the Overwrite field value if set, zero value otherwise.
+func (o *CreateDetectedEventRuleCopyRequest) GetOverwrite() bool {
+	if o == nil || o.Overwrite == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Overwrite
+}
+
+// GetOverwriteOk returns a tuple with the Overwrite field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDetectedEventRuleCopyRequest) GetOverwriteOk() (*bool, bool) {
+	if o == nil || o.Overwrite == nil {
+		return nil, false
+	}
+	return o.Overwrite, true
+}
+
+// HasOverwrite returns a boolean if a field has been set.
+func (o *CreateDetectedEventRuleCopyRequest) HasOverwrite() bool {
+	if o != nil && o.Overwrite != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetOverwrite gets a reference to the given bool and assigns it to the Overwrite field.
+func (o *CreateDetectedEventRuleCopyRequest) SetOverwrite(v bool) {
+	o.Overwrite = &v
+}
+
+func (o CreateDetectedEventRuleCopyRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["storefrontIds"] = o.StorefrontIds
+	}
+	if o.Overwrite != nil {
+		toSerialize["overwrite"] = o.Overwrite
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDetectedEventRuleCopyRequest struct {
+	value *CreateDetectedEventRuleCopyRequest
+	isSet bool
+}
+
+func (v NullableCreateDetectedEventRuleCopyRequest) Get() *CreateDetectedEventRuleCopyRequest {
+	return v.value
+}
+
+func (v *NullableCreateDetectedEventRuleCopyRequest) Set(val *CreateDetectedEventRuleCopyRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDetectedEventRuleCopyRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDetectedEventRuleCopyRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDetectedEventRuleCopyRequest(val *CreateDetectedEventRuleCopyRequest) *NullableCreateDetectedEventRuleCopyRequest {
+	return &NullableCreateDetectedEventRuleCopyRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateDetectedEventRuleCopyRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDetectedEventRuleCopyRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDetectedEventRuleCopyResponse struct for CreateDetectedEventRuleCopyResponse
+type CreateDetectedEventRuleCopyResponse struct {
+	Data CreateDetectedEventRuleCopyResponseData `json:"data"`
+}
+
+// NewCreateDetectedEventRuleCopyResponse instantiates a new CreateDetectedEventRuleCopyResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDetectedEventRuleCopyResponse(data CreateDetectedEventRuleCopyResponseData) *CreateDetectedEventRuleCopyResponse {
+	this := CreateDetectedEventRuleCopyResponse{}
 	this.Data = data
 	return &this
 }
 
-// NewCreateDetectedEventEventUndoResponseWithDefaults instantiates a new CreateDetectedEventEventUndoResponse object
+// NewCreateDetectedEventRuleCopyResponseWithDefaults instantiates a new CreateDetectedEventRuleCopyResponse object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewCreateDetectedEventEventUndoResponseWithDefaults() *CreateDetectedEventEventUndoResponse {
-	this := CreateDetectedEventEventUndoResponse{}
+func NewCreateDetectedEventRuleCopyResponseWithDefaults() *CreateDetectedEventRuleCopyResponse {
+	this := CreateDetectedEventRuleCopyResponse{}
 	return &this
 }
 
 // GetData returns the Data field value
-func (o *CreateDetectedEventEventUndoResponse) GetData() CreateDetectedEventEventUndoResponseData {
+func (o *CreateDetectedEventRuleCopyResponse) GetData() CreateDetectedEventRuleCopyResponseData {
 	if o == nil {
-		var ret CreateDetectedEventEventUndoResponseData
+		var ret CreateDetectedEventRuleCopyResponseData
 		return ret
 	}
 
@@ -184,7 +507,7 @@ func (o *CreateDetectedEventEventUndoResponse) GetData() CreateDetectedEventEven
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *CreateDetectedEventEventUndoResponse) GetDataOk() (*CreateDetectedEventEventUndoResponseData, bool) {
+func (o *CreateDetectedEventRuleCopyResponse) GetDataOk() (*CreateDetectedEventRuleCopyResponseData, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -192,11 +515,11 @@ func (o *CreateDetectedEventEventUndoResponse) GetDataOk() (*CreateDetectedEvent
 }
 
 // SetData sets field value
-func (o *CreateDetectedEventEventUndoResponse) SetData(v CreateDetectedEventEventUndoResponseData) {
+func (o *CreateDetectedEventRuleCopyResponse) SetData(v CreateDetectedEventRuleCopyResponseData) {
 	o.Data = v
 }
 
-func (o CreateDetectedEventEventUndoResponse) MarshalJSON() ([]byte, error) {
+func (o CreateDetectedEventRuleCopyResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["data"] = o.Data
@@ -204,627 +527,427 @@ func (o CreateDetectedEventEventUndoResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-type NullableCreateDetectedEventEventUndoResponse struct {
-	value *CreateDetectedEventEventUndoResponse
+type NullableCreateDetectedEventRuleCopyResponse struct {
+	value *CreateDetectedEventRuleCopyResponse
 	isSet bool
 }
 
-func (v NullableCreateDetectedEventEventUndoResponse) Get() *CreateDetectedEventEventUndoResponse {
+func (v NullableCreateDetectedEventRuleCopyResponse) Get() *CreateDetectedEventRuleCopyResponse {
 	return v.value
 }
 
-func (v *NullableCreateDetectedEventEventUndoResponse) Set(val *CreateDetectedEventEventUndoResponse) {
+func (v *NullableCreateDetectedEventRuleCopyResponse) Set(val *CreateDetectedEventRuleCopyResponse) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableCreateDetectedEventEventUndoResponse) IsSet() bool {
+func (v NullableCreateDetectedEventRuleCopyResponse) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableCreateDetectedEventEventUndoResponse) Unset() {
+func (v *NullableCreateDetectedEventRuleCopyResponse) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableCreateDetectedEventEventUndoResponse(val *CreateDetectedEventEventUndoResponse) *NullableCreateDetectedEventEventUndoResponse {
-	return &NullableCreateDetectedEventEventUndoResponse{value: val, isSet: true}
+func NewNullableCreateDetectedEventRuleCopyResponse(val *CreateDetectedEventRuleCopyResponse) *NullableCreateDetectedEventRuleCopyResponse {
+	return &NullableCreateDetectedEventRuleCopyResponse{value: val, isSet: true}
 }
 
-func (v NullableCreateDetectedEventEventUndoResponse) MarshalJSON() ([]byte, error) {
+func (v NullableCreateDetectedEventRuleCopyResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableCreateDetectedEventEventUndoResponse) UnmarshalJSON(src []byte) error {
+func (v *NullableCreateDetectedEventRuleCopyResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// CreateDetectedEventEventUndoResponseData struct for CreateDetectedEventEventUndoResponseData
-type CreateDetectedEventEventUndoResponseData struct {
-	Event CreateDetectedEventEventUndoResponseDataEvent `json:"event"`
+// CreateDetectedEventRuleCopyResponseData struct for CreateDetectedEventRuleCopyResponseData
+type CreateDetectedEventRuleCopyResponseData struct {
+	Copied []CreateDetectedEventRuleCopyResponseDataCopied `json:"copied"`
+	Skipped []CreateDetectedEventRuleCopyResponseDataSkipped `json:"skipped"`
 }
 
-// NewCreateDetectedEventEventUndoResponseData instantiates a new CreateDetectedEventEventUndoResponseData object
+// NewCreateDetectedEventRuleCopyResponseData instantiates a new CreateDetectedEventRuleCopyResponseData object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateDetectedEventEventUndoResponseData(event CreateDetectedEventEventUndoResponseDataEvent) *CreateDetectedEventEventUndoResponseData {
-	this := CreateDetectedEventEventUndoResponseData{}
-	this.Event = event
+func NewCreateDetectedEventRuleCopyResponseData(copied []CreateDetectedEventRuleCopyResponseDataCopied, skipped []CreateDetectedEventRuleCopyResponseDataSkipped) *CreateDetectedEventRuleCopyResponseData {
+	this := CreateDetectedEventRuleCopyResponseData{}
+	this.Copied = copied
+	this.Skipped = skipped
 	return &this
 }
 
-// NewCreateDetectedEventEventUndoResponseDataWithDefaults instantiates a new CreateDetectedEventEventUndoResponseData object
+// NewCreateDetectedEventRuleCopyResponseDataWithDefaults instantiates a new CreateDetectedEventRuleCopyResponseData object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewCreateDetectedEventEventUndoResponseDataWithDefaults() *CreateDetectedEventEventUndoResponseData {
-	this := CreateDetectedEventEventUndoResponseData{}
+func NewCreateDetectedEventRuleCopyResponseDataWithDefaults() *CreateDetectedEventRuleCopyResponseData {
+	this := CreateDetectedEventRuleCopyResponseData{}
 	return &this
 }
 
-// GetEvent returns the Event field value
-func (o *CreateDetectedEventEventUndoResponseData) GetEvent() CreateDetectedEventEventUndoResponseDataEvent {
+// GetCopied returns the Copied field value
+func (o *CreateDetectedEventRuleCopyResponseData) GetCopied() []CreateDetectedEventRuleCopyResponseDataCopied {
 	if o == nil {
-		var ret CreateDetectedEventEventUndoResponseDataEvent
+		var ret []CreateDetectedEventRuleCopyResponseDataCopied
 		return ret
 	}
 
-	return o.Event
+	return o.Copied
 }
 
-// GetEventOk returns a tuple with the Event field value
+// GetCopiedOk returns a tuple with the Copied field value
 // and a boolean to check if the value has been set.
-func (o *CreateDetectedEventEventUndoResponseData) GetEventOk() (*CreateDetectedEventEventUndoResponseDataEvent, bool) {
+func (o *CreateDetectedEventRuleCopyResponseData) GetCopiedOk() ([]CreateDetectedEventRuleCopyResponseDataCopied, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Event, true
+	return o.Copied, true
 }
 
-// SetEvent sets field value
-func (o *CreateDetectedEventEventUndoResponseData) SetEvent(v CreateDetectedEventEventUndoResponseDataEvent) {
-	o.Event = v
+// SetCopied sets field value
+func (o *CreateDetectedEventRuleCopyResponseData) SetCopied(v []CreateDetectedEventRuleCopyResponseDataCopied) {
+	o.Copied = v
 }
 
-func (o CreateDetectedEventEventUndoResponseData) MarshalJSON() ([]byte, error) {
+// GetSkipped returns the Skipped field value
+func (o *CreateDetectedEventRuleCopyResponseData) GetSkipped() []CreateDetectedEventRuleCopyResponseDataSkipped {
+	if o == nil {
+		var ret []CreateDetectedEventRuleCopyResponseDataSkipped
+		return ret
+	}
+
+	return o.Skipped
+}
+
+// GetSkippedOk returns a tuple with the Skipped field value
+// and a boolean to check if the value has been set.
+func (o *CreateDetectedEventRuleCopyResponseData) GetSkippedOk() ([]CreateDetectedEventRuleCopyResponseDataSkipped, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Skipped, true
+}
+
+// SetSkipped sets field value
+func (o *CreateDetectedEventRuleCopyResponseData) SetSkipped(v []CreateDetectedEventRuleCopyResponseDataSkipped) {
+	o.Skipped = v
+}
+
+func (o CreateDetectedEventRuleCopyResponseData) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
-		toSerialize["event"] = o.Event
+		toSerialize["copied"] = o.Copied
+	}
+	if true {
+		toSerialize["skipped"] = o.Skipped
 	}
 	return json.Marshal(toSerialize)
 }
 
-type NullableCreateDetectedEventEventUndoResponseData struct {
-	value *CreateDetectedEventEventUndoResponseData
+type NullableCreateDetectedEventRuleCopyResponseData struct {
+	value *CreateDetectedEventRuleCopyResponseData
 	isSet bool
 }
 
-func (v NullableCreateDetectedEventEventUndoResponseData) Get() *CreateDetectedEventEventUndoResponseData {
+func (v NullableCreateDetectedEventRuleCopyResponseData) Get() *CreateDetectedEventRuleCopyResponseData {
 	return v.value
 }
 
-func (v *NullableCreateDetectedEventEventUndoResponseData) Set(val *CreateDetectedEventEventUndoResponseData) {
+func (v *NullableCreateDetectedEventRuleCopyResponseData) Set(val *CreateDetectedEventRuleCopyResponseData) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableCreateDetectedEventEventUndoResponseData) IsSet() bool {
+func (v NullableCreateDetectedEventRuleCopyResponseData) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableCreateDetectedEventEventUndoResponseData) Unset() {
+func (v *NullableCreateDetectedEventRuleCopyResponseData) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableCreateDetectedEventEventUndoResponseData(val *CreateDetectedEventEventUndoResponseData) *NullableCreateDetectedEventEventUndoResponseData {
-	return &NullableCreateDetectedEventEventUndoResponseData{value: val, isSet: true}
+func NewNullableCreateDetectedEventRuleCopyResponseData(val *CreateDetectedEventRuleCopyResponseData) *NullableCreateDetectedEventRuleCopyResponseData {
+	return &NullableCreateDetectedEventRuleCopyResponseData{value: val, isSet: true}
 }
 
-func (v NullableCreateDetectedEventEventUndoResponseData) MarshalJSON() ([]byte, error) {
+func (v NullableCreateDetectedEventRuleCopyResponseData) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableCreateDetectedEventEventUndoResponseData) UnmarshalJSON(src []byte) error {
+func (v *NullableCreateDetectedEventRuleCopyResponseData) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// CreateDetectedEventEventUndoResponseDataEvent struct for CreateDetectedEventEventUndoResponseDataEvent
-type CreateDetectedEventEventUndoResponseDataEvent struct {
-	Id string `json:"id"`
-	Status string `json:"status"`
-	RuleId NullableString `json:"ruleId,omitempty"`
-	RuleName NullableString `json:"ruleName,omitempty"`
-	Reports []map[string]interface{} `json:"reports"`
-	Guards []map[string]interface{} `json:"guards"`
-	Plan []map[string]interface{} `json:"plan"`
-	Actions []map[string]interface{} `json:"actions"`
-	CanConfirm bool `json:"canConfirm"`
-	CanUndo bool `json:"canUndo"`
-	CandidateTitles map[string]interface{} `json:"candidateTitles,omitempty"`
-	Title NullableString `json:"title,omitempty"`
-	CreatedAt string `json:"createdAt"`
+// CreateDetectedEventRuleCopyResponseDataCopied struct for CreateDetectedEventRuleCopyResponseDataCopied
+type CreateDetectedEventRuleCopyResponseDataCopied struct {
+	StorefrontId string `json:"storefrontId"`
+	RuleId string `json:"ruleId"`
+	Replaced bool `json:"replaced"`
 }
 
-// NewCreateDetectedEventEventUndoResponseDataEvent instantiates a new CreateDetectedEventEventUndoResponseDataEvent object
+// NewCreateDetectedEventRuleCopyResponseDataCopied instantiates a new CreateDetectedEventRuleCopyResponseDataCopied object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateDetectedEventEventUndoResponseDataEvent(id string, status string, reports []map[string]interface{}, guards []map[string]interface{}, plan []map[string]interface{}, actions []map[string]interface{}, canConfirm bool, canUndo bool, createdAt string) *CreateDetectedEventEventUndoResponseDataEvent {
-	this := CreateDetectedEventEventUndoResponseDataEvent{}
-	this.Id = id
-	this.Status = status
-	this.Reports = reports
-	this.Guards = guards
-	this.Plan = plan
-	this.Actions = actions
-	this.CanConfirm = canConfirm
-	this.CanUndo = canUndo
-	this.CreatedAt = createdAt
+func NewCreateDetectedEventRuleCopyResponseDataCopied(storefrontId string, ruleId string, replaced bool) *CreateDetectedEventRuleCopyResponseDataCopied {
+	this := CreateDetectedEventRuleCopyResponseDataCopied{}
+	this.StorefrontId = storefrontId
+	this.RuleId = ruleId
+	this.Replaced = replaced
 	return &this
 }
 
-// NewCreateDetectedEventEventUndoResponseDataEventWithDefaults instantiates a new CreateDetectedEventEventUndoResponseDataEvent object
+// NewCreateDetectedEventRuleCopyResponseDataCopiedWithDefaults instantiates a new CreateDetectedEventRuleCopyResponseDataCopied object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewCreateDetectedEventEventUndoResponseDataEventWithDefaults() *CreateDetectedEventEventUndoResponseDataEvent {
-	this := CreateDetectedEventEventUndoResponseDataEvent{}
+func NewCreateDetectedEventRuleCopyResponseDataCopiedWithDefaults() *CreateDetectedEventRuleCopyResponseDataCopied {
+	this := CreateDetectedEventRuleCopyResponseDataCopied{}
 	return &this
 }
 
-// GetId returns the Id field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetId() string {
+// GetStorefrontId returns the StorefrontId field value
+func (o *CreateDetectedEventRuleCopyResponseDataCopied) GetStorefrontId() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Id
+	return o.StorefrontId
 }
 
-// GetIdOk returns a tuple with the Id field value
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value
 // and a boolean to check if the value has been set.
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetIdOk() (*string, bool) {
+func (o *CreateDetectedEventRuleCopyResponseDataCopied) GetStorefrontIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Id, true
+	return &o.StorefrontId, true
 }
 
-// SetId sets field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) SetId(v string) {
-	o.Id = v
+// SetStorefrontId sets field value
+func (o *CreateDetectedEventRuleCopyResponseDataCopied) SetStorefrontId(v string) {
+	o.StorefrontId = v
 }
 
-// GetStatus returns the Status field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetStatus() string {
+// GetRuleId returns the RuleId field value
+func (o *CreateDetectedEventRuleCopyResponseDataCopied) GetRuleId() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Status
+	return o.RuleId
 }
 
-// GetStatusOk returns a tuple with the Status field value
+// GetRuleIdOk returns a tuple with the RuleId field value
 // and a boolean to check if the value has been set.
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetStatusOk() (*string, bool) {
+func (o *CreateDetectedEventRuleCopyResponseDataCopied) GetRuleIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Status, true
+	return &o.RuleId, true
 }
 
-// SetStatus sets field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) SetStatus(v string) {
-	o.Status = v
+// SetRuleId sets field value
+func (o *CreateDetectedEventRuleCopyResponseDataCopied) SetRuleId(v string) {
+	o.RuleId = v
 }
 
-// GetRuleId returns the RuleId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetRuleId() string {
-	if o == nil || o.RuleId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.RuleId.Get()
-}
-
-// GetRuleIdOk returns a tuple with the RuleId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetRuleIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RuleId.Get(), o.RuleId.IsSet()
-}
-
-// HasRuleId returns a boolean if a field has been set.
-func (o *CreateDetectedEventEventUndoResponseDataEvent) HasRuleId() bool {
-	if o != nil && o.RuleId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRuleId gets a reference to the given NullableString and assigns it to the RuleId field.
-func (o *CreateDetectedEventEventUndoResponseDataEvent) SetRuleId(v string) {
-	o.RuleId.Set(&v)
-}
-// SetRuleIdNil sets the value for RuleId to be an explicit nil
-func (o *CreateDetectedEventEventUndoResponseDataEvent) SetRuleIdNil() {
-	o.RuleId.Set(nil)
-}
-
-// UnsetRuleId ensures that no value is present for RuleId, not even an explicit nil
-func (o *CreateDetectedEventEventUndoResponseDataEvent) UnsetRuleId() {
-	o.RuleId.Unset()
-}
-
-// GetRuleName returns the RuleName field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetRuleName() string {
-	if o == nil || o.RuleName.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.RuleName.Get()
-}
-
-// GetRuleNameOk returns a tuple with the RuleName field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetRuleNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RuleName.Get(), o.RuleName.IsSet()
-}
-
-// HasRuleName returns a boolean if a field has been set.
-func (o *CreateDetectedEventEventUndoResponseDataEvent) HasRuleName() bool {
-	if o != nil && o.RuleName.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRuleName gets a reference to the given NullableString and assigns it to the RuleName field.
-func (o *CreateDetectedEventEventUndoResponseDataEvent) SetRuleName(v string) {
-	o.RuleName.Set(&v)
-}
-// SetRuleNameNil sets the value for RuleName to be an explicit nil
-func (o *CreateDetectedEventEventUndoResponseDataEvent) SetRuleNameNil() {
-	o.RuleName.Set(nil)
-}
-
-// UnsetRuleName ensures that no value is present for RuleName, not even an explicit nil
-func (o *CreateDetectedEventEventUndoResponseDataEvent) UnsetRuleName() {
-	o.RuleName.Unset()
-}
-
-// GetReports returns the Reports field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetReports() []map[string]interface{} {
-	if o == nil {
-		var ret []map[string]interface{}
-		return ret
-	}
-
-	return o.Reports
-}
-
-// GetReportsOk returns a tuple with the Reports field value
-// and a boolean to check if the value has been set.
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetReportsOk() ([]map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Reports, true
-}
-
-// SetReports sets field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) SetReports(v []map[string]interface{}) {
-	o.Reports = v
-}
-
-// GetGuards returns the Guards field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetGuards() []map[string]interface{} {
-	if o == nil {
-		var ret []map[string]interface{}
-		return ret
-	}
-
-	return o.Guards
-}
-
-// GetGuardsOk returns a tuple with the Guards field value
-// and a boolean to check if the value has been set.
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetGuardsOk() ([]map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Guards, true
-}
-
-// SetGuards sets field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) SetGuards(v []map[string]interface{}) {
-	o.Guards = v
-}
-
-// GetPlan returns the Plan field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetPlan() []map[string]interface{} {
-	if o == nil {
-		var ret []map[string]interface{}
-		return ret
-	}
-
-	return o.Plan
-}
-
-// GetPlanOk returns a tuple with the Plan field value
-// and a boolean to check if the value has been set.
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetPlanOk() ([]map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Plan, true
-}
-
-// SetPlan sets field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) SetPlan(v []map[string]interface{}) {
-	o.Plan = v
-}
-
-// GetActions returns the Actions field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetActions() []map[string]interface{} {
-	if o == nil {
-		var ret []map[string]interface{}
-		return ret
-	}
-
-	return o.Actions
-}
-
-// GetActionsOk returns a tuple with the Actions field value
-// and a boolean to check if the value has been set.
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetActionsOk() ([]map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Actions, true
-}
-
-// SetActions sets field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) SetActions(v []map[string]interface{}) {
-	o.Actions = v
-}
-
-// GetCanConfirm returns the CanConfirm field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetCanConfirm() bool {
+// GetReplaced returns the Replaced field value
+func (o *CreateDetectedEventRuleCopyResponseDataCopied) GetReplaced() bool {
 	if o == nil {
 		var ret bool
 		return ret
 	}
 
-	return o.CanConfirm
+	return o.Replaced
 }
 
-// GetCanConfirmOk returns a tuple with the CanConfirm field value
+// GetReplacedOk returns a tuple with the Replaced field value
 // and a boolean to check if the value has been set.
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetCanConfirmOk() (*bool, bool) {
+func (o *CreateDetectedEventRuleCopyResponseDataCopied) GetReplacedOk() (*bool, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.CanConfirm, true
+	return &o.Replaced, true
 }
 
-// SetCanConfirm sets field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) SetCanConfirm(v bool) {
-	o.CanConfirm = v
+// SetReplaced sets field value
+func (o *CreateDetectedEventRuleCopyResponseDataCopied) SetReplaced(v bool) {
+	o.Replaced = v
 }
 
-// GetCanUndo returns the CanUndo field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetCanUndo() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.CanUndo
-}
-
-// GetCanUndoOk returns a tuple with the CanUndo field value
-// and a boolean to check if the value has been set.
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetCanUndoOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CanUndo, true
-}
-
-// SetCanUndo sets field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) SetCanUndo(v bool) {
-	o.CanUndo = v
-}
-
-// GetCandidateTitles returns the CandidateTitles field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetCandidateTitles() map[string]interface{} {
-	if o == nil  {
-		var ret map[string]interface{}
-		return ret
-	}
-	return o.CandidateTitles
-}
-
-// GetCandidateTitlesOk returns a tuple with the CandidateTitles field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetCandidateTitlesOk() (map[string]interface{}, bool) {
-	if o == nil || o.CandidateTitles == nil {
-		return nil, false
-	}
-	return o.CandidateTitles, true
-}
-
-// HasCandidateTitles returns a boolean if a field has been set.
-func (o *CreateDetectedEventEventUndoResponseDataEvent) HasCandidateTitles() bool {
-	if o != nil && o.CandidateTitles != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetCandidateTitles gets a reference to the given map[string]interface{} and assigns it to the CandidateTitles field.
-func (o *CreateDetectedEventEventUndoResponseDataEvent) SetCandidateTitles(v map[string]interface{}) {
-	o.CandidateTitles = v
-}
-
-// GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetTitle() string {
-	if o == nil || o.Title.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Title.Get()
-}
-
-// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetTitleOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Title.Get(), o.Title.IsSet()
-}
-
-// HasTitle returns a boolean if a field has been set.
-func (o *CreateDetectedEventEventUndoResponseDataEvent) HasTitle() bool {
-	if o != nil && o.Title.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTitle gets a reference to the given NullableString and assigns it to the Title field.
-func (o *CreateDetectedEventEventUndoResponseDataEvent) SetTitle(v string) {
-	o.Title.Set(&v)
-}
-// SetTitleNil sets the value for Title to be an explicit nil
-func (o *CreateDetectedEventEventUndoResponseDataEvent) SetTitleNil() {
-	o.Title.Set(nil)
-}
-
-// UnsetTitle ensures that no value is present for Title, not even an explicit nil
-func (o *CreateDetectedEventEventUndoResponseDataEvent) UnsetTitle() {
-	o.Title.Unset()
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetCreatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *CreateDetectedEventEventUndoResponseDataEvent) GetCreatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *CreateDetectedEventEventUndoResponseDataEvent) SetCreatedAt(v string) {
-	o.CreatedAt = v
-}
-
-func (o CreateDetectedEventEventUndoResponseDataEvent) MarshalJSON() ([]byte, error) {
+func (o CreateDetectedEventRuleCopyResponseDataCopied) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
-		toSerialize["id"] = o.Id
+		toSerialize["storefrontId"] = o.StorefrontId
 	}
 	if true {
-		toSerialize["status"] = o.Status
-	}
-	if o.RuleId.IsSet() {
-		toSerialize["ruleId"] = o.RuleId.Get()
-	}
-	if o.RuleName.IsSet() {
-		toSerialize["ruleName"] = o.RuleName.Get()
+		toSerialize["ruleId"] = o.RuleId
 	}
 	if true {
-		toSerialize["reports"] = o.Reports
-	}
-	if true {
-		toSerialize["guards"] = o.Guards
-	}
-	if true {
-		toSerialize["plan"] = o.Plan
-	}
-	if true {
-		toSerialize["actions"] = o.Actions
-	}
-	if true {
-		toSerialize["canConfirm"] = o.CanConfirm
-	}
-	if true {
-		toSerialize["canUndo"] = o.CanUndo
-	}
-	if o.CandidateTitles != nil {
-		toSerialize["candidateTitles"] = o.CandidateTitles
-	}
-	if o.Title.IsSet() {
-		toSerialize["title"] = o.Title.Get()
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
+		toSerialize["replaced"] = o.Replaced
 	}
 	return json.Marshal(toSerialize)
 }
 
-type NullableCreateDetectedEventEventUndoResponseDataEvent struct {
-	value *CreateDetectedEventEventUndoResponseDataEvent
+type NullableCreateDetectedEventRuleCopyResponseDataCopied struct {
+	value *CreateDetectedEventRuleCopyResponseDataCopied
 	isSet bool
 }
 
-func (v NullableCreateDetectedEventEventUndoResponseDataEvent) Get() *CreateDetectedEventEventUndoResponseDataEvent {
+func (v NullableCreateDetectedEventRuleCopyResponseDataCopied) Get() *CreateDetectedEventRuleCopyResponseDataCopied {
 	return v.value
 }
 
-func (v *NullableCreateDetectedEventEventUndoResponseDataEvent) Set(val *CreateDetectedEventEventUndoResponseDataEvent) {
+func (v *NullableCreateDetectedEventRuleCopyResponseDataCopied) Set(val *CreateDetectedEventRuleCopyResponseDataCopied) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableCreateDetectedEventEventUndoResponseDataEvent) IsSet() bool {
+func (v NullableCreateDetectedEventRuleCopyResponseDataCopied) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableCreateDetectedEventEventUndoResponseDataEvent) Unset() {
+func (v *NullableCreateDetectedEventRuleCopyResponseDataCopied) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableCreateDetectedEventEventUndoResponseDataEvent(val *CreateDetectedEventEventUndoResponseDataEvent) *NullableCreateDetectedEventEventUndoResponseDataEvent {
-	return &NullableCreateDetectedEventEventUndoResponseDataEvent{value: val, isSet: true}
+func NewNullableCreateDetectedEventRuleCopyResponseDataCopied(val *CreateDetectedEventRuleCopyResponseDataCopied) *NullableCreateDetectedEventRuleCopyResponseDataCopied {
+	return &NullableCreateDetectedEventRuleCopyResponseDataCopied{value: val, isSet: true}
 }
 
-func (v NullableCreateDetectedEventEventUndoResponseDataEvent) MarshalJSON() ([]byte, error) {
+func (v NullableCreateDetectedEventRuleCopyResponseDataCopied) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableCreateDetectedEventEventUndoResponseDataEvent) UnmarshalJSON(src []byte) error {
+func (v *NullableCreateDetectedEventRuleCopyResponseDataCopied) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDetectedEventRuleCopyResponseDataSkipped struct for CreateDetectedEventRuleCopyResponseDataSkipped
+type CreateDetectedEventRuleCopyResponseDataSkipped struct {
+	StorefrontId string `json:"storefrontId"`
+	Reason string `json:"reason"`
+}
+
+// NewCreateDetectedEventRuleCopyResponseDataSkipped instantiates a new CreateDetectedEventRuleCopyResponseDataSkipped object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDetectedEventRuleCopyResponseDataSkipped(storefrontId string, reason string) *CreateDetectedEventRuleCopyResponseDataSkipped {
+	this := CreateDetectedEventRuleCopyResponseDataSkipped{}
+	this.StorefrontId = storefrontId
+	this.Reason = reason
+	return &this
+}
+
+// NewCreateDetectedEventRuleCopyResponseDataSkippedWithDefaults instantiates a new CreateDetectedEventRuleCopyResponseDataSkipped object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDetectedEventRuleCopyResponseDataSkippedWithDefaults() *CreateDetectedEventRuleCopyResponseDataSkipped {
+	this := CreateDetectedEventRuleCopyResponseDataSkipped{}
+	return &this
+}
+
+// GetStorefrontId returns the StorefrontId field value
+func (o *CreateDetectedEventRuleCopyResponseDataSkipped) GetStorefrontId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StorefrontId
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value
+// and a boolean to check if the value has been set.
+func (o *CreateDetectedEventRuleCopyResponseDataSkipped) GetStorefrontIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StorefrontId, true
+}
+
+// SetStorefrontId sets field value
+func (o *CreateDetectedEventRuleCopyResponseDataSkipped) SetStorefrontId(v string) {
+	o.StorefrontId = v
+}
+
+// GetReason returns the Reason field value
+func (o *CreateDetectedEventRuleCopyResponseDataSkipped) GetReason() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Reason
+}
+
+// GetReasonOk returns a tuple with the Reason field value
+// and a boolean to check if the value has been set.
+func (o *CreateDetectedEventRuleCopyResponseDataSkipped) GetReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Reason, true
+}
+
+// SetReason sets field value
+func (o *CreateDetectedEventRuleCopyResponseDataSkipped) SetReason(v string) {
+	o.Reason = v
+}
+
+func (o CreateDetectedEventRuleCopyResponseDataSkipped) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["storefrontId"] = o.StorefrontId
+	}
+	if true {
+		toSerialize["reason"] = o.Reason
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDetectedEventRuleCopyResponseDataSkipped struct {
+	value *CreateDetectedEventRuleCopyResponseDataSkipped
+	isSet bool
+}
+
+func (v NullableCreateDetectedEventRuleCopyResponseDataSkipped) Get() *CreateDetectedEventRuleCopyResponseDataSkipped {
+	return v.value
+}
+
+func (v *NullableCreateDetectedEventRuleCopyResponseDataSkipped) Set(val *CreateDetectedEventRuleCopyResponseDataSkipped) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDetectedEventRuleCopyResponseDataSkipped) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDetectedEventRuleCopyResponseDataSkipped) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDetectedEventRuleCopyResponseDataSkipped(val *CreateDetectedEventRuleCopyResponseDataSkipped) *NullableCreateDetectedEventRuleCopyResponseDataSkipped {
+	return &NullableCreateDetectedEventRuleCopyResponseDataSkipped{value: val, isSet: true}
+}
+
+func (v NullableCreateDetectedEventRuleCopyResponseDataSkipped) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDetectedEventRuleCopyResponseDataSkipped) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -2844,6 +2967,8 @@ type CreateDetectedEventRuleReorderResponseDataFilter struct {
 	Apps []string `json:"apps,omitempty"`
 	Tags []string `json:"tags,omitempty"`
 	ItemIds []string `json:"itemIds,omitempty"`
+	// The stores this rule applies in (storefront ids); unset = every store of the account. \"Copy to other stores…\" writes a copy limited to each target store (api-sale detected-events/copy-rule.ts).
+	Storefronts []string `json:"storefronts,omitempty"`
 }
 
 // NewCreateDetectedEventRuleReorderResponseDataFilter instantiates a new CreateDetectedEventRuleReorderResponseDataFilter object
@@ -3053,6 +3178,39 @@ func (o *CreateDetectedEventRuleReorderResponseDataFilter) SetItemIds(v []string
 	o.ItemIds = v
 }
 
+// GetStorefronts returns the Storefronts field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDetectedEventRuleReorderResponseDataFilter) GetStorefronts() []string {
+	if o == nil  {
+		var ret []string
+		return ret
+	}
+	return o.Storefronts
+}
+
+// GetStorefrontsOk returns a tuple with the Storefronts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDetectedEventRuleReorderResponseDataFilter) GetStorefrontsOk() ([]string, bool) {
+	if o == nil || o.Storefronts == nil {
+		return nil, false
+	}
+	return o.Storefronts, true
+}
+
+// HasStorefronts returns a boolean if a field has been set.
+func (o *CreateDetectedEventRuleReorderResponseDataFilter) HasStorefronts() bool {
+	if o != nil && o.Storefronts != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefronts gets a reference to the given []string and assigns it to the Storefronts field.
+func (o *CreateDetectedEventRuleReorderResponseDataFilter) SetStorefronts(v []string) {
+	o.Storefronts = v
+}
+
 func (o CreateDetectedEventRuleReorderResponseDataFilter) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -3072,6 +3230,9 @@ func (o CreateDetectedEventRuleReorderResponseDataFilter) MarshalJSON() ([]byte,
 	}
 	if o.ItemIds != nil {
 		toSerialize["itemIds"] = o.ItemIds
+	}
+	if o.Storefronts != nil {
+		toSerialize["storefronts"] = o.Storefronts
 	}
 	return json.Marshal(toSerialize)
 }
@@ -6999,6 +7160,424 @@ func (v *NullableCreateDetectedEventSimulateResponseDataResolutionTrace) Unmarsh
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateDetectedEventStartingPointPreviewResponse struct for CreateDetectedEventStartingPointPreviewResponse
+type CreateDetectedEventStartingPointPreviewResponse struct {
+	Data CreateDetectedEventStartingPointPreviewResponseData `json:"data"`
+}
+
+// NewCreateDetectedEventStartingPointPreviewResponse instantiates a new CreateDetectedEventStartingPointPreviewResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDetectedEventStartingPointPreviewResponse(data CreateDetectedEventStartingPointPreviewResponseData) *CreateDetectedEventStartingPointPreviewResponse {
+	this := CreateDetectedEventStartingPointPreviewResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateDetectedEventStartingPointPreviewResponseWithDefaults instantiates a new CreateDetectedEventStartingPointPreviewResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDetectedEventStartingPointPreviewResponseWithDefaults() *CreateDetectedEventStartingPointPreviewResponse {
+	this := CreateDetectedEventStartingPointPreviewResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateDetectedEventStartingPointPreviewResponse) GetData() CreateDetectedEventStartingPointPreviewResponseData {
+	if o == nil {
+		var ret CreateDetectedEventStartingPointPreviewResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateDetectedEventStartingPointPreviewResponse) GetDataOk() (*CreateDetectedEventStartingPointPreviewResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateDetectedEventStartingPointPreviewResponse) SetData(v CreateDetectedEventStartingPointPreviewResponseData) {
+	o.Data = v
+}
+
+func (o CreateDetectedEventStartingPointPreviewResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDetectedEventStartingPointPreviewResponse struct {
+	value *CreateDetectedEventStartingPointPreviewResponse
+	isSet bool
+}
+
+func (v NullableCreateDetectedEventStartingPointPreviewResponse) Get() *CreateDetectedEventStartingPointPreviewResponse {
+	return v.value
+}
+
+func (v *NullableCreateDetectedEventStartingPointPreviewResponse) Set(val *CreateDetectedEventStartingPointPreviewResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDetectedEventStartingPointPreviewResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDetectedEventStartingPointPreviewResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDetectedEventStartingPointPreviewResponse(val *CreateDetectedEventStartingPointPreviewResponse) *NullableCreateDetectedEventStartingPointPreviewResponse {
+	return &NullableCreateDetectedEventStartingPointPreviewResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateDetectedEventStartingPointPreviewResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDetectedEventStartingPointPreviewResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDetectedEventStartingPointPreviewResponseData struct for CreateDetectedEventStartingPointPreviewResponseData
+type CreateDetectedEventStartingPointPreviewResponseData struct {
+	StartingPoint string `json:"startingPoint"`
+	Changes []CreateDetectedEventStartingPointPreviewResponseDataChanges `json:"changes"`
+}
+
+// NewCreateDetectedEventStartingPointPreviewResponseData instantiates a new CreateDetectedEventStartingPointPreviewResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDetectedEventStartingPointPreviewResponseData(startingPoint string, changes []CreateDetectedEventStartingPointPreviewResponseDataChanges) *CreateDetectedEventStartingPointPreviewResponseData {
+	this := CreateDetectedEventStartingPointPreviewResponseData{}
+	this.StartingPoint = startingPoint
+	this.Changes = changes
+	return &this
+}
+
+// NewCreateDetectedEventStartingPointPreviewResponseDataWithDefaults instantiates a new CreateDetectedEventStartingPointPreviewResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDetectedEventStartingPointPreviewResponseDataWithDefaults() *CreateDetectedEventStartingPointPreviewResponseData {
+	this := CreateDetectedEventStartingPointPreviewResponseData{}
+	return &this
+}
+
+// GetStartingPoint returns the StartingPoint field value
+func (o *CreateDetectedEventStartingPointPreviewResponseData) GetStartingPoint() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StartingPoint
+}
+
+// GetStartingPointOk returns a tuple with the StartingPoint field value
+// and a boolean to check if the value has been set.
+func (o *CreateDetectedEventStartingPointPreviewResponseData) GetStartingPointOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StartingPoint, true
+}
+
+// SetStartingPoint sets field value
+func (o *CreateDetectedEventStartingPointPreviewResponseData) SetStartingPoint(v string) {
+	o.StartingPoint = v
+}
+
+// GetChanges returns the Changes field value
+func (o *CreateDetectedEventStartingPointPreviewResponseData) GetChanges() []CreateDetectedEventStartingPointPreviewResponseDataChanges {
+	if o == nil {
+		var ret []CreateDetectedEventStartingPointPreviewResponseDataChanges
+		return ret
+	}
+
+	return o.Changes
+}
+
+// GetChangesOk returns a tuple with the Changes field value
+// and a boolean to check if the value has been set.
+func (o *CreateDetectedEventStartingPointPreviewResponseData) GetChangesOk() ([]CreateDetectedEventStartingPointPreviewResponseDataChanges, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Changes, true
+}
+
+// SetChanges sets field value
+func (o *CreateDetectedEventStartingPointPreviewResponseData) SetChanges(v []CreateDetectedEventStartingPointPreviewResponseDataChanges) {
+	o.Changes = v
+}
+
+func (o CreateDetectedEventStartingPointPreviewResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["startingPoint"] = o.StartingPoint
+	}
+	if true {
+		toSerialize["changes"] = o.Changes
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDetectedEventStartingPointPreviewResponseData struct {
+	value *CreateDetectedEventStartingPointPreviewResponseData
+	isSet bool
+}
+
+func (v NullableCreateDetectedEventStartingPointPreviewResponseData) Get() *CreateDetectedEventStartingPointPreviewResponseData {
+	return v.value
+}
+
+func (v *NullableCreateDetectedEventStartingPointPreviewResponseData) Set(val *CreateDetectedEventStartingPointPreviewResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDetectedEventStartingPointPreviewResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDetectedEventStartingPointPreviewResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDetectedEventStartingPointPreviewResponseData(val *CreateDetectedEventStartingPointPreviewResponseData) *NullableCreateDetectedEventStartingPointPreviewResponseData {
+	return &NullableCreateDetectedEventStartingPointPreviewResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateDetectedEventStartingPointPreviewResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDetectedEventStartingPointPreviewResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDetectedEventStartingPointPreviewResponseDataChanges struct for CreateDetectedEventStartingPointPreviewResponseDataChanges
+type CreateDetectedEventStartingPointPreviewResponseDataChanges struct {
+	Key string `json:"key"`
+	Title string `json:"title"`
+	From string `json:"from"`
+	To string `json:"to"`
+	OverwritesEdit bool `json:"overwritesEdit"`
+}
+
+// NewCreateDetectedEventStartingPointPreviewResponseDataChanges instantiates a new CreateDetectedEventStartingPointPreviewResponseDataChanges object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDetectedEventStartingPointPreviewResponseDataChanges(key string, title string, from string, to string, overwritesEdit bool) *CreateDetectedEventStartingPointPreviewResponseDataChanges {
+	this := CreateDetectedEventStartingPointPreviewResponseDataChanges{}
+	this.Key = key
+	this.Title = title
+	this.From = from
+	this.To = to
+	this.OverwritesEdit = overwritesEdit
+	return &this
+}
+
+// NewCreateDetectedEventStartingPointPreviewResponseDataChangesWithDefaults instantiates a new CreateDetectedEventStartingPointPreviewResponseDataChanges object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDetectedEventStartingPointPreviewResponseDataChangesWithDefaults() *CreateDetectedEventStartingPointPreviewResponseDataChanges {
+	this := CreateDetectedEventStartingPointPreviewResponseDataChanges{}
+	return &this
+}
+
+// GetKey returns the Key field value
+func (o *CreateDetectedEventStartingPointPreviewResponseDataChanges) GetKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Key
+}
+
+// GetKeyOk returns a tuple with the Key field value
+// and a boolean to check if the value has been set.
+func (o *CreateDetectedEventStartingPointPreviewResponseDataChanges) GetKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Key, true
+}
+
+// SetKey sets field value
+func (o *CreateDetectedEventStartingPointPreviewResponseDataChanges) SetKey(v string) {
+	o.Key = v
+}
+
+// GetTitle returns the Title field value
+func (o *CreateDetectedEventStartingPointPreviewResponseDataChanges) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *CreateDetectedEventStartingPointPreviewResponseDataChanges) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *CreateDetectedEventStartingPointPreviewResponseDataChanges) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetFrom returns the From field value
+func (o *CreateDetectedEventStartingPointPreviewResponseDataChanges) GetFrom() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.From
+}
+
+// GetFromOk returns a tuple with the From field value
+// and a boolean to check if the value has been set.
+func (o *CreateDetectedEventStartingPointPreviewResponseDataChanges) GetFromOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.From, true
+}
+
+// SetFrom sets field value
+func (o *CreateDetectedEventStartingPointPreviewResponseDataChanges) SetFrom(v string) {
+	o.From = v
+}
+
+// GetTo returns the To field value
+func (o *CreateDetectedEventStartingPointPreviewResponseDataChanges) GetTo() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.To
+}
+
+// GetToOk returns a tuple with the To field value
+// and a boolean to check if the value has been set.
+func (o *CreateDetectedEventStartingPointPreviewResponseDataChanges) GetToOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.To, true
+}
+
+// SetTo sets field value
+func (o *CreateDetectedEventStartingPointPreviewResponseDataChanges) SetTo(v string) {
+	o.To = v
+}
+
+// GetOverwritesEdit returns the OverwritesEdit field value
+func (o *CreateDetectedEventStartingPointPreviewResponseDataChanges) GetOverwritesEdit() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.OverwritesEdit
+}
+
+// GetOverwritesEditOk returns a tuple with the OverwritesEdit field value
+// and a boolean to check if the value has been set.
+func (o *CreateDetectedEventStartingPointPreviewResponseDataChanges) GetOverwritesEditOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OverwritesEdit, true
+}
+
+// SetOverwritesEdit sets field value
+func (o *CreateDetectedEventStartingPointPreviewResponseDataChanges) SetOverwritesEdit(v bool) {
+	o.OverwritesEdit = v
+}
+
+func (o CreateDetectedEventStartingPointPreviewResponseDataChanges) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["key"] = o.Key
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if true {
+		toSerialize["from"] = o.From
+	}
+	if true {
+		toSerialize["to"] = o.To
+	}
+	if true {
+		toSerialize["overwritesEdit"] = o.OverwritesEdit
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDetectedEventStartingPointPreviewResponseDataChanges struct {
+	value *CreateDetectedEventStartingPointPreviewResponseDataChanges
+	isSet bool
+}
+
+func (v NullableCreateDetectedEventStartingPointPreviewResponseDataChanges) Get() *CreateDetectedEventStartingPointPreviewResponseDataChanges {
+	return v.value
+}
+
+func (v *NullableCreateDetectedEventStartingPointPreviewResponseDataChanges) Set(val *CreateDetectedEventStartingPointPreviewResponseDataChanges) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDetectedEventStartingPointPreviewResponseDataChanges) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDetectedEventStartingPointPreviewResponseDataChanges) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDetectedEventStartingPointPreviewResponseDataChanges(val *CreateDetectedEventStartingPointPreviewResponseDataChanges) *NullableCreateDetectedEventStartingPointPreviewResponseDataChanges {
+	return &NullableCreateDetectedEventStartingPointPreviewResponseDataChanges{value: val, isSet: true}
+}
+
+func (v NullableCreateDetectedEventStartingPointPreviewResponseDataChanges) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDetectedEventStartingPointPreviewResponseDataChanges) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // GetDetectedEventEventResponse struct for GetDetectedEventEventResponse
 type GetDetectedEventEventResponse struct {
 	Data ListDetectedEventEventsItem `json:"data"`
@@ -7090,6 +7669,1887 @@ func (v *NullableGetDetectedEventEventResponse) UnmarshalJSON(src []byte) error 
 	return json.Unmarshal(src, &v.value)
 }
 
+// GetDetectedEventOverviewResponse struct for GetDetectedEventOverviewResponse
+type GetDetectedEventOverviewResponse struct {
+	Data GetDetectedEventOverviewResponseData `json:"data"`
+}
+
+// NewGetDetectedEventOverviewResponse instantiates a new GetDetectedEventOverviewResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDetectedEventOverviewResponse(data GetDetectedEventOverviewResponseData) *GetDetectedEventOverviewResponse {
+	this := GetDetectedEventOverviewResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetDetectedEventOverviewResponseWithDefaults instantiates a new GetDetectedEventOverviewResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDetectedEventOverviewResponseWithDefaults() *GetDetectedEventOverviewResponse {
+	this := GetDetectedEventOverviewResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetDetectedEventOverviewResponse) GetData() GetDetectedEventOverviewResponseData {
+	if o == nil {
+		var ret GetDetectedEventOverviewResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponse) GetDataOk() (*GetDetectedEventOverviewResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetDetectedEventOverviewResponse) SetData(v GetDetectedEventOverviewResponseData) {
+	o.Data = v
+}
+
+func (o GetDetectedEventOverviewResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDetectedEventOverviewResponse struct {
+	value *GetDetectedEventOverviewResponse
+	isSet bool
+}
+
+func (v NullableGetDetectedEventOverviewResponse) Get() *GetDetectedEventOverviewResponse {
+	return v.value
+}
+
+func (v *NullableGetDetectedEventOverviewResponse) Set(val *GetDetectedEventOverviewResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDetectedEventOverviewResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDetectedEventOverviewResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDetectedEventOverviewResponse(val *GetDetectedEventOverviewResponse) *NullableGetDetectedEventOverviewResponse {
+	return &NullableGetDetectedEventOverviewResponse{value: val, isSet: true}
+}
+
+func (v NullableGetDetectedEventOverviewResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDetectedEventOverviewResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDetectedEventOverviewResponseData struct for GetDetectedEventOverviewResponseData
+type GetDetectedEventOverviewResponseData struct {
+	Situations []GetDetectedEventOverviewResponseDataSituations `json:"situations"`
+	Headlines GetDetectedEventOverviewResponseDataHeadlines `json:"headlines"`
+	StartingPoint string `json:"startingPoint"`
+	// The store's own (non-default) rules.
+	OwnRules float32 `json:"ownRules"`
+	// Events waiting on the seller (asked, not answered).
+	NeedsYou float32 `json:"needsYou"`
+	// Defaults Crossly re-tuned in the last default upgrade (30 days; the Overview's \"We tuned N defaults\" line).
+	Tuned float32 `json:"tuned"`
+}
+
+// NewGetDetectedEventOverviewResponseData instantiates a new GetDetectedEventOverviewResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDetectedEventOverviewResponseData(situations []GetDetectedEventOverviewResponseDataSituations, headlines GetDetectedEventOverviewResponseDataHeadlines, startingPoint string, ownRules float32, needsYou float32, tuned float32) *GetDetectedEventOverviewResponseData {
+	this := GetDetectedEventOverviewResponseData{}
+	this.Situations = situations
+	this.Headlines = headlines
+	this.StartingPoint = startingPoint
+	this.OwnRules = ownRules
+	this.NeedsYou = needsYou
+	this.Tuned = tuned
+	return &this
+}
+
+// NewGetDetectedEventOverviewResponseDataWithDefaults instantiates a new GetDetectedEventOverviewResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDetectedEventOverviewResponseDataWithDefaults() *GetDetectedEventOverviewResponseData {
+	this := GetDetectedEventOverviewResponseData{}
+	return &this
+}
+
+// GetSituations returns the Situations field value
+func (o *GetDetectedEventOverviewResponseData) GetSituations() []GetDetectedEventOverviewResponseDataSituations {
+	if o == nil {
+		var ret []GetDetectedEventOverviewResponseDataSituations
+		return ret
+	}
+
+	return o.Situations
+}
+
+// GetSituationsOk returns a tuple with the Situations field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseData) GetSituationsOk() ([]GetDetectedEventOverviewResponseDataSituations, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Situations, true
+}
+
+// SetSituations sets field value
+func (o *GetDetectedEventOverviewResponseData) SetSituations(v []GetDetectedEventOverviewResponseDataSituations) {
+	o.Situations = v
+}
+
+// GetHeadlines returns the Headlines field value
+func (o *GetDetectedEventOverviewResponseData) GetHeadlines() GetDetectedEventOverviewResponseDataHeadlines {
+	if o == nil {
+		var ret GetDetectedEventOverviewResponseDataHeadlines
+		return ret
+	}
+
+	return o.Headlines
+}
+
+// GetHeadlinesOk returns a tuple with the Headlines field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseData) GetHeadlinesOk() (*GetDetectedEventOverviewResponseDataHeadlines, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Headlines, true
+}
+
+// SetHeadlines sets field value
+func (o *GetDetectedEventOverviewResponseData) SetHeadlines(v GetDetectedEventOverviewResponseDataHeadlines) {
+	o.Headlines = v
+}
+
+// GetStartingPoint returns the StartingPoint field value
+func (o *GetDetectedEventOverviewResponseData) GetStartingPoint() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StartingPoint
+}
+
+// GetStartingPointOk returns a tuple with the StartingPoint field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseData) GetStartingPointOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StartingPoint, true
+}
+
+// SetStartingPoint sets field value
+func (o *GetDetectedEventOverviewResponseData) SetStartingPoint(v string) {
+	o.StartingPoint = v
+}
+
+// GetOwnRules returns the OwnRules field value
+func (o *GetDetectedEventOverviewResponseData) GetOwnRules() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.OwnRules
+}
+
+// GetOwnRulesOk returns a tuple with the OwnRules field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseData) GetOwnRulesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OwnRules, true
+}
+
+// SetOwnRules sets field value
+func (o *GetDetectedEventOverviewResponseData) SetOwnRules(v float32) {
+	o.OwnRules = v
+}
+
+// GetNeedsYou returns the NeedsYou field value
+func (o *GetDetectedEventOverviewResponseData) GetNeedsYou() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.NeedsYou
+}
+
+// GetNeedsYouOk returns a tuple with the NeedsYou field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseData) GetNeedsYouOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NeedsYou, true
+}
+
+// SetNeedsYou sets field value
+func (o *GetDetectedEventOverviewResponseData) SetNeedsYou(v float32) {
+	o.NeedsYou = v
+}
+
+// GetTuned returns the Tuned field value
+func (o *GetDetectedEventOverviewResponseData) GetTuned() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Tuned
+}
+
+// GetTunedOk returns a tuple with the Tuned field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseData) GetTunedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Tuned, true
+}
+
+// SetTuned sets field value
+func (o *GetDetectedEventOverviewResponseData) SetTuned(v float32) {
+	o.Tuned = v
+}
+
+func (o GetDetectedEventOverviewResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["situations"] = o.Situations
+	}
+	if true {
+		toSerialize["headlines"] = o.Headlines
+	}
+	if true {
+		toSerialize["startingPoint"] = o.StartingPoint
+	}
+	if true {
+		toSerialize["ownRules"] = o.OwnRules
+	}
+	if true {
+		toSerialize["needsYou"] = o.NeedsYou
+	}
+	if true {
+		toSerialize["tuned"] = o.Tuned
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDetectedEventOverviewResponseData struct {
+	value *GetDetectedEventOverviewResponseData
+	isSet bool
+}
+
+func (v NullableGetDetectedEventOverviewResponseData) Get() *GetDetectedEventOverviewResponseData {
+	return v.value
+}
+
+func (v *NullableGetDetectedEventOverviewResponseData) Set(val *GetDetectedEventOverviewResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDetectedEventOverviewResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDetectedEventOverviewResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDetectedEventOverviewResponseData(val *GetDetectedEventOverviewResponseData) *NullableGetDetectedEventOverviewResponseData {
+	return &NullableGetDetectedEventOverviewResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetDetectedEventOverviewResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDetectedEventOverviewResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDetectedEventOverviewResponseDataHeadlines Headline keys per topic card, in order.
+type GetDetectedEventOverviewResponseDataHeadlines struct {
+	Listings []string `json:"listings"`
+	Orders []string `json:"orders"`
+	Account []string `json:"account"`
+	Sales []string `json:"sales"`
+	Buyers []string `json:"buyers"`
+}
+
+// NewGetDetectedEventOverviewResponseDataHeadlines instantiates a new GetDetectedEventOverviewResponseDataHeadlines object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDetectedEventOverviewResponseDataHeadlines(listings []string, orders []string, account []string, sales []string, buyers []string) *GetDetectedEventOverviewResponseDataHeadlines {
+	this := GetDetectedEventOverviewResponseDataHeadlines{}
+	this.Listings = listings
+	this.Orders = orders
+	this.Account = account
+	this.Sales = sales
+	this.Buyers = buyers
+	return &this
+}
+
+// NewGetDetectedEventOverviewResponseDataHeadlinesWithDefaults instantiates a new GetDetectedEventOverviewResponseDataHeadlines object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDetectedEventOverviewResponseDataHeadlinesWithDefaults() *GetDetectedEventOverviewResponseDataHeadlines {
+	this := GetDetectedEventOverviewResponseDataHeadlines{}
+	return &this
+}
+
+// GetListings returns the Listings field value
+func (o *GetDetectedEventOverviewResponseDataHeadlines) GetListings() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Listings
+}
+
+// GetListingsOk returns a tuple with the Listings field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseDataHeadlines) GetListingsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Listings, true
+}
+
+// SetListings sets field value
+func (o *GetDetectedEventOverviewResponseDataHeadlines) SetListings(v []string) {
+	o.Listings = v
+}
+
+// GetOrders returns the Orders field value
+func (o *GetDetectedEventOverviewResponseDataHeadlines) GetOrders() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Orders
+}
+
+// GetOrdersOk returns a tuple with the Orders field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseDataHeadlines) GetOrdersOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Orders, true
+}
+
+// SetOrders sets field value
+func (o *GetDetectedEventOverviewResponseDataHeadlines) SetOrders(v []string) {
+	o.Orders = v
+}
+
+// GetAccount returns the Account field value
+func (o *GetDetectedEventOverviewResponseDataHeadlines) GetAccount() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Account
+}
+
+// GetAccountOk returns a tuple with the Account field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseDataHeadlines) GetAccountOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Account, true
+}
+
+// SetAccount sets field value
+func (o *GetDetectedEventOverviewResponseDataHeadlines) SetAccount(v []string) {
+	o.Account = v
+}
+
+// GetSales returns the Sales field value
+func (o *GetDetectedEventOverviewResponseDataHeadlines) GetSales() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Sales
+}
+
+// GetSalesOk returns a tuple with the Sales field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseDataHeadlines) GetSalesOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Sales, true
+}
+
+// SetSales sets field value
+func (o *GetDetectedEventOverviewResponseDataHeadlines) SetSales(v []string) {
+	o.Sales = v
+}
+
+// GetBuyers returns the Buyers field value
+func (o *GetDetectedEventOverviewResponseDataHeadlines) GetBuyers() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Buyers
+}
+
+// GetBuyersOk returns a tuple with the Buyers field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseDataHeadlines) GetBuyersOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Buyers, true
+}
+
+// SetBuyers sets field value
+func (o *GetDetectedEventOverviewResponseDataHeadlines) SetBuyers(v []string) {
+	o.Buyers = v
+}
+
+func (o GetDetectedEventOverviewResponseDataHeadlines) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["listings"] = o.Listings
+	}
+	if true {
+		toSerialize["orders"] = o.Orders
+	}
+	if true {
+		toSerialize["account"] = o.Account
+	}
+	if true {
+		toSerialize["sales"] = o.Sales
+	}
+	if true {
+		toSerialize["buyers"] = o.Buyers
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDetectedEventOverviewResponseDataHeadlines struct {
+	value *GetDetectedEventOverviewResponseDataHeadlines
+	isSet bool
+}
+
+func (v NullableGetDetectedEventOverviewResponseDataHeadlines) Get() *GetDetectedEventOverviewResponseDataHeadlines {
+	return v.value
+}
+
+func (v *NullableGetDetectedEventOverviewResponseDataHeadlines) Set(val *GetDetectedEventOverviewResponseDataHeadlines) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDetectedEventOverviewResponseDataHeadlines) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDetectedEventOverviewResponseDataHeadlines) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDetectedEventOverviewResponseDataHeadlines(val *GetDetectedEventOverviewResponseDataHeadlines) *NullableGetDetectedEventOverviewResponseDataHeadlines {
+	return &NullableGetDetectedEventOverviewResponseDataHeadlines{value: val, isSet: true}
+}
+
+func (v NullableGetDetectedEventOverviewResponseDataHeadlines) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDetectedEventOverviewResponseDataHeadlines) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDetectedEventOverviewResponseDataSituations struct for GetDetectedEventOverviewResponseDataSituations
+type GetDetectedEventOverviewResponseDataSituations struct {
+	Key string `json:"key"`
+	Topic string `json:"topic"`
+	Title string `json:"title"`
+	// A headline row of its Overview card.
+	Common bool `json:"common"`
+	ReadOnly bool `json:"readOnly"`
+	// What happens, in words (the deciding rule's actions).
+	Sentence string `json:"sentence"`
+	// The rule page this row opens (stored id, or default.<key>).
+	RuleRef string `json:"ruleRef"`
+	// The deciding rule is not the shipped default (a seller rule, or an edited copy).
+	Changed bool `json:"changed"`
+	// Narrower rules (one marketplace / account / app / tag / item) that decide this situation there.
+	Overrides []map[string]interface{} `json:"overrides"`
+}
+
+// NewGetDetectedEventOverviewResponseDataSituations instantiates a new GetDetectedEventOverviewResponseDataSituations object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDetectedEventOverviewResponseDataSituations(key string, topic string, title string, common bool, readOnly bool, sentence string, ruleRef string, changed bool, overrides []map[string]interface{}) *GetDetectedEventOverviewResponseDataSituations {
+	this := GetDetectedEventOverviewResponseDataSituations{}
+	this.Key = key
+	this.Topic = topic
+	this.Title = title
+	this.Common = common
+	this.ReadOnly = readOnly
+	this.Sentence = sentence
+	this.RuleRef = ruleRef
+	this.Changed = changed
+	this.Overrides = overrides
+	return &this
+}
+
+// NewGetDetectedEventOverviewResponseDataSituationsWithDefaults instantiates a new GetDetectedEventOverviewResponseDataSituations object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDetectedEventOverviewResponseDataSituationsWithDefaults() *GetDetectedEventOverviewResponseDataSituations {
+	this := GetDetectedEventOverviewResponseDataSituations{}
+	return &this
+}
+
+// GetKey returns the Key field value
+func (o *GetDetectedEventOverviewResponseDataSituations) GetKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Key
+}
+
+// GetKeyOk returns a tuple with the Key field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseDataSituations) GetKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Key, true
+}
+
+// SetKey sets field value
+func (o *GetDetectedEventOverviewResponseDataSituations) SetKey(v string) {
+	o.Key = v
+}
+
+// GetTopic returns the Topic field value
+func (o *GetDetectedEventOverviewResponseDataSituations) GetTopic() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Topic
+}
+
+// GetTopicOk returns a tuple with the Topic field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseDataSituations) GetTopicOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Topic, true
+}
+
+// SetTopic sets field value
+func (o *GetDetectedEventOverviewResponseDataSituations) SetTopic(v string) {
+	o.Topic = v
+}
+
+// GetTitle returns the Title field value
+func (o *GetDetectedEventOverviewResponseDataSituations) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseDataSituations) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *GetDetectedEventOverviewResponseDataSituations) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetCommon returns the Common field value
+func (o *GetDetectedEventOverviewResponseDataSituations) GetCommon() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Common
+}
+
+// GetCommonOk returns a tuple with the Common field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseDataSituations) GetCommonOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Common, true
+}
+
+// SetCommon sets field value
+func (o *GetDetectedEventOverviewResponseDataSituations) SetCommon(v bool) {
+	o.Common = v
+}
+
+// GetReadOnly returns the ReadOnly field value
+func (o *GetDetectedEventOverviewResponseDataSituations) GetReadOnly() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ReadOnly
+}
+
+// GetReadOnlyOk returns a tuple with the ReadOnly field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseDataSituations) GetReadOnlyOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ReadOnly, true
+}
+
+// SetReadOnly sets field value
+func (o *GetDetectedEventOverviewResponseDataSituations) SetReadOnly(v bool) {
+	o.ReadOnly = v
+}
+
+// GetSentence returns the Sentence field value
+func (o *GetDetectedEventOverviewResponseDataSituations) GetSentence() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Sentence
+}
+
+// GetSentenceOk returns a tuple with the Sentence field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseDataSituations) GetSentenceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Sentence, true
+}
+
+// SetSentence sets field value
+func (o *GetDetectedEventOverviewResponseDataSituations) SetSentence(v string) {
+	o.Sentence = v
+}
+
+// GetRuleRef returns the RuleRef field value
+func (o *GetDetectedEventOverviewResponseDataSituations) GetRuleRef() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.RuleRef
+}
+
+// GetRuleRefOk returns a tuple with the RuleRef field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseDataSituations) GetRuleRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.RuleRef, true
+}
+
+// SetRuleRef sets field value
+func (o *GetDetectedEventOverviewResponseDataSituations) SetRuleRef(v string) {
+	o.RuleRef = v
+}
+
+// GetChanged returns the Changed field value
+func (o *GetDetectedEventOverviewResponseDataSituations) GetChanged() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Changed
+}
+
+// GetChangedOk returns a tuple with the Changed field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseDataSituations) GetChangedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Changed, true
+}
+
+// SetChanged sets field value
+func (o *GetDetectedEventOverviewResponseDataSituations) SetChanged(v bool) {
+	o.Changed = v
+}
+
+// GetOverrides returns the Overrides field value
+func (o *GetDetectedEventOverviewResponseDataSituations) GetOverrides() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+
+	return o.Overrides
+}
+
+// GetOverridesOk returns a tuple with the Overrides field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventOverviewResponseDataSituations) GetOverridesOk() ([]map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Overrides, true
+}
+
+// SetOverrides sets field value
+func (o *GetDetectedEventOverviewResponseDataSituations) SetOverrides(v []map[string]interface{}) {
+	o.Overrides = v
+}
+
+func (o GetDetectedEventOverviewResponseDataSituations) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["key"] = o.Key
+	}
+	if true {
+		toSerialize["topic"] = o.Topic
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if true {
+		toSerialize["common"] = o.Common
+	}
+	if true {
+		toSerialize["readOnly"] = o.ReadOnly
+	}
+	if true {
+		toSerialize["sentence"] = o.Sentence
+	}
+	if true {
+		toSerialize["ruleRef"] = o.RuleRef
+	}
+	if true {
+		toSerialize["changed"] = o.Changed
+	}
+	if true {
+		toSerialize["overrides"] = o.Overrides
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDetectedEventOverviewResponseDataSituations struct {
+	value *GetDetectedEventOverviewResponseDataSituations
+	isSet bool
+}
+
+func (v NullableGetDetectedEventOverviewResponseDataSituations) Get() *GetDetectedEventOverviewResponseDataSituations {
+	return v.value
+}
+
+func (v *NullableGetDetectedEventOverviewResponseDataSituations) Set(val *GetDetectedEventOverviewResponseDataSituations) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDetectedEventOverviewResponseDataSituations) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDetectedEventOverviewResponseDataSituations) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDetectedEventOverviewResponseDataSituations(val *GetDetectedEventOverviewResponseDataSituations) *NullableGetDetectedEventOverviewResponseDataSituations {
+	return &NullableGetDetectedEventOverviewResponseDataSituations{value: val, isSet: true}
+}
+
+func (v NullableGetDetectedEventOverviewResponseDataSituations) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDetectedEventOverviewResponseDataSituations) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDetectedEventRuleResponse struct for GetDetectedEventRuleResponse
+type GetDetectedEventRuleResponse struct {
+	Data GetDetectedEventRuleResponseData `json:"data"`
+}
+
+// NewGetDetectedEventRuleResponse instantiates a new GetDetectedEventRuleResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDetectedEventRuleResponse(data GetDetectedEventRuleResponseData) *GetDetectedEventRuleResponse {
+	this := GetDetectedEventRuleResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetDetectedEventRuleResponseWithDefaults instantiates a new GetDetectedEventRuleResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDetectedEventRuleResponseWithDefaults() *GetDetectedEventRuleResponse {
+	this := GetDetectedEventRuleResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetDetectedEventRuleResponse) GetData() GetDetectedEventRuleResponseData {
+	if o == nil {
+		var ret GetDetectedEventRuleResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventRuleResponse) GetDataOk() (*GetDetectedEventRuleResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetDetectedEventRuleResponse) SetData(v GetDetectedEventRuleResponseData) {
+	o.Data = v
+}
+
+func (o GetDetectedEventRuleResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDetectedEventRuleResponse struct {
+	value *GetDetectedEventRuleResponse
+	isSet bool
+}
+
+func (v NullableGetDetectedEventRuleResponse) Get() *GetDetectedEventRuleResponse {
+	return v.value
+}
+
+func (v *NullableGetDetectedEventRuleResponse) Set(val *GetDetectedEventRuleResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDetectedEventRuleResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDetectedEventRuleResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDetectedEventRuleResponse(val *GetDetectedEventRuleResponse) *NullableGetDetectedEventRuleResponse {
+	return &NullableGetDetectedEventRuleResponse{value: val, isSet: true}
+}
+
+func (v NullableGetDetectedEventRuleResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDetectedEventRuleResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDetectedEventRuleResponseData struct for GetDetectedEventRuleResponseData
+type GetDetectedEventRuleResponseData struct {
+	Rule CreateDetectedEventRuleResponseData `json:"rule"`
+	Ref string `json:"ref"`
+	Situation NullableGetDetectedEventRuleResponseDataSituation `json:"situation,omitempty"`
+	// The choice card the rule's body is, 'custom' when none (or the rule has no situation).
+	Choice string `json:"choice"`
+}
+
+// NewGetDetectedEventRuleResponseData instantiates a new GetDetectedEventRuleResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDetectedEventRuleResponseData(rule CreateDetectedEventRuleResponseData, ref string, choice string) *GetDetectedEventRuleResponseData {
+	this := GetDetectedEventRuleResponseData{}
+	this.Rule = rule
+	this.Ref = ref
+	this.Choice = choice
+	return &this
+}
+
+// NewGetDetectedEventRuleResponseDataWithDefaults instantiates a new GetDetectedEventRuleResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDetectedEventRuleResponseDataWithDefaults() *GetDetectedEventRuleResponseData {
+	this := GetDetectedEventRuleResponseData{}
+	return &this
+}
+
+// GetRule returns the Rule field value
+func (o *GetDetectedEventRuleResponseData) GetRule() CreateDetectedEventRuleResponseData {
+	if o == nil {
+		var ret CreateDetectedEventRuleResponseData
+		return ret
+	}
+
+	return o.Rule
+}
+
+// GetRuleOk returns a tuple with the Rule field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventRuleResponseData) GetRuleOk() (*CreateDetectedEventRuleResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Rule, true
+}
+
+// SetRule sets field value
+func (o *GetDetectedEventRuleResponseData) SetRule(v CreateDetectedEventRuleResponseData) {
+	o.Rule = v
+}
+
+// GetRef returns the Ref field value
+func (o *GetDetectedEventRuleResponseData) GetRef() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Ref
+}
+
+// GetRefOk returns a tuple with the Ref field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventRuleResponseData) GetRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Ref, true
+}
+
+// SetRef sets field value
+func (o *GetDetectedEventRuleResponseData) SetRef(v string) {
+	o.Ref = v
+}
+
+// GetSituation returns the Situation field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDetectedEventRuleResponseData) GetSituation() GetDetectedEventRuleResponseDataSituation {
+	if o == nil || o.Situation.Get() == nil {
+		var ret GetDetectedEventRuleResponseDataSituation
+		return ret
+	}
+	return *o.Situation.Get()
+}
+
+// GetSituationOk returns a tuple with the Situation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDetectedEventRuleResponseData) GetSituationOk() (*GetDetectedEventRuleResponseDataSituation, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Situation.Get(), o.Situation.IsSet()
+}
+
+// HasSituation returns a boolean if a field has been set.
+func (o *GetDetectedEventRuleResponseData) HasSituation() bool {
+	if o != nil && o.Situation.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSituation gets a reference to the given NullableGetDetectedEventRuleResponseDataSituation and assigns it to the Situation field.
+func (o *GetDetectedEventRuleResponseData) SetSituation(v GetDetectedEventRuleResponseDataSituation) {
+	o.Situation.Set(&v)
+}
+// SetSituationNil sets the value for Situation to be an explicit nil
+func (o *GetDetectedEventRuleResponseData) SetSituationNil() {
+	o.Situation.Set(nil)
+}
+
+// UnsetSituation ensures that no value is present for Situation, not even an explicit nil
+func (o *GetDetectedEventRuleResponseData) UnsetSituation() {
+	o.Situation.Unset()
+}
+
+// GetChoice returns the Choice field value
+func (o *GetDetectedEventRuleResponseData) GetChoice() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Choice
+}
+
+// GetChoiceOk returns a tuple with the Choice field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventRuleResponseData) GetChoiceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Choice, true
+}
+
+// SetChoice sets field value
+func (o *GetDetectedEventRuleResponseData) SetChoice(v string) {
+	o.Choice = v
+}
+
+func (o GetDetectedEventRuleResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["rule"] = o.Rule
+	}
+	if true {
+		toSerialize["ref"] = o.Ref
+	}
+	if o.Situation.IsSet() {
+		toSerialize["situation"] = o.Situation.Get()
+	}
+	if true {
+		toSerialize["choice"] = o.Choice
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDetectedEventRuleResponseData struct {
+	value *GetDetectedEventRuleResponseData
+	isSet bool
+}
+
+func (v NullableGetDetectedEventRuleResponseData) Get() *GetDetectedEventRuleResponseData {
+	return v.value
+}
+
+func (v *NullableGetDetectedEventRuleResponseData) Set(val *GetDetectedEventRuleResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDetectedEventRuleResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDetectedEventRuleResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDetectedEventRuleResponseData(val *GetDetectedEventRuleResponseData) *NullableGetDetectedEventRuleResponseData {
+	return &NullableGetDetectedEventRuleResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetDetectedEventRuleResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDetectedEventRuleResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDetectedEventRuleResponseDataSituation The situation the rule decides (its default key, else the first one it covers); null for none.
+type GetDetectedEventRuleResponseDataSituation struct {
+	Key string `json:"key"`
+	Topic string `json:"topic"`
+	TopicLabel string `json:"topicLabel"`
+	Title string `json:"title"`
+	Common bool `json:"common"`
+	ReadOnly bool `json:"readOnly"`
+	Why NullableString `json:"why,omitempty"`
+	RuleRef string `json:"ruleRef"`
+	Choices []GetDetectedEventRuleResponseDataSituationChoices `json:"choices"`
+}
+
+// NewGetDetectedEventRuleResponseDataSituation instantiates a new GetDetectedEventRuleResponseDataSituation object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDetectedEventRuleResponseDataSituation(key string, topic string, topicLabel string, title string, common bool, readOnly bool, ruleRef string, choices []GetDetectedEventRuleResponseDataSituationChoices) *GetDetectedEventRuleResponseDataSituation {
+	this := GetDetectedEventRuleResponseDataSituation{}
+	this.Key = key
+	this.Topic = topic
+	this.TopicLabel = topicLabel
+	this.Title = title
+	this.Common = common
+	this.ReadOnly = readOnly
+	this.RuleRef = ruleRef
+	this.Choices = choices
+	return &this
+}
+
+// NewGetDetectedEventRuleResponseDataSituationWithDefaults instantiates a new GetDetectedEventRuleResponseDataSituation object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDetectedEventRuleResponseDataSituationWithDefaults() *GetDetectedEventRuleResponseDataSituation {
+	this := GetDetectedEventRuleResponseDataSituation{}
+	return &this
+}
+
+// GetKey returns the Key field value
+func (o *GetDetectedEventRuleResponseDataSituation) GetKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Key
+}
+
+// GetKeyOk returns a tuple with the Key field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventRuleResponseDataSituation) GetKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Key, true
+}
+
+// SetKey sets field value
+func (o *GetDetectedEventRuleResponseDataSituation) SetKey(v string) {
+	o.Key = v
+}
+
+// GetTopic returns the Topic field value
+func (o *GetDetectedEventRuleResponseDataSituation) GetTopic() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Topic
+}
+
+// GetTopicOk returns a tuple with the Topic field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventRuleResponseDataSituation) GetTopicOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Topic, true
+}
+
+// SetTopic sets field value
+func (o *GetDetectedEventRuleResponseDataSituation) SetTopic(v string) {
+	o.Topic = v
+}
+
+// GetTopicLabel returns the TopicLabel field value
+func (o *GetDetectedEventRuleResponseDataSituation) GetTopicLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TopicLabel
+}
+
+// GetTopicLabelOk returns a tuple with the TopicLabel field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventRuleResponseDataSituation) GetTopicLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TopicLabel, true
+}
+
+// SetTopicLabel sets field value
+func (o *GetDetectedEventRuleResponseDataSituation) SetTopicLabel(v string) {
+	o.TopicLabel = v
+}
+
+// GetTitle returns the Title field value
+func (o *GetDetectedEventRuleResponseDataSituation) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventRuleResponseDataSituation) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *GetDetectedEventRuleResponseDataSituation) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetCommon returns the Common field value
+func (o *GetDetectedEventRuleResponseDataSituation) GetCommon() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Common
+}
+
+// GetCommonOk returns a tuple with the Common field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventRuleResponseDataSituation) GetCommonOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Common, true
+}
+
+// SetCommon sets field value
+func (o *GetDetectedEventRuleResponseDataSituation) SetCommon(v bool) {
+	o.Common = v
+}
+
+// GetReadOnly returns the ReadOnly field value
+func (o *GetDetectedEventRuleResponseDataSituation) GetReadOnly() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ReadOnly
+}
+
+// GetReadOnlyOk returns a tuple with the ReadOnly field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventRuleResponseDataSituation) GetReadOnlyOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ReadOnly, true
+}
+
+// SetReadOnly sets field value
+func (o *GetDetectedEventRuleResponseDataSituation) SetReadOnly(v bool) {
+	o.ReadOnly = v
+}
+
+// GetWhy returns the Why field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDetectedEventRuleResponseDataSituation) GetWhy() string {
+	if o == nil || o.Why.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Why.Get()
+}
+
+// GetWhyOk returns a tuple with the Why field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDetectedEventRuleResponseDataSituation) GetWhyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Why.Get(), o.Why.IsSet()
+}
+
+// HasWhy returns a boolean if a field has been set.
+func (o *GetDetectedEventRuleResponseDataSituation) HasWhy() bool {
+	if o != nil && o.Why.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWhy gets a reference to the given NullableString and assigns it to the Why field.
+func (o *GetDetectedEventRuleResponseDataSituation) SetWhy(v string) {
+	o.Why.Set(&v)
+}
+// SetWhyNil sets the value for Why to be an explicit nil
+func (o *GetDetectedEventRuleResponseDataSituation) SetWhyNil() {
+	o.Why.Set(nil)
+}
+
+// UnsetWhy ensures that no value is present for Why, not even an explicit nil
+func (o *GetDetectedEventRuleResponseDataSituation) UnsetWhy() {
+	o.Why.Unset()
+}
+
+// GetRuleRef returns the RuleRef field value
+func (o *GetDetectedEventRuleResponseDataSituation) GetRuleRef() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.RuleRef
+}
+
+// GetRuleRefOk returns a tuple with the RuleRef field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventRuleResponseDataSituation) GetRuleRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.RuleRef, true
+}
+
+// SetRuleRef sets field value
+func (o *GetDetectedEventRuleResponseDataSituation) SetRuleRef(v string) {
+	o.RuleRef = v
+}
+
+// GetChoices returns the Choices field value
+func (o *GetDetectedEventRuleResponseDataSituation) GetChoices() []GetDetectedEventRuleResponseDataSituationChoices {
+	if o == nil {
+		var ret []GetDetectedEventRuleResponseDataSituationChoices
+		return ret
+	}
+
+	return o.Choices
+}
+
+// GetChoicesOk returns a tuple with the Choices field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventRuleResponseDataSituation) GetChoicesOk() ([]GetDetectedEventRuleResponseDataSituationChoices, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Choices, true
+}
+
+// SetChoices sets field value
+func (o *GetDetectedEventRuleResponseDataSituation) SetChoices(v []GetDetectedEventRuleResponseDataSituationChoices) {
+	o.Choices = v
+}
+
+func (o GetDetectedEventRuleResponseDataSituation) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["key"] = o.Key
+	}
+	if true {
+		toSerialize["topic"] = o.Topic
+	}
+	if true {
+		toSerialize["topicLabel"] = o.TopicLabel
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if true {
+		toSerialize["common"] = o.Common
+	}
+	if true {
+		toSerialize["readOnly"] = o.ReadOnly
+	}
+	if o.Why.IsSet() {
+		toSerialize["why"] = o.Why.Get()
+	}
+	if true {
+		toSerialize["ruleRef"] = o.RuleRef
+	}
+	if true {
+		toSerialize["choices"] = o.Choices
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDetectedEventRuleResponseDataSituation struct {
+	value *GetDetectedEventRuleResponseDataSituation
+	isSet bool
+}
+
+func (v NullableGetDetectedEventRuleResponseDataSituation) Get() *GetDetectedEventRuleResponseDataSituation {
+	return v.value
+}
+
+func (v *NullableGetDetectedEventRuleResponseDataSituation) Set(val *GetDetectedEventRuleResponseDataSituation) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDetectedEventRuleResponseDataSituation) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDetectedEventRuleResponseDataSituation) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDetectedEventRuleResponseDataSituation(val *GetDetectedEventRuleResponseDataSituation) *NullableGetDetectedEventRuleResponseDataSituation {
+	return &NullableGetDetectedEventRuleResponseDataSituation{value: val, isSet: true}
+}
+
+func (v NullableGetDetectedEventRuleResponseDataSituation) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDetectedEventRuleResponseDataSituation) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDetectedEventRuleResponseDataSituationChoices struct for GetDetectedEventRuleResponseDataSituationChoices
+type GetDetectedEventRuleResponseDataSituationChoices struct {
+	Id string `json:"id"`
+	Label string `json:"label"`
+	Description string `json:"description"`
+	Recommended bool `json:"recommended"`
+	Body map[string]interface{} `json:"body"`
+}
+
+// NewGetDetectedEventRuleResponseDataSituationChoices instantiates a new GetDetectedEventRuleResponseDataSituationChoices object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDetectedEventRuleResponseDataSituationChoices(id string, label string, description string, recommended bool, body map[string]interface{}) *GetDetectedEventRuleResponseDataSituationChoices {
+	this := GetDetectedEventRuleResponseDataSituationChoices{}
+	this.Id = id
+	this.Label = label
+	this.Description = description
+	this.Recommended = recommended
+	this.Body = body
+	return &this
+}
+
+// NewGetDetectedEventRuleResponseDataSituationChoicesWithDefaults instantiates a new GetDetectedEventRuleResponseDataSituationChoices object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDetectedEventRuleResponseDataSituationChoicesWithDefaults() *GetDetectedEventRuleResponseDataSituationChoices {
+	this := GetDetectedEventRuleResponseDataSituationChoices{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetDetectedEventRuleResponseDataSituationChoices) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventRuleResponseDataSituationChoices) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetDetectedEventRuleResponseDataSituationChoices) SetId(v string) {
+	o.Id = v
+}
+
+// GetLabel returns the Label field value
+func (o *GetDetectedEventRuleResponseDataSituationChoices) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventRuleResponseDataSituationChoices) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *GetDetectedEventRuleResponseDataSituationChoices) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetDescription returns the Description field value
+func (o *GetDetectedEventRuleResponseDataSituationChoices) GetDescription() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventRuleResponseDataSituationChoices) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Description, true
+}
+
+// SetDescription sets field value
+func (o *GetDetectedEventRuleResponseDataSituationChoices) SetDescription(v string) {
+	o.Description = v
+}
+
+// GetRecommended returns the Recommended field value
+func (o *GetDetectedEventRuleResponseDataSituationChoices) GetRecommended() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Recommended
+}
+
+// GetRecommendedOk returns a tuple with the Recommended field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventRuleResponseDataSituationChoices) GetRecommendedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Recommended, true
+}
+
+// SetRecommended sets field value
+func (o *GetDetectedEventRuleResponseDataSituationChoices) SetRecommended(v bool) {
+	o.Recommended = v
+}
+
+// GetBody returns the Body field value
+func (o *GetDetectedEventRuleResponseDataSituationChoices) GetBody() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Body
+}
+
+// GetBodyOk returns a tuple with the Body field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventRuleResponseDataSituationChoices) GetBodyOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Body, true
+}
+
+// SetBody sets field value
+func (o *GetDetectedEventRuleResponseDataSituationChoices) SetBody(v map[string]interface{}) {
+	o.Body = v
+}
+
+func (o GetDetectedEventRuleResponseDataSituationChoices) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if true {
+		toSerialize["description"] = o.Description
+	}
+	if true {
+		toSerialize["recommended"] = o.Recommended
+	}
+	if true {
+		toSerialize["body"] = o.Body
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDetectedEventRuleResponseDataSituationChoices struct {
+	value *GetDetectedEventRuleResponseDataSituationChoices
+	isSet bool
+}
+
+func (v NullableGetDetectedEventRuleResponseDataSituationChoices) Get() *GetDetectedEventRuleResponseDataSituationChoices {
+	return v.value
+}
+
+func (v *NullableGetDetectedEventRuleResponseDataSituationChoices) Set(val *GetDetectedEventRuleResponseDataSituationChoices) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDetectedEventRuleResponseDataSituationChoices) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDetectedEventRuleResponseDataSituationChoices) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDetectedEventRuleResponseDataSituationChoices(val *GetDetectedEventRuleResponseDataSituationChoices) *NullableGetDetectedEventRuleResponseDataSituationChoices {
+	return &NullableGetDetectedEventRuleResponseDataSituationChoices{value: val, isSet: true}
+}
+
+func (v NullableGetDetectedEventRuleResponseDataSituationChoices) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDetectedEventRuleResponseDataSituationChoices) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDetectedEventStartingPointResponse struct for GetDetectedEventStartingPointResponse
+type GetDetectedEventStartingPointResponse struct {
+	Data GetDetectedEventStartingPointResponseData `json:"data"`
+}
+
+// NewGetDetectedEventStartingPointResponse instantiates a new GetDetectedEventStartingPointResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDetectedEventStartingPointResponse(data GetDetectedEventStartingPointResponseData) *GetDetectedEventStartingPointResponse {
+	this := GetDetectedEventStartingPointResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetDetectedEventStartingPointResponseWithDefaults instantiates a new GetDetectedEventStartingPointResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDetectedEventStartingPointResponseWithDefaults() *GetDetectedEventStartingPointResponse {
+	this := GetDetectedEventStartingPointResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetDetectedEventStartingPointResponse) GetData() GetDetectedEventStartingPointResponseData {
+	if o == nil {
+		var ret GetDetectedEventStartingPointResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventStartingPointResponse) GetDataOk() (*GetDetectedEventStartingPointResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetDetectedEventStartingPointResponse) SetData(v GetDetectedEventStartingPointResponseData) {
+	o.Data = v
+}
+
+func (o GetDetectedEventStartingPointResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDetectedEventStartingPointResponse struct {
+	value *GetDetectedEventStartingPointResponse
+	isSet bool
+}
+
+func (v NullableGetDetectedEventStartingPointResponse) Get() *GetDetectedEventStartingPointResponse {
+	return v.value
+}
+
+func (v *NullableGetDetectedEventStartingPointResponse) Set(val *GetDetectedEventStartingPointResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDetectedEventStartingPointResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDetectedEventStartingPointResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDetectedEventStartingPointResponse(val *GetDetectedEventStartingPointResponse) *NullableGetDetectedEventStartingPointResponse {
+	return &NullableGetDetectedEventStartingPointResponse{value: val, isSet: true}
+}
+
+func (v NullableGetDetectedEventStartingPointResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDetectedEventStartingPointResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDetectedEventStartingPointResponseData struct for GetDetectedEventStartingPointResponseData
+type GetDetectedEventStartingPointResponseData struct {
+	StartingPoint string `json:"startingPoint"`
+}
+
+// NewGetDetectedEventStartingPointResponseData instantiates a new GetDetectedEventStartingPointResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDetectedEventStartingPointResponseData(startingPoint string) *GetDetectedEventStartingPointResponseData {
+	this := GetDetectedEventStartingPointResponseData{}
+	this.StartingPoint = startingPoint
+	return &this
+}
+
+// NewGetDetectedEventStartingPointResponseDataWithDefaults instantiates a new GetDetectedEventStartingPointResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDetectedEventStartingPointResponseDataWithDefaults() *GetDetectedEventStartingPointResponseData {
+	this := GetDetectedEventStartingPointResponseData{}
+	return &this
+}
+
+// GetStartingPoint returns the StartingPoint field value
+func (o *GetDetectedEventStartingPointResponseData) GetStartingPoint() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StartingPoint
+}
+
+// GetStartingPointOk returns a tuple with the StartingPoint field value
+// and a boolean to check if the value has been set.
+func (o *GetDetectedEventStartingPointResponseData) GetStartingPointOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StartingPoint, true
+}
+
+// SetStartingPoint sets field value
+func (o *GetDetectedEventStartingPointResponseData) SetStartingPoint(v string) {
+	o.StartingPoint = v
+}
+
+func (o GetDetectedEventStartingPointResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["startingPoint"] = o.StartingPoint
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDetectedEventStartingPointResponseData struct {
+	value *GetDetectedEventStartingPointResponseData
+	isSet bool
+}
+
+func (v NullableGetDetectedEventStartingPointResponseData) Get() *GetDetectedEventStartingPointResponseData {
+	return v.value
+}
+
+func (v *NullableGetDetectedEventStartingPointResponseData) Set(val *GetDetectedEventStartingPointResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDetectedEventStartingPointResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDetectedEventStartingPointResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDetectedEventStartingPointResponseData(val *GetDetectedEventStartingPointResponseData) *NullableGetDetectedEventStartingPointResponseData {
+	return &NullableGetDetectedEventStartingPointResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetDetectedEventStartingPointResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDetectedEventStartingPointResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // ListDetectedEventEventsItem struct for ListDetectedEventEventsItem
 type ListDetectedEventEventsItem struct {
 	Id string `json:"id"`
@@ -7104,6 +9564,14 @@ type ListDetectedEventEventsItem struct {
 	CanUndo bool `json:"canUndo"`
 	CandidateTitles map[string]interface{} `json:"candidateTitles,omitempty"`
 	Title NullableString `json:"title,omitempty"`
+	// A legacy event_policy_decisions row shown in History (read-only, no actions).
+	Legacy NullableBool `json:"legacy,omitempty"`
+	// Dismiss on an ask (status dismissed).
+	DismissedAt NullableString `json:"dismissedAt,omitempty"`
+	// orders.id the event is about (1460).
+	OrderId NullableString `json:"orderId,omitempty"`
+	// listings.id (the master listing, not the platform row) the event is about: the event page links to it.
+	ListingId NullableString `json:"listingId,omitempty"`
 	CreatedAt string `json:"createdAt"`
 }
 
@@ -7484,6 +9952,174 @@ func (o *ListDetectedEventEventsItem) UnsetTitle() {
 	o.Title.Unset()
 }
 
+// GetLegacy returns the Legacy field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListDetectedEventEventsItem) GetLegacy() bool {
+	if o == nil || o.Legacy.Get() == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Legacy.Get()
+}
+
+// GetLegacyOk returns a tuple with the Legacy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListDetectedEventEventsItem) GetLegacyOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Legacy.Get(), o.Legacy.IsSet()
+}
+
+// HasLegacy returns a boolean if a field has been set.
+func (o *ListDetectedEventEventsItem) HasLegacy() bool {
+	if o != nil && o.Legacy.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLegacy gets a reference to the given NullableBool and assigns it to the Legacy field.
+func (o *ListDetectedEventEventsItem) SetLegacy(v bool) {
+	o.Legacy.Set(&v)
+}
+// SetLegacyNil sets the value for Legacy to be an explicit nil
+func (o *ListDetectedEventEventsItem) SetLegacyNil() {
+	o.Legacy.Set(nil)
+}
+
+// UnsetLegacy ensures that no value is present for Legacy, not even an explicit nil
+func (o *ListDetectedEventEventsItem) UnsetLegacy() {
+	o.Legacy.Unset()
+}
+
+// GetDismissedAt returns the DismissedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListDetectedEventEventsItem) GetDismissedAt() string {
+	if o == nil || o.DismissedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DismissedAt.Get()
+}
+
+// GetDismissedAtOk returns a tuple with the DismissedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListDetectedEventEventsItem) GetDismissedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DismissedAt.Get(), o.DismissedAt.IsSet()
+}
+
+// HasDismissedAt returns a boolean if a field has been set.
+func (o *ListDetectedEventEventsItem) HasDismissedAt() bool {
+	if o != nil && o.DismissedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDismissedAt gets a reference to the given NullableString and assigns it to the DismissedAt field.
+func (o *ListDetectedEventEventsItem) SetDismissedAt(v string) {
+	o.DismissedAt.Set(&v)
+}
+// SetDismissedAtNil sets the value for DismissedAt to be an explicit nil
+func (o *ListDetectedEventEventsItem) SetDismissedAtNil() {
+	o.DismissedAt.Set(nil)
+}
+
+// UnsetDismissedAt ensures that no value is present for DismissedAt, not even an explicit nil
+func (o *ListDetectedEventEventsItem) UnsetDismissedAt() {
+	o.DismissedAt.Unset()
+}
+
+// GetOrderId returns the OrderId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListDetectedEventEventsItem) GetOrderId() string {
+	if o == nil || o.OrderId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OrderId.Get()
+}
+
+// GetOrderIdOk returns a tuple with the OrderId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListDetectedEventEventsItem) GetOrderIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OrderId.Get(), o.OrderId.IsSet()
+}
+
+// HasOrderId returns a boolean if a field has been set.
+func (o *ListDetectedEventEventsItem) HasOrderId() bool {
+	if o != nil && o.OrderId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOrderId gets a reference to the given NullableString and assigns it to the OrderId field.
+func (o *ListDetectedEventEventsItem) SetOrderId(v string) {
+	o.OrderId.Set(&v)
+}
+// SetOrderIdNil sets the value for OrderId to be an explicit nil
+func (o *ListDetectedEventEventsItem) SetOrderIdNil() {
+	o.OrderId.Set(nil)
+}
+
+// UnsetOrderId ensures that no value is present for OrderId, not even an explicit nil
+func (o *ListDetectedEventEventsItem) UnsetOrderId() {
+	o.OrderId.Unset()
+}
+
+// GetListingId returns the ListingId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListDetectedEventEventsItem) GetListingId() string {
+	if o == nil || o.ListingId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ListingId.Get()
+}
+
+// GetListingIdOk returns a tuple with the ListingId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListDetectedEventEventsItem) GetListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ListingId.Get(), o.ListingId.IsSet()
+}
+
+// HasListingId returns a boolean if a field has been set.
+func (o *ListDetectedEventEventsItem) HasListingId() bool {
+	if o != nil && o.ListingId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetListingId gets a reference to the given NullableString and assigns it to the ListingId field.
+func (o *ListDetectedEventEventsItem) SetListingId(v string) {
+	o.ListingId.Set(&v)
+}
+// SetListingIdNil sets the value for ListingId to be an explicit nil
+func (o *ListDetectedEventEventsItem) SetListingIdNil() {
+	o.ListingId.Set(nil)
+}
+
+// UnsetListingId ensures that no value is present for ListingId, not even an explicit nil
+func (o *ListDetectedEventEventsItem) UnsetListingId() {
+	o.ListingId.Unset()
+}
+
 // GetCreatedAt returns the CreatedAt field value
 func (o *ListDetectedEventEventsItem) GetCreatedAt() string {
 	if o == nil {
@@ -7545,6 +10181,18 @@ func (o ListDetectedEventEventsItem) MarshalJSON() ([]byte, error) {
 	}
 	if o.Title.IsSet() {
 		toSerialize["title"] = o.Title.Get()
+	}
+	if o.Legacy.IsSet() {
+		toSerialize["legacy"] = o.Legacy.Get()
+	}
+	if o.DismissedAt.IsSet() {
+		toSerialize["dismissedAt"] = o.DismissedAt.Get()
+	}
+	if o.OrderId.IsSet() {
+		toSerialize["orderId"] = o.OrderId.Get()
+	}
+	if o.ListingId.IsSet() {
+		toSerialize["listingId"] = o.ListingId.Get()
 	}
 	if true {
 		toSerialize["createdAt"] = o.CreatedAt
@@ -9008,1189 +11656,6 @@ func (v NullableListDetectedEventEventsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListDetectedEventEventsResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListDetectedEventRulesItem struct for ListDetectedEventRulesItem
-type ListDetectedEventRulesItem struct {
-	Id string `json:"id"`
-	Name string `json:"name"`
-	Enabled bool `json:"enabled"`
-	Order float32 `json:"order"`
-	Filter CreateDetectedEventRuleReorderResponseDataFilter `json:"filter"`
-	Then []ListDetectedEventRulesItemThenItem `json:"then"`
-	Else []ListDetectedEventRulesItemElseItem `json:"else,omitempty"`
-	Continue NullableBool `json:"continue,omitempty"`
-	// Guard 1 grant: destructive actions may run on a similarity match / fuzzy correlation / bare email.
-	AllowWeakEvidence NullableBool `json:"allowWeakEvidence,omitempty"`
-	Loosen NullableBackfillStaleCatchUp `json:"loosen,omitempty"`
-	Target NullableListDetectedEventRulesItemTarget `json:"target,omitempty"`
-	CandidatePool NullableCreateDetectedEventRuleReorderResponseDataCandidatePool `json:"candidatePool,omitempty"`
-	Source NullableString `json:"source,omitempty"`
-	// Default rules: the default this rule restores on \"reset\".
-	DefaultKey NullableString `json:"defaultKey,omitempty"`
-	// Client-owned passthrough (the grid's `meta.grid` split state); stored with the rule, ignored by the resolver.
-	Meta map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListDetectedEventRulesItem instantiates a new ListDetectedEventRulesItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListDetectedEventRulesItem(id string, name string, enabled bool, order float32, filter CreateDetectedEventRuleReorderResponseDataFilter, then []ListDetectedEventRulesItemThenItem) *ListDetectedEventRulesItem {
-	this := ListDetectedEventRulesItem{}
-	this.Id = id
-	this.Name = name
-	this.Enabled = enabled
-	this.Order = order
-	this.Filter = filter
-	this.Then = then
-	return &this
-}
-
-// NewListDetectedEventRulesItemWithDefaults instantiates a new ListDetectedEventRulesItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListDetectedEventRulesItemWithDefaults() *ListDetectedEventRulesItem {
-	this := ListDetectedEventRulesItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListDetectedEventRulesItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListDetectedEventRulesItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListDetectedEventRulesItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetName returns the Name field value
-func (o *ListDetectedEventRulesItem) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *ListDetectedEventRulesItem) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *ListDetectedEventRulesItem) SetName(v string) {
-	o.Name = v
-}
-
-// GetEnabled returns the Enabled field value
-func (o *ListDetectedEventRulesItem) GetEnabled() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Enabled
-}
-
-// GetEnabledOk returns a tuple with the Enabled field value
-// and a boolean to check if the value has been set.
-func (o *ListDetectedEventRulesItem) GetEnabledOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Enabled, true
-}
-
-// SetEnabled sets field value
-func (o *ListDetectedEventRulesItem) SetEnabled(v bool) {
-	o.Enabled = v
-}
-
-// GetOrder returns the Order field value
-func (o *ListDetectedEventRulesItem) GetOrder() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Order
-}
-
-// GetOrderOk returns a tuple with the Order field value
-// and a boolean to check if the value has been set.
-func (o *ListDetectedEventRulesItem) GetOrderOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Order, true
-}
-
-// SetOrder sets field value
-func (o *ListDetectedEventRulesItem) SetOrder(v float32) {
-	o.Order = v
-}
-
-// GetFilter returns the Filter field value
-func (o *ListDetectedEventRulesItem) GetFilter() CreateDetectedEventRuleReorderResponseDataFilter {
-	if o == nil {
-		var ret CreateDetectedEventRuleReorderResponseDataFilter
-		return ret
-	}
-
-	return o.Filter
-}
-
-// GetFilterOk returns a tuple with the Filter field value
-// and a boolean to check if the value has been set.
-func (o *ListDetectedEventRulesItem) GetFilterOk() (*CreateDetectedEventRuleReorderResponseDataFilter, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Filter, true
-}
-
-// SetFilter sets field value
-func (o *ListDetectedEventRulesItem) SetFilter(v CreateDetectedEventRuleReorderResponseDataFilter) {
-	o.Filter = v
-}
-
-// GetThen returns the Then field value
-func (o *ListDetectedEventRulesItem) GetThen() []ListDetectedEventRulesItemThenItem {
-	if o == nil {
-		var ret []ListDetectedEventRulesItemThenItem
-		return ret
-	}
-
-	return o.Then
-}
-
-// GetThenOk returns a tuple with the Then field value
-// and a boolean to check if the value has been set.
-func (o *ListDetectedEventRulesItem) GetThenOk() ([]ListDetectedEventRulesItemThenItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Then, true
-}
-
-// SetThen sets field value
-func (o *ListDetectedEventRulesItem) SetThen(v []ListDetectedEventRulesItemThenItem) {
-	o.Then = v
-}
-
-// GetElse returns the Else field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDetectedEventRulesItem) GetElse() []ListDetectedEventRulesItemElseItem {
-	if o == nil  {
-		var ret []ListDetectedEventRulesItemElseItem
-		return ret
-	}
-	return o.Else
-}
-
-// GetElseOk returns a tuple with the Else field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDetectedEventRulesItem) GetElseOk() ([]ListDetectedEventRulesItemElseItem, bool) {
-	if o == nil || o.Else == nil {
-		return nil, false
-	}
-	return o.Else, true
-}
-
-// HasElse returns a boolean if a field has been set.
-func (o *ListDetectedEventRulesItem) HasElse() bool {
-	if o != nil && o.Else != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetElse gets a reference to the given []ListDetectedEventRulesItemElseItem and assigns it to the Else field.
-func (o *ListDetectedEventRulesItem) SetElse(v []ListDetectedEventRulesItemElseItem) {
-	o.Else = v
-}
-
-// GetContinue returns the Continue field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDetectedEventRulesItem) GetContinue() bool {
-	if o == nil || o.Continue.Get() == nil {
-		var ret bool
-		return ret
-	}
-	return *o.Continue.Get()
-}
-
-// GetContinueOk returns a tuple with the Continue field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDetectedEventRulesItem) GetContinueOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Continue.Get(), o.Continue.IsSet()
-}
-
-// HasContinue returns a boolean if a field has been set.
-func (o *ListDetectedEventRulesItem) HasContinue() bool {
-	if o != nil && o.Continue.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetContinue gets a reference to the given NullableBool and assigns it to the Continue field.
-func (o *ListDetectedEventRulesItem) SetContinue(v bool) {
-	o.Continue.Set(&v)
-}
-// SetContinueNil sets the value for Continue to be an explicit nil
-func (o *ListDetectedEventRulesItem) SetContinueNil() {
-	o.Continue.Set(nil)
-}
-
-// UnsetContinue ensures that no value is present for Continue, not even an explicit nil
-func (o *ListDetectedEventRulesItem) UnsetContinue() {
-	o.Continue.Unset()
-}
-
-// GetAllowWeakEvidence returns the AllowWeakEvidence field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDetectedEventRulesItem) GetAllowWeakEvidence() bool {
-	if o == nil || o.AllowWeakEvidence.Get() == nil {
-		var ret bool
-		return ret
-	}
-	return *o.AllowWeakEvidence.Get()
-}
-
-// GetAllowWeakEvidenceOk returns a tuple with the AllowWeakEvidence field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDetectedEventRulesItem) GetAllowWeakEvidenceOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AllowWeakEvidence.Get(), o.AllowWeakEvidence.IsSet()
-}
-
-// HasAllowWeakEvidence returns a boolean if a field has been set.
-func (o *ListDetectedEventRulesItem) HasAllowWeakEvidence() bool {
-	if o != nil && o.AllowWeakEvidence.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAllowWeakEvidence gets a reference to the given NullableBool and assigns it to the AllowWeakEvidence field.
-func (o *ListDetectedEventRulesItem) SetAllowWeakEvidence(v bool) {
-	o.AllowWeakEvidence.Set(&v)
-}
-// SetAllowWeakEvidenceNil sets the value for AllowWeakEvidence to be an explicit nil
-func (o *ListDetectedEventRulesItem) SetAllowWeakEvidenceNil() {
-	o.AllowWeakEvidence.Set(nil)
-}
-
-// UnsetAllowWeakEvidence ensures that no value is present for AllowWeakEvidence, not even an explicit nil
-func (o *ListDetectedEventRulesItem) UnsetAllowWeakEvidence() {
-	o.AllowWeakEvidence.Unset()
-}
-
-// GetLoosen returns the Loosen field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDetectedEventRulesItem) GetLoosen() BackfillStaleCatchUp {
-	if o == nil || o.Loosen.Get() == nil {
-		var ret BackfillStaleCatchUp
-		return ret
-	}
-	return *o.Loosen.Get()
-}
-
-// GetLoosenOk returns a tuple with the Loosen field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDetectedEventRulesItem) GetLoosenOk() (*BackfillStaleCatchUp, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Loosen.Get(), o.Loosen.IsSet()
-}
-
-// HasLoosen returns a boolean if a field has been set.
-func (o *ListDetectedEventRulesItem) HasLoosen() bool {
-	if o != nil && o.Loosen.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLoosen gets a reference to the given NullableBackfillStaleCatchUp and assigns it to the Loosen field.
-func (o *ListDetectedEventRulesItem) SetLoosen(v BackfillStaleCatchUp) {
-	o.Loosen.Set(&v)
-}
-// SetLoosenNil sets the value for Loosen to be an explicit nil
-func (o *ListDetectedEventRulesItem) SetLoosenNil() {
-	o.Loosen.Set(nil)
-}
-
-// UnsetLoosen ensures that no value is present for Loosen, not even an explicit nil
-func (o *ListDetectedEventRulesItem) UnsetLoosen() {
-	o.Loosen.Unset()
-}
-
-// GetTarget returns the Target field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDetectedEventRulesItem) GetTarget() ListDetectedEventRulesItemTarget {
-	if o == nil || o.Target.Get() == nil {
-		var ret ListDetectedEventRulesItemTarget
-		return ret
-	}
-	return *o.Target.Get()
-}
-
-// GetTargetOk returns a tuple with the Target field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDetectedEventRulesItem) GetTargetOk() (*ListDetectedEventRulesItemTarget, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Target.Get(), o.Target.IsSet()
-}
-
-// HasTarget returns a boolean if a field has been set.
-func (o *ListDetectedEventRulesItem) HasTarget() bool {
-	if o != nil && o.Target.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTarget gets a reference to the given NullableListDetectedEventRulesItemTarget and assigns it to the Target field.
-func (o *ListDetectedEventRulesItem) SetTarget(v ListDetectedEventRulesItemTarget) {
-	o.Target.Set(&v)
-}
-// SetTargetNil sets the value for Target to be an explicit nil
-func (o *ListDetectedEventRulesItem) SetTargetNil() {
-	o.Target.Set(nil)
-}
-
-// UnsetTarget ensures that no value is present for Target, not even an explicit nil
-func (o *ListDetectedEventRulesItem) UnsetTarget() {
-	o.Target.Unset()
-}
-
-// GetCandidatePool returns the CandidatePool field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDetectedEventRulesItem) GetCandidatePool() CreateDetectedEventRuleReorderResponseDataCandidatePool {
-	if o == nil || o.CandidatePool.Get() == nil {
-		var ret CreateDetectedEventRuleReorderResponseDataCandidatePool
-		return ret
-	}
-	return *o.CandidatePool.Get()
-}
-
-// GetCandidatePoolOk returns a tuple with the CandidatePool field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDetectedEventRulesItem) GetCandidatePoolOk() (*CreateDetectedEventRuleReorderResponseDataCandidatePool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.CandidatePool.Get(), o.CandidatePool.IsSet()
-}
-
-// HasCandidatePool returns a boolean if a field has been set.
-func (o *ListDetectedEventRulesItem) HasCandidatePool() bool {
-	if o != nil && o.CandidatePool.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCandidatePool gets a reference to the given NullableCreateDetectedEventRuleReorderResponseDataCandidatePool and assigns it to the CandidatePool field.
-func (o *ListDetectedEventRulesItem) SetCandidatePool(v CreateDetectedEventRuleReorderResponseDataCandidatePool) {
-	o.CandidatePool.Set(&v)
-}
-// SetCandidatePoolNil sets the value for CandidatePool to be an explicit nil
-func (o *ListDetectedEventRulesItem) SetCandidatePoolNil() {
-	o.CandidatePool.Set(nil)
-}
-
-// UnsetCandidatePool ensures that no value is present for CandidatePool, not even an explicit nil
-func (o *ListDetectedEventRulesItem) UnsetCandidatePool() {
-	o.CandidatePool.Unset()
-}
-
-// GetSource returns the Source field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDetectedEventRulesItem) GetSource() string {
-	if o == nil || o.Source.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Source.Get()
-}
-
-// GetSourceOk returns a tuple with the Source field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDetectedEventRulesItem) GetSourceOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Source.Get(), o.Source.IsSet()
-}
-
-// HasSource returns a boolean if a field has been set.
-func (o *ListDetectedEventRulesItem) HasSource() bool {
-	if o != nil && o.Source.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSource gets a reference to the given NullableString and assigns it to the Source field.
-func (o *ListDetectedEventRulesItem) SetSource(v string) {
-	o.Source.Set(&v)
-}
-// SetSourceNil sets the value for Source to be an explicit nil
-func (o *ListDetectedEventRulesItem) SetSourceNil() {
-	o.Source.Set(nil)
-}
-
-// UnsetSource ensures that no value is present for Source, not even an explicit nil
-func (o *ListDetectedEventRulesItem) UnsetSource() {
-	o.Source.Unset()
-}
-
-// GetDefaultKey returns the DefaultKey field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDetectedEventRulesItem) GetDefaultKey() string {
-	if o == nil || o.DefaultKey.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.DefaultKey.Get()
-}
-
-// GetDefaultKeyOk returns a tuple with the DefaultKey field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDetectedEventRulesItem) GetDefaultKeyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DefaultKey.Get(), o.DefaultKey.IsSet()
-}
-
-// HasDefaultKey returns a boolean if a field has been set.
-func (o *ListDetectedEventRulesItem) HasDefaultKey() bool {
-	if o != nil && o.DefaultKey.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDefaultKey gets a reference to the given NullableString and assigns it to the DefaultKey field.
-func (o *ListDetectedEventRulesItem) SetDefaultKey(v string) {
-	o.DefaultKey.Set(&v)
-}
-// SetDefaultKeyNil sets the value for DefaultKey to be an explicit nil
-func (o *ListDetectedEventRulesItem) SetDefaultKeyNil() {
-	o.DefaultKey.Set(nil)
-}
-
-// UnsetDefaultKey ensures that no value is present for DefaultKey, not even an explicit nil
-func (o *ListDetectedEventRulesItem) UnsetDefaultKey() {
-	o.DefaultKey.Unset()
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDetectedEventRulesItem) GetMeta() map[string]interface{} {
-	if o == nil  {
-		var ret map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDetectedEventRulesItem) GetMetaOk() (map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListDetectedEventRulesItem) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]interface{} and assigns it to the Meta field.
-func (o *ListDetectedEventRulesItem) SetMeta(v map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListDetectedEventRulesItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["name"] = o.Name
-	}
-	if true {
-		toSerialize["enabled"] = o.Enabled
-	}
-	if true {
-		toSerialize["order"] = o.Order
-	}
-	if true {
-		toSerialize["filter"] = o.Filter
-	}
-	if true {
-		toSerialize["then"] = o.Then
-	}
-	if o.Else != nil {
-		toSerialize["else"] = o.Else
-	}
-	if o.Continue.IsSet() {
-		toSerialize["continue"] = o.Continue.Get()
-	}
-	if o.AllowWeakEvidence.IsSet() {
-		toSerialize["allowWeakEvidence"] = o.AllowWeakEvidence.Get()
-	}
-	if o.Loosen.IsSet() {
-		toSerialize["loosen"] = o.Loosen.Get()
-	}
-	if o.Target.IsSet() {
-		toSerialize["target"] = o.Target.Get()
-	}
-	if o.CandidatePool.IsSet() {
-		toSerialize["candidatePool"] = o.CandidatePool.Get()
-	}
-	if o.Source.IsSet() {
-		toSerialize["source"] = o.Source.Get()
-	}
-	if o.DefaultKey.IsSet() {
-		toSerialize["defaultKey"] = o.DefaultKey.Get()
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListDetectedEventRulesItem struct {
-	value *ListDetectedEventRulesItem
-	isSet bool
-}
-
-func (v NullableListDetectedEventRulesItem) Get() *ListDetectedEventRulesItem {
-	return v.value
-}
-
-func (v *NullableListDetectedEventRulesItem) Set(val *ListDetectedEventRulesItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListDetectedEventRulesItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListDetectedEventRulesItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListDetectedEventRulesItem(val *ListDetectedEventRulesItem) *NullableListDetectedEventRulesItem {
-	return &NullableListDetectedEventRulesItem{value: val, isSet: true}
-}
-
-func (v NullableListDetectedEventRulesItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListDetectedEventRulesItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListDetectedEventRulesItemElseItem struct for ListDetectedEventRulesItemElseItem
-type ListDetectedEventRulesItemElseItem struct {
-	Type string `json:"type"`
-	Params interface{} `json:"params,omitempty"`
-}
-
-// NewListDetectedEventRulesItemElseItem instantiates a new ListDetectedEventRulesItemElseItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListDetectedEventRulesItemElseItem(type_ string) *ListDetectedEventRulesItemElseItem {
-	this := ListDetectedEventRulesItemElseItem{}
-	this.Type = type_
-	return &this
-}
-
-// NewListDetectedEventRulesItemElseItemWithDefaults instantiates a new ListDetectedEventRulesItemElseItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListDetectedEventRulesItemElseItemWithDefaults() *ListDetectedEventRulesItemElseItem {
-	this := ListDetectedEventRulesItemElseItem{}
-	return &this
-}
-
-// GetType returns the Type field value
-func (o *ListDetectedEventRulesItemElseItem) GetType() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Type
-}
-
-// GetTypeOk returns a tuple with the Type field value
-// and a boolean to check if the value has been set.
-func (o *ListDetectedEventRulesItemElseItem) GetTypeOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Type, true
-}
-
-// SetType sets field value
-func (o *ListDetectedEventRulesItemElseItem) SetType(v string) {
-	o.Type = v
-}
-
-// GetParams returns the Params field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDetectedEventRulesItemElseItem) GetParams() interface{} {
-	if o == nil  {
-		var ret interface{}
-		return ret
-	}
-	return o.Params
-}
-
-// GetParamsOk returns a tuple with the Params field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDetectedEventRulesItemElseItem) GetParamsOk() (*interface{}, bool) {
-	if o == nil || o.Params == nil {
-		return nil, false
-	}
-	return &o.Params, true
-}
-
-// HasParams returns a boolean if a field has been set.
-func (o *ListDetectedEventRulesItemElseItem) HasParams() bool {
-	if o != nil && o.Params != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetParams gets a reference to the given interface{} and assigns it to the Params field.
-func (o *ListDetectedEventRulesItemElseItem) SetParams(v interface{}) {
-	o.Params = v
-}
-
-func (o ListDetectedEventRulesItemElseItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["type"] = o.Type
-	}
-	if o.Params != nil {
-		toSerialize["params"] = o.Params
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListDetectedEventRulesItemElseItem struct {
-	value *ListDetectedEventRulesItemElseItem
-	isSet bool
-}
-
-func (v NullableListDetectedEventRulesItemElseItem) Get() *ListDetectedEventRulesItemElseItem {
-	return v.value
-}
-
-func (v *NullableListDetectedEventRulesItemElseItem) Set(val *ListDetectedEventRulesItemElseItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListDetectedEventRulesItemElseItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListDetectedEventRulesItemElseItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListDetectedEventRulesItemElseItem(val *ListDetectedEventRulesItemElseItem) *NullableListDetectedEventRulesItemElseItem {
-	return &NullableListDetectedEventRulesItemElseItem{value: val, isSet: true}
-}
-
-func (v NullableListDetectedEventRulesItemElseItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListDetectedEventRulesItemElseItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListDetectedEventRulesItemTarget struct for ListDetectedEventRulesItemTarget
-type ListDetectedEventRulesItemTarget struct {
-	Pick string `json:"pick"`
-	Margin *float32 `json:"margin,omitempty"`
-}
-
-// NewListDetectedEventRulesItemTarget instantiates a new ListDetectedEventRulesItemTarget object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListDetectedEventRulesItemTarget(pick string) *ListDetectedEventRulesItemTarget {
-	this := ListDetectedEventRulesItemTarget{}
-	this.Pick = pick
-	return &this
-}
-
-// NewListDetectedEventRulesItemTargetWithDefaults instantiates a new ListDetectedEventRulesItemTarget object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListDetectedEventRulesItemTargetWithDefaults() *ListDetectedEventRulesItemTarget {
-	this := ListDetectedEventRulesItemTarget{}
-	return &this
-}
-
-// GetPick returns the Pick field value
-func (o *ListDetectedEventRulesItemTarget) GetPick() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Pick
-}
-
-// GetPickOk returns a tuple with the Pick field value
-// and a boolean to check if the value has been set.
-func (o *ListDetectedEventRulesItemTarget) GetPickOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Pick, true
-}
-
-// SetPick sets field value
-func (o *ListDetectedEventRulesItemTarget) SetPick(v string) {
-	o.Pick = v
-}
-
-// GetMargin returns the Margin field value if set, zero value otherwise.
-func (o *ListDetectedEventRulesItemTarget) GetMargin() float32 {
-	if o == nil || o.Margin == nil {
-		var ret float32
-		return ret
-	}
-	return *o.Margin
-}
-
-// GetMarginOk returns a tuple with the Margin field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListDetectedEventRulesItemTarget) GetMarginOk() (*float32, bool) {
-	if o == nil || o.Margin == nil {
-		return nil, false
-	}
-	return o.Margin, true
-}
-
-// HasMargin returns a boolean if a field has been set.
-func (o *ListDetectedEventRulesItemTarget) HasMargin() bool {
-	if o != nil && o.Margin != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMargin gets a reference to the given float32 and assigns it to the Margin field.
-func (o *ListDetectedEventRulesItemTarget) SetMargin(v float32) {
-	o.Margin = &v
-}
-
-func (o ListDetectedEventRulesItemTarget) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["pick"] = o.Pick
-	}
-	if o.Margin != nil {
-		toSerialize["margin"] = o.Margin
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListDetectedEventRulesItemTarget struct {
-	value *ListDetectedEventRulesItemTarget
-	isSet bool
-}
-
-func (v NullableListDetectedEventRulesItemTarget) Get() *ListDetectedEventRulesItemTarget {
-	return v.value
-}
-
-func (v *NullableListDetectedEventRulesItemTarget) Set(val *ListDetectedEventRulesItemTarget) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListDetectedEventRulesItemTarget) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListDetectedEventRulesItemTarget) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListDetectedEventRulesItemTarget(val *ListDetectedEventRulesItemTarget) *NullableListDetectedEventRulesItemTarget {
-	return &NullableListDetectedEventRulesItemTarget{value: val, isSet: true}
-}
-
-func (v NullableListDetectedEventRulesItemTarget) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListDetectedEventRulesItemTarget) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListDetectedEventRulesItemThenItem struct for ListDetectedEventRulesItemThenItem
-type ListDetectedEventRulesItemThenItem struct {
-	Type string `json:"type"`
-	Params interface{} `json:"params,omitempty"`
-}
-
-// NewListDetectedEventRulesItemThenItem instantiates a new ListDetectedEventRulesItemThenItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListDetectedEventRulesItemThenItem(type_ string) *ListDetectedEventRulesItemThenItem {
-	this := ListDetectedEventRulesItemThenItem{}
-	this.Type = type_
-	return &this
-}
-
-// NewListDetectedEventRulesItemThenItemWithDefaults instantiates a new ListDetectedEventRulesItemThenItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListDetectedEventRulesItemThenItemWithDefaults() *ListDetectedEventRulesItemThenItem {
-	this := ListDetectedEventRulesItemThenItem{}
-	return &this
-}
-
-// GetType returns the Type field value
-func (o *ListDetectedEventRulesItemThenItem) GetType() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Type
-}
-
-// GetTypeOk returns a tuple with the Type field value
-// and a boolean to check if the value has been set.
-func (o *ListDetectedEventRulesItemThenItem) GetTypeOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Type, true
-}
-
-// SetType sets field value
-func (o *ListDetectedEventRulesItemThenItem) SetType(v string) {
-	o.Type = v
-}
-
-// GetParams returns the Params field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDetectedEventRulesItemThenItem) GetParams() interface{} {
-	if o == nil  {
-		var ret interface{}
-		return ret
-	}
-	return o.Params
-}
-
-// GetParamsOk returns a tuple with the Params field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDetectedEventRulesItemThenItem) GetParamsOk() (*interface{}, bool) {
-	if o == nil || o.Params == nil {
-		return nil, false
-	}
-	return &o.Params, true
-}
-
-// HasParams returns a boolean if a field has been set.
-func (o *ListDetectedEventRulesItemThenItem) HasParams() bool {
-	if o != nil && o.Params != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetParams gets a reference to the given interface{} and assigns it to the Params field.
-func (o *ListDetectedEventRulesItemThenItem) SetParams(v interface{}) {
-	o.Params = v
-}
-
-func (o ListDetectedEventRulesItemThenItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["type"] = o.Type
-	}
-	if o.Params != nil {
-		toSerialize["params"] = o.Params
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListDetectedEventRulesItemThenItem struct {
-	value *ListDetectedEventRulesItemThenItem
-	isSet bool
-}
-
-func (v NullableListDetectedEventRulesItemThenItem) Get() *ListDetectedEventRulesItemThenItem {
-	return v.value
-}
-
-func (v *NullableListDetectedEventRulesItemThenItem) Set(val *ListDetectedEventRulesItemThenItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListDetectedEventRulesItemThenItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListDetectedEventRulesItemThenItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListDetectedEventRulesItemThenItem(val *ListDetectedEventRulesItemThenItem) *NullableListDetectedEventRulesItemThenItem {
-	return &NullableListDetectedEventRulesItemThenItem{value: val, isSet: true}
-}
-
-func (v NullableListDetectedEventRulesItemThenItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListDetectedEventRulesItemThenItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListDetectedEventRulesResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListDetectedEventRulesResponse struct {
-	// The rows.
-	Data []ListDetectedEventRulesItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListDetectedEventRulesResponse instantiates a new ListDetectedEventRulesResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListDetectedEventRulesResponse(data []ListDetectedEventRulesItem) *ListDetectedEventRulesResponse {
-	this := ListDetectedEventRulesResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListDetectedEventRulesResponseWithDefaults instantiates a new ListDetectedEventRulesResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListDetectedEventRulesResponseWithDefaults() *ListDetectedEventRulesResponse {
-	this := ListDetectedEventRulesResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListDetectedEventRulesResponse) GetData() []ListDetectedEventRulesItem {
-	if o == nil {
-		var ret []ListDetectedEventRulesItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListDetectedEventRulesResponse) GetDataOk() ([]ListDetectedEventRulesItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListDetectedEventRulesResponse) SetData(v []ListDetectedEventRulesItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListDetectedEventRulesResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListDetectedEventRulesResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListDetectedEventRulesResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListDetectedEventRulesResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListDetectedEventRulesResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListDetectedEventRulesResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListDetectedEventRulesResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListDetectedEventRulesResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListDetectedEventRulesResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListDetectedEventRulesResponse struct {
-	value *ListDetectedEventRulesResponse
-	isSet bool
-}
-
-func (v NullableListDetectedEventRulesResponse) Get() *ListDetectedEventRulesResponse {
-	return v.value
-}
-
-func (v *NullableListDetectedEventRulesResponse) Set(val *ListDetectedEventRulesResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListDetectedEventRulesResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListDetectedEventRulesResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListDetectedEventRulesResponse(val *ListDetectedEventRulesResponse) *NullableListDetectedEventRulesResponse {
-	return &NullableListDetectedEventRulesResponse{value: val, isSet: true}
-}
-
-func (v NullableListDetectedEventRulesResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListDetectedEventRulesResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

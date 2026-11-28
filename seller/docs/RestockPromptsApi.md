@@ -6,9 +6,9 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateRestockPromptDismiss**](RestockPromptsApi.md#CreateRestockPromptDismiss) | **Post** /v1/restock-prompts/{id}/dismiss | Dismiss a pending restock prompt.
 [**CreateRestockPromptRepublish**](RestockPromptsApi.md#CreateRestockPromptRepublish) | **Post** /v1/restock-prompts/{id}/republish | Republish a restock prompt to platforms.
-[**GetRestockPromptSetting**](RestockPromptsApi.md#GetRestockPromptSetting) | **Get** /v1/restock-prompts/settings | Whether restocked items are republished automatically.
+[**GetRestockPromptSetting**](RestockPromptsApi.md#GetRestockPromptSetting) | **Get** /v1/restock-prompts/settings | Deprecated: whether every platform account of the store republishes restocked items automatically.
 [**ListRestockPrompts**](RestockPromptsApi.md#ListRestockPrompts) | **Get** /v1/restock-prompts | List pending restock prompts.
-[**UpdateRestockPromptSetting**](RestockPromptsApi.md#UpdateRestockPromptSetting) | **Put** /v1/restock-prompts/settings | Turn automatic republish of restocked items on or off.
+[**UpdateRestockPromptSetting**](RestockPromptsApi.md#UpdateRestockPromptSetting) | **Put** /v1/restock-prompts/settings | Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
 
 
 
@@ -81,7 +81,7 @@ Name | Type | Description  | Notes
 
 ## CreateRestockPromptRepublish
 
-> CreateRestockPromptRepublishResponse CreateRestockPromptRepublish(ctx, id).Execute()
+> CreateRestockPromptRepublishResponse CreateRestockPromptRepublish(ctx, id).CreateRestockPromptRepublishRequest(createRestockPromptRepublishRequest).Execute()
 
 Republish a restock prompt to platforms.
 
@@ -99,10 +99,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createRestockPromptRepublishRequest := *openapiclient.NewCreateRestockPromptRepublishRequest([]string{"Platforms_example"}) // CreateRestockPromptRepublishRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.RestockPromptsApi.CreateRestockPromptRepublish(context.Background(), id).Execute()
+    resp, r, err := apiClient.RestockPromptsApi.CreateRestockPromptRepublish(context.Background(), id).CreateRestockPromptRepublishRequest(createRestockPromptRepublishRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `RestockPromptsApi.CreateRestockPromptRepublish``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -128,6 +129,7 @@ Other parameters are passed through a pointer to a apiCreateRestockPromptRepubli
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createRestockPromptRepublishRequest** | **CreateRestockPromptRepublishRequest** |  | 
 
 ### Return type
 
@@ -139,7 +141,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -150,7 +152,7 @@ Name | Type | Description  | Notes
 
 > GetRestockPromptSettingResponse GetRestockPromptSetting(ctx).Execute()
 
-Whether restocked items are republished automatically.
+Deprecated: whether every platform account of the store republishes restocked items automatically.
 
 
 
@@ -268,7 +270,7 @@ Other parameters are passed through a pointer to a apiListRestockPromptsRequest 
 
 > GetRestockPromptSettingResponse UpdateRestockPromptSetting(ctx).GetRestockPromptSettingResponse(getRestockPromptSettingResponse).Execute()
 
-Turn automatic republish of restocked items on or off.
+Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
 
 ### Example
 

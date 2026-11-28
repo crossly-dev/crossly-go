@@ -4,6 +4,7 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**CreateDeveloperApp**](DeveloperAppsApi.md#CreateDeveloperApp) | **Post** /v1/developer/apps | Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
 [**CreateDeveloperAppCertificationSubmit**](DeveloperAppsApi.md#CreateDeveloperAppCertificationSubmit) | **Post** /v1/developer/apps/{appId}/certification/submit | Send the application to Crossly review. Needs a passing conformance run on this client version and report-menu evidence.
 [**CreateDeveloperAppCertificationWithdraw**](DeveloperAppsApi.md#CreateDeveloperAppCertificationWithdraw) | **Post** /v1/developer/apps/{appId}/certification/withdraw | Take the application out of review to edit it.
 [**CreateDeveloperAppClientVersion**](DeveloperAppsApi.md#CreateDeveloperAppClientVersion) | **Post** /v1/developer/apps/{appId}/client-versions | Register a new release of your certified client and start its conformance run. A pass on the same major version carries the certification automatically; a new major version goes to Crossly review; a failure keeps your previous certified version.
@@ -13,6 +14,7 @@ Method | HTTP request | Description
 [**CreateDeveloperAppVerificationCheckDomain**](DeveloperAppsApi.md#CreateDeveloperAppVerificationCheckDomain) | **Post** /v1/developer/apps/{appId}/verification/check-domain | Look up the DNS TXT record crossly-app-verification&#x3D;&lt;token&gt; on your domain (or _crossly.&lt;domain&gt;) now.
 [**CreateDeveloperAppVerificationSubmit**](DeveloperAppsApi.md#CreateDeveloperAppVerificationSubmit) | **Post** /v1/developer/apps/{appId}/verification/submit | Send the verification to Crossly review (each scope is decided separately).
 [**CreateDeveloperAppVerificationWithdraw**](DeveloperAppsApi.md#CreateDeveloperAppVerificationWithdraw) | **Post** /v1/developer/apps/{appId}/verification/withdraw | Take the verification out of review to edit it.
+[**GetDeveloperApp**](DeveloperAppsApi.md#GetDeveloperApp) | **Get** /v1/developer/apps/{appId} | One of your OAuth apps, with the store that owns it.
 [**GetDeveloperAppCertification**](DeveloperAppsApi.md#GetDeveloperAppCertification) | **Get** /v1/developer/apps/{appId}/certification | The Crossly Carnival client certification application (null until you create it): status, client, evidence, the passing run and what still blocks submission.
 [**GetDeveloperAppClientVersion**](DeveloperAppsApi.md#GetDeveloperAppClientVersion) | **Get** /v1/developer/apps/{appId}/client-versions/{versionId} | One client release and its re-certification.
 [**GetDeveloperAppConformanceRun**](DeveloperAppsApi.md#GetDeveloperAppConformanceRun) | **Get** /v1/developer/apps/{appId}/conformance-runs/{runId} | A run&#39;s step, instruction and every check with its verdict.
@@ -22,11 +24,72 @@ Method | HTTP request | Description
 [**GetDeveloperAppVerification**](DeveloperAppsApi.md#GetDeveloperAppVerification) | **Get** /v1/developer/apps/{appId}/verification | The app verification for worlds:publish / worlds:monetize (null until created): domain proof, policies, justifications and per-scope decisions.
 [**ListDeveloperAppClientVersions**](DeveloperAppsApi.md#ListDeveloperAppClientVersions) | **Get** /v1/developer/apps/{appId}/client-versions | Releases of your certified client, newest first: the re-certification status (awaiting_run, running, carried, ops_review, approved, rejected, failed, superseded), the rule that decided it and its checks.
 [**ListDeveloperAppConformanceRuns**](DeveloperAppsApi.md#ListDeveloperAppConformanceRuns) | **Get** /v1/developer/apps/{appId}/conformance-runs | Your app&#39;s conformance runs, newest first.
+[**ListDeveloperApps**](DeveloperAppsApi.md#ListDeveloperApps) | **Get** /v1/developer/apps | Your stores&#39; OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
+[**UpdateDeveloperApp**](DeveloperAppsApi.md#UpdateDeveloperApp) | **Patch** /v1/developer/apps/{appId} | Edit an app&#39;s name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
 [**UpdateDeveloperAppCertification**](DeveloperAppsApi.md#UpdateDeveloperAppCertification) | **Put** /v1/developer/apps/{appId}/certification | Create or edit the application: client name, platform, version, build and source URLs, description and evidence (report menu, chat, Policy UI). Changing the client clears the passing run.
 [**UpdateDeveloperAppListing**](DeveloperAppsApi.md#UpdateDeveloperAppListing) | **Put** /v1/developer/apps/{appId}/listing | Turn \&quot;Listed publicly\&quot; on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately.
 [**UpdateDeveloperAppProfile**](DeveloperAppsApi.md#UpdateDeveloperAppProfile) | **Patch** /v1/developer/apps/{appId}/profile | Edit your app&#39;s directory profile: name, slug, tagline, description, longDescription (markdown), category, audience (auto|seller|buyer|both), logoUrl, bannerUrl (4:1, 1600×400), screenshots (≤6), demoVideoUrl, homepageUrl, installUrl, support/privacy/terms links, docsLinks [{label,url}] and pricingNote. Absent keys are kept, null clears. Images not on Crossly&#39;s CDN are copied onto it. Renaming a listed app or changing its audience sends it back to review.
+[**UpdateDeveloperAppStore**](DeveloperAppsApi.md#UpdateDeveloperAppStore) | **Put** /v1/developer/apps/{appId}/store | Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don&#39;t change.
 [**UpdateDeveloperAppVerification**](DeveloperAppsApi.md#UpdateDeveloperAppVerification) | **Put** /v1/developer/apps/{appId}/verification | Create or edit the verification: domain, requested scopes with a justification each, privacy policy, terms, support email, demo.
 
+
+
+## CreateDeveloperApp
+
+> CreateDeveloperAppResponse CreateDeveloperApp(ctx).Execute()
+
+Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.DeveloperAppsApi.CreateDeveloperApp(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `DeveloperAppsApi.CreateDeveloperApp``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateDeveloperApp`: CreateDeveloperAppResponse
+    fmt.Fprintf(os.Stdout, "Response from `DeveloperAppsApi.CreateDeveloperApp`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateDeveloperAppRequest struct via the builder pattern
+
+
+### Return type
+
+**CreateDeveloperAppResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
 
 
 ## CreateDeveloperAppCertificationSubmit
@@ -624,6 +687,73 @@ Name | Type | Description  | Notes
 ### Return type
 
 **DeveloperAppVerificationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetDeveloperApp
+
+> GetDeveloperAppResponse GetDeveloperApp(ctx, appId).Execute()
+
+One of your OAuth apps, with the store that owns it.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    appId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.DeveloperAppsApi.GetDeveloperApp(context.Background(), appId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `DeveloperAppsApi.GetDeveloperApp``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetDeveloperApp`: GetDeveloperAppResponse
+    fmt.Fprintf(os.Stdout, "Response from `DeveloperAppsApi.GetDeveloperApp`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**appId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetDeveloperAppRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetDeveloperAppResponse**
 
 ### Authorization
 
@@ -1247,6 +1377,144 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ListDeveloperApps
+
+> ListDeveloperAppsResponse ListDeveloperApps(ctx).StorefrontId(storefrontId).Q(q).Status(status).Page(page).PageSize(pageSize).Execute()
+
+Your stores' OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    storefrontId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
+    q := "q_example" // string |  (optional)
+    status := "status_example" // string |  (optional)
+    page := int32(56) // int32 |  (optional)
+    pageSize := int32(56) // int32 |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.DeveloperAppsApi.ListDeveloperApps(context.Background()).StorefrontId(storefrontId).Q(q).Status(status).Page(page).PageSize(pageSize).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `DeveloperAppsApi.ListDeveloperApps``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListDeveloperApps`: ListDeveloperAppsResponse
+    fmt.Fprintf(os.Stdout, "Response from `DeveloperAppsApi.ListDeveloperApps`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListDeveloperAppsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefrontId** | **string** |  | 
+ **q** | **string** |  | 
+ **status** | **string** |  | 
+ **page** | **int32** |  | 
+ **pageSize** | **int32** |  | 
+
+### Return type
+
+**ListDeveloperAppsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateDeveloperApp
+
+> UpdateDeveloperAppResponse UpdateDeveloperApp(ctx, appId).Execute()
+
+Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    appId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.DeveloperAppsApi.UpdateDeveloperApp(context.Background(), appId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `DeveloperAppsApi.UpdateDeveloperApp``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateDeveloperApp`: UpdateDeveloperAppResponse
+    fmt.Fprintf(os.Stdout, "Response from `DeveloperAppsApi.UpdateDeveloperApp`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**appId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateDeveloperAppRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**UpdateDeveloperAppResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## UpdateDeveloperAppCertification
 
 > DeveloperAppCertificationResponse UpdateDeveloperAppCertification(ctx, appId).Execute()
@@ -1316,7 +1584,7 @@ Name | Type | Description  | Notes
 
 ## UpdateDeveloperAppListing
 
-> UpdateDeveloperAppListingResponse UpdateDeveloperAppListing(ctx, appId).Execute()
+> UpdateDeveloperAppListingResponse UpdateDeveloperAppListing(ctx, appId).UpdateDeveloperAppListingRequest(updateDeveloperAppListingRequest).Execute()
 
 Turn \"Listed publicly\" on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately.
 
@@ -1334,10 +1602,11 @@ import (
 
 func main() {
     appId := "appId_example" // string | 
+    updateDeveloperAppListingRequest := *openapiclient.NewUpdateDeveloperAppListingRequest(false) // UpdateDeveloperAppListingRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.DeveloperAppsApi.UpdateDeveloperAppListing(context.Background(), appId).Execute()
+    resp, r, err := apiClient.DeveloperAppsApi.UpdateDeveloperAppListing(context.Background(), appId).UpdateDeveloperAppListingRequest(updateDeveloperAppListingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `DeveloperAppsApi.UpdateDeveloperAppListing``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1363,6 +1632,7 @@ Other parameters are passed through a pointer to a apiUpdateDeveloperAppListingR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateDeveloperAppListingRequest** | **UpdateDeveloperAppListingRequest** |  | 
 
 ### Return type
 
@@ -1374,7 +1644,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1442,6 +1712,75 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateDeveloperAppStore
+
+> UpdateDeveloperAppStoreResponse UpdateDeveloperAppStore(ctx, appId).UpdateDeveloperAppStoreRequest(updateDeveloperAppStoreRequest).Execute()
+
+Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don't change.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    appId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateDeveloperAppStoreRequest := *openapiclient.NewUpdateDeveloperAppStoreRequest("StorefrontId_example") // UpdateDeveloperAppStoreRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.DeveloperAppsApi.UpdateDeveloperAppStore(context.Background(), appId).UpdateDeveloperAppStoreRequest(updateDeveloperAppStoreRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `DeveloperAppsApi.UpdateDeveloperAppStore``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateDeveloperAppStore`: UpdateDeveloperAppStoreResponse
+    fmt.Fprintf(os.Stdout, "Response from `DeveloperAppsApi.UpdateDeveloperAppStore`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**appId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateDeveloperAppStoreRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **updateDeveloperAppStoreRequest** | **UpdateDeveloperAppStoreRequest** |  | 
+
+### Return type
+
+**UpdateDeveloperAppStoreResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

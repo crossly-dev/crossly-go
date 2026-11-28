@@ -720,6 +720,714 @@ func (v *NullableCreateLookbookCampaignPreviewResponseDataAudienceSample) Unmars
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateLookbookCampaignRequest struct for CreateLookbookCampaignRequest
+type CreateLookbookCampaignRequest struct {
+	CollectionId string `json:"collectionId"`
+	Subject string `json:"subject"`
+	FooterAddress string `json:"footerAddress"`
+	Audience CreateLookbookCampaignRequestAudience `json:"audience"`
+	CredentialId NullableString `json:"credentialId,omitempty"`
+	Preheader NullableString `json:"preheader,omitempty"`
+	Intro NullableString `json:"intro,omitempty"`
+	ScheduledAt NullableString `json:"scheduledAt,omitempty"`
+	IdempotencyKey NullableString `json:"idempotencyKey,omitempty"`
+}
+
+// NewCreateLookbookCampaignRequest instantiates a new CreateLookbookCampaignRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateLookbookCampaignRequest(collectionId string, subject string, footerAddress string, audience CreateLookbookCampaignRequestAudience) *CreateLookbookCampaignRequest {
+	this := CreateLookbookCampaignRequest{}
+	this.CollectionId = collectionId
+	this.Subject = subject
+	this.FooterAddress = footerAddress
+	this.Audience = audience
+	return &this
+}
+
+// NewCreateLookbookCampaignRequestWithDefaults instantiates a new CreateLookbookCampaignRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateLookbookCampaignRequestWithDefaults() *CreateLookbookCampaignRequest {
+	this := CreateLookbookCampaignRequest{}
+	return &this
+}
+
+// GetCollectionId returns the CollectionId field value
+func (o *CreateLookbookCampaignRequest) GetCollectionId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CollectionId
+}
+
+// GetCollectionIdOk returns a tuple with the CollectionId field value
+// and a boolean to check if the value has been set.
+func (o *CreateLookbookCampaignRequest) GetCollectionIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CollectionId, true
+}
+
+// SetCollectionId sets field value
+func (o *CreateLookbookCampaignRequest) SetCollectionId(v string) {
+	o.CollectionId = v
+}
+
+// GetSubject returns the Subject field value
+func (o *CreateLookbookCampaignRequest) GetSubject() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Subject
+}
+
+// GetSubjectOk returns a tuple with the Subject field value
+// and a boolean to check if the value has been set.
+func (o *CreateLookbookCampaignRequest) GetSubjectOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Subject, true
+}
+
+// SetSubject sets field value
+func (o *CreateLookbookCampaignRequest) SetSubject(v string) {
+	o.Subject = v
+}
+
+// GetFooterAddress returns the FooterAddress field value
+func (o *CreateLookbookCampaignRequest) GetFooterAddress() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.FooterAddress
+}
+
+// GetFooterAddressOk returns a tuple with the FooterAddress field value
+// and a boolean to check if the value has been set.
+func (o *CreateLookbookCampaignRequest) GetFooterAddressOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FooterAddress, true
+}
+
+// SetFooterAddress sets field value
+func (o *CreateLookbookCampaignRequest) SetFooterAddress(v string) {
+	o.FooterAddress = v
+}
+
+// GetAudience returns the Audience field value
+func (o *CreateLookbookCampaignRequest) GetAudience() CreateLookbookCampaignRequestAudience {
+	if o == nil {
+		var ret CreateLookbookCampaignRequestAudience
+		return ret
+	}
+
+	return o.Audience
+}
+
+// GetAudienceOk returns a tuple with the Audience field value
+// and a boolean to check if the value has been set.
+func (o *CreateLookbookCampaignRequest) GetAudienceOk() (*CreateLookbookCampaignRequestAudience, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Audience, true
+}
+
+// SetAudience sets field value
+func (o *CreateLookbookCampaignRequest) SetAudience(v CreateLookbookCampaignRequestAudience) {
+	o.Audience = v
+}
+
+// GetCredentialId returns the CredentialId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateLookbookCampaignRequest) GetCredentialId() string {
+	if o == nil || o.CredentialId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CredentialId.Get()
+}
+
+// GetCredentialIdOk returns a tuple with the CredentialId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateLookbookCampaignRequest) GetCredentialIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CredentialId.Get(), o.CredentialId.IsSet()
+}
+
+// HasCredentialId returns a boolean if a field has been set.
+func (o *CreateLookbookCampaignRequest) HasCredentialId() bool {
+	if o != nil && o.CredentialId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCredentialId gets a reference to the given NullableString and assigns it to the CredentialId field.
+func (o *CreateLookbookCampaignRequest) SetCredentialId(v string) {
+	o.CredentialId.Set(&v)
+}
+// SetCredentialIdNil sets the value for CredentialId to be an explicit nil
+func (o *CreateLookbookCampaignRequest) SetCredentialIdNil() {
+	o.CredentialId.Set(nil)
+}
+
+// UnsetCredentialId ensures that no value is present for CredentialId, not even an explicit nil
+func (o *CreateLookbookCampaignRequest) UnsetCredentialId() {
+	o.CredentialId.Unset()
+}
+
+// GetPreheader returns the Preheader field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateLookbookCampaignRequest) GetPreheader() string {
+	if o == nil || o.Preheader.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Preheader.Get()
+}
+
+// GetPreheaderOk returns a tuple with the Preheader field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateLookbookCampaignRequest) GetPreheaderOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Preheader.Get(), o.Preheader.IsSet()
+}
+
+// HasPreheader returns a boolean if a field has been set.
+func (o *CreateLookbookCampaignRequest) HasPreheader() bool {
+	if o != nil && o.Preheader.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPreheader gets a reference to the given NullableString and assigns it to the Preheader field.
+func (o *CreateLookbookCampaignRequest) SetPreheader(v string) {
+	o.Preheader.Set(&v)
+}
+// SetPreheaderNil sets the value for Preheader to be an explicit nil
+func (o *CreateLookbookCampaignRequest) SetPreheaderNil() {
+	o.Preheader.Set(nil)
+}
+
+// UnsetPreheader ensures that no value is present for Preheader, not even an explicit nil
+func (o *CreateLookbookCampaignRequest) UnsetPreheader() {
+	o.Preheader.Unset()
+}
+
+// GetIntro returns the Intro field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateLookbookCampaignRequest) GetIntro() string {
+	if o == nil || o.Intro.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Intro.Get()
+}
+
+// GetIntroOk returns a tuple with the Intro field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateLookbookCampaignRequest) GetIntroOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Intro.Get(), o.Intro.IsSet()
+}
+
+// HasIntro returns a boolean if a field has been set.
+func (o *CreateLookbookCampaignRequest) HasIntro() bool {
+	if o != nil && o.Intro.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIntro gets a reference to the given NullableString and assigns it to the Intro field.
+func (o *CreateLookbookCampaignRequest) SetIntro(v string) {
+	o.Intro.Set(&v)
+}
+// SetIntroNil sets the value for Intro to be an explicit nil
+func (o *CreateLookbookCampaignRequest) SetIntroNil() {
+	o.Intro.Set(nil)
+}
+
+// UnsetIntro ensures that no value is present for Intro, not even an explicit nil
+func (o *CreateLookbookCampaignRequest) UnsetIntro() {
+	o.Intro.Unset()
+}
+
+// GetScheduledAt returns the ScheduledAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateLookbookCampaignRequest) GetScheduledAt() string {
+	if o == nil || o.ScheduledAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ScheduledAt.Get()
+}
+
+// GetScheduledAtOk returns a tuple with the ScheduledAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateLookbookCampaignRequest) GetScheduledAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ScheduledAt.Get(), o.ScheduledAt.IsSet()
+}
+
+// HasScheduledAt returns a boolean if a field has been set.
+func (o *CreateLookbookCampaignRequest) HasScheduledAt() bool {
+	if o != nil && o.ScheduledAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetScheduledAt gets a reference to the given NullableString and assigns it to the ScheduledAt field.
+func (o *CreateLookbookCampaignRequest) SetScheduledAt(v string) {
+	o.ScheduledAt.Set(&v)
+}
+// SetScheduledAtNil sets the value for ScheduledAt to be an explicit nil
+func (o *CreateLookbookCampaignRequest) SetScheduledAtNil() {
+	o.ScheduledAt.Set(nil)
+}
+
+// UnsetScheduledAt ensures that no value is present for ScheduledAt, not even an explicit nil
+func (o *CreateLookbookCampaignRequest) UnsetScheduledAt() {
+	o.ScheduledAt.Unset()
+}
+
+// GetIdempotencyKey returns the IdempotencyKey field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateLookbookCampaignRequest) GetIdempotencyKey() string {
+	if o == nil || o.IdempotencyKey.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.IdempotencyKey.Get()
+}
+
+// GetIdempotencyKeyOk returns a tuple with the IdempotencyKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateLookbookCampaignRequest) GetIdempotencyKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.IdempotencyKey.Get(), o.IdempotencyKey.IsSet()
+}
+
+// HasIdempotencyKey returns a boolean if a field has been set.
+func (o *CreateLookbookCampaignRequest) HasIdempotencyKey() bool {
+	if o != nil && o.IdempotencyKey.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIdempotencyKey gets a reference to the given NullableString and assigns it to the IdempotencyKey field.
+func (o *CreateLookbookCampaignRequest) SetIdempotencyKey(v string) {
+	o.IdempotencyKey.Set(&v)
+}
+// SetIdempotencyKeyNil sets the value for IdempotencyKey to be an explicit nil
+func (o *CreateLookbookCampaignRequest) SetIdempotencyKeyNil() {
+	o.IdempotencyKey.Set(nil)
+}
+
+// UnsetIdempotencyKey ensures that no value is present for IdempotencyKey, not even an explicit nil
+func (o *CreateLookbookCampaignRequest) UnsetIdempotencyKey() {
+	o.IdempotencyKey.Unset()
+}
+
+func (o CreateLookbookCampaignRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["collectionId"] = o.CollectionId
+	}
+	if true {
+		toSerialize["subject"] = o.Subject
+	}
+	if true {
+		toSerialize["footerAddress"] = o.FooterAddress
+	}
+	if true {
+		toSerialize["audience"] = o.Audience
+	}
+	if o.CredentialId.IsSet() {
+		toSerialize["credentialId"] = o.CredentialId.Get()
+	}
+	if o.Preheader.IsSet() {
+		toSerialize["preheader"] = o.Preheader.Get()
+	}
+	if o.Intro.IsSet() {
+		toSerialize["intro"] = o.Intro.Get()
+	}
+	if o.ScheduledAt.IsSet() {
+		toSerialize["scheduledAt"] = o.ScheduledAt.Get()
+	}
+	if o.IdempotencyKey.IsSet() {
+		toSerialize["idempotencyKey"] = o.IdempotencyKey.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateLookbookCampaignRequest struct {
+	value *CreateLookbookCampaignRequest
+	isSet bool
+}
+
+func (v NullableCreateLookbookCampaignRequest) Get() *CreateLookbookCampaignRequest {
+	return v.value
+}
+
+func (v *NullableCreateLookbookCampaignRequest) Set(val *CreateLookbookCampaignRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateLookbookCampaignRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateLookbookCampaignRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateLookbookCampaignRequest(val *CreateLookbookCampaignRequest) *NullableCreateLookbookCampaignRequest {
+	return &NullableCreateLookbookCampaignRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateLookbookCampaignRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateLookbookCampaignRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateLookbookCampaignRequestAudience struct for CreateLookbookCampaignRequestAudience
+type CreateLookbookCampaignRequestAudience struct {
+	Kind string `json:"kind"`
+}
+
+// NewCreateLookbookCampaignRequestAudience instantiates a new CreateLookbookCampaignRequestAudience object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateLookbookCampaignRequestAudience(kind string) *CreateLookbookCampaignRequestAudience {
+	this := CreateLookbookCampaignRequestAudience{}
+	this.Kind = kind
+	return &this
+}
+
+// NewCreateLookbookCampaignRequestAudienceWithDefaults instantiates a new CreateLookbookCampaignRequestAudience object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateLookbookCampaignRequestAudienceWithDefaults() *CreateLookbookCampaignRequestAudience {
+	this := CreateLookbookCampaignRequestAudience{}
+	return &this
+}
+
+// GetKind returns the Kind field value
+func (o *CreateLookbookCampaignRequestAudience) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *CreateLookbookCampaignRequestAudience) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *CreateLookbookCampaignRequestAudience) SetKind(v string) {
+	o.Kind = v
+}
+
+func (o CreateLookbookCampaignRequestAudience) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateLookbookCampaignRequestAudience struct {
+	value *CreateLookbookCampaignRequestAudience
+	isSet bool
+}
+
+func (v NullableCreateLookbookCampaignRequestAudience) Get() *CreateLookbookCampaignRequestAudience {
+	return v.value
+}
+
+func (v *NullableCreateLookbookCampaignRequestAudience) Set(val *CreateLookbookCampaignRequestAudience) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateLookbookCampaignRequestAudience) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateLookbookCampaignRequestAudience) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateLookbookCampaignRequestAudience(val *CreateLookbookCampaignRequestAudience) *NullableCreateLookbookCampaignRequestAudience {
+	return &NullableCreateLookbookCampaignRequestAudience{value: val, isSet: true}
+}
+
+func (v NullableCreateLookbookCampaignRequestAudience) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateLookbookCampaignRequestAudience) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateLookbookRequest struct for CreateLookbookRequest
+type CreateLookbookRequest struct {
+	Title string `json:"title"`
+	Description NullableString `json:"description,omitempty"`
+	TemplateId *string `json:"templateId,omitempty"`
+	IsPublished *bool `json:"isPublished,omitempty"`
+}
+
+// NewCreateLookbookRequest instantiates a new CreateLookbookRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateLookbookRequest(title string) *CreateLookbookRequest {
+	this := CreateLookbookRequest{}
+	this.Title = title
+	return &this
+}
+
+// NewCreateLookbookRequestWithDefaults instantiates a new CreateLookbookRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateLookbookRequestWithDefaults() *CreateLookbookRequest {
+	this := CreateLookbookRequest{}
+	return &this
+}
+
+// GetTitle returns the Title field value
+func (o *CreateLookbookRequest) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *CreateLookbookRequest) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *CreateLookbookRequest) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateLookbookRequest) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateLookbookRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateLookbookRequest) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *CreateLookbookRequest) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *CreateLookbookRequest) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *CreateLookbookRequest) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetTemplateId returns the TemplateId field value if set, zero value otherwise.
+func (o *CreateLookbookRequest) GetTemplateId() string {
+	if o == nil || o.TemplateId == nil {
+		var ret string
+		return ret
+	}
+	return *o.TemplateId
+}
+
+// GetTemplateIdOk returns a tuple with the TemplateId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateLookbookRequest) GetTemplateIdOk() (*string, bool) {
+	if o == nil || o.TemplateId == nil {
+		return nil, false
+	}
+	return o.TemplateId, true
+}
+
+// HasTemplateId returns a boolean if a field has been set.
+func (o *CreateLookbookRequest) HasTemplateId() bool {
+	if o != nil && o.TemplateId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTemplateId gets a reference to the given string and assigns it to the TemplateId field.
+func (o *CreateLookbookRequest) SetTemplateId(v string) {
+	o.TemplateId = &v
+}
+
+// GetIsPublished returns the IsPublished field value if set, zero value otherwise.
+func (o *CreateLookbookRequest) GetIsPublished() bool {
+	if o == nil || o.IsPublished == nil {
+		var ret bool
+		return ret
+	}
+	return *o.IsPublished
+}
+
+// GetIsPublishedOk returns a tuple with the IsPublished field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateLookbookRequest) GetIsPublishedOk() (*bool, bool) {
+	if o == nil || o.IsPublished == nil {
+		return nil, false
+	}
+	return o.IsPublished, true
+}
+
+// HasIsPublished returns a boolean if a field has been set.
+func (o *CreateLookbookRequest) HasIsPublished() bool {
+	if o != nil && o.IsPublished != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetIsPublished gets a reference to the given bool and assigns it to the IsPublished field.
+func (o *CreateLookbookRequest) SetIsPublished(v bool) {
+	o.IsPublished = &v
+}
+
+func (o CreateLookbookRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if o.TemplateId != nil {
+		toSerialize["templateId"] = o.TemplateId
+	}
+	if o.IsPublished != nil {
+		toSerialize["isPublished"] = o.IsPublished
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateLookbookRequest struct {
+	value *CreateLookbookRequest
+	isSet bool
+}
+
+func (v NullableCreateLookbookRequest) Get() *CreateLookbookRequest {
+	return v.value
+}
+
+func (v *NullableCreateLookbookRequest) Set(val *CreateLookbookRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateLookbookRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateLookbookRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateLookbookRequest(val *CreateLookbookRequest) *NullableCreateLookbookRequest {
+	return &NullableCreateLookbookRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateLookbookRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateLookbookRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateLookbookResponse struct for CreateLookbookResponse
 type CreateLookbookResponse struct {
 	Data CreateLookbookResponseData `json:"data"`
@@ -2065,6 +2773,179 @@ func (v NullableCreateLookbookResponseDataLookbook) MarshalJSON() ([]byte, error
 }
 
 func (v *NullableCreateLookbookResponseDataLookbook) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateLookbookShareLinkRequest struct for CreateLookbookShareLinkRequest
+type CreateLookbookShareLinkRequest struct {
+	Role string `json:"role"`
+	Label NullableString `json:"label,omitempty"`
+	TtlHours *float32 `json:"ttlHours,omitempty"`
+}
+
+// NewCreateLookbookShareLinkRequest instantiates a new CreateLookbookShareLinkRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateLookbookShareLinkRequest(role string) *CreateLookbookShareLinkRequest {
+	this := CreateLookbookShareLinkRequest{}
+	this.Role = role
+	return &this
+}
+
+// NewCreateLookbookShareLinkRequestWithDefaults instantiates a new CreateLookbookShareLinkRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateLookbookShareLinkRequestWithDefaults() *CreateLookbookShareLinkRequest {
+	this := CreateLookbookShareLinkRequest{}
+	return &this
+}
+
+// GetRole returns the Role field value
+func (o *CreateLookbookShareLinkRequest) GetRole() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Role
+}
+
+// GetRoleOk returns a tuple with the Role field value
+// and a boolean to check if the value has been set.
+func (o *CreateLookbookShareLinkRequest) GetRoleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Role, true
+}
+
+// SetRole sets field value
+func (o *CreateLookbookShareLinkRequest) SetRole(v string) {
+	o.Role = v
+}
+
+// GetLabel returns the Label field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateLookbookShareLinkRequest) GetLabel() string {
+	if o == nil || o.Label.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Label.Get()
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateLookbookShareLinkRequest) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Label.Get(), o.Label.IsSet()
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *CreateLookbookShareLinkRequest) HasLabel() bool {
+	if o != nil && o.Label.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given NullableString and assigns it to the Label field.
+func (o *CreateLookbookShareLinkRequest) SetLabel(v string) {
+	o.Label.Set(&v)
+}
+// SetLabelNil sets the value for Label to be an explicit nil
+func (o *CreateLookbookShareLinkRequest) SetLabelNil() {
+	o.Label.Set(nil)
+}
+
+// UnsetLabel ensures that no value is present for Label, not even an explicit nil
+func (o *CreateLookbookShareLinkRequest) UnsetLabel() {
+	o.Label.Unset()
+}
+
+// GetTtlHours returns the TtlHours field value if set, zero value otherwise.
+func (o *CreateLookbookShareLinkRequest) GetTtlHours() float32 {
+	if o == nil || o.TtlHours == nil {
+		var ret float32
+		return ret
+	}
+	return *o.TtlHours
+}
+
+// GetTtlHoursOk returns a tuple with the TtlHours field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateLookbookShareLinkRequest) GetTtlHoursOk() (*float32, bool) {
+	if o == nil || o.TtlHours == nil {
+		return nil, false
+	}
+	return o.TtlHours, true
+}
+
+// HasTtlHours returns a boolean if a field has been set.
+func (o *CreateLookbookShareLinkRequest) HasTtlHours() bool {
+	if o != nil && o.TtlHours != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTtlHours gets a reference to the given float32 and assigns it to the TtlHours field.
+func (o *CreateLookbookShareLinkRequest) SetTtlHours(v float32) {
+	o.TtlHours = &v
+}
+
+func (o CreateLookbookShareLinkRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["role"] = o.Role
+	}
+	if o.Label.IsSet() {
+		toSerialize["label"] = o.Label.Get()
+	}
+	if o.TtlHours != nil {
+		toSerialize["ttlHours"] = o.TtlHours
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateLookbookShareLinkRequest struct {
+	value *CreateLookbookShareLinkRequest
+	isSet bool
+}
+
+func (v NullableCreateLookbookShareLinkRequest) Get() *CreateLookbookShareLinkRequest {
+	return v.value
+}
+
+func (v *NullableCreateLookbookShareLinkRequest) Set(val *CreateLookbookShareLinkRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateLookbookShareLinkRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateLookbookShareLinkRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateLookbookShareLinkRequest(val *CreateLookbookShareLinkRequest) *NullableCreateLookbookShareLinkRequest {
+	return &NullableCreateLookbookShareLinkRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateLookbookShareLinkRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateLookbookShareLinkRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -5855,16 +6736,155 @@ func (v *NullableListLookbooksResponse) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// UpdateLookbookDesignRequest struct for UpdateLookbookDesignRequest
+type UpdateLookbookDesignRequest struct {
+	Document interface{} `json:"document"`
+	BaseVersion NullableFloat32 `json:"baseVersion,omitempty"`
+}
+
+// NewUpdateLookbookDesignRequest instantiates a new UpdateLookbookDesignRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateLookbookDesignRequest(document interface{}) *UpdateLookbookDesignRequest {
+	this := UpdateLookbookDesignRequest{}
+	this.Document = document
+	return &this
+}
+
+// NewUpdateLookbookDesignRequestWithDefaults instantiates a new UpdateLookbookDesignRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateLookbookDesignRequestWithDefaults() *UpdateLookbookDesignRequest {
+	this := UpdateLookbookDesignRequest{}
+	return &this
+}
+
+// GetDocument returns the Document field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *UpdateLookbookDesignRequest) GetDocument() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+
+	return o.Document
+}
+
+// GetDocumentOk returns a tuple with the Document field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateLookbookDesignRequest) GetDocumentOk() (*interface{}, bool) {
+	if o == nil || o.Document == nil {
+		return nil, false
+	}
+	return &o.Document, true
+}
+
+// SetDocument sets field value
+func (o *UpdateLookbookDesignRequest) SetDocument(v interface{}) {
+	o.Document = v
+}
+
+// GetBaseVersion returns the BaseVersion field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateLookbookDesignRequest) GetBaseVersion() float32 {
+	if o == nil || o.BaseVersion.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.BaseVersion.Get()
+}
+
+// GetBaseVersionOk returns a tuple with the BaseVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateLookbookDesignRequest) GetBaseVersionOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BaseVersion.Get(), o.BaseVersion.IsSet()
+}
+
+// HasBaseVersion returns a boolean if a field has been set.
+func (o *UpdateLookbookDesignRequest) HasBaseVersion() bool {
+	if o != nil && o.BaseVersion.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBaseVersion gets a reference to the given NullableFloat32 and assigns it to the BaseVersion field.
+func (o *UpdateLookbookDesignRequest) SetBaseVersion(v float32) {
+	o.BaseVersion.Set(&v)
+}
+// SetBaseVersionNil sets the value for BaseVersion to be an explicit nil
+func (o *UpdateLookbookDesignRequest) SetBaseVersionNil() {
+	o.BaseVersion.Set(nil)
+}
+
+// UnsetBaseVersion ensures that no value is present for BaseVersion, not even an explicit nil
+func (o *UpdateLookbookDesignRequest) UnsetBaseVersion() {
+	o.BaseVersion.Unset()
+}
+
+func (o UpdateLookbookDesignRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Document != nil {
+		toSerialize["document"] = o.Document
+	}
+	if o.BaseVersion.IsSet() {
+		toSerialize["baseVersion"] = o.BaseVersion.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateLookbookDesignRequest struct {
+	value *UpdateLookbookDesignRequest
+	isSet bool
+}
+
+func (v NullableUpdateLookbookDesignRequest) Get() *UpdateLookbookDesignRequest {
+	return v.value
+}
+
+func (v *NullableUpdateLookbookDesignRequest) Set(val *UpdateLookbookDesignRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateLookbookDesignRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateLookbookDesignRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateLookbookDesignRequest(val *UpdateLookbookDesignRequest) *NullableUpdateLookbookDesignRequest {
+	return &NullableUpdateLookbookDesignRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateLookbookDesignRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateLookbookDesignRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // UpdateLookbookDesignResponse struct for UpdateLookbookDesignResponse
 type UpdateLookbookDesignResponse struct {
-	Data UpdateLookbookDesignResponseData `json:"data"`
+	Data CreateWorldExperienceConfigRollbackRequest `json:"data"`
 }
 
 // NewUpdateLookbookDesignResponse instantiates a new UpdateLookbookDesignResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUpdateLookbookDesignResponse(data UpdateLookbookDesignResponseData) *UpdateLookbookDesignResponse {
+func NewUpdateLookbookDesignResponse(data CreateWorldExperienceConfigRollbackRequest) *UpdateLookbookDesignResponse {
 	this := UpdateLookbookDesignResponse{}
 	this.Data = data
 	return &this
@@ -5879,9 +6899,9 @@ func NewUpdateLookbookDesignResponseWithDefaults() *UpdateLookbookDesignResponse
 }
 
 // GetData returns the Data field value
-func (o *UpdateLookbookDesignResponse) GetData() UpdateLookbookDesignResponseData {
+func (o *UpdateLookbookDesignResponse) GetData() CreateWorldExperienceConfigRollbackRequest {
 	if o == nil {
-		var ret UpdateLookbookDesignResponseData
+		var ret CreateWorldExperienceConfigRollbackRequest
 		return ret
 	}
 
@@ -5890,7 +6910,7 @@ func (o *UpdateLookbookDesignResponse) GetData() UpdateLookbookDesignResponseDat
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *UpdateLookbookDesignResponse) GetDataOk() (*UpdateLookbookDesignResponseData, bool) {
+func (o *UpdateLookbookDesignResponse) GetDataOk() (*CreateWorldExperienceConfigRollbackRequest, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -5898,7 +6918,7 @@ func (o *UpdateLookbookDesignResponse) GetDataOk() (*UpdateLookbookDesignRespons
 }
 
 // SetData sets field value
-func (o *UpdateLookbookDesignResponse) SetData(v UpdateLookbookDesignResponseData) {
+func (o *UpdateLookbookDesignResponse) SetData(v CreateWorldExperienceConfigRollbackRequest) {
 	o.Data = v
 }
 
@@ -5942,97 +6962,6 @@ func (v NullableUpdateLookbookDesignResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableUpdateLookbookDesignResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// UpdateLookbookDesignResponseData struct for UpdateLookbookDesignResponseData
-type UpdateLookbookDesignResponseData struct {
-	Version float32 `json:"version"`
-}
-
-// NewUpdateLookbookDesignResponseData instantiates a new UpdateLookbookDesignResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewUpdateLookbookDesignResponseData(version float32) *UpdateLookbookDesignResponseData {
-	this := UpdateLookbookDesignResponseData{}
-	this.Version = version
-	return &this
-}
-
-// NewUpdateLookbookDesignResponseDataWithDefaults instantiates a new UpdateLookbookDesignResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewUpdateLookbookDesignResponseDataWithDefaults() *UpdateLookbookDesignResponseData {
-	this := UpdateLookbookDesignResponseData{}
-	return &this
-}
-
-// GetVersion returns the Version field value
-func (o *UpdateLookbookDesignResponseData) GetVersion() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Version
-}
-
-// GetVersionOk returns a tuple with the Version field value
-// and a boolean to check if the value has been set.
-func (o *UpdateLookbookDesignResponseData) GetVersionOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Version, true
-}
-
-// SetVersion sets field value
-func (o *UpdateLookbookDesignResponseData) SetVersion(v float32) {
-	o.Version = v
-}
-
-func (o UpdateLookbookDesignResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["version"] = o.Version
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableUpdateLookbookDesignResponseData struct {
-	value *UpdateLookbookDesignResponseData
-	isSet bool
-}
-
-func (v NullableUpdateLookbookDesignResponseData) Get() *UpdateLookbookDesignResponseData {
-	return v.value
-}
-
-func (v *NullableUpdateLookbookDesignResponseData) Set(val *UpdateLookbookDesignResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableUpdateLookbookDesignResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableUpdateLookbookDesignResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableUpdateLookbookDesignResponseData(val *UpdateLookbookDesignResponseData) *NullableUpdateLookbookDesignResponseData {
-	return &NullableUpdateLookbookDesignResponseData{value: val, isSet: true}
-}
-
-func (v NullableUpdateLookbookDesignResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableUpdateLookbookDesignResponseData) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

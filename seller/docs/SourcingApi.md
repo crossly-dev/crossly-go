@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## CreateSourcingReceipt
 
-> CreateSourcingReceiptResponse CreateSourcingReceipt(ctx).Execute()
+> CreateSourcingReceiptResponse CreateSourcingReceipt(ctx).CreateSourcingReceiptRequest(createSourcingReceiptRequest).Execute()
 
 Append a parsed receipt to the sourcing ledger.
 
@@ -30,10 +30,11 @@ import (
 )
 
 func main() {
+    createSourcingReceiptRequest := *openapiclient.NewCreateSourcingReceiptRequest("Vendor_example", "DateIso_example", []openapiclient.CreateSourcingReceiptRequestItems{*openapiclient.NewCreateSourcingReceiptRequestItems("Description_example", interface{}(123))}, "SourceImageUrl_example") // CreateSourcingReceiptRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.SourcingApi.CreateSourcingReceipt(context.Background()).Execute()
+    resp, r, err := apiClient.SourcingApi.CreateSourcingReceipt(context.Background()).CreateSourcingReceiptRequest(createSourcingReceiptRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `SourcingApi.CreateSourcingReceipt``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -45,12 +46,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateSourcingReceiptRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSourcingReceiptRequest** | **CreateSourcingReceiptRequest** |  | 
 
 ### Return type
 
@@ -62,7 +67,7 @@ Other parameters are passed through a pointer to a apiCreateSourcingReceiptReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

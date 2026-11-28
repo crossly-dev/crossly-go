@@ -30,8 +30,13 @@ type CreatorApiService service
 type ApiCreateCreatorExperienceKeyRequest struct {
 	ctx context.Context
 	ApiService *CreatorApiService
+	createCreatorExperienceKeyRequest *CreateCreatorExperienceKeyRequest
 }
 
+func (r ApiCreateCreatorExperienceKeyRequest) CreateCreatorExperienceKeyRequest(createCreatorExperienceKeyRequest CreateCreatorExperienceKeyRequest) ApiCreateCreatorExperienceKeyRequest {
+	r.createCreatorExperienceKeyRequest = &createCreatorExperienceKeyRequest
+	return r
+}
 
 func (r ApiCreateCreatorExperienceKeyRequest) Execute() (*CreateCreatorExperienceKeyResponse, *http.Response, error) {
 	return r.ApiService.CreateCreatorExperienceKeyExecute(r)
@@ -72,7 +77,7 @@ func (a *CreatorApiService) CreateCreatorExperienceKeyExecute(r ApiCreateCreator
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +93,8 @@ func (a *CreatorApiService) CreateCreatorExperienceKeyExecute(r ApiCreateCreator
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCreatorExperienceKeyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -188,8 +195,13 @@ type ApiCreateCreatorExperienceKeyRotateRequest struct {
 	ctx context.Context
 	ApiService *CreatorApiService
 	id string
+	createCreatorExperienceKeyRotateRequest *CreateCreatorExperienceKeyRotateRequest
 }
 
+func (r ApiCreateCreatorExperienceKeyRotateRequest) CreateCreatorExperienceKeyRotateRequest(createCreatorExperienceKeyRotateRequest CreateCreatorExperienceKeyRotateRequest) ApiCreateCreatorExperienceKeyRotateRequest {
+	r.createCreatorExperienceKeyRotateRequest = &createCreatorExperienceKeyRotateRequest
+	return r
+}
 
 func (r ApiCreateCreatorExperienceKeyRotateRequest) Execute() (*CreateCreatorExperienceKeyRotateResponse, *http.Response, error) {
 	return r.ApiService.CreateCreatorExperienceKeyRotateExecute(r)
@@ -233,7 +245,7 @@ func (a *CreatorApiService) CreateCreatorExperienceKeyRotateExecute(r ApiCreateC
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -249,6 +261,8 @@ func (a *CreatorApiService) CreateCreatorExperienceKeyRotateExecute(r ApiCreateC
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCreatorExperienceKeyRotateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -666,8 +680,18 @@ func (a *CreatorApiService) GetCreatorEntitlementExecute(r ApiGetCreatorEntitlem
 type ApiListCreatorExperienceKeysRequest struct {
 	ctx context.Context
 	ApiService *CreatorApiService
+	includeRevoked *string
+	experienceId *string
 }
 
+func (r ApiListCreatorExperienceKeysRequest) IncludeRevoked(includeRevoked string) ApiListCreatorExperienceKeysRequest {
+	r.includeRevoked = &includeRevoked
+	return r
+}
+func (r ApiListCreatorExperienceKeysRequest) ExperienceId(experienceId string) ApiListCreatorExperienceKeysRequest {
+	r.experienceId = &experienceId
+	return r
+}
 
 func (r ApiListCreatorExperienceKeysRequest) Execute() (*ListCreatorExperienceKeysResponse, *http.Response, error) {
 	return r.ApiService.ListCreatorExperienceKeysExecute(r)
@@ -707,6 +731,12 @@ func (a *CreatorApiService) ListCreatorExperienceKeysExecute(r ApiListCreatorExp
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.includeRevoked != nil {
+		localVarQueryParams.Add("includeRevoked", parameterToString(*r.includeRevoked, ""))
+	}
+	if r.experienceId != nil {
+		localVarQueryParams.Add("experienceId", parameterToString(*r.experienceId, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

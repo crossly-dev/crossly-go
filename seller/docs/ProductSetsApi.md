@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 ## CreateProductSet
 
-> ListProductSetsItem CreateProductSet(ctx).Execute()
+> ListProductSetsItem CreateProductSet(ctx).CreateProductSetRequest(createProductSetRequest).Execute()
 
 Create a product set (filters, explicit picks, or both).
 
@@ -34,10 +34,11 @@ import (
 )
 
 func main() {
+    createProductSetRequest := *openapiclient.NewCreateProductSetRequest("Name_example") // CreateProductSetRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ProductSetsApi.CreateProductSet(context.Background()).Execute()
+    resp, r, err := apiClient.ProductSetsApi.CreateProductSet(context.Background()).CreateProductSetRequest(createProductSetRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ProductSetsApi.CreateProductSet``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -49,12 +50,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateProductSetRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createProductSetRequest** | **CreateProductSetRequest** |  | 
 
 ### Return type
 
@@ -66,7 +71,7 @@ Other parameters are passed through a pointer to a apiCreateProductSetRequest st
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -75,7 +80,7 @@ Other parameters are passed through a pointer to a apiCreateProductSetRequest st
 
 ## CreateProductSetBulk
 
-> CreateProductSetBulkResponse CreateProductSetBulk(ctx, id).Execute()
+> CreateProductSetBulkResponse CreateProductSetBulk(ctx, id).CreateProductSetBulkRequest(createProductSetBulkRequest).Execute()
 
 Run a bulk action (delist / relist / check-status) against the set's current members.
 
@@ -93,10 +98,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createProductSetBulkRequest := *openapiclient.NewCreateProductSetBulkRequest("Action_example") // CreateProductSetBulkRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ProductSetsApi.CreateProductSetBulk(context.Background(), id).Execute()
+    resp, r, err := apiClient.ProductSetsApi.CreateProductSetBulk(context.Background(), id).CreateProductSetBulkRequest(createProductSetBulkRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ProductSetsApi.CreateProductSetBulk``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -122,6 +128,7 @@ Other parameters are passed through a pointer to a apiCreateProductSetBulkReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createProductSetBulkRequest** | **CreateProductSetBulkRequest** |  | 
 
 ### Return type
 
@@ -133,7 +140,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -142,7 +149,7 @@ Name | Type | Description  | Notes
 
 ## CreateProductSetMember
 
-> ListProductSetsItem CreateProductSetMember(ctx, id).Execute()
+> ListProductSetsItem CreateProductSetMember(ctx, id).CreateProductSetMemberRequest(createProductSetMemberRequest).Execute()
 
 Add / exclude / remove explicit picks for a set.
 
@@ -160,10 +167,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createProductSetMemberRequest := *openapiclient.NewCreateProductSetMemberRequest() // CreateProductSetMemberRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ProductSetsApi.CreateProductSetMember(context.Background(), id).Execute()
+    resp, r, err := apiClient.ProductSetsApi.CreateProductSetMember(context.Background(), id).CreateProductSetMemberRequest(createProductSetMemberRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ProductSetsApi.CreateProductSetMember``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -189,6 +197,7 @@ Other parameters are passed through a pointer to a apiCreateProductSetMemberRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createProductSetMemberRequest** | **CreateProductSetMemberRequest** |  | 
 
 ### Return type
 
@@ -200,7 +209,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -472,7 +481,7 @@ Other parameters are passed through a pointer to a apiListProductSetsRequest str
 
 ## UpdateProductSet
 
-> ListProductSetsItem UpdateProductSet(ctx, id).Execute()
+> ListProductSetsItem UpdateProductSet(ctx, id).UpdateProductSetRequest(updateProductSetRequest).Execute()
 
 Update a set: rename, description, or replace its filters.
 
@@ -490,10 +499,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateProductSetRequest := *openapiclient.NewUpdateProductSetRequest() // UpdateProductSetRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ProductSetsApi.UpdateProductSet(context.Background(), id).Execute()
+    resp, r, err := apiClient.ProductSetsApi.UpdateProductSet(context.Background(), id).UpdateProductSetRequest(updateProductSetRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ProductSetsApi.UpdateProductSet``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -519,6 +529,7 @@ Other parameters are passed through a pointer to a apiUpdateProductSetRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateProductSetRequest** | **UpdateProductSetRequest** |  | 
 
 ### Return type
 
@@ -530,7 +541,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

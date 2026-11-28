@@ -1033,6 +1033,318 @@ func (v *NullableCreateSandboxResetResponseSeller) UnmarshalJSON(src []byte) err
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateSandboxSimulateInventoryRequest struct for CreateSandboxSimulateInventoryRequest
+type CreateSandboxSimulateInventoryRequest struct {
+	Mode string `json:"mode"`
+	Value float32 `json:"value"`
+	InventoryItemId *string `json:"inventoryItemId,omitempty"`
+	Sku *string `json:"sku,omitempty"`
+}
+
+// NewCreateSandboxSimulateInventoryRequest instantiates a new CreateSandboxSimulateInventoryRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateSandboxSimulateInventoryRequest(mode string, value float32) *CreateSandboxSimulateInventoryRequest {
+	this := CreateSandboxSimulateInventoryRequest{}
+	this.Mode = mode
+	this.Value = value
+	return &this
+}
+
+// NewCreateSandboxSimulateInventoryRequestWithDefaults instantiates a new CreateSandboxSimulateInventoryRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateSandboxSimulateInventoryRequestWithDefaults() *CreateSandboxSimulateInventoryRequest {
+	this := CreateSandboxSimulateInventoryRequest{}
+	return &this
+}
+
+// GetMode returns the Mode field value
+func (o *CreateSandboxSimulateInventoryRequest) GetMode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateInventoryRequest) GetModeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mode, true
+}
+
+// SetMode sets field value
+func (o *CreateSandboxSimulateInventoryRequest) SetMode(v string) {
+	o.Mode = v
+}
+
+// GetValue returns the Value field value
+func (o *CreateSandboxSimulateInventoryRequest) GetValue() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Value
+}
+
+// GetValueOk returns a tuple with the Value field value
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateInventoryRequest) GetValueOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Value, true
+}
+
+// SetValue sets field value
+func (o *CreateSandboxSimulateInventoryRequest) SetValue(v float32) {
+	o.Value = v
+}
+
+// GetInventoryItemId returns the InventoryItemId field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateInventoryRequest) GetInventoryItemId() string {
+	if o == nil || o.InventoryItemId == nil {
+		var ret string
+		return ret
+	}
+	return *o.InventoryItemId
+}
+
+// GetInventoryItemIdOk returns a tuple with the InventoryItemId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateInventoryRequest) GetInventoryItemIdOk() (*string, bool) {
+	if o == nil || o.InventoryItemId == nil {
+		return nil, false
+	}
+	return o.InventoryItemId, true
+}
+
+// HasInventoryItemId returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateInventoryRequest) HasInventoryItemId() bool {
+	if o != nil && o.InventoryItemId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetInventoryItemId gets a reference to the given string and assigns it to the InventoryItemId field.
+func (o *CreateSandboxSimulateInventoryRequest) SetInventoryItemId(v string) {
+	o.InventoryItemId = &v
+}
+
+// GetSku returns the Sku field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateInventoryRequest) GetSku() string {
+	if o == nil || o.Sku == nil {
+		var ret string
+		return ret
+	}
+	return *o.Sku
+}
+
+// GetSkuOk returns a tuple with the Sku field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateInventoryRequest) GetSkuOk() (*string, bool) {
+	if o == nil || o.Sku == nil {
+		return nil, false
+	}
+	return o.Sku, true
+}
+
+// HasSku returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateInventoryRequest) HasSku() bool {
+	if o != nil && o.Sku != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSku gets a reference to the given string and assigns it to the Sku field.
+func (o *CreateSandboxSimulateInventoryRequest) SetSku(v string) {
+	o.Sku = &v
+}
+
+func (o CreateSandboxSimulateInventoryRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["mode"] = o.Mode
+	}
+	if true {
+		toSerialize["value"] = o.Value
+	}
+	if o.InventoryItemId != nil {
+		toSerialize["inventoryItemId"] = o.InventoryItemId
+	}
+	if o.Sku != nil {
+		toSerialize["sku"] = o.Sku
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateSandboxSimulateInventoryRequest struct {
+	value *CreateSandboxSimulateInventoryRequest
+	isSet bool
+}
+
+func (v NullableCreateSandboxSimulateInventoryRequest) Get() *CreateSandboxSimulateInventoryRequest {
+	return v.value
+}
+
+func (v *NullableCreateSandboxSimulateInventoryRequest) Set(val *CreateSandboxSimulateInventoryRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSandboxSimulateInventoryRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSandboxSimulateInventoryRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSandboxSimulateInventoryRequest(val *CreateSandboxSimulateInventoryRequest) *NullableCreateSandboxSimulateInventoryRequest {
+	return &NullableCreateSandboxSimulateInventoryRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateSandboxSimulateInventoryRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSandboxSimulateInventoryRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateSandboxSimulateListingSoldOutRequest struct for CreateSandboxSimulateListingSoldOutRequest
+type CreateSandboxSimulateListingSoldOutRequest struct {
+	ListingId string `json:"listingId"`
+	Platform string `json:"platform"`
+}
+
+// NewCreateSandboxSimulateListingSoldOutRequest instantiates a new CreateSandboxSimulateListingSoldOutRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateSandboxSimulateListingSoldOutRequest(listingId string, platform string) *CreateSandboxSimulateListingSoldOutRequest {
+	this := CreateSandboxSimulateListingSoldOutRequest{}
+	this.ListingId = listingId
+	this.Platform = platform
+	return &this
+}
+
+// NewCreateSandboxSimulateListingSoldOutRequestWithDefaults instantiates a new CreateSandboxSimulateListingSoldOutRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateSandboxSimulateListingSoldOutRequestWithDefaults() *CreateSandboxSimulateListingSoldOutRequest {
+	this := CreateSandboxSimulateListingSoldOutRequest{}
+	return &this
+}
+
+// GetListingId returns the ListingId field value
+func (o *CreateSandboxSimulateListingSoldOutRequest) GetListingId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ListingId
+}
+
+// GetListingIdOk returns a tuple with the ListingId field value
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateListingSoldOutRequest) GetListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ListingId, true
+}
+
+// SetListingId sets field value
+func (o *CreateSandboxSimulateListingSoldOutRequest) SetListingId(v string) {
+	o.ListingId = v
+}
+
+// GetPlatform returns the Platform field value
+func (o *CreateSandboxSimulateListingSoldOutRequest) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateListingSoldOutRequest) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *CreateSandboxSimulateListingSoldOutRequest) SetPlatform(v string) {
+	o.Platform = v
+}
+
+func (o CreateSandboxSimulateListingSoldOutRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["listingId"] = o.ListingId
+	}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateSandboxSimulateListingSoldOutRequest struct {
+	value *CreateSandboxSimulateListingSoldOutRequest
+	isSet bool
+}
+
+func (v NullableCreateSandboxSimulateListingSoldOutRequest) Get() *CreateSandboxSimulateListingSoldOutRequest {
+	return v.value
+}
+
+func (v *NullableCreateSandboxSimulateListingSoldOutRequest) Set(val *CreateSandboxSimulateListingSoldOutRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSandboxSimulateListingSoldOutRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSandboxSimulateListingSoldOutRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSandboxSimulateListingSoldOutRequest(val *CreateSandboxSimulateListingSoldOutRequest) *NullableCreateSandboxSimulateListingSoldOutRequest {
+	return &NullableCreateSandboxSimulateListingSoldOutRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateSandboxSimulateListingSoldOutRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSandboxSimulateListingSoldOutRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateSandboxSimulateListingSoldOutResponse struct for CreateSandboxSimulateListingSoldOutResponse
 type CreateSandboxSimulateListingSoldOutResponse struct {
 	Kind string `json:"kind"`
@@ -1120,6 +1432,441 @@ func (v NullableCreateSandboxSimulateListingSoldOutResponse) MarshalJSON() ([]by
 }
 
 func (v *NullableCreateSandboxSimulateListingSoldOutResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateSandboxSimulateOrderAddressRequest struct for CreateSandboxSimulateOrderAddressRequest
+type CreateSandboxSimulateOrderAddressRequest struct {
+	OrderId string `json:"orderId"`
+	Address *CreateSandboxSimulateOrderAddressRequestAddress `json:"address,omitempty"`
+}
+
+// NewCreateSandboxSimulateOrderAddressRequest instantiates a new CreateSandboxSimulateOrderAddressRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateSandboxSimulateOrderAddressRequest(orderId string) *CreateSandboxSimulateOrderAddressRequest {
+	this := CreateSandboxSimulateOrderAddressRequest{}
+	this.OrderId = orderId
+	return &this
+}
+
+// NewCreateSandboxSimulateOrderAddressRequestWithDefaults instantiates a new CreateSandboxSimulateOrderAddressRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateSandboxSimulateOrderAddressRequestWithDefaults() *CreateSandboxSimulateOrderAddressRequest {
+	this := CreateSandboxSimulateOrderAddressRequest{}
+	return &this
+}
+
+// GetOrderId returns the OrderId field value
+func (o *CreateSandboxSimulateOrderAddressRequest) GetOrderId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.OrderId
+}
+
+// GetOrderIdOk returns a tuple with the OrderId field value
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderAddressRequest) GetOrderIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OrderId, true
+}
+
+// SetOrderId sets field value
+func (o *CreateSandboxSimulateOrderAddressRequest) SetOrderId(v string) {
+	o.OrderId = v
+}
+
+// GetAddress returns the Address field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateOrderAddressRequest) GetAddress() CreateSandboxSimulateOrderAddressRequestAddress {
+	if o == nil || o.Address == nil {
+		var ret CreateSandboxSimulateOrderAddressRequestAddress
+		return ret
+	}
+	return *o.Address
+}
+
+// GetAddressOk returns a tuple with the Address field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderAddressRequest) GetAddressOk() (*CreateSandboxSimulateOrderAddressRequestAddress, bool) {
+	if o == nil || o.Address == nil {
+		return nil, false
+	}
+	return o.Address, true
+}
+
+// HasAddress returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateOrderAddressRequest) HasAddress() bool {
+	if o != nil && o.Address != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAddress gets a reference to the given CreateSandboxSimulateOrderAddressRequestAddress and assigns it to the Address field.
+func (o *CreateSandboxSimulateOrderAddressRequest) SetAddress(v CreateSandboxSimulateOrderAddressRequestAddress) {
+	o.Address = &v
+}
+
+func (o CreateSandboxSimulateOrderAddressRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["orderId"] = o.OrderId
+	}
+	if o.Address != nil {
+		toSerialize["address"] = o.Address
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateSandboxSimulateOrderAddressRequest struct {
+	value *CreateSandboxSimulateOrderAddressRequest
+	isSet bool
+}
+
+func (v NullableCreateSandboxSimulateOrderAddressRequest) Get() *CreateSandboxSimulateOrderAddressRequest {
+	return v.value
+}
+
+func (v *NullableCreateSandboxSimulateOrderAddressRequest) Set(val *CreateSandboxSimulateOrderAddressRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSandboxSimulateOrderAddressRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSandboxSimulateOrderAddressRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSandboxSimulateOrderAddressRequest(val *CreateSandboxSimulateOrderAddressRequest) *NullableCreateSandboxSimulateOrderAddressRequest {
+	return &NullableCreateSandboxSimulateOrderAddressRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateSandboxSimulateOrderAddressRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSandboxSimulateOrderAddressRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateSandboxSimulateOrderAddressRequestAddress struct for CreateSandboxSimulateOrderAddressRequestAddress
+type CreateSandboxSimulateOrderAddressRequestAddress struct {
+	Name string `json:"name"`
+	Line1 string `json:"line1"`
+	City string `json:"city"`
+	State string `json:"state"`
+	Zip string `json:"zip"`
+	Country string `json:"country"`
+	Line2 *string `json:"line2,omitempty"`
+	Phone *string `json:"phone,omitempty"`
+}
+
+// NewCreateSandboxSimulateOrderAddressRequestAddress instantiates a new CreateSandboxSimulateOrderAddressRequestAddress object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateSandboxSimulateOrderAddressRequestAddress(name string, line1 string, city string, state string, zip string, country string) *CreateSandboxSimulateOrderAddressRequestAddress {
+	this := CreateSandboxSimulateOrderAddressRequestAddress{}
+	this.Name = name
+	this.Line1 = line1
+	this.City = city
+	this.State = state
+	this.Zip = zip
+	this.Country = country
+	return &this
+}
+
+// NewCreateSandboxSimulateOrderAddressRequestAddressWithDefaults instantiates a new CreateSandboxSimulateOrderAddressRequestAddress object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateSandboxSimulateOrderAddressRequestAddressWithDefaults() *CreateSandboxSimulateOrderAddressRequestAddress {
+	this := CreateSandboxSimulateOrderAddressRequestAddress{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) SetName(v string) {
+	o.Name = v
+}
+
+// GetLine1 returns the Line1 field value
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) GetLine1() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Line1
+}
+
+// GetLine1Ok returns a tuple with the Line1 field value
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) GetLine1Ok() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Line1, true
+}
+
+// SetLine1 sets field value
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) SetLine1(v string) {
+	o.Line1 = v
+}
+
+// GetCity returns the City field value
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) GetCity() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.City
+}
+
+// GetCityOk returns a tuple with the City field value
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) GetCityOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.City, true
+}
+
+// SetCity sets field value
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) SetCity(v string) {
+	o.City = v
+}
+
+// GetState returns the State field value
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) GetState() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.State
+}
+
+// GetStateOk returns a tuple with the State field value
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) GetStateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.State, true
+}
+
+// SetState sets field value
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) SetState(v string) {
+	o.State = v
+}
+
+// GetZip returns the Zip field value
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) GetZip() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Zip
+}
+
+// GetZipOk returns a tuple with the Zip field value
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) GetZipOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Zip, true
+}
+
+// SetZip sets field value
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) SetZip(v string) {
+	o.Zip = v
+}
+
+// GetCountry returns the Country field value
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) GetCountry() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Country
+}
+
+// GetCountryOk returns a tuple with the Country field value
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) GetCountryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Country, true
+}
+
+// SetCountry sets field value
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) SetCountry(v string) {
+	o.Country = v
+}
+
+// GetLine2 returns the Line2 field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) GetLine2() string {
+	if o == nil || o.Line2 == nil {
+		var ret string
+		return ret
+	}
+	return *o.Line2
+}
+
+// GetLine2Ok returns a tuple with the Line2 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) GetLine2Ok() (*string, bool) {
+	if o == nil || o.Line2 == nil {
+		return nil, false
+	}
+	return o.Line2, true
+}
+
+// HasLine2 returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) HasLine2() bool {
+	if o != nil && o.Line2 != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLine2 gets a reference to the given string and assigns it to the Line2 field.
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) SetLine2(v string) {
+	o.Line2 = &v
+}
+
+// GetPhone returns the Phone field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) GetPhone() string {
+	if o == nil || o.Phone == nil {
+		var ret string
+		return ret
+	}
+	return *o.Phone
+}
+
+// GetPhoneOk returns a tuple with the Phone field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) GetPhoneOk() (*string, bool) {
+	if o == nil || o.Phone == nil {
+		return nil, false
+	}
+	return o.Phone, true
+}
+
+// HasPhone returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) HasPhone() bool {
+	if o != nil && o.Phone != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPhone gets a reference to the given string and assigns it to the Phone field.
+func (o *CreateSandboxSimulateOrderAddressRequestAddress) SetPhone(v string) {
+	o.Phone = &v
+}
+
+func (o CreateSandboxSimulateOrderAddressRequestAddress) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["line1"] = o.Line1
+	}
+	if true {
+		toSerialize["city"] = o.City
+	}
+	if true {
+		toSerialize["state"] = o.State
+	}
+	if true {
+		toSerialize["zip"] = o.Zip
+	}
+	if true {
+		toSerialize["country"] = o.Country
+	}
+	if o.Line2 != nil {
+		toSerialize["line2"] = o.Line2
+	}
+	if o.Phone != nil {
+		toSerialize["phone"] = o.Phone
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateSandboxSimulateOrderAddressRequestAddress struct {
+	value *CreateSandboxSimulateOrderAddressRequestAddress
+	isSet bool
+}
+
+func (v NullableCreateSandboxSimulateOrderAddressRequestAddress) Get() *CreateSandboxSimulateOrderAddressRequestAddress {
+	return v.value
+}
+
+func (v *NullableCreateSandboxSimulateOrderAddressRequestAddress) Set(val *CreateSandboxSimulateOrderAddressRequestAddress) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSandboxSimulateOrderAddressRequestAddress) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSandboxSimulateOrderAddressRequestAddress) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSandboxSimulateOrderAddressRequestAddress(val *CreateSandboxSimulateOrderAddressRequestAddress) *NullableCreateSandboxSimulateOrderAddressRequestAddress {
+	return &NullableCreateSandboxSimulateOrderAddressRequestAddress{value: val, isSet: true}
+}
+
+func (v NullableCreateSandboxSimulateOrderAddressRequestAddress) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSandboxSimulateOrderAddressRequestAddress) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1754,6 +2501,617 @@ func (v *NullableCreateSandboxSimulateOrderDeliveredResponse) UnmarshalJSON(src 
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateSandboxSimulateOrderRequest struct for CreateSandboxSimulateOrderRequest
+type CreateSandboxSimulateOrderRequest struct {
+	Lines []CreateSandboxSimulateOrderRequestLines `json:"lines"`
+	Platform *string `json:"platform,omitempty"`
+	Address *string `json:"address,omitempty"`
+	Buyer *CreateSandboxSimulateOrderRequestBuyer `json:"buyer,omitempty"`
+	ShippingCharged *float32 `json:"shippingCharged,omitempty"`
+}
+
+// NewCreateSandboxSimulateOrderRequest instantiates a new CreateSandboxSimulateOrderRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateSandboxSimulateOrderRequest(lines []CreateSandboxSimulateOrderRequestLines) *CreateSandboxSimulateOrderRequest {
+	this := CreateSandboxSimulateOrderRequest{}
+	this.Lines = lines
+	return &this
+}
+
+// NewCreateSandboxSimulateOrderRequestWithDefaults instantiates a new CreateSandboxSimulateOrderRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateSandboxSimulateOrderRequestWithDefaults() *CreateSandboxSimulateOrderRequest {
+	this := CreateSandboxSimulateOrderRequest{}
+	return &this
+}
+
+// GetLines returns the Lines field value
+func (o *CreateSandboxSimulateOrderRequest) GetLines() []CreateSandboxSimulateOrderRequestLines {
+	if o == nil {
+		var ret []CreateSandboxSimulateOrderRequestLines
+		return ret
+	}
+
+	return o.Lines
+}
+
+// GetLinesOk returns a tuple with the Lines field value
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderRequest) GetLinesOk() ([]CreateSandboxSimulateOrderRequestLines, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Lines, true
+}
+
+// SetLines sets field value
+func (o *CreateSandboxSimulateOrderRequest) SetLines(v []CreateSandboxSimulateOrderRequestLines) {
+	o.Lines = v
+}
+
+// GetPlatform returns the Platform field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateOrderRequest) GetPlatform() string {
+	if o == nil || o.Platform == nil {
+		var ret string
+		return ret
+	}
+	return *o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderRequest) GetPlatformOk() (*string, bool) {
+	if o == nil || o.Platform == nil {
+		return nil, false
+	}
+	return o.Platform, true
+}
+
+// HasPlatform returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateOrderRequest) HasPlatform() bool {
+	if o != nil && o.Platform != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPlatform gets a reference to the given string and assigns it to the Platform field.
+func (o *CreateSandboxSimulateOrderRequest) SetPlatform(v string) {
+	o.Platform = &v
+}
+
+// GetAddress returns the Address field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateOrderRequest) GetAddress() string {
+	if o == nil || o.Address == nil {
+		var ret string
+		return ret
+	}
+	return *o.Address
+}
+
+// GetAddressOk returns a tuple with the Address field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderRequest) GetAddressOk() (*string, bool) {
+	if o == nil || o.Address == nil {
+		return nil, false
+	}
+	return o.Address, true
+}
+
+// HasAddress returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateOrderRequest) HasAddress() bool {
+	if o != nil && o.Address != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAddress gets a reference to the given string and assigns it to the Address field.
+func (o *CreateSandboxSimulateOrderRequest) SetAddress(v string) {
+	o.Address = &v
+}
+
+// GetBuyer returns the Buyer field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateOrderRequest) GetBuyer() CreateSandboxSimulateOrderRequestBuyer {
+	if o == nil || o.Buyer == nil {
+		var ret CreateSandboxSimulateOrderRequestBuyer
+		return ret
+	}
+	return *o.Buyer
+}
+
+// GetBuyerOk returns a tuple with the Buyer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderRequest) GetBuyerOk() (*CreateSandboxSimulateOrderRequestBuyer, bool) {
+	if o == nil || o.Buyer == nil {
+		return nil, false
+	}
+	return o.Buyer, true
+}
+
+// HasBuyer returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateOrderRequest) HasBuyer() bool {
+	if o != nil && o.Buyer != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBuyer gets a reference to the given CreateSandboxSimulateOrderRequestBuyer and assigns it to the Buyer field.
+func (o *CreateSandboxSimulateOrderRequest) SetBuyer(v CreateSandboxSimulateOrderRequestBuyer) {
+	o.Buyer = &v
+}
+
+// GetShippingCharged returns the ShippingCharged field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateOrderRequest) GetShippingCharged() float32 {
+	if o == nil || o.ShippingCharged == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ShippingCharged
+}
+
+// GetShippingChargedOk returns a tuple with the ShippingCharged field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderRequest) GetShippingChargedOk() (*float32, bool) {
+	if o == nil || o.ShippingCharged == nil {
+		return nil, false
+	}
+	return o.ShippingCharged, true
+}
+
+// HasShippingCharged returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateOrderRequest) HasShippingCharged() bool {
+	if o != nil && o.ShippingCharged != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetShippingCharged gets a reference to the given float32 and assigns it to the ShippingCharged field.
+func (o *CreateSandboxSimulateOrderRequest) SetShippingCharged(v float32) {
+	o.ShippingCharged = &v
+}
+
+func (o CreateSandboxSimulateOrderRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["lines"] = o.Lines
+	}
+	if o.Platform != nil {
+		toSerialize["platform"] = o.Platform
+	}
+	if o.Address != nil {
+		toSerialize["address"] = o.Address
+	}
+	if o.Buyer != nil {
+		toSerialize["buyer"] = o.Buyer
+	}
+	if o.ShippingCharged != nil {
+		toSerialize["shippingCharged"] = o.ShippingCharged
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateSandboxSimulateOrderRequest struct {
+	value *CreateSandboxSimulateOrderRequest
+	isSet bool
+}
+
+func (v NullableCreateSandboxSimulateOrderRequest) Get() *CreateSandboxSimulateOrderRequest {
+	return v.value
+}
+
+func (v *NullableCreateSandboxSimulateOrderRequest) Set(val *CreateSandboxSimulateOrderRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSandboxSimulateOrderRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSandboxSimulateOrderRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSandboxSimulateOrderRequest(val *CreateSandboxSimulateOrderRequest) *NullableCreateSandboxSimulateOrderRequest {
+	return &NullableCreateSandboxSimulateOrderRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateSandboxSimulateOrderRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSandboxSimulateOrderRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateSandboxSimulateOrderRequestBuyer struct for CreateSandboxSimulateOrderRequestBuyer
+type CreateSandboxSimulateOrderRequestBuyer struct {
+	Username *string `json:"username,omitempty"`
+	Email *string `json:"email,omitempty"`
+	Address *CreateSandboxSimulateOrderAddressRequestAddress `json:"address,omitempty"`
+}
+
+// NewCreateSandboxSimulateOrderRequestBuyer instantiates a new CreateSandboxSimulateOrderRequestBuyer object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateSandboxSimulateOrderRequestBuyer() *CreateSandboxSimulateOrderRequestBuyer {
+	this := CreateSandboxSimulateOrderRequestBuyer{}
+	return &this
+}
+
+// NewCreateSandboxSimulateOrderRequestBuyerWithDefaults instantiates a new CreateSandboxSimulateOrderRequestBuyer object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateSandboxSimulateOrderRequestBuyerWithDefaults() *CreateSandboxSimulateOrderRequestBuyer {
+	this := CreateSandboxSimulateOrderRequestBuyer{}
+	return &this
+}
+
+// GetUsername returns the Username field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateOrderRequestBuyer) GetUsername() string {
+	if o == nil || o.Username == nil {
+		var ret string
+		return ret
+	}
+	return *o.Username
+}
+
+// GetUsernameOk returns a tuple with the Username field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderRequestBuyer) GetUsernameOk() (*string, bool) {
+	if o == nil || o.Username == nil {
+		return nil, false
+	}
+	return o.Username, true
+}
+
+// HasUsername returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateOrderRequestBuyer) HasUsername() bool {
+	if o != nil && o.Username != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetUsername gets a reference to the given string and assigns it to the Username field.
+func (o *CreateSandboxSimulateOrderRequestBuyer) SetUsername(v string) {
+	o.Username = &v
+}
+
+// GetEmail returns the Email field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateOrderRequestBuyer) GetEmail() string {
+	if o == nil || o.Email == nil {
+		var ret string
+		return ret
+	}
+	return *o.Email
+}
+
+// GetEmailOk returns a tuple with the Email field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderRequestBuyer) GetEmailOk() (*string, bool) {
+	if o == nil || o.Email == nil {
+		return nil, false
+	}
+	return o.Email, true
+}
+
+// HasEmail returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateOrderRequestBuyer) HasEmail() bool {
+	if o != nil && o.Email != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetEmail gets a reference to the given string and assigns it to the Email field.
+func (o *CreateSandboxSimulateOrderRequestBuyer) SetEmail(v string) {
+	o.Email = &v
+}
+
+// GetAddress returns the Address field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateOrderRequestBuyer) GetAddress() CreateSandboxSimulateOrderAddressRequestAddress {
+	if o == nil || o.Address == nil {
+		var ret CreateSandboxSimulateOrderAddressRequestAddress
+		return ret
+	}
+	return *o.Address
+}
+
+// GetAddressOk returns a tuple with the Address field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderRequestBuyer) GetAddressOk() (*CreateSandboxSimulateOrderAddressRequestAddress, bool) {
+	if o == nil || o.Address == nil {
+		return nil, false
+	}
+	return o.Address, true
+}
+
+// HasAddress returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateOrderRequestBuyer) HasAddress() bool {
+	if o != nil && o.Address != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAddress gets a reference to the given CreateSandboxSimulateOrderAddressRequestAddress and assigns it to the Address field.
+func (o *CreateSandboxSimulateOrderRequestBuyer) SetAddress(v CreateSandboxSimulateOrderAddressRequestAddress) {
+	o.Address = &v
+}
+
+func (o CreateSandboxSimulateOrderRequestBuyer) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Username != nil {
+		toSerialize["username"] = o.Username
+	}
+	if o.Email != nil {
+		toSerialize["email"] = o.Email
+	}
+	if o.Address != nil {
+		toSerialize["address"] = o.Address
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateSandboxSimulateOrderRequestBuyer struct {
+	value *CreateSandboxSimulateOrderRequestBuyer
+	isSet bool
+}
+
+func (v NullableCreateSandboxSimulateOrderRequestBuyer) Get() *CreateSandboxSimulateOrderRequestBuyer {
+	return v.value
+}
+
+func (v *NullableCreateSandboxSimulateOrderRequestBuyer) Set(val *CreateSandboxSimulateOrderRequestBuyer) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSandboxSimulateOrderRequestBuyer) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSandboxSimulateOrderRequestBuyer) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSandboxSimulateOrderRequestBuyer(val *CreateSandboxSimulateOrderRequestBuyer) *NullableCreateSandboxSimulateOrderRequestBuyer {
+	return &NullableCreateSandboxSimulateOrderRequestBuyer{value: val, isSet: true}
+}
+
+func (v NullableCreateSandboxSimulateOrderRequestBuyer) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSandboxSimulateOrderRequestBuyer) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateSandboxSimulateOrderRequestLines struct for CreateSandboxSimulateOrderRequestLines
+type CreateSandboxSimulateOrderRequestLines struct {
+	ListingId *string `json:"listingId,omitempty"`
+	Sku *string `json:"sku,omitempty"`
+	Quantity *float32 `json:"quantity,omitempty"`
+	UnitPrice *float32 `json:"unitPrice,omitempty"`
+}
+
+// NewCreateSandboxSimulateOrderRequestLines instantiates a new CreateSandboxSimulateOrderRequestLines object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateSandboxSimulateOrderRequestLines() *CreateSandboxSimulateOrderRequestLines {
+	this := CreateSandboxSimulateOrderRequestLines{}
+	return &this
+}
+
+// NewCreateSandboxSimulateOrderRequestLinesWithDefaults instantiates a new CreateSandboxSimulateOrderRequestLines object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateSandboxSimulateOrderRequestLinesWithDefaults() *CreateSandboxSimulateOrderRequestLines {
+	this := CreateSandboxSimulateOrderRequestLines{}
+	return &this
+}
+
+// GetListingId returns the ListingId field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateOrderRequestLines) GetListingId() string {
+	if o == nil || o.ListingId == nil {
+		var ret string
+		return ret
+	}
+	return *o.ListingId
+}
+
+// GetListingIdOk returns a tuple with the ListingId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderRequestLines) GetListingIdOk() (*string, bool) {
+	if o == nil || o.ListingId == nil {
+		return nil, false
+	}
+	return o.ListingId, true
+}
+
+// HasListingId returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateOrderRequestLines) HasListingId() bool {
+	if o != nil && o.ListingId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetListingId gets a reference to the given string and assigns it to the ListingId field.
+func (o *CreateSandboxSimulateOrderRequestLines) SetListingId(v string) {
+	o.ListingId = &v
+}
+
+// GetSku returns the Sku field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateOrderRequestLines) GetSku() string {
+	if o == nil || o.Sku == nil {
+		var ret string
+		return ret
+	}
+	return *o.Sku
+}
+
+// GetSkuOk returns a tuple with the Sku field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderRequestLines) GetSkuOk() (*string, bool) {
+	if o == nil || o.Sku == nil {
+		return nil, false
+	}
+	return o.Sku, true
+}
+
+// HasSku returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateOrderRequestLines) HasSku() bool {
+	if o != nil && o.Sku != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSku gets a reference to the given string and assigns it to the Sku field.
+func (o *CreateSandboxSimulateOrderRequestLines) SetSku(v string) {
+	o.Sku = &v
+}
+
+// GetQuantity returns the Quantity field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateOrderRequestLines) GetQuantity() float32 {
+	if o == nil || o.Quantity == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Quantity
+}
+
+// GetQuantityOk returns a tuple with the Quantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderRequestLines) GetQuantityOk() (*float32, bool) {
+	if o == nil || o.Quantity == nil {
+		return nil, false
+	}
+	return o.Quantity, true
+}
+
+// HasQuantity returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateOrderRequestLines) HasQuantity() bool {
+	if o != nil && o.Quantity != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetQuantity gets a reference to the given float32 and assigns it to the Quantity field.
+func (o *CreateSandboxSimulateOrderRequestLines) SetQuantity(v float32) {
+	o.Quantity = &v
+}
+
+// GetUnitPrice returns the UnitPrice field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateOrderRequestLines) GetUnitPrice() float32 {
+	if o == nil || o.UnitPrice == nil {
+		var ret float32
+		return ret
+	}
+	return *o.UnitPrice
+}
+
+// GetUnitPriceOk returns a tuple with the UnitPrice field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateOrderRequestLines) GetUnitPriceOk() (*float32, bool) {
+	if o == nil || o.UnitPrice == nil {
+		return nil, false
+	}
+	return o.UnitPrice, true
+}
+
+// HasUnitPrice returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateOrderRequestLines) HasUnitPrice() bool {
+	if o != nil && o.UnitPrice != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetUnitPrice gets a reference to the given float32 and assigns it to the UnitPrice field.
+func (o *CreateSandboxSimulateOrderRequestLines) SetUnitPrice(v float32) {
+	o.UnitPrice = &v
+}
+
+func (o CreateSandboxSimulateOrderRequestLines) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ListingId != nil {
+		toSerialize["listingId"] = o.ListingId
+	}
+	if o.Sku != nil {
+		toSerialize["sku"] = o.Sku
+	}
+	if o.Quantity != nil {
+		toSerialize["quantity"] = o.Quantity
+	}
+	if o.UnitPrice != nil {
+		toSerialize["unitPrice"] = o.UnitPrice
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateSandboxSimulateOrderRequestLines struct {
+	value *CreateSandboxSimulateOrderRequestLines
+	isSet bool
+}
+
+func (v NullableCreateSandboxSimulateOrderRequestLines) Get() *CreateSandboxSimulateOrderRequestLines {
+	return v.value
+}
+
+func (v *NullableCreateSandboxSimulateOrderRequestLines) Set(val *CreateSandboxSimulateOrderRequestLines) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSandboxSimulateOrderRequestLines) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSandboxSimulateOrderRequestLines) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSandboxSimulateOrderRequestLines(val *CreateSandboxSimulateOrderRequestLines) *NullableCreateSandboxSimulateOrderRequestLines {
+	return &NullableCreateSandboxSimulateOrderRequestLines{value: val, isSet: true}
+}
+
+func (v NullableCreateSandboxSimulateOrderRequestLines) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSandboxSimulateOrderRequestLines) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateSandboxSimulateOrderResponse struct for CreateSandboxSimulateOrderResponse
 type CreateSandboxSimulateOrderResponse struct {
 	Platform string `json:"platform"`
@@ -1928,6 +3286,169 @@ func (v NullableCreateSandboxSimulateOrderResponse) MarshalJSON() ([]byte, error
 }
 
 func (v *NullableCreateSandboxSimulateOrderResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateSandboxSimulateRefundRequest struct for CreateSandboxSimulateRefundRequest
+type CreateSandboxSimulateRefundRequest struct {
+	OrderId string `json:"orderId"`
+	Reason *string `json:"reason,omitempty"`
+	Amount *float32 `json:"amount,omitempty"`
+}
+
+// NewCreateSandboxSimulateRefundRequest instantiates a new CreateSandboxSimulateRefundRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateSandboxSimulateRefundRequest(orderId string) *CreateSandboxSimulateRefundRequest {
+	this := CreateSandboxSimulateRefundRequest{}
+	this.OrderId = orderId
+	return &this
+}
+
+// NewCreateSandboxSimulateRefundRequestWithDefaults instantiates a new CreateSandboxSimulateRefundRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateSandboxSimulateRefundRequestWithDefaults() *CreateSandboxSimulateRefundRequest {
+	this := CreateSandboxSimulateRefundRequest{}
+	return &this
+}
+
+// GetOrderId returns the OrderId field value
+func (o *CreateSandboxSimulateRefundRequest) GetOrderId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.OrderId
+}
+
+// GetOrderIdOk returns a tuple with the OrderId field value
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateRefundRequest) GetOrderIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OrderId, true
+}
+
+// SetOrderId sets field value
+func (o *CreateSandboxSimulateRefundRequest) SetOrderId(v string) {
+	o.OrderId = v
+}
+
+// GetReason returns the Reason field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateRefundRequest) GetReason() string {
+	if o == nil || o.Reason == nil {
+		var ret string
+		return ret
+	}
+	return *o.Reason
+}
+
+// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateRefundRequest) GetReasonOk() (*string, bool) {
+	if o == nil || o.Reason == nil {
+		return nil, false
+	}
+	return o.Reason, true
+}
+
+// HasReason returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateRefundRequest) HasReason() bool {
+	if o != nil && o.Reason != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReason gets a reference to the given string and assigns it to the Reason field.
+func (o *CreateSandboxSimulateRefundRequest) SetReason(v string) {
+	o.Reason = &v
+}
+
+// GetAmount returns the Amount field value if set, zero value otherwise.
+func (o *CreateSandboxSimulateRefundRequest) GetAmount() float32 {
+	if o == nil || o.Amount == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Amount
+}
+
+// GetAmountOk returns a tuple with the Amount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSandboxSimulateRefundRequest) GetAmountOk() (*float32, bool) {
+	if o == nil || o.Amount == nil {
+		return nil, false
+	}
+	return o.Amount, true
+}
+
+// HasAmount returns a boolean if a field has been set.
+func (o *CreateSandboxSimulateRefundRequest) HasAmount() bool {
+	if o != nil && o.Amount != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAmount gets a reference to the given float32 and assigns it to the Amount field.
+func (o *CreateSandboxSimulateRefundRequest) SetAmount(v float32) {
+	o.Amount = &v
+}
+
+func (o CreateSandboxSimulateRefundRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["orderId"] = o.OrderId
+	}
+	if o.Reason != nil {
+		toSerialize["reason"] = o.Reason
+	}
+	if o.Amount != nil {
+		toSerialize["amount"] = o.Amount
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateSandboxSimulateRefundRequest struct {
+	value *CreateSandboxSimulateRefundRequest
+	isSet bool
+}
+
+func (v NullableCreateSandboxSimulateRefundRequest) Get() *CreateSandboxSimulateRefundRequest {
+	return v.value
+}
+
+func (v *NullableCreateSandboxSimulateRefundRequest) Set(val *CreateSandboxSimulateRefundRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSandboxSimulateRefundRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSandboxSimulateRefundRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSandboxSimulateRefundRequest(val *CreateSandboxSimulateRefundRequest) *NullableCreateSandboxSimulateRefundRequest {
+	return &NullableCreateSandboxSimulateRefundRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateSandboxSimulateRefundRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSandboxSimulateRefundRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

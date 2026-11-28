@@ -15,6 +15,199 @@ import (
 	"time"
 )
 
+// CreatePolicyPresetRequest struct for CreatePolicyPresetRequest
+type CreatePolicyPresetRequest struct {
+	Kind string `json:"kind"`
+	Name string `json:"name"`
+	// Absent or {} = a copy of the current default of this kind (else a starter policy).
+	Policy map[string]interface{} `json:"policy,omitempty"`
+	IsDefault *bool `json:"isDefault,omitempty"`
+}
+
+// NewCreatePolicyPresetRequest instantiates a new CreatePolicyPresetRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreatePolicyPresetRequest(kind string, name string) *CreatePolicyPresetRequest {
+	this := CreatePolicyPresetRequest{}
+	this.Kind = kind
+	this.Name = name
+	return &this
+}
+
+// NewCreatePolicyPresetRequestWithDefaults instantiates a new CreatePolicyPresetRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreatePolicyPresetRequestWithDefaults() *CreatePolicyPresetRequest {
+	this := CreatePolicyPresetRequest{}
+	return &this
+}
+
+// GetKind returns the Kind field value
+func (o *CreatePolicyPresetRequest) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *CreatePolicyPresetRequest) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *CreatePolicyPresetRequest) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetName returns the Name field value
+func (o *CreatePolicyPresetRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreatePolicyPresetRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreatePolicyPresetRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetPolicy returns the Policy field value if set, zero value otherwise.
+func (o *CreatePolicyPresetRequest) GetPolicy() map[string]interface{} {
+	if o == nil || o.Policy == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Policy
+}
+
+// GetPolicyOk returns a tuple with the Policy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePolicyPresetRequest) GetPolicyOk() (map[string]interface{}, bool) {
+	if o == nil || o.Policy == nil {
+		return nil, false
+	}
+	return o.Policy, true
+}
+
+// HasPolicy returns a boolean if a field has been set.
+func (o *CreatePolicyPresetRequest) HasPolicy() bool {
+	if o != nil && o.Policy != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPolicy gets a reference to the given map[string]interface{} and assigns it to the Policy field.
+func (o *CreatePolicyPresetRequest) SetPolicy(v map[string]interface{}) {
+	o.Policy = v
+}
+
+// GetIsDefault returns the IsDefault field value if set, zero value otherwise.
+func (o *CreatePolicyPresetRequest) GetIsDefault() bool {
+	if o == nil || o.IsDefault == nil {
+		var ret bool
+		return ret
+	}
+	return *o.IsDefault
+}
+
+// GetIsDefaultOk returns a tuple with the IsDefault field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePolicyPresetRequest) GetIsDefaultOk() (*bool, bool) {
+	if o == nil || o.IsDefault == nil {
+		return nil, false
+	}
+	return o.IsDefault, true
+}
+
+// HasIsDefault returns a boolean if a field has been set.
+func (o *CreatePolicyPresetRequest) HasIsDefault() bool {
+	if o != nil && o.IsDefault != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetIsDefault gets a reference to the given bool and assigns it to the IsDefault field.
+func (o *CreatePolicyPresetRequest) SetIsDefault(v bool) {
+	o.IsDefault = &v
+}
+
+func (o CreatePolicyPresetRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if o.Policy != nil {
+		toSerialize["policy"] = o.Policy
+	}
+	if o.IsDefault != nil {
+		toSerialize["isDefault"] = o.IsDefault
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreatePolicyPresetRequest struct {
+	value *CreatePolicyPresetRequest
+	isSet bool
+}
+
+func (v NullableCreatePolicyPresetRequest) Get() *CreatePolicyPresetRequest {
+	return v.value
+}
+
+func (v *NullableCreatePolicyPresetRequest) Set(val *CreatePolicyPresetRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreatePolicyPresetRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreatePolicyPresetRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreatePolicyPresetRequest(val *CreatePolicyPresetRequest) *NullableCreatePolicyPresetRequest {
+	return &NullableCreatePolicyPresetRequest{value: val, isSet: true}
+}
+
+func (v NullableCreatePolicyPresetRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreatePolicyPresetRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreatePolicyPresetResponse struct for CreatePolicyPresetResponse
 type CreatePolicyPresetResponse struct {
 	Warnings []string `json:"warnings"`
@@ -27,6 +220,7 @@ type CreatePolicyPresetResponse struct {
 	UpdatedAt time.Time `json:"updatedAt"`
 	UserId string `json:"userId"`
 	IsDefault bool `json:"isDefault"`
+	StorefrontId NullableString `json:"storefrontId,omitempty"`
 	Kind string `json:"kind"`
 	Revision float32 `json:"revision"`
 	HasDomesticRules bool `json:"hasDomesticRules"`
@@ -302,6 +496,48 @@ func (o *CreatePolicyPresetResponse) SetIsDefault(v bool) {
 	o.IsDefault = v
 }
 
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreatePolicyPresetResponse) GetStorefrontId() string {
+	if o == nil || o.StorefrontId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId.Get()
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreatePolicyPresetResponse) GetStorefrontIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *CreatePolicyPresetResponse) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
+func (o *CreatePolicyPresetResponse) SetStorefrontId(v string) {
+	o.StorefrontId.Set(&v)
+}
+// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
+func (o *CreatePolicyPresetResponse) SetStorefrontIdNil() {
+	o.StorefrontId.Set(nil)
+}
+
+// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
+func (o *CreatePolicyPresetResponse) UnsetStorefrontId() {
+	o.StorefrontId.Unset()
+}
+
 // GetKind returns the Kind field value
 func (o *CreatePolicyPresetResponse) GetKind() string {
 	if o == nil {
@@ -405,6 +641,9 @@ func (o CreatePolicyPresetResponse) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["isDefault"] = o.IsDefault
+	}
+	if o.StorefrontId.IsSet() {
+		toSerialize["storefrontId"] = o.StorefrontId.Get()
 	}
 	if true {
 		toSerialize["kind"] = o.Kind
@@ -802,6 +1041,2315 @@ func (v *NullableDeletePolicyPresetResponse) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// GetPolicyGeneralResponse struct for GetPolicyGeneralResponse
+type GetPolicyGeneralResponse struct {
+	Vacation GetPolicyGeneralResponseVacation `json:"vacation"`
+}
+
+// NewGetPolicyGeneralResponse instantiates a new GetPolicyGeneralResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetPolicyGeneralResponse(vacation GetPolicyGeneralResponseVacation) *GetPolicyGeneralResponse {
+	this := GetPolicyGeneralResponse{}
+	this.Vacation = vacation
+	return &this
+}
+
+// NewGetPolicyGeneralResponseWithDefaults instantiates a new GetPolicyGeneralResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetPolicyGeneralResponseWithDefaults() *GetPolicyGeneralResponse {
+	this := GetPolicyGeneralResponse{}
+	return &this
+}
+
+// GetVacation returns the Vacation field value
+func (o *GetPolicyGeneralResponse) GetVacation() GetPolicyGeneralResponseVacation {
+	if o == nil {
+		var ret GetPolicyGeneralResponseVacation
+		return ret
+	}
+
+	return o.Vacation
+}
+
+// GetVacationOk returns a tuple with the Vacation field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyGeneralResponse) GetVacationOk() (*GetPolicyGeneralResponseVacation, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Vacation, true
+}
+
+// SetVacation sets field value
+func (o *GetPolicyGeneralResponse) SetVacation(v GetPolicyGeneralResponseVacation) {
+	o.Vacation = v
+}
+
+func (o GetPolicyGeneralResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["vacation"] = o.Vacation
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetPolicyGeneralResponse struct {
+	value *GetPolicyGeneralResponse
+	isSet bool
+}
+
+func (v NullableGetPolicyGeneralResponse) Get() *GetPolicyGeneralResponse {
+	return v.value
+}
+
+func (v *NullableGetPolicyGeneralResponse) Set(val *GetPolicyGeneralResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetPolicyGeneralResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetPolicyGeneralResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetPolicyGeneralResponse(val *GetPolicyGeneralResponse) *NullableGetPolicyGeneralResponse {
+	return &NullableGetPolicyGeneralResponse{value: val, isSet: true}
+}
+
+func (v NullableGetPolicyGeneralResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetPolicyGeneralResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetPolicyGeneralResponseVacation struct for GetPolicyGeneralResponseVacation
+type GetPolicyGeneralResponseVacation struct {
+	Enabled bool `json:"enabled"`
+	Message NullableString `json:"message,omitempty"`
+	// Scheduled start; null = from when it was turned on.
+	StartsAt NullableString `json:"startsAt,omitempty"`
+	EndsAt NullableString `json:"endsAt,omitempty"`
+	StartedAt NullableString `json:"startedAt,omitempty"`
+	Scope string `json:"scope"`
+	// scope 'accounts': the accounts vacation reaches.
+	Accounts []GetPolicyGeneralResponseVacationAccounts `json:"accounts"`
+	Actions GetPolicyGeneralResponseVacationActions `json:"actions"`
+	Scheduled bool `json:"scheduled"`
+}
+
+// NewGetPolicyGeneralResponseVacation instantiates a new GetPolicyGeneralResponseVacation object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetPolicyGeneralResponseVacation(enabled bool, scope string, accounts []GetPolicyGeneralResponseVacationAccounts, actions GetPolicyGeneralResponseVacationActions, scheduled bool) *GetPolicyGeneralResponseVacation {
+	this := GetPolicyGeneralResponseVacation{}
+	this.Enabled = enabled
+	this.Scope = scope
+	this.Accounts = accounts
+	this.Actions = actions
+	this.Scheduled = scheduled
+	return &this
+}
+
+// NewGetPolicyGeneralResponseVacationWithDefaults instantiates a new GetPolicyGeneralResponseVacation object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetPolicyGeneralResponseVacationWithDefaults() *GetPolicyGeneralResponseVacation {
+	this := GetPolicyGeneralResponseVacation{}
+	return &this
+}
+
+// GetEnabled returns the Enabled field value
+func (o *GetPolicyGeneralResponseVacation) GetEnabled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyGeneralResponseVacation) GetEnabledOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Enabled, true
+}
+
+// SetEnabled sets field value
+func (o *GetPolicyGeneralResponseVacation) SetEnabled(v bool) {
+	o.Enabled = v
+}
+
+// GetMessage returns the Message field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyGeneralResponseVacation) GetMessage() string {
+	if o == nil || o.Message.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Message.Get()
+}
+
+// GetMessageOk returns a tuple with the Message field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyGeneralResponseVacation) GetMessageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Message.Get(), o.Message.IsSet()
+}
+
+// HasMessage returns a boolean if a field has been set.
+func (o *GetPolicyGeneralResponseVacation) HasMessage() bool {
+	if o != nil && o.Message.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMessage gets a reference to the given NullableString and assigns it to the Message field.
+func (o *GetPolicyGeneralResponseVacation) SetMessage(v string) {
+	o.Message.Set(&v)
+}
+// SetMessageNil sets the value for Message to be an explicit nil
+func (o *GetPolicyGeneralResponseVacation) SetMessageNil() {
+	o.Message.Set(nil)
+}
+
+// UnsetMessage ensures that no value is present for Message, not even an explicit nil
+func (o *GetPolicyGeneralResponseVacation) UnsetMessage() {
+	o.Message.Unset()
+}
+
+// GetStartsAt returns the StartsAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyGeneralResponseVacation) GetStartsAt() string {
+	if o == nil || o.StartsAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StartsAt.Get()
+}
+
+// GetStartsAtOk returns a tuple with the StartsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyGeneralResponseVacation) GetStartsAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StartsAt.Get(), o.StartsAt.IsSet()
+}
+
+// HasStartsAt returns a boolean if a field has been set.
+func (o *GetPolicyGeneralResponseVacation) HasStartsAt() bool {
+	if o != nil && o.StartsAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStartsAt gets a reference to the given NullableString and assigns it to the StartsAt field.
+func (o *GetPolicyGeneralResponseVacation) SetStartsAt(v string) {
+	o.StartsAt.Set(&v)
+}
+// SetStartsAtNil sets the value for StartsAt to be an explicit nil
+func (o *GetPolicyGeneralResponseVacation) SetStartsAtNil() {
+	o.StartsAt.Set(nil)
+}
+
+// UnsetStartsAt ensures that no value is present for StartsAt, not even an explicit nil
+func (o *GetPolicyGeneralResponseVacation) UnsetStartsAt() {
+	o.StartsAt.Unset()
+}
+
+// GetEndsAt returns the EndsAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyGeneralResponseVacation) GetEndsAt() string {
+	if o == nil || o.EndsAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.EndsAt.Get()
+}
+
+// GetEndsAtOk returns a tuple with the EndsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyGeneralResponseVacation) GetEndsAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EndsAt.Get(), o.EndsAt.IsSet()
+}
+
+// HasEndsAt returns a boolean if a field has been set.
+func (o *GetPolicyGeneralResponseVacation) HasEndsAt() bool {
+	if o != nil && o.EndsAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndsAt gets a reference to the given NullableString and assigns it to the EndsAt field.
+func (o *GetPolicyGeneralResponseVacation) SetEndsAt(v string) {
+	o.EndsAt.Set(&v)
+}
+// SetEndsAtNil sets the value for EndsAt to be an explicit nil
+func (o *GetPolicyGeneralResponseVacation) SetEndsAtNil() {
+	o.EndsAt.Set(nil)
+}
+
+// UnsetEndsAt ensures that no value is present for EndsAt, not even an explicit nil
+func (o *GetPolicyGeneralResponseVacation) UnsetEndsAt() {
+	o.EndsAt.Unset()
+}
+
+// GetStartedAt returns the StartedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyGeneralResponseVacation) GetStartedAt() string {
+	if o == nil || o.StartedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StartedAt.Get()
+}
+
+// GetStartedAtOk returns a tuple with the StartedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyGeneralResponseVacation) GetStartedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StartedAt.Get(), o.StartedAt.IsSet()
+}
+
+// HasStartedAt returns a boolean if a field has been set.
+func (o *GetPolicyGeneralResponseVacation) HasStartedAt() bool {
+	if o != nil && o.StartedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStartedAt gets a reference to the given NullableString and assigns it to the StartedAt field.
+func (o *GetPolicyGeneralResponseVacation) SetStartedAt(v string) {
+	o.StartedAt.Set(&v)
+}
+// SetStartedAtNil sets the value for StartedAt to be an explicit nil
+func (o *GetPolicyGeneralResponseVacation) SetStartedAtNil() {
+	o.StartedAt.Set(nil)
+}
+
+// UnsetStartedAt ensures that no value is present for StartedAt, not even an explicit nil
+func (o *GetPolicyGeneralResponseVacation) UnsetStartedAt() {
+	o.StartedAt.Unset()
+}
+
+// GetScope returns the Scope field value
+func (o *GetPolicyGeneralResponseVacation) GetScope() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Scope
+}
+
+// GetScopeOk returns a tuple with the Scope field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyGeneralResponseVacation) GetScopeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Scope, true
+}
+
+// SetScope sets field value
+func (o *GetPolicyGeneralResponseVacation) SetScope(v string) {
+	o.Scope = v
+}
+
+// GetAccounts returns the Accounts field value
+func (o *GetPolicyGeneralResponseVacation) GetAccounts() []GetPolicyGeneralResponseVacationAccounts {
+	if o == nil {
+		var ret []GetPolicyGeneralResponseVacationAccounts
+		return ret
+	}
+
+	return o.Accounts
+}
+
+// GetAccountsOk returns a tuple with the Accounts field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyGeneralResponseVacation) GetAccountsOk() ([]GetPolicyGeneralResponseVacationAccounts, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Accounts, true
+}
+
+// SetAccounts sets field value
+func (o *GetPolicyGeneralResponseVacation) SetAccounts(v []GetPolicyGeneralResponseVacationAccounts) {
+	o.Accounts = v
+}
+
+// GetActions returns the Actions field value
+func (o *GetPolicyGeneralResponseVacation) GetActions() GetPolicyGeneralResponseVacationActions {
+	if o == nil {
+		var ret GetPolicyGeneralResponseVacationActions
+		return ret
+	}
+
+	return o.Actions
+}
+
+// GetActionsOk returns a tuple with the Actions field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyGeneralResponseVacation) GetActionsOk() (*GetPolicyGeneralResponseVacationActions, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Actions, true
+}
+
+// SetActions sets field value
+func (o *GetPolicyGeneralResponseVacation) SetActions(v GetPolicyGeneralResponseVacationActions) {
+	o.Actions = v
+}
+
+// GetScheduled returns the Scheduled field value
+func (o *GetPolicyGeneralResponseVacation) GetScheduled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Scheduled
+}
+
+// GetScheduledOk returns a tuple with the Scheduled field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyGeneralResponseVacation) GetScheduledOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Scheduled, true
+}
+
+// SetScheduled sets field value
+func (o *GetPolicyGeneralResponseVacation) SetScheduled(v bool) {
+	o.Scheduled = v
+}
+
+func (o GetPolicyGeneralResponseVacation) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["enabled"] = o.Enabled
+	}
+	if o.Message.IsSet() {
+		toSerialize["message"] = o.Message.Get()
+	}
+	if o.StartsAt.IsSet() {
+		toSerialize["startsAt"] = o.StartsAt.Get()
+	}
+	if o.EndsAt.IsSet() {
+		toSerialize["endsAt"] = o.EndsAt.Get()
+	}
+	if o.StartedAt.IsSet() {
+		toSerialize["startedAt"] = o.StartedAt.Get()
+	}
+	if true {
+		toSerialize["scope"] = o.Scope
+	}
+	if true {
+		toSerialize["accounts"] = o.Accounts
+	}
+	if true {
+		toSerialize["actions"] = o.Actions
+	}
+	if true {
+		toSerialize["scheduled"] = o.Scheduled
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetPolicyGeneralResponseVacation struct {
+	value *GetPolicyGeneralResponseVacation
+	isSet bool
+}
+
+func (v NullableGetPolicyGeneralResponseVacation) Get() *GetPolicyGeneralResponseVacation {
+	return v.value
+}
+
+func (v *NullableGetPolicyGeneralResponseVacation) Set(val *GetPolicyGeneralResponseVacation) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetPolicyGeneralResponseVacation) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetPolicyGeneralResponseVacation) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetPolicyGeneralResponseVacation(val *GetPolicyGeneralResponseVacation) *NullableGetPolicyGeneralResponseVacation {
+	return &NullableGetPolicyGeneralResponseVacation{value: val, isSet: true}
+}
+
+func (v NullableGetPolicyGeneralResponseVacation) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetPolicyGeneralResponseVacation) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetPolicyGeneralResponseVacationAccounts struct for GetPolicyGeneralResponseVacationAccounts
+type GetPolicyGeneralResponseVacationAccounts struct {
+	Platform string `json:"platform"`
+	AccountSlot float32 `json:"accountSlot"`
+}
+
+// NewGetPolicyGeneralResponseVacationAccounts instantiates a new GetPolicyGeneralResponseVacationAccounts object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetPolicyGeneralResponseVacationAccounts(platform string, accountSlot float32) *GetPolicyGeneralResponseVacationAccounts {
+	this := GetPolicyGeneralResponseVacationAccounts{}
+	this.Platform = platform
+	this.AccountSlot = accountSlot
+	return &this
+}
+
+// NewGetPolicyGeneralResponseVacationAccountsWithDefaults instantiates a new GetPolicyGeneralResponseVacationAccounts object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetPolicyGeneralResponseVacationAccountsWithDefaults() *GetPolicyGeneralResponseVacationAccounts {
+	this := GetPolicyGeneralResponseVacationAccounts{}
+	return &this
+}
+
+// GetPlatform returns the Platform field value
+func (o *GetPolicyGeneralResponseVacationAccounts) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyGeneralResponseVacationAccounts) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *GetPolicyGeneralResponseVacationAccounts) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetAccountSlot returns the AccountSlot field value
+func (o *GetPolicyGeneralResponseVacationAccounts) GetAccountSlot() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AccountSlot
+}
+
+// GetAccountSlotOk returns a tuple with the AccountSlot field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyGeneralResponseVacationAccounts) GetAccountSlotOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AccountSlot, true
+}
+
+// SetAccountSlot sets field value
+func (o *GetPolicyGeneralResponseVacationAccounts) SetAccountSlot(v float32) {
+	o.AccountSlot = v
+}
+
+func (o GetPolicyGeneralResponseVacationAccounts) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if true {
+		toSerialize["accountSlot"] = o.AccountSlot
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetPolicyGeneralResponseVacationAccounts struct {
+	value *GetPolicyGeneralResponseVacationAccounts
+	isSet bool
+}
+
+func (v NullableGetPolicyGeneralResponseVacationAccounts) Get() *GetPolicyGeneralResponseVacationAccounts {
+	return v.value
+}
+
+func (v *NullableGetPolicyGeneralResponseVacationAccounts) Set(val *GetPolicyGeneralResponseVacationAccounts) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetPolicyGeneralResponseVacationAccounts) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetPolicyGeneralResponseVacationAccounts) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetPolicyGeneralResponseVacationAccounts(val *GetPolicyGeneralResponseVacationAccounts) *NullableGetPolicyGeneralResponseVacationAccounts {
+	return &NullableGetPolicyGeneralResponseVacationAccounts{value: val, isSet: true}
+}
+
+func (v NullableGetPolicyGeneralResponseVacationAccounts) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetPolicyGeneralResponseVacationAccounts) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetPolicyGeneralResponseVacationActions struct for GetPolicyGeneralResponseVacationActions
+type GetPolicyGeneralResponseVacationActions struct {
+	// Close the Crossly shop: checkout refuses new orders and the store shows the message.
+	CloseShop bool `json:"closeShop"`
+	// Pause scheduled automations while away.
+	PauseAutomations bool `json:"pauseAutomations"`
+	// Reply to new buyer messages with the vacation message.
+	AutoReply bool `json:"autoReply"`
+	// Turn on each marketplace's own vacation / away mode.
+	PushToMarketplaces bool `json:"pushToMarketplaces"`
+}
+
+// NewGetPolicyGeneralResponseVacationActions instantiates a new GetPolicyGeneralResponseVacationActions object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetPolicyGeneralResponseVacationActions(closeShop bool, pauseAutomations bool, autoReply bool, pushToMarketplaces bool) *GetPolicyGeneralResponseVacationActions {
+	this := GetPolicyGeneralResponseVacationActions{}
+	this.CloseShop = closeShop
+	this.PauseAutomations = pauseAutomations
+	this.AutoReply = autoReply
+	this.PushToMarketplaces = pushToMarketplaces
+	return &this
+}
+
+// NewGetPolicyGeneralResponseVacationActionsWithDefaults instantiates a new GetPolicyGeneralResponseVacationActions object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetPolicyGeneralResponseVacationActionsWithDefaults() *GetPolicyGeneralResponseVacationActions {
+	this := GetPolicyGeneralResponseVacationActions{}
+	return &this
+}
+
+// GetCloseShop returns the CloseShop field value
+func (o *GetPolicyGeneralResponseVacationActions) GetCloseShop() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.CloseShop
+}
+
+// GetCloseShopOk returns a tuple with the CloseShop field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyGeneralResponseVacationActions) GetCloseShopOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CloseShop, true
+}
+
+// SetCloseShop sets field value
+func (o *GetPolicyGeneralResponseVacationActions) SetCloseShop(v bool) {
+	o.CloseShop = v
+}
+
+// GetPauseAutomations returns the PauseAutomations field value
+func (o *GetPolicyGeneralResponseVacationActions) GetPauseAutomations() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.PauseAutomations
+}
+
+// GetPauseAutomationsOk returns a tuple with the PauseAutomations field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyGeneralResponseVacationActions) GetPauseAutomationsOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PauseAutomations, true
+}
+
+// SetPauseAutomations sets field value
+func (o *GetPolicyGeneralResponseVacationActions) SetPauseAutomations(v bool) {
+	o.PauseAutomations = v
+}
+
+// GetAutoReply returns the AutoReply field value
+func (o *GetPolicyGeneralResponseVacationActions) GetAutoReply() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.AutoReply
+}
+
+// GetAutoReplyOk returns a tuple with the AutoReply field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyGeneralResponseVacationActions) GetAutoReplyOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AutoReply, true
+}
+
+// SetAutoReply sets field value
+func (o *GetPolicyGeneralResponseVacationActions) SetAutoReply(v bool) {
+	o.AutoReply = v
+}
+
+// GetPushToMarketplaces returns the PushToMarketplaces field value
+func (o *GetPolicyGeneralResponseVacationActions) GetPushToMarketplaces() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.PushToMarketplaces
+}
+
+// GetPushToMarketplacesOk returns a tuple with the PushToMarketplaces field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyGeneralResponseVacationActions) GetPushToMarketplacesOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PushToMarketplaces, true
+}
+
+// SetPushToMarketplaces sets field value
+func (o *GetPolicyGeneralResponseVacationActions) SetPushToMarketplaces(v bool) {
+	o.PushToMarketplaces = v
+}
+
+func (o GetPolicyGeneralResponseVacationActions) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["closeShop"] = o.CloseShop
+	}
+	if true {
+		toSerialize["pauseAutomations"] = o.PauseAutomations
+	}
+	if true {
+		toSerialize["autoReply"] = o.AutoReply
+	}
+	if true {
+		toSerialize["pushToMarketplaces"] = o.PushToMarketplaces
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetPolicyGeneralResponseVacationActions struct {
+	value *GetPolicyGeneralResponseVacationActions
+	isSet bool
+}
+
+func (v NullableGetPolicyGeneralResponseVacationActions) Get() *GetPolicyGeneralResponseVacationActions {
+	return v.value
+}
+
+func (v *NullableGetPolicyGeneralResponseVacationActions) Set(val *GetPolicyGeneralResponseVacationActions) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetPolicyGeneralResponseVacationActions) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetPolicyGeneralResponseVacationActions) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetPolicyGeneralResponseVacationActions(val *GetPolicyGeneralResponseVacationActions) *NullableGetPolicyGeneralResponseVacationActions {
+	return &NullableGetPolicyGeneralResponseVacationActions{value: val, isSet: true}
+}
+
+func (v NullableGetPolicyGeneralResponseVacationActions) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetPolicyGeneralResponseVacationActions) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetPolicyPresetResponse struct for GetPolicyPresetResponse
+type GetPolicyPresetResponse struct {
+	Inherited NullableBool `json:"inherited,omitempty"`
+	Preset ListPolicyPresetsItem `json:"preset"`
+	Kind string `json:"kind"`
+	ListingCount float32 `json:"listingCount"`
+	Applications []GetPolicyPresetResponseApplications `json:"applications"`
+	History []GetPolicyPresetResponseHistory `json:"history"`
+}
+
+// NewGetPolicyPresetResponse instantiates a new GetPolicyPresetResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetPolicyPresetResponse(preset ListPolicyPresetsItem, kind string, listingCount float32, applications []GetPolicyPresetResponseApplications, history []GetPolicyPresetResponseHistory) *GetPolicyPresetResponse {
+	this := GetPolicyPresetResponse{}
+	this.Preset = preset
+	this.Kind = kind
+	this.ListingCount = listingCount
+	this.Applications = applications
+	this.History = history
+	return &this
+}
+
+// NewGetPolicyPresetResponseWithDefaults instantiates a new GetPolicyPresetResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetPolicyPresetResponseWithDefaults() *GetPolicyPresetResponse {
+	this := GetPolicyPresetResponse{}
+	return &this
+}
+
+// GetInherited returns the Inherited field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyPresetResponse) GetInherited() bool {
+	if o == nil || o.Inherited.Get() == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Inherited.Get()
+}
+
+// GetInheritedOk returns a tuple with the Inherited field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyPresetResponse) GetInheritedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Inherited.Get(), o.Inherited.IsSet()
+}
+
+// HasInherited returns a boolean if a field has been set.
+func (o *GetPolicyPresetResponse) HasInherited() bool {
+	if o != nil && o.Inherited.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInherited gets a reference to the given NullableBool and assigns it to the Inherited field.
+func (o *GetPolicyPresetResponse) SetInherited(v bool) {
+	o.Inherited.Set(&v)
+}
+// SetInheritedNil sets the value for Inherited to be an explicit nil
+func (o *GetPolicyPresetResponse) SetInheritedNil() {
+	o.Inherited.Set(nil)
+}
+
+// UnsetInherited ensures that no value is present for Inherited, not even an explicit nil
+func (o *GetPolicyPresetResponse) UnsetInherited() {
+	o.Inherited.Unset()
+}
+
+// GetPreset returns the Preset field value
+func (o *GetPolicyPresetResponse) GetPreset() ListPolicyPresetsItem {
+	if o == nil {
+		var ret ListPolicyPresetsItem
+		return ret
+	}
+
+	return o.Preset
+}
+
+// GetPresetOk returns a tuple with the Preset field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponse) GetPresetOk() (*ListPolicyPresetsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Preset, true
+}
+
+// SetPreset sets field value
+func (o *GetPolicyPresetResponse) SetPreset(v ListPolicyPresetsItem) {
+	o.Preset = v
+}
+
+// GetKind returns the Kind field value
+func (o *GetPolicyPresetResponse) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponse) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *GetPolicyPresetResponse) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetListingCount returns the ListingCount field value
+func (o *GetPolicyPresetResponse) GetListingCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ListingCount
+}
+
+// GetListingCountOk returns a tuple with the ListingCount field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponse) GetListingCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ListingCount, true
+}
+
+// SetListingCount sets field value
+func (o *GetPolicyPresetResponse) SetListingCount(v float32) {
+	o.ListingCount = v
+}
+
+// GetApplications returns the Applications field value
+func (o *GetPolicyPresetResponse) GetApplications() []GetPolicyPresetResponseApplications {
+	if o == nil {
+		var ret []GetPolicyPresetResponseApplications
+		return ret
+	}
+
+	return o.Applications
+}
+
+// GetApplicationsOk returns a tuple with the Applications field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponse) GetApplicationsOk() ([]GetPolicyPresetResponseApplications, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Applications, true
+}
+
+// SetApplications sets field value
+func (o *GetPolicyPresetResponse) SetApplications(v []GetPolicyPresetResponseApplications) {
+	o.Applications = v
+}
+
+// GetHistory returns the History field value
+func (o *GetPolicyPresetResponse) GetHistory() []GetPolicyPresetResponseHistory {
+	if o == nil {
+		var ret []GetPolicyPresetResponseHistory
+		return ret
+	}
+
+	return o.History
+}
+
+// GetHistoryOk returns a tuple with the History field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponse) GetHistoryOk() ([]GetPolicyPresetResponseHistory, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.History, true
+}
+
+// SetHistory sets field value
+func (o *GetPolicyPresetResponse) SetHistory(v []GetPolicyPresetResponseHistory) {
+	o.History = v
+}
+
+func (o GetPolicyPresetResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Inherited.IsSet() {
+		toSerialize["inherited"] = o.Inherited.Get()
+	}
+	if true {
+		toSerialize["preset"] = o.Preset
+	}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["listingCount"] = o.ListingCount
+	}
+	if true {
+		toSerialize["applications"] = o.Applications
+	}
+	if true {
+		toSerialize["history"] = o.History
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetPolicyPresetResponse struct {
+	value *GetPolicyPresetResponse
+	isSet bool
+}
+
+func (v NullableGetPolicyPresetResponse) Get() *GetPolicyPresetResponse {
+	return v.value
+}
+
+func (v *NullableGetPolicyPresetResponse) Set(val *GetPolicyPresetResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetPolicyPresetResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetPolicyPresetResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetPolicyPresetResponse(val *GetPolicyPresetResponse) *NullableGetPolicyPresetResponse {
+	return &NullableGetPolicyPresetResponse{value: val, isSet: true}
+}
+
+func (v NullableGetPolicyPresetResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetPolicyPresetResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetPolicyPresetResponseApplications struct for GetPolicyPresetResponseApplications
+type GetPolicyPresetResponseApplications struct {
+	Account ListPolicyPresetAccountsItem `json:"account"`
+	Row NullableGetPolicyPresetResponseApplicationsRow `json:"row,omitempty"`
+	Resolved GetPolicyPresetResponseApplicationsResolved `json:"resolved"`
+	// This preset is the account's \"Default for this marketplace\".
+	IsDefault bool `json:"isDefault"`
+	// Another preset is (its id), else null.
+	OtherDefaultId NullableString `json:"otherDefaultId,omitempty"`
+	Translation []map[string]interface{} `json:"translation"`
+}
+
+// NewGetPolicyPresetResponseApplications instantiates a new GetPolicyPresetResponseApplications object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetPolicyPresetResponseApplications(account ListPolicyPresetAccountsItem, resolved GetPolicyPresetResponseApplicationsResolved, isDefault bool, translation []map[string]interface{}) *GetPolicyPresetResponseApplications {
+	this := GetPolicyPresetResponseApplications{}
+	this.Account = account
+	this.Resolved = resolved
+	this.IsDefault = isDefault
+	this.Translation = translation
+	return &this
+}
+
+// NewGetPolicyPresetResponseApplicationsWithDefaults instantiates a new GetPolicyPresetResponseApplications object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetPolicyPresetResponseApplicationsWithDefaults() *GetPolicyPresetResponseApplications {
+	this := GetPolicyPresetResponseApplications{}
+	return &this
+}
+
+// GetAccount returns the Account field value
+func (o *GetPolicyPresetResponseApplications) GetAccount() ListPolicyPresetAccountsItem {
+	if o == nil {
+		var ret ListPolicyPresetAccountsItem
+		return ret
+	}
+
+	return o.Account
+}
+
+// GetAccountOk returns a tuple with the Account field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponseApplications) GetAccountOk() (*ListPolicyPresetAccountsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Account, true
+}
+
+// SetAccount sets field value
+func (o *GetPolicyPresetResponseApplications) SetAccount(v ListPolicyPresetAccountsItem) {
+	o.Account = v
+}
+
+// GetRow returns the Row field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyPresetResponseApplications) GetRow() GetPolicyPresetResponseApplicationsRow {
+	if o == nil || o.Row.Get() == nil {
+		var ret GetPolicyPresetResponseApplicationsRow
+		return ret
+	}
+	return *o.Row.Get()
+}
+
+// GetRowOk returns a tuple with the Row field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyPresetResponseApplications) GetRowOk() (*GetPolicyPresetResponseApplicationsRow, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Row.Get(), o.Row.IsSet()
+}
+
+// HasRow returns a boolean if a field has been set.
+func (o *GetPolicyPresetResponseApplications) HasRow() bool {
+	if o != nil && o.Row.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRow gets a reference to the given NullableGetPolicyPresetResponseApplicationsRow and assigns it to the Row field.
+func (o *GetPolicyPresetResponseApplications) SetRow(v GetPolicyPresetResponseApplicationsRow) {
+	o.Row.Set(&v)
+}
+// SetRowNil sets the value for Row to be an explicit nil
+func (o *GetPolicyPresetResponseApplications) SetRowNil() {
+	o.Row.Set(nil)
+}
+
+// UnsetRow ensures that no value is present for Row, not even an explicit nil
+func (o *GetPolicyPresetResponseApplications) UnsetRow() {
+	o.Row.Unset()
+}
+
+// GetResolved returns the Resolved field value
+func (o *GetPolicyPresetResponseApplications) GetResolved() GetPolicyPresetResponseApplicationsResolved {
+	if o == nil {
+		var ret GetPolicyPresetResponseApplicationsResolved
+		return ret
+	}
+
+	return o.Resolved
+}
+
+// GetResolvedOk returns a tuple with the Resolved field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponseApplications) GetResolvedOk() (*GetPolicyPresetResponseApplicationsResolved, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Resolved, true
+}
+
+// SetResolved sets field value
+func (o *GetPolicyPresetResponseApplications) SetResolved(v GetPolicyPresetResponseApplicationsResolved) {
+	o.Resolved = v
+}
+
+// GetIsDefault returns the IsDefault field value
+func (o *GetPolicyPresetResponseApplications) GetIsDefault() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsDefault
+}
+
+// GetIsDefaultOk returns a tuple with the IsDefault field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponseApplications) GetIsDefaultOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.IsDefault, true
+}
+
+// SetIsDefault sets field value
+func (o *GetPolicyPresetResponseApplications) SetIsDefault(v bool) {
+	o.IsDefault = v
+}
+
+// GetOtherDefaultId returns the OtherDefaultId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyPresetResponseApplications) GetOtherDefaultId() string {
+	if o == nil || o.OtherDefaultId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OtherDefaultId.Get()
+}
+
+// GetOtherDefaultIdOk returns a tuple with the OtherDefaultId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyPresetResponseApplications) GetOtherDefaultIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OtherDefaultId.Get(), o.OtherDefaultId.IsSet()
+}
+
+// HasOtherDefaultId returns a boolean if a field has been set.
+func (o *GetPolicyPresetResponseApplications) HasOtherDefaultId() bool {
+	if o != nil && o.OtherDefaultId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOtherDefaultId gets a reference to the given NullableString and assigns it to the OtherDefaultId field.
+func (o *GetPolicyPresetResponseApplications) SetOtherDefaultId(v string) {
+	o.OtherDefaultId.Set(&v)
+}
+// SetOtherDefaultIdNil sets the value for OtherDefaultId to be an explicit nil
+func (o *GetPolicyPresetResponseApplications) SetOtherDefaultIdNil() {
+	o.OtherDefaultId.Set(nil)
+}
+
+// UnsetOtherDefaultId ensures that no value is present for OtherDefaultId, not even an explicit nil
+func (o *GetPolicyPresetResponseApplications) UnsetOtherDefaultId() {
+	o.OtherDefaultId.Unset()
+}
+
+// GetTranslation returns the Translation field value
+func (o *GetPolicyPresetResponseApplications) GetTranslation() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+
+	return o.Translation
+}
+
+// GetTranslationOk returns a tuple with the Translation field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponseApplications) GetTranslationOk() ([]map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Translation, true
+}
+
+// SetTranslation sets field value
+func (o *GetPolicyPresetResponseApplications) SetTranslation(v []map[string]interface{}) {
+	o.Translation = v
+}
+
+func (o GetPolicyPresetResponseApplications) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["account"] = o.Account
+	}
+	if o.Row.IsSet() {
+		toSerialize["row"] = o.Row.Get()
+	}
+	if true {
+		toSerialize["resolved"] = o.Resolved
+	}
+	if true {
+		toSerialize["isDefault"] = o.IsDefault
+	}
+	if o.OtherDefaultId.IsSet() {
+		toSerialize["otherDefaultId"] = o.OtherDefaultId.Get()
+	}
+	if true {
+		toSerialize["translation"] = o.Translation
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetPolicyPresetResponseApplications struct {
+	value *GetPolicyPresetResponseApplications
+	isSet bool
+}
+
+func (v NullableGetPolicyPresetResponseApplications) Get() *GetPolicyPresetResponseApplications {
+	return v.value
+}
+
+func (v *NullableGetPolicyPresetResponseApplications) Set(val *GetPolicyPresetResponseApplications) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetPolicyPresetResponseApplications) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetPolicyPresetResponseApplications) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetPolicyPresetResponseApplications(val *GetPolicyPresetResponseApplications) *NullableGetPolicyPresetResponseApplications {
+	return &NullableGetPolicyPresetResponseApplications{value: val, isSet: true}
+}
+
+func (v NullableGetPolicyPresetResponseApplications) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetPolicyPresetResponseApplications) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetPolicyPresetResponseApplicationsResolved What happens now (row, else the built-in answer).
+type GetPolicyPresetResponseApplicationsResolved struct {
+	Mode string `json:"mode"`
+	MarketplacePolicyId NullableString `json:"marketplacePolicyId,omitempty"`
+	MarketplacePolicyName NullableString `json:"marketplacePolicyName,omitempty"`
+	// Which rule decided: the preset's own row, the account fallback, or none (the built-in answer).
+	Source string `json:"source"`
+}
+
+// NewGetPolicyPresetResponseApplicationsResolved instantiates a new GetPolicyPresetResponseApplicationsResolved object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetPolicyPresetResponseApplicationsResolved(mode string, source string) *GetPolicyPresetResponseApplicationsResolved {
+	this := GetPolicyPresetResponseApplicationsResolved{}
+	this.Mode = mode
+	this.Source = source
+	return &this
+}
+
+// NewGetPolicyPresetResponseApplicationsResolvedWithDefaults instantiates a new GetPolicyPresetResponseApplicationsResolved object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetPolicyPresetResponseApplicationsResolvedWithDefaults() *GetPolicyPresetResponseApplicationsResolved {
+	this := GetPolicyPresetResponseApplicationsResolved{}
+	return &this
+}
+
+// GetMode returns the Mode field value
+func (o *GetPolicyPresetResponseApplicationsResolved) GetMode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponseApplicationsResolved) GetModeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mode, true
+}
+
+// SetMode sets field value
+func (o *GetPolicyPresetResponseApplicationsResolved) SetMode(v string) {
+	o.Mode = v
+}
+
+// GetMarketplacePolicyId returns the MarketplacePolicyId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyPresetResponseApplicationsResolved) GetMarketplacePolicyId() string {
+	if o == nil || o.MarketplacePolicyId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.MarketplacePolicyId.Get()
+}
+
+// GetMarketplacePolicyIdOk returns a tuple with the MarketplacePolicyId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyPresetResponseApplicationsResolved) GetMarketplacePolicyIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MarketplacePolicyId.Get(), o.MarketplacePolicyId.IsSet()
+}
+
+// HasMarketplacePolicyId returns a boolean if a field has been set.
+func (o *GetPolicyPresetResponseApplicationsResolved) HasMarketplacePolicyId() bool {
+	if o != nil && o.MarketplacePolicyId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMarketplacePolicyId gets a reference to the given NullableString and assigns it to the MarketplacePolicyId field.
+func (o *GetPolicyPresetResponseApplicationsResolved) SetMarketplacePolicyId(v string) {
+	o.MarketplacePolicyId.Set(&v)
+}
+// SetMarketplacePolicyIdNil sets the value for MarketplacePolicyId to be an explicit nil
+func (o *GetPolicyPresetResponseApplicationsResolved) SetMarketplacePolicyIdNil() {
+	o.MarketplacePolicyId.Set(nil)
+}
+
+// UnsetMarketplacePolicyId ensures that no value is present for MarketplacePolicyId, not even an explicit nil
+func (o *GetPolicyPresetResponseApplicationsResolved) UnsetMarketplacePolicyId() {
+	o.MarketplacePolicyId.Unset()
+}
+
+// GetMarketplacePolicyName returns the MarketplacePolicyName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyPresetResponseApplicationsResolved) GetMarketplacePolicyName() string {
+	if o == nil || o.MarketplacePolicyName.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.MarketplacePolicyName.Get()
+}
+
+// GetMarketplacePolicyNameOk returns a tuple with the MarketplacePolicyName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyPresetResponseApplicationsResolved) GetMarketplacePolicyNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MarketplacePolicyName.Get(), o.MarketplacePolicyName.IsSet()
+}
+
+// HasMarketplacePolicyName returns a boolean if a field has been set.
+func (o *GetPolicyPresetResponseApplicationsResolved) HasMarketplacePolicyName() bool {
+	if o != nil && o.MarketplacePolicyName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMarketplacePolicyName gets a reference to the given NullableString and assigns it to the MarketplacePolicyName field.
+func (o *GetPolicyPresetResponseApplicationsResolved) SetMarketplacePolicyName(v string) {
+	o.MarketplacePolicyName.Set(&v)
+}
+// SetMarketplacePolicyNameNil sets the value for MarketplacePolicyName to be an explicit nil
+func (o *GetPolicyPresetResponseApplicationsResolved) SetMarketplacePolicyNameNil() {
+	o.MarketplacePolicyName.Set(nil)
+}
+
+// UnsetMarketplacePolicyName ensures that no value is present for MarketplacePolicyName, not even an explicit nil
+func (o *GetPolicyPresetResponseApplicationsResolved) UnsetMarketplacePolicyName() {
+	o.MarketplacePolicyName.Unset()
+}
+
+// GetSource returns the Source field value
+func (o *GetPolicyPresetResponseApplicationsResolved) GetSource() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponseApplicationsResolved) GetSourceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Source, true
+}
+
+// SetSource sets field value
+func (o *GetPolicyPresetResponseApplicationsResolved) SetSource(v string) {
+	o.Source = v
+}
+
+func (o GetPolicyPresetResponseApplicationsResolved) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["mode"] = o.Mode
+	}
+	if o.MarketplacePolicyId.IsSet() {
+		toSerialize["marketplacePolicyId"] = o.MarketplacePolicyId.Get()
+	}
+	if o.MarketplacePolicyName.IsSet() {
+		toSerialize["marketplacePolicyName"] = o.MarketplacePolicyName.Get()
+	}
+	if true {
+		toSerialize["source"] = o.Source
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetPolicyPresetResponseApplicationsResolved struct {
+	value *GetPolicyPresetResponseApplicationsResolved
+	isSet bool
+}
+
+func (v NullableGetPolicyPresetResponseApplicationsResolved) Get() *GetPolicyPresetResponseApplicationsResolved {
+	return v.value
+}
+
+func (v *NullableGetPolicyPresetResponseApplicationsResolved) Set(val *GetPolicyPresetResponseApplicationsResolved) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetPolicyPresetResponseApplicationsResolved) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetPolicyPresetResponseApplicationsResolved) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetPolicyPresetResponseApplicationsResolved(val *GetPolicyPresetResponseApplicationsResolved) *NullableGetPolicyPresetResponseApplicationsResolved {
+	return &NullableGetPolicyPresetResponseApplicationsResolved{value: val, isSet: true}
+}
+
+func (v NullableGetPolicyPresetResponseApplicationsResolved) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetPolicyPresetResponseApplicationsResolved) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetPolicyPresetResponseApplicationsRow The stored row for this preset + account, if any.
+type GetPolicyPresetResponseApplicationsRow struct {
+	Id NullableString `json:"id,omitempty"`
+	// Null = the account's fallback for every preset of `kind` without a row.
+	PresetId NullableString `json:"presetId,omitempty"`
+	Kind string `json:"kind"`
+	Platform string `json:"platform"`
+	// A cookie-track account slot (or the slot an API listing publishes under); null with no connectionId = every account.
+	AccountSlot NullableFloat32 `json:"accountSlot,omitempty"`
+	// An API-track account (platform_connections.id).
+	ConnectionId NullableString `json:"connectionId,omitempty"`
+	Mode string `json:"mode"`
+	IsDefault bool `json:"isDefault"`
+	MarketplacePolicyId NullableString `json:"marketplacePolicyId,omitempty"`
+	MarketplacePolicyName NullableString `json:"marketplacePolicyName,omitempty"`
+}
+
+// NewGetPolicyPresetResponseApplicationsRow instantiates a new GetPolicyPresetResponseApplicationsRow object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetPolicyPresetResponseApplicationsRow(kind string, platform string, mode string, isDefault bool) *GetPolicyPresetResponseApplicationsRow {
+	this := GetPolicyPresetResponseApplicationsRow{}
+	this.Kind = kind
+	this.Platform = platform
+	this.Mode = mode
+	this.IsDefault = isDefault
+	return &this
+}
+
+// NewGetPolicyPresetResponseApplicationsRowWithDefaults instantiates a new GetPolicyPresetResponseApplicationsRow object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetPolicyPresetResponseApplicationsRowWithDefaults() *GetPolicyPresetResponseApplicationsRow {
+	this := GetPolicyPresetResponseApplicationsRow{}
+	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyPresetResponseApplicationsRow) GetId() string {
+	if o == nil || o.Id.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Id.Get()
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyPresetResponseApplicationsRow) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Id.Get(), o.Id.IsSet()
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *GetPolicyPresetResponseApplicationsRow) HasId() bool {
+	if o != nil && o.Id.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given NullableString and assigns it to the Id field.
+func (o *GetPolicyPresetResponseApplicationsRow) SetId(v string) {
+	o.Id.Set(&v)
+}
+// SetIdNil sets the value for Id to be an explicit nil
+func (o *GetPolicyPresetResponseApplicationsRow) SetIdNil() {
+	o.Id.Set(nil)
+}
+
+// UnsetId ensures that no value is present for Id, not even an explicit nil
+func (o *GetPolicyPresetResponseApplicationsRow) UnsetId() {
+	o.Id.Unset()
+}
+
+// GetPresetId returns the PresetId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyPresetResponseApplicationsRow) GetPresetId() string {
+	if o == nil || o.PresetId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PresetId.Get()
+}
+
+// GetPresetIdOk returns a tuple with the PresetId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyPresetResponseApplicationsRow) GetPresetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PresetId.Get(), o.PresetId.IsSet()
+}
+
+// HasPresetId returns a boolean if a field has been set.
+func (o *GetPolicyPresetResponseApplicationsRow) HasPresetId() bool {
+	if o != nil && o.PresetId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPresetId gets a reference to the given NullableString and assigns it to the PresetId field.
+func (o *GetPolicyPresetResponseApplicationsRow) SetPresetId(v string) {
+	o.PresetId.Set(&v)
+}
+// SetPresetIdNil sets the value for PresetId to be an explicit nil
+func (o *GetPolicyPresetResponseApplicationsRow) SetPresetIdNil() {
+	o.PresetId.Set(nil)
+}
+
+// UnsetPresetId ensures that no value is present for PresetId, not even an explicit nil
+func (o *GetPolicyPresetResponseApplicationsRow) UnsetPresetId() {
+	o.PresetId.Unset()
+}
+
+// GetKind returns the Kind field value
+func (o *GetPolicyPresetResponseApplicationsRow) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponseApplicationsRow) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *GetPolicyPresetResponseApplicationsRow) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetPlatform returns the Platform field value
+func (o *GetPolicyPresetResponseApplicationsRow) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponseApplicationsRow) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *GetPolicyPresetResponseApplicationsRow) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetAccountSlot returns the AccountSlot field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyPresetResponseApplicationsRow) GetAccountSlot() float32 {
+	if o == nil || o.AccountSlot.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AccountSlot.Get()
+}
+
+// GetAccountSlotOk returns a tuple with the AccountSlot field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyPresetResponseApplicationsRow) GetAccountSlotOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AccountSlot.Get(), o.AccountSlot.IsSet()
+}
+
+// HasAccountSlot returns a boolean if a field has been set.
+func (o *GetPolicyPresetResponseApplicationsRow) HasAccountSlot() bool {
+	if o != nil && o.AccountSlot.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountSlot gets a reference to the given NullableFloat32 and assigns it to the AccountSlot field.
+func (o *GetPolicyPresetResponseApplicationsRow) SetAccountSlot(v float32) {
+	o.AccountSlot.Set(&v)
+}
+// SetAccountSlotNil sets the value for AccountSlot to be an explicit nil
+func (o *GetPolicyPresetResponseApplicationsRow) SetAccountSlotNil() {
+	o.AccountSlot.Set(nil)
+}
+
+// UnsetAccountSlot ensures that no value is present for AccountSlot, not even an explicit nil
+func (o *GetPolicyPresetResponseApplicationsRow) UnsetAccountSlot() {
+	o.AccountSlot.Unset()
+}
+
+// GetConnectionId returns the ConnectionId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyPresetResponseApplicationsRow) GetConnectionId() string {
+	if o == nil || o.ConnectionId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ConnectionId.Get()
+}
+
+// GetConnectionIdOk returns a tuple with the ConnectionId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyPresetResponseApplicationsRow) GetConnectionIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ConnectionId.Get(), o.ConnectionId.IsSet()
+}
+
+// HasConnectionId returns a boolean if a field has been set.
+func (o *GetPolicyPresetResponseApplicationsRow) HasConnectionId() bool {
+	if o != nil && o.ConnectionId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetConnectionId gets a reference to the given NullableString and assigns it to the ConnectionId field.
+func (o *GetPolicyPresetResponseApplicationsRow) SetConnectionId(v string) {
+	o.ConnectionId.Set(&v)
+}
+// SetConnectionIdNil sets the value for ConnectionId to be an explicit nil
+func (o *GetPolicyPresetResponseApplicationsRow) SetConnectionIdNil() {
+	o.ConnectionId.Set(nil)
+}
+
+// UnsetConnectionId ensures that no value is present for ConnectionId, not even an explicit nil
+func (o *GetPolicyPresetResponseApplicationsRow) UnsetConnectionId() {
+	o.ConnectionId.Unset()
+}
+
+// GetMode returns the Mode field value
+func (o *GetPolicyPresetResponseApplicationsRow) GetMode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponseApplicationsRow) GetModeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mode, true
+}
+
+// SetMode sets field value
+func (o *GetPolicyPresetResponseApplicationsRow) SetMode(v string) {
+	o.Mode = v
+}
+
+// GetIsDefault returns the IsDefault field value
+func (o *GetPolicyPresetResponseApplicationsRow) GetIsDefault() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsDefault
+}
+
+// GetIsDefaultOk returns a tuple with the IsDefault field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponseApplicationsRow) GetIsDefaultOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.IsDefault, true
+}
+
+// SetIsDefault sets field value
+func (o *GetPolicyPresetResponseApplicationsRow) SetIsDefault(v bool) {
+	o.IsDefault = v
+}
+
+// GetMarketplacePolicyId returns the MarketplacePolicyId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyPresetResponseApplicationsRow) GetMarketplacePolicyId() string {
+	if o == nil || o.MarketplacePolicyId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.MarketplacePolicyId.Get()
+}
+
+// GetMarketplacePolicyIdOk returns a tuple with the MarketplacePolicyId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyPresetResponseApplicationsRow) GetMarketplacePolicyIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MarketplacePolicyId.Get(), o.MarketplacePolicyId.IsSet()
+}
+
+// HasMarketplacePolicyId returns a boolean if a field has been set.
+func (o *GetPolicyPresetResponseApplicationsRow) HasMarketplacePolicyId() bool {
+	if o != nil && o.MarketplacePolicyId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMarketplacePolicyId gets a reference to the given NullableString and assigns it to the MarketplacePolicyId field.
+func (o *GetPolicyPresetResponseApplicationsRow) SetMarketplacePolicyId(v string) {
+	o.MarketplacePolicyId.Set(&v)
+}
+// SetMarketplacePolicyIdNil sets the value for MarketplacePolicyId to be an explicit nil
+func (o *GetPolicyPresetResponseApplicationsRow) SetMarketplacePolicyIdNil() {
+	o.MarketplacePolicyId.Set(nil)
+}
+
+// UnsetMarketplacePolicyId ensures that no value is present for MarketplacePolicyId, not even an explicit nil
+func (o *GetPolicyPresetResponseApplicationsRow) UnsetMarketplacePolicyId() {
+	o.MarketplacePolicyId.Unset()
+}
+
+// GetMarketplacePolicyName returns the MarketplacePolicyName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyPresetResponseApplicationsRow) GetMarketplacePolicyName() string {
+	if o == nil || o.MarketplacePolicyName.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.MarketplacePolicyName.Get()
+}
+
+// GetMarketplacePolicyNameOk returns a tuple with the MarketplacePolicyName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyPresetResponseApplicationsRow) GetMarketplacePolicyNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MarketplacePolicyName.Get(), o.MarketplacePolicyName.IsSet()
+}
+
+// HasMarketplacePolicyName returns a boolean if a field has been set.
+func (o *GetPolicyPresetResponseApplicationsRow) HasMarketplacePolicyName() bool {
+	if o != nil && o.MarketplacePolicyName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMarketplacePolicyName gets a reference to the given NullableString and assigns it to the MarketplacePolicyName field.
+func (o *GetPolicyPresetResponseApplicationsRow) SetMarketplacePolicyName(v string) {
+	o.MarketplacePolicyName.Set(&v)
+}
+// SetMarketplacePolicyNameNil sets the value for MarketplacePolicyName to be an explicit nil
+func (o *GetPolicyPresetResponseApplicationsRow) SetMarketplacePolicyNameNil() {
+	o.MarketplacePolicyName.Set(nil)
+}
+
+// UnsetMarketplacePolicyName ensures that no value is present for MarketplacePolicyName, not even an explicit nil
+func (o *GetPolicyPresetResponseApplicationsRow) UnsetMarketplacePolicyName() {
+	o.MarketplacePolicyName.Unset()
+}
+
+func (o GetPolicyPresetResponseApplicationsRow) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Id.IsSet() {
+		toSerialize["id"] = o.Id.Get()
+	}
+	if o.PresetId.IsSet() {
+		toSerialize["presetId"] = o.PresetId.Get()
+	}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if o.AccountSlot.IsSet() {
+		toSerialize["accountSlot"] = o.AccountSlot.Get()
+	}
+	if o.ConnectionId.IsSet() {
+		toSerialize["connectionId"] = o.ConnectionId.Get()
+	}
+	if true {
+		toSerialize["mode"] = o.Mode
+	}
+	if true {
+		toSerialize["isDefault"] = o.IsDefault
+	}
+	if o.MarketplacePolicyId.IsSet() {
+		toSerialize["marketplacePolicyId"] = o.MarketplacePolicyId.Get()
+	}
+	if o.MarketplacePolicyName.IsSet() {
+		toSerialize["marketplacePolicyName"] = o.MarketplacePolicyName.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetPolicyPresetResponseApplicationsRow struct {
+	value *GetPolicyPresetResponseApplicationsRow
+	isSet bool
+}
+
+func (v NullableGetPolicyPresetResponseApplicationsRow) Get() *GetPolicyPresetResponseApplicationsRow {
+	return v.value
+}
+
+func (v *NullableGetPolicyPresetResponseApplicationsRow) Set(val *GetPolicyPresetResponseApplicationsRow) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetPolicyPresetResponseApplicationsRow) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetPolicyPresetResponseApplicationsRow) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetPolicyPresetResponseApplicationsRow(val *GetPolicyPresetResponseApplicationsRow) *NullableGetPolicyPresetResponseApplicationsRow {
+	return &NullableGetPolicyPresetResponseApplicationsRow{value: val, isSet: true}
+}
+
+func (v NullableGetPolicyPresetResponseApplicationsRow) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetPolicyPresetResponseApplicationsRow) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetPolicyPresetResponseHistory struct for GetPolicyPresetResponseHistory
+type GetPolicyPresetResponseHistory struct {
+	Id string `json:"id"`
+	Action string `json:"action"`
+	Revision float32 `json:"revision"`
+	Name string `json:"name"`
+	Policy map[string]interface{} `json:"policy"`
+	Summary NullableString `json:"summary,omitempty"`
+	ActorUserId NullableString `json:"actorUserId,omitempty"`
+	At string `json:"at"`
+}
+
+// NewGetPolicyPresetResponseHistory instantiates a new GetPolicyPresetResponseHistory object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetPolicyPresetResponseHistory(id string, action string, revision float32, name string, policy map[string]interface{}, at string) *GetPolicyPresetResponseHistory {
+	this := GetPolicyPresetResponseHistory{}
+	this.Id = id
+	this.Action = action
+	this.Revision = revision
+	this.Name = name
+	this.Policy = policy
+	this.At = at
+	return &this
+}
+
+// NewGetPolicyPresetResponseHistoryWithDefaults instantiates a new GetPolicyPresetResponseHistory object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetPolicyPresetResponseHistoryWithDefaults() *GetPolicyPresetResponseHistory {
+	this := GetPolicyPresetResponseHistory{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetPolicyPresetResponseHistory) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponseHistory) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetPolicyPresetResponseHistory) SetId(v string) {
+	o.Id = v
+}
+
+// GetAction returns the Action field value
+func (o *GetPolicyPresetResponseHistory) GetAction() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Action
+}
+
+// GetActionOk returns a tuple with the Action field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponseHistory) GetActionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Action, true
+}
+
+// SetAction sets field value
+func (o *GetPolicyPresetResponseHistory) SetAction(v string) {
+	o.Action = v
+}
+
+// GetRevision returns the Revision field value
+func (o *GetPolicyPresetResponseHistory) GetRevision() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Revision
+}
+
+// GetRevisionOk returns a tuple with the Revision field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponseHistory) GetRevisionOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Revision, true
+}
+
+// SetRevision sets field value
+func (o *GetPolicyPresetResponseHistory) SetRevision(v float32) {
+	o.Revision = v
+}
+
+// GetName returns the Name field value
+func (o *GetPolicyPresetResponseHistory) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponseHistory) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *GetPolicyPresetResponseHistory) SetName(v string) {
+	o.Name = v
+}
+
+// GetPolicy returns the Policy field value
+func (o *GetPolicyPresetResponseHistory) GetPolicy() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Policy
+}
+
+// GetPolicyOk returns a tuple with the Policy field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponseHistory) GetPolicyOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Policy, true
+}
+
+// SetPolicy sets field value
+func (o *GetPolicyPresetResponseHistory) SetPolicy(v map[string]interface{}) {
+	o.Policy = v
+}
+
+// GetSummary returns the Summary field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyPresetResponseHistory) GetSummary() string {
+	if o == nil || o.Summary.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Summary.Get()
+}
+
+// GetSummaryOk returns a tuple with the Summary field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyPresetResponseHistory) GetSummaryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Summary.Get(), o.Summary.IsSet()
+}
+
+// HasSummary returns a boolean if a field has been set.
+func (o *GetPolicyPresetResponseHistory) HasSummary() bool {
+	if o != nil && o.Summary.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSummary gets a reference to the given NullableString and assigns it to the Summary field.
+func (o *GetPolicyPresetResponseHistory) SetSummary(v string) {
+	o.Summary.Set(&v)
+}
+// SetSummaryNil sets the value for Summary to be an explicit nil
+func (o *GetPolicyPresetResponseHistory) SetSummaryNil() {
+	o.Summary.Set(nil)
+}
+
+// UnsetSummary ensures that no value is present for Summary, not even an explicit nil
+func (o *GetPolicyPresetResponseHistory) UnsetSummary() {
+	o.Summary.Unset()
+}
+
+// GetActorUserId returns the ActorUserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyPresetResponseHistory) GetActorUserId() string {
+	if o == nil || o.ActorUserId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ActorUserId.Get()
+}
+
+// GetActorUserIdOk returns a tuple with the ActorUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyPresetResponseHistory) GetActorUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ActorUserId.Get(), o.ActorUserId.IsSet()
+}
+
+// HasActorUserId returns a boolean if a field has been set.
+func (o *GetPolicyPresetResponseHistory) HasActorUserId() bool {
+	if o != nil && o.ActorUserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetActorUserId gets a reference to the given NullableString and assigns it to the ActorUserId field.
+func (o *GetPolicyPresetResponseHistory) SetActorUserId(v string) {
+	o.ActorUserId.Set(&v)
+}
+// SetActorUserIdNil sets the value for ActorUserId to be an explicit nil
+func (o *GetPolicyPresetResponseHistory) SetActorUserIdNil() {
+	o.ActorUserId.Set(nil)
+}
+
+// UnsetActorUserId ensures that no value is present for ActorUserId, not even an explicit nil
+func (o *GetPolicyPresetResponseHistory) UnsetActorUserId() {
+	o.ActorUserId.Unset()
+}
+
+// GetAt returns the At field value
+func (o *GetPolicyPresetResponseHistory) GetAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.At
+}
+
+// GetAtOk returns a tuple with the At field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyPresetResponseHistory) GetAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.At, true
+}
+
+// SetAt sets field value
+func (o *GetPolicyPresetResponseHistory) SetAt(v string) {
+	o.At = v
+}
+
+func (o GetPolicyPresetResponseHistory) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["action"] = o.Action
+	}
+	if true {
+		toSerialize["revision"] = o.Revision
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["policy"] = o.Policy
+	}
+	if o.Summary.IsSet() {
+		toSerialize["summary"] = o.Summary.Get()
+	}
+	if o.ActorUserId.IsSet() {
+		toSerialize["actorUserId"] = o.ActorUserId.Get()
+	}
+	if true {
+		toSerialize["at"] = o.At
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetPolicyPresetResponseHistory struct {
+	value *GetPolicyPresetResponseHistory
+	isSet bool
+}
+
+func (v NullableGetPolicyPresetResponseHistory) Get() *GetPolicyPresetResponseHistory {
+	return v.value
+}
+
+func (v *NullableGetPolicyPresetResponseHistory) Set(val *GetPolicyPresetResponseHistory) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetPolicyPresetResponseHistory) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetPolicyPresetResponseHistory) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetPolicyPresetResponseHistory(val *GetPolicyPresetResponseHistory) *NullableGetPolicyPresetResponseHistory {
+	return &NullableGetPolicyPresetResponseHistory{value: val, isSet: true}
+}
+
+func (v NullableGetPolicyPresetResponseHistory) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetPolicyPresetResponseHistory) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // GetPolicyResponse struct for GetPolicyResponse
 type GetPolicyResponse struct {
 	Shipping GetPolicyResponseShipping `json:"shipping"`
@@ -954,14 +3502,14 @@ func (v *NullableGetPolicyResponse) UnmarshalJSON(src []byte) error {
 // GetPolicyResponseShipping struct for GetPolicyResponseShipping
 type GetPolicyResponseShipping struct {
 	DefaultPresetId NullableString `json:"defaultPresetId,omitempty"`
-	Presets []ListPolicyPresetsItem `json:"presets"`
+	Presets []GetPolicyResponseShippingPresets `json:"presets"`
 }
 
 // NewGetPolicyResponseShipping instantiates a new GetPolicyResponseShipping object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetPolicyResponseShipping(presets []ListPolicyPresetsItem) *GetPolicyResponseShipping {
+func NewGetPolicyResponseShipping(presets []GetPolicyResponseShippingPresets) *GetPolicyResponseShipping {
 	this := GetPolicyResponseShipping{}
 	this.Presets = presets
 	return &this
@@ -1018,9 +3566,9 @@ func (o *GetPolicyResponseShipping) UnsetDefaultPresetId() {
 }
 
 // GetPresets returns the Presets field value
-func (o *GetPolicyResponseShipping) GetPresets() []ListPolicyPresetsItem {
+func (o *GetPolicyResponseShipping) GetPresets() []GetPolicyResponseShippingPresets {
 	if o == nil {
-		var ret []ListPolicyPresetsItem
+		var ret []GetPolicyResponseShippingPresets
 		return ret
 	}
 
@@ -1029,7 +3577,7 @@ func (o *GetPolicyResponseShipping) GetPresets() []ListPolicyPresetsItem {
 
 // GetPresetsOk returns a tuple with the Presets field value
 // and a boolean to check if the value has been set.
-func (o *GetPolicyResponseShipping) GetPresetsOk() ([]ListPolicyPresetsItem, bool) {
+func (o *GetPolicyResponseShipping) GetPresetsOk() ([]GetPolicyResponseShippingPresets, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1037,7 +3585,7 @@ func (o *GetPolicyResponseShipping) GetPresetsOk() ([]ListPolicyPresetsItem, boo
 }
 
 // SetPresets sets field value
-func (o *GetPolicyResponseShipping) SetPresets(v []ListPolicyPresetsItem) {
+func (o *GetPolicyResponseShipping) SetPresets(v []GetPolicyResponseShippingPresets) {
 	o.Presets = v
 }
 
@@ -1088,6 +3636,974 @@ func (v *NullableGetPolicyResponseShipping) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// GetPolicyResponseShippingPresets struct for GetPolicyResponseShippingPresets
+type GetPolicyResponseShippingPresets struct {
+	Summary string `json:"summary"`
+	Incomplete bool `json:"incomplete"`
+	ListingCount float32 `json:"listingCount"`
+	Id string `json:"id"`
+	Name string `json:"name"`
+	CreatedAt time.Time `json:"createdAt"`
+	UpdatedAt time.Time `json:"updatedAt"`
+	UserId string `json:"userId"`
+	IsDefault bool `json:"isDefault"`
+	StorefrontId NullableString `json:"storefrontId,omitempty"`
+	Kind string `json:"kind"`
+	Revision float32 `json:"revision"`
+	HasDomesticRules bool `json:"hasDomesticRules"`
+	Inherited NullableBool `json:"inherited,omitempty"`
+}
+
+// NewGetPolicyResponseShippingPresets instantiates a new GetPolicyResponseShippingPresets object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetPolicyResponseShippingPresets(summary string, incomplete bool, listingCount float32, id string, name string, createdAt time.Time, updatedAt time.Time, userId string, isDefault bool, kind string, revision float32, hasDomesticRules bool) *GetPolicyResponseShippingPresets {
+	this := GetPolicyResponseShippingPresets{}
+	this.Summary = summary
+	this.Incomplete = incomplete
+	this.ListingCount = listingCount
+	this.Id = id
+	this.Name = name
+	this.CreatedAt = createdAt
+	this.UpdatedAt = updatedAt
+	this.UserId = userId
+	this.IsDefault = isDefault
+	this.Kind = kind
+	this.Revision = revision
+	this.HasDomesticRules = hasDomesticRules
+	return &this
+}
+
+// NewGetPolicyResponseShippingPresetsWithDefaults instantiates a new GetPolicyResponseShippingPresets object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetPolicyResponseShippingPresetsWithDefaults() *GetPolicyResponseShippingPresets {
+	this := GetPolicyResponseShippingPresets{}
+	return &this
+}
+
+// GetSummary returns the Summary field value
+func (o *GetPolicyResponseShippingPresets) GetSummary() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Summary
+}
+
+// GetSummaryOk returns a tuple with the Summary field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyResponseShippingPresets) GetSummaryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Summary, true
+}
+
+// SetSummary sets field value
+func (o *GetPolicyResponseShippingPresets) SetSummary(v string) {
+	o.Summary = v
+}
+
+// GetIncomplete returns the Incomplete field value
+func (o *GetPolicyResponseShippingPresets) GetIncomplete() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Incomplete
+}
+
+// GetIncompleteOk returns a tuple with the Incomplete field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyResponseShippingPresets) GetIncompleteOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Incomplete, true
+}
+
+// SetIncomplete sets field value
+func (o *GetPolicyResponseShippingPresets) SetIncomplete(v bool) {
+	o.Incomplete = v
+}
+
+// GetListingCount returns the ListingCount field value
+func (o *GetPolicyResponseShippingPresets) GetListingCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ListingCount
+}
+
+// GetListingCountOk returns a tuple with the ListingCount field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyResponseShippingPresets) GetListingCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ListingCount, true
+}
+
+// SetListingCount sets field value
+func (o *GetPolicyResponseShippingPresets) SetListingCount(v float32) {
+	o.ListingCount = v
+}
+
+// GetId returns the Id field value
+func (o *GetPolicyResponseShippingPresets) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyResponseShippingPresets) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetPolicyResponseShippingPresets) SetId(v string) {
+	o.Id = v
+}
+
+// GetName returns the Name field value
+func (o *GetPolicyResponseShippingPresets) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyResponseShippingPresets) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *GetPolicyResponseShippingPresets) SetName(v string) {
+	o.Name = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *GetPolicyResponseShippingPresets) GetCreatedAt() time.Time {
+	if o == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyResponseShippingPresets) GetCreatedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *GetPolicyResponseShippingPresets) SetCreatedAt(v time.Time) {
+	o.CreatedAt = v
+}
+
+// GetUpdatedAt returns the UpdatedAt field value
+func (o *GetPolicyResponseShippingPresets) GetUpdatedAt() time.Time {
+	if o == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return o.UpdatedAt
+}
+
+// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyResponseShippingPresets) GetUpdatedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UpdatedAt, true
+}
+
+// SetUpdatedAt sets field value
+func (o *GetPolicyResponseShippingPresets) SetUpdatedAt(v time.Time) {
+	o.UpdatedAt = v
+}
+
+// GetUserId returns the UserId field value
+func (o *GetPolicyResponseShippingPresets) GetUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UserId
+}
+
+// GetUserIdOk returns a tuple with the UserId field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyResponseShippingPresets) GetUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UserId, true
+}
+
+// SetUserId sets field value
+func (o *GetPolicyResponseShippingPresets) SetUserId(v string) {
+	o.UserId = v
+}
+
+// GetIsDefault returns the IsDefault field value
+func (o *GetPolicyResponseShippingPresets) GetIsDefault() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsDefault
+}
+
+// GetIsDefaultOk returns a tuple with the IsDefault field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyResponseShippingPresets) GetIsDefaultOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.IsDefault, true
+}
+
+// SetIsDefault sets field value
+func (o *GetPolicyResponseShippingPresets) SetIsDefault(v bool) {
+	o.IsDefault = v
+}
+
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyResponseShippingPresets) GetStorefrontId() string {
+	if o == nil || o.StorefrontId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId.Get()
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyResponseShippingPresets) GetStorefrontIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *GetPolicyResponseShippingPresets) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
+func (o *GetPolicyResponseShippingPresets) SetStorefrontId(v string) {
+	o.StorefrontId.Set(&v)
+}
+// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
+func (o *GetPolicyResponseShippingPresets) SetStorefrontIdNil() {
+	o.StorefrontId.Set(nil)
+}
+
+// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
+func (o *GetPolicyResponseShippingPresets) UnsetStorefrontId() {
+	o.StorefrontId.Unset()
+}
+
+// GetKind returns the Kind field value
+func (o *GetPolicyResponseShippingPresets) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyResponseShippingPresets) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *GetPolicyResponseShippingPresets) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetRevision returns the Revision field value
+func (o *GetPolicyResponseShippingPresets) GetRevision() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Revision
+}
+
+// GetRevisionOk returns a tuple with the Revision field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyResponseShippingPresets) GetRevisionOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Revision, true
+}
+
+// SetRevision sets field value
+func (o *GetPolicyResponseShippingPresets) SetRevision(v float32) {
+	o.Revision = v
+}
+
+// GetHasDomesticRules returns the HasDomesticRules field value
+func (o *GetPolicyResponseShippingPresets) GetHasDomesticRules() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.HasDomesticRules
+}
+
+// GetHasDomesticRulesOk returns a tuple with the HasDomesticRules field value
+// and a boolean to check if the value has been set.
+func (o *GetPolicyResponseShippingPresets) GetHasDomesticRulesOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.HasDomesticRules, true
+}
+
+// SetHasDomesticRules sets field value
+func (o *GetPolicyResponseShippingPresets) SetHasDomesticRules(v bool) {
+	o.HasDomesticRules = v
+}
+
+// GetInherited returns the Inherited field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPolicyResponseShippingPresets) GetInherited() bool {
+	if o == nil || o.Inherited.Get() == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Inherited.Get()
+}
+
+// GetInheritedOk returns a tuple with the Inherited field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPolicyResponseShippingPresets) GetInheritedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Inherited.Get(), o.Inherited.IsSet()
+}
+
+// HasInherited returns a boolean if a field has been set.
+func (o *GetPolicyResponseShippingPresets) HasInherited() bool {
+	if o != nil && o.Inherited.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInherited gets a reference to the given NullableBool and assigns it to the Inherited field.
+func (o *GetPolicyResponseShippingPresets) SetInherited(v bool) {
+	o.Inherited.Set(&v)
+}
+// SetInheritedNil sets the value for Inherited to be an explicit nil
+func (o *GetPolicyResponseShippingPresets) SetInheritedNil() {
+	o.Inherited.Set(nil)
+}
+
+// UnsetInherited ensures that no value is present for Inherited, not even an explicit nil
+func (o *GetPolicyResponseShippingPresets) UnsetInherited() {
+	o.Inherited.Unset()
+}
+
+func (o GetPolicyResponseShippingPresets) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["summary"] = o.Summary
+	}
+	if true {
+		toSerialize["incomplete"] = o.Incomplete
+	}
+	if true {
+		toSerialize["listingCount"] = o.ListingCount
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if true {
+		toSerialize["updatedAt"] = o.UpdatedAt
+	}
+	if true {
+		toSerialize["userId"] = o.UserId
+	}
+	if true {
+		toSerialize["isDefault"] = o.IsDefault
+	}
+	if o.StorefrontId.IsSet() {
+		toSerialize["storefrontId"] = o.StorefrontId.Get()
+	}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["revision"] = o.Revision
+	}
+	if true {
+		toSerialize["hasDomesticRules"] = o.HasDomesticRules
+	}
+	if o.Inherited.IsSet() {
+		toSerialize["inherited"] = o.Inherited.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetPolicyResponseShippingPresets struct {
+	value *GetPolicyResponseShippingPresets
+	isSet bool
+}
+
+func (v NullableGetPolicyResponseShippingPresets) Get() *GetPolicyResponseShippingPresets {
+	return v.value
+}
+
+func (v *NullableGetPolicyResponseShippingPresets) Set(val *GetPolicyResponseShippingPresets) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetPolicyResponseShippingPresets) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetPolicyResponseShippingPresets) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetPolicyResponseShippingPresets(val *GetPolicyResponseShippingPresets) *NullableGetPolicyResponseShippingPresets {
+	return &NullableGetPolicyResponseShippingPresets{value: val, isSet: true}
+}
+
+func (v NullableGetPolicyResponseShippingPresets) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetPolicyResponseShippingPresets) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListPolicyPresetAccountsItem struct for ListPolicyPresetAccountsItem
+type ListPolicyPresetAccountsItem struct {
+	Platform string `json:"platform"`
+	PlatformName string `json:"platformName"`
+	AccountSlot NullableFloat32 `json:"accountSlot,omitempty"`
+	ConnectionId NullableString `json:"connectionId,omitempty"`
+	Label string `json:"label"`
+	// Crossly can push a policy of this kind as the marketplace's own object (business policy, profile…).
+	ManagedPlatform bool `json:"managedPlatform"`
+	// The marketplace's API lists its own policies, so one can be picked (eBay business policies).
+	ListsMarketplacePolicies bool `json:"listsMarketplacePolicies"`
+}
+
+// NewListPolicyPresetAccountsItem instantiates a new ListPolicyPresetAccountsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListPolicyPresetAccountsItem(platform string, platformName string, label string, managedPlatform bool, listsMarketplacePolicies bool) *ListPolicyPresetAccountsItem {
+	this := ListPolicyPresetAccountsItem{}
+	this.Platform = platform
+	this.PlatformName = platformName
+	this.Label = label
+	this.ManagedPlatform = managedPlatform
+	this.ListsMarketplacePolicies = listsMarketplacePolicies
+	return &this
+}
+
+// NewListPolicyPresetAccountsItemWithDefaults instantiates a new ListPolicyPresetAccountsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListPolicyPresetAccountsItemWithDefaults() *ListPolicyPresetAccountsItem {
+	this := ListPolicyPresetAccountsItem{}
+	return &this
+}
+
+// GetPlatform returns the Platform field value
+func (o *ListPolicyPresetAccountsItem) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *ListPolicyPresetAccountsItem) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *ListPolicyPresetAccountsItem) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetPlatformName returns the PlatformName field value
+func (o *ListPolicyPresetAccountsItem) GetPlatformName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PlatformName
+}
+
+// GetPlatformNameOk returns a tuple with the PlatformName field value
+// and a boolean to check if the value has been set.
+func (o *ListPolicyPresetAccountsItem) GetPlatformNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PlatformName, true
+}
+
+// SetPlatformName sets field value
+func (o *ListPolicyPresetAccountsItem) SetPlatformName(v string) {
+	o.PlatformName = v
+}
+
+// GetAccountSlot returns the AccountSlot field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListPolicyPresetAccountsItem) GetAccountSlot() float32 {
+	if o == nil || o.AccountSlot.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AccountSlot.Get()
+}
+
+// GetAccountSlotOk returns a tuple with the AccountSlot field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListPolicyPresetAccountsItem) GetAccountSlotOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AccountSlot.Get(), o.AccountSlot.IsSet()
+}
+
+// HasAccountSlot returns a boolean if a field has been set.
+func (o *ListPolicyPresetAccountsItem) HasAccountSlot() bool {
+	if o != nil && o.AccountSlot.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountSlot gets a reference to the given NullableFloat32 and assigns it to the AccountSlot field.
+func (o *ListPolicyPresetAccountsItem) SetAccountSlot(v float32) {
+	o.AccountSlot.Set(&v)
+}
+// SetAccountSlotNil sets the value for AccountSlot to be an explicit nil
+func (o *ListPolicyPresetAccountsItem) SetAccountSlotNil() {
+	o.AccountSlot.Set(nil)
+}
+
+// UnsetAccountSlot ensures that no value is present for AccountSlot, not even an explicit nil
+func (o *ListPolicyPresetAccountsItem) UnsetAccountSlot() {
+	o.AccountSlot.Unset()
+}
+
+// GetConnectionId returns the ConnectionId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListPolicyPresetAccountsItem) GetConnectionId() string {
+	if o == nil || o.ConnectionId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ConnectionId.Get()
+}
+
+// GetConnectionIdOk returns a tuple with the ConnectionId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListPolicyPresetAccountsItem) GetConnectionIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ConnectionId.Get(), o.ConnectionId.IsSet()
+}
+
+// HasConnectionId returns a boolean if a field has been set.
+func (o *ListPolicyPresetAccountsItem) HasConnectionId() bool {
+	if o != nil && o.ConnectionId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetConnectionId gets a reference to the given NullableString and assigns it to the ConnectionId field.
+func (o *ListPolicyPresetAccountsItem) SetConnectionId(v string) {
+	o.ConnectionId.Set(&v)
+}
+// SetConnectionIdNil sets the value for ConnectionId to be an explicit nil
+func (o *ListPolicyPresetAccountsItem) SetConnectionIdNil() {
+	o.ConnectionId.Set(nil)
+}
+
+// UnsetConnectionId ensures that no value is present for ConnectionId, not even an explicit nil
+func (o *ListPolicyPresetAccountsItem) UnsetConnectionId() {
+	o.ConnectionId.Unset()
+}
+
+// GetLabel returns the Label field value
+func (o *ListPolicyPresetAccountsItem) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *ListPolicyPresetAccountsItem) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *ListPolicyPresetAccountsItem) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetManagedPlatform returns the ManagedPlatform field value
+func (o *ListPolicyPresetAccountsItem) GetManagedPlatform() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ManagedPlatform
+}
+
+// GetManagedPlatformOk returns a tuple with the ManagedPlatform field value
+// and a boolean to check if the value has been set.
+func (o *ListPolicyPresetAccountsItem) GetManagedPlatformOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ManagedPlatform, true
+}
+
+// SetManagedPlatform sets field value
+func (o *ListPolicyPresetAccountsItem) SetManagedPlatform(v bool) {
+	o.ManagedPlatform = v
+}
+
+// GetListsMarketplacePolicies returns the ListsMarketplacePolicies field value
+func (o *ListPolicyPresetAccountsItem) GetListsMarketplacePolicies() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ListsMarketplacePolicies
+}
+
+// GetListsMarketplacePoliciesOk returns a tuple with the ListsMarketplacePolicies field value
+// and a boolean to check if the value has been set.
+func (o *ListPolicyPresetAccountsItem) GetListsMarketplacePoliciesOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ListsMarketplacePolicies, true
+}
+
+// SetListsMarketplacePolicies sets field value
+func (o *ListPolicyPresetAccountsItem) SetListsMarketplacePolicies(v bool) {
+	o.ListsMarketplacePolicies = v
+}
+
+func (o ListPolicyPresetAccountsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if true {
+		toSerialize["platformName"] = o.PlatformName
+	}
+	if o.AccountSlot.IsSet() {
+		toSerialize["accountSlot"] = o.AccountSlot.Get()
+	}
+	if o.ConnectionId.IsSet() {
+		toSerialize["connectionId"] = o.ConnectionId.Get()
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if true {
+		toSerialize["managedPlatform"] = o.ManagedPlatform
+	}
+	if true {
+		toSerialize["listsMarketplacePolicies"] = o.ListsMarketplacePolicies
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListPolicyPresetAccountsItem struct {
+	value *ListPolicyPresetAccountsItem
+	isSet bool
+}
+
+func (v NullableListPolicyPresetAccountsItem) Get() *ListPolicyPresetAccountsItem {
+	return v.value
+}
+
+func (v *NullableListPolicyPresetAccountsItem) Set(val *ListPolicyPresetAccountsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListPolicyPresetAccountsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListPolicyPresetAccountsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListPolicyPresetAccountsItem(val *ListPolicyPresetAccountsItem) *NullableListPolicyPresetAccountsItem {
+	return &NullableListPolicyPresetAccountsItem{value: val, isSet: true}
+}
+
+func (v NullableListPolicyPresetAccountsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListPolicyPresetAccountsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListPolicyPresetAccountsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListPolicyPresetAccountsResponse struct {
+	// The rows.
+	Data []ListPolicyPresetAccountsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListPolicyPresetAccountsResponse instantiates a new ListPolicyPresetAccountsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListPolicyPresetAccountsResponse(data []ListPolicyPresetAccountsItem) *ListPolicyPresetAccountsResponse {
+	this := ListPolicyPresetAccountsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListPolicyPresetAccountsResponseWithDefaults instantiates a new ListPolicyPresetAccountsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListPolicyPresetAccountsResponseWithDefaults() *ListPolicyPresetAccountsResponse {
+	this := ListPolicyPresetAccountsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListPolicyPresetAccountsResponse) GetData() []ListPolicyPresetAccountsItem {
+	if o == nil {
+		var ret []ListPolicyPresetAccountsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListPolicyPresetAccountsResponse) GetDataOk() ([]ListPolicyPresetAccountsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListPolicyPresetAccountsResponse) SetData(v []ListPolicyPresetAccountsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListPolicyPresetAccountsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListPolicyPresetAccountsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListPolicyPresetAccountsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListPolicyPresetAccountsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListPolicyPresetAccountsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListPolicyPresetAccountsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListPolicyPresetAccountsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListPolicyPresetAccountsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListPolicyPresetAccountsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListPolicyPresetAccountsResponse struct {
+	value *ListPolicyPresetAccountsResponse
+	isSet bool
+}
+
+func (v NullableListPolicyPresetAccountsResponse) Get() *ListPolicyPresetAccountsResponse {
+	return v.value
+}
+
+func (v *NullableListPolicyPresetAccountsResponse) Set(val *ListPolicyPresetAccountsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListPolicyPresetAccountsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListPolicyPresetAccountsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListPolicyPresetAccountsResponse(val *ListPolicyPresetAccountsResponse) *NullableListPolicyPresetAccountsResponse {
+	return &NullableListPolicyPresetAccountsResponse{value: val, isSet: true}
+}
+
+func (v NullableListPolicyPresetAccountsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListPolicyPresetAccountsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // ListPolicyPresetsItem struct for ListPolicyPresetsItem
 type ListPolicyPresetsItem struct {
 	Summary string `json:"summary"`
@@ -1099,6 +4615,7 @@ type ListPolicyPresetsItem struct {
 	UpdatedAt time.Time `json:"updatedAt"`
 	UserId string `json:"userId"`
 	IsDefault bool `json:"isDefault"`
+	StorefrontId NullableString `json:"storefrontId,omitempty"`
 	Kind string `json:"kind"`
 	Revision float32 `json:"revision"`
 	HasDomesticRules bool `json:"hasDomesticRules"`
@@ -1349,6 +4866,48 @@ func (o *ListPolicyPresetsItem) SetIsDefault(v bool) {
 	o.IsDefault = v
 }
 
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListPolicyPresetsItem) GetStorefrontId() string {
+	if o == nil || o.StorefrontId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId.Get()
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListPolicyPresetsItem) GetStorefrontIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *ListPolicyPresetsItem) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
+func (o *ListPolicyPresetsItem) SetStorefrontId(v string) {
+	o.StorefrontId.Set(&v)
+}
+// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
+func (o *ListPolicyPresetsItem) SetStorefrontIdNil() {
+	o.StorefrontId.Set(nil)
+}
+
+// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
+func (o *ListPolicyPresetsItem) UnsetStorefrontId() {
+	o.StorefrontId.Unset()
+}
+
 // GetKind returns the Kind field value
 func (o *ListPolicyPresetsItem) GetKind() string {
 	if o == nil {
@@ -1449,6 +5008,9 @@ func (o ListPolicyPresetsItem) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["isDefault"] = o.IsDefault
+	}
+	if o.StorefrontId.IsSet() {
+		toSerialize["storefrontId"] = o.StorefrontId.Get()
 	}
 	if true {
 		toSerialize["kind"] = o.Kind
@@ -1672,6 +5234,7 @@ type ListPolicyReturnsItem struct {
 	Carrier NullableString `json:"carrier,omitempty"`
 	ShippedAt NullableTime `json:"shippedAt,omitempty"`
 	RefundedAt NullableTime `json:"refundedAt,omitempty"`
+	Note NullableString `json:"note,omitempty"`
 	BuyerUserId string `json:"buyerUserId"`
 	Reason string `json:"reason"`
 	ReceivedAt NullableTime `json:"receivedAt,omitempty"`
@@ -1679,7 +5242,6 @@ type ListPolicyReturnsItem struct {
 	SellerUserId string `json:"sellerUserId"`
 	RefundStripeId NullableString `json:"refundStripeId,omitempty"`
 	PurchaseId string `json:"purchaseId"`
-	Note NullableString `json:"note,omitempty"`
 	FeeCents float32 `json:"feeCents"`
 	TrackingCode NullableString `json:"trackingCode,omitempty"`
 	Fit NullableString `json:"fit,omitempty"`
@@ -1954,6 +5516,48 @@ func (o *ListPolicyReturnsItem) UnsetRefundedAt() {
 	o.RefundedAt.Unset()
 }
 
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListPolicyReturnsItem) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListPolicyReturnsItem) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *ListPolicyReturnsItem) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *ListPolicyReturnsItem) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *ListPolicyReturnsItem) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *ListPolicyReturnsItem) UnsetNote() {
+	o.Note.Unset()
+}
+
 // GetBuyerUserId returns the BuyerUserId field value
 func (o *ListPolicyReturnsItem) GetBuyerUserId() string {
 	if o == nil {
@@ -2176,48 +5780,6 @@ func (o *ListPolicyReturnsItem) SetPurchaseId(v string) {
 	o.PurchaseId = v
 }
 
-// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListPolicyReturnsItem) GetNote() string {
-	if o == nil || o.Note.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Note.Get()
-}
-
-// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListPolicyReturnsItem) GetNoteOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Note.Get(), o.Note.IsSet()
-}
-
-// HasNote returns a boolean if a field has been set.
-func (o *ListPolicyReturnsItem) HasNote() bool {
-	if o != nil && o.Note.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetNote gets a reference to the given NullableString and assigns it to the Note field.
-func (o *ListPolicyReturnsItem) SetNote(v string) {
-	o.Note.Set(&v)
-}
-// SetNoteNil sets the value for Note to be an explicit nil
-func (o *ListPolicyReturnsItem) SetNoteNil() {
-	o.Note.Set(nil)
-}
-
-// UnsetNote ensures that no value is present for Note, not even an explicit nil
-func (o *ListPolicyReturnsItem) UnsetNote() {
-	o.Note.Unset()
-}
-
 // GetFeeCents returns the FeeCents field value
 func (o *ListPolicyReturnsItem) GetFeeCents() float32 {
 	if o == nil {
@@ -2397,6 +5959,9 @@ func (o ListPolicyReturnsItem) MarshalJSON() ([]byte, error) {
 	if o.RefundedAt.IsSet() {
 		toSerialize["refundedAt"] = o.RefundedAt.Get()
 	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
 	if true {
 		toSerialize["buyerUserId"] = o.BuyerUserId
 	}
@@ -2417,9 +5982,6 @@ func (o ListPolicyReturnsItem) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["purchaseId"] = o.PurchaseId
-	}
-	if o.Note.IsSet() {
-		toSerialize["note"] = o.Note.Get()
 	}
 	if true {
 		toSerialize["feeCents"] = o.FeeCents
@@ -2636,6 +6198,1573 @@ func (v NullableListPolicyReturnsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListPolicyReturnsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdatePolicyGeneralRequest struct for UpdatePolicyGeneralRequest
+type UpdatePolicyGeneralRequest struct {
+	Vacation UpdatePolicyGeneralRequestVacation `json:"vacation"`
+}
+
+// NewUpdatePolicyGeneralRequest instantiates a new UpdatePolicyGeneralRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdatePolicyGeneralRequest(vacation UpdatePolicyGeneralRequestVacation) *UpdatePolicyGeneralRequest {
+	this := UpdatePolicyGeneralRequest{}
+	this.Vacation = vacation
+	return &this
+}
+
+// NewUpdatePolicyGeneralRequestWithDefaults instantiates a new UpdatePolicyGeneralRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdatePolicyGeneralRequestWithDefaults() *UpdatePolicyGeneralRequest {
+	this := UpdatePolicyGeneralRequest{}
+	return &this
+}
+
+// GetVacation returns the Vacation field value
+func (o *UpdatePolicyGeneralRequest) GetVacation() UpdatePolicyGeneralRequestVacation {
+	if o == nil {
+		var ret UpdatePolicyGeneralRequestVacation
+		return ret
+	}
+
+	return o.Vacation
+}
+
+// GetVacationOk returns a tuple with the Vacation field value
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyGeneralRequest) GetVacationOk() (*UpdatePolicyGeneralRequestVacation, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Vacation, true
+}
+
+// SetVacation sets field value
+func (o *UpdatePolicyGeneralRequest) SetVacation(v UpdatePolicyGeneralRequestVacation) {
+	o.Vacation = v
+}
+
+func (o UpdatePolicyGeneralRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["vacation"] = o.Vacation
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdatePolicyGeneralRequest struct {
+	value *UpdatePolicyGeneralRequest
+	isSet bool
+}
+
+func (v NullableUpdatePolicyGeneralRequest) Get() *UpdatePolicyGeneralRequest {
+	return v.value
+}
+
+func (v *NullableUpdatePolicyGeneralRequest) Set(val *UpdatePolicyGeneralRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdatePolicyGeneralRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdatePolicyGeneralRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdatePolicyGeneralRequest(val *UpdatePolicyGeneralRequest) *NullableUpdatePolicyGeneralRequest {
+	return &NullableUpdatePolicyGeneralRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdatePolicyGeneralRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdatePolicyGeneralRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdatePolicyGeneralRequestVacation struct for UpdatePolicyGeneralRequestVacation
+type UpdatePolicyGeneralRequestVacation struct {
+	Enabled bool `json:"enabled"`
+	Message NullableString `json:"message,omitempty"`
+	StartsAt NullableString `json:"startsAt,omitempty"`
+	EndsAt NullableString `json:"endsAt,omitempty"`
+	Scope *string `json:"scope,omitempty"`
+	Accounts []GetPolicyGeneralResponseVacationAccounts `json:"accounts,omitempty"`
+	Actions *UpdatePolicyGeneralRequestVacationActions `json:"actions,omitempty"`
+}
+
+// NewUpdatePolicyGeneralRequestVacation instantiates a new UpdatePolicyGeneralRequestVacation object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdatePolicyGeneralRequestVacation(enabled bool) *UpdatePolicyGeneralRequestVacation {
+	this := UpdatePolicyGeneralRequestVacation{}
+	this.Enabled = enabled
+	return &this
+}
+
+// NewUpdatePolicyGeneralRequestVacationWithDefaults instantiates a new UpdatePolicyGeneralRequestVacation object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdatePolicyGeneralRequestVacationWithDefaults() *UpdatePolicyGeneralRequestVacation {
+	this := UpdatePolicyGeneralRequestVacation{}
+	return &this
+}
+
+// GetEnabled returns the Enabled field value
+func (o *UpdatePolicyGeneralRequestVacation) GetEnabled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyGeneralRequestVacation) GetEnabledOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Enabled, true
+}
+
+// SetEnabled sets field value
+func (o *UpdatePolicyGeneralRequestVacation) SetEnabled(v bool) {
+	o.Enabled = v
+}
+
+// GetMessage returns the Message field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdatePolicyGeneralRequestVacation) GetMessage() string {
+	if o == nil || o.Message.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Message.Get()
+}
+
+// GetMessageOk returns a tuple with the Message field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdatePolicyGeneralRequestVacation) GetMessageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Message.Get(), o.Message.IsSet()
+}
+
+// HasMessage returns a boolean if a field has been set.
+func (o *UpdatePolicyGeneralRequestVacation) HasMessage() bool {
+	if o != nil && o.Message.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMessage gets a reference to the given NullableString and assigns it to the Message field.
+func (o *UpdatePolicyGeneralRequestVacation) SetMessage(v string) {
+	o.Message.Set(&v)
+}
+// SetMessageNil sets the value for Message to be an explicit nil
+func (o *UpdatePolicyGeneralRequestVacation) SetMessageNil() {
+	o.Message.Set(nil)
+}
+
+// UnsetMessage ensures that no value is present for Message, not even an explicit nil
+func (o *UpdatePolicyGeneralRequestVacation) UnsetMessage() {
+	o.Message.Unset()
+}
+
+// GetStartsAt returns the StartsAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdatePolicyGeneralRequestVacation) GetStartsAt() string {
+	if o == nil || o.StartsAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StartsAt.Get()
+}
+
+// GetStartsAtOk returns a tuple with the StartsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdatePolicyGeneralRequestVacation) GetStartsAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StartsAt.Get(), o.StartsAt.IsSet()
+}
+
+// HasStartsAt returns a boolean if a field has been set.
+func (o *UpdatePolicyGeneralRequestVacation) HasStartsAt() bool {
+	if o != nil && o.StartsAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStartsAt gets a reference to the given NullableString and assigns it to the StartsAt field.
+func (o *UpdatePolicyGeneralRequestVacation) SetStartsAt(v string) {
+	o.StartsAt.Set(&v)
+}
+// SetStartsAtNil sets the value for StartsAt to be an explicit nil
+func (o *UpdatePolicyGeneralRequestVacation) SetStartsAtNil() {
+	o.StartsAt.Set(nil)
+}
+
+// UnsetStartsAt ensures that no value is present for StartsAt, not even an explicit nil
+func (o *UpdatePolicyGeneralRequestVacation) UnsetStartsAt() {
+	o.StartsAt.Unset()
+}
+
+// GetEndsAt returns the EndsAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdatePolicyGeneralRequestVacation) GetEndsAt() string {
+	if o == nil || o.EndsAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.EndsAt.Get()
+}
+
+// GetEndsAtOk returns a tuple with the EndsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdatePolicyGeneralRequestVacation) GetEndsAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EndsAt.Get(), o.EndsAt.IsSet()
+}
+
+// HasEndsAt returns a boolean if a field has been set.
+func (o *UpdatePolicyGeneralRequestVacation) HasEndsAt() bool {
+	if o != nil && o.EndsAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndsAt gets a reference to the given NullableString and assigns it to the EndsAt field.
+func (o *UpdatePolicyGeneralRequestVacation) SetEndsAt(v string) {
+	o.EndsAt.Set(&v)
+}
+// SetEndsAtNil sets the value for EndsAt to be an explicit nil
+func (o *UpdatePolicyGeneralRequestVacation) SetEndsAtNil() {
+	o.EndsAt.Set(nil)
+}
+
+// UnsetEndsAt ensures that no value is present for EndsAt, not even an explicit nil
+func (o *UpdatePolicyGeneralRequestVacation) UnsetEndsAt() {
+	o.EndsAt.Unset()
+}
+
+// GetScope returns the Scope field value if set, zero value otherwise.
+func (o *UpdatePolicyGeneralRequestVacation) GetScope() string {
+	if o == nil || o.Scope == nil {
+		var ret string
+		return ret
+	}
+	return *o.Scope
+}
+
+// GetScopeOk returns a tuple with the Scope field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyGeneralRequestVacation) GetScopeOk() (*string, bool) {
+	if o == nil || o.Scope == nil {
+		return nil, false
+	}
+	return o.Scope, true
+}
+
+// HasScope returns a boolean if a field has been set.
+func (o *UpdatePolicyGeneralRequestVacation) HasScope() bool {
+	if o != nil && o.Scope != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetScope gets a reference to the given string and assigns it to the Scope field.
+func (o *UpdatePolicyGeneralRequestVacation) SetScope(v string) {
+	o.Scope = &v
+}
+
+// GetAccounts returns the Accounts field value if set, zero value otherwise.
+func (o *UpdatePolicyGeneralRequestVacation) GetAccounts() []GetPolicyGeneralResponseVacationAccounts {
+	if o == nil || o.Accounts == nil {
+		var ret []GetPolicyGeneralResponseVacationAccounts
+		return ret
+	}
+	return o.Accounts
+}
+
+// GetAccountsOk returns a tuple with the Accounts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyGeneralRequestVacation) GetAccountsOk() ([]GetPolicyGeneralResponseVacationAccounts, bool) {
+	if o == nil || o.Accounts == nil {
+		return nil, false
+	}
+	return o.Accounts, true
+}
+
+// HasAccounts returns a boolean if a field has been set.
+func (o *UpdatePolicyGeneralRequestVacation) HasAccounts() bool {
+	if o != nil && o.Accounts != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAccounts gets a reference to the given []GetPolicyGeneralResponseVacationAccounts and assigns it to the Accounts field.
+func (o *UpdatePolicyGeneralRequestVacation) SetAccounts(v []GetPolicyGeneralResponseVacationAccounts) {
+	o.Accounts = v
+}
+
+// GetActions returns the Actions field value if set, zero value otherwise.
+func (o *UpdatePolicyGeneralRequestVacation) GetActions() UpdatePolicyGeneralRequestVacationActions {
+	if o == nil || o.Actions == nil {
+		var ret UpdatePolicyGeneralRequestVacationActions
+		return ret
+	}
+	return *o.Actions
+}
+
+// GetActionsOk returns a tuple with the Actions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyGeneralRequestVacation) GetActionsOk() (*UpdatePolicyGeneralRequestVacationActions, bool) {
+	if o == nil || o.Actions == nil {
+		return nil, false
+	}
+	return o.Actions, true
+}
+
+// HasActions returns a boolean if a field has been set.
+func (o *UpdatePolicyGeneralRequestVacation) HasActions() bool {
+	if o != nil && o.Actions != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetActions gets a reference to the given UpdatePolicyGeneralRequestVacationActions and assigns it to the Actions field.
+func (o *UpdatePolicyGeneralRequestVacation) SetActions(v UpdatePolicyGeneralRequestVacationActions) {
+	o.Actions = &v
+}
+
+func (o UpdatePolicyGeneralRequestVacation) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["enabled"] = o.Enabled
+	}
+	if o.Message.IsSet() {
+		toSerialize["message"] = o.Message.Get()
+	}
+	if o.StartsAt.IsSet() {
+		toSerialize["startsAt"] = o.StartsAt.Get()
+	}
+	if o.EndsAt.IsSet() {
+		toSerialize["endsAt"] = o.EndsAt.Get()
+	}
+	if o.Scope != nil {
+		toSerialize["scope"] = o.Scope
+	}
+	if o.Accounts != nil {
+		toSerialize["accounts"] = o.Accounts
+	}
+	if o.Actions != nil {
+		toSerialize["actions"] = o.Actions
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdatePolicyGeneralRequestVacation struct {
+	value *UpdatePolicyGeneralRequestVacation
+	isSet bool
+}
+
+func (v NullableUpdatePolicyGeneralRequestVacation) Get() *UpdatePolicyGeneralRequestVacation {
+	return v.value
+}
+
+func (v *NullableUpdatePolicyGeneralRequestVacation) Set(val *UpdatePolicyGeneralRequestVacation) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdatePolicyGeneralRequestVacation) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdatePolicyGeneralRequestVacation) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdatePolicyGeneralRequestVacation(val *UpdatePolicyGeneralRequestVacation) *NullableUpdatePolicyGeneralRequestVacation {
+	return &NullableUpdatePolicyGeneralRequestVacation{value: val, isSet: true}
+}
+
+func (v NullableUpdatePolicyGeneralRequestVacation) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdatePolicyGeneralRequestVacation) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdatePolicyGeneralRequestVacationActions struct for UpdatePolicyGeneralRequestVacationActions
+type UpdatePolicyGeneralRequestVacationActions struct {
+	CloseShop *bool `json:"closeShop,omitempty"`
+	PauseAutomations *bool `json:"pauseAutomations,omitempty"`
+	AutoReply *bool `json:"autoReply,omitempty"`
+	PushToMarketplaces *bool `json:"pushToMarketplaces,omitempty"`
+}
+
+// NewUpdatePolicyGeneralRequestVacationActions instantiates a new UpdatePolicyGeneralRequestVacationActions object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdatePolicyGeneralRequestVacationActions() *UpdatePolicyGeneralRequestVacationActions {
+	this := UpdatePolicyGeneralRequestVacationActions{}
+	return &this
+}
+
+// NewUpdatePolicyGeneralRequestVacationActionsWithDefaults instantiates a new UpdatePolicyGeneralRequestVacationActions object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdatePolicyGeneralRequestVacationActionsWithDefaults() *UpdatePolicyGeneralRequestVacationActions {
+	this := UpdatePolicyGeneralRequestVacationActions{}
+	return &this
+}
+
+// GetCloseShop returns the CloseShop field value if set, zero value otherwise.
+func (o *UpdatePolicyGeneralRequestVacationActions) GetCloseShop() bool {
+	if o == nil || o.CloseShop == nil {
+		var ret bool
+		return ret
+	}
+	return *o.CloseShop
+}
+
+// GetCloseShopOk returns a tuple with the CloseShop field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyGeneralRequestVacationActions) GetCloseShopOk() (*bool, bool) {
+	if o == nil || o.CloseShop == nil {
+		return nil, false
+	}
+	return o.CloseShop, true
+}
+
+// HasCloseShop returns a boolean if a field has been set.
+func (o *UpdatePolicyGeneralRequestVacationActions) HasCloseShop() bool {
+	if o != nil && o.CloseShop != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCloseShop gets a reference to the given bool and assigns it to the CloseShop field.
+func (o *UpdatePolicyGeneralRequestVacationActions) SetCloseShop(v bool) {
+	o.CloseShop = &v
+}
+
+// GetPauseAutomations returns the PauseAutomations field value if set, zero value otherwise.
+func (o *UpdatePolicyGeneralRequestVacationActions) GetPauseAutomations() bool {
+	if o == nil || o.PauseAutomations == nil {
+		var ret bool
+		return ret
+	}
+	return *o.PauseAutomations
+}
+
+// GetPauseAutomationsOk returns a tuple with the PauseAutomations field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyGeneralRequestVacationActions) GetPauseAutomationsOk() (*bool, bool) {
+	if o == nil || o.PauseAutomations == nil {
+		return nil, false
+	}
+	return o.PauseAutomations, true
+}
+
+// HasPauseAutomations returns a boolean if a field has been set.
+func (o *UpdatePolicyGeneralRequestVacationActions) HasPauseAutomations() bool {
+	if o != nil && o.PauseAutomations != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPauseAutomations gets a reference to the given bool and assigns it to the PauseAutomations field.
+func (o *UpdatePolicyGeneralRequestVacationActions) SetPauseAutomations(v bool) {
+	o.PauseAutomations = &v
+}
+
+// GetAutoReply returns the AutoReply field value if set, zero value otherwise.
+func (o *UpdatePolicyGeneralRequestVacationActions) GetAutoReply() bool {
+	if o == nil || o.AutoReply == nil {
+		var ret bool
+		return ret
+	}
+	return *o.AutoReply
+}
+
+// GetAutoReplyOk returns a tuple with the AutoReply field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyGeneralRequestVacationActions) GetAutoReplyOk() (*bool, bool) {
+	if o == nil || o.AutoReply == nil {
+		return nil, false
+	}
+	return o.AutoReply, true
+}
+
+// HasAutoReply returns a boolean if a field has been set.
+func (o *UpdatePolicyGeneralRequestVacationActions) HasAutoReply() bool {
+	if o != nil && o.AutoReply != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoReply gets a reference to the given bool and assigns it to the AutoReply field.
+func (o *UpdatePolicyGeneralRequestVacationActions) SetAutoReply(v bool) {
+	o.AutoReply = &v
+}
+
+// GetPushToMarketplaces returns the PushToMarketplaces field value if set, zero value otherwise.
+func (o *UpdatePolicyGeneralRequestVacationActions) GetPushToMarketplaces() bool {
+	if o == nil || o.PushToMarketplaces == nil {
+		var ret bool
+		return ret
+	}
+	return *o.PushToMarketplaces
+}
+
+// GetPushToMarketplacesOk returns a tuple with the PushToMarketplaces field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyGeneralRequestVacationActions) GetPushToMarketplacesOk() (*bool, bool) {
+	if o == nil || o.PushToMarketplaces == nil {
+		return nil, false
+	}
+	return o.PushToMarketplaces, true
+}
+
+// HasPushToMarketplaces returns a boolean if a field has been set.
+func (o *UpdatePolicyGeneralRequestVacationActions) HasPushToMarketplaces() bool {
+	if o != nil && o.PushToMarketplaces != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPushToMarketplaces gets a reference to the given bool and assigns it to the PushToMarketplaces field.
+func (o *UpdatePolicyGeneralRequestVacationActions) SetPushToMarketplaces(v bool) {
+	o.PushToMarketplaces = &v
+}
+
+func (o UpdatePolicyGeneralRequestVacationActions) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.CloseShop != nil {
+		toSerialize["closeShop"] = o.CloseShop
+	}
+	if o.PauseAutomations != nil {
+		toSerialize["pauseAutomations"] = o.PauseAutomations
+	}
+	if o.AutoReply != nil {
+		toSerialize["autoReply"] = o.AutoReply
+	}
+	if o.PushToMarketplaces != nil {
+		toSerialize["pushToMarketplaces"] = o.PushToMarketplaces
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdatePolicyGeneralRequestVacationActions struct {
+	value *UpdatePolicyGeneralRequestVacationActions
+	isSet bool
+}
+
+func (v NullableUpdatePolicyGeneralRequestVacationActions) Get() *UpdatePolicyGeneralRequestVacationActions {
+	return v.value
+}
+
+func (v *NullableUpdatePolicyGeneralRequestVacationActions) Set(val *UpdatePolicyGeneralRequestVacationActions) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdatePolicyGeneralRequestVacationActions) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdatePolicyGeneralRequestVacationActions) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdatePolicyGeneralRequestVacationActions(val *UpdatePolicyGeneralRequestVacationActions) *NullableUpdatePolicyGeneralRequestVacationActions {
+	return &NullableUpdatePolicyGeneralRequestVacationActions{value: val, isSet: true}
+}
+
+func (v NullableUpdatePolicyGeneralRequestVacationActions) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdatePolicyGeneralRequestVacationActions) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdatePolicyGeneralResponse struct for UpdatePolicyGeneralResponse
+type UpdatePolicyGeneralResponse struct {
+	Vacation GetPolicyGeneralResponseVacation `json:"vacation"`
+	Platforms map[string]interface{} `json:"platforms"`
+}
+
+// NewUpdatePolicyGeneralResponse instantiates a new UpdatePolicyGeneralResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdatePolicyGeneralResponse(vacation GetPolicyGeneralResponseVacation, platforms map[string]interface{}) *UpdatePolicyGeneralResponse {
+	this := UpdatePolicyGeneralResponse{}
+	this.Vacation = vacation
+	this.Platforms = platforms
+	return &this
+}
+
+// NewUpdatePolicyGeneralResponseWithDefaults instantiates a new UpdatePolicyGeneralResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdatePolicyGeneralResponseWithDefaults() *UpdatePolicyGeneralResponse {
+	this := UpdatePolicyGeneralResponse{}
+	return &this
+}
+
+// GetVacation returns the Vacation field value
+func (o *UpdatePolicyGeneralResponse) GetVacation() GetPolicyGeneralResponseVacation {
+	if o == nil {
+		var ret GetPolicyGeneralResponseVacation
+		return ret
+	}
+
+	return o.Vacation
+}
+
+// GetVacationOk returns a tuple with the Vacation field value
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyGeneralResponse) GetVacationOk() (*GetPolicyGeneralResponseVacation, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Vacation, true
+}
+
+// SetVacation sets field value
+func (o *UpdatePolicyGeneralResponse) SetVacation(v GetPolicyGeneralResponseVacation) {
+	o.Vacation = v
+}
+
+// GetPlatforms returns the Platforms field value
+func (o *UpdatePolicyGeneralResponse) GetPlatforms() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Platforms
+}
+
+// GetPlatformsOk returns a tuple with the Platforms field value
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyGeneralResponse) GetPlatformsOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Platforms, true
+}
+
+// SetPlatforms sets field value
+func (o *UpdatePolicyGeneralResponse) SetPlatforms(v map[string]interface{}) {
+	o.Platforms = v
+}
+
+func (o UpdatePolicyGeneralResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["vacation"] = o.Vacation
+	}
+	if true {
+		toSerialize["platforms"] = o.Platforms
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdatePolicyGeneralResponse struct {
+	value *UpdatePolicyGeneralResponse
+	isSet bool
+}
+
+func (v NullableUpdatePolicyGeneralResponse) Get() *UpdatePolicyGeneralResponse {
+	return v.value
+}
+
+func (v *NullableUpdatePolicyGeneralResponse) Set(val *UpdatePolicyGeneralResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdatePolicyGeneralResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdatePolicyGeneralResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdatePolicyGeneralResponse(val *UpdatePolicyGeneralResponse) *NullableUpdatePolicyGeneralResponse {
+	return &NullableUpdatePolicyGeneralResponse{value: val, isSet: true}
+}
+
+func (v NullableUpdatePolicyGeneralResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdatePolicyGeneralResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdatePolicyPresetApplicationRequest struct for UpdatePolicyPresetApplicationRequest
+type UpdatePolicyPresetApplicationRequest struct {
+	Applications []UpdatePolicyPresetApplicationRequestApplications `json:"applications"`
+}
+
+// NewUpdatePolicyPresetApplicationRequest instantiates a new UpdatePolicyPresetApplicationRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdatePolicyPresetApplicationRequest(applications []UpdatePolicyPresetApplicationRequestApplications) *UpdatePolicyPresetApplicationRequest {
+	this := UpdatePolicyPresetApplicationRequest{}
+	this.Applications = applications
+	return &this
+}
+
+// NewUpdatePolicyPresetApplicationRequestWithDefaults instantiates a new UpdatePolicyPresetApplicationRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdatePolicyPresetApplicationRequestWithDefaults() *UpdatePolicyPresetApplicationRequest {
+	this := UpdatePolicyPresetApplicationRequest{}
+	return &this
+}
+
+// GetApplications returns the Applications field value
+func (o *UpdatePolicyPresetApplicationRequest) GetApplications() []UpdatePolicyPresetApplicationRequestApplications {
+	if o == nil {
+		var ret []UpdatePolicyPresetApplicationRequestApplications
+		return ret
+	}
+
+	return o.Applications
+}
+
+// GetApplicationsOk returns a tuple with the Applications field value
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyPresetApplicationRequest) GetApplicationsOk() ([]UpdatePolicyPresetApplicationRequestApplications, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Applications, true
+}
+
+// SetApplications sets field value
+func (o *UpdatePolicyPresetApplicationRequest) SetApplications(v []UpdatePolicyPresetApplicationRequestApplications) {
+	o.Applications = v
+}
+
+func (o UpdatePolicyPresetApplicationRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["applications"] = o.Applications
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdatePolicyPresetApplicationRequest struct {
+	value *UpdatePolicyPresetApplicationRequest
+	isSet bool
+}
+
+func (v NullableUpdatePolicyPresetApplicationRequest) Get() *UpdatePolicyPresetApplicationRequest {
+	return v.value
+}
+
+func (v *NullableUpdatePolicyPresetApplicationRequest) Set(val *UpdatePolicyPresetApplicationRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdatePolicyPresetApplicationRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdatePolicyPresetApplicationRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdatePolicyPresetApplicationRequest(val *UpdatePolicyPresetApplicationRequest) *NullableUpdatePolicyPresetApplicationRequest {
+	return &NullableUpdatePolicyPresetApplicationRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdatePolicyPresetApplicationRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdatePolicyPresetApplicationRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdatePolicyPresetApplicationRequestApplications struct for UpdatePolicyPresetApplicationRequestApplications
+type UpdatePolicyPresetApplicationRequestApplications struct {
+	Platform string `json:"platform"`
+	// push = \"Use this policy\"; marketplace = \"Use the marketplace's own setting\"; off = pricing not applied.
+	Mode string `json:"mode"`
+	// Cookie-track account slot; null with no connectionId = every account on the platform.
+	AccountSlot NullableFloat32 `json:"accountSlot,omitempty"`
+	// API-track account (platform_connections id).
+	ConnectionId NullableString `json:"connectionId,omitempty"`
+	// \"Default for this marketplace\" (listing kinds only).
+	IsDefault *bool `json:"isDefault,omitempty"`
+	// eBay only, with mode marketplace: the seller's own business policy to use.
+	MarketplacePolicyId NullableString `json:"marketplacePolicyId,omitempty"`
+	MarketplacePolicyName NullableString `json:"marketplacePolicyName,omitempty"`
+}
+
+// NewUpdatePolicyPresetApplicationRequestApplications instantiates a new UpdatePolicyPresetApplicationRequestApplications object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdatePolicyPresetApplicationRequestApplications(platform string, mode string) *UpdatePolicyPresetApplicationRequestApplications {
+	this := UpdatePolicyPresetApplicationRequestApplications{}
+	this.Platform = platform
+	this.Mode = mode
+	return &this
+}
+
+// NewUpdatePolicyPresetApplicationRequestApplicationsWithDefaults instantiates a new UpdatePolicyPresetApplicationRequestApplications object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdatePolicyPresetApplicationRequestApplicationsWithDefaults() *UpdatePolicyPresetApplicationRequestApplications {
+	this := UpdatePolicyPresetApplicationRequestApplications{}
+	return &this
+}
+
+// GetPlatform returns the Platform field value
+func (o *UpdatePolicyPresetApplicationRequestApplications) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyPresetApplicationRequestApplications) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *UpdatePolicyPresetApplicationRequestApplications) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetMode returns the Mode field value
+func (o *UpdatePolicyPresetApplicationRequestApplications) GetMode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyPresetApplicationRequestApplications) GetModeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mode, true
+}
+
+// SetMode sets field value
+func (o *UpdatePolicyPresetApplicationRequestApplications) SetMode(v string) {
+	o.Mode = v
+}
+
+// GetAccountSlot returns the AccountSlot field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdatePolicyPresetApplicationRequestApplications) GetAccountSlot() float32 {
+	if o == nil || o.AccountSlot.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AccountSlot.Get()
+}
+
+// GetAccountSlotOk returns a tuple with the AccountSlot field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdatePolicyPresetApplicationRequestApplications) GetAccountSlotOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AccountSlot.Get(), o.AccountSlot.IsSet()
+}
+
+// HasAccountSlot returns a boolean if a field has been set.
+func (o *UpdatePolicyPresetApplicationRequestApplications) HasAccountSlot() bool {
+	if o != nil && o.AccountSlot.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountSlot gets a reference to the given NullableFloat32 and assigns it to the AccountSlot field.
+func (o *UpdatePolicyPresetApplicationRequestApplications) SetAccountSlot(v float32) {
+	o.AccountSlot.Set(&v)
+}
+// SetAccountSlotNil sets the value for AccountSlot to be an explicit nil
+func (o *UpdatePolicyPresetApplicationRequestApplications) SetAccountSlotNil() {
+	o.AccountSlot.Set(nil)
+}
+
+// UnsetAccountSlot ensures that no value is present for AccountSlot, not even an explicit nil
+func (o *UpdatePolicyPresetApplicationRequestApplications) UnsetAccountSlot() {
+	o.AccountSlot.Unset()
+}
+
+// GetConnectionId returns the ConnectionId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdatePolicyPresetApplicationRequestApplications) GetConnectionId() string {
+	if o == nil || o.ConnectionId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ConnectionId.Get()
+}
+
+// GetConnectionIdOk returns a tuple with the ConnectionId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdatePolicyPresetApplicationRequestApplications) GetConnectionIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ConnectionId.Get(), o.ConnectionId.IsSet()
+}
+
+// HasConnectionId returns a boolean if a field has been set.
+func (o *UpdatePolicyPresetApplicationRequestApplications) HasConnectionId() bool {
+	if o != nil && o.ConnectionId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetConnectionId gets a reference to the given NullableString and assigns it to the ConnectionId field.
+func (o *UpdatePolicyPresetApplicationRequestApplications) SetConnectionId(v string) {
+	o.ConnectionId.Set(&v)
+}
+// SetConnectionIdNil sets the value for ConnectionId to be an explicit nil
+func (o *UpdatePolicyPresetApplicationRequestApplications) SetConnectionIdNil() {
+	o.ConnectionId.Set(nil)
+}
+
+// UnsetConnectionId ensures that no value is present for ConnectionId, not even an explicit nil
+func (o *UpdatePolicyPresetApplicationRequestApplications) UnsetConnectionId() {
+	o.ConnectionId.Unset()
+}
+
+// GetIsDefault returns the IsDefault field value if set, zero value otherwise.
+func (o *UpdatePolicyPresetApplicationRequestApplications) GetIsDefault() bool {
+	if o == nil || o.IsDefault == nil {
+		var ret bool
+		return ret
+	}
+	return *o.IsDefault
+}
+
+// GetIsDefaultOk returns a tuple with the IsDefault field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyPresetApplicationRequestApplications) GetIsDefaultOk() (*bool, bool) {
+	if o == nil || o.IsDefault == nil {
+		return nil, false
+	}
+	return o.IsDefault, true
+}
+
+// HasIsDefault returns a boolean if a field has been set.
+func (o *UpdatePolicyPresetApplicationRequestApplications) HasIsDefault() bool {
+	if o != nil && o.IsDefault != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetIsDefault gets a reference to the given bool and assigns it to the IsDefault field.
+func (o *UpdatePolicyPresetApplicationRequestApplications) SetIsDefault(v bool) {
+	o.IsDefault = &v
+}
+
+// GetMarketplacePolicyId returns the MarketplacePolicyId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdatePolicyPresetApplicationRequestApplications) GetMarketplacePolicyId() string {
+	if o == nil || o.MarketplacePolicyId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.MarketplacePolicyId.Get()
+}
+
+// GetMarketplacePolicyIdOk returns a tuple with the MarketplacePolicyId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdatePolicyPresetApplicationRequestApplications) GetMarketplacePolicyIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MarketplacePolicyId.Get(), o.MarketplacePolicyId.IsSet()
+}
+
+// HasMarketplacePolicyId returns a boolean if a field has been set.
+func (o *UpdatePolicyPresetApplicationRequestApplications) HasMarketplacePolicyId() bool {
+	if o != nil && o.MarketplacePolicyId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMarketplacePolicyId gets a reference to the given NullableString and assigns it to the MarketplacePolicyId field.
+func (o *UpdatePolicyPresetApplicationRequestApplications) SetMarketplacePolicyId(v string) {
+	o.MarketplacePolicyId.Set(&v)
+}
+// SetMarketplacePolicyIdNil sets the value for MarketplacePolicyId to be an explicit nil
+func (o *UpdatePolicyPresetApplicationRequestApplications) SetMarketplacePolicyIdNil() {
+	o.MarketplacePolicyId.Set(nil)
+}
+
+// UnsetMarketplacePolicyId ensures that no value is present for MarketplacePolicyId, not even an explicit nil
+func (o *UpdatePolicyPresetApplicationRequestApplications) UnsetMarketplacePolicyId() {
+	o.MarketplacePolicyId.Unset()
+}
+
+// GetMarketplacePolicyName returns the MarketplacePolicyName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdatePolicyPresetApplicationRequestApplications) GetMarketplacePolicyName() string {
+	if o == nil || o.MarketplacePolicyName.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.MarketplacePolicyName.Get()
+}
+
+// GetMarketplacePolicyNameOk returns a tuple with the MarketplacePolicyName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdatePolicyPresetApplicationRequestApplications) GetMarketplacePolicyNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MarketplacePolicyName.Get(), o.MarketplacePolicyName.IsSet()
+}
+
+// HasMarketplacePolicyName returns a boolean if a field has been set.
+func (o *UpdatePolicyPresetApplicationRequestApplications) HasMarketplacePolicyName() bool {
+	if o != nil && o.MarketplacePolicyName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMarketplacePolicyName gets a reference to the given NullableString and assigns it to the MarketplacePolicyName field.
+func (o *UpdatePolicyPresetApplicationRequestApplications) SetMarketplacePolicyName(v string) {
+	o.MarketplacePolicyName.Set(&v)
+}
+// SetMarketplacePolicyNameNil sets the value for MarketplacePolicyName to be an explicit nil
+func (o *UpdatePolicyPresetApplicationRequestApplications) SetMarketplacePolicyNameNil() {
+	o.MarketplacePolicyName.Set(nil)
+}
+
+// UnsetMarketplacePolicyName ensures that no value is present for MarketplacePolicyName, not even an explicit nil
+func (o *UpdatePolicyPresetApplicationRequestApplications) UnsetMarketplacePolicyName() {
+	o.MarketplacePolicyName.Unset()
+}
+
+func (o UpdatePolicyPresetApplicationRequestApplications) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if true {
+		toSerialize["mode"] = o.Mode
+	}
+	if o.AccountSlot.IsSet() {
+		toSerialize["accountSlot"] = o.AccountSlot.Get()
+	}
+	if o.ConnectionId.IsSet() {
+		toSerialize["connectionId"] = o.ConnectionId.Get()
+	}
+	if o.IsDefault != nil {
+		toSerialize["isDefault"] = o.IsDefault
+	}
+	if o.MarketplacePolicyId.IsSet() {
+		toSerialize["marketplacePolicyId"] = o.MarketplacePolicyId.Get()
+	}
+	if o.MarketplacePolicyName.IsSet() {
+		toSerialize["marketplacePolicyName"] = o.MarketplacePolicyName.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdatePolicyPresetApplicationRequestApplications struct {
+	value *UpdatePolicyPresetApplicationRequestApplications
+	isSet bool
+}
+
+func (v NullableUpdatePolicyPresetApplicationRequestApplications) Get() *UpdatePolicyPresetApplicationRequestApplications {
+	return v.value
+}
+
+func (v *NullableUpdatePolicyPresetApplicationRequestApplications) Set(val *UpdatePolicyPresetApplicationRequestApplications) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdatePolicyPresetApplicationRequestApplications) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdatePolicyPresetApplicationRequestApplications) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdatePolicyPresetApplicationRequestApplications(val *UpdatePolicyPresetApplicationRequestApplications) *NullableUpdatePolicyPresetApplicationRequestApplications {
+	return &NullableUpdatePolicyPresetApplicationRequestApplications{value: val, isSet: true}
+}
+
+func (v NullableUpdatePolicyPresetApplicationRequestApplications) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdatePolicyPresetApplicationRequestApplications) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdatePolicyPresetApplicationResponse struct for UpdatePolicyPresetApplicationResponse
+type UpdatePolicyPresetApplicationResponse struct {
+	Preset ListPolicyPresetsItem `json:"preset"`
+	Kind string `json:"kind"`
+	ListingCount float32 `json:"listingCount"`
+	Applications []GetPolicyPresetResponseApplications `json:"applications"`
+	History []GetPolicyPresetResponseHistory `json:"history"`
+}
+
+// NewUpdatePolicyPresetApplicationResponse instantiates a new UpdatePolicyPresetApplicationResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdatePolicyPresetApplicationResponse(preset ListPolicyPresetsItem, kind string, listingCount float32, applications []GetPolicyPresetResponseApplications, history []GetPolicyPresetResponseHistory) *UpdatePolicyPresetApplicationResponse {
+	this := UpdatePolicyPresetApplicationResponse{}
+	this.Preset = preset
+	this.Kind = kind
+	this.ListingCount = listingCount
+	this.Applications = applications
+	this.History = history
+	return &this
+}
+
+// NewUpdatePolicyPresetApplicationResponseWithDefaults instantiates a new UpdatePolicyPresetApplicationResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdatePolicyPresetApplicationResponseWithDefaults() *UpdatePolicyPresetApplicationResponse {
+	this := UpdatePolicyPresetApplicationResponse{}
+	return &this
+}
+
+// GetPreset returns the Preset field value
+func (o *UpdatePolicyPresetApplicationResponse) GetPreset() ListPolicyPresetsItem {
+	if o == nil {
+		var ret ListPolicyPresetsItem
+		return ret
+	}
+
+	return o.Preset
+}
+
+// GetPresetOk returns a tuple with the Preset field value
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyPresetApplicationResponse) GetPresetOk() (*ListPolicyPresetsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Preset, true
+}
+
+// SetPreset sets field value
+func (o *UpdatePolicyPresetApplicationResponse) SetPreset(v ListPolicyPresetsItem) {
+	o.Preset = v
+}
+
+// GetKind returns the Kind field value
+func (o *UpdatePolicyPresetApplicationResponse) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyPresetApplicationResponse) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *UpdatePolicyPresetApplicationResponse) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetListingCount returns the ListingCount field value
+func (o *UpdatePolicyPresetApplicationResponse) GetListingCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ListingCount
+}
+
+// GetListingCountOk returns a tuple with the ListingCount field value
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyPresetApplicationResponse) GetListingCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ListingCount, true
+}
+
+// SetListingCount sets field value
+func (o *UpdatePolicyPresetApplicationResponse) SetListingCount(v float32) {
+	o.ListingCount = v
+}
+
+// GetApplications returns the Applications field value
+func (o *UpdatePolicyPresetApplicationResponse) GetApplications() []GetPolicyPresetResponseApplications {
+	if o == nil {
+		var ret []GetPolicyPresetResponseApplications
+		return ret
+	}
+
+	return o.Applications
+}
+
+// GetApplicationsOk returns a tuple with the Applications field value
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyPresetApplicationResponse) GetApplicationsOk() ([]GetPolicyPresetResponseApplications, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Applications, true
+}
+
+// SetApplications sets field value
+func (o *UpdatePolicyPresetApplicationResponse) SetApplications(v []GetPolicyPresetResponseApplications) {
+	o.Applications = v
+}
+
+// GetHistory returns the History field value
+func (o *UpdatePolicyPresetApplicationResponse) GetHistory() []GetPolicyPresetResponseHistory {
+	if o == nil {
+		var ret []GetPolicyPresetResponseHistory
+		return ret
+	}
+
+	return o.History
+}
+
+// GetHistoryOk returns a tuple with the History field value
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyPresetApplicationResponse) GetHistoryOk() ([]GetPolicyPresetResponseHistory, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.History, true
+}
+
+// SetHistory sets field value
+func (o *UpdatePolicyPresetApplicationResponse) SetHistory(v []GetPolicyPresetResponseHistory) {
+	o.History = v
+}
+
+func (o UpdatePolicyPresetApplicationResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["preset"] = o.Preset
+	}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["listingCount"] = o.ListingCount
+	}
+	if true {
+		toSerialize["applications"] = o.Applications
+	}
+	if true {
+		toSerialize["history"] = o.History
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdatePolicyPresetApplicationResponse struct {
+	value *UpdatePolicyPresetApplicationResponse
+	isSet bool
+}
+
+func (v NullableUpdatePolicyPresetApplicationResponse) Get() *UpdatePolicyPresetApplicationResponse {
+	return v.value
+}
+
+func (v *NullableUpdatePolicyPresetApplicationResponse) Set(val *UpdatePolicyPresetApplicationResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdatePolicyPresetApplicationResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdatePolicyPresetApplicationResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdatePolicyPresetApplicationResponse(val *UpdatePolicyPresetApplicationResponse) *NullableUpdatePolicyPresetApplicationResponse {
+	return &NullableUpdatePolicyPresetApplicationResponse{value: val, isSet: true}
+}
+
+func (v NullableUpdatePolicyPresetApplicationResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdatePolicyPresetApplicationResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdatePolicyPresetRequest struct for UpdatePolicyPresetRequest
+type UpdatePolicyPresetRequest struct {
+	Name *string `json:"name,omitempty"`
+	Policy map[string]interface{} `json:"policy,omitempty"`
+	IsDefault *bool `json:"isDefault,omitempty"`
+}
+
+// NewUpdatePolicyPresetRequest instantiates a new UpdatePolicyPresetRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdatePolicyPresetRequest() *UpdatePolicyPresetRequest {
+	this := UpdatePolicyPresetRequest{}
+	return &this
+}
+
+// NewUpdatePolicyPresetRequestWithDefaults instantiates a new UpdatePolicyPresetRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdatePolicyPresetRequestWithDefaults() *UpdatePolicyPresetRequest {
+	this := UpdatePolicyPresetRequest{}
+	return &this
+}
+
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *UpdatePolicyPresetRequest) GetName() string {
+	if o == nil || o.Name == nil {
+		var ret string
+		return ret
+	}
+	return *o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyPresetRequest) GetNameOk() (*string, bool) {
+	if o == nil || o.Name == nil {
+		return nil, false
+	}
+	return o.Name, true
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *UpdatePolicyPresetRequest) HasName() bool {
+	if o != nil && o.Name != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *UpdatePolicyPresetRequest) SetName(v string) {
+	o.Name = &v
+}
+
+// GetPolicy returns the Policy field value if set, zero value otherwise.
+func (o *UpdatePolicyPresetRequest) GetPolicy() map[string]interface{} {
+	if o == nil || o.Policy == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Policy
+}
+
+// GetPolicyOk returns a tuple with the Policy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyPresetRequest) GetPolicyOk() (map[string]interface{}, bool) {
+	if o == nil || o.Policy == nil {
+		return nil, false
+	}
+	return o.Policy, true
+}
+
+// HasPolicy returns a boolean if a field has been set.
+func (o *UpdatePolicyPresetRequest) HasPolicy() bool {
+	if o != nil && o.Policy != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPolicy gets a reference to the given map[string]interface{} and assigns it to the Policy field.
+func (o *UpdatePolicyPresetRequest) SetPolicy(v map[string]interface{}) {
+	o.Policy = v
+}
+
+// GetIsDefault returns the IsDefault field value if set, zero value otherwise.
+func (o *UpdatePolicyPresetRequest) GetIsDefault() bool {
+	if o == nil || o.IsDefault == nil {
+		var ret bool
+		return ret
+	}
+	return *o.IsDefault
+}
+
+// GetIsDefaultOk returns a tuple with the IsDefault field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePolicyPresetRequest) GetIsDefaultOk() (*bool, bool) {
+	if o == nil || o.IsDefault == nil {
+		return nil, false
+	}
+	return o.IsDefault, true
+}
+
+// HasIsDefault returns a boolean if a field has been set.
+func (o *UpdatePolicyPresetRequest) HasIsDefault() bool {
+	if o != nil && o.IsDefault != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetIsDefault gets a reference to the given bool and assigns it to the IsDefault field.
+func (o *UpdatePolicyPresetRequest) SetIsDefault(v bool) {
+	o.IsDefault = &v
+}
+
+func (o UpdatePolicyPresetRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Name != nil {
+		toSerialize["name"] = o.Name
+	}
+	if o.Policy != nil {
+		toSerialize["policy"] = o.Policy
+	}
+	if o.IsDefault != nil {
+		toSerialize["isDefault"] = o.IsDefault
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdatePolicyPresetRequest struct {
+	value *UpdatePolicyPresetRequest
+	isSet bool
+}
+
+func (v NullableUpdatePolicyPresetRequest) Get() *UpdatePolicyPresetRequest {
+	return v.value
+}
+
+func (v *NullableUpdatePolicyPresetRequest) Set(val *UpdatePolicyPresetRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdatePolicyPresetRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdatePolicyPresetRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdatePolicyPresetRequest(val *UpdatePolicyPresetRequest) *NullableUpdatePolicyPresetRequest {
+	return &NullableUpdatePolicyPresetRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdatePolicyPresetRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdatePolicyPresetRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

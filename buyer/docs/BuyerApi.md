@@ -47,6 +47,7 @@ Method | HTTP request | Description
 [**CreateBuyerListingSplit**](BuyerApi.md#CreateBuyerListingSplit) | **Post** /v1/buyer/listings/{slug}/split | Split a purchase: one pay link per person; nobody is charged until all have paid.
 [**CreateBuyerListingSubscribe**](BuyerApi.md#CreateBuyerListingSubscribe) | **Post** /v1/buyer/listings/{slug}/subscribe | Subscribe &amp; save: a standing order charged to your saved card every interval. Checked against this key’s spending controls; send an Idempotency-Key.
 [**CreateBuyerListingTryOn**](BuyerApi.md#CreateBuyerListingTryOn) | **Post** /v1/buyer/listings/{slug}/try-on | Render an AI try-on of this listing on the buyer’s own photo (base64 &#x60;photo&#x60;, or &#x60;reuseLastPhoto&#x60;). &#x60;confirmSelfAdult&#x60; must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
+[**CreateBuyerLoyaltyRewardRedeem**](BuyerApi.md#CreateBuyerLoyaltyRewardRedeem) | **Post** /v1/buyer/loyalty/{clubId}/rewards/{rewardId}/redeem | Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
 [**CreateBuyerMarketBid**](BuyerApi.md#CreateBuyerMarketBid) | **Post** /v1/buyer/market/bids | Place a fixed-price market bid. SPENDS MONEY: it fills against the lowest ask at or under your price and charges your saved card (plus the fast-ship premium when fastShip is set and it fills from vault stock). deliverTo vault keeps it in your Crossly vault; gradeWith sends a raw card to a Grading run first. Checked against this key’s spending controls; send an Idempotency-Key.
 [**CreateBuyerMarketWatch**](BuyerApi.md#CreateBuyerMarketWatch) | **Post** /v1/buyer/market/watches | Watch a market variant: alert at or below a price, or on any drop.
 [**CreateBuyerOffer**](BuyerApi.md#CreateBuyerOffer) | **Post** /v1/buyer/offers | Offer a price on a listing.
@@ -137,7 +138,7 @@ Method | HTTP request | Description
 [**GetBuyerCase**](BuyerApi.md#GetBuyerCase) | **Get** /v1/buyer/cases/{id} | One case — its state, the message thread, and the return parcel if there is one.
 [**GetBuyerCatalogListingMySize**](BuyerApi.md#GetBuyerCatalogListingMySize) | **Get** /v1/buyer/catalog/listings/{slug}/my-size | This item against your size: the size you keep in this kind of item (and in this brand), whether this one is your size, smaller or larger, a warning if this brand and size ran small or large on you before, and how other buyers say the brand runs. null for an unsized item.
 [**GetBuyerCatalogListingPrice**](BuyerApi.md#GetBuyerCatalogListingPrice) | **Get** /v1/buyer/catalog/listings/{slug}/price | The price today. When the seller has the same item live on another marketplace for less, this IS that price (&#x60;priceMatch&#x60; says where from), and &#x60;lowestAnywhere&#x60; lists the marketplaces it is guaranteed not to be cheaper on. &#x60;priceCheck&#x60; rates it against real sales of the same catalog item in the same condition over the last 180 days (great / good / fair / high, with the median and middle-half range in cents); null until there are 3+ sales from 2+ sellers.
-[**GetBuyerCatalogListingRental**](BuyerApi.md#GetBuyerCatalogListingRental) | **Get** /v1/buyer/catalog/listings/{slug}/rental | Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+[**GetBuyerCatalogListingRental**](BuyerApi.md#GetBuyerCatalogListingRental) | **Get** /v1/buyer/catalog/listings/{slug}/rental | Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and &#x60;policy&#x60;: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
 [**GetBuyerCheckoutUsdc**](BuyerApi.md#GetBuyerCheckoutUsdc) | **Get** /v1/buyer/checkout/usdc | Whether Crossly takes USDC (Stripe stablecoin payments: Solana, Ethereum, Base, Polygon), and its per-order limit. Paying needs the buyer’s wallet, so it happens in the browser checkout, never unattended.
 [**GetBuyerCollectionOffer**](BuyerApi.md#GetBuyerCollectionOffer) | **Get** /v1/buyer/collection/{id}/offer | What an item in your collection would fetch now: the top open bid on the market for the same variant, condition and grade, and Crossly’s instant offer in store credit when that is switched on (a quote valid for a limited time).
 [**GetBuyerCollectionSet**](BuyerApi.md#GetBuyerCollectionSet) | **Get** /v1/buyer/collection/sets/{category}/{brand}/{model} | One set: every piece (owned or missing, with its lowest ask on the market), what completing it would cost now, and the leaderboard of collectors who opted in, with your rank.
@@ -147,7 +148,9 @@ Method | HTTP request | Description
 [**GetBuyerEvent**](BuyerApi.md#GetBuyerEvent) | **Get** /v1/buyer/events/{slug} | A seller event: schedule, location, host, linked listings, live show, promo code, RSVP counts and your own RSVP.
 [**GetBuyerFitVocabulary**](BuyerApi.md#GetBuyerFitVocabulary) | **Get** /v1/buyer/fit/vocabulary | Garment kinds and the measurements each takes.
 [**GetBuyerGiftFinderOption**](BuyerApi.md#GetBuyerGiftFinderOption) | **Get** /v1/buyer/gift-finder/options | The gift finder’s questions: recipients, interests, budgets.
+[**GetBuyerGroupBuyShareLink**](BuyerApi.md#GetBuyerGroupBuyShareLink) | **Get** /v1/buyer/group-buys/{id}/share-link | Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
 [**GetBuyerHome**](BuyerApi.md#GetBuyerHome) | **Get** /v1/buyer/home | Your home in Crossly World (made on first read).
+[**GetBuyerHomePet**](BuyerApi.md#GetBuyerHomePet) | **Get** /v1/buyer/home/pets | Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
 [**GetBuyerHomePlaceable**](BuyerApi.md#GetBuyerHomePlaceable) | **Get** /v1/buyer/home/placeable | What you could place in your home: your items and delivered furniture.
 [**GetBuyerImpact**](BuyerApi.md#GetBuyerImpact) | **Get** /v1/buyer/impact | The sourced footprint your secondhand purchases avoided.
 [**GetBuyerLayaway**](BuyerApi.md#GetBuyerLayaway) | **Get** /v1/buyer/layaways/{id} | One layaway and its schedule.
@@ -162,6 +165,7 @@ Method | HTTP request | Description
 [**GetBuyerListingSubscribeOffer**](BuyerApi.md#GetBuyerListingSubscribeOffer) | **Get** /v1/buyer/listings/{slug}/subscribe-offer | The subscribe &amp; save discount and intervals on a listing; null when the seller has none.
 [**GetBuyerListingTryOn**](BuyerApi.md#GetBuyerListingTryOn) | **Get** /v1/buyer/listings/{slug}/try-on | Whether an AI try-on is offered for this listing (a wearable with a photo) and whether the image model is configured.
 [**GetBuyerLiveStreamAuction**](BuyerApi.md#GetBuyerLiveStreamAuction) | **Get** /v1/buyer/live-streams/{id}/auction | The auction running on a live stream right now, if any. Bid on it by its &#x60;slug&#x60; at POST /v1/buyer/auctions/:slug/bids.
+[**GetBuyerLoyaltyReward**](BuyerApi.md#GetBuyerLoyaltyReward) | **Get** /v1/buyer/loyalty/{clubId}/rewards | A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
 [**GetBuyerMarketPurchaseOption**](BuyerApi.md#GetBuyerMarketPurchaseOption) | **Get** /v1/buyer/market/purchase-options | Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
 [**GetBuyerOrderEligibility**](BuyerApi.md#GetBuyerOrderEligibility) | **Get** /v1/buyer/orders/{id}/eligibility | What you can do with one order right now — cancel, confirm receipt, report not received, leave feedback.
 [**GetBuyerOrderExport**](BuyerApi.md#GetBuyerOrderExport) | **Get** /v1/buyer/orders/export | Your order history as CSV text (up to 5,000 orders).
@@ -248,6 +252,7 @@ Method | HTTP request | Description
 [**ListBuyerLiveShipments**](BuyerApi.md#ListBuyerLiveShipments) | **Get** /v1/buyer/live-shipments | Your one-box-per-show shipments: every order won in a show ships together, and postage is charged once (the rest refunded when it ships).
 [**ListBuyerLiveStreamLineup**](BuyerApi.md#ListBuyerLiveStreamLineup) | **Get** /v1/buyer/live-streams/{id}/lineup | What a live show will sell, in order: each item, its price, and whether it is still available.
 [**ListBuyerLoyalty**](BuyerApi.md#ListBuyerLoyalty) | **Get** /v1/buyer/loyalty | Your loyalty clubs: the tier you hold, progress and how to reach the next tier, the typed perks you hold now, and your history.
+[**ListBuyerLoyaltyPoints**](BuyerApi.md#ListBuyerLoyaltyPoints) | **Get** /v1/buyer/loyalty/{clubId}/points | Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
 [**ListBuyerMarketBids**](BuyerApi.md#ListBuyerMarketBids) | **Get** /v1/buyer/market/bids | Your resting market bids.
 [**ListBuyerMarketWatches**](BuyerApi.md#ListBuyerMarketWatches) | **Get** /v1/buyer/market/watches | Market variants you watch, with the price you are waiting for.
 [**ListBuyerOffers**](BuyerApi.md#ListBuyerOffers) | **Get** /v1/buyer/offers | Offers you have made, newest first (last 100).
@@ -312,6 +317,7 @@ Method | HTTP request | Description
 [**UpdateBuyerHome**](BuyerApi.md#UpdateBuyerHome) | **Patch** /v1/buyer/home | Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
 [**UpdateBuyerHomeBuilder**](BuyerApi.md#UpdateBuyerHomeBuilder) | **Put** /v1/buyer/home/builders | Set your co-builders (friends only, at most 4).
 [**UpdateBuyerHomeLayout**](BuyerApi.md#UpdateBuyerHomeLayout) | **Put** /v1/buyer/home/layout | Arrange your home: the whole layout, checked against what you own.
+[**UpdateBuyerHomePetActive**](BuyerApi.md#UpdateBuyerHomePetActive) | **Put** /v1/buyer/home/pets/active | Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
 [**UpdateBuyerHunt**](BuyerApi.md#UpdateBuyerHunt) | **Patch** /v1/buyer/hunts/{id} | Pause, resume or stop a hunt.
 [**UpdateBuyerPaymentMethodDefault**](BuyerApi.md#UpdateBuyerPaymentMethodDefault) | **Put** /v1/buyer/payment-methods/{id}/default | Make one of your saved cards the default.
 [**UpdateBuyerPurchaseStory**](BuyerApi.md#UpdateBuyerPurchaseStory) | **Put** /v1/buyer/purchases/{id}/story | Write your owner story (280 characters); it travels with the item if you resell it.
@@ -602,7 +608,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerBoard
 
-> CreateBuyerBoardResponse CreateBuyerBoard(ctx).Execute()
+> CreateBuyerBoardResponse CreateBuyerBoard(ctx).CreateBuyerBoardRequest(createBuyerBoardRequest).Execute()
 
 Create an outfit board.
 
@@ -619,10 +625,11 @@ import (
 )
 
 func main() {
+    createBuyerBoardRequest := *openapiclient.NewCreateBuyerBoardRequest("Title_example") // CreateBuyerBoardRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerBoard(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerBoard(context.Background()).CreateBuyerBoardRequest(createBuyerBoardRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerBoard``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -634,12 +641,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateBuyerBoardRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerBoardRequest** | **CreateBuyerBoardRequest** |  | 
 
 ### Return type
 
@@ -651,7 +662,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerBoardRequest st
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -660,7 +671,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerBoardRequest st
 
 ## CreateBuyerBoardItem
 
-> BuyerResponse CreateBuyerBoardItem(ctx, id).Execute()
+> BuyerResponse CreateBuyerBoardItem(ctx, id).CreateBuyerBoardItemRequest(createBuyerBoardItemRequest).Execute()
 
 Add a listing (by slug) to a board, at the next free spot.
 
@@ -678,10 +689,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createBuyerBoardItemRequest := *openapiclient.NewCreateBuyerBoardItemRequest("Slug_example") // CreateBuyerBoardItemRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerBoardItem(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerBoardItem(context.Background(), id).CreateBuyerBoardItemRequest(createBuyerBoardItemRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerBoardItem``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -707,6 +719,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerBoardItemReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerBoardItemRequest** | **CreateBuyerBoardItemRequest** |  | 
 
 ### Return type
 
@@ -718,7 +731,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -996,7 +1009,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerCartOptimizer
 
-> CreateBuyerCartOptimizerResponse CreateBuyerCartOptimizer(ctx).Execute()
+> CreateBuyerCartOptimizerResponse CreateBuyerCartOptimizer(ctx).CreateBuyerCartOptimizerRequest(createBuyerCartOptimizerRequest).Execute()
 
 Cart optimizer: send a shopping list (one item per line, \"2 Charizard Base Set\") and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
 
@@ -1013,10 +1026,11 @@ import (
 )
 
 func main() {
+    createBuyerCartOptimizerRequest := *openapiclient.NewCreateBuyerCartOptimizerRequest("Text_example") // CreateBuyerCartOptimizerRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerCartOptimizer(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerCartOptimizer(context.Background()).CreateBuyerCartOptimizerRequest(createBuyerCartOptimizerRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerCartOptimizer``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1028,12 +1042,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateBuyerCartOptimizerRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerCartOptimizerRequest** | **CreateBuyerCartOptimizerRequest** |  | 
 
 ### Return type
 
@@ -1045,7 +1063,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerCartOptimizerRe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1054,7 +1072,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerCartOptimizerRe
 
 ## CreateBuyerCartQuote
 
-> CreateBuyerCartQuoteResponse CreateBuyerCartQuote(ctx).Execute()
+> CreateBuyerCartQuoteResponse CreateBuyerCartQuote(ctx).CreateBuyerCartQuoteRequest(createBuyerCartQuoteRequest).Execute()
 
 Price the cart, delivered — item, shipping, tax, total.
 
@@ -1073,10 +1091,11 @@ import (
 )
 
 func main() {
+    createBuyerCartQuoteRequest := *openapiclient.NewCreateBuyerCartQuoteRequest() // CreateBuyerCartQuoteRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerCartQuote(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerCartQuote(context.Background()).CreateBuyerCartQuoteRequest(createBuyerCartQuoteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerCartQuote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1088,12 +1107,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateBuyerCartQuoteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerCartQuoteRequest** | **CreateBuyerCartQuoteRequest** |  | 
 
 ### Return type
 
@@ -1105,7 +1128,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerCartQuoteReques
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1532,7 +1555,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerCatalogListingRental
 
-> CreateBuyerCatalogListingRentalResponse CreateBuyerCatalogListingRental(ctx, slug).Execute()
+> CreateBuyerCatalogListingRentalResponse CreateBuyerCatalogListingRental(ctx, slug).CreateBuyerCatalogListingRentalRequest(createBuyerCatalogListingRentalRequest).Execute()
 
 Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.
 
@@ -1550,10 +1573,11 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    createBuyerCatalogListingRentalRequest := *openapiclient.NewCreateBuyerCatalogListingRentalRequest("StartDate_example", float32(123)) // CreateBuyerCatalogListingRentalRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerCatalogListingRental(context.Background(), slug).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerCatalogListingRental(context.Background(), slug).CreateBuyerCatalogListingRentalRequest(createBuyerCatalogListingRentalRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerCatalogListingRental``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1579,6 +1603,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerCatalogListingR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerCatalogListingRentalRequest** | **CreateBuyerCatalogListingRentalRequest** |  | 
 
 ### Return type
 
@@ -1590,7 +1615,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1599,7 +1624,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerCatalogListingRentalQuote
 
-> CreateBuyerCatalogListingRentalQuoteResponse CreateBuyerCatalogListingRentalQuote(ctx, slug).Execute()
+> CreateBuyerCatalogListingRentalQuoteResponse CreateBuyerCatalogListingRentalQuote(ctx, slug).CreateBuyerCatalogListingRentalRequest(createBuyerCatalogListingRentalRequest).Execute()
 
 Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. `problem` says why the dates can’t be booked.
 
@@ -1617,10 +1642,11 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    createBuyerCatalogListingRentalRequest := *openapiclient.NewCreateBuyerCatalogListingRentalRequest("StartDate_example", float32(123)) // CreateBuyerCatalogListingRentalRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerCatalogListingRentalQuote(context.Background(), slug).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerCatalogListingRentalQuote(context.Background(), slug).CreateBuyerCatalogListingRentalRequest(createBuyerCatalogListingRentalRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerCatalogListingRentalQuote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1646,6 +1672,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerCatalogListingR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerCatalogListingRentalRequest** | **CreateBuyerCatalogListingRentalRequest** |  | 
 
 ### Return type
 
@@ -1657,7 +1684,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1666,7 +1693,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerCatalogListingVideoRequest
 
-> CreateBuyerCatalogListingVideoRequestResponse CreateBuyerCatalogListingVideoRequest(ctx, slug).Execute()
+> CreateBuyerCatalogListingVideoRequestResponse CreateBuyerCatalogListingVideoRequest(ctx, slug).CreateBuyerCatalogListingVideoRequestRequest(createBuyerCatalogListingVideoRequestRequest).Execute()
 
 Ask the seller for a video of an item (one open request per item). The seller is notified; their answer appears on the listing for every buyer.
 
@@ -1684,10 +1711,11 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    createBuyerCatalogListingVideoRequestRequest := *openapiclient.NewCreateBuyerCatalogListingVideoRequestRequest() // CreateBuyerCatalogListingVideoRequestRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerCatalogListingVideoRequest(context.Background(), slug).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerCatalogListingVideoRequest(context.Background(), slug).CreateBuyerCatalogListingVideoRequestRequest(createBuyerCatalogListingVideoRequestRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerCatalogListingVideoRequest``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1713,6 +1741,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerCatalogListingV
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerCatalogListingVideoRequestRequest** | **CreateBuyerCatalogListingVideoRequestRequest** |  | 
 
 ### Return type
 
@@ -1724,7 +1753,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2108,7 +2137,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerEventRsvp
 
-> CreateBuyerEventRsvpResponse CreateBuyerEventRsvp(ctx, slug).Execute()
+> CreateBuyerEventRsvpResponse CreateBuyerEventRsvp(ctx, slug).CreateBuyerEventRsvpRequest(createBuyerEventRsvpRequest).Execute()
 
 RSVP to an event: going (counts against its capacity) or interested.
 
@@ -2126,10 +2155,11 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    createBuyerEventRsvpRequest := *openapiclient.NewCreateBuyerEventRsvpRequest() // CreateBuyerEventRsvpRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerEventRsvp(context.Background(), slug).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerEventRsvp(context.Background(), slug).CreateBuyerEventRsvpRequest(createBuyerEventRsvpRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerEventRsvp``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2155,6 +2185,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerEventRsvpReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerEventRsvpRequest** | **CreateBuyerEventRsvpRequest** |  | 
 
 ### Return type
 
@@ -2166,7 +2197,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2817,7 +2848,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerLayawayPay
 
-> BuyerLayawayResponse CreateBuyerLayawayPay(ctx, id).Execute()
+> BuyerLayawayResponse CreateBuyerLayawayPay(ctx, id).CreateBuyerLayawayPayRequest(createBuyerLayawayPayRequest).Execute()
 
 Pay some (at least $1) or all of what is left now, on the saved card. Paid in full, it ships.
 
@@ -2835,10 +2866,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createBuyerLayawayPayRequest := *openapiclient.NewCreateBuyerLayawayPayRequest() // CreateBuyerLayawayPayRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerLayawayPay(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerLayawayPay(context.Background(), id).CreateBuyerLayawayPayRequest(createBuyerLayawayPayRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerLayawayPay``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2864,6 +2896,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerLayawayPayReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerLayawayPayRequest** | **CreateBuyerLayawayPayRequest** |  | 
 
 ### Return type
 
@@ -2875,7 +2908,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3085,7 +3118,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerListingTryOn
 
-> CreateBuyerListingTryOnResponse CreateBuyerListingTryOn(ctx, slug).Execute()
+> CreateBuyerListingTryOnResponse CreateBuyerListingTryOn(ctx, slug).CreateBuyerListingTryOnRequest(createBuyerListingTryOnRequest).Execute()
 
 Render an AI try-on of this listing on the buyer’s own photo (base64 `photo`, or `reuseLastPhoto`). `confirmSelfAdult` must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
 
@@ -3103,10 +3136,11 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    createBuyerListingTryOnRequest := *openapiclient.NewCreateBuyerListingTryOnRequest(false) // CreateBuyerListingTryOnRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerListingTryOn(context.Background(), slug).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerListingTryOn(context.Background(), slug).CreateBuyerListingTryOnRequest(createBuyerListingTryOnRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerListingTryOn``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3132,10 +3166,81 @@ Other parameters are passed through a pointer to a apiCreateBuyerListingTryOnReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerListingTryOnRequest** | **CreateBuyerListingTryOnRequest** |  | 
 
 ### Return type
 
 **CreateBuyerListingTryOnResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateBuyerLoyaltyRewardRedeem
+
+> CreateBuyerLoyaltyRewardRedeemResponse CreateBuyerLoyaltyRewardRedeem(ctx, clubId, rewardId).Execute()
+
+Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    clubId := "clubId_example" // string | 
+    rewardId := "rewardId_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.BuyerApi.CreateBuyerLoyaltyRewardRedeem(context.Background(), clubId, rewardId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerLoyaltyRewardRedeem``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateBuyerLoyaltyRewardRedeem`: CreateBuyerLoyaltyRewardRedeemResponse
+    fmt.Fprintf(os.Stdout, "Response from `BuyerApi.CreateBuyerLoyaltyRewardRedeem`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**clubId** | **string** |  | 
+**rewardId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateBuyerLoyaltyRewardRedeemRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+**CreateBuyerLoyaltyRewardRedeemResponse**
 
 ### Authorization
 
@@ -3680,7 +3785,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerPackFairnessRotate
 
-> GetBuyerPackFairnessResponse CreateBuyerPackFairnessRotate(ctx).Execute()
+> GetBuyerPackFairnessResponse CreateBuyerPackFairnessRotate(ctx).CreateBuyerPackFairnessRotateRequest(createBuyerPackFairnessRotateRequest).Execute()
 
 Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.
 
@@ -3697,10 +3802,11 @@ import (
 )
 
 func main() {
+    createBuyerPackFairnessRotateRequest := *openapiclient.NewCreateBuyerPackFairnessRotateRequest() // CreateBuyerPackFairnessRotateRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerPackFairnessRotate(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerPackFairnessRotate(context.Background()).CreateBuyerPackFairnessRotateRequest(createBuyerPackFairnessRotateRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerPackFairnessRotate``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3712,12 +3818,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateBuyerPackFairnessRotateRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerPackFairnessRotateRequest** | **CreateBuyerPackFairnessRotateRequest** |  | 
 
 ### Return type
 
@@ -3729,7 +3839,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerPackFairnessRot
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3738,7 +3848,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerPackFairnessRot
 
 ## CreateBuyerPackOpen
 
-> CreateBuyerPackOpenResponse CreateBuyerPackOpen(ctx, slug).Execute()
+> CreateBuyerPackOpenResponse CreateBuyerPackOpen(ctx, slug).CreateBuyerPackOpenRequest(createBuyerPackOpenRequest).Execute()
 
 Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.
 
@@ -3756,10 +3866,11 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    createBuyerPackOpenRequest := *openapiclient.NewCreateBuyerPackOpenRequest(false) // CreateBuyerPackOpenRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerPackOpen(context.Background(), slug).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerPackOpen(context.Background(), slug).CreateBuyerPackOpenRequest(createBuyerPackOpenRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerPackOpen``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3785,6 +3896,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerPackOpenRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerPackOpenRequest** | **CreateBuyerPackOpenRequest** |  | 
 
 ### Return type
 
@@ -3796,7 +3908,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3872,7 +3984,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerPassportClaim
 
-> GetBuyerPassportResponse CreateBuyerPassportClaim(ctx, code).Execute()
+> GetBuyerPassportResponse CreateBuyerPassportClaim(ctx, code).CreateBuyerPassportClaimRequest(createBuyerPassportClaimRequest).Execute()
 
 Claim a passport as the item’s current owner — the buyer of its latest Crossly sale, or (after a sale on another marketplace) with the transfer code from the card in the box — shown as “in its owner’s hands” until it sells again.
 
@@ -3890,10 +4002,11 @@ import (
 
 func main() {
     code := "code_example" // string | 
+    createBuyerPassportClaimRequest := *openapiclient.NewCreateBuyerPassportClaimRequest() // CreateBuyerPassportClaimRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerPassportClaim(context.Background(), code).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerPassportClaim(context.Background(), code).CreateBuyerPassportClaimRequest(createBuyerPassportClaimRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerPassportClaim``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3919,6 +4032,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerPassportClaimRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerPassportClaimRequest** | **CreateBuyerPassportClaimRequest** |  | 
 
 ### Return type
 
@@ -3930,7 +4044,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4006,7 +4120,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerPurchaseFit
 
-> BuyerResponse CreateBuyerPurchaseFit(ctx, id).Execute()
+> BuyerResponse CreateBuyerPurchaseFit(ctx, id).CreateBuyerPurchaseFitRequest(createBuyerPurchaseFitRequest).Execute()
 
 Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.
 
@@ -4024,10 +4138,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createBuyerPurchaseFitRequest := *openapiclient.NewCreateBuyerPurchaseFitRequest("Fit_example") // CreateBuyerPurchaseFitRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerPurchaseFit(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerPurchaseFit(context.Background(), id).CreateBuyerPurchaseFitRequest(createBuyerPurchaseFitRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerPurchaseFit``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4053,6 +4168,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerPurchaseFitRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerPurchaseFitRequest** | **CreateBuyerPurchaseFitRequest** |  | 
 
 ### Return type
 
@@ -4064,7 +4180,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4140,7 +4256,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerRegistry
 
-> CreateBuyerRegistryResponse CreateBuyerRegistry(ctx).Execute()
+> CreateBuyerRegistryResponse CreateBuyerRegistry(ctx).CreateBuyerRegistryRequest(createBuyerRegistryRequest).Execute()
 
 Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.
 
@@ -4157,10 +4273,11 @@ import (
 )
 
 func main() {
+    createBuyerRegistryRequest := *openapiclient.NewCreateBuyerRegistryRequest() // CreateBuyerRegistryRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerRegistry(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerRegistry(context.Background()).CreateBuyerRegistryRequest(createBuyerRegistryRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerRegistry``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4172,12 +4289,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateBuyerRegistryRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerRegistryRequest** | **CreateBuyerRegistryRequest** |  | 
 
 ### Return type
 
@@ -4189,7 +4310,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerRegistryRequest
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4198,7 +4319,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerRegistryRequest
 
 ## CreateBuyerRegistryGiftThanked
 
-> CreateBuyerRegistryGiftThankedResponse CreateBuyerRegistryGiftThanked(ctx, id, giftId).Execute()
+> CreateBuyerRegistryGiftThankedResponse CreateBuyerRegistryGiftThanked(ctx, id, giftId).CreateBuyerRegistryGiftThankedRequest(createBuyerRegistryGiftThankedRequest).Execute()
 
 Tick a gift as thanked (or untick it).
 
@@ -4217,10 +4338,11 @@ import (
 func main() {
     id := "id_example" // string | 
     giftId := "giftId_example" // string | 
+    createBuyerRegistryGiftThankedRequest := *openapiclient.NewCreateBuyerRegistryGiftThankedRequest(false) // CreateBuyerRegistryGiftThankedRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerRegistryGiftThanked(context.Background(), id, giftId).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerRegistryGiftThanked(context.Background(), id, giftId).CreateBuyerRegistryGiftThankedRequest(createBuyerRegistryGiftThankedRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerRegistryGiftThanked``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4248,6 +4370,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createBuyerRegistryGiftThankedRequest** | **CreateBuyerRegistryGiftThankedRequest** |  | 
 
 ### Return type
 
@@ -4259,7 +4382,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4268,7 +4391,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerRentalArrivalPhoto
 
-> BuyerRentalResponse CreateBuyerRentalArrivalPhoto(ctx, id).Execute()
+> BuyerRentalResponse CreateBuyerRentalArrivalPhoto(ctx, id).CreateBuyerRentalArrivalPhotoRequest(createBuyerRentalArrivalPhotoRequest).Execute()
 
 Photograph a rental on arrival (URLs you uploaded): your side of the condition record.
 
@@ -4286,10 +4409,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createBuyerRentalArrivalPhotoRequest := *openapiclient.NewCreateBuyerRentalArrivalPhotoRequest([]string{"Photos_example"}) // CreateBuyerRentalArrivalPhotoRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerRentalArrivalPhoto(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerRentalArrivalPhoto(context.Background(), id).CreateBuyerRentalArrivalPhotoRequest(createBuyerRentalArrivalPhotoRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerRentalArrivalPhoto``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4315,6 +4439,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerRentalArrivalPh
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerRentalArrivalPhotoRequest** | **CreateBuyerRentalArrivalPhotoRequest** |  | 
 
 ### Return type
 
@@ -4326,7 +4451,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4469,7 +4594,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerRentalClaimResponse
 
-> BuyerResponse CreateBuyerRentalClaimResponse(ctx, id).Execute()
+> BuyerResponse CreateBuyerRentalClaimResponse(ctx, id).CreateBuyerRentalClaimResponseRequest(createBuyerRentalClaimResponseRequest).Execute()
 
 Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).
 
@@ -4487,10 +4612,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createBuyerRentalClaimResponseRequest := *openapiclient.NewCreateBuyerRentalClaimResponseRequest(false) // CreateBuyerRentalClaimResponseRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerRentalClaimResponse(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerRentalClaimResponse(context.Background(), id).CreateBuyerRentalClaimResponseRequest(createBuyerRentalClaimResponseRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerRentalClaimResponse``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4516,6 +4642,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerRentalClaimResp
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerRentalClaimResponseRequest** | **CreateBuyerRentalClaimResponseRequest** |  | 
 
 ### Return type
 
@@ -4527,7 +4654,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4603,7 +4730,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerRentalExtension
 
-> CreateBuyerRentalExtensionResponse CreateBuyerRentalExtension(ctx, id).Execute()
+> CreateBuyerRentalExtensionResponse CreateBuyerRentalExtension(ctx, id).CreateBuyerRentalExtensionRequest(createBuyerRentalExtensionRequest).Execute()
 
 Ask for more days. Auto-approved extensions return a clientSecret to pay with Stripe.
 
@@ -4621,10 +4748,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createBuyerRentalExtensionRequest := *openapiclient.NewCreateBuyerRentalExtensionRequest(float32(123)) // CreateBuyerRentalExtensionRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerRentalExtension(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerRentalExtension(context.Background(), id).CreateBuyerRentalExtensionRequest(createBuyerRentalExtensionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerRentalExtension``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4650,6 +4778,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerRentalExtension
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerRentalExtensionRequest** | **CreateBuyerRentalExtensionRequest** |  | 
 
 ### Return type
 
@@ -4661,7 +4790,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4798,7 +4927,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerRentalIdentityS
 
 ## CreateBuyerRentalReturnShipped
 
-> BuyerRentalResponse CreateBuyerRentalReturnShipped(ctx, id).Execute()
+> BuyerRentalResponse CreateBuyerRentalReturnShipped(ctx, id).CreateBuyerRentalReturnShippedRequest(createBuyerRentalReturnShippedRequest).Execute()
 
 Say you sent your rental back (optionally with photos).
 
@@ -4816,10 +4945,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createBuyerRentalReturnShippedRequest := *openapiclient.NewCreateBuyerRentalReturnShippedRequest() // CreateBuyerRentalReturnShippedRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerRentalReturnShipped(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerRentalReturnShipped(context.Background(), id).CreateBuyerRentalReturnShippedRequest(createBuyerRentalReturnShippedRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerRentalReturnShipped``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4845,6 +4975,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerRentalReturnShi
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerRentalReturnShippedRequest** | **CreateBuyerRentalReturnShippedRequest** |  | 
 
 ### Return type
 
@@ -4856,7 +4987,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -5803,7 +5934,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerVaultList
 
-> CreateBuyerVaultListResponse CreateBuyerVaultList(ctx, id).Execute()
+> CreateBuyerVaultListResponse CreateBuyerVaultList(ctx, id).CreateBuyerVaultListRequest(createBuyerVaultListRequest).Execute()
 
 Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.
 
@@ -5821,10 +5952,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createBuyerVaultListRequest := *openapiclient.NewCreateBuyerVaultListRequest(float32(123)) // CreateBuyerVaultListRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerVaultList(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerVaultList(context.Background(), id).CreateBuyerVaultListRequest(createBuyerVaultListRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerVaultList``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5850,6 +5982,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerVaultListReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerVaultListRequest** | **CreateBuyerVaultListRequest** |  | 
 
 ### Return type
 
@@ -5861,7 +5994,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -5937,7 +6070,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerVaultWithdraw
 
-> CreateBuyerVaultWithdrawResponse CreateBuyerVaultWithdraw(ctx, id).Execute()
+> CreateBuyerVaultWithdrawResponse CreateBuyerVaultWithdraw(ctx, id).CreateBuyerVaultWithdrawRequest(createBuyerVaultWithdrawRequest).Execute()
 
 Ship a vault item home, standard or expedited. The shipping, any storage it owes and the early-withdrawal fee (within 90 days of arriving) are charged to your saved card now, all checked against this key’s spending controls; send an Idempotency-Key.
 
@@ -5955,10 +6088,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createBuyerVaultWithdrawRequest := *openapiclient.NewCreateBuyerVaultWithdrawRequest() // CreateBuyerVaultWithdrawRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateBuyerVaultWithdraw(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateBuyerVaultWithdraw(context.Background(), id).CreateBuyerVaultWithdrawRequest(createBuyerVaultWithdrawRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateBuyerVaultWithdraw``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5984,6 +6118,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerVaultWithdrawRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerVaultWithdrawRequest** | **CreateBuyerVaultWithdrawRequest** |  | 
 
 ### Return type
 
@@ -5995,7 +6130,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -9127,7 +9262,7 @@ Name | Type | Description  | Notes
 
 > GetBuyerCatalogListingRentalResponse GetBuyerCatalogListingRental(ctx, slug).Execute()
 
-Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and `policy`: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
 
 ### Example
 
@@ -9766,6 +9901,73 @@ Other parameters are passed through a pointer to a apiGetBuyerGiftFinderOptionRe
 [[Back to README]](../README.md)
 
 
+## GetBuyerGroupBuyShareLink
+
+> GetBuyerGroupBuyShareLinkResponse GetBuyerGroupBuyShareLink(ctx, id).Execute()
+
+Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.BuyerApi.GetBuyerGroupBuyShareLink(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.GetBuyerGroupBuyShareLink``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetBuyerGroupBuyShareLink`: GetBuyerGroupBuyShareLinkResponse
+    fmt.Fprintf(os.Stdout, "Response from `BuyerApi.GetBuyerGroupBuyShareLink`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetBuyerGroupBuyShareLinkRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetBuyerGroupBuyShareLinkResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## GetBuyerHome
 
 > BuyerHomeResponse GetBuyerHome(ctx).Execute()
@@ -9810,6 +10012,64 @@ Other parameters are passed through a pointer to a apiGetBuyerHomeRequest struct
 ### Return type
 
 **BuyerHomeResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetBuyerHomePet
+
+> GetBuyerHomePetResponse GetBuyerHomePet(ctx).Execute()
+
+Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.BuyerApi.GetBuyerHomePet(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.GetBuyerHomePet``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetBuyerHomePet`: GetBuyerHomePetResponse
+    fmt.Fprintf(os.Stdout, "Response from `BuyerApi.GetBuyerHomePet`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetBuyerHomePetRequest struct via the builder pattern
+
+
+### Return type
+
+**GetBuyerHomePetResponse**
 
 ### Authorization
 
@@ -10744,9 +11004,76 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetBuyerLoyaltyReward
+
+> GetBuyerLoyaltyRewardResponse GetBuyerLoyaltyReward(ctx, clubId).Execute()
+
+A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    clubId := "clubId_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.BuyerApi.GetBuyerLoyaltyReward(context.Background(), clubId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.GetBuyerLoyaltyReward``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetBuyerLoyaltyReward`: GetBuyerLoyaltyRewardResponse
+    fmt.Fprintf(os.Stdout, "Response from `BuyerApi.GetBuyerLoyaltyReward`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**clubId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetBuyerLoyaltyRewardRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetBuyerLoyaltyRewardResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## GetBuyerMarketPurchaseOption
 
-> GetBuyerMarketPurchaseOptionResponse GetBuyerMarketPurchaseOption(ctx).Execute()
+> GetBuyerMarketPurchaseOptionResponse GetBuyerMarketPurchaseOption(ctx).VariantId(variantId).Condition(condition).Execute()
 
 Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
 
@@ -10763,10 +11090,12 @@ import (
 )
 
 func main() {
+    variantId := "variantId_example" // string | 
+    condition := "condition_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.GetBuyerMarketPurchaseOption(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerApi.GetBuyerMarketPurchaseOption(context.Background()).VariantId(variantId).Condition(condition).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.GetBuyerMarketPurchaseOption``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -10778,12 +11107,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetBuyerMarketPurchaseOptionRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **variantId** | **string** |  | 
+ **condition** | **string** |  | 
 
 ### Return type
 
@@ -11199,7 +11533,7 @@ Name | Type | Description  | Notes
 
 ## GetBuyerPassport
 
-> GetBuyerPassportResponse GetBuyerPassport(ctx, code).Execute()
+> GetBuyerPassportResponse GetBuyerPassport(ctx, code).Uid(uid).Execute()
 
 What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid=, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
 
@@ -11217,10 +11551,11 @@ import (
 
 func main() {
     code := "code_example" // string | 
+    uid := "uid_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.GetBuyerPassport(context.Background(), code).Execute()
+    resp, r, err := apiClient.BuyerApi.GetBuyerPassport(context.Background(), code).Uid(uid).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.GetBuyerPassport``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -11246,6 +11581,7 @@ Other parameters are passed through a pointer to a apiGetBuyerPassportRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **uid** | **string** |  | 
 
 ### Return type
 
@@ -15597,7 +15933,7 @@ Other parameters are passed through a pointer to a apiListBuyerHomeBuildingReque
 
 ## ListBuyerHotspots
 
-> ListBuyerHotspotsResponse ListBuyerHotspots(ctx).Execute()
+> ListBuyerHotspotsResponse ListBuyerHotspots(ctx).TargetType(targetType).TargetId(targetId).Execute()
 
 Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
 
@@ -15614,10 +15950,12 @@ import (
 )
 
 func main() {
+    targetType := "targetType_example" // string | 
+    targetId := "targetId_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.ListBuyerHotspots(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerApi.ListBuyerHotspots(context.Background()).TargetType(targetType).TargetId(targetId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.ListBuyerHotspots``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -15629,12 +15967,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListBuyerHotspotsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **targetType** | **string** |  | 
+ **targetId** | **string** |  | 
 
 ### Return type
 
@@ -16130,6 +16473,73 @@ Other parameters are passed through a pointer to a apiListBuyerLoyaltyRequest st
 ### Return type
 
 **ListBuyerLoyaltyResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListBuyerLoyaltyPoints
+
+> ListBuyerLoyaltyPointsResponse ListBuyerLoyaltyPoints(ctx, clubId).Execute()
+
+Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    clubId := "clubId_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.BuyerApi.ListBuyerLoyaltyPoints(context.Background(), clubId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.ListBuyerLoyaltyPoints``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListBuyerLoyaltyPoints`: ListBuyerLoyaltyPointsResponse
+    fmt.Fprintf(os.Stdout, "Response from `BuyerApi.ListBuyerLoyaltyPoints`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**clubId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListBuyerLoyaltyPointsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**ListBuyerLoyaltyPointsResponse**
 
 ### Authorization
 
@@ -16934,7 +17344,7 @@ Name | Type | Description  | Notes
 
 ## ListBuyerRegistrySearch
 
-> ListBuyerRegistrySearchResponse ListBuyerRegistrySearch(ctx).Execute()
+> ListBuyerRegistrySearchResponse ListBuyerRegistrySearch(ctx).Q(q).Execute()
 
 Find a registry by its name or the registrant’s name. Current and recent registries only.
 
@@ -16951,10 +17361,11 @@ import (
 )
 
 func main() {
+    q := "q_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.ListBuyerRegistrySearch(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerApi.ListBuyerRegistrySearch(context.Background()).Q(q).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.ListBuyerRegistrySearch``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -16966,12 +17377,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListBuyerRegistrySearchRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string** |  | 
 
 ### Return type
 
@@ -17224,7 +17639,7 @@ Other parameters are passed through a pointer to a apiListBuyerSplitsRequest str
 
 ## ListBuyerStoreListings
 
-> ListBuyerStoreListingsResponse ListBuyerStoreListings(ctx, slug).Execute()
+> ListBuyerStoreListingsResponse ListBuyerStoreListings(ctx, slug).Tag(tag).Category(category).Sub(sub).Q(q).Sort(sort).F(f).Limit(limit).Offset(offset).Execute()
 
 A store's live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
 
@@ -17242,10 +17657,18 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    tag := "tag_example" // string |  (optional)
+    category := "category_example" // string |  (optional)
+    sub := "sub_example" // string |  (optional)
+    q := "q_example" // string |  (optional)
+    sort := "sort_example" // string |  (optional)
+    f := "f_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
+    offset := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.ListBuyerStoreListings(context.Background(), slug).Execute()
+    resp, r, err := apiClient.BuyerApi.ListBuyerStoreListings(context.Background(), slug).Tag(tag).Category(category).Sub(sub).Q(q).Sort(sort).F(f).Limit(limit).Offset(offset).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.ListBuyerStoreListings``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -17271,6 +17694,14 @@ Other parameters are passed through a pointer to a apiListBuyerStoreListingsRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **tag** | **string** |  | 
+ **category** | **string** |  | 
+ **sub** | **string** |  | 
+ **q** | **string** |  | 
+ **sort** | **string** |  | 
+ **f** | **string** |  | 
+ **limit** | **float32** |  | 
+ **offset** | **float32** |  | 
 
 ### Return type
 
@@ -19283,7 +19714,7 @@ Other parameters are passed through a pointer to a apiListBuyerWishlistsRequest 
 
 ## UpdateBuyerBoard
 
-> BuyerResponse UpdateBuyerBoard(ctx, id).Execute()
+> BuyerResponse UpdateBuyerBoard(ctx, id).UpdateBuyerBoardRequest(updateBuyerBoardRequest).Execute()
 
 Rename a board, change its description, or make it public / private.
 
@@ -19301,10 +19732,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateBuyerBoardRequest := *openapiclient.NewUpdateBuyerBoardRequest() // UpdateBuyerBoardRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.UpdateBuyerBoard(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerApi.UpdateBuyerBoard(context.Background(), id).UpdateBuyerBoardRequest(updateBuyerBoardRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.UpdateBuyerBoard``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19330,6 +19762,7 @@ Other parameters are passed through a pointer to a apiUpdateBuyerBoardRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateBuyerBoardRequest** | **UpdateBuyerBoardRequest** |  | 
 
 ### Return type
 
@@ -19341,7 +19774,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -19350,7 +19783,7 @@ Name | Type | Description  | Notes
 
 ## UpdateBuyerBoardLayout
 
-> BuyerBoardResponse UpdateBuyerBoardLayout(ctx, id).Execute()
+> BuyerBoardResponse UpdateBuyerBoardLayout(ctx, id).UpdateBuyerBoardLayoutRequest(updateBuyerBoardLayoutRequest).Execute()
 
 Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.
 
@@ -19368,10 +19801,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateBuyerBoardLayoutRequest := *openapiclient.NewUpdateBuyerBoardLayoutRequest([]openapiclient.UpdateBuyerBoardLayoutRequestItems{*openapiclient.NewUpdateBuyerBoardLayoutRequestItems("PlatformListingId_example", float32(123), float32(123), float32(123), float32(123))}) // UpdateBuyerBoardLayoutRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.UpdateBuyerBoardLayout(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerApi.UpdateBuyerBoardLayout(context.Background(), id).UpdateBuyerBoardLayoutRequest(updateBuyerBoardLayoutRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.UpdateBuyerBoardLayout``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19397,6 +19831,7 @@ Other parameters are passed through a pointer to a apiUpdateBuyerBoardLayoutRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateBuyerBoardLayoutRequest** | **UpdateBuyerBoardLayoutRequest** |  | 
 
 ### Return type
 
@@ -19408,7 +19843,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -19417,7 +19852,7 @@ Name | Type | Description  | Notes
 
 ## UpdateBuyerCollectionSetLeaderboard
 
-> UpdateBuyerCollectionSetLeaderboardResponse UpdateBuyerCollectionSetLeaderboard(ctx).Execute()
+> UpdateBuyerCollectionSetLeaderboardResponse UpdateBuyerCollectionSetLeaderboard(ctx).UpdateBuyerCollectionSetLeaderboardRequest(updateBuyerCollectionSetLeaderboardRequest).Execute()
 
 Show or hide yourself (by your public handle) on set leaderboards.
 
@@ -19434,10 +19869,11 @@ import (
 )
 
 func main() {
+    updateBuyerCollectionSetLeaderboardRequest := *openapiclient.NewUpdateBuyerCollectionSetLeaderboardRequest(false) // UpdateBuyerCollectionSetLeaderboardRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.UpdateBuyerCollectionSetLeaderboard(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerApi.UpdateBuyerCollectionSetLeaderboard(context.Background()).UpdateBuyerCollectionSetLeaderboardRequest(updateBuyerCollectionSetLeaderboardRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.UpdateBuyerCollectionSetLeaderboard``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19449,12 +19885,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateBuyerCollectionSetLeaderboardRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerCollectionSetLeaderboardRequest** | **UpdateBuyerCollectionSetLeaderboardRequest** |  | 
 
 ### Return type
 
@@ -19466,7 +19906,7 @@ Other parameters are passed through a pointer to a apiUpdateBuyerCollectionSetLe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -19803,7 +20243,7 @@ Name | Type | Description  | Notes
 
 ## UpdateBuyerHome
 
-> BuyerHomeResponse UpdateBuyerHome(ctx).Execute()
+> BuyerHomeResponse UpdateBuyerHome(ctx).UpdateBuyerHomeRequest(updateBuyerHomeRequest).Execute()
 
 Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
 
@@ -19820,10 +20260,11 @@ import (
 )
 
 func main() {
+    updateBuyerHomeRequest := *openapiclient.NewUpdateBuyerHomeRequest() // UpdateBuyerHomeRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.UpdateBuyerHome(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerApi.UpdateBuyerHome(context.Background()).UpdateBuyerHomeRequest(updateBuyerHomeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.UpdateBuyerHome``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19835,12 +20276,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateBuyerHomeRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerHomeRequest** | **UpdateBuyerHomeRequest** |  | 
 
 ### Return type
 
@@ -19852,7 +20297,7 @@ Other parameters are passed through a pointer to a apiUpdateBuyerHomeRequest str
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -19861,7 +20306,7 @@ Other parameters are passed through a pointer to a apiUpdateBuyerHomeRequest str
 
 ## UpdateBuyerHomeBuilder
 
-> ListBuyerHomeBuildersResponse UpdateBuyerHomeBuilder(ctx).Execute()
+> ListBuyerHomeBuildersResponse UpdateBuyerHomeBuilder(ctx).UpdateBuyerHomeBuilderRequest(updateBuyerHomeBuilderRequest).Execute()
 
 Set your co-builders (friends only, at most 4).
 
@@ -19878,10 +20323,11 @@ import (
 )
 
 func main() {
+    updateBuyerHomeBuilderRequest := *openapiclient.NewUpdateBuyerHomeBuilderRequest([]string{"UserIds_example"}) // UpdateBuyerHomeBuilderRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.UpdateBuyerHomeBuilder(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerApi.UpdateBuyerHomeBuilder(context.Background()).UpdateBuyerHomeBuilderRequest(updateBuyerHomeBuilderRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.UpdateBuyerHomeBuilder``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19893,12 +20339,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateBuyerHomeBuilderRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerHomeBuilderRequest** | **UpdateBuyerHomeBuilderRequest** |  | 
 
 ### Return type
 
@@ -19910,7 +20360,7 @@ Other parameters are passed through a pointer to a apiUpdateBuyerHomeBuilderRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -19919,7 +20369,7 @@ Other parameters are passed through a pointer to a apiUpdateBuyerHomeBuilderRequ
 
 ## UpdateBuyerHomeLayout
 
-> BuyerHomeResponse UpdateBuyerHomeLayout(ctx).Execute()
+> BuyerHomeResponse UpdateBuyerHomeLayout(ctx).UpdateBuyerHomeLayoutRequest(updateBuyerHomeLayoutRequest).Execute()
 
 Arrange your home: the whole layout, checked against what you own.
 
@@ -19936,10 +20386,11 @@ import (
 )
 
 func main() {
+    updateBuyerHomeLayoutRequest := *openapiclient.NewUpdateBuyerHomeLayoutRequest([]interface{}{nil}) // UpdateBuyerHomeLayoutRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.UpdateBuyerHomeLayout(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerApi.UpdateBuyerHomeLayout(context.Background()).UpdateBuyerHomeLayoutRequest(updateBuyerHomeLayoutRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.UpdateBuyerHomeLayout``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19951,12 +20402,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateBuyerHomeLayoutRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerHomeLayoutRequest** | **UpdateBuyerHomeLayoutRequest** |  | 
 
 ### Return type
 
@@ -19968,7 +20423,70 @@ Other parameters are passed through a pointer to a apiUpdateBuyerHomeLayoutReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateBuyerHomePetActive
+
+> UpdateBuyerHomePetActiveResponse UpdateBuyerHomePetActive(ctx).UpdateBuyerHomePetActiveRequest(updateBuyerHomePetActiveRequest).Execute()
+
+Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    updateBuyerHomePetActiveRequest := *openapiclient.NewUpdateBuyerHomePetActiveRequest("Kind_example") // UpdateBuyerHomePetActiveRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.BuyerApi.UpdateBuyerHomePetActive(context.Background()).UpdateBuyerHomePetActiveRequest(updateBuyerHomePetActiveRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.UpdateBuyerHomePetActive``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateBuyerHomePetActive`: UpdateBuyerHomePetActiveResponse
+    fmt.Fprintf(os.Stdout, "Response from `BuyerApi.UpdateBuyerHomePetActive`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateBuyerHomePetActiveRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerHomePetActiveRequest** | **UpdateBuyerHomePetActiveRequest** |  | 
+
+### Return type
+
+**UpdateBuyerHomePetActiveResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -20180,7 +20698,7 @@ Name | Type | Description  | Notes
 
 ## UpdateBuyerRegistry
 
-> BuyerRegistryResponse UpdateBuyerRegistry(ctx, id).Execute()
+> BuyerRegistryResponse UpdateBuyerRegistry(ctx, id).CreateBuyerRegistryRequest(createBuyerRegistryRequest).Execute()
 
 Edit a registry: title, kind, date, message, ship-to address.
 
@@ -20198,10 +20716,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createBuyerRegistryRequest := *openapiclient.NewCreateBuyerRegistryRequest() // CreateBuyerRegistryRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.UpdateBuyerRegistry(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerApi.UpdateBuyerRegistry(context.Background(), id).CreateBuyerRegistryRequest(createBuyerRegistryRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.UpdateBuyerRegistry``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -20227,6 +20746,7 @@ Other parameters are passed through a pointer to a apiUpdateBuyerRegistryRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerRegistryRequest** | **CreateBuyerRegistryRequest** |  | 
 
 ### Return type
 
@@ -20238,7 +20758,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -20247,7 +20767,7 @@ Name | Type | Description  | Notes
 
 ## UpdateBuyerRegistryItem
 
-> UpdateBuyerRegistryItemResponse UpdateBuyerRegistryItem(ctx, id, platformListingId).Execute()
+> UpdateBuyerRegistryItemResponse UpdateBuyerRegistryItem(ctx, id, platformListingId).UpdateBuyerRegistryItemRequest(updateBuyerRegistryItemRequest).Execute()
 
 How many of an item you want (1–50).
 
@@ -20266,10 +20786,11 @@ import (
 func main() {
     id := "id_example" // string | 
     platformListingId := "platformListingId_example" // string | 
+    updateBuyerRegistryItemRequest := *openapiclient.NewUpdateBuyerRegistryItemRequest(float32(123)) // UpdateBuyerRegistryItemRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.UpdateBuyerRegistryItem(context.Background(), id, platformListingId).Execute()
+    resp, r, err := apiClient.BuyerApi.UpdateBuyerRegistryItem(context.Background(), id, platformListingId).UpdateBuyerRegistryItemRequest(updateBuyerRegistryItemRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.UpdateBuyerRegistryItem``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -20297,6 +20818,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateBuyerRegistryItemRequest** | **UpdateBuyerRegistryItemRequest** |  | 
 
 ### Return type
 
@@ -20308,7 +20830,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

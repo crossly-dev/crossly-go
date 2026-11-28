@@ -30,8 +30,13 @@ type TCGCreatorsApiService service
 type ApiCreateTcgCreatorGameRequest struct {
 	ctx context.Context
 	ApiService *TCGCreatorsApiService
+	createTcgCreatorGameRequest *CreateTcgCreatorGameRequest
 }
 
+func (r ApiCreateTcgCreatorGameRequest) CreateTcgCreatorGameRequest(createTcgCreatorGameRequest CreateTcgCreatorGameRequest) ApiCreateTcgCreatorGameRequest {
+	r.createTcgCreatorGameRequest = &createTcgCreatorGameRequest
+	return r
+}
 
 func (r ApiCreateTcgCreatorGameRequest) Execute() (*CreateTcgCreatorGameResponse, *http.Response, error) {
 	return r.ApiService.CreateTcgCreatorGameExecute(r)
@@ -70,9 +75,12 @@ func (a *TCGCreatorsApiService) CreateTcgCreatorGameExecute(r ApiCreateTcgCreato
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createTcgCreatorGameRequest == nil {
+		return localVarReturnValue, nil, reportError("createTcgCreatorGameRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +96,8 @@ func (a *TCGCreatorsApiService) CreateTcgCreatorGameExecute(r ApiCreateTcgCreato
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createTcgCreatorGameRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -187,8 +197,13 @@ func (a *TCGCreatorsApiService) CreateTcgCreatorGameExecute(r ApiCreateTcgCreato
 type ApiCreateTcgCreatorGameCheckRequest struct {
 	ctx context.Context
 	ApiService *TCGCreatorsApiService
+	createTcgCreatorGameRequest *CreateTcgCreatorGameRequest
 }
 
+func (r ApiCreateTcgCreatorGameCheckRequest) CreateTcgCreatorGameRequest(createTcgCreatorGameRequest CreateTcgCreatorGameRequest) ApiCreateTcgCreatorGameCheckRequest {
+	r.createTcgCreatorGameRequest = &createTcgCreatorGameRequest
+	return r
+}
 
 func (r ApiCreateTcgCreatorGameCheckRequest) Execute() (*CreateTcgCreatorGameCheckResponse, *http.Response, error) {
 	return r.ApiService.CreateTcgCreatorGameCheckExecute(r)
@@ -227,9 +242,12 @@ func (a *TCGCreatorsApiService) CreateTcgCreatorGameCheckExecute(r ApiCreateTcgC
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createTcgCreatorGameRequest == nil {
+		return localVarReturnValue, nil, reportError("createTcgCreatorGameRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -245,6 +263,8 @@ func (a *TCGCreatorsApiService) CreateTcgCreatorGameCheckExecute(r ApiCreateTcgC
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createTcgCreatorGameRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -510,8 +530,13 @@ type ApiCreateTcgCreatorGameStarterRequest struct {
 	ctx context.Context
 	ApiService *TCGCreatorsApiService
 	id string
+	createTcgCreatorGameStarterRequest *CreateTcgCreatorGameStarterRequest
 }
 
+func (r ApiCreateTcgCreatorGameStarterRequest) CreateTcgCreatorGameStarterRequest(createTcgCreatorGameStarterRequest CreateTcgCreatorGameStarterRequest) ApiCreateTcgCreatorGameStarterRequest {
+	r.createTcgCreatorGameStarterRequest = &createTcgCreatorGameStarterRequest
+	return r
+}
 
 func (r ApiCreateTcgCreatorGameStarterRequest) Execute() (*CreateTcgStarterResponse, *http.Response, error) {
 	return r.ApiService.CreateTcgCreatorGameStarterExecute(r)
@@ -555,7 +580,7 @@ func (a *TCGCreatorsApiService) CreateTcgCreatorGameStarterExecute(r ApiCreateTc
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -571,6 +596,8 @@ func (a *TCGCreatorsApiService) CreateTcgCreatorGameStarterExecute(r ApiCreateTc
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createTcgCreatorGameStarterRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

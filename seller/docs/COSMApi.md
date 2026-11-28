@@ -39,7 +39,7 @@ Method | HTTP request | Description
 
 ## CreateCosmAttestationAnchor
 
-> CreateCosmAttestationAnchorResponse CreateCosmAttestationAnchor(ctx, id).Execute()
+> CreateCosmAttestationAnchorResponse CreateCosmAttestationAnchor(ctx, id).CreateCosmAttestationAnchorRequest(createCosmAttestationAnchorRequest).Execute()
 
 Record a signature for a commitment anchored BY HAND.
 
@@ -59,10 +59,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createCosmAttestationAnchorRequest := *openapiclient.NewCreateCosmAttestationAnchorRequest("ChainSignature_example") // CreateCosmAttestationAnchorRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.CreateCosmAttestationAnchor(context.Background(), id).Execute()
+    resp, r, err := apiClient.COSMApi.CreateCosmAttestationAnchor(context.Background(), id).CreateCosmAttestationAnchorRequest(createCosmAttestationAnchorRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.CreateCosmAttestationAnchor``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -88,6 +89,7 @@ Other parameters are passed through a pointer to a apiCreateCosmAttestationAncho
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createCosmAttestationAnchorRequest** | **CreateCosmAttestationAnchorRequest** |  | 
 
 ### Return type
 
@@ -99,7 +101,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -108,7 +110,7 @@ Name | Type | Description  | Notes
 
 ## CreateCosmAuction
 
-> CreateCosmAuctionResponse CreateCosmAuction(ctx).Execute()
+> CreateCosmAuctionResponse CreateCosmAuction(ctx).CreateCosmAuctionRequest(createCosmAuctionRequest).Execute()
 
 List an owned cosmetic for COSM.
 
@@ -127,10 +129,11 @@ import (
 )
 
 func main() {
+    createCosmAuctionRequest := *openapiclient.NewCreateCosmAuctionRequest("SubjectId_example", "OwnershipId_example", "AskBaseUnits_example") // CreateCosmAuctionRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.CreateCosmAuction(context.Background()).Execute()
+    resp, r, err := apiClient.COSMApi.CreateCosmAuction(context.Background()).CreateCosmAuctionRequest(createCosmAuctionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.CreateCosmAuction``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -142,12 +145,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCosmAuctionRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCosmAuctionRequest** | **CreateCosmAuctionRequest** |  | 
 
 ### Return type
 
@@ -159,7 +166,7 @@ Other parameters are passed through a pointer to a apiCreateCosmAuctionRequest s
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -168,7 +175,7 @@ Other parameters are passed through a pointer to a apiCreateCosmAuctionRequest s
 
 ## CreateCosmAuctionBuy
 
-> CreateCosmFusionResponse CreateCosmAuctionBuy(ctx, id).Execute()
+> CreateCosmFusionResponse CreateCosmAuctionBuy(ctx, id).SubjectIdRequest(subjectIdRequest).Execute()
 
 Buy an open listing.
 
@@ -188,10 +195,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    subjectIdRequest := *openapiclient.NewSubjectIdRequest("SubjectId_example") // SubjectIdRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.CreateCosmAuctionBuy(context.Background(), id).Execute()
+    resp, r, err := apiClient.COSMApi.CreateCosmAuctionBuy(context.Background(), id).SubjectIdRequest(subjectIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.CreateCosmAuctionBuy``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -217,6 +225,7 @@ Other parameters are passed through a pointer to a apiCreateCosmAuctionBuyReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **subjectIdRequest** | **SubjectIdRequest** |  | 
 
 ### Return type
 
@@ -228,7 +237,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -237,7 +246,7 @@ Name | Type | Description  | Notes
 
 ## CreateCosmCosmeticBuy
 
-> CreateCosmCosmeticBuyResponse CreateCosmCosmeticBuy(ctx, id).Execute()
+> CreateCosmCosmeticBuyResponse CreateCosmCosmeticBuy(ctx, id).SubjectIdRequest(subjectIdRequest).Execute()
 
 Buy an earned-tier cosmetic. The COSM is DESTROYED.
 
@@ -257,10 +266,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    subjectIdRequest := *openapiclient.NewSubjectIdRequest("SubjectId_example") // SubjectIdRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.CreateCosmCosmeticBuy(context.Background(), id).Execute()
+    resp, r, err := apiClient.COSMApi.CreateCosmCosmeticBuy(context.Background(), id).SubjectIdRequest(subjectIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.CreateCosmCosmeticBuy``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -286,6 +296,7 @@ Other parameters are passed through a pointer to a apiCreateCosmCosmeticBuyReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **subjectIdRequest** | **SubjectIdRequest** |  | 
 
 ### Return type
 
@@ -297,7 +308,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -306,7 +317,7 @@ Name | Type | Description  | Notes
 
 ## CreateCosmCosmeticBuyCbx
 
-> CreateCosmCosmeticBuyCbxResponse CreateCosmCosmeticBuyCbx(ctx, id).Execute()
+> CreateCosmCosmeticBuyCbxResponse CreateCosmCosmeticBuyCbx(ctx, id).CreateCosmCosmeticBuyCbxRequest(createCosmCosmeticBuyCbxRequest).Execute()
 
 Buy a dollar-priced cosmetic, paying in CBX.
 
@@ -326,10 +337,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createCosmCosmeticBuyCbxRequest := *openapiclient.NewCreateCosmCosmeticBuyCbxRequest("SubjectId_example", "RequestKey_example") // CreateCosmCosmeticBuyCbxRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.CreateCosmCosmeticBuyCbx(context.Background(), id).Execute()
+    resp, r, err := apiClient.COSMApi.CreateCosmCosmeticBuyCbx(context.Background(), id).CreateCosmCosmeticBuyCbxRequest(createCosmCosmeticBuyCbxRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.CreateCosmCosmeticBuyCbx``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -355,6 +367,7 @@ Other parameters are passed through a pointer to a apiCreateCosmCosmeticBuyCbxRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createCosmCosmeticBuyCbxRequest** | **CreateCosmCosmeticBuyCbxRequest** |  | 
 
 ### Return type
 
@@ -366,7 +379,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -375,7 +388,7 @@ Name | Type | Description  | Notes
 
 ## CreateCosmCosmeticClaim
 
-> CreateCosmCosmeticClaimResponse CreateCosmCosmeticClaim(ctx, id).Execute()
+> CreateCosmCosmeticClaimResponse CreateCosmCosmeticClaim(ctx, id).SubjectIdRequest(subjectIdRequest).Execute()
 
 Claim a stake-exclusive cosmetic once tenure qualifies.
 
@@ -395,10 +408,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    subjectIdRequest := *openapiclient.NewSubjectIdRequest("SubjectId_example") // SubjectIdRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.CreateCosmCosmeticClaim(context.Background(), id).Execute()
+    resp, r, err := apiClient.COSMApi.CreateCosmCosmeticClaim(context.Background(), id).SubjectIdRequest(subjectIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.CreateCosmCosmeticClaim``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -424,6 +438,7 @@ Other parameters are passed through a pointer to a apiCreateCosmCosmeticClaimReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **subjectIdRequest** | **SubjectIdRequest** |  | 
 
 ### Return type
 
@@ -435,7 +450,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -444,7 +459,7 @@ Name | Type | Description  | Notes
 
 ## CreateCosmFusion
 
-> CreateCosmFusionResponse CreateCosmFusion(ctx, recipeId).Execute()
+> CreateCosmFusionResponse CreateCosmFusion(ctx, recipeId).SubjectIdRequest(subjectIdRequest).Execute()
 
 Fuse two cosmetics plus COSM into a rarer one.
 
@@ -464,10 +479,11 @@ import (
 
 func main() {
     recipeId := "recipeId_example" // string | 
+    subjectIdRequest := *openapiclient.NewSubjectIdRequest("SubjectId_example") // SubjectIdRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.CreateCosmFusion(context.Background(), recipeId).Execute()
+    resp, r, err := apiClient.COSMApi.CreateCosmFusion(context.Background(), recipeId).SubjectIdRequest(subjectIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.CreateCosmFusion``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -493,6 +509,7 @@ Other parameters are passed through a pointer to a apiCreateCosmFusionRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **subjectIdRequest** | **SubjectIdRequest** |  | 
 
 ### Return type
 
@@ -504,7 +521,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -513,7 +530,7 @@ Name | Type | Description  | Notes
 
 ## CreateCosmHandle
 
-> CreateCosmHandleResponse CreateCosmHandle(ctx).Execute()
+> CreateCosmHandleResponse CreateCosmHandle(ctx).CreateCosmHandleRequest(createCosmHandleRequest).Execute()
 
 Claim a vanity handle, burning COSM.
 
@@ -532,10 +549,11 @@ import (
 )
 
 func main() {
+    createCosmHandleRequest := *openapiclient.NewCreateCosmHandleRequest("SubjectId_example", "Handle_example") // CreateCosmHandleRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.CreateCosmHandle(context.Background()).Execute()
+    resp, r, err := apiClient.COSMApi.CreateCosmHandle(context.Background()).CreateCosmHandleRequest(createCosmHandleRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.CreateCosmHandle``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -547,12 +565,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCosmHandleRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCosmHandleRequest** | **CreateCosmHandleRequest** |  | 
 
 ### Return type
 
@@ -564,7 +586,7 @@ Other parameters are passed through a pointer to a apiCreateCosmHandleRequest st
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -573,7 +595,7 @@ Other parameters are passed through a pointer to a apiCreateCosmHandleRequest st
 
 ## CreateCosmWithdrawal
 
-> CreateCosmWithdrawalResponse CreateCosmWithdrawal(ctx).Execute()
+> CreateCosmWithdrawalResponse CreateCosmWithdrawal(ctx).CreateCosmWithdrawalRequest(createCosmWithdrawalRequest).Execute()
 
 Request a withdrawal to your own proven wallet. REFUSES today.
 
@@ -592,10 +614,11 @@ import (
 )
 
 func main() {
+    createCosmWithdrawalRequest := *openapiclient.NewCreateCosmWithdrawalRequest("SubjectId_example", "BaseUnits_example", "ExternalId_example") // CreateCosmWithdrawalRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.CreateCosmWithdrawal(context.Background()).Execute()
+    resp, r, err := apiClient.COSMApi.CreateCosmWithdrawal(context.Background()).CreateCosmWithdrawalRequest(createCosmWithdrawalRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.CreateCosmWithdrawal``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -607,12 +630,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCosmWithdrawalRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCosmWithdrawalRequest** | **CreateCosmWithdrawalRequest** |  | 
 
 ### Return type
 
@@ -624,7 +651,7 @@ Other parameters are passed through a pointer to a apiCreateCosmWithdrawalReques
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -633,7 +660,7 @@ Other parameters are passed through a pointer to a apiCreateCosmWithdrawalReques
 
 ## DeleteCosmHandle
 
-> DeleteCosmHandleResponse DeleteCosmHandle(ctx).Execute()
+> DeleteCosmHandleResponse DeleteCosmHandle(ctx).DeleteCosmHandleRequest(deleteCosmHandleRequest).Execute()
 
 Release a handle. NOTHING IS REFUNDED.
 
@@ -652,10 +679,11 @@ import (
 )
 
 func main() {
+    deleteCosmHandleRequest := *openapiclient.NewDeleteCosmHandleRequest("SubjectId_example", "Reason_example") // DeleteCosmHandleRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.DeleteCosmHandle(context.Background()).Execute()
+    resp, r, err := apiClient.COSMApi.DeleteCosmHandle(context.Background()).DeleteCosmHandleRequest(deleteCosmHandleRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.DeleteCosmHandle``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -667,12 +695,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiDeleteCosmHandleRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **deleteCosmHandleRequest** | **DeleteCosmHandleRequest** |  | 
 
 ### Return type
 
@@ -684,7 +716,7 @@ Other parameters are passed through a pointer to a apiDeleteCosmHandleRequest st
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -693,7 +725,7 @@ Other parameters are passed through a pointer to a apiDeleteCosmHandleRequest st
 
 ## DeleteCosmPeg
 
-> DeleteCosmPegResponse DeleteCosmPeg(ctx, listingId).Execute()
+> DeleteCosmPegResponse DeleteCosmPeg(ctx, listingId).DeleteCosmPegRequest(deleteCosmPegRequest).Execute()
 
 Stop repricing. The current ask stays where it is.
 
@@ -713,10 +745,11 @@ import (
 
 func main() {
     listingId := "listingId_example" // string | 
+    deleteCosmPegRequest := *openapiclient.NewDeleteCosmPegRequest("SellerUserId_example") // DeleteCosmPegRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.DeleteCosmPeg(context.Background(), listingId).Execute()
+    resp, r, err := apiClient.COSMApi.DeleteCosmPeg(context.Background(), listingId).DeleteCosmPegRequest(deleteCosmPegRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.DeleteCosmPeg``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -742,6 +775,7 @@ Other parameters are passed through a pointer to a apiDeleteCosmPegRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **deleteCosmPegRequest** | **DeleteCosmPegRequest** |  | 
 
 ### Return type
 
@@ -753,7 +787,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -762,7 +796,7 @@ Name | Type | Description  | Notes
 
 ## GetCosmAttestationProof
 
-> GetCosmAttestationProofResponse GetCosmAttestationProof(ctx, id).Execute()
+> GetCosmAttestationProofResponse GetCosmAttestationProof(ctx, id).SubjectId(subjectId).Execute()
 
 A Merkle inclusion proof for one subject, against a published root.
 
@@ -782,10 +816,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    subjectId := "subjectId_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.GetCosmAttestationProof(context.Background(), id).Execute()
+    resp, r, err := apiClient.COSMApi.GetCosmAttestationProof(context.Background(), id).SubjectId(subjectId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.GetCosmAttestationProof``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -811,6 +846,7 @@ Other parameters are passed through a pointer to a apiGetCosmAttestationProofReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **subjectId** | **string** |  | 
 
 ### Return type
 
@@ -891,7 +927,7 @@ Other parameters are passed through a pointer to a apiGetCosmAuctionQuoteRequest
 
 ## GetCosmBalance
 
-> GetCosmBalanceResponse GetCosmBalance(ctx).Execute()
+> GetCosmBalanceResponse GetCosmBalance(ctx).SubjectId(subjectId).Execute()
 
 A subject's COSM balance and the earn rate in force.
 
@@ -910,10 +946,11 @@ import (
 )
 
 func main() {
+    subjectId := "subjectId_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.GetCosmBalance(context.Background()).Execute()
+    resp, r, err := apiClient.COSMApi.GetCosmBalance(context.Background()).SubjectId(subjectId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.GetCosmBalance``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -925,12 +962,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetCosmBalanceRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **string** |  | 
 
 ### Return type
 
@@ -951,7 +992,7 @@ Other parameters are passed through a pointer to a apiGetCosmBalanceRequest stru
 
 ## GetCosmEmployeeFeeQuote
 
-> GetCosmEmployeeFeeQuoteResponse GetCosmEmployeeFeeQuote(ctx).Execute()
+> GetCosmEmployeeFeeQuoteResponse GetCosmEmployeeFeeQuote(ctx).TotalCents(totalCents).Execute()
 
 What one shop-employee conversation will cost, in COSM.
 
@@ -970,10 +1011,11 @@ import (
 )
 
 func main() {
+    totalCents := float32(8.14) // float32 | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.GetCosmEmployeeFeeQuote(context.Background()).Execute()
+    resp, r, err := apiClient.COSMApi.GetCosmEmployeeFeeQuote(context.Background()).TotalCents(totalCents).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.GetCosmEmployeeFeeQuote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -985,12 +1027,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetCosmEmployeeFeeQuoteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **totalCents** | **float32** |  | 
 
 ### Return type
 
@@ -1080,7 +1126,7 @@ Name | Type | Description  | Notes
 
 ## GetCosmStakeTenure
 
-> GetCosmStakeTenureResponse GetCosmStakeTenure(ctx).Execute()
+> GetCosmStakeTenureResponse GetCosmStakeTenure(ctx).SubjectId(subjectId).Execute()
 
 How long a subject has held a stake continuously, in days.
 
@@ -1099,10 +1145,11 @@ import (
 )
 
 func main() {
+    subjectId := "subjectId_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.GetCosmStakeTenure(context.Background()).Execute()
+    resp, r, err := apiClient.COSMApi.GetCosmStakeTenure(context.Background()).SubjectId(subjectId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.GetCosmStakeTenure``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1114,12 +1161,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetCosmStakeTenureRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **string** |  | 
 
 ### Return type
 
@@ -1200,7 +1251,7 @@ Other parameters are passed through a pointer to a apiGetCosmSupplyRequest struc
 
 ## ListCosmAttestations
 
-> ListCosmAttestationsResponse ListCosmAttestations(ctx).Execute()
+> ListCosmAttestationsResponse ListCosmAttestations(ctx).Kind(kind).Limit(limit).Execute()
 
 Published Merkle commitments. What you can check instead of trusting us.
 
@@ -1219,10 +1270,12 @@ import (
 )
 
 func main() {
+    kind := "kind_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.ListCosmAttestations(context.Background()).Execute()
+    resp, r, err := apiClient.COSMApi.ListCosmAttestations(context.Background()).Kind(kind).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.ListCosmAttestations``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1234,12 +1287,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListCosmAttestationsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -1260,7 +1318,7 @@ Other parameters are passed through a pointer to a apiListCosmAttestationsReques
 
 ## ListCosmAuction
 
-> ListCosmAuctionResponse ListCosmAuction(ctx).Execute()
+> ListCosmAuctionResponse ListCosmAuction(ctx).CosmeticId(cosmeticId).Execute()
 
 Open auction listings, priced in COSM.
 
@@ -1279,10 +1337,11 @@ import (
 )
 
 func main() {
+    cosmeticId := "cosmeticId_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.ListCosmAuction(context.Background()).Execute()
+    resp, r, err := apiClient.COSMApi.ListCosmAuction(context.Background()).CosmeticId(cosmeticId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.ListCosmAuction``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1294,12 +1353,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListCosmAuctionRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cosmeticId** | **string** |  | 
 
 ### Return type
 
@@ -1320,7 +1383,7 @@ Other parameters are passed through a pointer to a apiListCosmAuctionRequest str
 
 ## ListCosmCosmetics
 
-> ListCosmCosmeticsResponse ListCosmCosmetics(ctx).Execute()
+> ListCosmCosmeticsResponse ListCosmCosmetics(ctx).Tier(tier).Slot(slot).Execute()
 
 The cosmetics catalogue.
 
@@ -1339,10 +1402,12 @@ import (
 )
 
 func main() {
+    tier := "tier_example" // string |  (optional)
+    slot := "slot_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.ListCosmCosmetics(context.Background()).Execute()
+    resp, r, err := apiClient.COSMApi.ListCosmCosmetics(context.Background()).Tier(tier).Slot(slot).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.ListCosmCosmetics``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1354,12 +1419,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListCosmCosmeticsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tier** | **string** |  | 
+ **slot** | **string** |  | 
 
 ### Return type
 
@@ -1440,7 +1510,7 @@ Other parameters are passed through a pointer to a apiListCosmGoalsRequest struc
 
 ## ListCosmInventory
 
-> ListCosmInventoryResponse ListCosmInventory(ctx).Execute()
+> ListCosmInventoryResponse ListCosmInventory(ctx).SubjectId(subjectId).Execute()
 
 Cosmetics a subject holds.
 
@@ -1459,10 +1529,11 @@ import (
 )
 
 func main() {
+    subjectId := "subjectId_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.ListCosmInventory(context.Background()).Execute()
+    resp, r, err := apiClient.COSMApi.ListCosmInventory(context.Background()).SubjectId(subjectId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.ListCosmInventory``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1474,12 +1545,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListCosmInventoryRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **string** |  | 
 
 ### Return type
 
@@ -1500,7 +1575,7 @@ Other parameters are passed through a pointer to a apiListCosmInventoryRequest s
 
 ## ListCosmPegs
 
-> ListCosmPegsResponse ListCosmPegs(ctx).Execute()
+> ListCosmPegsResponse ListCosmPegs(ctx).SellerUserId(sellerUserId).Execute()
 
 CBX-pegged listings and why each last moved.
 
@@ -1519,10 +1594,11 @@ import (
 )
 
 func main() {
+    sellerUserId := "sellerUserId_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.ListCosmPegs(context.Background()).Execute()
+    resp, r, err := apiClient.COSMApi.ListCosmPegs(context.Background()).SellerUserId(sellerUserId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.ListCosmPegs``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1534,12 +1610,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListCosmPegsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **sellerUserId** | **string** |  | 
 
 ### Return type
 
@@ -1680,7 +1760,7 @@ Other parameters are passed through a pointer to a apiListCosmSupplyScheduleRequ
 
 ## ListCosmUnlocks
 
-> ListCosmUnlocksResponse ListCosmUnlocks(ctx).Execute()
+> ListCosmUnlocksResponse ListCosmUnlocks(ctx).SubjectId(subjectId).Execute()
 
 Which spatial cosmetic values this subject may apply.
 
@@ -1699,10 +1779,11 @@ import (
 )
 
 func main() {
+    subjectId := "subjectId_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.ListCosmUnlocks(context.Background()).Execute()
+    resp, r, err := apiClient.COSMApi.ListCosmUnlocks(context.Background()).SubjectId(subjectId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.ListCosmUnlocks``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1714,12 +1795,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListCosmUnlocksRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **string** |  | 
 
 ### Return type
 
@@ -1740,7 +1825,7 @@ Other parameters are passed through a pointer to a apiListCosmUnlocksRequest str
 
 ## ListCosmWithdrawals
 
-> ListCosmWithdrawalsResponse ListCosmWithdrawals(ctx).Execute()
+> ListCosmWithdrawalsResponse ListCosmWithdrawals(ctx).SubjectId(subjectId).Execute()
 
 Withdrawal history, and whether withdrawals are open at all.
 
@@ -1759,10 +1844,11 @@ import (
 )
 
 func main() {
+    subjectId := "subjectId_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.ListCosmWithdrawals(context.Background()).Execute()
+    resp, r, err := apiClient.COSMApi.ListCosmWithdrawals(context.Background()).SubjectId(subjectId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.ListCosmWithdrawals``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1774,12 +1860,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListCosmWithdrawalsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **string** |  | 
 
 ### Return type
 
@@ -1800,7 +1890,7 @@ Other parameters are passed through a pointer to a apiListCosmWithdrawalsRequest
 
 ## UpdateCosmCosmeticUnlock
 
-> UpdateCosmCosmeticUnlockResponse UpdateCosmCosmeticUnlock(ctx, id).Execute()
+> UpdateCosmCosmeticUnlockResponse UpdateCosmCosmeticUnlock(ctx, id).UpdateCosmCosmeticUnlockRequest(updateCosmCosmeticUnlockRequest).Execute()
 
 Set (or clear) what a cosmetic unlocks spatially.
 
@@ -1820,10 +1910,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateCosmCosmeticUnlockRequest := *openapiclient.NewUpdateCosmCosmeticUnlockRequest("UnlocksKey_example", "UnlocksValue_example") // UpdateCosmCosmeticUnlockRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.UpdateCosmCosmeticUnlock(context.Background(), id).Execute()
+    resp, r, err := apiClient.COSMApi.UpdateCosmCosmeticUnlock(context.Background(), id).UpdateCosmCosmeticUnlockRequest(updateCosmCosmeticUnlockRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.UpdateCosmCosmeticUnlock``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1849,6 +1940,7 @@ Other parameters are passed through a pointer to a apiUpdateCosmCosmeticUnlockRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateCosmCosmeticUnlockRequest** | **UpdateCosmCosmeticUnlockRequest** |  | 
 
 ### Return type
 
@@ -1860,7 +1952,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1869,7 +1961,7 @@ Name | Type | Description  | Notes
 
 ## UpdateCosmPeg
 
-> UpdateCosmPegResponse UpdateCosmPeg(ctx).Execute()
+> UpdateCosmPegResponse UpdateCosmPeg(ctx).UpdateCosmPegRequest(updateCosmPegRequest).Execute()
 
 Set or update a CBX price peg. OFF unless you turn it on.
 
@@ -1888,10 +1980,11 @@ import (
 )
 
 func main() {
+    updateCosmPegRequest := *openapiclient.NewUpdateCosmPegRequest("PlatformListingId_example", "SellerUserId_example", false, float32(123)) // UpdateCosmPegRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.COSMApi.UpdateCosmPeg(context.Background()).Execute()
+    resp, r, err := apiClient.COSMApi.UpdateCosmPeg(context.Background()).UpdateCosmPegRequest(updateCosmPegRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `COSMApi.UpdateCosmPeg``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1903,12 +1996,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateCosmPegRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateCosmPegRequest** | **UpdateCosmPegRequest** |  | 
 
 ### Return type
 
@@ -1920,7 +2017,7 @@ Other parameters are passed through a pointer to a apiUpdateCosmPegRequest struc
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

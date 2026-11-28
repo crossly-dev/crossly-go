@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 ## CreateWorldExperienceHttpDomain
 
-> CreateWorldExperienceHttpDomainResponse CreateWorldExperienceHttpDomain(ctx, experienceId).Execute()
+> CreateWorldExperienceHttpDomainResponse CreateWorldExperienceHttpDomain(ctx, experienceId).CreateWorldExperienceHttpDomainRequest(createWorldExperienceHttpDomainRequest).Execute()
 
 Declare a domain server scripts may call (example.com or *.example.com). It is reviewed by a person before it works.
 
@@ -32,10 +32,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceHttpDomainRequest := *openapiclient.NewCreateWorldExperienceHttpDomainRequest("Domain_example") // CreateWorldExperienceHttpDomainRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsHttpApi.CreateWorldExperienceHttpDomain(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsHttpApi.CreateWorldExperienceHttpDomain(context.Background(), experienceId).CreateWorldExperienceHttpDomainRequest(createWorldExperienceHttpDomainRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsHttpApi.CreateWorldExperienceHttpDomain``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -61,6 +62,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceHttpD
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceHttpDomainRequest** | **CreateWorldExperienceHttpDomainRequest** |  | 
 
 ### Return type
 
@@ -72,7 +74,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -288,7 +290,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceHttpSecret
 
-> UpdateWorldExperienceHttpSecretResponse UpdateWorldExperienceHttpSecret(ctx, experienceId, name).Execute()
+> UpdateWorldExperienceHttpSecretResponse UpdateWorldExperienceHttpSecret(ctx, experienceId, name).UpdateWorldExperienceHttpSecretRequest(updateWorldExperienceHttpSecretRequest).Execute()
 
 Set a secret (UPPER_SNAKE name). Scripts reference it as Http.secret(\"NAME\"); the value is never returned.
 
@@ -307,10 +309,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     name := "name_example" // string | 
+    updateWorldExperienceHttpSecretRequest := *openapiclient.NewUpdateWorldExperienceHttpSecretRequest("Value_example") // UpdateWorldExperienceHttpSecretRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsHttpApi.UpdateWorldExperienceHttpSecret(context.Background(), experienceId, name).Execute()
+    resp, r, err := apiClient.WorldsHttpApi.UpdateWorldExperienceHttpSecret(context.Background(), experienceId, name).UpdateWorldExperienceHttpSecretRequest(updateWorldExperienceHttpSecretRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsHttpApi.UpdateWorldExperienceHttpSecret``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -338,6 +341,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateWorldExperienceHttpSecretRequest** | **UpdateWorldExperienceHttpSecretRequest** |  | 
 
 ### Return type
 
@@ -349,7 +353,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

@@ -14,6 +14,564 @@ import (
 	"encoding/json"
 )
 
+// GetBuyerHomePetResponse struct for GetBuyerHomePetResponse
+type GetBuyerHomePetResponse struct {
+	Data GetBuyerHomePetResponseData `json:"data"`
+}
+
+// NewGetBuyerHomePetResponse instantiates a new GetBuyerHomePetResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetBuyerHomePetResponse(data GetBuyerHomePetResponseData) *GetBuyerHomePetResponse {
+	this := GetBuyerHomePetResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetBuyerHomePetResponseWithDefaults instantiates a new GetBuyerHomePetResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetBuyerHomePetResponseWithDefaults() *GetBuyerHomePetResponse {
+	this := GetBuyerHomePetResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetBuyerHomePetResponse) GetData() GetBuyerHomePetResponseData {
+	if o == nil {
+		var ret GetBuyerHomePetResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetBuyerHomePetResponse) GetDataOk() (*GetBuyerHomePetResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetBuyerHomePetResponse) SetData(v GetBuyerHomePetResponseData) {
+	o.Data = v
+}
+
+func (o GetBuyerHomePetResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetBuyerHomePetResponse struct {
+	value *GetBuyerHomePetResponse
+	isSet bool
+}
+
+func (v NullableGetBuyerHomePetResponse) Get() *GetBuyerHomePetResponse {
+	return v.value
+}
+
+func (v *NullableGetBuyerHomePetResponse) Set(val *GetBuyerHomePetResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetBuyerHomePetResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetBuyerHomePetResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetBuyerHomePetResponse(val *GetBuyerHomePetResponse) *NullableGetBuyerHomePetResponse {
+	return &NullableGetBuyerHomePetResponse{value: val, isSet: true}
+}
+
+func (v NullableGetBuyerHomePetResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetBuyerHomePetResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetBuyerHomePetResponseData struct for GetBuyerHomePetResponseData
+type GetBuyerHomePetResponseData struct {
+	Pets []GetBuyerHomePetResponseDataPets `json:"pets"`
+	Active NullableString `json:"active,omitempty"`
+}
+
+// NewGetBuyerHomePetResponseData instantiates a new GetBuyerHomePetResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetBuyerHomePetResponseData(pets []GetBuyerHomePetResponseDataPets) *GetBuyerHomePetResponseData {
+	this := GetBuyerHomePetResponseData{}
+	this.Pets = pets
+	return &this
+}
+
+// NewGetBuyerHomePetResponseDataWithDefaults instantiates a new GetBuyerHomePetResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetBuyerHomePetResponseDataWithDefaults() *GetBuyerHomePetResponseData {
+	this := GetBuyerHomePetResponseData{}
+	return &this
+}
+
+// GetPets returns the Pets field value
+func (o *GetBuyerHomePetResponseData) GetPets() []GetBuyerHomePetResponseDataPets {
+	if o == nil {
+		var ret []GetBuyerHomePetResponseDataPets
+		return ret
+	}
+
+	return o.Pets
+}
+
+// GetPetsOk returns a tuple with the Pets field value
+// and a boolean to check if the value has been set.
+func (o *GetBuyerHomePetResponseData) GetPetsOk() ([]GetBuyerHomePetResponseDataPets, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Pets, true
+}
+
+// SetPets sets field value
+func (o *GetBuyerHomePetResponseData) SetPets(v []GetBuyerHomePetResponseDataPets) {
+	o.Pets = v
+}
+
+// GetActive returns the Active field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetBuyerHomePetResponseData) GetActive() string {
+	if o == nil || o.Active.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Active.Get()
+}
+
+// GetActiveOk returns a tuple with the Active field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetBuyerHomePetResponseData) GetActiveOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Active.Get(), o.Active.IsSet()
+}
+
+// HasActive returns a boolean if a field has been set.
+func (o *GetBuyerHomePetResponseData) HasActive() bool {
+	if o != nil && o.Active.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetActive gets a reference to the given NullableString and assigns it to the Active field.
+func (o *GetBuyerHomePetResponseData) SetActive(v string) {
+	o.Active.Set(&v)
+}
+// SetActiveNil sets the value for Active to be an explicit nil
+func (o *GetBuyerHomePetResponseData) SetActiveNil() {
+	o.Active.Set(nil)
+}
+
+// UnsetActive ensures that no value is present for Active, not even an explicit nil
+func (o *GetBuyerHomePetResponseData) UnsetActive() {
+	o.Active.Unset()
+}
+
+func (o GetBuyerHomePetResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["pets"] = o.Pets
+	}
+	if o.Active.IsSet() {
+		toSerialize["active"] = o.Active.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetBuyerHomePetResponseData struct {
+	value *GetBuyerHomePetResponseData
+	isSet bool
+}
+
+func (v NullableGetBuyerHomePetResponseData) Get() *GetBuyerHomePetResponseData {
+	return v.value
+}
+
+func (v *NullableGetBuyerHomePetResponseData) Set(val *GetBuyerHomePetResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetBuyerHomePetResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetBuyerHomePetResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetBuyerHomePetResponseData(val *GetBuyerHomePetResponseData) *NullableGetBuyerHomePetResponseData {
+	return &NullableGetBuyerHomePetResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetBuyerHomePetResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetBuyerHomePetResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetBuyerHomePetResponseDataPets struct for GetBuyerHomePetResponseDataPets
+type GetBuyerHomePetResponseDataPets struct {
+	Kind string `json:"kind"`
+	Name string `json:"name"`
+	Blurb string `json:"blurb"`
+	Owned bool `json:"owned"`
+	EarnedAt NullableString `json:"earnedAt,omitempty"`
+	// How to earn it, in words, and which ways are already done.
+	HowToEarn string `json:"howToEarn"`
+	Ways []map[string]interface{} `json:"ways"`
+	// Yours while you hold an NFT whose collection declares it (a `pet` capability) -- not earned, so it goes with the token.
+	FromNft NullableBool `json:"fromNft,omitempty"`
+}
+
+// NewGetBuyerHomePetResponseDataPets instantiates a new GetBuyerHomePetResponseDataPets object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetBuyerHomePetResponseDataPets(kind string, name string, blurb string, owned bool, howToEarn string, ways []map[string]interface{}) *GetBuyerHomePetResponseDataPets {
+	this := GetBuyerHomePetResponseDataPets{}
+	this.Kind = kind
+	this.Name = name
+	this.Blurb = blurb
+	this.Owned = owned
+	this.HowToEarn = howToEarn
+	this.Ways = ways
+	return &this
+}
+
+// NewGetBuyerHomePetResponseDataPetsWithDefaults instantiates a new GetBuyerHomePetResponseDataPets object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetBuyerHomePetResponseDataPetsWithDefaults() *GetBuyerHomePetResponseDataPets {
+	this := GetBuyerHomePetResponseDataPets{}
+	return &this
+}
+
+// GetKind returns the Kind field value
+func (o *GetBuyerHomePetResponseDataPets) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *GetBuyerHomePetResponseDataPets) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *GetBuyerHomePetResponseDataPets) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetName returns the Name field value
+func (o *GetBuyerHomePetResponseDataPets) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *GetBuyerHomePetResponseDataPets) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *GetBuyerHomePetResponseDataPets) SetName(v string) {
+	o.Name = v
+}
+
+// GetBlurb returns the Blurb field value
+func (o *GetBuyerHomePetResponseDataPets) GetBlurb() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Blurb
+}
+
+// GetBlurbOk returns a tuple with the Blurb field value
+// and a boolean to check if the value has been set.
+func (o *GetBuyerHomePetResponseDataPets) GetBlurbOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Blurb, true
+}
+
+// SetBlurb sets field value
+func (o *GetBuyerHomePetResponseDataPets) SetBlurb(v string) {
+	o.Blurb = v
+}
+
+// GetOwned returns the Owned field value
+func (o *GetBuyerHomePetResponseDataPets) GetOwned() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Owned
+}
+
+// GetOwnedOk returns a tuple with the Owned field value
+// and a boolean to check if the value has been set.
+func (o *GetBuyerHomePetResponseDataPets) GetOwnedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Owned, true
+}
+
+// SetOwned sets field value
+func (o *GetBuyerHomePetResponseDataPets) SetOwned(v bool) {
+	o.Owned = v
+}
+
+// GetEarnedAt returns the EarnedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetBuyerHomePetResponseDataPets) GetEarnedAt() string {
+	if o == nil || o.EarnedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.EarnedAt.Get()
+}
+
+// GetEarnedAtOk returns a tuple with the EarnedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetBuyerHomePetResponseDataPets) GetEarnedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EarnedAt.Get(), o.EarnedAt.IsSet()
+}
+
+// HasEarnedAt returns a boolean if a field has been set.
+func (o *GetBuyerHomePetResponseDataPets) HasEarnedAt() bool {
+	if o != nil && o.EarnedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEarnedAt gets a reference to the given NullableString and assigns it to the EarnedAt field.
+func (o *GetBuyerHomePetResponseDataPets) SetEarnedAt(v string) {
+	o.EarnedAt.Set(&v)
+}
+// SetEarnedAtNil sets the value for EarnedAt to be an explicit nil
+func (o *GetBuyerHomePetResponseDataPets) SetEarnedAtNil() {
+	o.EarnedAt.Set(nil)
+}
+
+// UnsetEarnedAt ensures that no value is present for EarnedAt, not even an explicit nil
+func (o *GetBuyerHomePetResponseDataPets) UnsetEarnedAt() {
+	o.EarnedAt.Unset()
+}
+
+// GetHowToEarn returns the HowToEarn field value
+func (o *GetBuyerHomePetResponseDataPets) GetHowToEarn() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.HowToEarn
+}
+
+// GetHowToEarnOk returns a tuple with the HowToEarn field value
+// and a boolean to check if the value has been set.
+func (o *GetBuyerHomePetResponseDataPets) GetHowToEarnOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.HowToEarn, true
+}
+
+// SetHowToEarn sets field value
+func (o *GetBuyerHomePetResponseDataPets) SetHowToEarn(v string) {
+	o.HowToEarn = v
+}
+
+// GetWays returns the Ways field value
+func (o *GetBuyerHomePetResponseDataPets) GetWays() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+
+	return o.Ways
+}
+
+// GetWaysOk returns a tuple with the Ways field value
+// and a boolean to check if the value has been set.
+func (o *GetBuyerHomePetResponseDataPets) GetWaysOk() ([]map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Ways, true
+}
+
+// SetWays sets field value
+func (o *GetBuyerHomePetResponseDataPets) SetWays(v []map[string]interface{}) {
+	o.Ways = v
+}
+
+// GetFromNft returns the FromNft field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetBuyerHomePetResponseDataPets) GetFromNft() bool {
+	if o == nil || o.FromNft.Get() == nil {
+		var ret bool
+		return ret
+	}
+	return *o.FromNft.Get()
+}
+
+// GetFromNftOk returns a tuple with the FromNft field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetBuyerHomePetResponseDataPets) GetFromNftOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FromNft.Get(), o.FromNft.IsSet()
+}
+
+// HasFromNft returns a boolean if a field has been set.
+func (o *GetBuyerHomePetResponseDataPets) HasFromNft() bool {
+	if o != nil && o.FromNft.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFromNft gets a reference to the given NullableBool and assigns it to the FromNft field.
+func (o *GetBuyerHomePetResponseDataPets) SetFromNft(v bool) {
+	o.FromNft.Set(&v)
+}
+// SetFromNftNil sets the value for FromNft to be an explicit nil
+func (o *GetBuyerHomePetResponseDataPets) SetFromNftNil() {
+	o.FromNft.Set(nil)
+}
+
+// UnsetFromNft ensures that no value is present for FromNft, not even an explicit nil
+func (o *GetBuyerHomePetResponseDataPets) UnsetFromNft() {
+	o.FromNft.Unset()
+}
+
+func (o GetBuyerHomePetResponseDataPets) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["blurb"] = o.Blurb
+	}
+	if true {
+		toSerialize["owned"] = o.Owned
+	}
+	if o.EarnedAt.IsSet() {
+		toSerialize["earnedAt"] = o.EarnedAt.Get()
+	}
+	if true {
+		toSerialize["howToEarn"] = o.HowToEarn
+	}
+	if true {
+		toSerialize["ways"] = o.Ways
+	}
+	if o.FromNft.IsSet() {
+		toSerialize["fromNft"] = o.FromNft.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetBuyerHomePetResponseDataPets struct {
+	value *GetBuyerHomePetResponseDataPets
+	isSet bool
+}
+
+func (v NullableGetBuyerHomePetResponseDataPets) Get() *GetBuyerHomePetResponseDataPets {
+	return v.value
+}
+
+func (v *NullableGetBuyerHomePetResponseDataPets) Set(val *GetBuyerHomePetResponseDataPets) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetBuyerHomePetResponseDataPets) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetBuyerHomePetResponseDataPets) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetBuyerHomePetResponseDataPets(val *GetBuyerHomePetResponseDataPets) *NullableGetBuyerHomePetResponseDataPets {
+	return &NullableGetBuyerHomePetResponseDataPets{value: val, isSet: true}
+}
+
+func (v NullableGetBuyerHomePetResponseDataPets) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetBuyerHomePetResponseDataPets) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // GetBuyerHomePlaceableResponse struct for GetBuyerHomePlaceableResponse
 type GetBuyerHomePlaceableResponse struct {
 	Data GetBuyerHomePlaceableResponseData `json:"data"`
@@ -1412,6 +1970,896 @@ func (v NullableListBuyerHomeBuildingResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListBuyerHomeBuildingResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateBuyerHomeBuilderRequest struct for UpdateBuyerHomeBuilderRequest
+type UpdateBuyerHomeBuilderRequest struct {
+	UserIds []string `json:"userIds"`
+}
+
+// NewUpdateBuyerHomeBuilderRequest instantiates a new UpdateBuyerHomeBuilderRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateBuyerHomeBuilderRequest(userIds []string) *UpdateBuyerHomeBuilderRequest {
+	this := UpdateBuyerHomeBuilderRequest{}
+	this.UserIds = userIds
+	return &this
+}
+
+// NewUpdateBuyerHomeBuilderRequestWithDefaults instantiates a new UpdateBuyerHomeBuilderRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateBuyerHomeBuilderRequestWithDefaults() *UpdateBuyerHomeBuilderRequest {
+	this := UpdateBuyerHomeBuilderRequest{}
+	return &this
+}
+
+// GetUserIds returns the UserIds field value
+func (o *UpdateBuyerHomeBuilderRequest) GetUserIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.UserIds
+}
+
+// GetUserIdsOk returns a tuple with the UserIds field value
+// and a boolean to check if the value has been set.
+func (o *UpdateBuyerHomeBuilderRequest) GetUserIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UserIds, true
+}
+
+// SetUserIds sets field value
+func (o *UpdateBuyerHomeBuilderRequest) SetUserIds(v []string) {
+	o.UserIds = v
+}
+
+func (o UpdateBuyerHomeBuilderRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["userIds"] = o.UserIds
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateBuyerHomeBuilderRequest struct {
+	value *UpdateBuyerHomeBuilderRequest
+	isSet bool
+}
+
+func (v NullableUpdateBuyerHomeBuilderRequest) Get() *UpdateBuyerHomeBuilderRequest {
+	return v.value
+}
+
+func (v *NullableUpdateBuyerHomeBuilderRequest) Set(val *UpdateBuyerHomeBuilderRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateBuyerHomeBuilderRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateBuyerHomeBuilderRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateBuyerHomeBuilderRequest(val *UpdateBuyerHomeBuilderRequest) *NullableUpdateBuyerHomeBuilderRequest {
+	return &NullableUpdateBuyerHomeBuilderRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateBuyerHomeBuilderRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateBuyerHomeBuilderRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateBuyerHomeLayoutRequest struct for UpdateBuyerHomeLayoutRequest
+type UpdateBuyerHomeLayoutRequest struct {
+	Layout []interface{} `json:"layout"`
+}
+
+// NewUpdateBuyerHomeLayoutRequest instantiates a new UpdateBuyerHomeLayoutRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateBuyerHomeLayoutRequest(layout []interface{}) *UpdateBuyerHomeLayoutRequest {
+	this := UpdateBuyerHomeLayoutRequest{}
+	this.Layout = layout
+	return &this
+}
+
+// NewUpdateBuyerHomeLayoutRequestWithDefaults instantiates a new UpdateBuyerHomeLayoutRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateBuyerHomeLayoutRequestWithDefaults() *UpdateBuyerHomeLayoutRequest {
+	this := UpdateBuyerHomeLayoutRequest{}
+	return &this
+}
+
+// GetLayout returns the Layout field value
+func (o *UpdateBuyerHomeLayoutRequest) GetLayout() []interface{} {
+	if o == nil {
+		var ret []interface{}
+		return ret
+	}
+
+	return o.Layout
+}
+
+// GetLayoutOk returns a tuple with the Layout field value
+// and a boolean to check if the value has been set.
+func (o *UpdateBuyerHomeLayoutRequest) GetLayoutOk() ([]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Layout, true
+}
+
+// SetLayout sets field value
+func (o *UpdateBuyerHomeLayoutRequest) SetLayout(v []interface{}) {
+	o.Layout = v
+}
+
+func (o UpdateBuyerHomeLayoutRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["layout"] = o.Layout
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateBuyerHomeLayoutRequest struct {
+	value *UpdateBuyerHomeLayoutRequest
+	isSet bool
+}
+
+func (v NullableUpdateBuyerHomeLayoutRequest) Get() *UpdateBuyerHomeLayoutRequest {
+	return v.value
+}
+
+func (v *NullableUpdateBuyerHomeLayoutRequest) Set(val *UpdateBuyerHomeLayoutRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateBuyerHomeLayoutRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateBuyerHomeLayoutRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateBuyerHomeLayoutRequest(val *UpdateBuyerHomeLayoutRequest) *NullableUpdateBuyerHomeLayoutRequest {
+	return &NullableUpdateBuyerHomeLayoutRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateBuyerHomeLayoutRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateBuyerHomeLayoutRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateBuyerHomePetActiveRequest struct for UpdateBuyerHomePetActiveRequest
+type UpdateBuyerHomePetActiveRequest struct {
+	Kind NullableString `json:"kind"`
+}
+
+// NewUpdateBuyerHomePetActiveRequest instantiates a new UpdateBuyerHomePetActiveRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateBuyerHomePetActiveRequest(kind NullableString) *UpdateBuyerHomePetActiveRequest {
+	this := UpdateBuyerHomePetActiveRequest{}
+	this.Kind = kind
+	return &this
+}
+
+// NewUpdateBuyerHomePetActiveRequestWithDefaults instantiates a new UpdateBuyerHomePetActiveRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateBuyerHomePetActiveRequestWithDefaults() *UpdateBuyerHomePetActiveRequest {
+	this := UpdateBuyerHomePetActiveRequest{}
+	return &this
+}
+
+// GetKind returns the Kind field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *UpdateBuyerHomePetActiveRequest) GetKind() string {
+	if o == nil || o.Kind.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Kind.Get()
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBuyerHomePetActiveRequest) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Kind.Get(), o.Kind.IsSet()
+}
+
+// SetKind sets field value
+func (o *UpdateBuyerHomePetActiveRequest) SetKind(v string) {
+	o.Kind.Set(&v)
+}
+
+func (o UpdateBuyerHomePetActiveRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["kind"] = o.Kind.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateBuyerHomePetActiveRequest struct {
+	value *UpdateBuyerHomePetActiveRequest
+	isSet bool
+}
+
+func (v NullableUpdateBuyerHomePetActiveRequest) Get() *UpdateBuyerHomePetActiveRequest {
+	return v.value
+}
+
+func (v *NullableUpdateBuyerHomePetActiveRequest) Set(val *UpdateBuyerHomePetActiveRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateBuyerHomePetActiveRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateBuyerHomePetActiveRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateBuyerHomePetActiveRequest(val *UpdateBuyerHomePetActiveRequest) *NullableUpdateBuyerHomePetActiveRequest {
+	return &NullableUpdateBuyerHomePetActiveRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateBuyerHomePetActiveRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateBuyerHomePetActiveRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateBuyerHomePetActiveResponse struct for UpdateBuyerHomePetActiveResponse
+type UpdateBuyerHomePetActiveResponse struct {
+	Data UpdateBuyerHomePetActiveResponseData `json:"data"`
+}
+
+// NewUpdateBuyerHomePetActiveResponse instantiates a new UpdateBuyerHomePetActiveResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateBuyerHomePetActiveResponse(data UpdateBuyerHomePetActiveResponseData) *UpdateBuyerHomePetActiveResponse {
+	this := UpdateBuyerHomePetActiveResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewUpdateBuyerHomePetActiveResponseWithDefaults instantiates a new UpdateBuyerHomePetActiveResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateBuyerHomePetActiveResponseWithDefaults() *UpdateBuyerHomePetActiveResponse {
+	this := UpdateBuyerHomePetActiveResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *UpdateBuyerHomePetActiveResponse) GetData() UpdateBuyerHomePetActiveResponseData {
+	if o == nil {
+		var ret UpdateBuyerHomePetActiveResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *UpdateBuyerHomePetActiveResponse) GetDataOk() (*UpdateBuyerHomePetActiveResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *UpdateBuyerHomePetActiveResponse) SetData(v UpdateBuyerHomePetActiveResponseData) {
+	o.Data = v
+}
+
+func (o UpdateBuyerHomePetActiveResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateBuyerHomePetActiveResponse struct {
+	value *UpdateBuyerHomePetActiveResponse
+	isSet bool
+}
+
+func (v NullableUpdateBuyerHomePetActiveResponse) Get() *UpdateBuyerHomePetActiveResponse {
+	return v.value
+}
+
+func (v *NullableUpdateBuyerHomePetActiveResponse) Set(val *UpdateBuyerHomePetActiveResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateBuyerHomePetActiveResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateBuyerHomePetActiveResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateBuyerHomePetActiveResponse(val *UpdateBuyerHomePetActiveResponse) *NullableUpdateBuyerHomePetActiveResponse {
+	return &NullableUpdateBuyerHomePetActiveResponse{value: val, isSet: true}
+}
+
+func (v NullableUpdateBuyerHomePetActiveResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateBuyerHomePetActiveResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateBuyerHomePetActiveResponseData struct for UpdateBuyerHomePetActiveResponseData
+type UpdateBuyerHomePetActiveResponseData struct {
+	Active NullableString `json:"active,omitempty"`
+}
+
+// NewUpdateBuyerHomePetActiveResponseData instantiates a new UpdateBuyerHomePetActiveResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateBuyerHomePetActiveResponseData() *UpdateBuyerHomePetActiveResponseData {
+	this := UpdateBuyerHomePetActiveResponseData{}
+	return &this
+}
+
+// NewUpdateBuyerHomePetActiveResponseDataWithDefaults instantiates a new UpdateBuyerHomePetActiveResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateBuyerHomePetActiveResponseDataWithDefaults() *UpdateBuyerHomePetActiveResponseData {
+	this := UpdateBuyerHomePetActiveResponseData{}
+	return &this
+}
+
+// GetActive returns the Active field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBuyerHomePetActiveResponseData) GetActive() string {
+	if o == nil || o.Active.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Active.Get()
+}
+
+// GetActiveOk returns a tuple with the Active field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBuyerHomePetActiveResponseData) GetActiveOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Active.Get(), o.Active.IsSet()
+}
+
+// HasActive returns a boolean if a field has been set.
+func (o *UpdateBuyerHomePetActiveResponseData) HasActive() bool {
+	if o != nil && o.Active.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetActive gets a reference to the given NullableString and assigns it to the Active field.
+func (o *UpdateBuyerHomePetActiveResponseData) SetActive(v string) {
+	o.Active.Set(&v)
+}
+// SetActiveNil sets the value for Active to be an explicit nil
+func (o *UpdateBuyerHomePetActiveResponseData) SetActiveNil() {
+	o.Active.Set(nil)
+}
+
+// UnsetActive ensures that no value is present for Active, not even an explicit nil
+func (o *UpdateBuyerHomePetActiveResponseData) UnsetActive() {
+	o.Active.Unset()
+}
+
+func (o UpdateBuyerHomePetActiveResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Active.IsSet() {
+		toSerialize["active"] = o.Active.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateBuyerHomePetActiveResponseData struct {
+	value *UpdateBuyerHomePetActiveResponseData
+	isSet bool
+}
+
+func (v NullableUpdateBuyerHomePetActiveResponseData) Get() *UpdateBuyerHomePetActiveResponseData {
+	return v.value
+}
+
+func (v *NullableUpdateBuyerHomePetActiveResponseData) Set(val *UpdateBuyerHomePetActiveResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateBuyerHomePetActiveResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateBuyerHomePetActiveResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateBuyerHomePetActiveResponseData(val *UpdateBuyerHomePetActiveResponseData) *NullableUpdateBuyerHomePetActiveResponseData {
+	return &NullableUpdateBuyerHomePetActiveResponseData{value: val, isSet: true}
+}
+
+func (v NullableUpdateBuyerHomePetActiveResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateBuyerHomePetActiveResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateBuyerHomeRequest struct for UpdateBuyerHomeRequest
+type UpdateBuyerHomeRequest struct {
+	Privacy *string `json:"privacy,omitempty"`
+	Theme *string `json:"theme,omitempty"`
+	Decor NullableUpdateBuyerHomeRequestDecor `json:"decor,omitempty"`
+	VaultWallValues *bool `json:"vaultWallValues,omitempty"`
+}
+
+// NewUpdateBuyerHomeRequest instantiates a new UpdateBuyerHomeRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateBuyerHomeRequest() *UpdateBuyerHomeRequest {
+	this := UpdateBuyerHomeRequest{}
+	return &this
+}
+
+// NewUpdateBuyerHomeRequestWithDefaults instantiates a new UpdateBuyerHomeRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateBuyerHomeRequestWithDefaults() *UpdateBuyerHomeRequest {
+	this := UpdateBuyerHomeRequest{}
+	return &this
+}
+
+// GetPrivacy returns the Privacy field value if set, zero value otherwise.
+func (o *UpdateBuyerHomeRequest) GetPrivacy() string {
+	if o == nil || o.Privacy == nil {
+		var ret string
+		return ret
+	}
+	return *o.Privacy
+}
+
+// GetPrivacyOk returns a tuple with the Privacy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBuyerHomeRequest) GetPrivacyOk() (*string, bool) {
+	if o == nil || o.Privacy == nil {
+		return nil, false
+	}
+	return o.Privacy, true
+}
+
+// HasPrivacy returns a boolean if a field has been set.
+func (o *UpdateBuyerHomeRequest) HasPrivacy() bool {
+	if o != nil && o.Privacy != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPrivacy gets a reference to the given string and assigns it to the Privacy field.
+func (o *UpdateBuyerHomeRequest) SetPrivacy(v string) {
+	o.Privacy = &v
+}
+
+// GetTheme returns the Theme field value if set, zero value otherwise.
+func (o *UpdateBuyerHomeRequest) GetTheme() string {
+	if o == nil || o.Theme == nil {
+		var ret string
+		return ret
+	}
+	return *o.Theme
+}
+
+// GetThemeOk returns a tuple with the Theme field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBuyerHomeRequest) GetThemeOk() (*string, bool) {
+	if o == nil || o.Theme == nil {
+		return nil, false
+	}
+	return o.Theme, true
+}
+
+// HasTheme returns a boolean if a field has been set.
+func (o *UpdateBuyerHomeRequest) HasTheme() bool {
+	if o != nil && o.Theme != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTheme gets a reference to the given string and assigns it to the Theme field.
+func (o *UpdateBuyerHomeRequest) SetTheme(v string) {
+	o.Theme = &v
+}
+
+// GetDecor returns the Decor field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBuyerHomeRequest) GetDecor() UpdateBuyerHomeRequestDecor {
+	if o == nil || o.Decor.Get() == nil {
+		var ret UpdateBuyerHomeRequestDecor
+		return ret
+	}
+	return *o.Decor.Get()
+}
+
+// GetDecorOk returns a tuple with the Decor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBuyerHomeRequest) GetDecorOk() (*UpdateBuyerHomeRequestDecor, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Decor.Get(), o.Decor.IsSet()
+}
+
+// HasDecor returns a boolean if a field has been set.
+func (o *UpdateBuyerHomeRequest) HasDecor() bool {
+	if o != nil && o.Decor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDecor gets a reference to the given NullableUpdateBuyerHomeRequestDecor and assigns it to the Decor field.
+func (o *UpdateBuyerHomeRequest) SetDecor(v UpdateBuyerHomeRequestDecor) {
+	o.Decor.Set(&v)
+}
+// SetDecorNil sets the value for Decor to be an explicit nil
+func (o *UpdateBuyerHomeRequest) SetDecorNil() {
+	o.Decor.Set(nil)
+}
+
+// UnsetDecor ensures that no value is present for Decor, not even an explicit nil
+func (o *UpdateBuyerHomeRequest) UnsetDecor() {
+	o.Decor.Unset()
+}
+
+// GetVaultWallValues returns the VaultWallValues field value if set, zero value otherwise.
+func (o *UpdateBuyerHomeRequest) GetVaultWallValues() bool {
+	if o == nil || o.VaultWallValues == nil {
+		var ret bool
+		return ret
+	}
+	return *o.VaultWallValues
+}
+
+// GetVaultWallValuesOk returns a tuple with the VaultWallValues field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBuyerHomeRequest) GetVaultWallValuesOk() (*bool, bool) {
+	if o == nil || o.VaultWallValues == nil {
+		return nil, false
+	}
+	return o.VaultWallValues, true
+}
+
+// HasVaultWallValues returns a boolean if a field has been set.
+func (o *UpdateBuyerHomeRequest) HasVaultWallValues() bool {
+	if o != nil && o.VaultWallValues != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetVaultWallValues gets a reference to the given bool and assigns it to the VaultWallValues field.
+func (o *UpdateBuyerHomeRequest) SetVaultWallValues(v bool) {
+	o.VaultWallValues = &v
+}
+
+func (o UpdateBuyerHomeRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Privacy != nil {
+		toSerialize["privacy"] = o.Privacy
+	}
+	if o.Theme != nil {
+		toSerialize["theme"] = o.Theme
+	}
+	if o.Decor.IsSet() {
+		toSerialize["decor"] = o.Decor.Get()
+	}
+	if o.VaultWallValues != nil {
+		toSerialize["vaultWallValues"] = o.VaultWallValues
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateBuyerHomeRequest struct {
+	value *UpdateBuyerHomeRequest
+	isSet bool
+}
+
+func (v NullableUpdateBuyerHomeRequest) Get() *UpdateBuyerHomeRequest {
+	return v.value
+}
+
+func (v *NullableUpdateBuyerHomeRequest) Set(val *UpdateBuyerHomeRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateBuyerHomeRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateBuyerHomeRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateBuyerHomeRequest(val *UpdateBuyerHomeRequest) *NullableUpdateBuyerHomeRequest {
+	return &NullableUpdateBuyerHomeRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateBuyerHomeRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateBuyerHomeRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateBuyerHomeRequestDecor struct for UpdateBuyerHomeRequestDecor
+type UpdateBuyerHomeRequestDecor struct {
+	Wall NullableString `json:"wall,omitempty"`
+	Floor NullableString `json:"floor,omitempty"`
+	Mood NullableString `json:"mood,omitempty"`
+}
+
+// NewUpdateBuyerHomeRequestDecor instantiates a new UpdateBuyerHomeRequestDecor object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateBuyerHomeRequestDecor() *UpdateBuyerHomeRequestDecor {
+	this := UpdateBuyerHomeRequestDecor{}
+	return &this
+}
+
+// NewUpdateBuyerHomeRequestDecorWithDefaults instantiates a new UpdateBuyerHomeRequestDecor object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateBuyerHomeRequestDecorWithDefaults() *UpdateBuyerHomeRequestDecor {
+	this := UpdateBuyerHomeRequestDecor{}
+	return &this
+}
+
+// GetWall returns the Wall field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBuyerHomeRequestDecor) GetWall() string {
+	if o == nil || o.Wall.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Wall.Get()
+}
+
+// GetWallOk returns a tuple with the Wall field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBuyerHomeRequestDecor) GetWallOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Wall.Get(), o.Wall.IsSet()
+}
+
+// HasWall returns a boolean if a field has been set.
+func (o *UpdateBuyerHomeRequestDecor) HasWall() bool {
+	if o != nil && o.Wall.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWall gets a reference to the given NullableString and assigns it to the Wall field.
+func (o *UpdateBuyerHomeRequestDecor) SetWall(v string) {
+	o.Wall.Set(&v)
+}
+// SetWallNil sets the value for Wall to be an explicit nil
+func (o *UpdateBuyerHomeRequestDecor) SetWallNil() {
+	o.Wall.Set(nil)
+}
+
+// UnsetWall ensures that no value is present for Wall, not even an explicit nil
+func (o *UpdateBuyerHomeRequestDecor) UnsetWall() {
+	o.Wall.Unset()
+}
+
+// GetFloor returns the Floor field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBuyerHomeRequestDecor) GetFloor() string {
+	if o == nil || o.Floor.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Floor.Get()
+}
+
+// GetFloorOk returns a tuple with the Floor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBuyerHomeRequestDecor) GetFloorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Floor.Get(), o.Floor.IsSet()
+}
+
+// HasFloor returns a boolean if a field has been set.
+func (o *UpdateBuyerHomeRequestDecor) HasFloor() bool {
+	if o != nil && o.Floor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFloor gets a reference to the given NullableString and assigns it to the Floor field.
+func (o *UpdateBuyerHomeRequestDecor) SetFloor(v string) {
+	o.Floor.Set(&v)
+}
+// SetFloorNil sets the value for Floor to be an explicit nil
+func (o *UpdateBuyerHomeRequestDecor) SetFloorNil() {
+	o.Floor.Set(nil)
+}
+
+// UnsetFloor ensures that no value is present for Floor, not even an explicit nil
+func (o *UpdateBuyerHomeRequestDecor) UnsetFloor() {
+	o.Floor.Unset()
+}
+
+// GetMood returns the Mood field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBuyerHomeRequestDecor) GetMood() string {
+	if o == nil || o.Mood.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Mood.Get()
+}
+
+// GetMoodOk returns a tuple with the Mood field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBuyerHomeRequestDecor) GetMoodOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Mood.Get(), o.Mood.IsSet()
+}
+
+// HasMood returns a boolean if a field has been set.
+func (o *UpdateBuyerHomeRequestDecor) HasMood() bool {
+	if o != nil && o.Mood.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMood gets a reference to the given NullableString and assigns it to the Mood field.
+func (o *UpdateBuyerHomeRequestDecor) SetMood(v string) {
+	o.Mood.Set(&v)
+}
+// SetMoodNil sets the value for Mood to be an explicit nil
+func (o *UpdateBuyerHomeRequestDecor) SetMoodNil() {
+	o.Mood.Set(nil)
+}
+
+// UnsetMood ensures that no value is present for Mood, not even an explicit nil
+func (o *UpdateBuyerHomeRequestDecor) UnsetMood() {
+	o.Mood.Unset()
+}
+
+func (o UpdateBuyerHomeRequestDecor) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Wall.IsSet() {
+		toSerialize["wall"] = o.Wall.Get()
+	}
+	if o.Floor.IsSet() {
+		toSerialize["floor"] = o.Floor.Get()
+	}
+	if o.Mood.IsSet() {
+		toSerialize["mood"] = o.Mood.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateBuyerHomeRequestDecor struct {
+	value *UpdateBuyerHomeRequestDecor
+	isSet bool
+}
+
+func (v NullableUpdateBuyerHomeRequestDecor) Get() *UpdateBuyerHomeRequestDecor {
+	return v.value
+}
+
+func (v *NullableUpdateBuyerHomeRequestDecor) Set(val *UpdateBuyerHomeRequestDecor) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateBuyerHomeRequestDecor) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateBuyerHomeRequestDecor) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateBuyerHomeRequestDecor(val *UpdateBuyerHomeRequestDecor) *NullableUpdateBuyerHomeRequestDecor {
+	return &NullableUpdateBuyerHomeRequestDecor{value: val, isSet: true}
+}
+
+func (v NullableUpdateBuyerHomeRequestDecor) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateBuyerHomeRequestDecor) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

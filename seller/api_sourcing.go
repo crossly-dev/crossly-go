@@ -29,8 +29,13 @@ type SourcingApiService service
 type ApiCreateSourcingReceiptRequest struct {
 	ctx context.Context
 	ApiService *SourcingApiService
+	createSourcingReceiptRequest *CreateSourcingReceiptRequest
 }
 
+func (r ApiCreateSourcingReceiptRequest) CreateSourcingReceiptRequest(createSourcingReceiptRequest CreateSourcingReceiptRequest) ApiCreateSourcingReceiptRequest {
+	r.createSourcingReceiptRequest = &createSourcingReceiptRequest
+	return r
+}
 
 func (r ApiCreateSourcingReceiptRequest) Execute() (*CreateSourcingReceiptResponse, *http.Response, error) {
 	return r.ApiService.CreateSourcingReceiptExecute(r)
@@ -69,9 +74,12 @@ func (a *SourcingApiService) CreateSourcingReceiptExecute(r ApiCreateSourcingRec
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createSourcingReceiptRequest == nil {
+		return localVarReturnValue, nil, reportError("createSourcingReceiptRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -87,6 +95,8 @@ func (a *SourcingApiService) CreateSourcingReceiptExecute(r ApiCreateSourcingRec
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createSourcingReceiptRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

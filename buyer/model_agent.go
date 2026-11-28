@@ -15,6 +15,169 @@ import (
 	"time"
 )
 
+// CreateBuyerAgentSessionActRequest struct for CreateBuyerAgentSessionActRequest
+type CreateBuyerAgentSessionActRequest struct {
+	Type string `json:"type"`
+	Slug *string `json:"slug,omitempty"`
+	AmountCents *float32 `json:"amountCents,omitempty"`
+}
+
+// NewCreateBuyerAgentSessionActRequest instantiates a new CreateBuyerAgentSessionActRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerAgentSessionActRequest(type_ string) *CreateBuyerAgentSessionActRequest {
+	this := CreateBuyerAgentSessionActRequest{}
+	this.Type = type_
+	return &this
+}
+
+// NewCreateBuyerAgentSessionActRequestWithDefaults instantiates a new CreateBuyerAgentSessionActRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerAgentSessionActRequestWithDefaults() *CreateBuyerAgentSessionActRequest {
+	this := CreateBuyerAgentSessionActRequest{}
+	return &this
+}
+
+// GetType returns the Type field value
+func (o *CreateBuyerAgentSessionActRequest) GetType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerAgentSessionActRequest) GetTypeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Type, true
+}
+
+// SetType sets field value
+func (o *CreateBuyerAgentSessionActRequest) SetType(v string) {
+	o.Type = v
+}
+
+// GetSlug returns the Slug field value if set, zero value otherwise.
+func (o *CreateBuyerAgentSessionActRequest) GetSlug() string {
+	if o == nil || o.Slug == nil {
+		var ret string
+		return ret
+	}
+	return *o.Slug
+}
+
+// GetSlugOk returns a tuple with the Slug field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerAgentSessionActRequest) GetSlugOk() (*string, bool) {
+	if o == nil || o.Slug == nil {
+		return nil, false
+	}
+	return o.Slug, true
+}
+
+// HasSlug returns a boolean if a field has been set.
+func (o *CreateBuyerAgentSessionActRequest) HasSlug() bool {
+	if o != nil && o.Slug != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSlug gets a reference to the given string and assigns it to the Slug field.
+func (o *CreateBuyerAgentSessionActRequest) SetSlug(v string) {
+	o.Slug = &v
+}
+
+// GetAmountCents returns the AmountCents field value if set, zero value otherwise.
+func (o *CreateBuyerAgentSessionActRequest) GetAmountCents() float32 {
+	if o == nil || o.AmountCents == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AmountCents
+}
+
+// GetAmountCentsOk returns a tuple with the AmountCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerAgentSessionActRequest) GetAmountCentsOk() (*float32, bool) {
+	if o == nil || o.AmountCents == nil {
+		return nil, false
+	}
+	return o.AmountCents, true
+}
+
+// HasAmountCents returns a boolean if a field has been set.
+func (o *CreateBuyerAgentSessionActRequest) HasAmountCents() bool {
+	if o != nil && o.AmountCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAmountCents gets a reference to the given float32 and assigns it to the AmountCents field.
+func (o *CreateBuyerAgentSessionActRequest) SetAmountCents(v float32) {
+	o.AmountCents = &v
+}
+
+func (o CreateBuyerAgentSessionActRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["type"] = o.Type
+	}
+	if o.Slug != nil {
+		toSerialize["slug"] = o.Slug
+	}
+	if o.AmountCents != nil {
+		toSerialize["amountCents"] = o.AmountCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerAgentSessionActRequest struct {
+	value *CreateBuyerAgentSessionActRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerAgentSessionActRequest) Get() *CreateBuyerAgentSessionActRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerAgentSessionActRequest) Set(val *CreateBuyerAgentSessionActRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerAgentSessionActRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerAgentSessionActRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerAgentSessionActRequest(val *CreateBuyerAgentSessionActRequest) *NullableCreateBuyerAgentSessionActRequest {
+	return &NullableCreateBuyerAgentSessionActRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerAgentSessionActRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerAgentSessionActRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateBuyerAgentSessionActResponse struct for CreateBuyerAgentSessionActResponse
 type CreateBuyerAgentSessionActResponse struct {
 	Quote NullableCreateBuyerAgentSessionActResponseQuote `json:"quote,omitempty"`
@@ -2302,6 +2465,128 @@ func (v *NullableCreateBuyerAgentSessionActResponseQuoteProtectionPlans) Unmarsh
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateBuyerAgentSessionReactRequest struct for CreateBuyerAgentSessionReactRequest
+type CreateBuyerAgentSessionReactRequest struct {
+	Slug string `json:"slug"`
+	Reaction NullableString `json:"reaction"`
+}
+
+// NewCreateBuyerAgentSessionReactRequest instantiates a new CreateBuyerAgentSessionReactRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerAgentSessionReactRequest(slug string, reaction NullableString) *CreateBuyerAgentSessionReactRequest {
+	this := CreateBuyerAgentSessionReactRequest{}
+	this.Slug = slug
+	this.Reaction = reaction
+	return &this
+}
+
+// NewCreateBuyerAgentSessionReactRequestWithDefaults instantiates a new CreateBuyerAgentSessionReactRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerAgentSessionReactRequestWithDefaults() *CreateBuyerAgentSessionReactRequest {
+	this := CreateBuyerAgentSessionReactRequest{}
+	return &this
+}
+
+// GetSlug returns the Slug field value
+func (o *CreateBuyerAgentSessionReactRequest) GetSlug() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Slug
+}
+
+// GetSlugOk returns a tuple with the Slug field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerAgentSessionReactRequest) GetSlugOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Slug, true
+}
+
+// SetSlug sets field value
+func (o *CreateBuyerAgentSessionReactRequest) SetSlug(v string) {
+	o.Slug = v
+}
+
+// GetReaction returns the Reaction field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *CreateBuyerAgentSessionReactRequest) GetReaction() string {
+	if o == nil || o.Reaction.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Reaction.Get()
+}
+
+// GetReactionOk returns a tuple with the Reaction field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBuyerAgentSessionReactRequest) GetReactionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Reaction.Get(), o.Reaction.IsSet()
+}
+
+// SetReaction sets field value
+func (o *CreateBuyerAgentSessionReactRequest) SetReaction(v string) {
+	o.Reaction.Set(&v)
+}
+
+func (o CreateBuyerAgentSessionReactRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["slug"] = o.Slug
+	}
+	if true {
+		toSerialize["reaction"] = o.Reaction.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerAgentSessionReactRequest struct {
+	value *CreateBuyerAgentSessionReactRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerAgentSessionReactRequest) Get() *CreateBuyerAgentSessionReactRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerAgentSessionReactRequest) Set(val *CreateBuyerAgentSessionReactRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerAgentSessionReactRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerAgentSessionReactRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerAgentSessionReactRequest(val *CreateBuyerAgentSessionReactRequest) *NullableCreateBuyerAgentSessionReactRequest {
+	return &NullableCreateBuyerAgentSessionReactRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerAgentSessionReactRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerAgentSessionReactRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateBuyerAgentSessionResponse struct for CreateBuyerAgentSessionResponse
 type CreateBuyerAgentSessionResponse struct {
 	Id string `json:"id"`
@@ -3734,6 +4019,141 @@ func (v NullableCreateBuyerAgentSessionResponseBriefPending) MarshalJSON() ([]by
 }
 
 func (v *NullableCreateBuyerAgentSessionResponseBriefPending) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateBuyerAgentSessionTurnRequest struct for CreateBuyerAgentSessionTurnRequest
+type CreateBuyerAgentSessionTurnRequest struct {
+	Text *string `json:"text,omitempty"`
+	// \"Find me this\": a photo, base64 (a data: prefix is fine). Clients downscale to ~1024px first.
+	ImageBase64 *string `json:"imageBase64,omitempty"`
+}
+
+// NewCreateBuyerAgentSessionTurnRequest instantiates a new CreateBuyerAgentSessionTurnRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerAgentSessionTurnRequest() *CreateBuyerAgentSessionTurnRequest {
+	this := CreateBuyerAgentSessionTurnRequest{}
+	return &this
+}
+
+// NewCreateBuyerAgentSessionTurnRequestWithDefaults instantiates a new CreateBuyerAgentSessionTurnRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerAgentSessionTurnRequestWithDefaults() *CreateBuyerAgentSessionTurnRequest {
+	this := CreateBuyerAgentSessionTurnRequest{}
+	return &this
+}
+
+// GetText returns the Text field value if set, zero value otherwise.
+func (o *CreateBuyerAgentSessionTurnRequest) GetText() string {
+	if o == nil || o.Text == nil {
+		var ret string
+		return ret
+	}
+	return *o.Text
+}
+
+// GetTextOk returns a tuple with the Text field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerAgentSessionTurnRequest) GetTextOk() (*string, bool) {
+	if o == nil || o.Text == nil {
+		return nil, false
+	}
+	return o.Text, true
+}
+
+// HasText returns a boolean if a field has been set.
+func (o *CreateBuyerAgentSessionTurnRequest) HasText() bool {
+	if o != nil && o.Text != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetText gets a reference to the given string and assigns it to the Text field.
+func (o *CreateBuyerAgentSessionTurnRequest) SetText(v string) {
+	o.Text = &v
+}
+
+// GetImageBase64 returns the ImageBase64 field value if set, zero value otherwise.
+func (o *CreateBuyerAgentSessionTurnRequest) GetImageBase64() string {
+	if o == nil || o.ImageBase64 == nil {
+		var ret string
+		return ret
+	}
+	return *o.ImageBase64
+}
+
+// GetImageBase64Ok returns a tuple with the ImageBase64 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerAgentSessionTurnRequest) GetImageBase64Ok() (*string, bool) {
+	if o == nil || o.ImageBase64 == nil {
+		return nil, false
+	}
+	return o.ImageBase64, true
+}
+
+// HasImageBase64 returns a boolean if a field has been set.
+func (o *CreateBuyerAgentSessionTurnRequest) HasImageBase64() bool {
+	if o != nil && o.ImageBase64 != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetImageBase64 gets a reference to the given string and assigns it to the ImageBase64 field.
+func (o *CreateBuyerAgentSessionTurnRequest) SetImageBase64(v string) {
+	o.ImageBase64 = &v
+}
+
+func (o CreateBuyerAgentSessionTurnRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Text != nil {
+		toSerialize["text"] = o.Text
+	}
+	if o.ImageBase64 != nil {
+		toSerialize["imageBase64"] = o.ImageBase64
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerAgentSessionTurnRequest struct {
+	value *CreateBuyerAgentSessionTurnRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerAgentSessionTurnRequest) Get() *CreateBuyerAgentSessionTurnRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerAgentSessionTurnRequest) Set(val *CreateBuyerAgentSessionTurnRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerAgentSessionTurnRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerAgentSessionTurnRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerAgentSessionTurnRequest(val *CreateBuyerAgentSessionTurnRequest) *NullableCreateBuyerAgentSessionTurnRequest {
+	return &NullableCreateBuyerAgentSessionTurnRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerAgentSessionTurnRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerAgentSessionTurnRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

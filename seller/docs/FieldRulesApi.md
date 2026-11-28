@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 ## CreateFieldRule
 
-> ListFieldRulesItem CreateFieldRule(ctx).Execute()
+> ListFieldRulesItem CreateFieldRule(ctx).CreateFieldRuleRequest(createFieldRuleRequest).Execute()
 
 Create a per-channel field rule.
 
@@ -33,10 +33,11 @@ import (
 )
 
 func main() {
+    createFieldRuleRequest := *openapiclient.NewCreateFieldRuleRequest("Name_example", "Platform_example", "Target_example", []openapiclient.CreateFieldRuleRequestActionsItem{*openapiclient.NewCreateFieldRuleRequestActionsItem("Type_example")}) // CreateFieldRuleRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.FieldRulesApi.CreateFieldRule(context.Background()).Execute()
+    resp, r, err := apiClient.FieldRulesApi.CreateFieldRule(context.Background()).CreateFieldRuleRequest(createFieldRuleRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `FieldRulesApi.CreateFieldRule``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -48,12 +49,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateFieldRuleRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFieldRuleRequest** | **CreateFieldRuleRequest** |  | 
 
 ### Return type
 
@@ -65,7 +70,7 @@ Other parameters are passed through a pointer to a apiCreateFieldRuleRequest str
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -74,7 +79,7 @@ Other parameters are passed through a pointer to a apiCreateFieldRuleRequest str
 
 ## CreateFieldRulePreview
 
-> CreateFieldRulePreviewResponse CreateFieldRulePreview(ctx).Execute()
+> CreateFieldRulePreviewResponse CreateFieldRulePreview(ctx).CreateFieldRulePreviewRequest(createFieldRulePreviewRequest).Execute()
 
 Preview field-rule output for a listing on one channel.
 
@@ -91,10 +96,11 @@ import (
 )
 
 func main() {
+    createFieldRulePreviewRequest := *openapiclient.NewCreateFieldRulePreviewRequest("Platform_example") // CreateFieldRulePreviewRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.FieldRulesApi.CreateFieldRulePreview(context.Background()).Execute()
+    resp, r, err := apiClient.FieldRulesApi.CreateFieldRulePreview(context.Background()).CreateFieldRulePreviewRequest(createFieldRulePreviewRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `FieldRulesApi.CreateFieldRulePreview``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -106,12 +112,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateFieldRulePreviewRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFieldRulePreviewRequest** | **CreateFieldRulePreviewRequest** |  | 
 
 ### Return type
 
@@ -123,7 +133,7 @@ Other parameters are passed through a pointer to a apiCreateFieldRulePreviewRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -132,7 +142,7 @@ Other parameters are passed through a pointer to a apiCreateFieldRulePreviewRequ
 
 ## CreateFieldRuleReorder
 
-> OkResponse CreateFieldRuleReorder(ctx).Execute()
+> OkResponse CreateFieldRuleReorder(ctx).CreateFieldRuleReorderRequest(createFieldRuleReorderRequest).Execute()
 
 Set the run order of several field rules.
 
@@ -149,10 +159,11 @@ import (
 )
 
 func main() {
+    createFieldRuleReorderRequest := *openapiclient.NewCreateFieldRuleReorderRequest([]openapiclient.CreateFieldRuleReorderRequestOrder{*openapiclient.NewCreateFieldRuleReorderRequestOrder("Id_example", float32(123))}) // CreateFieldRuleReorderRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.FieldRulesApi.CreateFieldRuleReorder(context.Background()).Execute()
+    resp, r, err := apiClient.FieldRulesApi.CreateFieldRuleReorder(context.Background()).CreateFieldRuleReorderRequest(createFieldRuleReorderRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `FieldRulesApi.CreateFieldRuleReorder``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -164,12 +175,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateFieldRuleReorderRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFieldRuleReorderRequest** | **CreateFieldRuleReorderRequest** |  | 
 
 ### Return type
 
@@ -181,7 +196,7 @@ Other parameters are passed through a pointer to a apiCreateFieldRuleReorderRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -387,7 +402,7 @@ Name | Type | Description  | Notes
 
 ## UpdateFieldRule
 
-> ListFieldRulesItem UpdateFieldRule(ctx, id).Execute()
+> ListFieldRulesItem UpdateFieldRule(ctx, id).UpdateFieldRuleRequest(updateFieldRuleRequest).Execute()
 
 Update a field rule.
 
@@ -405,10 +420,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateFieldRuleRequest := *openapiclient.NewUpdateFieldRuleRequest() // UpdateFieldRuleRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.FieldRulesApi.UpdateFieldRule(context.Background(), id).Execute()
+    resp, r, err := apiClient.FieldRulesApi.UpdateFieldRule(context.Background(), id).UpdateFieldRuleRequest(updateFieldRuleRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `FieldRulesApi.UpdateFieldRule``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -434,6 +450,7 @@ Other parameters are passed through a pointer to a apiUpdateFieldRuleRequest str
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateFieldRuleRequest** | **UpdateFieldRuleRequest** |  | 
 
 ### Return type
 
@@ -445,7 +462,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

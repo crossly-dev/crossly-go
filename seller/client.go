@@ -183,6 +183,12 @@ type APIClient struct {
 
 	SearchApi *SearchApiService
 
+	SellerProfilesApi *SellerProfilesApiService
+
+	ShareImagesApi *ShareImagesApiService
+
+	SkuPresetsApi *SkuPresetsApiService
+
 	SourceSyncApi *SourceSyncApiService
 
 	SourcingApi *SourcingApiService
@@ -331,6 +337,9 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.SavedViewsApi = (*SavedViewsApiService)(&c.common)
 	c.ScanApi = (*ScanApiService)(&c.common)
 	c.SearchApi = (*SearchApiService)(&c.common)
+	c.SellerProfilesApi = (*SellerProfilesApiService)(&c.common)
+	c.ShareImagesApi = (*ShareImagesApiService)(&c.common)
+	c.SkuPresetsApi = (*SkuPresetsApiService)(&c.common)
 	c.SourceSyncApi = (*SourceSyncApiService)(&c.common)
 	c.SourcingApi = (*SourcingApiService)(&c.common)
 	c.StallsApi = (*StallsApiService)(&c.common)

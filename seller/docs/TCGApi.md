@@ -36,7 +36,7 @@ Method | HTTP request | Description
 
 ## CreateTcgChallenge
 
-> TcgResponse CreateTcgChallenge(ctx, game).Execute()
+> TcgResponse CreateTcgChallenge(ctx, game).DeckIdRequest(deckIdRequest).Execute()
 
 Open a 1v1 challenge with one of your decks; another player joins it.
 
@@ -54,10 +54,11 @@ import (
 
 func main() {
     game := "game_example" // string | 
+    deckIdRequest := *openapiclient.NewDeckIdRequest("DeckId_example") // DeckIdRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TCGApi.CreateTcgChallenge(context.Background(), game).Execute()
+    resp, r, err := apiClient.TCGApi.CreateTcgChallenge(context.Background(), game).DeckIdRequest(deckIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TCGApi.CreateTcgChallenge``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -83,6 +84,7 @@ Other parameters are passed through a pointer to a apiCreateTcgChallengeRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **deckIdRequest** | **DeckIdRequest** |  | 
 
 ### Return type
 
@@ -94,7 +96,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -103,7 +105,7 @@ Name | Type | Description  | Notes
 
 ## CreateTcgDeck
 
-> CreateTcgDeckResponse CreateTcgDeck(ctx, game).Execute()
+> CreateTcgDeckResponse CreateTcgDeck(ctx, game).CreateTcgDeckRequest(createTcgDeckRequest).Execute()
 
 Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
 
@@ -121,10 +123,11 @@ import (
 
 func main() {
     game := "game_example" // string | 
+    createTcgDeckRequest := *openapiclient.NewCreateTcgDeckRequest("Name_example", "Boss_example", []string{"Cards_example"}) // CreateTcgDeckRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TCGApi.CreateTcgDeck(context.Background(), game).Execute()
+    resp, r, err := apiClient.TCGApi.CreateTcgDeck(context.Background(), game).CreateTcgDeckRequest(createTcgDeckRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TCGApi.CreateTcgDeck``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -150,6 +153,7 @@ Other parameters are passed through a pointer to a apiCreateTcgDeckRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createTcgDeckRequest** | **CreateTcgDeckRequest** |  | 
 
 ### Return type
 
@@ -161,7 +165,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -170,7 +174,7 @@ Name | Type | Description  | Notes
 
 ## CreateTcgMatchAct
 
-> TcgResponse CreateTcgMatchAct(ctx, id).Execute()
+> TcgResponse CreateTcgMatchAct(ctx, id).CreateTcgMatchActRequest(createTcgMatchActRequest).Execute()
 
 Make one move: { action } as listed in the match's legal moves. The engine checks it.
 
@@ -188,10 +192,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createTcgMatchActRequest := *openapiclient.NewCreateTcgMatchActRequest(*openapiclient.NewCreateTcgMatchActRequestAction("T_example")) // CreateTcgMatchActRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TCGApi.CreateTcgMatchAct(context.Background(), id).Execute()
+    resp, r, err := apiClient.TCGApi.CreateTcgMatchAct(context.Background(), id).CreateTcgMatchActRequest(createTcgMatchActRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TCGApi.CreateTcgMatchAct``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -217,6 +222,7 @@ Other parameters are passed through a pointer to a apiCreateTcgMatchActRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createTcgMatchActRequest** | **CreateTcgMatchActRequest** |  | 
 
 ### Return type
 
@@ -228,7 +234,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -237,7 +243,7 @@ Name | Type | Description  | Notes
 
 ## CreateTcgMatchJoin
 
-> TcgResponse CreateTcgMatchJoin(ctx, id).Execute()
+> TcgResponse CreateTcgMatchJoin(ctx, id).DeckIdRequest(deckIdRequest).Execute()
 
 Join an open 1v1 challenge with one of your decks.
 
@@ -255,10 +261,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    deckIdRequest := *openapiclient.NewDeckIdRequest("DeckId_example") // DeckIdRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TCGApi.CreateTcgMatchJoin(context.Background(), id).Execute()
+    resp, r, err := apiClient.TCGApi.CreateTcgMatchJoin(context.Background(), id).DeckIdRequest(deckIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TCGApi.CreateTcgMatchJoin``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -284,6 +291,7 @@ Other parameters are passed through a pointer to a apiCreateTcgMatchJoinRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **deckIdRequest** | **DeckIdRequest** |  | 
 
 ### Return type
 
@@ -295,7 +303,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -371,7 +379,7 @@ Name | Type | Description  | Notes
 
 ## CreateTcgPractice
 
-> TcgResponse CreateTcgPractice(ctx, game).Execute()
+> TcgResponse CreateTcgPractice(ctx, game).DeckIdRequest(deckIdRequest).Execute()
 
 Start a practice match against the house bot with one of your decks.
 
@@ -389,10 +397,11 @@ import (
 
 func main() {
     game := "game_example" // string | 
+    deckIdRequest := *openapiclient.NewDeckIdRequest("DeckId_example") // DeckIdRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TCGApi.CreateTcgPractice(context.Background(), game).Execute()
+    resp, r, err := apiClient.TCGApi.CreateTcgPractice(context.Background(), game).DeckIdRequest(deckIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TCGApi.CreateTcgPractice``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -418,6 +427,7 @@ Other parameters are passed through a pointer to a apiCreateTcgPracticeRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **deckIdRequest** | **DeckIdRequest** |  | 
 
 ### Return type
 
@@ -429,7 +439,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -438,7 +448,7 @@ Name | Type | Description  | Notes
 
 ## CreateTcgQueue
 
-> CreateTcgQueueResponse CreateTcgQueue(ctx, game).Execute()
+> CreateTcgQueueResponse CreateTcgQueue(ctx, game).DeckIdRequest(deckIdRequest).Execute()
 
 Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
 
@@ -456,10 +466,11 @@ import (
 
 func main() {
     game := "game_example" // string | 
+    deckIdRequest := *openapiclient.NewDeckIdRequest("DeckId_example") // DeckIdRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TCGApi.CreateTcgQueue(context.Background(), game).Execute()
+    resp, r, err := apiClient.TCGApi.CreateTcgQueue(context.Background(), game).DeckIdRequest(deckIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TCGApi.CreateTcgQueue``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -485,6 +496,7 @@ Other parameters are passed through a pointer to a apiCreateTcgQueueRequest stru
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **deckIdRequest** | **DeckIdRequest** |  | 
 
 ### Return type
 
@@ -496,7 +508,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -505,7 +517,7 @@ Name | Type | Description  | Notes
 
 ## CreateTcgStarter
 
-> CreateTcgStarterResponse CreateTcgStarter(ctx, game).Execute()
+> CreateTcgStarterResponse CreateTcgStarter(ctx, game).CreateTcgStarterRequest(createTcgStarterRequest).Execute()
 
 Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
 
@@ -523,10 +535,11 @@ import (
 
 func main() {
     game := "game_example" // string | 
+    createTcgStarterRequest := *openapiclient.NewCreateTcgStarterRequest("Faction_example") // CreateTcgStarterRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TCGApi.CreateTcgStarter(context.Background(), game).Execute()
+    resp, r, err := apiClient.TCGApi.CreateTcgStarter(context.Background(), game).CreateTcgStarterRequest(createTcgStarterRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TCGApi.CreateTcgStarter``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -552,6 +565,7 @@ Other parameters are passed through a pointer to a apiCreateTcgStarterRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createTcgStarterRequest** | **CreateTcgStarterRequest** |  | 
 
 ### Return type
 
@@ -563,7 +577,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -572,7 +586,7 @@ Name | Type | Description  | Notes
 
 ## CreateTcgTable
 
-> TcgResponse CreateTcgTable(ctx, game).Execute()
+> TcgResponse CreateTcgTable(ctx, game).CreateTcgTableRequest(createTcgTableRequest).Execute()
 
 Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
 
@@ -590,10 +604,11 @@ import (
 
 func main() {
     game := "game_example" // string | 
+    createTcgTableRequest := *openapiclient.NewCreateTcgTableRequest() // CreateTcgTableRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TCGApi.CreateTcgTable(context.Background(), game).Execute()
+    resp, r, err := apiClient.TCGApi.CreateTcgTable(context.Background(), game).CreateTcgTableRequest(createTcgTableRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TCGApi.CreateTcgTable``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -619,6 +634,7 @@ Other parameters are passed through a pointer to a apiCreateTcgTableRequest stru
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createTcgTableRequest** | **CreateTcgTableRequest** |  | 
 
 ### Return type
 
@@ -630,7 +646,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -639,7 +655,7 @@ Name | Type | Description  | Notes
 
 ## CreateTcgTournament
 
-> CreateTcgTournamentResponse CreateTcgTournament(ctx, game).Execute()
+> CreateTcgTournamentResponse CreateTcgTournament(ctx, game).CreateTcgTournamentRequest(createTcgTournamentRequest).Execute()
 
 Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
 
@@ -657,10 +673,11 @@ import (
 
 func main() {
     game := "game_example" // string | 
+    createTcgTournamentRequest := *openapiclient.NewCreateTcgTournamentRequest("Name_example") // CreateTcgTournamentRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TCGApi.CreateTcgTournament(context.Background(), game).Execute()
+    resp, r, err := apiClient.TCGApi.CreateTcgTournament(context.Background(), game).CreateTcgTournamentRequest(createTcgTournamentRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TCGApi.CreateTcgTournament``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -686,6 +703,7 @@ Other parameters are passed through a pointer to a apiCreateTcgTournamentRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createTcgTournamentRequest** | **CreateTcgTournamentRequest** |  | 
 
 ### Return type
 
@@ -697,7 +715,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -773,7 +791,7 @@ Name | Type | Description  | Notes
 
 ## CreateTcgTournamentRegister
 
-> TcgTournamentResponse CreateTcgTournamentRegister(ctx, id).Execute()
+> TcgTournamentResponse CreateTcgTournamentRegister(ctx, id).DeckIdRequest(deckIdRequest).Execute()
 
 Enter a tournament with an owned, legal deck before it starts.
 
@@ -791,10 +809,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    deckIdRequest := *openapiclient.NewDeckIdRequest("DeckId_example") // DeckIdRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TCGApi.CreateTcgTournamentRegister(context.Background(), id).Execute()
+    resp, r, err := apiClient.TCGApi.CreateTcgTournamentRegister(context.Background(), id).DeckIdRequest(deckIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TCGApi.CreateTcgTournamentRegister``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -820,6 +839,7 @@ Other parameters are passed through a pointer to a apiCreateTcgTournamentRegiste
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **deckIdRequest** | **DeckIdRequest** |  | 
 
 ### Return type
 
@@ -831,7 +851,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

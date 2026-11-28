@@ -1929,6 +1929,7 @@ type GetBuyerSellerLoyaltyResponseDataMember struct {
 	JoinedAt string `json:"joinedAt"`
 	Perks []GetBuyerSellerLoyaltyResponseDataMemberPerks `json:"perks"`
 	History []GetBuyerSellerLoyaltyResponseDataMemberHistory `json:"history"`
+	Id NullableString `json:"id,omitempty"`
 }
 
 // NewGetBuyerSellerLoyaltyResponseDataMember instantiates a new GetBuyerSellerLoyaltyResponseDataMember object
@@ -2199,6 +2200,48 @@ func (o *GetBuyerSellerLoyaltyResponseDataMember) SetHistory(v []GetBuyerSellerL
 	o.History = v
 }
 
+// GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetBuyerSellerLoyaltyResponseDataMember) GetId() string {
+	if o == nil || o.Id.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Id.Get()
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetBuyerSellerLoyaltyResponseDataMember) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Id.Get(), o.Id.IsSet()
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *GetBuyerSellerLoyaltyResponseDataMember) HasId() bool {
+	if o != nil && o.Id.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given NullableString and assigns it to the Id field.
+func (o *GetBuyerSellerLoyaltyResponseDataMember) SetId(v string) {
+	o.Id.Set(&v)
+}
+// SetIdNil sets the value for Id to be an explicit nil
+func (o *GetBuyerSellerLoyaltyResponseDataMember) SetIdNil() {
+	o.Id.Set(nil)
+}
+
+// UnsetId ensures that no value is present for Id, not even an explicit nil
+func (o *GetBuyerSellerLoyaltyResponseDataMember) UnsetId() {
+	o.Id.Unset()
+}
+
 func (o GetBuyerSellerLoyaltyResponseDataMember) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -2224,6 +2267,9 @@ func (o GetBuyerSellerLoyaltyResponseDataMember) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["history"] = o.History
+	}
+	if o.Id.IsSet() {
+		toSerialize["id"] = o.Id.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -3189,6 +3235,7 @@ type GetBuyerSellerLoyaltyResponseDataMemberStanding struct {
 	SpendCents float32 `json:"spendCents"`
 	Orders float32 `json:"orders"`
 	Points float32 `json:"points"`
+	Balance NullableFloat32 `json:"balance,omitempty"`
 }
 
 // NewGetBuyerSellerLoyaltyResponseDataMemberStanding instantiates a new GetBuyerSellerLoyaltyResponseDataMemberStanding object
@@ -3283,6 +3330,48 @@ func (o *GetBuyerSellerLoyaltyResponseDataMemberStanding) SetPoints(v float32) {
 	o.Points = v
 }
 
+// GetBalance returns the Balance field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetBuyerSellerLoyaltyResponseDataMemberStanding) GetBalance() float32 {
+	if o == nil || o.Balance.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Balance.Get()
+}
+
+// GetBalanceOk returns a tuple with the Balance field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetBuyerSellerLoyaltyResponseDataMemberStanding) GetBalanceOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Balance.Get(), o.Balance.IsSet()
+}
+
+// HasBalance returns a boolean if a field has been set.
+func (o *GetBuyerSellerLoyaltyResponseDataMemberStanding) HasBalance() bool {
+	if o != nil && o.Balance.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBalance gets a reference to the given NullableFloat32 and assigns it to the Balance field.
+func (o *GetBuyerSellerLoyaltyResponseDataMemberStanding) SetBalance(v float32) {
+	o.Balance.Set(&v)
+}
+// SetBalanceNil sets the value for Balance to be an explicit nil
+func (o *GetBuyerSellerLoyaltyResponseDataMemberStanding) SetBalanceNil() {
+	o.Balance.Set(nil)
+}
+
+// UnsetBalance ensures that no value is present for Balance, not even an explicit nil
+func (o *GetBuyerSellerLoyaltyResponseDataMemberStanding) UnsetBalance() {
+	o.Balance.Unset()
+}
+
 func (o GetBuyerSellerLoyaltyResponseDataMemberStanding) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -3293,6 +3382,9 @@ func (o GetBuyerSellerLoyaltyResponseDataMemberStanding) MarshalJSON() ([]byte, 
 	}
 	if true {
 		toSerialize["points"] = o.Points
+	}
+	if o.Balance.IsSet() {
+		toSerialize["balance"] = o.Balance.Get()
 	}
 	return json.Marshal(toSerialize)
 }

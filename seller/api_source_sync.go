@@ -683,8 +683,13 @@ type ApiUpdateSourceSyncRequest struct {
 	ctx context.Context
 	ApiService *SourceSyncApiService
 	platform string
+	updateSourceSyncRequest *UpdateSourceSyncRequest
 }
 
+func (r ApiUpdateSourceSyncRequest) UpdateSourceSyncRequest(updateSourceSyncRequest UpdateSourceSyncRequest) ApiUpdateSourceSyncRequest {
+	r.updateSourceSyncRequest = &updateSourceSyncRequest
+	return r
+}
 
 func (r ApiUpdateSourceSyncRequest) Execute() (*ListSourceSyncItem, *http.Response, error) {
 	return r.ApiService.UpdateSourceSyncExecute(r)
@@ -728,7 +733,7 @@ func (a *SourceSyncApiService) UpdateSourceSyncExecute(r ApiUpdateSourceSyncRequ
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -744,6 +749,8 @@ func (a *SourceSyncApiService) UpdateSourceSyncExecute(r ApiUpdateSourceSyncRequ
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateSourceSyncRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

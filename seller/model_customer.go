@@ -15,6 +15,97 @@ import (
 	"time"
 )
 
+// CreateCustomerBulkDeleteRequest struct for CreateCustomerBulkDeleteRequest
+type CreateCustomerBulkDeleteRequest struct {
+	Handles []string `json:"handles"`
+}
+
+// NewCreateCustomerBulkDeleteRequest instantiates a new CreateCustomerBulkDeleteRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCustomerBulkDeleteRequest(handles []string) *CreateCustomerBulkDeleteRequest {
+	this := CreateCustomerBulkDeleteRequest{}
+	this.Handles = handles
+	return &this
+}
+
+// NewCreateCustomerBulkDeleteRequestWithDefaults instantiates a new CreateCustomerBulkDeleteRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCustomerBulkDeleteRequestWithDefaults() *CreateCustomerBulkDeleteRequest {
+	this := CreateCustomerBulkDeleteRequest{}
+	return &this
+}
+
+// GetHandles returns the Handles field value
+func (o *CreateCustomerBulkDeleteRequest) GetHandles() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Handles
+}
+
+// GetHandlesOk returns a tuple with the Handles field value
+// and a boolean to check if the value has been set.
+func (o *CreateCustomerBulkDeleteRequest) GetHandlesOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Handles, true
+}
+
+// SetHandles sets field value
+func (o *CreateCustomerBulkDeleteRequest) SetHandles(v []string) {
+	o.Handles = v
+}
+
+func (o CreateCustomerBulkDeleteRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["handles"] = o.Handles
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCustomerBulkDeleteRequest struct {
+	value *CreateCustomerBulkDeleteRequest
+	isSet bool
+}
+
+func (v NullableCreateCustomerBulkDeleteRequest) Get() *CreateCustomerBulkDeleteRequest {
+	return v.value
+}
+
+func (v *NullableCreateCustomerBulkDeleteRequest) Set(val *CreateCustomerBulkDeleteRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCustomerBulkDeleteRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCustomerBulkDeleteRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCustomerBulkDeleteRequest(val *CreateCustomerBulkDeleteRequest) *NullableCreateCustomerBulkDeleteRequest {
+	return &NullableCreateCustomerBulkDeleteRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateCustomerBulkDeleteRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCustomerBulkDeleteRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateCustomerBulkDeleteResponse struct for CreateCustomerBulkDeleteResponse
 type CreateCustomerBulkDeleteResponse struct {
 	Ok bool `json:"ok"`

@@ -283,6 +283,404 @@ func (v *NullableCreatePassportDraftCaptureLinkResponseData) UnmarshalJSON(src [
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreatePassportDraftRequest struct for CreatePassportDraftRequest
+type CreatePassportDraftRequest struct {
+	InventoryItemIds []string `json:"inventoryItemIds,omitempty"`
+	PlatformListingIds []string `json:"platformListingIds,omitempty"`
+}
+
+// NewCreatePassportDraftRequest instantiates a new CreatePassportDraftRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreatePassportDraftRequest() *CreatePassportDraftRequest {
+	this := CreatePassportDraftRequest{}
+	return &this
+}
+
+// NewCreatePassportDraftRequestWithDefaults instantiates a new CreatePassportDraftRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreatePassportDraftRequestWithDefaults() *CreatePassportDraftRequest {
+	this := CreatePassportDraftRequest{}
+	return &this
+}
+
+// GetInventoryItemIds returns the InventoryItemIds field value if set, zero value otherwise.
+func (o *CreatePassportDraftRequest) GetInventoryItemIds() []string {
+	if o == nil || o.InventoryItemIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.InventoryItemIds
+}
+
+// GetInventoryItemIdsOk returns a tuple with the InventoryItemIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePassportDraftRequest) GetInventoryItemIdsOk() ([]string, bool) {
+	if o == nil || o.InventoryItemIds == nil {
+		return nil, false
+	}
+	return o.InventoryItemIds, true
+}
+
+// HasInventoryItemIds returns a boolean if a field has been set.
+func (o *CreatePassportDraftRequest) HasInventoryItemIds() bool {
+	if o != nil && o.InventoryItemIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetInventoryItemIds gets a reference to the given []string and assigns it to the InventoryItemIds field.
+func (o *CreatePassportDraftRequest) SetInventoryItemIds(v []string) {
+	o.InventoryItemIds = v
+}
+
+// GetPlatformListingIds returns the PlatformListingIds field value if set, zero value otherwise.
+func (o *CreatePassportDraftRequest) GetPlatformListingIds() []string {
+	if o == nil || o.PlatformListingIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.PlatformListingIds
+}
+
+// GetPlatformListingIdsOk returns a tuple with the PlatformListingIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePassportDraftRequest) GetPlatformListingIdsOk() ([]string, bool) {
+	if o == nil || o.PlatformListingIds == nil {
+		return nil, false
+	}
+	return o.PlatformListingIds, true
+}
+
+// HasPlatformListingIds returns a boolean if a field has been set.
+func (o *CreatePassportDraftRequest) HasPlatformListingIds() bool {
+	if o != nil && o.PlatformListingIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPlatformListingIds gets a reference to the given []string and assigns it to the PlatformListingIds field.
+func (o *CreatePassportDraftRequest) SetPlatformListingIds(v []string) {
+	o.PlatformListingIds = v
+}
+
+func (o CreatePassportDraftRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.InventoryItemIds != nil {
+		toSerialize["inventoryItemIds"] = o.InventoryItemIds
+	}
+	if o.PlatformListingIds != nil {
+		toSerialize["platformListingIds"] = o.PlatformListingIds
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreatePassportDraftRequest struct {
+	value *CreatePassportDraftRequest
+	isSet bool
+}
+
+func (v NullableCreatePassportDraftRequest) Get() *CreatePassportDraftRequest {
+	return v.value
+}
+
+func (v *NullableCreatePassportDraftRequest) Set(val *CreatePassportDraftRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreatePassportDraftRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreatePassportDraftRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreatePassportDraftRequest(val *CreatePassportDraftRequest) *NullableCreatePassportDraftRequest {
+	return &NullableCreatePassportDraftRequest{value: val, isSet: true}
+}
+
+func (v NullableCreatePassportDraftRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreatePassportDraftRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreatePassportPrintRequest struct for CreatePassportPrintRequest
+type CreatePassportPrintRequest struct {
+	PassportIds []string `json:"passportIds"`
+	Template string `json:"template"`
+	AgentId *string `json:"agentId,omitempty"`
+	PrinterName *string `json:"printerName,omitempty"`
+	Copies *float32 `json:"copies,omitempty"`
+	PdfOnly *bool `json:"pdfOnly,omitempty"`
+}
+
+// NewCreatePassportPrintRequest instantiates a new CreatePassportPrintRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreatePassportPrintRequest(passportIds []string, template string) *CreatePassportPrintRequest {
+	this := CreatePassportPrintRequest{}
+	this.PassportIds = passportIds
+	this.Template = template
+	return &this
+}
+
+// NewCreatePassportPrintRequestWithDefaults instantiates a new CreatePassportPrintRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreatePassportPrintRequestWithDefaults() *CreatePassportPrintRequest {
+	this := CreatePassportPrintRequest{}
+	return &this
+}
+
+// GetPassportIds returns the PassportIds field value
+func (o *CreatePassportPrintRequest) GetPassportIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.PassportIds
+}
+
+// GetPassportIdsOk returns a tuple with the PassportIds field value
+// and a boolean to check if the value has been set.
+func (o *CreatePassportPrintRequest) GetPassportIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PassportIds, true
+}
+
+// SetPassportIds sets field value
+func (o *CreatePassportPrintRequest) SetPassportIds(v []string) {
+	o.PassportIds = v
+}
+
+// GetTemplate returns the Template field value
+func (o *CreatePassportPrintRequest) GetTemplate() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Template
+}
+
+// GetTemplateOk returns a tuple with the Template field value
+// and a boolean to check if the value has been set.
+func (o *CreatePassportPrintRequest) GetTemplateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Template, true
+}
+
+// SetTemplate sets field value
+func (o *CreatePassportPrintRequest) SetTemplate(v string) {
+	o.Template = v
+}
+
+// GetAgentId returns the AgentId field value if set, zero value otherwise.
+func (o *CreatePassportPrintRequest) GetAgentId() string {
+	if o == nil || o.AgentId == nil {
+		var ret string
+		return ret
+	}
+	return *o.AgentId
+}
+
+// GetAgentIdOk returns a tuple with the AgentId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePassportPrintRequest) GetAgentIdOk() (*string, bool) {
+	if o == nil || o.AgentId == nil {
+		return nil, false
+	}
+	return o.AgentId, true
+}
+
+// HasAgentId returns a boolean if a field has been set.
+func (o *CreatePassportPrintRequest) HasAgentId() bool {
+	if o != nil && o.AgentId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAgentId gets a reference to the given string and assigns it to the AgentId field.
+func (o *CreatePassportPrintRequest) SetAgentId(v string) {
+	o.AgentId = &v
+}
+
+// GetPrinterName returns the PrinterName field value if set, zero value otherwise.
+func (o *CreatePassportPrintRequest) GetPrinterName() string {
+	if o == nil || o.PrinterName == nil {
+		var ret string
+		return ret
+	}
+	return *o.PrinterName
+}
+
+// GetPrinterNameOk returns a tuple with the PrinterName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePassportPrintRequest) GetPrinterNameOk() (*string, bool) {
+	if o == nil || o.PrinterName == nil {
+		return nil, false
+	}
+	return o.PrinterName, true
+}
+
+// HasPrinterName returns a boolean if a field has been set.
+func (o *CreatePassportPrintRequest) HasPrinterName() bool {
+	if o != nil && o.PrinterName != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPrinterName gets a reference to the given string and assigns it to the PrinterName field.
+func (o *CreatePassportPrintRequest) SetPrinterName(v string) {
+	o.PrinterName = &v
+}
+
+// GetCopies returns the Copies field value if set, zero value otherwise.
+func (o *CreatePassportPrintRequest) GetCopies() float32 {
+	if o == nil || o.Copies == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Copies
+}
+
+// GetCopiesOk returns a tuple with the Copies field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePassportPrintRequest) GetCopiesOk() (*float32, bool) {
+	if o == nil || o.Copies == nil {
+		return nil, false
+	}
+	return o.Copies, true
+}
+
+// HasCopies returns a boolean if a field has been set.
+func (o *CreatePassportPrintRequest) HasCopies() bool {
+	if o != nil && o.Copies != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCopies gets a reference to the given float32 and assigns it to the Copies field.
+func (o *CreatePassportPrintRequest) SetCopies(v float32) {
+	o.Copies = &v
+}
+
+// GetPdfOnly returns the PdfOnly field value if set, zero value otherwise.
+func (o *CreatePassportPrintRequest) GetPdfOnly() bool {
+	if o == nil || o.PdfOnly == nil {
+		var ret bool
+		return ret
+	}
+	return *o.PdfOnly
+}
+
+// GetPdfOnlyOk returns a tuple with the PdfOnly field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePassportPrintRequest) GetPdfOnlyOk() (*bool, bool) {
+	if o == nil || o.PdfOnly == nil {
+		return nil, false
+	}
+	return o.PdfOnly, true
+}
+
+// HasPdfOnly returns a boolean if a field has been set.
+func (o *CreatePassportPrintRequest) HasPdfOnly() bool {
+	if o != nil && o.PdfOnly != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPdfOnly gets a reference to the given bool and assigns it to the PdfOnly field.
+func (o *CreatePassportPrintRequest) SetPdfOnly(v bool) {
+	o.PdfOnly = &v
+}
+
+func (o CreatePassportPrintRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["passportIds"] = o.PassportIds
+	}
+	if true {
+		toSerialize["template"] = o.Template
+	}
+	if o.AgentId != nil {
+		toSerialize["agentId"] = o.AgentId
+	}
+	if o.PrinterName != nil {
+		toSerialize["printerName"] = o.PrinterName
+	}
+	if o.Copies != nil {
+		toSerialize["copies"] = o.Copies
+	}
+	if o.PdfOnly != nil {
+		toSerialize["pdfOnly"] = o.PdfOnly
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreatePassportPrintRequest struct {
+	value *CreatePassportPrintRequest
+	isSet bool
+}
+
+func (v NullableCreatePassportPrintRequest) Get() *CreatePassportPrintRequest {
+	return v.value
+}
+
+func (v *NullableCreatePassportPrintRequest) Set(val *CreatePassportPrintRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreatePassportPrintRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreatePassportPrintRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreatePassportPrintRequest(val *CreatePassportPrintRequest) *NullableCreatePassportPrintRequest {
+	return &NullableCreatePassportPrintRequest{value: val, isSet: true}
+}
+
+func (v NullableCreatePassportPrintRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreatePassportPrintRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreatePassportPrintResponse struct for CreatePassportPrintResponse
 type CreatePassportPrintResponse struct {
 	Data CreatePassportPrintResponseData `json:"data"`
@@ -808,6 +1206,339 @@ func (v NullableCreatePassportPrintResponseData) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableCreatePassportPrintResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreatePassportRequest struct for CreatePassportRequest
+type CreatePassportRequest struct {
+	PlatformListingId *string `json:"platformListingId,omitempty"`
+	InventoryItemId *string `json:"inventoryItemId,omitempty"`
+	TagUid *string `json:"tagUid,omitempty"`
+}
+
+// NewCreatePassportRequest instantiates a new CreatePassportRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreatePassportRequest() *CreatePassportRequest {
+	this := CreatePassportRequest{}
+	return &this
+}
+
+// NewCreatePassportRequestWithDefaults instantiates a new CreatePassportRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreatePassportRequestWithDefaults() *CreatePassportRequest {
+	this := CreatePassportRequest{}
+	return &this
+}
+
+// GetPlatformListingId returns the PlatformListingId field value if set, zero value otherwise.
+func (o *CreatePassportRequest) GetPlatformListingId() string {
+	if o == nil || o.PlatformListingId == nil {
+		var ret string
+		return ret
+	}
+	return *o.PlatformListingId
+}
+
+// GetPlatformListingIdOk returns a tuple with the PlatformListingId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePassportRequest) GetPlatformListingIdOk() (*string, bool) {
+	if o == nil || o.PlatformListingId == nil {
+		return nil, false
+	}
+	return o.PlatformListingId, true
+}
+
+// HasPlatformListingId returns a boolean if a field has been set.
+func (o *CreatePassportRequest) HasPlatformListingId() bool {
+	if o != nil && o.PlatformListingId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPlatformListingId gets a reference to the given string and assigns it to the PlatformListingId field.
+func (o *CreatePassportRequest) SetPlatformListingId(v string) {
+	o.PlatformListingId = &v
+}
+
+// GetInventoryItemId returns the InventoryItemId field value if set, zero value otherwise.
+func (o *CreatePassportRequest) GetInventoryItemId() string {
+	if o == nil || o.InventoryItemId == nil {
+		var ret string
+		return ret
+	}
+	return *o.InventoryItemId
+}
+
+// GetInventoryItemIdOk returns a tuple with the InventoryItemId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePassportRequest) GetInventoryItemIdOk() (*string, bool) {
+	if o == nil || o.InventoryItemId == nil {
+		return nil, false
+	}
+	return o.InventoryItemId, true
+}
+
+// HasInventoryItemId returns a boolean if a field has been set.
+func (o *CreatePassportRequest) HasInventoryItemId() bool {
+	if o != nil && o.InventoryItemId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetInventoryItemId gets a reference to the given string and assigns it to the InventoryItemId field.
+func (o *CreatePassportRequest) SetInventoryItemId(v string) {
+	o.InventoryItemId = &v
+}
+
+// GetTagUid returns the TagUid field value if set, zero value otherwise.
+func (o *CreatePassportRequest) GetTagUid() string {
+	if o == nil || o.TagUid == nil {
+		var ret string
+		return ret
+	}
+	return *o.TagUid
+}
+
+// GetTagUidOk returns a tuple with the TagUid field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePassportRequest) GetTagUidOk() (*string, bool) {
+	if o == nil || o.TagUid == nil {
+		return nil, false
+	}
+	return o.TagUid, true
+}
+
+// HasTagUid returns a boolean if a field has been set.
+func (o *CreatePassportRequest) HasTagUid() bool {
+	if o != nil && o.TagUid != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTagUid gets a reference to the given string and assigns it to the TagUid field.
+func (o *CreatePassportRequest) SetTagUid(v string) {
+	o.TagUid = &v
+}
+
+func (o CreatePassportRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.PlatformListingId != nil {
+		toSerialize["platformListingId"] = o.PlatformListingId
+	}
+	if o.InventoryItemId != nil {
+		toSerialize["inventoryItemId"] = o.InventoryItemId
+	}
+	if o.TagUid != nil {
+		toSerialize["tagUid"] = o.TagUid
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreatePassportRequest struct {
+	value *CreatePassportRequest
+	isSet bool
+}
+
+func (v NullableCreatePassportRequest) Get() *CreatePassportRequest {
+	return v.value
+}
+
+func (v *NullableCreatePassportRequest) Set(val *CreatePassportRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreatePassportRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreatePassportRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreatePassportRequest(val *CreatePassportRequest) *NullableCreatePassportRequest {
+	return &NullableCreatePassportRequest{value: val, isSet: true}
+}
+
+func (v NullableCreatePassportRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreatePassportRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreatePassportTagRequest struct for CreatePassportTagRequest
+type CreatePassportTagRequest struct {
+	TagUid string `json:"tagUid"`
+	Locked *bool `json:"locked,omitempty"`
+	Written *bool `json:"written,omitempty"`
+}
+
+// NewCreatePassportTagRequest instantiates a new CreatePassportTagRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreatePassportTagRequest(tagUid string) *CreatePassportTagRequest {
+	this := CreatePassportTagRequest{}
+	this.TagUid = tagUid
+	return &this
+}
+
+// NewCreatePassportTagRequestWithDefaults instantiates a new CreatePassportTagRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreatePassportTagRequestWithDefaults() *CreatePassportTagRequest {
+	this := CreatePassportTagRequest{}
+	return &this
+}
+
+// GetTagUid returns the TagUid field value
+func (o *CreatePassportTagRequest) GetTagUid() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TagUid
+}
+
+// GetTagUidOk returns a tuple with the TagUid field value
+// and a boolean to check if the value has been set.
+func (o *CreatePassportTagRequest) GetTagUidOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TagUid, true
+}
+
+// SetTagUid sets field value
+func (o *CreatePassportTagRequest) SetTagUid(v string) {
+	o.TagUid = v
+}
+
+// GetLocked returns the Locked field value if set, zero value otherwise.
+func (o *CreatePassportTagRequest) GetLocked() bool {
+	if o == nil || o.Locked == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Locked
+}
+
+// GetLockedOk returns a tuple with the Locked field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePassportTagRequest) GetLockedOk() (*bool, bool) {
+	if o == nil || o.Locked == nil {
+		return nil, false
+	}
+	return o.Locked, true
+}
+
+// HasLocked returns a boolean if a field has been set.
+func (o *CreatePassportTagRequest) HasLocked() bool {
+	if o != nil && o.Locked != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLocked gets a reference to the given bool and assigns it to the Locked field.
+func (o *CreatePassportTagRequest) SetLocked(v bool) {
+	o.Locked = &v
+}
+
+// GetWritten returns the Written field value if set, zero value otherwise.
+func (o *CreatePassportTagRequest) GetWritten() bool {
+	if o == nil || o.Written == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Written
+}
+
+// GetWrittenOk returns a tuple with the Written field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePassportTagRequest) GetWrittenOk() (*bool, bool) {
+	if o == nil || o.Written == nil {
+		return nil, false
+	}
+	return o.Written, true
+}
+
+// HasWritten returns a boolean if a field has been set.
+func (o *CreatePassportTagRequest) HasWritten() bool {
+	if o != nil && o.Written != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetWritten gets a reference to the given bool and assigns it to the Written field.
+func (o *CreatePassportTagRequest) SetWritten(v bool) {
+	o.Written = &v
+}
+
+func (o CreatePassportTagRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["tagUid"] = o.TagUid
+	}
+	if o.Locked != nil {
+		toSerialize["locked"] = o.Locked
+	}
+	if o.Written != nil {
+		toSerialize["written"] = o.Written
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreatePassportTagRequest struct {
+	value *CreatePassportTagRequest
+	isSet bool
+}
+
+func (v NullableCreatePassportTagRequest) Get() *CreatePassportTagRequest {
+	return v.value
+}
+
+func (v *NullableCreatePassportTagRequest) Set(val *CreatePassportTagRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreatePassportTagRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreatePassportTagRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreatePassportTagRequest(val *CreatePassportTagRequest) *NullableCreatePassportTagRequest {
+	return &NullableCreatePassportTagRequest{value: val, isSet: true}
+}
+
+func (v NullableCreatePassportTagRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreatePassportTagRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -4349,6 +5080,356 @@ func (v NullableListPassportsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListPassportsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdatePassportDraftRequest struct for UpdatePassportDraftRequest
+type UpdatePassportDraftRequest struct {
+	Step *string `json:"step,omitempty"`
+	Template NullableString `json:"template,omitempty"`
+	AddItemIds []string `json:"addItemIds,omitempty"`
+	RemovePassportIds []string `json:"removePassportIds,omitempty"`
+}
+
+// NewUpdatePassportDraftRequest instantiates a new UpdatePassportDraftRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdatePassportDraftRequest() *UpdatePassportDraftRequest {
+	this := UpdatePassportDraftRequest{}
+	return &this
+}
+
+// NewUpdatePassportDraftRequestWithDefaults instantiates a new UpdatePassportDraftRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdatePassportDraftRequestWithDefaults() *UpdatePassportDraftRequest {
+	this := UpdatePassportDraftRequest{}
+	return &this
+}
+
+// GetStep returns the Step field value if set, zero value otherwise.
+func (o *UpdatePassportDraftRequest) GetStep() string {
+	if o == nil || o.Step == nil {
+		var ret string
+		return ret
+	}
+	return *o.Step
+}
+
+// GetStepOk returns a tuple with the Step field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePassportDraftRequest) GetStepOk() (*string, bool) {
+	if o == nil || o.Step == nil {
+		return nil, false
+	}
+	return o.Step, true
+}
+
+// HasStep returns a boolean if a field has been set.
+func (o *UpdatePassportDraftRequest) HasStep() bool {
+	if o != nil && o.Step != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStep gets a reference to the given string and assigns it to the Step field.
+func (o *UpdatePassportDraftRequest) SetStep(v string) {
+	o.Step = &v
+}
+
+// GetTemplate returns the Template field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdatePassportDraftRequest) GetTemplate() string {
+	if o == nil || o.Template.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Template.Get()
+}
+
+// GetTemplateOk returns a tuple with the Template field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdatePassportDraftRequest) GetTemplateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Template.Get(), o.Template.IsSet()
+}
+
+// HasTemplate returns a boolean if a field has been set.
+func (o *UpdatePassportDraftRequest) HasTemplate() bool {
+	if o != nil && o.Template.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTemplate gets a reference to the given NullableString and assigns it to the Template field.
+func (o *UpdatePassportDraftRequest) SetTemplate(v string) {
+	o.Template.Set(&v)
+}
+// SetTemplateNil sets the value for Template to be an explicit nil
+func (o *UpdatePassportDraftRequest) SetTemplateNil() {
+	o.Template.Set(nil)
+}
+
+// UnsetTemplate ensures that no value is present for Template, not even an explicit nil
+func (o *UpdatePassportDraftRequest) UnsetTemplate() {
+	o.Template.Unset()
+}
+
+// GetAddItemIds returns the AddItemIds field value if set, zero value otherwise.
+func (o *UpdatePassportDraftRequest) GetAddItemIds() []string {
+	if o == nil || o.AddItemIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.AddItemIds
+}
+
+// GetAddItemIdsOk returns a tuple with the AddItemIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePassportDraftRequest) GetAddItemIdsOk() ([]string, bool) {
+	if o == nil || o.AddItemIds == nil {
+		return nil, false
+	}
+	return o.AddItemIds, true
+}
+
+// HasAddItemIds returns a boolean if a field has been set.
+func (o *UpdatePassportDraftRequest) HasAddItemIds() bool {
+	if o != nil && o.AddItemIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAddItemIds gets a reference to the given []string and assigns it to the AddItemIds field.
+func (o *UpdatePassportDraftRequest) SetAddItemIds(v []string) {
+	o.AddItemIds = v
+}
+
+// GetRemovePassportIds returns the RemovePassportIds field value if set, zero value otherwise.
+func (o *UpdatePassportDraftRequest) GetRemovePassportIds() []string {
+	if o == nil || o.RemovePassportIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.RemovePassportIds
+}
+
+// GetRemovePassportIdsOk returns a tuple with the RemovePassportIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePassportDraftRequest) GetRemovePassportIdsOk() ([]string, bool) {
+	if o == nil || o.RemovePassportIds == nil {
+		return nil, false
+	}
+	return o.RemovePassportIds, true
+}
+
+// HasRemovePassportIds returns a boolean if a field has been set.
+func (o *UpdatePassportDraftRequest) HasRemovePassportIds() bool {
+	if o != nil && o.RemovePassportIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRemovePassportIds gets a reference to the given []string and assigns it to the RemovePassportIds field.
+func (o *UpdatePassportDraftRequest) SetRemovePassportIds(v []string) {
+	o.RemovePassportIds = v
+}
+
+func (o UpdatePassportDraftRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Step != nil {
+		toSerialize["step"] = o.Step
+	}
+	if o.Template.IsSet() {
+		toSerialize["template"] = o.Template.Get()
+	}
+	if o.AddItemIds != nil {
+		toSerialize["addItemIds"] = o.AddItemIds
+	}
+	if o.RemovePassportIds != nil {
+		toSerialize["removePassportIds"] = o.RemovePassportIds
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdatePassportDraftRequest struct {
+	value *UpdatePassportDraftRequest
+	isSet bool
+}
+
+func (v NullableUpdatePassportDraftRequest) Get() *UpdatePassportDraftRequest {
+	return v.value
+}
+
+func (v *NullableUpdatePassportDraftRequest) Set(val *UpdatePassportDraftRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdatePassportDraftRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdatePassportDraftRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdatePassportDraftRequest(val *UpdatePassportDraftRequest) *NullableUpdatePassportDraftRequest {
+	return &NullableUpdatePassportDraftRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdatePassportDraftRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdatePassportDraftRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdatePassportRequest struct for UpdatePassportRequest
+type UpdatePassportRequest struct {
+	Details *PassportResponseDataDetails `json:"details,omitempty"`
+	Photos []string `json:"photos,omitempty"`
+}
+
+// NewUpdatePassportRequest instantiates a new UpdatePassportRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdatePassportRequest() *UpdatePassportRequest {
+	this := UpdatePassportRequest{}
+	return &this
+}
+
+// NewUpdatePassportRequestWithDefaults instantiates a new UpdatePassportRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdatePassportRequestWithDefaults() *UpdatePassportRequest {
+	this := UpdatePassportRequest{}
+	return &this
+}
+
+// GetDetails returns the Details field value if set, zero value otherwise.
+func (o *UpdatePassportRequest) GetDetails() PassportResponseDataDetails {
+	if o == nil || o.Details == nil {
+		var ret PassportResponseDataDetails
+		return ret
+	}
+	return *o.Details
+}
+
+// GetDetailsOk returns a tuple with the Details field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePassportRequest) GetDetailsOk() (*PassportResponseDataDetails, bool) {
+	if o == nil || o.Details == nil {
+		return nil, false
+	}
+	return o.Details, true
+}
+
+// HasDetails returns a boolean if a field has been set.
+func (o *UpdatePassportRequest) HasDetails() bool {
+	if o != nil && o.Details != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDetails gets a reference to the given PassportResponseDataDetails and assigns it to the Details field.
+func (o *UpdatePassportRequest) SetDetails(v PassportResponseDataDetails) {
+	o.Details = &v
+}
+
+// GetPhotos returns the Photos field value if set, zero value otherwise.
+func (o *UpdatePassportRequest) GetPhotos() []string {
+	if o == nil || o.Photos == nil {
+		var ret []string
+		return ret
+	}
+	return o.Photos
+}
+
+// GetPhotosOk returns a tuple with the Photos field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePassportRequest) GetPhotosOk() ([]string, bool) {
+	if o == nil || o.Photos == nil {
+		return nil, false
+	}
+	return o.Photos, true
+}
+
+// HasPhotos returns a boolean if a field has been set.
+func (o *UpdatePassportRequest) HasPhotos() bool {
+	if o != nil && o.Photos != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPhotos gets a reference to the given []string and assigns it to the Photos field.
+func (o *UpdatePassportRequest) SetPhotos(v []string) {
+	o.Photos = v
+}
+
+func (o UpdatePassportRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Details != nil {
+		toSerialize["details"] = o.Details
+	}
+	if o.Photos != nil {
+		toSerialize["photos"] = o.Photos
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdatePassportRequest struct {
+	value *UpdatePassportRequest
+	isSet bool
+}
+
+func (v NullableUpdatePassportRequest) Get() *UpdatePassportRequest {
+	return v.value
+}
+
+func (v *NullableUpdatePassportRequest) Set(val *UpdatePassportRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdatePassportRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdatePassportRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdatePassportRequest(val *UpdatePassportRequest) *NullableUpdatePassportRequest {
+	return &NullableUpdatePassportRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdatePassportRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdatePassportRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

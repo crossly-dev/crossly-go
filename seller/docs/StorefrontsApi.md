@@ -16,7 +16,7 @@ Method | HTTP request | Description
 [**DeleteStorefrontSectionBySectionId**](StorefrontsApi.md#DeleteStorefrontSectionBySectionId) | **Delete** /v1/storefronts/{id}/sections/{sectionId} | Remove a section from a store. Listings on a removed shelf stay live.
 [**DeleteStorefrontTeamAccess**](StorefrontsApi.md#DeleteStorefrontTeamAccess) | **Delete** /v1/storefronts/team-access | Revoke a team member&#39;s access to one store (or their all-stores grant).
 [**GetHubSetup**](StorefrontsApi.md#GetHubSetup) | **Get** /v1/hub/setup/{section} | A Hub section&#39;s setup checklist: each step, whether it is done and the page that completes it. Derived from what exists, never stored.
-[**GetStorefrontById**](StorefrontsApi.md#GetStorefrontById) | **Get** /v1/storefronts/{id} | One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+[**GetStorefrontById**](StorefrontsApi.md#GetStorefrontById) | **Get** /v1/storefronts/{id} | One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null &#x3D; never chosen).
 [**GetStorefrontOnboarding**](StorefrontsApi.md#GetStorefrontOnboarding) | **Get** /v1/storefronts/onboarding | Crossly Shop setup state: whether you have a store, the generated name/slug a skip would use, each optional step and whether it is done, the listing-gate requirements, payouts readiness and the public URL once live.
 [**GetStorefrontPolicy**](StorefrontsApi.md#GetStorefrontPolicy) | **Get** /v1/storefronts/{id}/policies | A store&#39;s policies: per kind (shipping, return, payment) the preset the store picked (presetId, null &#x3D; your default) and what the store resolves to (resolvedPresetId, resolvedPresetName, level: store | seller_default | legacy | default, body).
 [**GetStorefrontRequirement**](StorefrontsApi.md#GetStorefrontRequirement) | **Get** /v1/storefronts/{id}/requirements | What this store still needs before a NEW Crossly listing can publish into it: ship_from, shipping_policy, return_policy, payouts — with where to fix each.
@@ -26,6 +26,7 @@ Method | HTTP request | Description
 [**ListStorefrontTeamAccess**](StorefrontsApi.md#ListStorefrontTeamAccess) | **Get** /v1/storefronts/team-access | Every active per-store grant you have made to team members (storefrontId null &#x3D; all stores).
 [**ListStorefronts**](StorefrontsApi.md#ListStorefronts) | **Get** /v1/storefronts | Your stores (default first). includeArchived&#x3D;true adds archived ones.
 [**UpdateStorefrontById**](StorefrontsApi.md#UpdateStorefrontById) | **Patch** /v1/storefronts/{id} | Rename a store. Never changes the slug or your @handle.
+[**UpdateStorefrontCurrency**](StorefrontsApi.md#UpdateStorefrontCurrency) | **Put** /v1/storefronts/{id}/currency | Set a store&#39;s currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
 [**UpdateStorefrontDefault**](StorefrontsApi.md#UpdateStorefrontDefault) | **Put** /v1/storefronts/{id}/default | Make this store your default (where a Crossly publish with no storefrontId lands).
 [**UpdateStorefrontPolicy**](StorefrontsApi.md#UpdateStorefrontPolicy) | **Put** /v1/storefronts/{id}/policies | Set a store&#39;s policies: shippingPresetId, returnPresetId, paymentPresetId (a policy preset of that kind you own, or null for your default). Omitted &#x3D; unchanged. Listings in the store with no preset of their own follow these.
 [**UpdateStorefrontSectionBySectionId**](StorefrontsApi.md#UpdateStorefrontSectionBySectionId) | **Patch** /v1/storefronts/{id}/sections/{sectionId} | Rename, show/hide, refill (listings shelves) or reconfigure one section of a store.
@@ -815,7 +816,7 @@ Name | Type | Description  | Notes
 
 > StorefrontResponse GetStorefrontById(ctx, id).Execute()
 
-One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null = never chosen).
 
 ### Example
 
@@ -1139,7 +1140,7 @@ Name | Type | Description  | Notes
 
 ## GetStorefrontSlugAvailable
 
-> GetStorefrontSlugAvailableResponse GetStorefrontSlugAvailable(ctx).Execute()
+> GetStorefrontSlugAvailableResponse GetStorefrontSlugAvailable(ctx).Slug(slug).Execute()
 
 Is this store slug free? Checks shape, reserved words, current slugs and retired ones.
 
@@ -1156,10 +1157,11 @@ import (
 )
 
 func main() {
+    slug := "slug_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontsApi.GetStorefrontSlugAvailable(context.Background()).Execute()
+    resp, r, err := apiClient.StorefrontsApi.GetStorefrontSlugAvailable(context.Background()).Slug(slug).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontsApi.GetStorefrontSlugAvailable``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1171,12 +1173,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetStorefrontSlugAvailableRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **slug** | **string** |  | 
 
 ### Return type
 
@@ -1322,7 +1328,7 @@ Other parameters are passed through a pointer to a apiListStorefrontTeamAccessRe
 
 ## ListStorefronts
 
-> ListStorefrontsResponse ListStorefronts(ctx).Execute()
+> ListStorefrontsResponse ListStorefronts(ctx).IncludeArchived(includeArchived).Execute()
 
 Your stores (default first). includeArchived=true adds archived ones.
 
@@ -1339,10 +1345,11 @@ import (
 )
 
 func main() {
+    includeArchived := "includeArchived_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontsApi.ListStorefronts(context.Background()).Execute()
+    resp, r, err := apiClient.StorefrontsApi.ListStorefronts(context.Background()).IncludeArchived(includeArchived).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontsApi.ListStorefronts``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1354,12 +1361,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListStorefrontsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **includeArchived** | **string** |  | 
 
 ### Return type
 
@@ -1422,6 +1433,73 @@ Name | Type | Description  | Notes
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateStorefrontByIdRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**StorefrontResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateStorefrontCurrency
+
+> StorefrontResponse UpdateStorefrontCurrency(ctx, id).Execute()
+
+Set a store's currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.StorefrontsApi.UpdateStorefrontCurrency(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `StorefrontsApi.UpdateStorefrontCurrency``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateStorefrontCurrency`: StorefrontResponse
+    fmt.Fprintf(os.Stdout, "Response from `StorefrontsApi.UpdateStorefrontCurrency`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateStorefrontCurrencyRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes

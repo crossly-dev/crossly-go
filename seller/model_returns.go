@@ -15,6 +15,104 @@ import (
 	"time"
 )
 
+// CreateReturnAcceptRequest struct for CreateReturnAcceptRequest
+type CreateReturnAcceptRequest struct {
+	Refund *CreateOrderRefundRequest `json:"refund,omitempty"`
+}
+
+// NewCreateReturnAcceptRequest instantiates a new CreateReturnAcceptRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateReturnAcceptRequest() *CreateReturnAcceptRequest {
+	this := CreateReturnAcceptRequest{}
+	return &this
+}
+
+// NewCreateReturnAcceptRequestWithDefaults instantiates a new CreateReturnAcceptRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateReturnAcceptRequestWithDefaults() *CreateReturnAcceptRequest {
+	this := CreateReturnAcceptRequest{}
+	return &this
+}
+
+// GetRefund returns the Refund field value if set, zero value otherwise.
+func (o *CreateReturnAcceptRequest) GetRefund() CreateOrderRefundRequest {
+	if o == nil || o.Refund == nil {
+		var ret CreateOrderRefundRequest
+		return ret
+	}
+	return *o.Refund
+}
+
+// GetRefundOk returns a tuple with the Refund field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateReturnAcceptRequest) GetRefundOk() (*CreateOrderRefundRequest, bool) {
+	if o == nil || o.Refund == nil {
+		return nil, false
+	}
+	return o.Refund, true
+}
+
+// HasRefund returns a boolean if a field has been set.
+func (o *CreateReturnAcceptRequest) HasRefund() bool {
+	if o != nil && o.Refund != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRefund gets a reference to the given CreateOrderRefundRequest and assigns it to the Refund field.
+func (o *CreateReturnAcceptRequest) SetRefund(v CreateOrderRefundRequest) {
+	o.Refund = &v
+}
+
+func (o CreateReturnAcceptRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Refund != nil {
+		toSerialize["refund"] = o.Refund
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateReturnAcceptRequest struct {
+	value *CreateReturnAcceptRequest
+	isSet bool
+}
+
+func (v NullableCreateReturnAcceptRequest) Get() *CreateReturnAcceptRequest {
+	return v.value
+}
+
+func (v *NullableCreateReturnAcceptRequest) Set(val *CreateReturnAcceptRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateReturnAcceptRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateReturnAcceptRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateReturnAcceptRequest(val *CreateReturnAcceptRequest) *NullableCreateReturnAcceptRequest {
+	return &NullableCreateReturnAcceptRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateReturnAcceptRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateReturnAcceptRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateReturnAcceptResponse struct for CreateReturnAcceptResponse
 type CreateReturnAcceptResponse struct {
 	Id string `json:"id"`
@@ -871,6 +969,7 @@ type GetReturnResponse struct {
 	UserId string `json:"userId"`
 	Status string `json:"status"`
 	Notes NullableString `json:"notes,omitempty"`
+	AssigneeMemberId NullableString `json:"assigneeMemberId,omitempty"`
 	RefundAmount NullableString `json:"refundAmount,omitempty"`
 	OrderId string `json:"orderId"`
 	Reason NullableString `json:"reason,omitempty"`
@@ -1045,6 +1144,48 @@ func (o *GetReturnResponse) SetNotesNil() {
 // UnsetNotes ensures that no value is present for Notes, not even an explicit nil
 func (o *GetReturnResponse) UnsetNotes() {
 	o.Notes.Unset()
+}
+
+// GetAssigneeMemberId returns the AssigneeMemberId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetReturnResponse) GetAssigneeMemberId() string {
+	if o == nil || o.AssigneeMemberId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AssigneeMemberId.Get()
+}
+
+// GetAssigneeMemberIdOk returns a tuple with the AssigneeMemberId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetReturnResponse) GetAssigneeMemberIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AssigneeMemberId.Get(), o.AssigneeMemberId.IsSet()
+}
+
+// HasAssigneeMemberId returns a boolean if a field has been set.
+func (o *GetReturnResponse) HasAssigneeMemberId() bool {
+	if o != nil && o.AssigneeMemberId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAssigneeMemberId gets a reference to the given NullableString and assigns it to the AssigneeMemberId field.
+func (o *GetReturnResponse) SetAssigneeMemberId(v string) {
+	o.AssigneeMemberId.Set(&v)
+}
+// SetAssigneeMemberIdNil sets the value for AssigneeMemberId to be an explicit nil
+func (o *GetReturnResponse) SetAssigneeMemberIdNil() {
+	o.AssigneeMemberId.Set(nil)
+}
+
+// UnsetAssigneeMemberId ensures that no value is present for AssigneeMemberId, not even an explicit nil
+func (o *GetReturnResponse) UnsetAssigneeMemberId() {
+	o.AssigneeMemberId.Unset()
 }
 
 // GetRefundAmount returns the RefundAmount field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1513,6 +1654,9 @@ func (o GetReturnResponse) MarshalJSON() ([]byte, error) {
 	}
 	if o.Notes.IsSet() {
 		toSerialize["notes"] = o.Notes.Get()
+	}
+	if o.AssigneeMemberId.IsSet() {
+		toSerialize["assigneeMemberId"] = o.AssigneeMemberId.Get()
 	}
 	if o.RefundAmount.IsSet() {
 		toSerialize["refundAmount"] = o.RefundAmount.Get()
@@ -2671,6 +2815,222 @@ func (v NullableListReturnsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListReturnsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateReturnRequest struct for UpdateReturnRequest
+type UpdateReturnRequest struct {
+	Status *string `json:"status,omitempty"`
+	Reason *string `json:"reason,omitempty"`
+	Notes *string `json:"notes,omitempty"`
+	RestockedToInventoryItemId NullableString `json:"restockedToInventoryItemId,omitempty"`
+}
+
+// NewUpdateReturnRequest instantiates a new UpdateReturnRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateReturnRequest() *UpdateReturnRequest {
+	this := UpdateReturnRequest{}
+	return &this
+}
+
+// NewUpdateReturnRequestWithDefaults instantiates a new UpdateReturnRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateReturnRequestWithDefaults() *UpdateReturnRequest {
+	this := UpdateReturnRequest{}
+	return &this
+}
+
+// GetStatus returns the Status field value if set, zero value otherwise.
+func (o *UpdateReturnRequest) GetStatus() string {
+	if o == nil || o.Status == nil {
+		var ret string
+		return ret
+	}
+	return *o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateReturnRequest) GetStatusOk() (*string, bool) {
+	if o == nil || o.Status == nil {
+		return nil, false
+	}
+	return o.Status, true
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *UpdateReturnRequest) HasStatus() bool {
+	if o != nil && o.Status != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given string and assigns it to the Status field.
+func (o *UpdateReturnRequest) SetStatus(v string) {
+	o.Status = &v
+}
+
+// GetReason returns the Reason field value if set, zero value otherwise.
+func (o *UpdateReturnRequest) GetReason() string {
+	if o == nil || o.Reason == nil {
+		var ret string
+		return ret
+	}
+	return *o.Reason
+}
+
+// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateReturnRequest) GetReasonOk() (*string, bool) {
+	if o == nil || o.Reason == nil {
+		return nil, false
+	}
+	return o.Reason, true
+}
+
+// HasReason returns a boolean if a field has been set.
+func (o *UpdateReturnRequest) HasReason() bool {
+	if o != nil && o.Reason != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReason gets a reference to the given string and assigns it to the Reason field.
+func (o *UpdateReturnRequest) SetReason(v string) {
+	o.Reason = &v
+}
+
+// GetNotes returns the Notes field value if set, zero value otherwise.
+func (o *UpdateReturnRequest) GetNotes() string {
+	if o == nil || o.Notes == nil {
+		var ret string
+		return ret
+	}
+	return *o.Notes
+}
+
+// GetNotesOk returns a tuple with the Notes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateReturnRequest) GetNotesOk() (*string, bool) {
+	if o == nil || o.Notes == nil {
+		return nil, false
+	}
+	return o.Notes, true
+}
+
+// HasNotes returns a boolean if a field has been set.
+func (o *UpdateReturnRequest) HasNotes() bool {
+	if o != nil && o.Notes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetNotes gets a reference to the given string and assigns it to the Notes field.
+func (o *UpdateReturnRequest) SetNotes(v string) {
+	o.Notes = &v
+}
+
+// GetRestockedToInventoryItemId returns the RestockedToInventoryItemId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateReturnRequest) GetRestockedToInventoryItemId() string {
+	if o == nil || o.RestockedToInventoryItemId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.RestockedToInventoryItemId.Get()
+}
+
+// GetRestockedToInventoryItemIdOk returns a tuple with the RestockedToInventoryItemId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateReturnRequest) GetRestockedToInventoryItemIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RestockedToInventoryItemId.Get(), o.RestockedToInventoryItemId.IsSet()
+}
+
+// HasRestockedToInventoryItemId returns a boolean if a field has been set.
+func (o *UpdateReturnRequest) HasRestockedToInventoryItemId() bool {
+	if o != nil && o.RestockedToInventoryItemId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRestockedToInventoryItemId gets a reference to the given NullableString and assigns it to the RestockedToInventoryItemId field.
+func (o *UpdateReturnRequest) SetRestockedToInventoryItemId(v string) {
+	o.RestockedToInventoryItemId.Set(&v)
+}
+// SetRestockedToInventoryItemIdNil sets the value for RestockedToInventoryItemId to be an explicit nil
+func (o *UpdateReturnRequest) SetRestockedToInventoryItemIdNil() {
+	o.RestockedToInventoryItemId.Set(nil)
+}
+
+// UnsetRestockedToInventoryItemId ensures that no value is present for RestockedToInventoryItemId, not even an explicit nil
+func (o *UpdateReturnRequest) UnsetRestockedToInventoryItemId() {
+	o.RestockedToInventoryItemId.Unset()
+}
+
+func (o UpdateReturnRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Status != nil {
+		toSerialize["status"] = o.Status
+	}
+	if o.Reason != nil {
+		toSerialize["reason"] = o.Reason
+	}
+	if o.Notes != nil {
+		toSerialize["notes"] = o.Notes
+	}
+	if o.RestockedToInventoryItemId.IsSet() {
+		toSerialize["restockedToInventoryItemId"] = o.RestockedToInventoryItemId.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateReturnRequest struct {
+	value *UpdateReturnRequest
+	isSet bool
+}
+
+func (v NullableUpdateReturnRequest) Get() *UpdateReturnRequest {
+	return v.value
+}
+
+func (v *NullableUpdateReturnRequest) Set(val *UpdateReturnRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateReturnRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateReturnRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateReturnRequest(val *UpdateReturnRequest) *NullableUpdateReturnRequest {
+	return &NullableUpdateReturnRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateReturnRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateReturnRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

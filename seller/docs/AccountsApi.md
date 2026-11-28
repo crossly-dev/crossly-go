@@ -6,26 +6,40 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateAccount**](AccountsApi.md#CreateAccount) | **Post** /v1/accounts | Connect a new platform account (kicks off OAuth or extension handshake).
 [**CreateConnectionCardnexusApiKey**](AccountsApi.md#CreateConnectionCardnexusApiKey) | **Post** /v1/connections/cardnexus/api-key | Connect CardNexus with a personal API key (validated live before it is stored).
-[**CreateConnectionEmailImap**](AccountsApi.md#CreateConnectionEmailImap) | **Post** /v1/connections/email/imap | Add an IMAP mailbox connection.
-[**CreateConnectionEmailImapTest**](AccountsApi.md#CreateConnectionEmailImapTest) | **Post** /v1/connections/email/imap/test | Validate IMAP credentials without persisting.
+[**CreateConnectionEmailCheck**](AccountsApi.md#CreateConnectionEmailCheck) | **Post** /v1/connections/email/{id}/check | Check an email connection now: sign in to it live (IMAP login, or a working Gmail / Outlook token) and, when that works and it is not paused, scan it straight away. data.ok false carries a plain reason.
+[**CreateConnectionEmailImap**](AccountsApi.md#CreateConnectionEmailImap) | **Post** /v1/connections/email/imap | Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null &#x3D; all).
+[**CreateConnectionEmailImapTest**](AccountsApi.md#CreateConnectionEmailImapTest) | **Post** /v1/connections/email/imap/test | Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
 [**CreateConnectionLightspeedXToken**](AccountsApi.md#CreateConnectionLightspeedXToken) | **Post** /v1/connections/lightspeed_x/token | Connect Lightspeed X-Series with a personal token (Setup → Personal tokens, Plus plan) and the store prefix.
-[**CreateConnectionRequest**](AccountsApi.md#CreateConnectionRequest) | **Post** /v1/connections/{platform}/request | Express interest in a request_only platform.
+[**CreateConnectionStoreAttach**](AccountsApi.md#CreateConnectionStoreAttach) | **Post** /v1/connections/stores/attach | Let this store (X-Storefront-Id) use one of your marketplace accounts.
+[**CreateConnectionStoreCopy**](AccountsApi.md#CreateConnectionStoreCopy) | **Post** /v1/connections/stores/copy | Let several of your stores use a marketplace account at once.
+[**CreateConnectionStoreDetach**](AccountsApi.md#CreateConnectionStoreDetach) | **Post** /v1/connections/stores/detach | Stop this store using a marketplace account. The account stays connected for your other stores.
 [**CreatePlatformAccountConnect**](AccountsApi.md#CreatePlatformAccountConnect) | **Post** /v1/platform-accounts/{platform}/connect | Revive or initiate connection for a cookie platform.
 [**CreatePlatformAccountDisconnect**](AccountsApi.md#CreatePlatformAccountDisconnect) | **Post** /v1/platform-accounts/{platform}/disconnect | Disconnect every account of a platform (archives the rows and deletes their stored sessions).
-[**CreatePlatformAccountHistoryImport**](AccountsApi.md#CreatePlatformAccountHistoryImport) | **Post** /v1/platform-accounts/{platform}/history-import | Set how far back to backfill order history + active listings for a platform, and run it now.
+[**CreatePlatformAccountHistoryImport**](AccountsApi.md#CreatePlatformAccountHistoryImport) | **Post** /v1/platform-accounts/{platform}/history-import | Set how far back to backfill order history + active listings for a platform account (or every pending account of the platform), and run it now.
 [**CreatePlatformAccountRefreshStatus**](AccountsApi.md#CreatePlatformAccountRefreshStatus) | **Post** /v1/platform-accounts/refresh-status | Run on-demand healthchecks across cookie accounts.
 [**DeleteAccount**](AccountsApi.md#DeleteAccount) | **Delete** /v1/accounts/{id} | Disconnect a platform account.
 [**DeleteConnectionById**](AccountsApi.md#DeleteConnectionById) | **Delete** /v1/connections/by-id/{id} | Disconnect a specific OAuth connection by id.
-[**DeleteConnectionEmailImap**](AccountsApi.md#DeleteConnectionEmailImap) | **Delete** /v1/connections/email/imap/{id} | Remove an IMAP mailbox connection.
-[**GetConnectionEmail**](AccountsApi.md#GetConnectionEmail) | **Get** /v1/connections/email | List IMAP and email-OAuth connections.
+[**DeleteConnectionEmail**](AccountsApi.md#DeleteConnectionEmail) | **Delete** /v1/connections/email/{id} | Disconnect an email connection.
+[**DeleteConnectionEmailImap**](AccountsApi.md#DeleteConnectionEmailImap) | **Delete** /v1/connections/email/imap/{id} | Disconnect an email connection.
+[**DeleteConnectionOwnApp**](AccountsApi.md#DeleteConnectionOwnApp) | **Delete** /v1/connections/own-apps/{platform} | Remove your own developer app for a marketplace; the connections it authorized are switched off.
+[**GetChannelAccountHistoryImport**](AccountsApi.md#GetChannelAccountHistoryImport) | **Get** /v1/channel-accounts/{accountId}/history-import | Get one platform account&#39;s order-history import window (how far back its past sales and active listings import): days null &#x3D; All time, 0 &#x3D; None, N &#x3D; the last N days; chosen&#x3D;false &#x3D; never chosen.
+[**GetConnectionEmail**](AccountsApi.md#GetConnectionEmail) | **Get** /v1/connections/email/{id} | One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
 [**GetConnectionExtensionOnline**](AccountsApi.md#GetConnectionExtensionOnline) | **Get** /v1/connections/extension-online | Check if the browser extension is online.
 [**GetConnectionPolicyManagementOption**](AccountsApi.md#GetConnectionPolicyManagementOption) | **Get** /v1/connections/policy-management/{connectionId}/options/{source} | List the live options a marketplace policy field offers (e.g. Allegro delivery methods).
+[**GetConnectionStore**](AccountsApi.md#GetConnectionStore) | **Get** /v1/connections/stores | Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
 [**GetOauthInit**](AccountsApi.md#GetOauthInit) | **Get** /v1/oauth/{platform}/init | Return the OAuth authorize URL for an API-track platform.
 [**GetPlatformLimit**](AccountsApi.md#GetPlatformLimit) | **Get** /v1/platforms/limits | eBay free-tier + Etsy fees aggregate.
 [**ListAccounts**](AccountsApi.md#ListAccounts) | **Get** /v1/accounts | List your connected platform accounts.
+[**ListConnectionEmail**](AccountsApi.md#ListConnectionEmail) | **Get** /v1/connections/email | List email connections (mailboxes Crossly reads marketplace email from).
+[**ListConnectionEmailEmails**](AccountsApi.md#ListConnectionEmailEmails) | **Get** /v1/connections/email/{id}/emails | An email connection&#39;s inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor.
+[**ListConnectionOwnApps**](AccountsApi.md#ListConnectionOwnApps) | **Get** /v1/connections/own-apps | List the marketplaces you can connect with your own developer app, and what you&#39;ve saved.
 [**ListConnectionPolicyManagement**](AccountsApi.md#ListConnectionPolicyManagement) | **Get** /v1/connections/policy-management | List eBay and Etsy accounts with whether Crossly manages their policies.
-[**ListConnections**](AccountsApi.md#ListConnections) | **Get** /v1/connections | List OAuth-connected API platforms.
-[**UpdateConnectionEmailImap**](AccountsApi.md#UpdateConnectionEmailImap) | **Patch** /v1/connections/email/imap/{id} | Edit an IMAP mailbox connection.
+[**ListConnections**](AccountsApi.md#ListConnections) | **Get** /v1/connections | List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.
+[**ListPlatforms**](AccountsApi.md#ListPlatforms) | **Get** /v1/platforms | List marketplaces with their availability (connect, own_app, coming_soon) and capability chips.
+[**UpdateChannelAccountHistoryImport**](AccountsApi.md#UpdateChannelAccountHistoryImport) | **Put** /v1/channel-accounts/{accountId}/history-import | Set one platform account&#39;s order-history import window (how far back its past sales and active listings import). Runs the one-time backfill now when the account has not had it yet.
+[**UpdateConnectionEmail**](AccountsApi.md#UpdateConnectionEmail) | **Patch** /v1/connections/email/{id} | Change an email connection: label, watchedPlatforms (null &#x3D; every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
+[**UpdateConnectionEmailImap**](AccountsApi.md#UpdateConnectionEmailImap) | **Patch** /v1/connections/email/imap/{id} | Change an email connection: label, watchedPlatforms (null &#x3D; every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
+[**UpdateConnectionOwnApp**](AccountsApi.md#UpdateConnectionOwnApp) | **Put** /v1/connections/own-apps/{platform} | Save your own developer app for a marketplace (client id, secret and any required parameters).
 [**UpdateConnectionPolicyManagement**](AccountsApi.md#UpdateConnectionPolicyManagement) | **Put** /v1/connections/policy-management/{connectionId} | Turn Crossly policy management on or off for one eBay or Etsy account.
 [**UpdatePlatformPreference**](AccountsApi.md#UpdatePlatformPreference) | **Patch** /v1/platforms/{platform}/preferences | Update per-platform connection preferences.
 
@@ -33,7 +47,7 @@ Method | HTTP request | Description
 
 ## CreateAccount
 
-> CreateAccountResponse CreateAccount(ctx).Execute()
+> CreateAccountResponse CreateAccount(ctx).CreateAccountRequest(createAccountRequest).Execute()
 
 Connect a new platform account (kicks off OAuth or extension handshake).
 
@@ -50,10 +64,11 @@ import (
 )
 
 func main() {
+    createAccountRequest := *openapiclient.NewCreateAccountRequest("Platform_example") // CreateAccountRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccountsApi.CreateAccount(context.Background()).Execute()
+    resp, r, err := apiClient.AccountsApi.CreateAccount(context.Background()).CreateAccountRequest(createAccountRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.CreateAccount``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -65,12 +80,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateAccountRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAccountRequest** | **CreateAccountRequest** |  | 
 
 ### Return type
 
@@ -82,7 +101,7 @@ Other parameters are passed through a pointer to a apiCreateAccountRequest struc
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -91,7 +110,7 @@ Other parameters are passed through a pointer to a apiCreateAccountRequest struc
 
 ## CreateConnectionCardnexusApiKey
 
-> CreateConnectionCardnexusApiKeyResponse CreateConnectionCardnexusApiKey(ctx).Execute()
+> CreateConnectionCardnexusApiKeyResponse CreateConnectionCardnexusApiKey(ctx).UpdateWeb3MarketplaceKeyRequest(updateWeb3MarketplaceKeyRequest).Execute()
 
 Connect CardNexus with a personal API key (validated live before it is stored).
 
@@ -108,10 +127,11 @@ import (
 )
 
 func main() {
+    updateWeb3MarketplaceKeyRequest := *openapiclient.NewUpdateWeb3MarketplaceKeyRequest("ApiKey_example") // UpdateWeb3MarketplaceKeyRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccountsApi.CreateConnectionCardnexusApiKey(context.Background()).Execute()
+    resp, r, err := apiClient.AccountsApi.CreateConnectionCardnexusApiKey(context.Background()).UpdateWeb3MarketplaceKeyRequest(updateWeb3MarketplaceKeyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.CreateConnectionCardnexusApiKey``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -123,16 +143,87 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateConnectionCardnexusApiKeyRequest struct via the builder pattern
 
 
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWeb3MarketplaceKeyRequest** | **UpdateWeb3MarketplaceKeyRequest** |  | 
+
 ### Return type
 
 **CreateConnectionCardnexusApiKeyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateConnectionEmailCheck
+
+> CreateConnectionEmailCheckResponse CreateConnectionEmailCheck(ctx, id).Execute()
+
+Check an email connection now: sign in to it live (IMAP login, or a working Gmail / Outlook token) and, when that works and it is not paused, scan it straight away. data.ok false carries a plain reason.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.CreateConnectionEmailCheck(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.CreateConnectionEmailCheck``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateConnectionEmailCheck`: CreateConnectionEmailCheckResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.CreateConnectionEmailCheck`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateConnectionEmailCheckRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**CreateConnectionEmailCheckResponse**
 
 ### Authorization
 
@@ -149,9 +240,9 @@ Other parameters are passed through a pointer to a apiCreateConnectionCardnexusA
 
 ## CreateConnectionEmailImap
 
-> CreateConnectionEmailImapResponse CreateConnectionEmailImap(ctx).Execute()
+> CreateConnectionEmailImapResponse CreateConnectionEmailImap(ctx).CreateConnectionEmailImapRequest(createConnectionEmailImapRequest).Execute()
 
-Add an IMAP mailbox connection.
+Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null = all).
 
 ### Example
 
@@ -166,10 +257,11 @@ import (
 )
 
 func main() {
+    createConnectionEmailImapRequest := *openapiclient.NewCreateConnectionEmailImapRequest("Host_example", "Username_example", "Password_example") // CreateConnectionEmailImapRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccountsApi.CreateConnectionEmailImap(context.Background()).Execute()
+    resp, r, err := apiClient.AccountsApi.CreateConnectionEmailImap(context.Background()).CreateConnectionEmailImapRequest(createConnectionEmailImapRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.CreateConnectionEmailImap``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -181,12 +273,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateConnectionEmailImapRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createConnectionEmailImapRequest** | **CreateConnectionEmailImapRequest** |  | 
 
 ### Return type
 
@@ -198,7 +294,7 @@ Other parameters are passed through a pointer to a apiCreateConnectionEmailImapR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -207,9 +303,9 @@ Other parameters are passed through a pointer to a apiCreateConnectionEmailImapR
 
 ## CreateConnectionEmailImapTest
 
-> CreateConnectionEmailImapTestResponse CreateConnectionEmailImapTest(ctx).Execute()
+> CreateConnectionEmailImapTestResponse CreateConnectionEmailImapTest(ctx).CreateConnectionEmailImapTestRequest(createConnectionEmailImapTestRequest).Execute()
 
-Validate IMAP credentials without persisting.
+Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
 
 ### Example
 
@@ -224,10 +320,11 @@ import (
 )
 
 func main() {
+    createConnectionEmailImapTestRequest := *openapiclient.NewCreateConnectionEmailImapTestRequest("Host_example", "Username_example", "Password_example") // CreateConnectionEmailImapTestRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccountsApi.CreateConnectionEmailImapTest(context.Background()).Execute()
+    resp, r, err := apiClient.AccountsApi.CreateConnectionEmailImapTest(context.Background()).CreateConnectionEmailImapTestRequest(createConnectionEmailImapTestRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.CreateConnectionEmailImapTest``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -239,12 +336,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateConnectionEmailImapTestRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createConnectionEmailImapTestRequest** | **CreateConnectionEmailImapTestRequest** |  | 
 
 ### Return type
 
@@ -256,7 +357,7 @@ Other parameters are passed through a pointer to a apiCreateConnectionEmailImapT
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -326,11 +427,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateConnectionRequest
+## CreateConnectionStoreAttach
 
-> OkResponse CreateConnectionRequest(ctx, platform).Execute()
+> CreateConnectionStoreAttachResponse CreateConnectionStoreAttach(ctx).CreateConnectionStoreAttachRequest(createConnectionStoreAttachRequest).Execute()
 
-Express interest in a request_only platform.
+Let this store (X-Storefront-Id) use one of your marketplace accounts.
 
 ### Example
 
@@ -345,40 +446,36 @@ import (
 )
 
 func main() {
-    platform := "platform_example" // string | 
+    createConnectionStoreAttachRequest := *openapiclient.NewCreateConnectionStoreAttachRequest("Kind_example", "ConnectionId_example") // CreateConnectionStoreAttachRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccountsApi.CreateConnectionRequest(context.Background(), platform).Execute()
+    resp, r, err := apiClient.AccountsApi.CreateConnectionStoreAttach(context.Background()).CreateConnectionStoreAttachRequest(createConnectionStoreAttachRequest).Execute()
     if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.CreateConnectionRequest``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.CreateConnectionStoreAttach``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `CreateConnectionRequest`: OkResponse
-    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.CreateConnectionRequest`: %v\n", resp)
+    // response from `CreateConnectionStoreAttach`: CreateConnectionStoreAttachResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.CreateConnectionStoreAttach`: %v\n", resp)
 }
 ```
 
 ### Path Parameters
 
 
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**platform** | **string** |  | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiCreateConnectionRequestRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiCreateConnectionStoreAttachRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
-
+ **createConnectionStoreAttachRequest** | **CreateConnectionStoreAttachRequest** |  | 
 
 ### Return type
 
-**OkResponse**
+**CreateConnectionStoreAttachResponse**
 
 ### Authorization
 
@@ -386,7 +483,133 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateConnectionStoreCopy
+
+> CreateConnectionStoreCopyResponse CreateConnectionStoreCopy(ctx).CreateConnectionStoreCopyRequest(createConnectionStoreCopyRequest).Execute()
+
+Let several of your stores use a marketplace account at once.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createConnectionStoreCopyRequest := *openapiclient.NewCreateConnectionStoreCopyRequest("Kind_example", "ConnectionId_example", []string{"StorefrontIds_example"}) // CreateConnectionStoreCopyRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.CreateConnectionStoreCopy(context.Background()).CreateConnectionStoreCopyRequest(createConnectionStoreCopyRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.CreateConnectionStoreCopy``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateConnectionStoreCopy`: CreateConnectionStoreCopyResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.CreateConnectionStoreCopy`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateConnectionStoreCopyRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createConnectionStoreCopyRequest** | **CreateConnectionStoreCopyRequest** |  | 
+
+### Return type
+
+**CreateConnectionStoreCopyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateConnectionStoreDetach
+
+> CreateConnectionStoreDetachResponse CreateConnectionStoreDetach(ctx).CreateConnectionStoreAttachRequest(createConnectionStoreAttachRequest).Execute()
+
+Stop this store using a marketplace account. The account stays connected for your other stores.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createConnectionStoreAttachRequest := *openapiclient.NewCreateConnectionStoreAttachRequest("Kind_example", "ConnectionId_example") // CreateConnectionStoreAttachRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.CreateConnectionStoreDetach(context.Background()).CreateConnectionStoreAttachRequest(createConnectionStoreAttachRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.CreateConnectionStoreDetach``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateConnectionStoreDetach`: CreateConnectionStoreDetachResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.CreateConnectionStoreDetach`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateConnectionStoreDetachRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createConnectionStoreAttachRequest** | **CreateConnectionStoreAttachRequest** |  | 
+
+### Return type
+
+**CreateConnectionStoreDetachResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -395,7 +618,7 @@ Name | Type | Description  | Notes
 
 ## CreatePlatformAccountConnect
 
-> CreatePlatformAccountConnectResponse CreatePlatformAccountConnect(ctx, platform).Execute()
+> CreatePlatformAccountConnectResponse CreatePlatformAccountConnect(ctx, platform).CreatePlatformAccountConnectRequest(createPlatformAccountConnectRequest).Execute()
 
 Revive or initiate connection for a cookie platform.
 
@@ -413,10 +636,11 @@ import (
 
 func main() {
     platform := "platform_example" // string | 
+    createPlatformAccountConnectRequest := *openapiclient.NewCreatePlatformAccountConnectRequest() // CreatePlatformAccountConnectRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccountsApi.CreatePlatformAccountConnect(context.Background(), platform).Execute()
+    resp, r, err := apiClient.AccountsApi.CreatePlatformAccountConnect(context.Background(), platform).CreatePlatformAccountConnectRequest(createPlatformAccountConnectRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.CreatePlatformAccountConnect``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -442,6 +666,7 @@ Other parameters are passed through a pointer to a apiCreatePlatformAccountConne
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createPlatformAccountConnectRequest** | **CreatePlatformAccountConnectRequest** |  | 
 
 ### Return type
 
@@ -453,7 +678,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -531,7 +756,7 @@ Name | Type | Description  | Notes
 
 > CreatePlatformAccountHistoryImportResponse CreatePlatformAccountHistoryImport(ctx, platform).CreatePlatformAccountHistoryImportRequest(createPlatformAccountHistoryImportRequest).Execute()
 
-Set how far back to backfill order history + active listings for a platform, and run it now.
+Set how far back to backfill order history + active listings for a platform account (or every pending account of the platform), and run it now.
 
 ### Example
 
@@ -788,11 +1013,78 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## DeleteConnectionEmail
+
+> DeleteConnectionEmailResponse DeleteConnectionEmail(ctx, id).Execute()
+
+Disconnect an email connection.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.DeleteConnectionEmail(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.DeleteConnectionEmail``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `DeleteConnectionEmail`: DeleteConnectionEmailResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.DeleteConnectionEmail`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteConnectionEmailRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**DeleteConnectionEmailResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## DeleteConnectionEmailImap
 
-> SuccessResponse DeleteConnectionEmailImap(ctx, id).Execute()
+> DeleteConnectionEmailResponse DeleteConnectionEmailImap(ctx, id).Execute()
 
-Remove an IMAP mailbox connection.
+Disconnect an email connection.
 
 ### Example
 
@@ -816,7 +1108,7 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.DeleteConnectionEmailImap``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `DeleteConnectionEmailImap`: SuccessResponse
+    // response from `DeleteConnectionEmailImap`: DeleteConnectionEmailResponse
     fmt.Fprintf(os.Stdout, "Response from `AccountsApi.DeleteConnectionEmailImap`: %v\n", resp)
 }
 ```
@@ -840,7 +1132,141 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**SuccessResponse**
+**DeleteConnectionEmailResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## DeleteConnectionOwnApp
+
+> DeleteConnectionOwnAppResponse DeleteConnectionOwnApp(ctx, platform).Execute()
+
+Remove your own developer app for a marketplace; the connections it authorized are switched off.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    platform := "platform_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.DeleteConnectionOwnApp(context.Background(), platform).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.DeleteConnectionOwnApp``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `DeleteConnectionOwnApp`: DeleteConnectionOwnAppResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.DeleteConnectionOwnApp`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**platform** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteConnectionOwnAppRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**DeleteConnectionOwnAppResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetChannelAccountHistoryImport
+
+> GetChannelAccountHistoryImportResponse GetChannelAccountHistoryImport(ctx, accountId).Execute()
+
+Get one platform account's order-history import window (how far back its past sales and active listings import): days null = All time, 0 = None, N = the last N days; chosen=false = never chosen.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    accountId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.GetChannelAccountHistoryImport(context.Background(), accountId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.GetChannelAccountHistoryImport``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetChannelAccountHistoryImport`: GetChannelAccountHistoryImportResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.GetChannelAccountHistoryImport`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**accountId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetChannelAccountHistoryImportRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetChannelAccountHistoryImportResponse**
 
 ### Authorization
 
@@ -857,9 +1283,9 @@ Name | Type | Description  | Notes
 
 ## GetConnectionEmail
 
-> GetConnectionEmailResponse GetConnectionEmail(ctx).Execute()
+> GetConnectionEmailResponse GetConnectionEmail(ctx, id).Execute()
 
-List IMAP and email-OAuth connections.
+One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
 
 ### Example
 
@@ -874,10 +1300,11 @@ import (
 )
 
 func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccountsApi.GetConnectionEmail(context.Background()).Execute()
+    resp, r, err := apiClient.AccountsApi.GetConnectionEmail(context.Background(), id).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.GetConnectionEmail``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -889,11 +1316,19 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetConnectionEmailRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
 
 
 ### Return type
@@ -1029,6 +1464,64 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetConnectionPolicyManagementOptionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetConnectionStore
+
+> GetConnectionStoreResponse GetConnectionStore(ctx).Execute()
+
+Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.GetConnectionStore(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.GetConnectionStore``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetConnectionStore`: GetConnectionStoreResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.GetConnectionStore`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetConnectionStoreRequest struct via the builder pattern
+
+
+### Return type
+
+**GetConnectionStoreResponse**
 
 ### Authorization
 
@@ -1234,6 +1727,206 @@ Other parameters are passed through a pointer to a apiListAccountsRequest struct
 [[Back to README]](../README.md)
 
 
+## ListConnectionEmail
+
+> ListConnectionEmailResponse ListConnectionEmail(ctx).Execute()
+
+List email connections (mailboxes Crossly reads marketplace email from).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.ListConnectionEmail(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.ListConnectionEmail``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListConnectionEmail`: ListConnectionEmailResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.ListConnectionEmail`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListConnectionEmailRequest struct via the builder pattern
+
+
+### Return type
+
+**ListConnectionEmailResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListConnectionEmailEmails
+
+> ListConnectionEmailEmailsResponse ListConnectionEmailEmails(ctx, id).Q(q).Platform(platform).Type_(type_).Match(match).From(from).To(to).Cursor(cursor).Limit(limit).Execute()
+
+An email connection's inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    "time"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    q := "q_example" // string |  (optional)
+    platform := "platform_example" // string |  (optional)
+    type_ := "type__example" // string |  (optional)
+    match := "match_example" // string |  (optional)
+    from := time.Now() // string |  (optional)
+    to := time.Now() // string |  (optional)
+    cursor := "cursor_example" // string |  (optional)
+    limit := int32(56) // int32 |  (optional) (default to 25)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.ListConnectionEmailEmails(context.Background(), id).Q(q).Platform(platform).Type_(type_).Match(match).From(from).To(to).Cursor(cursor).Limit(limit).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.ListConnectionEmailEmails``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListConnectionEmailEmails`: ListConnectionEmailEmailsResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.ListConnectionEmailEmails`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListConnectionEmailEmailsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **q** | **string** |  | 
+ **platform** | **string** |  | 
+ **type_** | **string** |  | 
+ **match** | **string** |  | 
+ **from** | **string** |  | 
+ **to** | **string** |  | 
+ **cursor** | **string** |  | 
+ **limit** | **int32** |  | [default to 25]
+
+### Return type
+
+**ListConnectionEmailEmailsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListConnectionOwnApps
+
+> ListConnectionOwnAppsResponse ListConnectionOwnApps(ctx).Execute()
+
+List the marketplaces you can connect with your own developer app, and what you've saved.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.ListConnectionOwnApps(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.ListConnectionOwnApps``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListConnectionOwnApps`: ListConnectionOwnAppsResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.ListConnectionOwnApps`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListConnectionOwnAppsRequest struct via the builder pattern
+
+
+### Return type
+
+**ListConnectionOwnAppsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## ListConnectionPolicyManagement
 
 > ListConnectionPolicyManagementResponse ListConnectionPolicyManagement(ctx).Execute()
@@ -1298,7 +1991,7 @@ Other parameters are passed through a pointer to a apiListConnectionPolicyManage
 
 > ListConnectionsResponse ListConnections(ctx).Execute()
 
-List OAuth-connected API platforms.
+List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.
 
 ### Example
 
@@ -1352,11 +2045,138 @@ Other parameters are passed through a pointer to a apiListConnectionsRequest str
 [[Back to README]](../README.md)
 
 
-## UpdateConnectionEmailImap
+## ListPlatforms
 
-> SuccessResponse UpdateConnectionEmailImap(ctx, id).Execute()
+> ListPlatformsResponse ListPlatforms(ctx).Execute()
 
-Edit an IMAP mailbox connection.
+List marketplaces with their availability (connect, own_app, coming_soon) and capability chips.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.ListPlatforms(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.ListPlatforms``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListPlatforms`: ListPlatformsResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.ListPlatforms`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListPlatformsRequest struct via the builder pattern
+
+
+### Return type
+
+**ListPlatformsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateChannelAccountHistoryImport
+
+> UpdateChannelAccountHistoryImportResponse UpdateChannelAccountHistoryImport(ctx, accountId).UpdateChannelAccountHistoryImportRequest(updateChannelAccountHistoryImportRequest).Execute()
+
+Set one platform account's order-history import window (how far back its past sales and active listings import). Runs the one-time backfill now when the account has not had it yet.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    accountId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateChannelAccountHistoryImportRequest := *openapiclient.NewUpdateChannelAccountHistoryImportRequest(NullableInt32(123)) // UpdateChannelAccountHistoryImportRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.UpdateChannelAccountHistoryImport(context.Background(), accountId).UpdateChannelAccountHistoryImportRequest(updateChannelAccountHistoryImportRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.UpdateChannelAccountHistoryImport``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateChannelAccountHistoryImport`: UpdateChannelAccountHistoryImportResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.UpdateChannelAccountHistoryImport`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**accountId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateChannelAccountHistoryImportRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **updateChannelAccountHistoryImportRequest** | **UpdateChannelAccountHistoryImportRequest** |  | 
+
+### Return type
+
+**UpdateChannelAccountHistoryImportResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateConnectionEmail
+
+> UpdateConnectionEmailResponse UpdateConnectionEmail(ctx, id).UpdateConnectionEmailImapRequest(updateConnectionEmailImapRequest).Execute()
+
+Change an email connection: label, watchedPlatforms (null = every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
 
 ### Example
 
@@ -1372,15 +2192,85 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateConnectionEmailImapRequest := *openapiclient.NewUpdateConnectionEmailImapRequest() // UpdateConnectionEmailImapRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccountsApi.UpdateConnectionEmailImap(context.Background(), id).Execute()
+    resp, r, err := apiClient.AccountsApi.UpdateConnectionEmail(context.Background(), id).UpdateConnectionEmailImapRequest(updateConnectionEmailImapRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.UpdateConnectionEmail``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateConnectionEmail`: UpdateConnectionEmailResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.UpdateConnectionEmail`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateConnectionEmailRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **updateConnectionEmailImapRequest** | **UpdateConnectionEmailImapRequest** |  | 
+
+### Return type
+
+**UpdateConnectionEmailResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateConnectionEmailImap
+
+> UpdateConnectionEmailResponse UpdateConnectionEmailImap(ctx, id).UpdateConnectionEmailImapRequest(updateConnectionEmailImapRequest).Execute()
+
+Change an email connection: label, watchedPlatforms (null = every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateConnectionEmailImapRequest := *openapiclient.NewUpdateConnectionEmailImapRequest() // UpdateConnectionEmailImapRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.UpdateConnectionEmailImap(context.Background(), id).UpdateConnectionEmailImapRequest(updateConnectionEmailImapRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.UpdateConnectionEmailImap``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `UpdateConnectionEmailImap`: SuccessResponse
+    // response from `UpdateConnectionEmailImap`: UpdateConnectionEmailResponse
     fmt.Fprintf(os.Stdout, "Response from `AccountsApi.UpdateConnectionEmailImap`: %v\n", resp)
 }
 ```
@@ -1401,10 +2291,11 @@ Other parameters are passed through a pointer to a apiUpdateConnectionEmailImapR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateConnectionEmailImapRequest** | **UpdateConnectionEmailImapRequest** |  | 
 
 ### Return type
 
-**SuccessResponse**
+**UpdateConnectionEmailResponse**
 
 ### Authorization
 
@@ -1412,7 +2303,76 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateConnectionOwnApp
+
+> UpdateConnectionOwnAppResponse UpdateConnectionOwnApp(ctx, platform).UpdateConnectionOwnAppRequest(updateConnectionOwnAppRequest).Execute()
+
+Save your own developer app for a marketplace (client id, secret and any required parameters).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    platform := "platform_example" // string | 
+    updateConnectionOwnAppRequest := *openapiclient.NewUpdateConnectionOwnAppRequest("ClientId_example") // UpdateConnectionOwnAppRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountsApi.UpdateConnectionOwnApp(context.Background(), platform).UpdateConnectionOwnAppRequest(updateConnectionOwnAppRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.UpdateConnectionOwnApp``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateConnectionOwnApp`: UpdateConnectionOwnAppResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountsApi.UpdateConnectionOwnApp`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**platform** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateConnectionOwnAppRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **updateConnectionOwnAppRequest** | **UpdateConnectionOwnAppRequest** |  | 
+
+### Return type
+
+**UpdateConnectionOwnAppResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1421,7 +2381,7 @@ Name | Type | Description  | Notes
 
 ## UpdateConnectionPolicyManagement
 
-> ListConnectionPolicyManagementItem UpdateConnectionPolicyManagement(ctx, connectionId).Execute()
+> ListConnectionPolicyManagementItem UpdateConnectionPolicyManagement(ctx, connectionId).UpdateConnectionPolicyManagementRequest(updateConnectionPolicyManagementRequest).Execute()
 
 Turn Crossly policy management on or off for one eBay or Etsy account.
 
@@ -1441,10 +2401,11 @@ import (
 
 func main() {
     connectionId := "connectionId_example" // string | 
+    updateConnectionPolicyManagementRequest := *openapiclient.NewUpdateConnectionPolicyManagementRequest(false) // UpdateConnectionPolicyManagementRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccountsApi.UpdateConnectionPolicyManagement(context.Background(), connectionId).Execute()
+    resp, r, err := apiClient.AccountsApi.UpdateConnectionPolicyManagement(context.Background(), connectionId).UpdateConnectionPolicyManagementRequest(updateConnectionPolicyManagementRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.UpdateConnectionPolicyManagement``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1470,6 +2431,7 @@ Other parameters are passed through a pointer to a apiUpdateConnectionPolicyMana
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateConnectionPolicyManagementRequest** | **UpdateConnectionPolicyManagementRequest** |  | 
 
 ### Return type
 
@@ -1481,7 +2443,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1490,7 +2452,7 @@ Name | Type | Description  | Notes
 
 ## UpdatePlatformPreference
 
-> UpdatePlatformPreferenceResponse UpdatePlatformPreference(ctx, platform).ConnectionId(connectionId).Execute()
+> UpdatePlatformPreferenceResponse UpdatePlatformPreference(ctx, platform).UpdatePlatformPreferenceRequest(updatePlatformPreferenceRequest).ConnectionId(connectionId).Execute()
 
 Update per-platform connection preferences.
 
@@ -1508,11 +2470,12 @@ import (
 
 func main() {
     platform := "platform_example" // string | 
+    updatePlatformPreferenceRequest := *openapiclient.NewUpdatePlatformPreferenceRequest() // UpdatePlatformPreferenceRequest | 
     connectionId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccountsApi.UpdatePlatformPreference(context.Background(), platform).ConnectionId(connectionId).Execute()
+    resp, r, err := apiClient.AccountsApi.UpdatePlatformPreference(context.Background(), platform).UpdatePlatformPreferenceRequest(updatePlatformPreferenceRequest).ConnectionId(connectionId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AccountsApi.UpdatePlatformPreference``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1538,6 +2501,7 @@ Other parameters are passed through a pointer to a apiUpdatePlatformPreferenceRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updatePlatformPreferenceRequest** | **UpdatePlatformPreferenceRequest** |  | 
  **connectionId** | **string** |  | 
 
 ### Return type
@@ -1550,7 +2514,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

@@ -30,8 +30,13 @@ type CBXApiService service
 type ApiCreateCbxAccrualRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxAccrualRequest *CreateCbxAccrualRequest
 }
 
+func (r ApiCreateCbxAccrualRequest) CreateCbxAccrualRequest(createCbxAccrualRequest CreateCbxAccrualRequest) ApiCreateCbxAccrualRequest {
+	r.createCbxAccrualRequest = &createCbxAccrualRequest
+	return r
+}
 
 func (r ApiCreateCbxAccrualRequest) Execute() (*CreateCbxAccrualResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxAccrualExecute(r)
@@ -72,9 +77,12 @@ func (a *CBXApiService) CreateCbxAccrualExecute(r ApiCreateCbxAccrualRequest) (*
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxAccrualRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxAccrualRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -90,6 +98,8 @@ func (a *CBXApiService) CreateCbxAccrualExecute(r ApiCreateCbxAccrualRequest) (*
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxAccrualRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -189,8 +199,13 @@ func (a *CBXApiService) CreateCbxAccrualExecute(r ApiCreateCbxAccrualRequest) (*
 type ApiCreateCbxAccrualPurchaseRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxAccrualPurchaseRequest *CreateCbxAccrualPurchaseRequest
 }
 
+func (r ApiCreateCbxAccrualPurchaseRequest) CreateCbxAccrualPurchaseRequest(createCbxAccrualPurchaseRequest CreateCbxAccrualPurchaseRequest) ApiCreateCbxAccrualPurchaseRequest {
+	r.createCbxAccrualPurchaseRequest = &createCbxAccrualPurchaseRequest
+	return r
+}
 
 func (r ApiCreateCbxAccrualPurchaseRequest) Execute() (*CreateCbxAccrualPurchaseResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxAccrualPurchaseExecute(r)
@@ -231,9 +246,12 @@ func (a *CBXApiService) CreateCbxAccrualPurchaseExecute(r ApiCreateCbxAccrualPur
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxAccrualPurchaseRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxAccrualPurchaseRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -249,6 +267,8 @@ func (a *CBXApiService) CreateCbxAccrualPurchaseExecute(r ApiCreateCbxAccrualPur
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxAccrualPurchaseRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -349,8 +369,13 @@ type ApiCreateCbxAccrualReverseRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
 	accrualId string
+	reasonRequest *ReasonRequest
 }
 
+func (r ApiCreateCbxAccrualReverseRequest) ReasonRequest(reasonRequest ReasonRequest) ApiCreateCbxAccrualReverseRequest {
+	r.reasonRequest = &reasonRequest
+	return r
+}
 
 func (r ApiCreateCbxAccrualReverseRequest) Execute() (*CreateCbxSpendReverseResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxAccrualReverseExecute(r)
@@ -394,9 +419,12 @@ func (a *CBXApiService) CreateCbxAccrualReverseExecute(r ApiCreateCbxAccrualReve
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.reasonRequest == nil {
+		return localVarReturnValue, nil, reportError("reasonRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -412,6 +440,8 @@ func (a *CBXApiService) CreateCbxAccrualReverseExecute(r ApiCreateCbxAccrualReve
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.reasonRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -511,8 +541,13 @@ func (a *CBXApiService) CreateCbxAccrualReverseExecute(r ApiCreateCbxAccrualReve
 type ApiCreateCbxAdCreditPurchaseRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxAdCreditPurchaseRequest *CreateCbxAdCreditPurchaseRequest
 }
 
+func (r ApiCreateCbxAdCreditPurchaseRequest) CreateCbxAdCreditPurchaseRequest(createCbxAdCreditPurchaseRequest CreateCbxAdCreditPurchaseRequest) ApiCreateCbxAdCreditPurchaseRequest {
+	r.createCbxAdCreditPurchaseRequest = &createCbxAdCreditPurchaseRequest
+	return r
+}
 
 func (r ApiCreateCbxAdCreditPurchaseRequest) Execute() (*CreateCbxAdCreditPurchaseResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxAdCreditPurchaseExecute(r)
@@ -553,9 +588,12 @@ func (a *CBXApiService) CreateCbxAdCreditPurchaseExecute(r ApiCreateCbxAdCreditP
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxAdCreditPurchaseRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxAdCreditPurchaseRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -571,6 +609,8 @@ func (a *CBXApiService) CreateCbxAdCreditPurchaseExecute(r ApiCreateCbxAdCreditP
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxAdCreditPurchaseRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -670,8 +710,13 @@ func (a *CBXApiService) CreateCbxAdCreditPurchaseExecute(r ApiCreateCbxAdCreditP
 type ApiCreateCbxAdCreditQuoteRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxSubjectStakeRequest *CreateCbxSubjectStakeRequest
 }
 
+func (r ApiCreateCbxAdCreditQuoteRequest) CreateCbxSubjectStakeRequest(createCbxSubjectStakeRequest CreateCbxSubjectStakeRequest) ApiCreateCbxAdCreditQuoteRequest {
+	r.createCbxSubjectStakeRequest = &createCbxSubjectStakeRequest
+	return r
+}
 
 func (r ApiCreateCbxAdCreditQuoteRequest) Execute() (*CreateCbxAdCreditQuoteResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxAdCreditQuoteExecute(r)
@@ -712,9 +757,12 @@ func (a *CBXApiService) CreateCbxAdCreditQuoteExecute(r ApiCreateCbxAdCreditQuot
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxSubjectStakeRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxSubjectStakeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -730,6 +778,8 @@ func (a *CBXApiService) CreateCbxAdCreditQuoteExecute(r ApiCreateCbxAdCreditQuot
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxSubjectStakeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -829,8 +879,13 @@ func (a *CBXApiService) CreateCbxAdCreditQuoteExecute(r ApiCreateCbxAdCreditQuot
 type ApiCreateCbxAdCreditSpendRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxAdCreditSpendRequest *CreateCbxAdCreditSpendRequest
 }
 
+func (r ApiCreateCbxAdCreditSpendRequest) CreateCbxAdCreditSpendRequest(createCbxAdCreditSpendRequest CreateCbxAdCreditSpendRequest) ApiCreateCbxAdCreditSpendRequest {
+	r.createCbxAdCreditSpendRequest = &createCbxAdCreditSpendRequest
+	return r
+}
 
 func (r ApiCreateCbxAdCreditSpendRequest) Execute() (*CreateCbxAdCreditSpendResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxAdCreditSpendExecute(r)
@@ -871,9 +926,12 @@ func (a *CBXApiService) CreateCbxAdCreditSpendExecute(r ApiCreateCbxAdCreditSpen
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxAdCreditSpendRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxAdCreditSpendRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -889,6 +947,8 @@ func (a *CBXApiService) CreateCbxAdCreditSpendExecute(r ApiCreateCbxAdCreditSpen
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxAdCreditSpendRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -988,8 +1048,13 @@ func (a *CBXApiService) CreateCbxAdCreditSpendExecute(r ApiCreateCbxAdCreditSpen
 type ApiCreateCbxBoostRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxBoostRequest *CreateCbxBoostRequest
 }
 
+func (r ApiCreateCbxBoostRequest) CreateCbxBoostRequest(createCbxBoostRequest CreateCbxBoostRequest) ApiCreateCbxBoostRequest {
+	r.createCbxBoostRequest = &createCbxBoostRequest
+	return r
+}
 
 func (r ApiCreateCbxBoostRequest) Execute() (*CreateCbxBoostResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxBoostExecute(r)
@@ -1030,9 +1095,12 @@ func (a *CBXApiService) CreateCbxBoostExecute(r ApiCreateCbxBoostRequest) (*Crea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxBoostRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxBoostRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1048,6 +1116,8 @@ func (a *CBXApiService) CreateCbxBoostExecute(r ApiCreateCbxBoostRequest) (*Crea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxBoostRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1310,8 +1380,13 @@ func (a *CBXApiService) CreateCbxBoostPauseExecute(r ApiCreateCbxBoostPauseReque
 type ApiCreateCbxCampaignRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxCampaignRequest *CreateCbxCampaignRequest
 }
 
+func (r ApiCreateCbxCampaignRequest) CreateCbxCampaignRequest(createCbxCampaignRequest CreateCbxCampaignRequest) ApiCreateCbxCampaignRequest {
+	r.createCbxCampaignRequest = &createCbxCampaignRequest
+	return r
+}
 
 func (r ApiCreateCbxCampaignRequest) Execute() (*CreateCbxCampaignResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxCampaignExecute(r)
@@ -1352,9 +1427,12 @@ func (a *CBXApiService) CreateCbxCampaignExecute(r ApiCreateCbxCampaignRequest) 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxCampaignRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxCampaignRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1370,6 +1448,8 @@ func (a *CBXApiService) CreateCbxCampaignExecute(r ApiCreateCbxCampaignRequest) 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxCampaignRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1631,8 +1711,13 @@ type ApiCreateCbxCampaignExecuteByCampaignIdRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
 	campaignId string
+	createCbxCampaignExecuteByCampaignIdRequest *CreateCbxCampaignExecuteByCampaignIdRequest
 }
 
+func (r ApiCreateCbxCampaignExecuteByCampaignIdRequest) CreateCbxCampaignExecuteByCampaignIdRequest(createCbxCampaignExecuteByCampaignIdRequest CreateCbxCampaignExecuteByCampaignIdRequest) ApiCreateCbxCampaignExecuteByCampaignIdRequest {
+	r.createCbxCampaignExecuteByCampaignIdRequest = &createCbxCampaignExecuteByCampaignIdRequest
+	return r
+}
 
 func (r ApiCreateCbxCampaignExecuteByCampaignIdRequest) Execute() (*CreateCbxCampaignExecuteByCampaignIdResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxCampaignExecuteByCampaignIdExecute(r)
@@ -1676,9 +1761,12 @@ func (a *CBXApiService) CreateCbxCampaignExecuteByCampaignIdExecute(r ApiCreateC
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxCampaignExecuteByCampaignIdRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxCampaignExecuteByCampaignIdRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1694,6 +1782,8 @@ func (a *CBXApiService) CreateCbxCampaignExecuteByCampaignIdExecute(r ApiCreateC
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxCampaignExecuteByCampaignIdRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1956,8 +2046,13 @@ func (a *CBXApiService) CreateCbxCampaignPreviewExecute(r ApiCreateCbxCampaignPr
 type ApiCreateCbxClaimRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxClaimRequest *CreateCbxClaimRequest
 }
 
+func (r ApiCreateCbxClaimRequest) CreateCbxClaimRequest(createCbxClaimRequest CreateCbxClaimRequest) ApiCreateCbxClaimRequest {
+	r.createCbxClaimRequest = &createCbxClaimRequest
+	return r
+}
 
 func (r ApiCreateCbxClaimRequest) Execute() (*CreateCbxClaimResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxClaimExecute(r)
@@ -1998,9 +2093,12 @@ func (a *CBXApiService) CreateCbxClaimExecute(r ApiCreateCbxClaimRequest) (*Crea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxClaimRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxClaimRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2016,6 +2114,8 @@ func (a *CBXApiService) CreateCbxClaimExecute(r ApiCreateCbxClaimRequest) (*Crea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxClaimRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2115,8 +2215,13 @@ func (a *CBXApiService) CreateCbxClaimExecute(r ApiCreateCbxClaimRequest) (*Crea
 type ApiCreateCbxClaimQuoteRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxClaimQuoteRequest *CreateCbxClaimQuoteRequest
 }
 
+func (r ApiCreateCbxClaimQuoteRequest) CreateCbxClaimQuoteRequest(createCbxClaimQuoteRequest CreateCbxClaimQuoteRequest) ApiCreateCbxClaimQuoteRequest {
+	r.createCbxClaimQuoteRequest = &createCbxClaimQuoteRequest
+	return r
+}
 
 func (r ApiCreateCbxClaimQuoteRequest) Execute() (*CreateCbxClaimQuoteResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxClaimQuoteExecute(r)
@@ -2157,9 +2262,12 @@ func (a *CBXApiService) CreateCbxClaimQuoteExecute(r ApiCreateCbxClaimQuoteReque
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxClaimQuoteRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxClaimQuoteRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2175,6 +2283,8 @@ func (a *CBXApiService) CreateCbxClaimQuoteExecute(r ApiCreateCbxClaimQuoteReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxClaimQuoteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2437,8 +2547,13 @@ func (a *CBXApiService) CreateCbxClaimSendExecute(r ApiCreateCbxClaimSendRequest
 type ApiCreateCbxCreditDrawRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxCreditDrawRequest *CreateCbxCreditDrawRequest
 }
 
+func (r ApiCreateCbxCreditDrawRequest) CreateCbxCreditDrawRequest(createCbxCreditDrawRequest CreateCbxCreditDrawRequest) ApiCreateCbxCreditDrawRequest {
+	r.createCbxCreditDrawRequest = &createCbxCreditDrawRequest
+	return r
+}
 
 func (r ApiCreateCbxCreditDrawRequest) Execute() (*CreateCbxCreditDrawResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxCreditDrawExecute(r)
@@ -2479,9 +2594,12 @@ func (a *CBXApiService) CreateCbxCreditDrawExecute(r ApiCreateCbxCreditDrawReque
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxCreditDrawRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxCreditDrawRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2497,6 +2615,8 @@ func (a *CBXApiService) CreateCbxCreditDrawExecute(r ApiCreateCbxCreditDrawReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxCreditDrawRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2596,8 +2716,13 @@ func (a *CBXApiService) CreateCbxCreditDrawExecute(r ApiCreateCbxCreditDrawReque
 type ApiCreateCbxCreditFreezeRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxCreditFreezeRequest *CreateCbxCreditFreezeRequest
 }
 
+func (r ApiCreateCbxCreditFreezeRequest) CreateCbxCreditFreezeRequest(createCbxCreditFreezeRequest CreateCbxCreditFreezeRequest) ApiCreateCbxCreditFreezeRequest {
+	r.createCbxCreditFreezeRequest = &createCbxCreditFreezeRequest
+	return r
+}
 
 func (r ApiCreateCbxCreditFreezeRequest) Execute() (*CreateCbxCreditFreezeResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxCreditFreezeExecute(r)
@@ -2638,9 +2763,12 @@ func (a *CBXApiService) CreateCbxCreditFreezeExecute(r ApiCreateCbxCreditFreezeR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxCreditFreezeRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxCreditFreezeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2656,6 +2784,8 @@ func (a *CBXApiService) CreateCbxCreditFreezeExecute(r ApiCreateCbxCreditFreezeR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxCreditFreezeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2914,8 +3044,13 @@ func (a *CBXApiService) CreateCbxCreditRefreshExecute(r ApiCreateCbxCreditRefres
 type ApiCreateCbxCreditRepayRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxCreditRepayRequest *CreateCbxCreditRepayRequest
 }
 
+func (r ApiCreateCbxCreditRepayRequest) CreateCbxCreditRepayRequest(createCbxCreditRepayRequest CreateCbxCreditRepayRequest) ApiCreateCbxCreditRepayRequest {
+	r.createCbxCreditRepayRequest = &createCbxCreditRepayRequest
+	return r
+}
 
 func (r ApiCreateCbxCreditRepayRequest) Execute() (*CreateCbxCreditRepayResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxCreditRepayExecute(r)
@@ -2956,9 +3091,12 @@ func (a *CBXApiService) CreateCbxCreditRepayExecute(r ApiCreateCbxCreditRepayReq
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxCreditRepayRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxCreditRepayRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2974,6 +3112,8 @@ func (a *CBXApiService) CreateCbxCreditRepayExecute(r ApiCreateCbxCreditRepayReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxCreditRepayRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3073,8 +3213,13 @@ func (a *CBXApiService) CreateCbxCreditRepayExecute(r ApiCreateCbxCreditRepayReq
 type ApiCreateCbxDisbursementRuleRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxDisbursementRuleRequest *CreateCbxDisbursementRuleRequest
 }
 
+func (r ApiCreateCbxDisbursementRuleRequest) CreateCbxDisbursementRuleRequest(createCbxDisbursementRuleRequest CreateCbxDisbursementRuleRequest) ApiCreateCbxDisbursementRuleRequest {
+	r.createCbxDisbursementRuleRequest = &createCbxDisbursementRuleRequest
+	return r
+}
 
 func (r ApiCreateCbxDisbursementRuleRequest) Execute() (*CreateCbxDisbursementRuleResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxDisbursementRuleExecute(r)
@@ -3115,9 +3260,12 @@ func (a *CBXApiService) CreateCbxDisbursementRuleExecute(r ApiCreateCbxDisbursem
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxDisbursementRuleRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxDisbursementRuleRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3133,6 +3281,8 @@ func (a *CBXApiService) CreateCbxDisbursementRuleExecute(r ApiCreateCbxDisbursem
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxDisbursementRuleRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3556,8 +3706,13 @@ func (a *CBXApiService) CreateCbxDisbursementRuleCheckExecute(r ApiCreateCbxDisb
 type ApiCreateCbxEarnTierRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxEarnTierRequest *CreateCbxEarnTierRequest
 }
 
+func (r ApiCreateCbxEarnTierRequest) CreateCbxEarnTierRequest(createCbxEarnTierRequest CreateCbxEarnTierRequest) ApiCreateCbxEarnTierRequest {
+	r.createCbxEarnTierRequest = &createCbxEarnTierRequest
+	return r
+}
 
 func (r ApiCreateCbxEarnTierRequest) Execute() (*CreateCbxEarnTierResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxEarnTierExecute(r)
@@ -3598,9 +3753,12 @@ func (a *CBXApiService) CreateCbxEarnTierExecute(r ApiCreateCbxEarnTierRequest) 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxEarnTierRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxEarnTierRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3616,6 +3774,8 @@ func (a *CBXApiService) CreateCbxEarnTierExecute(r ApiCreateCbxEarnTierRequest) 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxEarnTierRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3715,8 +3875,13 @@ func (a *CBXApiService) CreateCbxEarnTierExecute(r ApiCreateCbxEarnTierRequest) 
 type ApiCreateCbxRateQuoteRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxRateQuoteRequest *CreateCbxRateQuoteRequest
 }
 
+func (r ApiCreateCbxRateQuoteRequest) CreateCbxRateQuoteRequest(createCbxRateQuoteRequest CreateCbxRateQuoteRequest) ApiCreateCbxRateQuoteRequest {
+	r.createCbxRateQuoteRequest = &createCbxRateQuoteRequest
+	return r
+}
 
 func (r ApiCreateCbxRateQuoteRequest) Execute() (*CreateCbxRateQuoteResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxRateQuoteExecute(r)
@@ -3757,9 +3922,12 @@ func (a *CBXApiService) CreateCbxRateQuoteExecute(r ApiCreateCbxRateQuoteRequest
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxRateQuoteRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxRateQuoteRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3775,6 +3943,8 @@ func (a *CBXApiService) CreateCbxRateQuoteExecute(r ApiCreateCbxRateQuoteRequest
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxRateQuoteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3874,8 +4044,13 @@ func (a *CBXApiService) CreateCbxRateQuoteExecute(r ApiCreateCbxRateQuoteRequest
 type ApiCreateCbxRedemptionRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxRedemptionRequest *CreateCbxRedemptionRequest
 }
 
+func (r ApiCreateCbxRedemptionRequest) CreateCbxRedemptionRequest(createCbxRedemptionRequest CreateCbxRedemptionRequest) ApiCreateCbxRedemptionRequest {
+	r.createCbxRedemptionRequest = &createCbxRedemptionRequest
+	return r
+}
 
 func (r ApiCreateCbxRedemptionRequest) Execute() (*CreateCbxRedemptionResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxRedemptionExecute(r)
@@ -3916,9 +4091,12 @@ func (a *CBXApiService) CreateCbxRedemptionExecute(r ApiCreateCbxRedemptionReque
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxRedemptionRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxRedemptionRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3934,6 +4112,8 @@ func (a *CBXApiService) CreateCbxRedemptionExecute(r ApiCreateCbxRedemptionReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxRedemptionRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4033,8 +4213,13 @@ func (a *CBXApiService) CreateCbxRedemptionExecute(r ApiCreateCbxRedemptionReque
 type ApiCreateCbxRedemptionQuoteRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxRedemptionQuoteRequest *CreateCbxRedemptionQuoteRequest
 }
 
+func (r ApiCreateCbxRedemptionQuoteRequest) CreateCbxRedemptionQuoteRequest(createCbxRedemptionQuoteRequest CreateCbxRedemptionQuoteRequest) ApiCreateCbxRedemptionQuoteRequest {
+	r.createCbxRedemptionQuoteRequest = &createCbxRedemptionQuoteRequest
+	return r
+}
 
 func (r ApiCreateCbxRedemptionQuoteRequest) Execute() (*CreateCbxRedemptionQuoteResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxRedemptionQuoteExecute(r)
@@ -4075,9 +4260,12 @@ func (a *CBXApiService) CreateCbxRedemptionQuoteExecute(r ApiCreateCbxRedemption
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxRedemptionQuoteRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxRedemptionQuoteRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4093,6 +4281,8 @@ func (a *CBXApiService) CreateCbxRedemptionQuoteExecute(r ApiCreateCbxRedemption
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxRedemptionQuoteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4192,8 +4382,13 @@ func (a *CBXApiService) CreateCbxRedemptionQuoteExecute(r ApiCreateCbxRedemption
 type ApiCreateCbxReserveRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxReserveRequest *CreateCbxReserveRequest
 }
 
+func (r ApiCreateCbxReserveRequest) CreateCbxReserveRequest(createCbxReserveRequest CreateCbxReserveRequest) ApiCreateCbxReserveRequest {
+	r.createCbxReserveRequest = &createCbxReserveRequest
+	return r
+}
 
 func (r ApiCreateCbxReserveRequest) Execute() (*CreateCbxReserveResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxReserveExecute(r)
@@ -4232,9 +4427,12 @@ func (a *CBXApiService) CreateCbxReserveExecute(r ApiCreateCbxReserveRequest) (*
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxReserveRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxReserveRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4250,6 +4448,8 @@ func (a *CBXApiService) CreateCbxReserveExecute(r ApiCreateCbxReserveRequest) (*
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxReserveRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4349,8 +4549,13 @@ func (a *CBXApiService) CreateCbxReserveExecute(r ApiCreateCbxReserveRequest) (*
 type ApiCreateCbxRevenueSweepRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxRevenueSweepRequest *CreateCbxRevenueSweepRequest
 }
 
+func (r ApiCreateCbxRevenueSweepRequest) CreateCbxRevenueSweepRequest(createCbxRevenueSweepRequest CreateCbxRevenueSweepRequest) ApiCreateCbxRevenueSweepRequest {
+	r.createCbxRevenueSweepRequest = &createCbxRevenueSweepRequest
+	return r
+}
 
 func (r ApiCreateCbxRevenueSweepRequest) Execute() (*CreateCbxRevenueSweepResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxRevenueSweepExecute(r)
@@ -4393,7 +4598,7 @@ func (a *CBXApiService) CreateCbxRevenueSweepExecute(r ApiCreateCbxRevenueSweepR
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4409,6 +4614,8 @@ func (a *CBXApiService) CreateCbxRevenueSweepExecute(r ApiCreateCbxRevenueSweepR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxRevenueSweepRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4508,8 +4715,13 @@ func (a *CBXApiService) CreateCbxRevenueSweepExecute(r ApiCreateCbxRevenueSweepR
 type ApiCreateCbxSpendRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxSpendRequest *CreateCbxSpendRequest
 }
 
+func (r ApiCreateCbxSpendRequest) CreateCbxSpendRequest(createCbxSpendRequest CreateCbxSpendRequest) ApiCreateCbxSpendRequest {
+	r.createCbxSpendRequest = &createCbxSpendRequest
+	return r
+}
 
 func (r ApiCreateCbxSpendRequest) Execute() (*CreateCbxSpendResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxSpendExecute(r)
@@ -4550,9 +4762,12 @@ func (a *CBXApiService) CreateCbxSpendExecute(r ApiCreateCbxSpendRequest) (*Crea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxSpendRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxSpendRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4568,6 +4783,8 @@ func (a *CBXApiService) CreateCbxSpendExecute(r ApiCreateCbxSpendRequest) (*Crea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxSpendRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4668,8 +4885,13 @@ type ApiCreateCbxSpendReverseRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
 	externalId string
+	reasonRequest *ReasonRequest
 }
 
+func (r ApiCreateCbxSpendReverseRequest) ReasonRequest(reasonRequest ReasonRequest) ApiCreateCbxSpendReverseRequest {
+	r.reasonRequest = &reasonRequest
+	return r
+}
 
 func (r ApiCreateCbxSpendReverseRequest) Execute() (*CreateCbxSpendReverseResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxSpendReverseExecute(r)
@@ -4713,9 +4935,12 @@ func (a *CBXApiService) CreateCbxSpendReverseExecute(r ApiCreateCbxSpendReverseR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.reasonRequest == nil {
+		return localVarReturnValue, nil, reportError("reasonRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4731,6 +4956,8 @@ func (a *CBXApiService) CreateCbxSpendReverseExecute(r ApiCreateCbxSpendReverseR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.reasonRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4830,8 +5057,13 @@ func (a *CBXApiService) CreateCbxSpendReverseExecute(r ApiCreateCbxSpendReverseR
 type ApiCreateCbxStakeTierRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxStakeTierRequest *CreateCbxStakeTierRequest
 }
 
+func (r ApiCreateCbxStakeTierRequest) CreateCbxStakeTierRequest(createCbxStakeTierRequest CreateCbxStakeTierRequest) ApiCreateCbxStakeTierRequest {
+	r.createCbxStakeTierRequest = &createCbxStakeTierRequest
+	return r
+}
 
 func (r ApiCreateCbxStakeTierRequest) Execute() (*CreateCbxStakeTierResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxStakeTierExecute(r)
@@ -4872,9 +5104,12 @@ func (a *CBXApiService) CreateCbxStakeTierExecute(r ApiCreateCbxStakeTierRequest
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxStakeTierRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxStakeTierRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4890,6 +5125,8 @@ func (a *CBXApiService) CreateCbxStakeTierExecute(r ApiCreateCbxStakeTierRequest
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxStakeTierRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4989,8 +5226,13 @@ func (a *CBXApiService) CreateCbxStakeTierExecute(r ApiCreateCbxStakeTierRequest
 type ApiCreateCbxSubjectRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxSubjectRequest *CreateCbxSubjectRequest
 }
 
+func (r ApiCreateCbxSubjectRequest) CreateCbxSubjectRequest(createCbxSubjectRequest CreateCbxSubjectRequest) ApiCreateCbxSubjectRequest {
+	r.createCbxSubjectRequest = &createCbxSubjectRequest
+	return r
+}
 
 func (r ApiCreateCbxSubjectRequest) Execute() (*CreateCbxSubjectResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxSubjectExecute(r)
@@ -5031,9 +5273,12 @@ func (a *CBXApiService) CreateCbxSubjectExecute(r ApiCreateCbxSubjectRequest) (*
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxSubjectRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxSubjectRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5049,6 +5294,8 @@ func (a *CBXApiService) CreateCbxSubjectExecute(r ApiCreateCbxSubjectRequest) (*
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxSubjectRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5149,8 +5396,13 @@ type ApiCreateCbxSubjectGrantRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
 	subjectId string
+	createCbxSubjectGrantRequest *CreateCbxSubjectGrantRequest
 }
 
+func (r ApiCreateCbxSubjectGrantRequest) CreateCbxSubjectGrantRequest(createCbxSubjectGrantRequest CreateCbxSubjectGrantRequest) ApiCreateCbxSubjectGrantRequest {
+	r.createCbxSubjectGrantRequest = &createCbxSubjectGrantRequest
+	return r
+}
 
 func (r ApiCreateCbxSubjectGrantRequest) Execute() (*CreateCbxSubjectGrantResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxSubjectGrantExecute(r)
@@ -5194,9 +5446,12 @@ func (a *CBXApiService) CreateCbxSubjectGrantExecute(r ApiCreateCbxSubjectGrantR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxSubjectGrantRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxSubjectGrantRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5212,6 +5467,8 @@ func (a *CBXApiService) CreateCbxSubjectGrantExecute(r ApiCreateCbxSubjectGrantR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxSubjectGrantRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5312,8 +5569,13 @@ type ApiCreateCbxSubjectSpendPlanRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
 	subjectId string
+	createCbxSubjectSpendPlanRequest *CreateCbxSubjectSpendPlanRequest
 }
 
+func (r ApiCreateCbxSubjectSpendPlanRequest) CreateCbxSubjectSpendPlanRequest(createCbxSubjectSpendPlanRequest CreateCbxSubjectSpendPlanRequest) ApiCreateCbxSubjectSpendPlanRequest {
+	r.createCbxSubjectSpendPlanRequest = &createCbxSubjectSpendPlanRequest
+	return r
+}
 
 func (r ApiCreateCbxSubjectSpendPlanRequest) Execute() (*CreateCbxSubjectSpendPlanResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxSubjectSpendPlanExecute(r)
@@ -5357,9 +5619,12 @@ func (a *CBXApiService) CreateCbxSubjectSpendPlanExecute(r ApiCreateCbxSubjectSp
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxSubjectSpendPlanRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxSubjectSpendPlanRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5375,6 +5640,8 @@ func (a *CBXApiService) CreateCbxSubjectSpendPlanExecute(r ApiCreateCbxSubjectSp
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxSubjectSpendPlanRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5475,8 +5742,13 @@ type ApiCreateCbxSubjectStakeRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
 	subjectId string
+	createCbxSubjectStakeRequest *CreateCbxSubjectStakeRequest
 }
 
+func (r ApiCreateCbxSubjectStakeRequest) CreateCbxSubjectStakeRequest(createCbxSubjectStakeRequest CreateCbxSubjectStakeRequest) ApiCreateCbxSubjectStakeRequest {
+	r.createCbxSubjectStakeRequest = &createCbxSubjectStakeRequest
+	return r
+}
 
 func (r ApiCreateCbxSubjectStakeRequest) Execute() (*CreateCbxSubjectStakeResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxSubjectStakeExecute(r)
@@ -5520,9 +5792,12 @@ func (a *CBXApiService) CreateCbxSubjectStakeExecute(r ApiCreateCbxSubjectStakeR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxSubjectStakeRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxSubjectStakeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5538,6 +5813,8 @@ func (a *CBXApiService) CreateCbxSubjectStakeExecute(r ApiCreateCbxSubjectStakeR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxSubjectStakeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5800,8 +6077,13 @@ func (a *CBXApiService) CreateCbxSubjectStakeUnstakeExecute(r ApiCreateCbxSubjec
 type ApiCreateCbxWalletChallengeRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxWalletChallengeRequest *CreateCbxWalletChallengeRequest
 }
 
+func (r ApiCreateCbxWalletChallengeRequest) CreateCbxWalletChallengeRequest(createCbxWalletChallengeRequest CreateCbxWalletChallengeRequest) ApiCreateCbxWalletChallengeRequest {
+	r.createCbxWalletChallengeRequest = &createCbxWalletChallengeRequest
+	return r
+}
 
 func (r ApiCreateCbxWalletChallengeRequest) Execute() (*CreateCbxWalletChallengeResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxWalletChallengeExecute(r)
@@ -5842,9 +6124,12 @@ func (a *CBXApiService) CreateCbxWalletChallengeExecute(r ApiCreateCbxWalletChal
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxWalletChallengeRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxWalletChallengeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5860,6 +6145,8 @@ func (a *CBXApiService) CreateCbxWalletChallengeExecute(r ApiCreateCbxWalletChal
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxWalletChallengeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5959,8 +6246,13 @@ func (a *CBXApiService) CreateCbxWalletChallengeExecute(r ApiCreateCbxWalletChal
 type ApiCreateCbxWalletPaymentConfirmRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxWalletPaymentConfirmRequest *CreateCbxWalletPaymentConfirmRequest
 }
 
+func (r ApiCreateCbxWalletPaymentConfirmRequest) CreateCbxWalletPaymentConfirmRequest(createCbxWalletPaymentConfirmRequest CreateCbxWalletPaymentConfirmRequest) ApiCreateCbxWalletPaymentConfirmRequest {
+	r.createCbxWalletPaymentConfirmRequest = &createCbxWalletPaymentConfirmRequest
+	return r
+}
 
 func (r ApiCreateCbxWalletPaymentConfirmRequest) Execute() (*CreateCbxWalletPaymentConfirmResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxWalletPaymentConfirmExecute(r)
@@ -6001,9 +6293,12 @@ func (a *CBXApiService) CreateCbxWalletPaymentConfirmExecute(r ApiCreateCbxWalle
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxWalletPaymentConfirmRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxWalletPaymentConfirmRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -6019,6 +6314,8 @@ func (a *CBXApiService) CreateCbxWalletPaymentConfirmExecute(r ApiCreateCbxWalle
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxWalletPaymentConfirmRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -6118,8 +6415,13 @@ func (a *CBXApiService) CreateCbxWalletPaymentConfirmExecute(r ApiCreateCbxWalle
 type ApiCreateCbxWalletPaymentQuoteRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxWalletPaymentQuoteRequest *CreateCbxWalletPaymentQuoteRequest
 }
 
+func (r ApiCreateCbxWalletPaymentQuoteRequest) CreateCbxWalletPaymentQuoteRequest(createCbxWalletPaymentQuoteRequest CreateCbxWalletPaymentQuoteRequest) ApiCreateCbxWalletPaymentQuoteRequest {
+	r.createCbxWalletPaymentQuoteRequest = &createCbxWalletPaymentQuoteRequest
+	return r
+}
 
 func (r ApiCreateCbxWalletPaymentQuoteRequest) Execute() (*CreateCbxWalletPaymentQuoteResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxWalletPaymentQuoteExecute(r)
@@ -6160,9 +6462,12 @@ func (a *CBXApiService) CreateCbxWalletPaymentQuoteExecute(r ApiCreateCbxWalletP
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxWalletPaymentQuoteRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxWalletPaymentQuoteRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -6178,6 +6483,8 @@ func (a *CBXApiService) CreateCbxWalletPaymentQuoteExecute(r ApiCreateCbxWalletP
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxWalletPaymentQuoteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -6278,8 +6585,13 @@ type ApiCreateCbxWalletPaymentResolveRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
 	paymentId string
+	createCbxWalletPaymentResolveRequest *CreateCbxWalletPaymentResolveRequest
 }
 
+func (r ApiCreateCbxWalletPaymentResolveRequest) CreateCbxWalletPaymentResolveRequest(createCbxWalletPaymentResolveRequest CreateCbxWalletPaymentResolveRequest) ApiCreateCbxWalletPaymentResolveRequest {
+	r.createCbxWalletPaymentResolveRequest = &createCbxWalletPaymentResolveRequest
+	return r
+}
 
 func (r ApiCreateCbxWalletPaymentResolveRequest) Execute() (*CreateCbxWalletPaymentResolveResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxWalletPaymentResolveExecute(r)
@@ -6323,9 +6635,12 @@ func (a *CBXApiService) CreateCbxWalletPaymentResolveExecute(r ApiCreateCbxWalle
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxWalletPaymentResolveRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxWalletPaymentResolveRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -6341,6 +6656,8 @@ func (a *CBXApiService) CreateCbxWalletPaymentResolveExecute(r ApiCreateCbxWalle
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxWalletPaymentResolveRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -6440,8 +6757,13 @@ func (a *CBXApiService) CreateCbxWalletPaymentResolveExecute(r ApiCreateCbxWalle
 type ApiCreateCbxWalletVerifyRequest struct {
 	ctx context.Context
 	ApiService *CBXApiService
+	createCbxWalletVerifyRequest *CreateCbxWalletVerifyRequest
 }
 
+func (r ApiCreateCbxWalletVerifyRequest) CreateCbxWalletVerifyRequest(createCbxWalletVerifyRequest CreateCbxWalletVerifyRequest) ApiCreateCbxWalletVerifyRequest {
+	r.createCbxWalletVerifyRequest = &createCbxWalletVerifyRequest
+	return r
+}
 
 func (r ApiCreateCbxWalletVerifyRequest) Execute() (*CreateCbxWalletVerifyResponse, *http.Response, error) {
 	return r.ApiService.CreateCbxWalletVerifyExecute(r)
@@ -6482,9 +6804,12 @@ func (a *CBXApiService) CreateCbxWalletVerifyExecute(r ApiCreateCbxWalletVerifyR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCbxWalletVerifyRequest == nil {
+		return localVarReturnValue, nil, reportError("createCbxWalletVerifyRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -6500,6 +6825,8 @@ func (a *CBXApiService) CreateCbxWalletVerifyExecute(r ApiCreateCbxWalletVerifyR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCbxWalletVerifyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

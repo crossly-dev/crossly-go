@@ -30,8 +30,13 @@ type WholesaleApiService service
 type ApiCreateWholesaleBuyerInviteRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
+	createWholesaleBuyerInviteRequest *CreateWholesaleBuyerInviteRequest
 }
 
+func (r ApiCreateWholesaleBuyerInviteRequest) CreateWholesaleBuyerInviteRequest(createWholesaleBuyerInviteRequest CreateWholesaleBuyerInviteRequest) ApiCreateWholesaleBuyerInviteRequest {
+	r.createWholesaleBuyerInviteRequest = &createWholesaleBuyerInviteRequest
+	return r
+}
 
 func (r ApiCreateWholesaleBuyerInviteRequest) Execute() (*CreateWholesaleBuyerInviteResponse, *http.Response, error) {
 	return r.ApiService.CreateWholesaleBuyerInviteExecute(r)
@@ -72,7 +77,7 @@ func (a *WholesaleApiService) CreateWholesaleBuyerInviteExecute(r ApiCreateWhole
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +93,8 @@ func (a *WholesaleApiService) CreateWholesaleBuyerInviteExecute(r ApiCreateWhole
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWholesaleBuyerInviteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -187,8 +194,13 @@ func (a *WholesaleApiService) CreateWholesaleBuyerInviteExecute(r ApiCreateWhole
 type ApiCreateWholesaleBuyerRemoveRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
+	createWholesaleBuyerRemoveRequest *CreateWholesaleBuyerRemoveRequest
 }
 
+func (r ApiCreateWholesaleBuyerRemoveRequest) CreateWholesaleBuyerRemoveRequest(createWholesaleBuyerRemoveRequest CreateWholesaleBuyerRemoveRequest) ApiCreateWholesaleBuyerRemoveRequest {
+	r.createWholesaleBuyerRemoveRequest = &createWholesaleBuyerRemoveRequest
+	return r
+}
 
 func (r ApiCreateWholesaleBuyerRemoveRequest) Execute() (*CreateWholesaleBuyerRemoveResponse, *http.Response, error) {
 	return r.ApiService.CreateWholesaleBuyerRemoveExecute(r)
@@ -229,7 +241,7 @@ func (a *WholesaleApiService) CreateWholesaleBuyerRemoveExecute(r ApiCreateWhole
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -245,6 +257,8 @@ func (a *WholesaleApiService) CreateWholesaleBuyerRemoveExecute(r ApiCreateWhole
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWholesaleBuyerRemoveRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -344,8 +358,13 @@ func (a *WholesaleApiService) CreateWholesaleBuyerRemoveExecute(r ApiCreateWhole
 type ApiCreateWholesaleCatalogRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
+	createWholesaleCatalogRequest *CreateWholesaleCatalogRequest
 }
 
+func (r ApiCreateWholesaleCatalogRequest) CreateWholesaleCatalogRequest(createWholesaleCatalogRequest CreateWholesaleCatalogRequest) ApiCreateWholesaleCatalogRequest {
+	r.createWholesaleCatalogRequest = &createWholesaleCatalogRequest
+	return r
+}
 
 func (r ApiCreateWholesaleCatalogRequest) Execute() (*CreateWholesaleCatalogResponse, *http.Response, error) {
 	return r.ApiService.CreateWholesaleCatalogExecute(r)
@@ -380,6 +399,173 @@ func (a *WholesaleApiService) CreateWholesaleCatalogExecute(r ApiCreateWholesale
 	}
 
 	localVarPath := localBasePath + "/v1/wholesale/catalogs"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.createWholesaleCatalogRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiCreateWholesaleCatalogAccessResendRequest struct {
+	ctx context.Context
+	ApiService *WholesaleApiService
+	id string
+	grantId string
+}
+
+
+func (r ApiCreateWholesaleCatalogAccessResendRequest) Execute() (*CreateWholesaleCatalogAccessResendResponse, *http.Response, error) {
+	return r.ApiService.CreateWholesaleCatalogAccessResendExecute(r)
+}
+
+/*
+CreateWholesaleCatalogAccessResend Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @param grantId
+ @return ApiCreateWholesaleCatalogAccessResendRequest
+*/
+func (a *WholesaleApiService) CreateWholesaleCatalogAccessResend(ctx context.Context, id string, grantId string) ApiCreateWholesaleCatalogAccessResendRequest {
+	return ApiCreateWholesaleCatalogAccessResendRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+		grantId: grantId,
+	}
+}
+
+// Execute executes the request
+//  @return CreateWholesaleCatalogAccessResendResponse
+func (a *WholesaleApiService) CreateWholesaleCatalogAccessResendExecute(r ApiCreateWholesaleCatalogAccessResendRequest) (*CreateWholesaleCatalogAccessResendResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CreateWholesaleCatalogAccessResendResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WholesaleApiService.CreateWholesaleCatalogAccessResend")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/wholesale/catalogs/{id}/access/{grantId}/resend"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"grantId"+"}", url.PathEscape(parameterToString(r.grantId, "")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -502,8 +688,13 @@ type ApiCreateWholesaleCatalogItemRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	id string
+	createWholesaleCatalogItemRequest *CreateWholesaleCatalogItemRequest
 }
 
+func (r ApiCreateWholesaleCatalogItemRequest) CreateWholesaleCatalogItemRequest(createWholesaleCatalogItemRequest CreateWholesaleCatalogItemRequest) ApiCreateWholesaleCatalogItemRequest {
+	r.createWholesaleCatalogItemRequest = &createWholesaleCatalogItemRequest
+	return r
+}
 
 func (r ApiCreateWholesaleCatalogItemRequest) Execute() (*CreateWholesaleCatalogItemResponse, *http.Response, error) {
 	return r.ApiService.CreateWholesaleCatalogItemExecute(r)
@@ -547,7 +738,7 @@ func (a *WholesaleApiService) CreateWholesaleCatalogItemExecute(r ApiCreateWhole
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -563,6 +754,8 @@ func (a *WholesaleApiService) CreateWholesaleCatalogItemExecute(r ApiCreateWhole
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWholesaleCatalogItemRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -662,8 +855,13 @@ func (a *WholesaleApiService) CreateWholesaleCatalogItemExecute(r ApiCreateWhole
 type ApiCreateWholesaleDropRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
+	createWholesaleDropRequest *CreateWholesaleDropRequest
 }
 
+func (r ApiCreateWholesaleDropRequest) CreateWholesaleDropRequest(createWholesaleDropRequest CreateWholesaleDropRequest) ApiCreateWholesaleDropRequest {
+	r.createWholesaleDropRequest = &createWholesaleDropRequest
+	return r
+}
 
 func (r ApiCreateWholesaleDropRequest) Execute() (*CreateWholesaleDropResponse, *http.Response, error) {
 	return r.ApiService.CreateWholesaleDropExecute(r)
@@ -704,7 +902,7 @@ func (a *WholesaleApiService) CreateWholesaleDropExecute(r ApiCreateWholesaleDro
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -720,6 +918,8 @@ func (a *WholesaleApiService) CreateWholesaleDropExecute(r ApiCreateWholesaleDro
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWholesaleDropRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -981,8 +1181,13 @@ type ApiCreateWholesaleFreightRequestAnswerRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	id string
+	createWholesaleFreightRequestAnswerRequest *CreateWholesaleFreightRequestAnswerRequest
 }
 
+func (r ApiCreateWholesaleFreightRequestAnswerRequest) CreateWholesaleFreightRequestAnswerRequest(createWholesaleFreightRequestAnswerRequest CreateWholesaleFreightRequestAnswerRequest) ApiCreateWholesaleFreightRequestAnswerRequest {
+	r.createWholesaleFreightRequestAnswerRequest = &createWholesaleFreightRequestAnswerRequest
+	return r
+}
 
 func (r ApiCreateWholesaleFreightRequestAnswerRequest) Execute() (*CreateWholesaleFreightRequestAnswerResponse, *http.Response, error) {
 	return r.ApiService.CreateWholesaleFreightRequestAnswerExecute(r)
@@ -1026,7 +1231,7 @@ func (a *WholesaleApiService) CreateWholesaleFreightRequestAnswerExecute(r ApiCr
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1042,6 +1247,8 @@ func (a *WholesaleApiService) CreateWholesaleFreightRequestAnswerExecute(r ApiCr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWholesaleFreightRequestAnswerRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1141,8 +1348,13 @@ func (a *WholesaleApiService) CreateWholesaleFreightRequestAnswerExecute(r ApiCr
 type ApiCreateWholesaleGroupRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
+	createWholesaleGroupRequest *CreateWholesaleGroupRequest
 }
 
+func (r ApiCreateWholesaleGroupRequest) CreateWholesaleGroupRequest(createWholesaleGroupRequest CreateWholesaleGroupRequest) ApiCreateWholesaleGroupRequest {
+	r.createWholesaleGroupRequest = &createWholesaleGroupRequest
+	return r
+}
 
 func (r ApiCreateWholesaleGroupRequest) Execute() (*CreateWholesaleGroupResponse, *http.Response, error) {
 	return r.ApiService.CreateWholesaleGroupExecute(r)
@@ -1183,7 +1395,7 @@ func (a *WholesaleApiService) CreateWholesaleGroupExecute(r ApiCreateWholesaleGr
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1199,6 +1411,8 @@ func (a *WholesaleApiService) CreateWholesaleGroupExecute(r ApiCreateWholesaleGr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWholesaleGroupRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1299,8 +1513,13 @@ type ApiCreateWholesaleGroupMemberRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	id string
+	createWholesaleBuyerRemoveRequest *CreateWholesaleBuyerRemoveRequest
 }
 
+func (r ApiCreateWholesaleGroupMemberRequest) CreateWholesaleBuyerRemoveRequest(createWholesaleBuyerRemoveRequest CreateWholesaleBuyerRemoveRequest) ApiCreateWholesaleGroupMemberRequest {
+	r.createWholesaleBuyerRemoveRequest = &createWholesaleBuyerRemoveRequest
+	return r
+}
 
 func (r ApiCreateWholesaleGroupMemberRequest) Execute() (*CreateWholesaleGroupMemberResponse, *http.Response, error) {
 	return r.ApiService.CreateWholesaleGroupMemberExecute(r)
@@ -1344,7 +1563,7 @@ func (a *WholesaleApiService) CreateWholesaleGroupMemberExecute(r ApiCreateWhole
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1360,6 +1579,8 @@ func (a *WholesaleApiService) CreateWholesaleGroupMemberExecute(r ApiCreateWhole
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWholesaleBuyerRemoveRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1460,8 +1681,13 @@ type ApiCreateWholesaleInvoiceCreditNoteRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	id string
+	createWholesaleInvoiceCreditNoteRequest *CreateWholesaleInvoiceCreditNoteRequest
 }
 
+func (r ApiCreateWholesaleInvoiceCreditNoteRequest) CreateWholesaleInvoiceCreditNoteRequest(createWholesaleInvoiceCreditNoteRequest CreateWholesaleInvoiceCreditNoteRequest) ApiCreateWholesaleInvoiceCreditNoteRequest {
+	r.createWholesaleInvoiceCreditNoteRequest = &createWholesaleInvoiceCreditNoteRequest
+	return r
+}
 
 func (r ApiCreateWholesaleInvoiceCreditNoteRequest) Execute() (*CreateWholesaleInvoiceCreditNoteResponse, *http.Response, error) {
 	return r.ApiService.CreateWholesaleInvoiceCreditNoteExecute(r)
@@ -1505,7 +1731,7 @@ func (a *WholesaleApiService) CreateWholesaleInvoiceCreditNoteExecute(r ApiCreat
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1521,6 +1747,8 @@ func (a *WholesaleApiService) CreateWholesaleInvoiceCreditNoteExecute(r ApiCreat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWholesaleInvoiceCreditNoteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1782,8 +2010,13 @@ type ApiCreateWholesaleInvoiceMarkPaidRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	id string
+	createWholesaleInvoiceMarkPaidRequest *CreateWholesaleInvoiceMarkPaidRequest
 }
 
+func (r ApiCreateWholesaleInvoiceMarkPaidRequest) CreateWholesaleInvoiceMarkPaidRequest(createWholesaleInvoiceMarkPaidRequest CreateWholesaleInvoiceMarkPaidRequest) ApiCreateWholesaleInvoiceMarkPaidRequest {
+	r.createWholesaleInvoiceMarkPaidRequest = &createWholesaleInvoiceMarkPaidRequest
+	return r
+}
 
 func (r ApiCreateWholesaleInvoiceMarkPaidRequest) Execute() (*WholesaleInvoiceResponse, *http.Response, error) {
 	return r.ApiService.CreateWholesaleInvoiceMarkPaidExecute(r)
@@ -1827,7 +2060,7 @@ func (a *WholesaleApiService) CreateWholesaleInvoiceMarkPaidExecute(r ApiCreateW
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1843,6 +2076,8 @@ func (a *WholesaleApiService) CreateWholesaleInvoiceMarkPaidExecute(r ApiCreateW
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWholesaleInvoiceMarkPaidRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2265,8 +2500,13 @@ type ApiCreateWholesaleInvoiceWriteOffRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	id string
+	noteRequest *NoteRequest
 }
 
+func (r ApiCreateWholesaleInvoiceWriteOffRequest) NoteRequest(noteRequest NoteRequest) ApiCreateWholesaleInvoiceWriteOffRequest {
+	r.noteRequest = &noteRequest
+	return r
+}
 
 func (r ApiCreateWholesaleInvoiceWriteOffRequest) Execute() (*WholesaleInvoiceResponse, *http.Response, error) {
 	return r.ApiService.CreateWholesaleInvoiceWriteOffExecute(r)
@@ -2310,7 +2550,7 @@ func (a *WholesaleApiService) CreateWholesaleInvoiceWriteOffExecute(r ApiCreateW
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2326,6 +2566,8 @@ func (a *WholesaleApiService) CreateWholesaleInvoiceWriteOffExecute(r ApiCreateW
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.noteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2425,8 +2667,13 @@ func (a *WholesaleApiService) CreateWholesaleInvoiceWriteOffExecute(r ApiCreateW
 type ApiCreateWholesaleProfileShipsFromValidateRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
+	createWholesaleProfileShipsFromValidateRequest *CreateWholesaleProfileShipsFromValidateRequest
 }
 
+func (r ApiCreateWholesaleProfileShipsFromValidateRequest) CreateWholesaleProfileShipsFromValidateRequest(createWholesaleProfileShipsFromValidateRequest CreateWholesaleProfileShipsFromValidateRequest) ApiCreateWholesaleProfileShipsFromValidateRequest {
+	r.createWholesaleProfileShipsFromValidateRequest = &createWholesaleProfileShipsFromValidateRequest
+	return r
+}
 
 func (r ApiCreateWholesaleProfileShipsFromValidateRequest) Execute() (*CreateWholesaleProfileShipsFromValidateResponse, *http.Response, error) {
 	return r.ApiService.CreateWholesaleProfileShipsFromValidateExecute(r)
@@ -2467,7 +2714,7 @@ func (a *WholesaleApiService) CreateWholesaleProfileShipsFromValidateExecute(r A
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2483,6 +2730,8 @@ func (a *WholesaleApiService) CreateWholesaleProfileShipsFromValidateExecute(r A
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWholesaleProfileShipsFromValidateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2583,8 +2832,13 @@ type ApiCreateWholesaleQuoteAnswerRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	id string
+	createWholesaleQuoteAnswerRequest *CreateWholesaleQuoteAnswerRequest
 }
 
+func (r ApiCreateWholesaleQuoteAnswerRequest) CreateWholesaleQuoteAnswerRequest(createWholesaleQuoteAnswerRequest CreateWholesaleQuoteAnswerRequest) ApiCreateWholesaleQuoteAnswerRequest {
+	r.createWholesaleQuoteAnswerRequest = &createWholesaleQuoteAnswerRequest
+	return r
+}
 
 func (r ApiCreateWholesaleQuoteAnswerRequest) Execute() (*WholesaleQuoteResponse, *http.Response, error) {
 	return r.ApiService.CreateWholesaleQuoteAnswerExecute(r)
@@ -2628,7 +2882,7 @@ func (a *WholesaleApiService) CreateWholesaleQuoteAnswerExecute(r ApiCreateWhole
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2644,6 +2898,8 @@ func (a *WholesaleApiService) CreateWholesaleQuoteAnswerExecute(r ApiCreateWhole
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWholesaleQuoteAnswerRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2744,8 +3000,13 @@ type ApiCreateWholesaleQuoteDeclineRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	id string
+	reasonRequest2 *ReasonRequest2
 }
 
+func (r ApiCreateWholesaleQuoteDeclineRequest) ReasonRequest2(reasonRequest2 ReasonRequest2) ApiCreateWholesaleQuoteDeclineRequest {
+	r.reasonRequest2 = &reasonRequest2
+	return r
+}
 
 func (r ApiCreateWholesaleQuoteDeclineRequest) Execute() (*WholesaleQuoteResponse, *http.Response, error) {
 	return r.ApiService.CreateWholesaleQuoteDeclineExecute(r)
@@ -2789,7 +3050,7 @@ func (a *WholesaleApiService) CreateWholesaleQuoteDeclineExecute(r ApiCreateWhol
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2805,6 +3066,8 @@ func (a *WholesaleApiService) CreateWholesaleQuoteDeclineExecute(r ApiCreateWhol
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.reasonRequest2
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2905,8 +3168,13 @@ type ApiCreateWholesaleRequestDecideRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	id string
+	createWholesaleRequestDecideRequest *CreateWholesaleRequestDecideRequest
 }
 
+func (r ApiCreateWholesaleRequestDecideRequest) CreateWholesaleRequestDecideRequest(createWholesaleRequestDecideRequest CreateWholesaleRequestDecideRequest) ApiCreateWholesaleRequestDecideRequest {
+	r.createWholesaleRequestDecideRequest = &createWholesaleRequestDecideRequest
+	return r
+}
 
 func (r ApiCreateWholesaleRequestDecideRequest) Execute() (*CreateWholesaleRequestDecideResponse, *http.Response, error) {
 	return r.ApiService.CreateWholesaleRequestDecideExecute(r)
@@ -2950,7 +3218,7 @@ func (a *WholesaleApiService) CreateWholesaleRequestDecideExecute(r ApiCreateWho
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2966,6 +3234,8 @@ func (a *WholesaleApiService) CreateWholesaleRequestDecideExecute(r ApiCreateWho
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWholesaleRequestDecideRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3065,8 +3335,13 @@ func (a *WholesaleApiService) CreateWholesaleRequestDecideExecute(r ApiCreateWho
 type ApiCreateWholesaleTierBulkRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
+	createWholesaleTierBulkRequest *CreateWholesaleTierBulkRequest
 }
 
+func (r ApiCreateWholesaleTierBulkRequest) CreateWholesaleTierBulkRequest(createWholesaleTierBulkRequest CreateWholesaleTierBulkRequest) ApiCreateWholesaleTierBulkRequest {
+	r.createWholesaleTierBulkRequest = &createWholesaleTierBulkRequest
+	return r
+}
 
 func (r ApiCreateWholesaleTierBulkRequest) Execute() (*CreateWholesaleTierBulkResponse, *http.Response, error) {
 	return r.ApiService.CreateWholesaleTierBulkExecute(r)
@@ -3107,7 +3382,7 @@ func (a *WholesaleApiService) CreateWholesaleTierBulkExecute(r ApiCreateWholesal
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3123,6 +3398,8 @@ func (a *WholesaleApiService) CreateWholesaleTierBulkExecute(r ApiCreateWholesal
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWholesaleTierBulkRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3423,6 +3700,171 @@ func (a *WholesaleApiService) DeleteWholesaleCatalogExecute(r ApiDeleteWholesale
 
 	localVarPath := localBasePath + "/v1/wholesale/catalogs/{id}"
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDeleteWholesaleCatalogAccessRequest struct {
+	ctx context.Context
+	ApiService *WholesaleApiService
+	id string
+	grantId string
+}
+
+
+func (r ApiDeleteWholesaleCatalogAccessRequest) Execute() (*DeleteWholesaleCatalogAccessResponse, *http.Response, error) {
+	return r.ApiService.DeleteWholesaleCatalogAccessExecute(r)
+}
+
+/*
+DeleteWholesaleCatalogAccess Revoke one buyer's (or invited address's) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @param grantId
+ @return ApiDeleteWholesaleCatalogAccessRequest
+*/
+func (a *WholesaleApiService) DeleteWholesaleCatalogAccess(ctx context.Context, id string, grantId string) ApiDeleteWholesaleCatalogAccessRequest {
+	return ApiDeleteWholesaleCatalogAccessRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+		grantId: grantId,
+	}
+}
+
+// Execute executes the request
+//  @return DeleteWholesaleCatalogAccessResponse
+func (a *WholesaleApiService) DeleteWholesaleCatalogAccessExecute(r ApiDeleteWholesaleCatalogAccessRequest) (*DeleteWholesaleCatalogAccessResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *DeleteWholesaleCatalogAccessResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WholesaleApiService.DeleteWholesaleCatalogAccess")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/wholesale/catalogs/{id}/access/{grantId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"grantId"+"}", url.PathEscape(parameterToString(r.grantId, "")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -5472,8 +5914,23 @@ func (a *WholesaleApiService) GetWholesaleReserveExecute(r ApiGetWholesaleReserv
 type ApiGetWholesaleTermPreviewRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
+	catalogId *string
+	platformListingId *string
+	storefrontId *string
 }
 
+func (r ApiGetWholesaleTermPreviewRequest) CatalogId(catalogId string) ApiGetWholesaleTermPreviewRequest {
+	r.catalogId = &catalogId
+	return r
+}
+func (r ApiGetWholesaleTermPreviewRequest) PlatformListingId(platformListingId string) ApiGetWholesaleTermPreviewRequest {
+	r.platformListingId = &platformListingId
+	return r
+}
+func (r ApiGetWholesaleTermPreviewRequest) StorefrontId(storefrontId string) ApiGetWholesaleTermPreviewRequest {
+	r.storefrontId = &storefrontId
+	return r
+}
 
 func (r ApiGetWholesaleTermPreviewRequest) Execute() (*GetWholesaleTermPreviewResponse, *http.Response, error) {
 	return r.ApiService.GetWholesaleTermPreviewExecute(r)
@@ -5513,6 +5970,15 @@ func (a *WholesaleApiService) GetWholesaleTermPreviewExecute(r ApiGetWholesaleTe
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.catalogId != nil {
+		localVarQueryParams.Add("catalogId", parameterToString(*r.catalogId, ""))
+	}
+	if r.platformListingId != nil {
+		localVarQueryParams.Add("platformListingId", parameterToString(*r.platformListingId, ""))
+	}
+	if r.storefrontId != nil {
+		localVarQueryParams.Add("storefrontId", parameterToString(*r.storefrontId, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6104,8 +6570,13 @@ func (a *WholesaleApiService) ListWholesaleCatalogsExecute(r ApiListWholesaleCat
 type ApiListWholesaleDropsRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
+	status *string
 }
 
+func (r ApiListWholesaleDropsRequest) Status(status string) ApiListWholesaleDropsRequest {
+	r.status = &status
+	return r
+}
 
 func (r ApiListWholesaleDropsRequest) Execute() (*ListWholesaleDropsResponse, *http.Response, error) {
 	return r.ApiService.ListWholesaleDropsExecute(r)
@@ -6145,6 +6616,9 @@ func (a *WholesaleApiService) ListWholesaleDropsExecute(r ApiListWholesaleDropsR
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.status != nil {
+		localVarQueryParams.Add("status", parameterToString(*r.status, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6575,8 +7049,23 @@ func (a *WholesaleApiService) ListWholesaleGroupsExecute(r ApiListWholesaleGroup
 type ApiListWholesaleInvoicesRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
+	status *string
+	buyerUserId *string
+	limit *float32
 }
 
+func (r ApiListWholesaleInvoicesRequest) Status(status string) ApiListWholesaleInvoicesRequest {
+	r.status = &status
+	return r
+}
+func (r ApiListWholesaleInvoicesRequest) BuyerUserId(buyerUserId string) ApiListWholesaleInvoicesRequest {
+	r.buyerUserId = &buyerUserId
+	return r
+}
+func (r ApiListWholesaleInvoicesRequest) Limit(limit float32) ApiListWholesaleInvoicesRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListWholesaleInvoicesRequest) Execute() (*ListWholesaleInvoicesResponse, *http.Response, error) {
 	return r.ApiService.ListWholesaleInvoicesExecute(r)
@@ -6616,6 +7105,15 @@ func (a *WholesaleApiService) ListWholesaleInvoicesExecute(r ApiListWholesaleInv
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.status != nil {
+		localVarQueryParams.Add("status", parameterToString(*r.status, ""))
+	}
+	if r.buyerUserId != nil {
+		localVarQueryParams.Add("buyerUserId", parameterToString(*r.buyerUserId, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6889,8 +7387,13 @@ func (a *WholesaleApiService) ListWholesaleOrdersExecute(r ApiListWholesaleOrder
 type ApiListWholesaleQuotesRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
+	status *string
 }
 
+func (r ApiListWholesaleQuotesRequest) Status(status string) ApiListWholesaleQuotesRequest {
+	r.status = &status
+	return r
+}
 
 func (r ApiListWholesaleQuotesRequest) Execute() (*ListWholesaleQuotesResponse, *http.Response, error) {
 	return r.ApiService.ListWholesaleQuotesExecute(r)
@@ -6930,6 +7433,9 @@ func (a *WholesaleApiService) ListWholesaleQuotesExecute(r ApiListWholesaleQuote
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.status != nil {
+		localVarQueryParams.Add("status", parameterToString(*r.status, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -7361,8 +7867,13 @@ type ApiUpdateWholesaleBuyerTermRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	buyerUserId string
+	updateWholesaleBuyerTermRequest *UpdateWholesaleBuyerTermRequest
 }
 
+func (r ApiUpdateWholesaleBuyerTermRequest) UpdateWholesaleBuyerTermRequest(updateWholesaleBuyerTermRequest UpdateWholesaleBuyerTermRequest) ApiUpdateWholesaleBuyerTermRequest {
+	r.updateWholesaleBuyerTermRequest = &updateWholesaleBuyerTermRequest
+	return r
+}
 
 func (r ApiUpdateWholesaleBuyerTermRequest) Execute() (*UpdateWholesaleBuyerTermResponse, *http.Response, error) {
 	return r.ApiService.UpdateWholesaleBuyerTermExecute(r)
@@ -7406,7 +7917,7 @@ func (a *WholesaleApiService) UpdateWholesaleBuyerTermExecute(r ApiUpdateWholesa
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -7422,6 +7933,8 @@ func (a *WholesaleApiService) UpdateWholesaleBuyerTermExecute(r ApiUpdateWholesa
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWholesaleBuyerTermRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -7522,8 +8035,13 @@ type ApiUpdateWholesaleCatalogRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	id string
+	updateWholesaleCatalogRequest *UpdateWholesaleCatalogRequest
 }
 
+func (r ApiUpdateWholesaleCatalogRequest) UpdateWholesaleCatalogRequest(updateWholesaleCatalogRequest UpdateWholesaleCatalogRequest) ApiUpdateWholesaleCatalogRequest {
+	r.updateWholesaleCatalogRequest = &updateWholesaleCatalogRequest
+	return r
+}
 
 func (r ApiUpdateWholesaleCatalogRequest) Execute() (*CreateWholesaleCatalogResponse, *http.Response, error) {
 	return r.ApiService.UpdateWholesaleCatalogExecute(r)
@@ -7567,7 +8085,7 @@ func (a *WholesaleApiService) UpdateWholesaleCatalogExecute(r ApiUpdateWholesale
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -7583,6 +8101,8 @@ func (a *WholesaleApiService) UpdateWholesaleCatalogExecute(r ApiUpdateWholesale
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWholesaleCatalogRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -7683,8 +8203,13 @@ type ApiUpdateWholesaleCatalogItemRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	id string
+	updateWholesaleCatalogItemRequest *UpdateWholesaleCatalogItemRequest
 }
 
+func (r ApiUpdateWholesaleCatalogItemRequest) UpdateWholesaleCatalogItemRequest(updateWholesaleCatalogItemRequest UpdateWholesaleCatalogItemRequest) ApiUpdateWholesaleCatalogItemRequest {
+	r.updateWholesaleCatalogItemRequest = &updateWholesaleCatalogItemRequest
+	return r
+}
 
 func (r ApiUpdateWholesaleCatalogItemRequest) Execute() (*UpdateWholesaleCatalogItemResponse, *http.Response, error) {
 	return r.ApiService.UpdateWholesaleCatalogItemExecute(r)
@@ -7728,7 +8253,7 @@ func (a *WholesaleApiService) UpdateWholesaleCatalogItemExecute(r ApiUpdateWhole
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -7744,6 +8269,8 @@ func (a *WholesaleApiService) UpdateWholesaleCatalogItemExecute(r ApiUpdateWhole
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWholesaleCatalogItemRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -7845,8 +8372,13 @@ type ApiUpdateWholesaleCatalogItemByPlatformListingIdRequest struct {
 	ApiService *WholesaleApiService
 	id string
 	platformListingId string
+	updateWholesaleCatalogItemByPlatformListingIdRequest *UpdateWholesaleCatalogItemByPlatformListingIdRequest
 }
 
+func (r ApiUpdateWholesaleCatalogItemByPlatformListingIdRequest) UpdateWholesaleCatalogItemByPlatformListingIdRequest(updateWholesaleCatalogItemByPlatformListingIdRequest UpdateWholesaleCatalogItemByPlatformListingIdRequest) ApiUpdateWholesaleCatalogItemByPlatformListingIdRequest {
+	r.updateWholesaleCatalogItemByPlatformListingIdRequest = &updateWholesaleCatalogItemByPlatformListingIdRequest
+	return r
+}
 
 func (r ApiUpdateWholesaleCatalogItemByPlatformListingIdRequest) Execute() (*UpdateGroupBuyResponse, *http.Response, error) {
 	return r.ApiService.UpdateWholesaleCatalogItemByPlatformListingIdExecute(r)
@@ -7893,7 +8425,7 @@ func (a *WholesaleApiService) UpdateWholesaleCatalogItemByPlatformListingIdExecu
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -7909,6 +8441,8 @@ func (a *WholesaleApiService) UpdateWholesaleCatalogItemByPlatformListingIdExecu
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWholesaleCatalogItemByPlatformListingIdRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -8009,8 +8543,13 @@ type ApiUpdateWholesaleCatalogItemOrderRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	id string
+	updateLiveStreamLineupRequest *UpdateLiveStreamLineupRequest
 }
 
+func (r ApiUpdateWholesaleCatalogItemOrderRequest) UpdateLiveStreamLineupRequest(updateLiveStreamLineupRequest UpdateLiveStreamLineupRequest) ApiUpdateWholesaleCatalogItemOrderRequest {
+	r.updateLiveStreamLineupRequest = &updateLiveStreamLineupRequest
+	return r
+}
 
 func (r ApiUpdateWholesaleCatalogItemOrderRequest) Execute() (*ListWholesaleCatalogItemsResponse, *http.Response, error) {
 	return r.ApiService.UpdateWholesaleCatalogItemOrderExecute(r)
@@ -8054,7 +8593,7 @@ func (a *WholesaleApiService) UpdateWholesaleCatalogItemOrderExecute(r ApiUpdate
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -8070,6 +8609,8 @@ func (a *WholesaleApiService) UpdateWholesaleCatalogItemOrderExecute(r ApiUpdate
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateLiveStreamLineupRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -8170,8 +8711,13 @@ type ApiUpdateWholesaleDropRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	id string
+	updateWholesaleDropRequest *UpdateWholesaleDropRequest
 }
 
+func (r ApiUpdateWholesaleDropRequest) UpdateWholesaleDropRequest(updateWholesaleDropRequest UpdateWholesaleDropRequest) ApiUpdateWholesaleDropRequest {
+	r.updateWholesaleDropRequest = &updateWholesaleDropRequest
+	return r
+}
 
 func (r ApiUpdateWholesaleDropRequest) Execute() (*CreateWholesaleDropResponse, *http.Response, error) {
 	return r.ApiService.UpdateWholesaleDropExecute(r)
@@ -8215,7 +8761,7 @@ func (a *WholesaleApiService) UpdateWholesaleDropExecute(r ApiUpdateWholesaleDro
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -8231,6 +8777,8 @@ func (a *WholesaleApiService) UpdateWholesaleDropExecute(r ApiUpdateWholesaleDro
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWholesaleDropRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -8331,8 +8879,13 @@ type ApiUpdateWholesaleGroupRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	id string
+	updateWholesaleGroupRequest *UpdateWholesaleGroupRequest
 }
 
+func (r ApiUpdateWholesaleGroupRequest) UpdateWholesaleGroupRequest(updateWholesaleGroupRequest UpdateWholesaleGroupRequest) ApiUpdateWholesaleGroupRequest {
+	r.updateWholesaleGroupRequest = &updateWholesaleGroupRequest
+	return r
+}
 
 func (r ApiUpdateWholesaleGroupRequest) Execute() (*CreateWholesaleGroupResponse, *http.Response, error) {
 	return r.ApiService.UpdateWholesaleGroupExecute(r)
@@ -8376,7 +8929,7 @@ func (a *WholesaleApiService) UpdateWholesaleGroupExecute(r ApiUpdateWholesaleGr
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -8392,6 +8945,8 @@ func (a *WholesaleApiService) UpdateWholesaleGroupExecute(r ApiUpdateWholesaleGr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWholesaleGroupRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -8492,8 +9047,13 @@ type ApiUpdateWholesaleListingTierRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	platformListingId string
+	updateWholesaleListingTierRequest *UpdateWholesaleListingTierRequest
 }
 
+func (r ApiUpdateWholesaleListingTierRequest) UpdateWholesaleListingTierRequest(updateWholesaleListingTierRequest UpdateWholesaleListingTierRequest) ApiUpdateWholesaleListingTierRequest {
+	r.updateWholesaleListingTierRequest = &updateWholesaleListingTierRequest
+	return r
+}
 
 func (r ApiUpdateWholesaleListingTierRequest) Execute() (*UpdateWholesaleListingTierResponse, *http.Response, error) {
 	return r.ApiService.UpdateWholesaleListingTierExecute(r)
@@ -8537,7 +9097,7 @@ func (a *WholesaleApiService) UpdateWholesaleListingTierExecute(r ApiUpdateWhole
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -8553,6 +9113,8 @@ func (a *WholesaleApiService) UpdateWholesaleListingTierExecute(r ApiUpdateWhole
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWholesaleListingTierRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -8652,8 +9214,13 @@ func (a *WholesaleApiService) UpdateWholesaleListingTierExecute(r ApiUpdateWhole
 type ApiUpdateWholesaleProfileRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
+	updateWholesaleProfileRequest *UpdateWholesaleProfileRequest
 }
 
+func (r ApiUpdateWholesaleProfileRequest) UpdateWholesaleProfileRequest(updateWholesaleProfileRequest UpdateWholesaleProfileRequest) ApiUpdateWholesaleProfileRequest {
+	r.updateWholesaleProfileRequest = &updateWholesaleProfileRequest
+	return r
+}
 
 func (r ApiUpdateWholesaleProfileRequest) Execute() (*UpdateWholesaleProfileResponse, *http.Response, error) {
 	return r.ApiService.UpdateWholesaleProfileExecute(r)
@@ -8694,7 +9261,7 @@ func (a *WholesaleApiService) UpdateWholesaleProfileExecute(r ApiUpdateWholesale
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -8710,6 +9277,8 @@ func (a *WholesaleApiService) UpdateWholesaleProfileExecute(r ApiUpdateWholesale
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWholesaleProfileRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -8810,8 +9379,13 @@ type ApiUpdateWholesaleReserveRequest struct {
 	ctx context.Context
 	ApiService *WholesaleApiService
 	inventoryItemId string
+	updateWholesaleReserveRequest *UpdateWholesaleReserveRequest
 }
 
+func (r ApiUpdateWholesaleReserveRequest) UpdateWholesaleReserveRequest(updateWholesaleReserveRequest UpdateWholesaleReserveRequest) ApiUpdateWholesaleReserveRequest {
+	r.updateWholesaleReserveRequest = &updateWholesaleReserveRequest
+	return r
+}
 
 func (r ApiUpdateWholesaleReserveRequest) Execute() (*GetWholesaleReserveResponse, *http.Response, error) {
 	return r.ApiService.UpdateWholesaleReserveExecute(r)
@@ -8855,7 +9429,7 @@ func (a *WholesaleApiService) UpdateWholesaleReserveExecute(r ApiUpdateWholesale
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -8871,6 +9445,8 @@ func (a *WholesaleApiService) UpdateWholesaleReserveExecute(r ApiUpdateWholesale
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWholesaleReserveRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

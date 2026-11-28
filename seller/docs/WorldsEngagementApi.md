@@ -25,7 +25,7 @@ Method | HTTP request | Description
 
 ## CreateWorldExperienceExperienceEvent
 
-> WorldExperienceExperienceEventResponse CreateWorldExperienceExperienceEvent(ctx, experienceId).Execute()
+> WorldExperienceExperienceEventResponse CreateWorldExperienceExperienceEvent(ctx, experienceId).CreateWorldExperienceExperienceEventRequest(createWorldExperienceExperienceEventRequest).Execute()
 
 Schedule an Experience Event shown on the game's card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event's schedule.
 
@@ -43,10 +43,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceExperienceEventRequest := *openapiclient.NewCreateWorldExperienceExperienceEventRequest("Title_example") // CreateWorldExperienceExperienceEventRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsEngagementApi.CreateWorldExperienceExperienceEvent(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsEngagementApi.CreateWorldExperienceExperienceEvent(context.Background(), experienceId).CreateWorldExperienceExperienceEventRequest(createWorldExperienceExperienceEventRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsEngagementApi.CreateWorldExperienceExperienceEvent``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -72,6 +73,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceExper
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceExperienceEventRequest** | **CreateWorldExperienceExperienceEventRequest** |  | 
 
 ### Return type
 
@@ -83,7 +85,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -162,7 +164,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperienceExperienceEventRsvp
 
-> WorldExperienceExperienceEventResponse CreateWorldExperienceExperienceEventRsvp(ctx, experienceId, eventId).Execute()
+> WorldExperienceExperienceEventResponse CreateWorldExperienceExperienceEventRsvp(ctx, experienceId, eventId).CreateWorldExperienceExperienceEventRsvpRequest(createWorldExperienceExperienceEventRsvpRequest).Execute()
 
 RSVP (going: true) or take it back. remind: true also turns the experience's notifications on, so the 15-minute reminder can reach you.
 
@@ -181,10 +183,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     eventId := "eventId_example" // string | 
+    createWorldExperienceExperienceEventRsvpRequest := *openapiclient.NewCreateWorldExperienceExperienceEventRsvpRequest(false) // CreateWorldExperienceExperienceEventRsvpRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsEngagementApi.CreateWorldExperienceExperienceEventRsvp(context.Background(), experienceId, eventId).Execute()
+    resp, r, err := apiClient.WorldsEngagementApi.CreateWorldExperienceExperienceEventRsvp(context.Background(), experienceId, eventId).CreateWorldExperienceExperienceEventRsvpRequest(createWorldExperienceExperienceEventRsvpRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsEngagementApi.CreateWorldExperienceExperienceEventRsvp``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -212,6 +215,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldExperienceExperienceEventRsvpRequest** | **CreateWorldExperienceExperienceEventRsvpRequest** |  | 
 
 ### Return type
 
@@ -223,7 +227,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -232,7 +236,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperienceNotification
 
-> CreateWorldExperienceNotificationResponse CreateWorldExperienceNotification(ctx, experienceId).Execute()
+> CreateWorldExperienceNotificationResponse CreateWorldExperienceNotification(ctx, experienceId).CreateWorldExperienceNotificationRequest(createWorldExperienceNotificationRequest).Execute()
 
 Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason.
 
@@ -250,10 +254,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceNotificationRequest := *openapiclient.NewCreateWorldExperienceNotificationRequest("TemplateKey_example") // CreateWorldExperienceNotificationRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsEngagementApi.CreateWorldExperienceNotification(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsEngagementApi.CreateWorldExperienceNotification(context.Background(), experienceId).CreateWorldExperienceNotificationRequest(createWorldExperienceNotificationRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsEngagementApi.CreateWorldExperienceNotification``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -279,6 +284,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceNotif
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceNotificationRequest** | **CreateWorldExperienceNotificationRequest** |  | 
 
 ### Return type
 
@@ -290,7 +296,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -436,7 +442,7 @@ Name | Type | Description  | Notes
 
 ## GetWorldExperienceNotificationReport
 
-> GetWorldExperienceNotificationReportResponse GetWorldExperienceNotificationReport(ctx, experienceId).Execute()
+> GetWorldExperienceNotificationReportResponse GetWorldExperienceNotificationReport(ctx, experienceId).Days(days).Execute()
 
 Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on.
 
@@ -454,10 +460,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    days := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsEngagementApi.GetWorldExperienceNotificationReport(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsEngagementApi.GetWorldExperienceNotificationReport(context.Background(), experienceId).Days(days).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsEngagementApi.GetWorldExperienceNotificationReport``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -483,6 +490,7 @@ Other parameters are passed through a pointer to a apiGetWorldExperienceNotifica
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **days** | **float32** |  | 
 
 ### Return type
 
@@ -503,7 +511,7 @@ Name | Type | Description  | Notes
 
 ## ListWorldExperienceEventUpcoming
 
-> ListWorldExperienceEventUpcomingResponse ListWorldExperienceEventUpcoming(ctx).Execute()
+> ListWorldExperienceEventUpcomingResponse ListWorldExperienceEventUpcoming(ctx).Limit(limit).Execute()
 
 Events across public experiences in the next 7 days (and live now), soonest first — the Carnival Plaza's \"Coming up\" board.
 
@@ -520,10 +528,11 @@ import (
 )
 
 func main() {
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsEngagementApi.ListWorldExperienceEventUpcoming(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsEngagementApi.ListWorldExperienceEventUpcoming(context.Background()).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsEngagementApi.ListWorldExperienceEventUpcoming``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -535,12 +544,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWorldExperienceEventUpcomingRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -878,7 +891,7 @@ Other parameters are passed through a pointer to a apiListWorldMeNotificationOpt
 
 ## UpdateWorldExperienceExperienceEvent
 
-> WorldExperienceExperienceEventResponse UpdateWorldExperienceExperienceEvent(ctx, experienceId, eventId).Execute()
+> WorldExperienceExperienceEventResponse UpdateWorldExperienceExperienceEvent(ctx, experienceId, eventId).UpdateWorldExperienceExperienceEventRequest(updateWorldExperienceExperienceEventRequest).Execute()
 
 Change an event. A started event keeps its start; a new start time earns RSVPs a new reminder.
 
@@ -897,10 +910,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     eventId := "eventId_example" // string | 
+    updateWorldExperienceExperienceEventRequest := *openapiclient.NewUpdateWorldExperienceExperienceEventRequest() // UpdateWorldExperienceExperienceEventRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsEngagementApi.UpdateWorldExperienceExperienceEvent(context.Background(), experienceId, eventId).Execute()
+    resp, r, err := apiClient.WorldsEngagementApi.UpdateWorldExperienceExperienceEvent(context.Background(), experienceId, eventId).UpdateWorldExperienceExperienceEventRequest(updateWorldExperienceExperienceEventRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsEngagementApi.UpdateWorldExperienceExperienceEvent``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -928,6 +942,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateWorldExperienceExperienceEventRequest** | **UpdateWorldExperienceExperienceEventRequest** |  | 
 
 ### Return type
 
@@ -939,7 +954,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -948,7 +963,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceNotificationOptIn
 
-> GetWorldExperienceNotificationOptInResponse UpdateWorldExperienceNotificationOptIn(ctx, experienceId).Execute()
+> GetWorldExperienceNotificationOptInResponse UpdateWorldExperienceNotificationOptIn(ctx, experienceId).UpdateWorldExperienceNotificationOptInRequest(updateWorldExperienceNotificationOptInRequest).Execute()
 
 Turn this experience's notifications on or off for you. timeZone (IANA) keeps them out of your night.
 
@@ -966,10 +981,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    updateWorldExperienceNotificationOptInRequest := *openapiclient.NewUpdateWorldExperienceNotificationOptInRequest(false) // UpdateWorldExperienceNotificationOptInRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsEngagementApi.UpdateWorldExperienceNotificationOptIn(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsEngagementApi.UpdateWorldExperienceNotificationOptIn(context.Background(), experienceId).UpdateWorldExperienceNotificationOptInRequest(updateWorldExperienceNotificationOptInRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsEngagementApi.UpdateWorldExperienceNotificationOptIn``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -995,6 +1011,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldExperienceNotif
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldExperienceNotificationOptInRequest** | **UpdateWorldExperienceNotificationOptInRequest** |  | 
 
 ### Return type
 
@@ -1006,7 +1023,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1015,7 +1032,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceNotificationTemplate
 
-> UpdateWorldExperienceNotificationTemplateResponse UpdateWorldExperienceNotificationTemplate(ctx, experienceId, key).Execute()
+> UpdateWorldExperienceNotificationTemplateResponse UpdateWorldExperienceNotificationTemplate(ctx, experienceId, key).CreateGroupBuyMessageRequest(createGroupBuyMessageRequest).Execute()
 
 Create or reword a template. Clean words with no link are approved at once; anything the text filter flags, or any link, waits for Crossly review (24 h). Rewording re-reviews.
 
@@ -1034,10 +1051,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     key := "key_example" // string | 
+    createGroupBuyMessageRequest := *openapiclient.NewCreateGroupBuyMessageRequest("Title_example", "Body_example") // CreateGroupBuyMessageRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsEngagementApi.UpdateWorldExperienceNotificationTemplate(context.Background(), experienceId, key).Execute()
+    resp, r, err := apiClient.WorldsEngagementApi.UpdateWorldExperienceNotificationTemplate(context.Background(), experienceId, key).CreateGroupBuyMessageRequest(createGroupBuyMessageRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsEngagementApi.UpdateWorldExperienceNotificationTemplate``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1065,6 +1083,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createGroupBuyMessageRequest** | **CreateGroupBuyMessageRequest** |  | 
 
 ### Return type
 
@@ -1076,7 +1095,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

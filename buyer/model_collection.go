@@ -1885,6 +1885,97 @@ func (v *NullableGetBuyerCollectionSetResponseDataPieces) UnmarshalJSON(src []by
 	return json.Unmarshal(src, &v.value)
 }
 
+// UpdateBuyerCollectionSetLeaderboardRequest struct for UpdateBuyerCollectionSetLeaderboardRequest
+type UpdateBuyerCollectionSetLeaderboardRequest struct {
+	OptIn bool `json:"optIn"`
+}
+
+// NewUpdateBuyerCollectionSetLeaderboardRequest instantiates a new UpdateBuyerCollectionSetLeaderboardRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateBuyerCollectionSetLeaderboardRequest(optIn bool) *UpdateBuyerCollectionSetLeaderboardRequest {
+	this := UpdateBuyerCollectionSetLeaderboardRequest{}
+	this.OptIn = optIn
+	return &this
+}
+
+// NewUpdateBuyerCollectionSetLeaderboardRequestWithDefaults instantiates a new UpdateBuyerCollectionSetLeaderboardRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateBuyerCollectionSetLeaderboardRequestWithDefaults() *UpdateBuyerCollectionSetLeaderboardRequest {
+	this := UpdateBuyerCollectionSetLeaderboardRequest{}
+	return &this
+}
+
+// GetOptIn returns the OptIn field value
+func (o *UpdateBuyerCollectionSetLeaderboardRequest) GetOptIn() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.OptIn
+}
+
+// GetOptInOk returns a tuple with the OptIn field value
+// and a boolean to check if the value has been set.
+func (o *UpdateBuyerCollectionSetLeaderboardRequest) GetOptInOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OptIn, true
+}
+
+// SetOptIn sets field value
+func (o *UpdateBuyerCollectionSetLeaderboardRequest) SetOptIn(v bool) {
+	o.OptIn = v
+}
+
+func (o UpdateBuyerCollectionSetLeaderboardRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["optIn"] = o.OptIn
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateBuyerCollectionSetLeaderboardRequest struct {
+	value *UpdateBuyerCollectionSetLeaderboardRequest
+	isSet bool
+}
+
+func (v NullableUpdateBuyerCollectionSetLeaderboardRequest) Get() *UpdateBuyerCollectionSetLeaderboardRequest {
+	return v.value
+}
+
+func (v *NullableUpdateBuyerCollectionSetLeaderboardRequest) Set(val *UpdateBuyerCollectionSetLeaderboardRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateBuyerCollectionSetLeaderboardRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateBuyerCollectionSetLeaderboardRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateBuyerCollectionSetLeaderboardRequest(val *UpdateBuyerCollectionSetLeaderboardRequest) *NullableUpdateBuyerCollectionSetLeaderboardRequest {
+	return &NullableUpdateBuyerCollectionSetLeaderboardRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateBuyerCollectionSetLeaderboardRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateBuyerCollectionSetLeaderboardRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // UpdateBuyerCollectionSetLeaderboardResponse struct for UpdateBuyerCollectionSetLeaderboardResponse
 type UpdateBuyerCollectionSetLeaderboardResponse struct {
 	Data UpdateBuyerCollectionSetLeaderboardResponseData `json:"data"`

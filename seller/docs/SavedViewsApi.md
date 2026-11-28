@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## CreateSavedView
 
-> ListSavedViewsItem CreateSavedView(ctx).Execute()
+> ListSavedViewsItem CreateSavedView(ctx).CreateSavedViewRequest(createSavedViewRequest).Execute()
 
 Create a saved view preset.
 
@@ -30,10 +30,11 @@ import (
 )
 
 func main() {
+    createSavedViewRequest := *openapiclient.NewCreateSavedViewRequest("Resource_example", "Name_example") // CreateSavedViewRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.SavedViewsApi.CreateSavedView(context.Background()).Execute()
+    resp, r, err := apiClient.SavedViewsApi.CreateSavedView(context.Background()).CreateSavedViewRequest(createSavedViewRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `SavedViewsApi.CreateSavedView``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -45,12 +46,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateSavedViewRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSavedViewRequest** | **CreateSavedViewRequest** |  | 
 
 ### Return type
 
@@ -62,7 +67,7 @@ Other parameters are passed through a pointer to a apiCreateSavedViewRequest str
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -201,7 +206,7 @@ Name | Type | Description  | Notes
 
 ## UpdateSavedView
 
-> ListSavedViewsItem UpdateSavedView(ctx, id).Execute()
+> ListSavedViewsItem UpdateSavedView(ctx, id).UpdateSavedViewRequest(updateSavedViewRequest).Execute()
 
 Update a saved view preset.
 
@@ -219,10 +224,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateSavedViewRequest := *openapiclient.NewUpdateSavedViewRequest() // UpdateSavedViewRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.SavedViewsApi.UpdateSavedView(context.Background(), id).Execute()
+    resp, r, err := apiClient.SavedViewsApi.UpdateSavedView(context.Background(), id).UpdateSavedViewRequest(updateSavedViewRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `SavedViewsApi.UpdateSavedView``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -248,6 +254,7 @@ Other parameters are passed through a pointer to a apiUpdateSavedViewRequest str
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateSavedViewRequest** | **UpdateSavedViewRequest** |  | 
 
 ### Return type
 
@@ -259,7 +266,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

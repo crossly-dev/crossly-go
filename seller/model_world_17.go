@@ -16,8827 +16,108 @@ import (
 	"time"
 )
 
-// ListWorldExperiencePlacePublishesItem struct for ListWorldExperiencePlacePublishesItem
-type ListWorldExperiencePlacePublishesItem struct {
+// ListWorldConventionsItem struct for ListWorldConventionsItem
+type ListWorldConventionsItem struct {
 	Id string `json:"id"`
-	ExperienceId string `json:"experienceId"`
-	PlaceId string `json:"placeId"`
-	VersionId string `json:"versionId"`
-	VersionNumber NullableFloat32 `json:"versionNumber,omitempty"`
-	State string `json:"state"`
-	Details ListWorldExperiencePlacePublishesItemDetails `json:"details"`
-	RatingAnswers NullableListWorldExperiencePlacePublishesItemRatingAnswers `json:"ratingAnswers,omitempty"`
-	Rating NullableString `json:"rating,omitempty"`
-	RatingReasons []string `json:"ratingReasons"`
-	// Content descriptors (IARC style) the rating shows with on every surface.
-	RatingDescriptors []string `json:"ratingDescriptors"`
-	// Interactive elements (users interact, purchases, random items).
-	RatingNotices []string `json:"ratingNotices"`
-	// Answers that can never be published (sexual content, nudity, gore, real-money gambling).
-	RatingRefused []string `json:"ratingRefused"`
-	Access NullableString `json:"access,omitempty"`
-	MoneyAcknowledged bool `json:"moneyAcknowledged"`
-	Sells bool `json:"sells"`
-	Checks ListWorldExperiencePlacePublishesItemChecks `json:"checks"`
-	Lane NullableString `json:"lane,omitempty"`
-	SlaHours NullableFloat32 `json:"slaHours,omitempty"`
-	DueAt NullableString `json:"dueAt,omitempty"`
-	ReviewNote NullableString `json:"reviewNote,omitempty"`
-	SubmittedAt NullableString `json:"submittedAt,omitempty"`
-	DecidedAt NullableString `json:"decidedAt,omitempty"`
-	RolloutPercent float32 `json:"rolloutPercent"`
-	RolloutStartedAt NullableString `json:"rolloutStartedAt,omitempty"`
-	HaltedReason NullableString `json:"haltedReason,omitempty"`
-	LiveAt NullableString `json:"liveAt,omitempty"`
-	CreatedAt string `json:"createdAt"`
-	UpdatedAt string `json:"updatedAt"`
-}
-
-// NewListWorldExperiencePlacePublishesItem instantiates a new ListWorldExperiencePlacePublishesItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperiencePlacePublishesItem(id string, experienceId string, placeId string, versionId string, state string, details ListWorldExperiencePlacePublishesItemDetails, ratingReasons []string, ratingDescriptors []string, ratingNotices []string, ratingRefused []string, moneyAcknowledged bool, sells bool, checks ListWorldExperiencePlacePublishesItemChecks, rolloutPercent float32, createdAt string, updatedAt string) *ListWorldExperiencePlacePublishesItem {
-	this := ListWorldExperiencePlacePublishesItem{}
-	this.Id = id
-	this.ExperienceId = experienceId
-	this.PlaceId = placeId
-	this.VersionId = versionId
-	this.State = state
-	this.Details = details
-	this.RatingReasons = ratingReasons
-	this.RatingDescriptors = ratingDescriptors
-	this.RatingNotices = ratingNotices
-	this.RatingRefused = ratingRefused
-	this.MoneyAcknowledged = moneyAcknowledged
-	this.Sells = sells
-	this.Checks = checks
-	this.RolloutPercent = rolloutPercent
-	this.CreatedAt = createdAt
-	this.UpdatedAt = updatedAt
-	return &this
-}
-
-// NewListWorldExperiencePlacePublishesItemWithDefaults instantiates a new ListWorldExperiencePlacePublishesItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperiencePlacePublishesItemWithDefaults() *ListWorldExperiencePlacePublishesItem {
-	this := ListWorldExperiencePlacePublishesItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListWorldExperiencePlacePublishesItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListWorldExperiencePlacePublishesItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetExperienceId returns the ExperienceId field value
-func (o *ListWorldExperiencePlacePublishesItem) GetExperienceId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ExperienceId
-}
-
-// GetExperienceIdOk returns a tuple with the ExperienceId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItem) GetExperienceIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ExperienceId, true
-}
-
-// SetExperienceId sets field value
-func (o *ListWorldExperiencePlacePublishesItem) SetExperienceId(v string) {
-	o.ExperienceId = v
-}
-
-// GetPlaceId returns the PlaceId field value
-func (o *ListWorldExperiencePlacePublishesItem) GetPlaceId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.PlaceId
-}
-
-// GetPlaceIdOk returns a tuple with the PlaceId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItem) GetPlaceIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PlaceId, true
-}
-
-// SetPlaceId sets field value
-func (o *ListWorldExperiencePlacePublishesItem) SetPlaceId(v string) {
-	o.PlaceId = v
-}
-
-// GetVersionId returns the VersionId field value
-func (o *ListWorldExperiencePlacePublishesItem) GetVersionId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.VersionId
-}
-
-// GetVersionIdOk returns a tuple with the VersionId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItem) GetVersionIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.VersionId, true
-}
-
-// SetVersionId sets field value
-func (o *ListWorldExperiencePlacePublishesItem) SetVersionId(v string) {
-	o.VersionId = v
-}
-
-// GetVersionNumber returns the VersionNumber field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacePublishesItem) GetVersionNumber() float32 {
-	if o == nil || o.VersionNumber.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.VersionNumber.Get()
-}
-
-// GetVersionNumberOk returns a tuple with the VersionNumber field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacePublishesItem) GetVersionNumberOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.VersionNumber.Get(), o.VersionNumber.IsSet()
-}
-
-// HasVersionNumber returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesItem) HasVersionNumber() bool {
-	if o != nil && o.VersionNumber.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetVersionNumber gets a reference to the given NullableFloat32 and assigns it to the VersionNumber field.
-func (o *ListWorldExperiencePlacePublishesItem) SetVersionNumber(v float32) {
-	o.VersionNumber.Set(&v)
-}
-// SetVersionNumberNil sets the value for VersionNumber to be an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) SetVersionNumberNil() {
-	o.VersionNumber.Set(nil)
-}
-
-// UnsetVersionNumber ensures that no value is present for VersionNumber, not even an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) UnsetVersionNumber() {
-	o.VersionNumber.Unset()
-}
-
-// GetState returns the State field value
-func (o *ListWorldExperiencePlacePublishesItem) GetState() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.State
-}
-
-// GetStateOk returns a tuple with the State field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItem) GetStateOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.State, true
-}
-
-// SetState sets field value
-func (o *ListWorldExperiencePlacePublishesItem) SetState(v string) {
-	o.State = v
-}
-
-// GetDetails returns the Details field value
-func (o *ListWorldExperiencePlacePublishesItem) GetDetails() ListWorldExperiencePlacePublishesItemDetails {
-	if o == nil {
-		var ret ListWorldExperiencePlacePublishesItemDetails
-		return ret
-	}
-
-	return o.Details
-}
-
-// GetDetailsOk returns a tuple with the Details field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItem) GetDetailsOk() (*ListWorldExperiencePlacePublishesItemDetails, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Details, true
-}
-
-// SetDetails sets field value
-func (o *ListWorldExperiencePlacePublishesItem) SetDetails(v ListWorldExperiencePlacePublishesItemDetails) {
-	o.Details = v
-}
-
-// GetRatingAnswers returns the RatingAnswers field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacePublishesItem) GetRatingAnswers() ListWorldExperiencePlacePublishesItemRatingAnswers {
-	if o == nil || o.RatingAnswers.Get() == nil {
-		var ret ListWorldExperiencePlacePublishesItemRatingAnswers
-		return ret
-	}
-	return *o.RatingAnswers.Get()
-}
-
-// GetRatingAnswersOk returns a tuple with the RatingAnswers field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacePublishesItem) GetRatingAnswersOk() (*ListWorldExperiencePlacePublishesItemRatingAnswers, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RatingAnswers.Get(), o.RatingAnswers.IsSet()
-}
-
-// HasRatingAnswers returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesItem) HasRatingAnswers() bool {
-	if o != nil && o.RatingAnswers.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRatingAnswers gets a reference to the given NullableListWorldExperiencePlacePublishesItemRatingAnswers and assigns it to the RatingAnswers field.
-func (o *ListWorldExperiencePlacePublishesItem) SetRatingAnswers(v ListWorldExperiencePlacePublishesItemRatingAnswers) {
-	o.RatingAnswers.Set(&v)
-}
-// SetRatingAnswersNil sets the value for RatingAnswers to be an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) SetRatingAnswersNil() {
-	o.RatingAnswers.Set(nil)
-}
-
-// UnsetRatingAnswers ensures that no value is present for RatingAnswers, not even an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) UnsetRatingAnswers() {
-	o.RatingAnswers.Unset()
-}
-
-// GetRating returns the Rating field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacePublishesItem) GetRating() string {
-	if o == nil || o.Rating.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Rating.Get()
-}
-
-// GetRatingOk returns a tuple with the Rating field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacePublishesItem) GetRatingOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Rating.Get(), o.Rating.IsSet()
-}
-
-// HasRating returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesItem) HasRating() bool {
-	if o != nil && o.Rating.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRating gets a reference to the given NullableString and assigns it to the Rating field.
-func (o *ListWorldExperiencePlacePublishesItem) SetRating(v string) {
-	o.Rating.Set(&v)
-}
-// SetRatingNil sets the value for Rating to be an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) SetRatingNil() {
-	o.Rating.Set(nil)
-}
-
-// UnsetRating ensures that no value is present for Rating, not even an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) UnsetRating() {
-	o.Rating.Unset()
-}
-
-// GetRatingReasons returns the RatingReasons field value
-func (o *ListWorldExperiencePlacePublishesItem) GetRatingReasons() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.RatingReasons
-}
-
-// GetRatingReasonsOk returns a tuple with the RatingReasons field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItem) GetRatingReasonsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RatingReasons, true
-}
-
-// SetRatingReasons sets field value
-func (o *ListWorldExperiencePlacePublishesItem) SetRatingReasons(v []string) {
-	o.RatingReasons = v
-}
-
-// GetRatingDescriptors returns the RatingDescriptors field value
-func (o *ListWorldExperiencePlacePublishesItem) GetRatingDescriptors() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.RatingDescriptors
-}
-
-// GetRatingDescriptorsOk returns a tuple with the RatingDescriptors field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItem) GetRatingDescriptorsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RatingDescriptors, true
-}
-
-// SetRatingDescriptors sets field value
-func (o *ListWorldExperiencePlacePublishesItem) SetRatingDescriptors(v []string) {
-	o.RatingDescriptors = v
-}
-
-// GetRatingNotices returns the RatingNotices field value
-func (o *ListWorldExperiencePlacePublishesItem) GetRatingNotices() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.RatingNotices
-}
-
-// GetRatingNoticesOk returns a tuple with the RatingNotices field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItem) GetRatingNoticesOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RatingNotices, true
-}
-
-// SetRatingNotices sets field value
-func (o *ListWorldExperiencePlacePublishesItem) SetRatingNotices(v []string) {
-	o.RatingNotices = v
-}
-
-// GetRatingRefused returns the RatingRefused field value
-func (o *ListWorldExperiencePlacePublishesItem) GetRatingRefused() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.RatingRefused
-}
-
-// GetRatingRefusedOk returns a tuple with the RatingRefused field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItem) GetRatingRefusedOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RatingRefused, true
-}
-
-// SetRatingRefused sets field value
-func (o *ListWorldExperiencePlacePublishesItem) SetRatingRefused(v []string) {
-	o.RatingRefused = v
-}
-
-// GetAccess returns the Access field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacePublishesItem) GetAccess() string {
-	if o == nil || o.Access.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Access.Get()
-}
-
-// GetAccessOk returns a tuple with the Access field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacePublishesItem) GetAccessOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Access.Get(), o.Access.IsSet()
-}
-
-// HasAccess returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesItem) HasAccess() bool {
-	if o != nil && o.Access.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAccess gets a reference to the given NullableString and assigns it to the Access field.
-func (o *ListWorldExperiencePlacePublishesItem) SetAccess(v string) {
-	o.Access.Set(&v)
-}
-// SetAccessNil sets the value for Access to be an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) SetAccessNil() {
-	o.Access.Set(nil)
-}
-
-// UnsetAccess ensures that no value is present for Access, not even an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) UnsetAccess() {
-	o.Access.Unset()
-}
-
-// GetMoneyAcknowledged returns the MoneyAcknowledged field value
-func (o *ListWorldExperiencePlacePublishesItem) GetMoneyAcknowledged() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.MoneyAcknowledged
-}
-
-// GetMoneyAcknowledgedOk returns a tuple with the MoneyAcknowledged field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItem) GetMoneyAcknowledgedOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MoneyAcknowledged, true
-}
-
-// SetMoneyAcknowledged sets field value
-func (o *ListWorldExperiencePlacePublishesItem) SetMoneyAcknowledged(v bool) {
-	o.MoneyAcknowledged = v
-}
-
-// GetSells returns the Sells field value
-func (o *ListWorldExperiencePlacePublishesItem) GetSells() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Sells
-}
-
-// GetSellsOk returns a tuple with the Sells field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItem) GetSellsOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Sells, true
-}
-
-// SetSells sets field value
-func (o *ListWorldExperiencePlacePublishesItem) SetSells(v bool) {
-	o.Sells = v
-}
-
-// GetChecks returns the Checks field value
-func (o *ListWorldExperiencePlacePublishesItem) GetChecks() ListWorldExperiencePlacePublishesItemChecks {
-	if o == nil {
-		var ret ListWorldExperiencePlacePublishesItemChecks
-		return ret
-	}
-
-	return o.Checks
-}
-
-// GetChecksOk returns a tuple with the Checks field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItem) GetChecksOk() (*ListWorldExperiencePlacePublishesItemChecks, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Checks, true
-}
-
-// SetChecks sets field value
-func (o *ListWorldExperiencePlacePublishesItem) SetChecks(v ListWorldExperiencePlacePublishesItemChecks) {
-	o.Checks = v
-}
-
-// GetLane returns the Lane field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacePublishesItem) GetLane() string {
-	if o == nil || o.Lane.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Lane.Get()
-}
-
-// GetLaneOk returns a tuple with the Lane field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacePublishesItem) GetLaneOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Lane.Get(), o.Lane.IsSet()
-}
-
-// HasLane returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesItem) HasLane() bool {
-	if o != nil && o.Lane.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLane gets a reference to the given NullableString and assigns it to the Lane field.
-func (o *ListWorldExperiencePlacePublishesItem) SetLane(v string) {
-	o.Lane.Set(&v)
-}
-// SetLaneNil sets the value for Lane to be an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) SetLaneNil() {
-	o.Lane.Set(nil)
-}
-
-// UnsetLane ensures that no value is present for Lane, not even an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) UnsetLane() {
-	o.Lane.Unset()
-}
-
-// GetSlaHours returns the SlaHours field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacePublishesItem) GetSlaHours() float32 {
-	if o == nil || o.SlaHours.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.SlaHours.Get()
-}
-
-// GetSlaHoursOk returns a tuple with the SlaHours field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacePublishesItem) GetSlaHoursOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SlaHours.Get(), o.SlaHours.IsSet()
-}
-
-// HasSlaHours returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesItem) HasSlaHours() bool {
-	if o != nil && o.SlaHours.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSlaHours gets a reference to the given NullableFloat32 and assigns it to the SlaHours field.
-func (o *ListWorldExperiencePlacePublishesItem) SetSlaHours(v float32) {
-	o.SlaHours.Set(&v)
-}
-// SetSlaHoursNil sets the value for SlaHours to be an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) SetSlaHoursNil() {
-	o.SlaHours.Set(nil)
-}
-
-// UnsetSlaHours ensures that no value is present for SlaHours, not even an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) UnsetSlaHours() {
-	o.SlaHours.Unset()
-}
-
-// GetDueAt returns the DueAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacePublishesItem) GetDueAt() string {
-	if o == nil || o.DueAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.DueAt.Get()
-}
-
-// GetDueAtOk returns a tuple with the DueAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacePublishesItem) GetDueAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DueAt.Get(), o.DueAt.IsSet()
-}
-
-// HasDueAt returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesItem) HasDueAt() bool {
-	if o != nil && o.DueAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDueAt gets a reference to the given NullableString and assigns it to the DueAt field.
-func (o *ListWorldExperiencePlacePublishesItem) SetDueAt(v string) {
-	o.DueAt.Set(&v)
-}
-// SetDueAtNil sets the value for DueAt to be an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) SetDueAtNil() {
-	o.DueAt.Set(nil)
-}
-
-// UnsetDueAt ensures that no value is present for DueAt, not even an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) UnsetDueAt() {
-	o.DueAt.Unset()
-}
-
-// GetReviewNote returns the ReviewNote field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacePublishesItem) GetReviewNote() string {
-	if o == nil || o.ReviewNote.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ReviewNote.Get()
-}
-
-// GetReviewNoteOk returns a tuple with the ReviewNote field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacePublishesItem) GetReviewNoteOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ReviewNote.Get(), o.ReviewNote.IsSet()
-}
-
-// HasReviewNote returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesItem) HasReviewNote() bool {
-	if o != nil && o.ReviewNote.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetReviewNote gets a reference to the given NullableString and assigns it to the ReviewNote field.
-func (o *ListWorldExperiencePlacePublishesItem) SetReviewNote(v string) {
-	o.ReviewNote.Set(&v)
-}
-// SetReviewNoteNil sets the value for ReviewNote to be an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) SetReviewNoteNil() {
-	o.ReviewNote.Set(nil)
-}
-
-// UnsetReviewNote ensures that no value is present for ReviewNote, not even an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) UnsetReviewNote() {
-	o.ReviewNote.Unset()
-}
-
-// GetSubmittedAt returns the SubmittedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacePublishesItem) GetSubmittedAt() string {
-	if o == nil || o.SubmittedAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.SubmittedAt.Get()
-}
-
-// GetSubmittedAtOk returns a tuple with the SubmittedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacePublishesItem) GetSubmittedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SubmittedAt.Get(), o.SubmittedAt.IsSet()
-}
-
-// HasSubmittedAt returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesItem) HasSubmittedAt() bool {
-	if o != nil && o.SubmittedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSubmittedAt gets a reference to the given NullableString and assigns it to the SubmittedAt field.
-func (o *ListWorldExperiencePlacePublishesItem) SetSubmittedAt(v string) {
-	o.SubmittedAt.Set(&v)
-}
-// SetSubmittedAtNil sets the value for SubmittedAt to be an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) SetSubmittedAtNil() {
-	o.SubmittedAt.Set(nil)
-}
-
-// UnsetSubmittedAt ensures that no value is present for SubmittedAt, not even an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) UnsetSubmittedAt() {
-	o.SubmittedAt.Unset()
-}
-
-// GetDecidedAt returns the DecidedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacePublishesItem) GetDecidedAt() string {
-	if o == nil || o.DecidedAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.DecidedAt.Get()
-}
-
-// GetDecidedAtOk returns a tuple with the DecidedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacePublishesItem) GetDecidedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DecidedAt.Get(), o.DecidedAt.IsSet()
-}
-
-// HasDecidedAt returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesItem) HasDecidedAt() bool {
-	if o != nil && o.DecidedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDecidedAt gets a reference to the given NullableString and assigns it to the DecidedAt field.
-func (o *ListWorldExperiencePlacePublishesItem) SetDecidedAt(v string) {
-	o.DecidedAt.Set(&v)
-}
-// SetDecidedAtNil sets the value for DecidedAt to be an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) SetDecidedAtNil() {
-	o.DecidedAt.Set(nil)
-}
-
-// UnsetDecidedAt ensures that no value is present for DecidedAt, not even an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) UnsetDecidedAt() {
-	o.DecidedAt.Unset()
-}
-
-// GetRolloutPercent returns the RolloutPercent field value
-func (o *ListWorldExperiencePlacePublishesItem) GetRolloutPercent() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.RolloutPercent
-}
-
-// GetRolloutPercentOk returns a tuple with the RolloutPercent field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItem) GetRolloutPercentOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.RolloutPercent, true
-}
-
-// SetRolloutPercent sets field value
-func (o *ListWorldExperiencePlacePublishesItem) SetRolloutPercent(v float32) {
-	o.RolloutPercent = v
-}
-
-// GetRolloutStartedAt returns the RolloutStartedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacePublishesItem) GetRolloutStartedAt() string {
-	if o == nil || o.RolloutStartedAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.RolloutStartedAt.Get()
-}
-
-// GetRolloutStartedAtOk returns a tuple with the RolloutStartedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacePublishesItem) GetRolloutStartedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RolloutStartedAt.Get(), o.RolloutStartedAt.IsSet()
-}
-
-// HasRolloutStartedAt returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesItem) HasRolloutStartedAt() bool {
-	if o != nil && o.RolloutStartedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRolloutStartedAt gets a reference to the given NullableString and assigns it to the RolloutStartedAt field.
-func (o *ListWorldExperiencePlacePublishesItem) SetRolloutStartedAt(v string) {
-	o.RolloutStartedAt.Set(&v)
-}
-// SetRolloutStartedAtNil sets the value for RolloutStartedAt to be an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) SetRolloutStartedAtNil() {
-	o.RolloutStartedAt.Set(nil)
-}
-
-// UnsetRolloutStartedAt ensures that no value is present for RolloutStartedAt, not even an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) UnsetRolloutStartedAt() {
-	o.RolloutStartedAt.Unset()
-}
-
-// GetHaltedReason returns the HaltedReason field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacePublishesItem) GetHaltedReason() string {
-	if o == nil || o.HaltedReason.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.HaltedReason.Get()
-}
-
-// GetHaltedReasonOk returns a tuple with the HaltedReason field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacePublishesItem) GetHaltedReasonOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.HaltedReason.Get(), o.HaltedReason.IsSet()
-}
-
-// HasHaltedReason returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesItem) HasHaltedReason() bool {
-	if o != nil && o.HaltedReason.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetHaltedReason gets a reference to the given NullableString and assigns it to the HaltedReason field.
-func (o *ListWorldExperiencePlacePublishesItem) SetHaltedReason(v string) {
-	o.HaltedReason.Set(&v)
-}
-// SetHaltedReasonNil sets the value for HaltedReason to be an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) SetHaltedReasonNil() {
-	o.HaltedReason.Set(nil)
-}
-
-// UnsetHaltedReason ensures that no value is present for HaltedReason, not even an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) UnsetHaltedReason() {
-	o.HaltedReason.Unset()
-}
-
-// GetLiveAt returns the LiveAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacePublishesItem) GetLiveAt() string {
-	if o == nil || o.LiveAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.LiveAt.Get()
-}
-
-// GetLiveAtOk returns a tuple with the LiveAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacePublishesItem) GetLiveAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LiveAt.Get(), o.LiveAt.IsSet()
-}
-
-// HasLiveAt returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesItem) HasLiveAt() bool {
-	if o != nil && o.LiveAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLiveAt gets a reference to the given NullableString and assigns it to the LiveAt field.
-func (o *ListWorldExperiencePlacePublishesItem) SetLiveAt(v string) {
-	o.LiveAt.Set(&v)
-}
-// SetLiveAtNil sets the value for LiveAt to be an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) SetLiveAtNil() {
-	o.LiveAt.Set(nil)
-}
-
-// UnsetLiveAt ensures that no value is present for LiveAt, not even an explicit nil
-func (o *ListWorldExperiencePlacePublishesItem) UnsetLiveAt() {
-	o.LiveAt.Unset()
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *ListWorldExperiencePlacePublishesItem) GetCreatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItem) GetCreatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *ListWorldExperiencePlacePublishesItem) SetCreatedAt(v string) {
-	o.CreatedAt = v
-}
-
-// GetUpdatedAt returns the UpdatedAt field value
-func (o *ListWorldExperiencePlacePublishesItem) GetUpdatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.UpdatedAt
-}
-
-// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItem) GetUpdatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UpdatedAt, true
-}
-
-// SetUpdatedAt sets field value
-func (o *ListWorldExperiencePlacePublishesItem) SetUpdatedAt(v string) {
-	o.UpdatedAt = v
-}
-
-func (o ListWorldExperiencePlacePublishesItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["experienceId"] = o.ExperienceId
-	}
-	if true {
-		toSerialize["placeId"] = o.PlaceId
-	}
-	if true {
-		toSerialize["versionId"] = o.VersionId
-	}
-	if o.VersionNumber.IsSet() {
-		toSerialize["versionNumber"] = o.VersionNumber.Get()
-	}
-	if true {
-		toSerialize["state"] = o.State
-	}
-	if true {
-		toSerialize["details"] = o.Details
-	}
-	if o.RatingAnswers.IsSet() {
-		toSerialize["ratingAnswers"] = o.RatingAnswers.Get()
-	}
-	if o.Rating.IsSet() {
-		toSerialize["rating"] = o.Rating.Get()
-	}
-	if true {
-		toSerialize["ratingReasons"] = o.RatingReasons
-	}
-	if true {
-		toSerialize["ratingDescriptors"] = o.RatingDescriptors
-	}
-	if true {
-		toSerialize["ratingNotices"] = o.RatingNotices
-	}
-	if true {
-		toSerialize["ratingRefused"] = o.RatingRefused
-	}
-	if o.Access.IsSet() {
-		toSerialize["access"] = o.Access.Get()
-	}
-	if true {
-		toSerialize["moneyAcknowledged"] = o.MoneyAcknowledged
-	}
-	if true {
-		toSerialize["sells"] = o.Sells
-	}
-	if true {
-		toSerialize["checks"] = o.Checks
-	}
-	if o.Lane.IsSet() {
-		toSerialize["lane"] = o.Lane.Get()
-	}
-	if o.SlaHours.IsSet() {
-		toSerialize["slaHours"] = o.SlaHours.Get()
-	}
-	if o.DueAt.IsSet() {
-		toSerialize["dueAt"] = o.DueAt.Get()
-	}
-	if o.ReviewNote.IsSet() {
-		toSerialize["reviewNote"] = o.ReviewNote.Get()
-	}
-	if o.SubmittedAt.IsSet() {
-		toSerialize["submittedAt"] = o.SubmittedAt.Get()
-	}
-	if o.DecidedAt.IsSet() {
-		toSerialize["decidedAt"] = o.DecidedAt.Get()
-	}
-	if true {
-		toSerialize["rolloutPercent"] = o.RolloutPercent
-	}
-	if o.RolloutStartedAt.IsSet() {
-		toSerialize["rolloutStartedAt"] = o.RolloutStartedAt.Get()
-	}
-	if o.HaltedReason.IsSet() {
-		toSerialize["haltedReason"] = o.HaltedReason.Get()
-	}
-	if o.LiveAt.IsSet() {
-		toSerialize["liveAt"] = o.LiveAt.Get()
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	if true {
-		toSerialize["updatedAt"] = o.UpdatedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperiencePlacePublishesItem struct {
-	value *ListWorldExperiencePlacePublishesItem
-	isSet bool
-}
-
-func (v NullableListWorldExperiencePlacePublishesItem) Get() *ListWorldExperiencePlacePublishesItem {
-	return v.value
-}
-
-func (v *NullableListWorldExperiencePlacePublishesItem) Set(val *ListWorldExperiencePlacePublishesItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperiencePlacePublishesItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperiencePlacePublishesItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperiencePlacePublishesItem(val *ListWorldExperiencePlacePublishesItem) *NullableListWorldExperiencePlacePublishesItem {
-	return &NullableListWorldExperiencePlacePublishesItem{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperiencePlacePublishesItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperiencePlacePublishesItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperiencePlacePublishesItemChecks struct for ListWorldExperiencePlacePublishesItemChecks
-type ListWorldExperiencePlacePublishesItemChecks struct {
-	Blocking float32 `json:"blocking"`
-	Warnings float32 `json:"warnings"`
-	Problems []map[string]interface{} `json:"problems"`
-	ScriptsChanged bool `json:"scriptsChanged"`
-	Scan NullableListWorldExperiencePlacePublishesItemChecksScan `json:"scan,omitempty"`
-}
-
-// NewListWorldExperiencePlacePublishesItemChecks instantiates a new ListWorldExperiencePlacePublishesItemChecks object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperiencePlacePublishesItemChecks(blocking float32, warnings float32, problems []map[string]interface{}, scriptsChanged bool) *ListWorldExperiencePlacePublishesItemChecks {
-	this := ListWorldExperiencePlacePublishesItemChecks{}
-	this.Blocking = blocking
-	this.Warnings = warnings
-	this.Problems = problems
-	this.ScriptsChanged = scriptsChanged
-	return &this
-}
-
-// NewListWorldExperiencePlacePublishesItemChecksWithDefaults instantiates a new ListWorldExperiencePlacePublishesItemChecks object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperiencePlacePublishesItemChecksWithDefaults() *ListWorldExperiencePlacePublishesItemChecks {
-	this := ListWorldExperiencePlacePublishesItemChecks{}
-	return &this
-}
-
-// GetBlocking returns the Blocking field value
-func (o *ListWorldExperiencePlacePublishesItemChecks) GetBlocking() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Blocking
-}
-
-// GetBlockingOk returns a tuple with the Blocking field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemChecks) GetBlockingOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Blocking, true
-}
-
-// SetBlocking sets field value
-func (o *ListWorldExperiencePlacePublishesItemChecks) SetBlocking(v float32) {
-	o.Blocking = v
-}
-
-// GetWarnings returns the Warnings field value
-func (o *ListWorldExperiencePlacePublishesItemChecks) GetWarnings() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Warnings
-}
-
-// GetWarningsOk returns a tuple with the Warnings field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemChecks) GetWarningsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Warnings, true
-}
-
-// SetWarnings sets field value
-func (o *ListWorldExperiencePlacePublishesItemChecks) SetWarnings(v float32) {
-	o.Warnings = v
-}
-
-// GetProblems returns the Problems field value
-func (o *ListWorldExperiencePlacePublishesItemChecks) GetProblems() []map[string]interface{} {
-	if o == nil {
-		var ret []map[string]interface{}
-		return ret
-	}
-
-	return o.Problems
-}
-
-// GetProblemsOk returns a tuple with the Problems field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemChecks) GetProblemsOk() ([]map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Problems, true
-}
-
-// SetProblems sets field value
-func (o *ListWorldExperiencePlacePublishesItemChecks) SetProblems(v []map[string]interface{}) {
-	o.Problems = v
-}
-
-// GetScriptsChanged returns the ScriptsChanged field value
-func (o *ListWorldExperiencePlacePublishesItemChecks) GetScriptsChanged() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.ScriptsChanged
-}
-
-// GetScriptsChangedOk returns a tuple with the ScriptsChanged field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemChecks) GetScriptsChangedOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ScriptsChanged, true
-}
-
-// SetScriptsChanged sets field value
-func (o *ListWorldExperiencePlacePublishesItemChecks) SetScriptsChanged(v bool) {
-	o.ScriptsChanged = v
-}
-
-// GetScan returns the Scan field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacePublishesItemChecks) GetScan() ListWorldExperiencePlacePublishesItemChecksScan {
-	if o == nil || o.Scan.Get() == nil {
-		var ret ListWorldExperiencePlacePublishesItemChecksScan
-		return ret
-	}
-	return *o.Scan.Get()
-}
-
-// GetScanOk returns a tuple with the Scan field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacePublishesItemChecks) GetScanOk() (*ListWorldExperiencePlacePublishesItemChecksScan, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Scan.Get(), o.Scan.IsSet()
-}
-
-// HasScan returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesItemChecks) HasScan() bool {
-	if o != nil && o.Scan.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetScan gets a reference to the given NullableListWorldExperiencePlacePublishesItemChecksScan and assigns it to the Scan field.
-func (o *ListWorldExperiencePlacePublishesItemChecks) SetScan(v ListWorldExperiencePlacePublishesItemChecksScan) {
-	o.Scan.Set(&v)
-}
-// SetScanNil sets the value for Scan to be an explicit nil
-func (o *ListWorldExperiencePlacePublishesItemChecks) SetScanNil() {
-	o.Scan.Set(nil)
-}
-
-// UnsetScan ensures that no value is present for Scan, not even an explicit nil
-func (o *ListWorldExperiencePlacePublishesItemChecks) UnsetScan() {
-	o.Scan.Unset()
-}
-
-func (o ListWorldExperiencePlacePublishesItemChecks) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["blocking"] = o.Blocking
-	}
-	if true {
-		toSerialize["warnings"] = o.Warnings
-	}
-	if true {
-		toSerialize["problems"] = o.Problems
-	}
-	if true {
-		toSerialize["scriptsChanged"] = o.ScriptsChanged
-	}
-	if o.Scan.IsSet() {
-		toSerialize["scan"] = o.Scan.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperiencePlacePublishesItemChecks struct {
-	value *ListWorldExperiencePlacePublishesItemChecks
-	isSet bool
-}
-
-func (v NullableListWorldExperiencePlacePublishesItemChecks) Get() *ListWorldExperiencePlacePublishesItemChecks {
-	return v.value
-}
-
-func (v *NullableListWorldExperiencePlacePublishesItemChecks) Set(val *ListWorldExperiencePlacePublishesItemChecks) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperiencePlacePublishesItemChecks) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperiencePlacePublishesItemChecks) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperiencePlacePublishesItemChecks(val *ListWorldExperiencePlacePublishesItemChecks) *NullableListWorldExperiencePlacePublishesItemChecks {
-	return &NullableListWorldExperiencePlacePublishesItemChecks{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperiencePlacePublishesItemChecks) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperiencePlacePublishesItemChecks) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperiencePlacePublishesItemChecksScan struct for ListWorldExperiencePlacePublishesItemChecksScan
-type ListWorldExperiencePlacePublishesItemChecksScan struct {
-	Verdict string `json:"verdict"`
-	Findings float32 `json:"findings"`
-	Flagged []map[string]interface{} `json:"flagged,omitempty"`
-}
-
-// NewListWorldExperiencePlacePublishesItemChecksScan instantiates a new ListWorldExperiencePlacePublishesItemChecksScan object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperiencePlacePublishesItemChecksScan(verdict string, findings float32) *ListWorldExperiencePlacePublishesItemChecksScan {
-	this := ListWorldExperiencePlacePublishesItemChecksScan{}
-	this.Verdict = verdict
-	this.Findings = findings
-	return &this
-}
-
-// NewListWorldExperiencePlacePublishesItemChecksScanWithDefaults instantiates a new ListWorldExperiencePlacePublishesItemChecksScan object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperiencePlacePublishesItemChecksScanWithDefaults() *ListWorldExperiencePlacePublishesItemChecksScan {
-	this := ListWorldExperiencePlacePublishesItemChecksScan{}
-	return &this
-}
-
-// GetVerdict returns the Verdict field value
-func (o *ListWorldExperiencePlacePublishesItemChecksScan) GetVerdict() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Verdict
-}
-
-// GetVerdictOk returns a tuple with the Verdict field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemChecksScan) GetVerdictOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Verdict, true
-}
-
-// SetVerdict sets field value
-func (o *ListWorldExperiencePlacePublishesItemChecksScan) SetVerdict(v string) {
-	o.Verdict = v
-}
-
-// GetFindings returns the Findings field value
-func (o *ListWorldExperiencePlacePublishesItemChecksScan) GetFindings() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Findings
-}
-
-// GetFindingsOk returns a tuple with the Findings field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemChecksScan) GetFindingsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Findings, true
-}
-
-// SetFindings sets field value
-func (o *ListWorldExperiencePlacePublishesItemChecksScan) SetFindings(v float32) {
-	o.Findings = v
-}
-
-// GetFlagged returns the Flagged field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacePublishesItemChecksScan) GetFlagged() []map[string]interface{} {
-	if o == nil  {
-		var ret []map[string]interface{}
-		return ret
-	}
-	return o.Flagged
-}
-
-// GetFlaggedOk returns a tuple with the Flagged field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacePublishesItemChecksScan) GetFlaggedOk() ([]map[string]interface{}, bool) {
-	if o == nil || o.Flagged == nil {
-		return nil, false
-	}
-	return o.Flagged, true
-}
-
-// HasFlagged returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesItemChecksScan) HasFlagged() bool {
-	if o != nil && o.Flagged != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetFlagged gets a reference to the given []map[string]interface{} and assigns it to the Flagged field.
-func (o *ListWorldExperiencePlacePublishesItemChecksScan) SetFlagged(v []map[string]interface{}) {
-	o.Flagged = v
-}
-
-func (o ListWorldExperiencePlacePublishesItemChecksScan) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["verdict"] = o.Verdict
-	}
-	if true {
-		toSerialize["findings"] = o.Findings
-	}
-	if o.Flagged != nil {
-		toSerialize["flagged"] = o.Flagged
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperiencePlacePublishesItemChecksScan struct {
-	value *ListWorldExperiencePlacePublishesItemChecksScan
-	isSet bool
-}
-
-func (v NullableListWorldExperiencePlacePublishesItemChecksScan) Get() *ListWorldExperiencePlacePublishesItemChecksScan {
-	return v.value
-}
-
-func (v *NullableListWorldExperiencePlacePublishesItemChecksScan) Set(val *ListWorldExperiencePlacePublishesItemChecksScan) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperiencePlacePublishesItemChecksScan) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperiencePlacePublishesItemChecksScan) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperiencePlacePublishesItemChecksScan(val *ListWorldExperiencePlacePublishesItemChecksScan) *NullableListWorldExperiencePlacePublishesItemChecksScan {
-	return &NullableListWorldExperiencePlacePublishesItemChecksScan{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperiencePlacePublishesItemChecksScan) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperiencePlacePublishesItemChecksScan) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperiencePlacePublishesItemDetails struct for ListWorldExperiencePlacePublishesItemDetails
-type ListWorldExperiencePlacePublishesItemDetails struct {
-	Name string `json:"name"`
-	Description string `json:"description"`
-	Genre string `json:"genre"`
-	Tags []string `json:"tags"`
-	MaxPlayers float32 `json:"maxPlayers"`
-	Devices []string `json:"devices"`
-	IconUrl NullableString `json:"iconUrl,omitempty"`
-	Notes string `json:"notes"`
-}
-
-// NewListWorldExperiencePlacePublishesItemDetails instantiates a new ListWorldExperiencePlacePublishesItemDetails object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperiencePlacePublishesItemDetails(name string, description string, genre string, tags []string, maxPlayers float32, devices []string, notes string) *ListWorldExperiencePlacePublishesItemDetails {
-	this := ListWorldExperiencePlacePublishesItemDetails{}
-	this.Name = name
-	this.Description = description
-	this.Genre = genre
-	this.Tags = tags
-	this.MaxPlayers = maxPlayers
-	this.Devices = devices
-	this.Notes = notes
-	return &this
-}
-
-// NewListWorldExperiencePlacePublishesItemDetailsWithDefaults instantiates a new ListWorldExperiencePlacePublishesItemDetails object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperiencePlacePublishesItemDetailsWithDefaults() *ListWorldExperiencePlacePublishesItemDetails {
-	this := ListWorldExperiencePlacePublishesItemDetails{}
-	return &this
-}
-
-// GetName returns the Name field value
-func (o *ListWorldExperiencePlacePublishesItemDetails) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemDetails) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *ListWorldExperiencePlacePublishesItemDetails) SetName(v string) {
-	o.Name = v
-}
-
-// GetDescription returns the Description field value
-func (o *ListWorldExperiencePlacePublishesItemDetails) GetDescription() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Description
-}
-
-// GetDescriptionOk returns a tuple with the Description field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemDetails) GetDescriptionOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Description, true
-}
-
-// SetDescription sets field value
-func (o *ListWorldExperiencePlacePublishesItemDetails) SetDescription(v string) {
-	o.Description = v
-}
-
-// GetGenre returns the Genre field value
-func (o *ListWorldExperiencePlacePublishesItemDetails) GetGenre() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Genre
-}
-
-// GetGenreOk returns a tuple with the Genre field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemDetails) GetGenreOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Genre, true
-}
-
-// SetGenre sets field value
-func (o *ListWorldExperiencePlacePublishesItemDetails) SetGenre(v string) {
-	o.Genre = v
-}
-
-// GetTags returns the Tags field value
-func (o *ListWorldExperiencePlacePublishesItemDetails) GetTags() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Tags
-}
-
-// GetTagsOk returns a tuple with the Tags field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemDetails) GetTagsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Tags, true
-}
-
-// SetTags sets field value
-func (o *ListWorldExperiencePlacePublishesItemDetails) SetTags(v []string) {
-	o.Tags = v
-}
-
-// GetMaxPlayers returns the MaxPlayers field value
-func (o *ListWorldExperiencePlacePublishesItemDetails) GetMaxPlayers() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.MaxPlayers
-}
-
-// GetMaxPlayersOk returns a tuple with the MaxPlayers field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemDetails) GetMaxPlayersOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MaxPlayers, true
-}
-
-// SetMaxPlayers sets field value
-func (o *ListWorldExperiencePlacePublishesItemDetails) SetMaxPlayers(v float32) {
-	o.MaxPlayers = v
-}
-
-// GetDevices returns the Devices field value
-func (o *ListWorldExperiencePlacePublishesItemDetails) GetDevices() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Devices
-}
-
-// GetDevicesOk returns a tuple with the Devices field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemDetails) GetDevicesOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Devices, true
-}
-
-// SetDevices sets field value
-func (o *ListWorldExperiencePlacePublishesItemDetails) SetDevices(v []string) {
-	o.Devices = v
-}
-
-// GetIconUrl returns the IconUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacePublishesItemDetails) GetIconUrl() string {
-	if o == nil || o.IconUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.IconUrl.Get()
-}
-
-// GetIconUrlOk returns a tuple with the IconUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacePublishesItemDetails) GetIconUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.IconUrl.Get(), o.IconUrl.IsSet()
-}
-
-// HasIconUrl returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesItemDetails) HasIconUrl() bool {
-	if o != nil && o.IconUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetIconUrl gets a reference to the given NullableString and assigns it to the IconUrl field.
-func (o *ListWorldExperiencePlacePublishesItemDetails) SetIconUrl(v string) {
-	o.IconUrl.Set(&v)
-}
-// SetIconUrlNil sets the value for IconUrl to be an explicit nil
-func (o *ListWorldExperiencePlacePublishesItemDetails) SetIconUrlNil() {
-	o.IconUrl.Set(nil)
-}
-
-// UnsetIconUrl ensures that no value is present for IconUrl, not even an explicit nil
-func (o *ListWorldExperiencePlacePublishesItemDetails) UnsetIconUrl() {
-	o.IconUrl.Unset()
-}
-
-// GetNotes returns the Notes field value
-func (o *ListWorldExperiencePlacePublishesItemDetails) GetNotes() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Notes
-}
-
-// GetNotesOk returns a tuple with the Notes field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemDetails) GetNotesOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Notes, true
-}
-
-// SetNotes sets field value
-func (o *ListWorldExperiencePlacePublishesItemDetails) SetNotes(v string) {
-	o.Notes = v
-}
-
-func (o ListWorldExperiencePlacePublishesItemDetails) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["name"] = o.Name
-	}
-	if true {
-		toSerialize["description"] = o.Description
-	}
-	if true {
-		toSerialize["genre"] = o.Genre
-	}
-	if true {
-		toSerialize["tags"] = o.Tags
-	}
-	if true {
-		toSerialize["maxPlayers"] = o.MaxPlayers
-	}
-	if true {
-		toSerialize["devices"] = o.Devices
-	}
-	if o.IconUrl.IsSet() {
-		toSerialize["iconUrl"] = o.IconUrl.Get()
-	}
-	if true {
-		toSerialize["notes"] = o.Notes
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperiencePlacePublishesItemDetails struct {
-	value *ListWorldExperiencePlacePublishesItemDetails
-	isSet bool
-}
-
-func (v NullableListWorldExperiencePlacePublishesItemDetails) Get() *ListWorldExperiencePlacePublishesItemDetails {
-	return v.value
-}
-
-func (v *NullableListWorldExperiencePlacePublishesItemDetails) Set(val *ListWorldExperiencePlacePublishesItemDetails) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperiencePlacePublishesItemDetails) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperiencePlacePublishesItemDetails) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperiencePlacePublishesItemDetails(val *ListWorldExperiencePlacePublishesItemDetails) *NullableListWorldExperiencePlacePublishesItemDetails {
-	return &NullableListWorldExperiencePlacePublishesItemDetails{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperiencePlacePublishesItemDetails) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperiencePlacePublishesItemDetails) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperiencePlacePublishesItemRatingAnswers struct for ListWorldExperiencePlacePublishesItemRatingAnswers
-type ListWorldExperiencePlacePublishesItemRatingAnswers struct {
-	// Present (2) on every answer set written since Mature; absent = version 1.
-	Version NullableFloat32 `json:"version,omitempty"`
-	Violence string `json:"violence"`
-	// Blood shown when characters are hurt.
-	Blood string `json:"blood"`
-	Fear string `json:"fear"`
-	// Crude humour / innuendo (never sexual content).
-	CrudeHumour string `json:"crudeHumour"`
-	// Strong language written into the experience (player chat is filtered separately).
-	Language string `json:"language"`
-	// Romantic themes. Sexual content and nudity are never allowed on Crossly.
-	Romance string `json:"romance"`
-	// Nudity of any kind (never allowed).
-	Nudity bool `json:"nudity"`
-	// References to alcohol, tobacco or drugs.
-	Substances string `json:"substances"`
-	// Simulated gambling with no real-money value.
-	SimulatedGambling bool `json:"simulatedGambling"`
-	// Wagering anything bought with money, or prizes redeemable for money or goods (never allowed).
-	RealMoneyGambling bool `json:"realMoneyGambling"`
-	// Players can chat or share user-made text / creations.
-	UserInteraction bool `json:"userInteraction"`
-	// Real-world commerce happens (shop objects / purchases).
-	Purchases bool `json:"purchases"`
-	// Paid random items (loot boxes) are sold.
-	RandomItems bool `json:"randomItems"`
-}
-
-// NewListWorldExperiencePlacePublishesItemRatingAnswers instantiates a new ListWorldExperiencePlacePublishesItemRatingAnswers object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperiencePlacePublishesItemRatingAnswers(violence string, blood string, fear string, crudeHumour string, language string, romance string, nudity bool, substances string, simulatedGambling bool, realMoneyGambling bool, userInteraction bool, purchases bool, randomItems bool) *ListWorldExperiencePlacePublishesItemRatingAnswers {
-	this := ListWorldExperiencePlacePublishesItemRatingAnswers{}
-	this.Violence = violence
-	this.Blood = blood
-	this.Fear = fear
-	this.CrudeHumour = crudeHumour
-	this.Language = language
-	this.Romance = romance
-	this.Nudity = nudity
-	this.Substances = substances
-	this.SimulatedGambling = simulatedGambling
-	this.RealMoneyGambling = realMoneyGambling
-	this.UserInteraction = userInteraction
-	this.Purchases = purchases
-	this.RandomItems = randomItems
-	return &this
-}
-
-// NewListWorldExperiencePlacePublishesItemRatingAnswersWithDefaults instantiates a new ListWorldExperiencePlacePublishesItemRatingAnswers object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperiencePlacePublishesItemRatingAnswersWithDefaults() *ListWorldExperiencePlacePublishesItemRatingAnswers {
-	this := ListWorldExperiencePlacePublishesItemRatingAnswers{}
-	return &this
-}
-
-// GetVersion returns the Version field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetVersion() float32 {
-	if o == nil || o.Version.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.Version.Get()
-}
-
-// GetVersionOk returns a tuple with the Version field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetVersionOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Version.Get(), o.Version.IsSet()
-}
-
-// HasVersion returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) HasVersion() bool {
-	if o != nil && o.Version.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetVersion gets a reference to the given NullableFloat32 and assigns it to the Version field.
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) SetVersion(v float32) {
-	o.Version.Set(&v)
-}
-// SetVersionNil sets the value for Version to be an explicit nil
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) SetVersionNil() {
-	o.Version.Set(nil)
-}
-
-// UnsetVersion ensures that no value is present for Version, not even an explicit nil
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) UnsetVersion() {
-	o.Version.Unset()
-}
-
-// GetViolence returns the Violence field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetViolence() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Violence
-}
-
-// GetViolenceOk returns a tuple with the Violence field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetViolenceOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Violence, true
-}
-
-// SetViolence sets field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) SetViolence(v string) {
-	o.Violence = v
-}
-
-// GetBlood returns the Blood field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetBlood() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Blood
-}
-
-// GetBloodOk returns a tuple with the Blood field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetBloodOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Blood, true
-}
-
-// SetBlood sets field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) SetBlood(v string) {
-	o.Blood = v
-}
-
-// GetFear returns the Fear field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetFear() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Fear
-}
-
-// GetFearOk returns a tuple with the Fear field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetFearOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Fear, true
-}
-
-// SetFear sets field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) SetFear(v string) {
-	o.Fear = v
-}
-
-// GetCrudeHumour returns the CrudeHumour field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetCrudeHumour() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CrudeHumour
-}
-
-// GetCrudeHumourOk returns a tuple with the CrudeHumour field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetCrudeHumourOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CrudeHumour, true
-}
-
-// SetCrudeHumour sets field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) SetCrudeHumour(v string) {
-	o.CrudeHumour = v
-}
-
-// GetLanguage returns the Language field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetLanguage() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Language
-}
-
-// GetLanguageOk returns a tuple with the Language field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetLanguageOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Language, true
-}
-
-// SetLanguage sets field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) SetLanguage(v string) {
-	o.Language = v
-}
-
-// GetRomance returns the Romance field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetRomance() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Romance
-}
-
-// GetRomanceOk returns a tuple with the Romance field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetRomanceOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Romance, true
-}
-
-// SetRomance sets field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) SetRomance(v string) {
-	o.Romance = v
-}
-
-// GetNudity returns the Nudity field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetNudity() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Nudity
-}
-
-// GetNudityOk returns a tuple with the Nudity field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetNudityOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Nudity, true
-}
-
-// SetNudity sets field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) SetNudity(v bool) {
-	o.Nudity = v
-}
-
-// GetSubstances returns the Substances field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetSubstances() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Substances
-}
-
-// GetSubstancesOk returns a tuple with the Substances field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetSubstancesOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Substances, true
-}
-
-// SetSubstances sets field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) SetSubstances(v string) {
-	o.Substances = v
-}
-
-// GetSimulatedGambling returns the SimulatedGambling field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetSimulatedGambling() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.SimulatedGambling
-}
-
-// GetSimulatedGamblingOk returns a tuple with the SimulatedGambling field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetSimulatedGamblingOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SimulatedGambling, true
-}
-
-// SetSimulatedGambling sets field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) SetSimulatedGambling(v bool) {
-	o.SimulatedGambling = v
-}
-
-// GetRealMoneyGambling returns the RealMoneyGambling field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetRealMoneyGambling() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.RealMoneyGambling
-}
-
-// GetRealMoneyGamblingOk returns a tuple with the RealMoneyGambling field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetRealMoneyGamblingOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.RealMoneyGambling, true
-}
-
-// SetRealMoneyGambling sets field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) SetRealMoneyGambling(v bool) {
-	o.RealMoneyGambling = v
-}
-
-// GetUserInteraction returns the UserInteraction field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetUserInteraction() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.UserInteraction
-}
-
-// GetUserInteractionOk returns a tuple with the UserInteraction field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetUserInteractionOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UserInteraction, true
-}
-
-// SetUserInteraction sets field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) SetUserInteraction(v bool) {
-	o.UserInteraction = v
-}
-
-// GetPurchases returns the Purchases field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetPurchases() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Purchases
-}
-
-// GetPurchasesOk returns a tuple with the Purchases field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetPurchasesOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Purchases, true
-}
-
-// SetPurchases sets field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) SetPurchases(v bool) {
-	o.Purchases = v
-}
-
-// GetRandomItems returns the RandomItems field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetRandomItems() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.RandomItems
-}
-
-// GetRandomItemsOk returns a tuple with the RandomItems field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) GetRandomItemsOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.RandomItems, true
-}
-
-// SetRandomItems sets field value
-func (o *ListWorldExperiencePlacePublishesItemRatingAnswers) SetRandomItems(v bool) {
-	o.RandomItems = v
-}
-
-func (o ListWorldExperiencePlacePublishesItemRatingAnswers) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if o.Version.IsSet() {
-		toSerialize["version"] = o.Version.Get()
-	}
-	if true {
-		toSerialize["violence"] = o.Violence
-	}
-	if true {
-		toSerialize["blood"] = o.Blood
-	}
-	if true {
-		toSerialize["fear"] = o.Fear
-	}
-	if true {
-		toSerialize["crudeHumour"] = o.CrudeHumour
-	}
-	if true {
-		toSerialize["language"] = o.Language
-	}
-	if true {
-		toSerialize["romance"] = o.Romance
-	}
-	if true {
-		toSerialize["nudity"] = o.Nudity
-	}
-	if true {
-		toSerialize["substances"] = o.Substances
-	}
-	if true {
-		toSerialize["simulatedGambling"] = o.SimulatedGambling
-	}
-	if true {
-		toSerialize["realMoneyGambling"] = o.RealMoneyGambling
-	}
-	if true {
-		toSerialize["userInteraction"] = o.UserInteraction
-	}
-	if true {
-		toSerialize["purchases"] = o.Purchases
-	}
-	if true {
-		toSerialize["randomItems"] = o.RandomItems
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperiencePlacePublishesItemRatingAnswers struct {
-	value *ListWorldExperiencePlacePublishesItemRatingAnswers
-	isSet bool
-}
-
-func (v NullableListWorldExperiencePlacePublishesItemRatingAnswers) Get() *ListWorldExperiencePlacePublishesItemRatingAnswers {
-	return v.value
-}
-
-func (v *NullableListWorldExperiencePlacePublishesItemRatingAnswers) Set(val *ListWorldExperiencePlacePublishesItemRatingAnswers) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperiencePlacePublishesItemRatingAnswers) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperiencePlacePublishesItemRatingAnswers) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperiencePlacePublishesItemRatingAnswers(val *ListWorldExperiencePlacePublishesItemRatingAnswers) *NullableListWorldExperiencePlacePublishesItemRatingAnswers {
-	return &NullableListWorldExperiencePlacePublishesItemRatingAnswers{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperiencePlacePublishesItemRatingAnswers) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperiencePlacePublishesItemRatingAnswers) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperiencePlacePublishesResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldExperiencePlacePublishesResponse struct {
-	// The rows.
-	Data []ListWorldExperiencePlacePublishesItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListWorldExperiencePlacePublishesResponse instantiates a new ListWorldExperiencePlacePublishesResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperiencePlacePublishesResponse(data []ListWorldExperiencePlacePublishesItem) *ListWorldExperiencePlacePublishesResponse {
-	this := ListWorldExperiencePlacePublishesResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListWorldExperiencePlacePublishesResponseWithDefaults instantiates a new ListWorldExperiencePlacePublishesResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperiencePlacePublishesResponseWithDefaults() *ListWorldExperiencePlacePublishesResponse {
-	this := ListWorldExperiencePlacePublishesResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListWorldExperiencePlacePublishesResponse) GetData() []ListWorldExperiencePlacePublishesItem {
-	if o == nil {
-		var ret []ListWorldExperiencePlacePublishesItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesResponse) GetDataOk() ([]ListWorldExperiencePlacePublishesItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListWorldExperiencePlacePublishesResponse) SetData(v []ListWorldExperiencePlacePublishesItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldExperiencePlacePublishesResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldExperiencePlacePublishesResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldExperiencePlacePublishesResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacePublishesResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacePublishesResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldExperiencePlacePublishesResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListWorldExperiencePlacePublishesResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperiencePlacePublishesResponse struct {
-	value *ListWorldExperiencePlacePublishesResponse
-	isSet bool
-}
-
-func (v NullableListWorldExperiencePlacePublishesResponse) Get() *ListWorldExperiencePlacePublishesResponse {
-	return v.value
-}
-
-func (v *NullableListWorldExperiencePlacePublishesResponse) Set(val *ListWorldExperiencePlacePublishesResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperiencePlacePublishesResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperiencePlacePublishesResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperiencePlacePublishesResponse(val *ListWorldExperiencePlacePublishesResponse) *NullableListWorldExperiencePlacePublishesResponse {
-	return &NullableListWorldExperiencePlacePublishesResponse{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperiencePlacePublishesResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperiencePlacePublishesResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperiencePlaceVersionsItem struct for ListWorldExperiencePlaceVersionsItem
-type ListWorldExperiencePlaceVersionsItem struct {
-	Id string `json:"id"`
-	PlaceId string `json:"placeId"`
-	Number float32 `json:"number"`
-	BundleSha256 string `json:"bundleSha256"`
-	BundleBytes float32 `json:"bundleBytes"`
-	Notes string `json:"notes"`
-	Current bool `json:"current"`
-	// 'release' | 'test' (cloud playtest, never current).
-	Kind string `json:"kind"`
-	// 'none' | 'optional' | 'required': whether a client must run LocalScripts to play it (03 §3.2).
-	ClientScripts string `json:"clientScripts"`
-	CreatedAt string `json:"createdAt"`
-}
-
-// NewListWorldExperiencePlaceVersionsItem instantiates a new ListWorldExperiencePlaceVersionsItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperiencePlaceVersionsItem(id string, placeId string, number float32, bundleSha256 string, bundleBytes float32, notes string, current bool, kind string, clientScripts string, createdAt string) *ListWorldExperiencePlaceVersionsItem {
-	this := ListWorldExperiencePlaceVersionsItem{}
-	this.Id = id
-	this.PlaceId = placeId
-	this.Number = number
-	this.BundleSha256 = bundleSha256
-	this.BundleBytes = bundleBytes
-	this.Notes = notes
-	this.Current = current
-	this.Kind = kind
-	this.ClientScripts = clientScripts
-	this.CreatedAt = createdAt
-	return &this
-}
-
-// NewListWorldExperiencePlaceVersionsItemWithDefaults instantiates a new ListWorldExperiencePlaceVersionsItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperiencePlaceVersionsItemWithDefaults() *ListWorldExperiencePlaceVersionsItem {
-	this := ListWorldExperiencePlaceVersionsItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListWorldExperiencePlaceVersionsItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaceVersionsItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListWorldExperiencePlaceVersionsItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetPlaceId returns the PlaceId field value
-func (o *ListWorldExperiencePlaceVersionsItem) GetPlaceId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.PlaceId
-}
-
-// GetPlaceIdOk returns a tuple with the PlaceId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaceVersionsItem) GetPlaceIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PlaceId, true
-}
-
-// SetPlaceId sets field value
-func (o *ListWorldExperiencePlaceVersionsItem) SetPlaceId(v string) {
-	o.PlaceId = v
-}
-
-// GetNumber returns the Number field value
-func (o *ListWorldExperiencePlaceVersionsItem) GetNumber() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Number
-}
-
-// GetNumberOk returns a tuple with the Number field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaceVersionsItem) GetNumberOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Number, true
-}
-
-// SetNumber sets field value
-func (o *ListWorldExperiencePlaceVersionsItem) SetNumber(v float32) {
-	o.Number = v
-}
-
-// GetBundleSha256 returns the BundleSha256 field value
-func (o *ListWorldExperiencePlaceVersionsItem) GetBundleSha256() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.BundleSha256
-}
-
-// GetBundleSha256Ok returns a tuple with the BundleSha256 field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaceVersionsItem) GetBundleSha256Ok() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.BundleSha256, true
-}
-
-// SetBundleSha256 sets field value
-func (o *ListWorldExperiencePlaceVersionsItem) SetBundleSha256(v string) {
-	o.BundleSha256 = v
-}
-
-// GetBundleBytes returns the BundleBytes field value
-func (o *ListWorldExperiencePlaceVersionsItem) GetBundleBytes() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.BundleBytes
-}
-
-// GetBundleBytesOk returns a tuple with the BundleBytes field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaceVersionsItem) GetBundleBytesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.BundleBytes, true
-}
-
-// SetBundleBytes sets field value
-func (o *ListWorldExperiencePlaceVersionsItem) SetBundleBytes(v float32) {
-	o.BundleBytes = v
-}
-
-// GetNotes returns the Notes field value
-func (o *ListWorldExperiencePlaceVersionsItem) GetNotes() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Notes
-}
-
-// GetNotesOk returns a tuple with the Notes field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaceVersionsItem) GetNotesOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Notes, true
-}
-
-// SetNotes sets field value
-func (o *ListWorldExperiencePlaceVersionsItem) SetNotes(v string) {
-	o.Notes = v
-}
-
-// GetCurrent returns the Current field value
-func (o *ListWorldExperiencePlaceVersionsItem) GetCurrent() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Current
-}
-
-// GetCurrentOk returns a tuple with the Current field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaceVersionsItem) GetCurrentOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Current, true
-}
-
-// SetCurrent sets field value
-func (o *ListWorldExperiencePlaceVersionsItem) SetCurrent(v bool) {
-	o.Current = v
-}
-
-// GetKind returns the Kind field value
-func (o *ListWorldExperiencePlaceVersionsItem) GetKind() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Kind
-}
-
-// GetKindOk returns a tuple with the Kind field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaceVersionsItem) GetKindOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Kind, true
-}
-
-// SetKind sets field value
-func (o *ListWorldExperiencePlaceVersionsItem) SetKind(v string) {
-	o.Kind = v
-}
-
-// GetClientScripts returns the ClientScripts field value
-func (o *ListWorldExperiencePlaceVersionsItem) GetClientScripts() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ClientScripts
-}
-
-// GetClientScriptsOk returns a tuple with the ClientScripts field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaceVersionsItem) GetClientScriptsOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ClientScripts, true
-}
-
-// SetClientScripts sets field value
-func (o *ListWorldExperiencePlaceVersionsItem) SetClientScripts(v string) {
-	o.ClientScripts = v
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *ListWorldExperiencePlaceVersionsItem) GetCreatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaceVersionsItem) GetCreatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *ListWorldExperiencePlaceVersionsItem) SetCreatedAt(v string) {
-	o.CreatedAt = v
-}
-
-func (o ListWorldExperiencePlaceVersionsItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["placeId"] = o.PlaceId
-	}
-	if true {
-		toSerialize["number"] = o.Number
-	}
-	if true {
-		toSerialize["bundleSha256"] = o.BundleSha256
-	}
-	if true {
-		toSerialize["bundleBytes"] = o.BundleBytes
-	}
-	if true {
-		toSerialize["notes"] = o.Notes
-	}
-	if true {
-		toSerialize["current"] = o.Current
-	}
-	if true {
-		toSerialize["kind"] = o.Kind
-	}
-	if true {
-		toSerialize["clientScripts"] = o.ClientScripts
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperiencePlaceVersionsItem struct {
-	value *ListWorldExperiencePlaceVersionsItem
-	isSet bool
-}
-
-func (v NullableListWorldExperiencePlaceVersionsItem) Get() *ListWorldExperiencePlaceVersionsItem {
-	return v.value
-}
-
-func (v *NullableListWorldExperiencePlaceVersionsItem) Set(val *ListWorldExperiencePlaceVersionsItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperiencePlaceVersionsItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperiencePlaceVersionsItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperiencePlaceVersionsItem(val *ListWorldExperiencePlaceVersionsItem) *NullableListWorldExperiencePlaceVersionsItem {
-	return &NullableListWorldExperiencePlaceVersionsItem{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperiencePlaceVersionsItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperiencePlaceVersionsItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperiencePlaceVersionsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldExperiencePlaceVersionsResponse struct {
-	// The rows.
-	Data []ListWorldExperiencePlaceVersionsItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListWorldExperiencePlaceVersionsResponse instantiates a new ListWorldExperiencePlaceVersionsResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperiencePlaceVersionsResponse(data []ListWorldExperiencePlaceVersionsItem) *ListWorldExperiencePlaceVersionsResponse {
-	this := ListWorldExperiencePlaceVersionsResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListWorldExperiencePlaceVersionsResponseWithDefaults instantiates a new ListWorldExperiencePlaceVersionsResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperiencePlaceVersionsResponseWithDefaults() *ListWorldExperiencePlaceVersionsResponse {
-	this := ListWorldExperiencePlaceVersionsResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListWorldExperiencePlaceVersionsResponse) GetData() []ListWorldExperiencePlaceVersionsItem {
-	if o == nil {
-		var ret []ListWorldExperiencePlaceVersionsItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaceVersionsResponse) GetDataOk() ([]ListWorldExperiencePlaceVersionsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListWorldExperiencePlaceVersionsResponse) SetData(v []ListWorldExperiencePlaceVersionsItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldExperiencePlaceVersionsResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaceVersionsResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlaceVersionsResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldExperiencePlaceVersionsResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldExperiencePlaceVersionsResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaceVersionsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlaceVersionsResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldExperiencePlaceVersionsResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListWorldExperiencePlaceVersionsResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperiencePlaceVersionsResponse struct {
-	value *ListWorldExperiencePlaceVersionsResponse
-	isSet bool
-}
-
-func (v NullableListWorldExperiencePlaceVersionsResponse) Get() *ListWorldExperiencePlaceVersionsResponse {
-	return v.value
-}
-
-func (v *NullableListWorldExperiencePlaceVersionsResponse) Set(val *ListWorldExperiencePlaceVersionsResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperiencePlaceVersionsResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperiencePlaceVersionsResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperiencePlaceVersionsResponse(val *ListWorldExperiencePlaceVersionsResponse) *NullableListWorldExperiencePlaceVersionsResponse {
-	return &NullableListWorldExperiencePlaceVersionsResponse{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperiencePlaceVersionsResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperiencePlaceVersionsResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperiencePlacesItem struct for ListWorldExperiencePlacesItem
-type ListWorldExperiencePlacesItem struct {
-	Id string `json:"id"`
-	ExperienceId string `json:"experienceId"`
-	Name string `json:"name"`
-	IsStart bool `json:"isStart"`
-	MaxPlayers float32 `json:"maxPlayers"`
-	FillTargetPct float32 `json:"fillTargetPct"`
-	SocialSlots float32 `json:"socialSlots"`
-	EmptyShutdownS float32 `json:"emptyShutdownS"`
-	CurrentVersionId NullableString `json:"currentVersionId,omitempty"`
-	// Staged rollout: this share of new joins lands on rolloutVersionId.
-	RolloutVersionId NullableString `json:"rolloutVersionId,omitempty"`
-	RolloutPercent float32 `json:"rolloutPercent"`
-	CreatedAt string `json:"createdAt"`
-}
-
-// NewListWorldExperiencePlacesItem instantiates a new ListWorldExperiencePlacesItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperiencePlacesItem(id string, experienceId string, name string, isStart bool, maxPlayers float32, fillTargetPct float32, socialSlots float32, emptyShutdownS float32, rolloutPercent float32, createdAt string) *ListWorldExperiencePlacesItem {
-	this := ListWorldExperiencePlacesItem{}
-	this.Id = id
-	this.ExperienceId = experienceId
-	this.Name = name
-	this.IsStart = isStart
-	this.MaxPlayers = maxPlayers
-	this.FillTargetPct = fillTargetPct
-	this.SocialSlots = socialSlots
-	this.EmptyShutdownS = emptyShutdownS
-	this.RolloutPercent = rolloutPercent
-	this.CreatedAt = createdAt
-	return &this
-}
-
-// NewListWorldExperiencePlacesItemWithDefaults instantiates a new ListWorldExperiencePlacesItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperiencePlacesItemWithDefaults() *ListWorldExperiencePlacesItem {
-	this := ListWorldExperiencePlacesItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListWorldExperiencePlacesItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacesItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListWorldExperiencePlacesItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetExperienceId returns the ExperienceId field value
-func (o *ListWorldExperiencePlacesItem) GetExperienceId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ExperienceId
-}
-
-// GetExperienceIdOk returns a tuple with the ExperienceId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacesItem) GetExperienceIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ExperienceId, true
-}
-
-// SetExperienceId sets field value
-func (o *ListWorldExperiencePlacesItem) SetExperienceId(v string) {
-	o.ExperienceId = v
-}
-
-// GetName returns the Name field value
-func (o *ListWorldExperiencePlacesItem) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacesItem) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *ListWorldExperiencePlacesItem) SetName(v string) {
-	o.Name = v
-}
-
-// GetIsStart returns the IsStart field value
-func (o *ListWorldExperiencePlacesItem) GetIsStart() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.IsStart
-}
-
-// GetIsStartOk returns a tuple with the IsStart field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacesItem) GetIsStartOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.IsStart, true
-}
-
-// SetIsStart sets field value
-func (o *ListWorldExperiencePlacesItem) SetIsStart(v bool) {
-	o.IsStart = v
-}
-
-// GetMaxPlayers returns the MaxPlayers field value
-func (o *ListWorldExperiencePlacesItem) GetMaxPlayers() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.MaxPlayers
-}
-
-// GetMaxPlayersOk returns a tuple with the MaxPlayers field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacesItem) GetMaxPlayersOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MaxPlayers, true
-}
-
-// SetMaxPlayers sets field value
-func (o *ListWorldExperiencePlacesItem) SetMaxPlayers(v float32) {
-	o.MaxPlayers = v
-}
-
-// GetFillTargetPct returns the FillTargetPct field value
-func (o *ListWorldExperiencePlacesItem) GetFillTargetPct() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.FillTargetPct
-}
-
-// GetFillTargetPctOk returns a tuple with the FillTargetPct field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacesItem) GetFillTargetPctOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.FillTargetPct, true
-}
-
-// SetFillTargetPct sets field value
-func (o *ListWorldExperiencePlacesItem) SetFillTargetPct(v float32) {
-	o.FillTargetPct = v
-}
-
-// GetSocialSlots returns the SocialSlots field value
-func (o *ListWorldExperiencePlacesItem) GetSocialSlots() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.SocialSlots
-}
-
-// GetSocialSlotsOk returns a tuple with the SocialSlots field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacesItem) GetSocialSlotsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SocialSlots, true
-}
-
-// SetSocialSlots sets field value
-func (o *ListWorldExperiencePlacesItem) SetSocialSlots(v float32) {
-	o.SocialSlots = v
-}
-
-// GetEmptyShutdownS returns the EmptyShutdownS field value
-func (o *ListWorldExperiencePlacesItem) GetEmptyShutdownS() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.EmptyShutdownS
-}
-
-// GetEmptyShutdownSOk returns a tuple with the EmptyShutdownS field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacesItem) GetEmptyShutdownSOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.EmptyShutdownS, true
-}
-
-// SetEmptyShutdownS sets field value
-func (o *ListWorldExperiencePlacesItem) SetEmptyShutdownS(v float32) {
-	o.EmptyShutdownS = v
-}
-
-// GetCurrentVersionId returns the CurrentVersionId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacesItem) GetCurrentVersionId() string {
-	if o == nil || o.CurrentVersionId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.CurrentVersionId.Get()
-}
-
-// GetCurrentVersionIdOk returns a tuple with the CurrentVersionId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacesItem) GetCurrentVersionIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.CurrentVersionId.Get(), o.CurrentVersionId.IsSet()
-}
-
-// HasCurrentVersionId returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacesItem) HasCurrentVersionId() bool {
-	if o != nil && o.CurrentVersionId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCurrentVersionId gets a reference to the given NullableString and assigns it to the CurrentVersionId field.
-func (o *ListWorldExperiencePlacesItem) SetCurrentVersionId(v string) {
-	o.CurrentVersionId.Set(&v)
-}
-// SetCurrentVersionIdNil sets the value for CurrentVersionId to be an explicit nil
-func (o *ListWorldExperiencePlacesItem) SetCurrentVersionIdNil() {
-	o.CurrentVersionId.Set(nil)
-}
-
-// UnsetCurrentVersionId ensures that no value is present for CurrentVersionId, not even an explicit nil
-func (o *ListWorldExperiencePlacesItem) UnsetCurrentVersionId() {
-	o.CurrentVersionId.Unset()
-}
-
-// GetRolloutVersionId returns the RolloutVersionId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlacesItem) GetRolloutVersionId() string {
-	if o == nil || o.RolloutVersionId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.RolloutVersionId.Get()
-}
-
-// GetRolloutVersionIdOk returns a tuple with the RolloutVersionId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlacesItem) GetRolloutVersionIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RolloutVersionId.Get(), o.RolloutVersionId.IsSet()
-}
-
-// HasRolloutVersionId returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacesItem) HasRolloutVersionId() bool {
-	if o != nil && o.RolloutVersionId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRolloutVersionId gets a reference to the given NullableString and assigns it to the RolloutVersionId field.
-func (o *ListWorldExperiencePlacesItem) SetRolloutVersionId(v string) {
-	o.RolloutVersionId.Set(&v)
-}
-// SetRolloutVersionIdNil sets the value for RolloutVersionId to be an explicit nil
-func (o *ListWorldExperiencePlacesItem) SetRolloutVersionIdNil() {
-	o.RolloutVersionId.Set(nil)
-}
-
-// UnsetRolloutVersionId ensures that no value is present for RolloutVersionId, not even an explicit nil
-func (o *ListWorldExperiencePlacesItem) UnsetRolloutVersionId() {
-	o.RolloutVersionId.Unset()
-}
-
-// GetRolloutPercent returns the RolloutPercent field value
-func (o *ListWorldExperiencePlacesItem) GetRolloutPercent() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.RolloutPercent
-}
-
-// GetRolloutPercentOk returns a tuple with the RolloutPercent field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacesItem) GetRolloutPercentOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.RolloutPercent, true
-}
-
-// SetRolloutPercent sets field value
-func (o *ListWorldExperiencePlacesItem) SetRolloutPercent(v float32) {
-	o.RolloutPercent = v
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *ListWorldExperiencePlacesItem) GetCreatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacesItem) GetCreatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *ListWorldExperiencePlacesItem) SetCreatedAt(v string) {
-	o.CreatedAt = v
-}
-
-func (o ListWorldExperiencePlacesItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["experienceId"] = o.ExperienceId
-	}
-	if true {
-		toSerialize["name"] = o.Name
-	}
-	if true {
-		toSerialize["isStart"] = o.IsStart
-	}
-	if true {
-		toSerialize["maxPlayers"] = o.MaxPlayers
-	}
-	if true {
-		toSerialize["fillTargetPct"] = o.FillTargetPct
-	}
-	if true {
-		toSerialize["socialSlots"] = o.SocialSlots
-	}
-	if true {
-		toSerialize["emptyShutdownS"] = o.EmptyShutdownS
-	}
-	if o.CurrentVersionId.IsSet() {
-		toSerialize["currentVersionId"] = o.CurrentVersionId.Get()
-	}
-	if o.RolloutVersionId.IsSet() {
-		toSerialize["rolloutVersionId"] = o.RolloutVersionId.Get()
-	}
-	if true {
-		toSerialize["rolloutPercent"] = o.RolloutPercent
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperiencePlacesItem struct {
-	value *ListWorldExperiencePlacesItem
-	isSet bool
-}
-
-func (v NullableListWorldExperiencePlacesItem) Get() *ListWorldExperiencePlacesItem {
-	return v.value
-}
-
-func (v *NullableListWorldExperiencePlacesItem) Set(val *ListWorldExperiencePlacesItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperiencePlacesItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperiencePlacesItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperiencePlacesItem(val *ListWorldExperiencePlacesItem) *NullableListWorldExperiencePlacesItem {
-	return &NullableListWorldExperiencePlacesItem{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperiencePlacesItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperiencePlacesItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperiencePlacesResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldExperiencePlacesResponse struct {
-	// The rows.
-	Data []ListWorldExperiencePlacesItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListWorldExperiencePlacesResponse instantiates a new ListWorldExperiencePlacesResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperiencePlacesResponse(data []ListWorldExperiencePlacesItem) *ListWorldExperiencePlacesResponse {
-	this := ListWorldExperiencePlacesResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListWorldExperiencePlacesResponseWithDefaults instantiates a new ListWorldExperiencePlacesResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperiencePlacesResponseWithDefaults() *ListWorldExperiencePlacesResponse {
-	this := ListWorldExperiencePlacesResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListWorldExperiencePlacesResponse) GetData() []ListWorldExperiencePlacesItem {
-	if o == nil {
-		var ret []ListWorldExperiencePlacesItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacesResponse) GetDataOk() ([]ListWorldExperiencePlacesItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListWorldExperiencePlacesResponse) SetData(v []ListWorldExperiencePlacesItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldExperiencePlacesResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacesResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacesResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldExperiencePlacesResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldExperiencePlacesResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlacesResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlacesResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldExperiencePlacesResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListWorldExperiencePlacesResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperiencePlacesResponse struct {
-	value *ListWorldExperiencePlacesResponse
-	isSet bool
-}
-
-func (v NullableListWorldExperiencePlacesResponse) Get() *ListWorldExperiencePlacesResponse {
-	return v.value
-}
-
-func (v *NullableListWorldExperiencePlacesResponse) Set(val *ListWorldExperiencePlacesResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperiencePlacesResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperiencePlacesResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperiencePlacesResponse(val *ListWorldExperiencePlacesResponse) *NullableListWorldExperiencePlacesResponse {
-	return &NullableListWorldExperiencePlacesResponse{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperiencePlacesResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperiencePlacesResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperiencePlaytestersItem struct for ListWorldExperiencePlaytestersItem
-type ListWorldExperiencePlaytestersItem struct {
-	UserId string `json:"userId"`
-	Handle NullableString `json:"handle,omitempty"`
-	DisplayName NullableString `json:"displayName,omitempty"`
-	AddedAt string `json:"addedAt"`
-}
-
-// NewListWorldExperiencePlaytestersItem instantiates a new ListWorldExperiencePlaytestersItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperiencePlaytestersItem(userId string, addedAt string) *ListWorldExperiencePlaytestersItem {
-	this := ListWorldExperiencePlaytestersItem{}
-	this.UserId = userId
-	this.AddedAt = addedAt
-	return &this
-}
-
-// NewListWorldExperiencePlaytestersItemWithDefaults instantiates a new ListWorldExperiencePlaytestersItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperiencePlaytestersItemWithDefaults() *ListWorldExperiencePlaytestersItem {
-	this := ListWorldExperiencePlaytestersItem{}
-	return &this
-}
-
-// GetUserId returns the UserId field value
-func (o *ListWorldExperiencePlaytestersItem) GetUserId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.UserId
-}
-
-// GetUserIdOk returns a tuple with the UserId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaytestersItem) GetUserIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UserId, true
-}
-
-// SetUserId sets field value
-func (o *ListWorldExperiencePlaytestersItem) SetUserId(v string) {
-	o.UserId = v
-}
-
-// GetHandle returns the Handle field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlaytestersItem) GetHandle() string {
-	if o == nil || o.Handle.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Handle.Get()
-}
-
-// GetHandleOk returns a tuple with the Handle field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlaytestersItem) GetHandleOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Handle.Get(), o.Handle.IsSet()
-}
-
-// HasHandle returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlaytestersItem) HasHandle() bool {
-	if o != nil && o.Handle.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetHandle gets a reference to the given NullableString and assigns it to the Handle field.
-func (o *ListWorldExperiencePlaytestersItem) SetHandle(v string) {
-	o.Handle.Set(&v)
-}
-// SetHandleNil sets the value for Handle to be an explicit nil
-func (o *ListWorldExperiencePlaytestersItem) SetHandleNil() {
-	o.Handle.Set(nil)
-}
-
-// UnsetHandle ensures that no value is present for Handle, not even an explicit nil
-func (o *ListWorldExperiencePlaytestersItem) UnsetHandle() {
-	o.Handle.Unset()
-}
-
-// GetDisplayName returns the DisplayName field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencePlaytestersItem) GetDisplayName() string {
-	if o == nil || o.DisplayName.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.DisplayName.Get()
-}
-
-// GetDisplayNameOk returns a tuple with the DisplayName field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencePlaytestersItem) GetDisplayNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DisplayName.Get(), o.DisplayName.IsSet()
-}
-
-// HasDisplayName returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlaytestersItem) HasDisplayName() bool {
-	if o != nil && o.DisplayName.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDisplayName gets a reference to the given NullableString and assigns it to the DisplayName field.
-func (o *ListWorldExperiencePlaytestersItem) SetDisplayName(v string) {
-	o.DisplayName.Set(&v)
-}
-// SetDisplayNameNil sets the value for DisplayName to be an explicit nil
-func (o *ListWorldExperiencePlaytestersItem) SetDisplayNameNil() {
-	o.DisplayName.Set(nil)
-}
-
-// UnsetDisplayName ensures that no value is present for DisplayName, not even an explicit nil
-func (o *ListWorldExperiencePlaytestersItem) UnsetDisplayName() {
-	o.DisplayName.Unset()
-}
-
-// GetAddedAt returns the AddedAt field value
-func (o *ListWorldExperiencePlaytestersItem) GetAddedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.AddedAt
-}
-
-// GetAddedAtOk returns a tuple with the AddedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaytestersItem) GetAddedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.AddedAt, true
-}
-
-// SetAddedAt sets field value
-func (o *ListWorldExperiencePlaytestersItem) SetAddedAt(v string) {
-	o.AddedAt = v
-}
-
-func (o ListWorldExperiencePlaytestersItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["userId"] = o.UserId
-	}
-	if o.Handle.IsSet() {
-		toSerialize["handle"] = o.Handle.Get()
-	}
-	if o.DisplayName.IsSet() {
-		toSerialize["displayName"] = o.DisplayName.Get()
-	}
-	if true {
-		toSerialize["addedAt"] = o.AddedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperiencePlaytestersItem struct {
-	value *ListWorldExperiencePlaytestersItem
-	isSet bool
-}
-
-func (v NullableListWorldExperiencePlaytestersItem) Get() *ListWorldExperiencePlaytestersItem {
-	return v.value
-}
-
-func (v *NullableListWorldExperiencePlaytestersItem) Set(val *ListWorldExperiencePlaytestersItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperiencePlaytestersItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperiencePlaytestersItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperiencePlaytestersItem(val *ListWorldExperiencePlaytestersItem) *NullableListWorldExperiencePlaytestersItem {
-	return &NullableListWorldExperiencePlaytestersItem{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperiencePlaytestersItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperiencePlaytestersItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperiencePlaytestersResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldExperiencePlaytestersResponse struct {
-	// The rows.
-	Data []ListWorldExperiencePlaytestersItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListWorldExperiencePlaytestersResponse instantiates a new ListWorldExperiencePlaytestersResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperiencePlaytestersResponse(data []ListWorldExperiencePlaytestersItem) *ListWorldExperiencePlaytestersResponse {
-	this := ListWorldExperiencePlaytestersResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListWorldExperiencePlaytestersResponseWithDefaults instantiates a new ListWorldExperiencePlaytestersResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperiencePlaytestersResponseWithDefaults() *ListWorldExperiencePlaytestersResponse {
-	this := ListWorldExperiencePlaytestersResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListWorldExperiencePlaytestersResponse) GetData() []ListWorldExperiencePlaytestersItem {
-	if o == nil {
-		var ret []ListWorldExperiencePlaytestersItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaytestersResponse) GetDataOk() ([]ListWorldExperiencePlaytestersItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListWorldExperiencePlaytestersResponse) SetData(v []ListWorldExperiencePlaytestersItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldExperiencePlaytestersResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaytestersResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlaytestersResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldExperiencePlaytestersResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldExperiencePlaytestersResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencePlaytestersResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListWorldExperiencePlaytestersResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldExperiencePlaytestersResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListWorldExperiencePlaytestersResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperiencePlaytestersResponse struct {
-	value *ListWorldExperiencePlaytestersResponse
-	isSet bool
-}
-
-func (v NullableListWorldExperiencePlaytestersResponse) Get() *ListWorldExperiencePlaytestersResponse {
-	return v.value
-}
-
-func (v *NullableListWorldExperiencePlaytestersResponse) Set(val *ListWorldExperiencePlaytestersResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperiencePlaytestersResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperiencePlaytestersResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperiencePlaytestersResponse(val *ListWorldExperiencePlaytestersResponse) *NullableListWorldExperiencePlaytestersResponse {
-	return &NullableListWorldExperiencePlaytestersResponse{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperiencePlaytestersResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperiencePlaytestersResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperienceProductsItem struct for ListWorldExperienceProductsItem
-type ListWorldExperienceProductsItem struct {
-	Id string `json:"id"`
-	ExperienceId string `json:"experienceId"`
-	Kind string `json:"kind"`
-	Name string `json:"name"`
-	Description string `json:"description"`
-	IconUrl NullableString `json:"iconUrl,omitempty"`
-	PriceCents float32 `json:"priceCents"`
-	RegionalPrices map[string]interface{} `json:"regionalPrices"`
-	PlaceId NullableString `json:"placeId,omitempty"`
-	Active bool `json:"active"`
-	PaidRandom bool `json:"paidRandom"`
-	Tradeable bool `json:"tradeable"`
-	DropTableId NullableString `json:"dropTableId,omitempty"`
-	HourlyLimit float32 `json:"hourlyLimit"`
-	CreatedAt string `json:"createdAt"`
-	UpdatedAt string `json:"updatedAt"`
-	ArchivedAt NullableString `json:"archivedAt,omitempty"`
-}
-
-// NewListWorldExperienceProductsItem instantiates a new ListWorldExperienceProductsItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperienceProductsItem(id string, experienceId string, kind string, name string, description string, priceCents float32, regionalPrices map[string]interface{}, active bool, paidRandom bool, tradeable bool, hourlyLimit float32, createdAt string, updatedAt string) *ListWorldExperienceProductsItem {
-	this := ListWorldExperienceProductsItem{}
-	this.Id = id
-	this.ExperienceId = experienceId
-	this.Kind = kind
-	this.Name = name
-	this.Description = description
-	this.PriceCents = priceCents
-	this.RegionalPrices = regionalPrices
-	this.Active = active
-	this.PaidRandom = paidRandom
-	this.Tradeable = tradeable
-	this.HourlyLimit = hourlyLimit
-	this.CreatedAt = createdAt
-	this.UpdatedAt = updatedAt
-	return &this
-}
-
-// NewListWorldExperienceProductsItemWithDefaults instantiates a new ListWorldExperienceProductsItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperienceProductsItemWithDefaults() *ListWorldExperienceProductsItem {
-	this := ListWorldExperienceProductsItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListWorldExperienceProductsItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceProductsItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListWorldExperienceProductsItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetExperienceId returns the ExperienceId field value
-func (o *ListWorldExperienceProductsItem) GetExperienceId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ExperienceId
-}
-
-// GetExperienceIdOk returns a tuple with the ExperienceId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceProductsItem) GetExperienceIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ExperienceId, true
-}
-
-// SetExperienceId sets field value
-func (o *ListWorldExperienceProductsItem) SetExperienceId(v string) {
-	o.ExperienceId = v
-}
-
-// GetKind returns the Kind field value
-func (o *ListWorldExperienceProductsItem) GetKind() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Kind
-}
-
-// GetKindOk returns a tuple with the Kind field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceProductsItem) GetKindOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Kind, true
-}
-
-// SetKind sets field value
-func (o *ListWorldExperienceProductsItem) SetKind(v string) {
-	o.Kind = v
-}
-
-// GetName returns the Name field value
-func (o *ListWorldExperienceProductsItem) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceProductsItem) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *ListWorldExperienceProductsItem) SetName(v string) {
-	o.Name = v
-}
-
-// GetDescription returns the Description field value
-func (o *ListWorldExperienceProductsItem) GetDescription() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Description
-}
-
-// GetDescriptionOk returns a tuple with the Description field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceProductsItem) GetDescriptionOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Description, true
-}
-
-// SetDescription sets field value
-func (o *ListWorldExperienceProductsItem) SetDescription(v string) {
-	o.Description = v
-}
-
-// GetIconUrl returns the IconUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperienceProductsItem) GetIconUrl() string {
-	if o == nil || o.IconUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.IconUrl.Get()
-}
-
-// GetIconUrlOk returns a tuple with the IconUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperienceProductsItem) GetIconUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.IconUrl.Get(), o.IconUrl.IsSet()
-}
-
-// HasIconUrl returns a boolean if a field has been set.
-func (o *ListWorldExperienceProductsItem) HasIconUrl() bool {
-	if o != nil && o.IconUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetIconUrl gets a reference to the given NullableString and assigns it to the IconUrl field.
-func (o *ListWorldExperienceProductsItem) SetIconUrl(v string) {
-	o.IconUrl.Set(&v)
-}
-// SetIconUrlNil sets the value for IconUrl to be an explicit nil
-func (o *ListWorldExperienceProductsItem) SetIconUrlNil() {
-	o.IconUrl.Set(nil)
-}
-
-// UnsetIconUrl ensures that no value is present for IconUrl, not even an explicit nil
-func (o *ListWorldExperienceProductsItem) UnsetIconUrl() {
-	o.IconUrl.Unset()
-}
-
-// GetPriceCents returns the PriceCents field value
-func (o *ListWorldExperienceProductsItem) GetPriceCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.PriceCents
-}
-
-// GetPriceCentsOk returns a tuple with the PriceCents field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceProductsItem) GetPriceCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PriceCents, true
-}
-
-// SetPriceCents sets field value
-func (o *ListWorldExperienceProductsItem) SetPriceCents(v float32) {
-	o.PriceCents = v
-}
-
-// GetRegionalPrices returns the RegionalPrices field value
-func (o *ListWorldExperienceProductsItem) GetRegionalPrices() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
-		return ret
-	}
-
-	return o.RegionalPrices
-}
-
-// GetRegionalPricesOk returns a tuple with the RegionalPrices field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceProductsItem) GetRegionalPricesOk() (map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RegionalPrices, true
-}
-
-// SetRegionalPrices sets field value
-func (o *ListWorldExperienceProductsItem) SetRegionalPrices(v map[string]interface{}) {
-	o.RegionalPrices = v
-}
-
-// GetPlaceId returns the PlaceId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperienceProductsItem) GetPlaceId() string {
-	if o == nil || o.PlaceId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.PlaceId.Get()
-}
-
-// GetPlaceIdOk returns a tuple with the PlaceId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperienceProductsItem) GetPlaceIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PlaceId.Get(), o.PlaceId.IsSet()
-}
-
-// HasPlaceId returns a boolean if a field has been set.
-func (o *ListWorldExperienceProductsItem) HasPlaceId() bool {
-	if o != nil && o.PlaceId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPlaceId gets a reference to the given NullableString and assigns it to the PlaceId field.
-func (o *ListWorldExperienceProductsItem) SetPlaceId(v string) {
-	o.PlaceId.Set(&v)
-}
-// SetPlaceIdNil sets the value for PlaceId to be an explicit nil
-func (o *ListWorldExperienceProductsItem) SetPlaceIdNil() {
-	o.PlaceId.Set(nil)
-}
-
-// UnsetPlaceId ensures that no value is present for PlaceId, not even an explicit nil
-func (o *ListWorldExperienceProductsItem) UnsetPlaceId() {
-	o.PlaceId.Unset()
-}
-
-// GetActive returns the Active field value
-func (o *ListWorldExperienceProductsItem) GetActive() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Active
-}
-
-// GetActiveOk returns a tuple with the Active field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceProductsItem) GetActiveOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Active, true
-}
-
-// SetActive sets field value
-func (o *ListWorldExperienceProductsItem) SetActive(v bool) {
-	o.Active = v
-}
-
-// GetPaidRandom returns the PaidRandom field value
-func (o *ListWorldExperienceProductsItem) GetPaidRandom() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.PaidRandom
-}
-
-// GetPaidRandomOk returns a tuple with the PaidRandom field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceProductsItem) GetPaidRandomOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PaidRandom, true
-}
-
-// SetPaidRandom sets field value
-func (o *ListWorldExperienceProductsItem) SetPaidRandom(v bool) {
-	o.PaidRandom = v
-}
-
-// GetTradeable returns the Tradeable field value
-func (o *ListWorldExperienceProductsItem) GetTradeable() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Tradeable
-}
-
-// GetTradeableOk returns a tuple with the Tradeable field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceProductsItem) GetTradeableOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Tradeable, true
-}
-
-// SetTradeable sets field value
-func (o *ListWorldExperienceProductsItem) SetTradeable(v bool) {
-	o.Tradeable = v
-}
-
-// GetDropTableId returns the DropTableId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperienceProductsItem) GetDropTableId() string {
-	if o == nil || o.DropTableId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.DropTableId.Get()
-}
-
-// GetDropTableIdOk returns a tuple with the DropTableId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperienceProductsItem) GetDropTableIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DropTableId.Get(), o.DropTableId.IsSet()
-}
-
-// HasDropTableId returns a boolean if a field has been set.
-func (o *ListWorldExperienceProductsItem) HasDropTableId() bool {
-	if o != nil && o.DropTableId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDropTableId gets a reference to the given NullableString and assigns it to the DropTableId field.
-func (o *ListWorldExperienceProductsItem) SetDropTableId(v string) {
-	o.DropTableId.Set(&v)
-}
-// SetDropTableIdNil sets the value for DropTableId to be an explicit nil
-func (o *ListWorldExperienceProductsItem) SetDropTableIdNil() {
-	o.DropTableId.Set(nil)
-}
-
-// UnsetDropTableId ensures that no value is present for DropTableId, not even an explicit nil
-func (o *ListWorldExperienceProductsItem) UnsetDropTableId() {
-	o.DropTableId.Unset()
-}
-
-// GetHourlyLimit returns the HourlyLimit field value
-func (o *ListWorldExperienceProductsItem) GetHourlyLimit() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.HourlyLimit
-}
-
-// GetHourlyLimitOk returns a tuple with the HourlyLimit field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceProductsItem) GetHourlyLimitOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.HourlyLimit, true
-}
-
-// SetHourlyLimit sets field value
-func (o *ListWorldExperienceProductsItem) SetHourlyLimit(v float32) {
-	o.HourlyLimit = v
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *ListWorldExperienceProductsItem) GetCreatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceProductsItem) GetCreatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *ListWorldExperienceProductsItem) SetCreatedAt(v string) {
-	o.CreatedAt = v
-}
-
-// GetUpdatedAt returns the UpdatedAt field value
-func (o *ListWorldExperienceProductsItem) GetUpdatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.UpdatedAt
-}
-
-// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceProductsItem) GetUpdatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UpdatedAt, true
-}
-
-// SetUpdatedAt sets field value
-func (o *ListWorldExperienceProductsItem) SetUpdatedAt(v string) {
-	o.UpdatedAt = v
-}
-
-// GetArchivedAt returns the ArchivedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperienceProductsItem) GetArchivedAt() string {
-	if o == nil || o.ArchivedAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ArchivedAt.Get()
-}
-
-// GetArchivedAtOk returns a tuple with the ArchivedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperienceProductsItem) GetArchivedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ArchivedAt.Get(), o.ArchivedAt.IsSet()
-}
-
-// HasArchivedAt returns a boolean if a field has been set.
-func (o *ListWorldExperienceProductsItem) HasArchivedAt() bool {
-	if o != nil && o.ArchivedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetArchivedAt gets a reference to the given NullableString and assigns it to the ArchivedAt field.
-func (o *ListWorldExperienceProductsItem) SetArchivedAt(v string) {
-	o.ArchivedAt.Set(&v)
-}
-// SetArchivedAtNil sets the value for ArchivedAt to be an explicit nil
-func (o *ListWorldExperienceProductsItem) SetArchivedAtNil() {
-	o.ArchivedAt.Set(nil)
-}
-
-// UnsetArchivedAt ensures that no value is present for ArchivedAt, not even an explicit nil
-func (o *ListWorldExperienceProductsItem) UnsetArchivedAt() {
-	o.ArchivedAt.Unset()
-}
-
-func (o ListWorldExperienceProductsItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["experienceId"] = o.ExperienceId
-	}
-	if true {
-		toSerialize["kind"] = o.Kind
-	}
-	if true {
-		toSerialize["name"] = o.Name
-	}
-	if true {
-		toSerialize["description"] = o.Description
-	}
-	if o.IconUrl.IsSet() {
-		toSerialize["iconUrl"] = o.IconUrl.Get()
-	}
-	if true {
-		toSerialize["priceCents"] = o.PriceCents
-	}
-	if true {
-		toSerialize["regionalPrices"] = o.RegionalPrices
-	}
-	if o.PlaceId.IsSet() {
-		toSerialize["placeId"] = o.PlaceId.Get()
-	}
-	if true {
-		toSerialize["active"] = o.Active
-	}
-	if true {
-		toSerialize["paidRandom"] = o.PaidRandom
-	}
-	if true {
-		toSerialize["tradeable"] = o.Tradeable
-	}
-	if o.DropTableId.IsSet() {
-		toSerialize["dropTableId"] = o.DropTableId.Get()
-	}
-	if true {
-		toSerialize["hourlyLimit"] = o.HourlyLimit
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	if true {
-		toSerialize["updatedAt"] = o.UpdatedAt
-	}
-	if o.ArchivedAt.IsSet() {
-		toSerialize["archivedAt"] = o.ArchivedAt.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperienceProductsItem struct {
-	value *ListWorldExperienceProductsItem
-	isSet bool
-}
-
-func (v NullableListWorldExperienceProductsItem) Get() *ListWorldExperienceProductsItem {
-	return v.value
-}
-
-func (v *NullableListWorldExperienceProductsItem) Set(val *ListWorldExperienceProductsItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperienceProductsItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperienceProductsItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperienceProductsItem(val *ListWorldExperienceProductsItem) *NullableListWorldExperienceProductsItem {
-	return &NullableListWorldExperienceProductsItem{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperienceProductsItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperienceProductsItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperienceProductsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldExperienceProductsResponse struct {
-	// The rows.
-	Data []ListWorldExperienceProductsItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListWorldExperienceProductsResponse instantiates a new ListWorldExperienceProductsResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperienceProductsResponse(data []ListWorldExperienceProductsItem) *ListWorldExperienceProductsResponse {
-	this := ListWorldExperienceProductsResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListWorldExperienceProductsResponseWithDefaults instantiates a new ListWorldExperienceProductsResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperienceProductsResponseWithDefaults() *ListWorldExperienceProductsResponse {
-	this := ListWorldExperienceProductsResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListWorldExperienceProductsResponse) GetData() []ListWorldExperienceProductsItem {
-	if o == nil {
-		var ret []ListWorldExperienceProductsItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceProductsResponse) GetDataOk() ([]ListWorldExperienceProductsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListWorldExperienceProductsResponse) SetData(v []ListWorldExperienceProductsItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldExperienceProductsResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceProductsResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListWorldExperienceProductsResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldExperienceProductsResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldExperienceProductsResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceProductsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListWorldExperienceProductsResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldExperienceProductsResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListWorldExperienceProductsResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperienceProductsResponse struct {
-	value *ListWorldExperienceProductsResponse
-	isSet bool
-}
-
-func (v NullableListWorldExperienceProductsResponse) Get() *ListWorldExperienceProductsResponse {
-	return v.value
-}
-
-func (v *NullableListWorldExperienceProductsResponse) Set(val *ListWorldExperienceProductsResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperienceProductsResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperienceProductsResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperienceProductsResponse(val *ListWorldExperienceProductsResponse) *NullableListWorldExperienceProductsResponse {
-	return &NullableListWorldExperienceProductsResponse{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperienceProductsResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperienceProductsResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperienceReceiptsItem struct for ListWorldExperienceReceiptsItem
-type ListWorldExperienceReceiptsItem struct {
-	ReceiptId string `json:"receiptId"`
-	OrderId string `json:"orderId"`
-	Sub string `json:"sub"`
-	ProductId string `json:"productId"`
-	ProductKind string `json:"productKind"`
-	PriceCents float32 `json:"priceCents"`
-	TaxCents float32 `json:"taxCents"`
-	RefundedCents float32 `json:"refundedCents"`
-	ChargebackCents float32 `json:"chargebackCents"`
-	NetCents float32 `json:"netCents"`
-	State string `json:"state"`
-	Attempts float32 `json:"attempts"`
-	GrantedAt NullableString `json:"grantedAt,omitempty"`
-	Drop NullableListWorldExperienceReceiptsItemDrop `json:"drop,omitempty"`
-	CreatedAt string `json:"createdAt"`
-}
-
-// NewListWorldExperienceReceiptsItem instantiates a new ListWorldExperienceReceiptsItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperienceReceiptsItem(receiptId string, orderId string, sub string, productId string, productKind string, priceCents float32, taxCents float32, refundedCents float32, chargebackCents float32, netCents float32, state string, attempts float32, createdAt string) *ListWorldExperienceReceiptsItem {
-	this := ListWorldExperienceReceiptsItem{}
-	this.ReceiptId = receiptId
-	this.OrderId = orderId
-	this.Sub = sub
-	this.ProductId = productId
-	this.ProductKind = productKind
-	this.PriceCents = priceCents
-	this.TaxCents = taxCents
-	this.RefundedCents = refundedCents
-	this.ChargebackCents = chargebackCents
-	this.NetCents = netCents
-	this.State = state
-	this.Attempts = attempts
-	this.CreatedAt = createdAt
-	return &this
-}
-
-// NewListWorldExperienceReceiptsItemWithDefaults instantiates a new ListWorldExperienceReceiptsItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperienceReceiptsItemWithDefaults() *ListWorldExperienceReceiptsItem {
-	this := ListWorldExperienceReceiptsItem{}
-	return &this
-}
-
-// GetReceiptId returns the ReceiptId field value
-func (o *ListWorldExperienceReceiptsItem) GetReceiptId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ReceiptId
-}
-
-// GetReceiptIdOk returns a tuple with the ReceiptId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsItem) GetReceiptIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ReceiptId, true
-}
-
-// SetReceiptId sets field value
-func (o *ListWorldExperienceReceiptsItem) SetReceiptId(v string) {
-	o.ReceiptId = v
-}
-
-// GetOrderId returns the OrderId field value
-func (o *ListWorldExperienceReceiptsItem) GetOrderId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.OrderId
-}
-
-// GetOrderIdOk returns a tuple with the OrderId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsItem) GetOrderIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.OrderId, true
-}
-
-// SetOrderId sets field value
-func (o *ListWorldExperienceReceiptsItem) SetOrderId(v string) {
-	o.OrderId = v
-}
-
-// GetSub returns the Sub field value
-func (o *ListWorldExperienceReceiptsItem) GetSub() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Sub
-}
-
-// GetSubOk returns a tuple with the Sub field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsItem) GetSubOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Sub, true
-}
-
-// SetSub sets field value
-func (o *ListWorldExperienceReceiptsItem) SetSub(v string) {
-	o.Sub = v
-}
-
-// GetProductId returns the ProductId field value
-func (o *ListWorldExperienceReceiptsItem) GetProductId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ProductId
-}
-
-// GetProductIdOk returns a tuple with the ProductId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsItem) GetProductIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ProductId, true
-}
-
-// SetProductId sets field value
-func (o *ListWorldExperienceReceiptsItem) SetProductId(v string) {
-	o.ProductId = v
-}
-
-// GetProductKind returns the ProductKind field value
-func (o *ListWorldExperienceReceiptsItem) GetProductKind() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ProductKind
-}
-
-// GetProductKindOk returns a tuple with the ProductKind field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsItem) GetProductKindOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ProductKind, true
-}
-
-// SetProductKind sets field value
-func (o *ListWorldExperienceReceiptsItem) SetProductKind(v string) {
-	o.ProductKind = v
-}
-
-// GetPriceCents returns the PriceCents field value
-func (o *ListWorldExperienceReceiptsItem) GetPriceCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.PriceCents
-}
-
-// GetPriceCentsOk returns a tuple with the PriceCents field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsItem) GetPriceCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PriceCents, true
-}
-
-// SetPriceCents sets field value
-func (o *ListWorldExperienceReceiptsItem) SetPriceCents(v float32) {
-	o.PriceCents = v
-}
-
-// GetTaxCents returns the TaxCents field value
-func (o *ListWorldExperienceReceiptsItem) GetTaxCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.TaxCents
-}
-
-// GetTaxCentsOk returns a tuple with the TaxCents field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsItem) GetTaxCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.TaxCents, true
-}
-
-// SetTaxCents sets field value
-func (o *ListWorldExperienceReceiptsItem) SetTaxCents(v float32) {
-	o.TaxCents = v
-}
-
-// GetRefundedCents returns the RefundedCents field value
-func (o *ListWorldExperienceReceiptsItem) GetRefundedCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.RefundedCents
-}
-
-// GetRefundedCentsOk returns a tuple with the RefundedCents field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsItem) GetRefundedCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.RefundedCents, true
-}
-
-// SetRefundedCents sets field value
-func (o *ListWorldExperienceReceiptsItem) SetRefundedCents(v float32) {
-	o.RefundedCents = v
-}
-
-// GetChargebackCents returns the ChargebackCents field value
-func (o *ListWorldExperienceReceiptsItem) GetChargebackCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.ChargebackCents
-}
-
-// GetChargebackCentsOk returns a tuple with the ChargebackCents field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsItem) GetChargebackCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ChargebackCents, true
-}
-
-// SetChargebackCents sets field value
-func (o *ListWorldExperienceReceiptsItem) SetChargebackCents(v float32) {
-	o.ChargebackCents = v
-}
-
-// GetNetCents returns the NetCents field value
-func (o *ListWorldExperienceReceiptsItem) GetNetCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.NetCents
-}
-
-// GetNetCentsOk returns a tuple with the NetCents field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsItem) GetNetCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.NetCents, true
-}
-
-// SetNetCents sets field value
-func (o *ListWorldExperienceReceiptsItem) SetNetCents(v float32) {
-	o.NetCents = v
-}
-
-// GetState returns the State field value
-func (o *ListWorldExperienceReceiptsItem) GetState() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.State
-}
-
-// GetStateOk returns a tuple with the State field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsItem) GetStateOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.State, true
-}
-
-// SetState sets field value
-func (o *ListWorldExperienceReceiptsItem) SetState(v string) {
-	o.State = v
-}
-
-// GetAttempts returns the Attempts field value
-func (o *ListWorldExperienceReceiptsItem) GetAttempts() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Attempts
-}
-
-// GetAttemptsOk returns a tuple with the Attempts field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsItem) GetAttemptsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Attempts, true
-}
-
-// SetAttempts sets field value
-func (o *ListWorldExperienceReceiptsItem) SetAttempts(v float32) {
-	o.Attempts = v
-}
-
-// GetGrantedAt returns the GrantedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperienceReceiptsItem) GetGrantedAt() string {
-	if o == nil || o.GrantedAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.GrantedAt.Get()
-}
-
-// GetGrantedAtOk returns a tuple with the GrantedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperienceReceiptsItem) GetGrantedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.GrantedAt.Get(), o.GrantedAt.IsSet()
-}
-
-// HasGrantedAt returns a boolean if a field has been set.
-func (o *ListWorldExperienceReceiptsItem) HasGrantedAt() bool {
-	if o != nil && o.GrantedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetGrantedAt gets a reference to the given NullableString and assigns it to the GrantedAt field.
-func (o *ListWorldExperienceReceiptsItem) SetGrantedAt(v string) {
-	o.GrantedAt.Set(&v)
-}
-// SetGrantedAtNil sets the value for GrantedAt to be an explicit nil
-func (o *ListWorldExperienceReceiptsItem) SetGrantedAtNil() {
-	o.GrantedAt.Set(nil)
-}
-
-// UnsetGrantedAt ensures that no value is present for GrantedAt, not even an explicit nil
-func (o *ListWorldExperienceReceiptsItem) UnsetGrantedAt() {
-	o.GrantedAt.Unset()
-}
-
-// GetDrop returns the Drop field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperienceReceiptsItem) GetDrop() ListWorldExperienceReceiptsItemDrop {
-	if o == nil || o.Drop.Get() == nil {
-		var ret ListWorldExperienceReceiptsItemDrop
-		return ret
-	}
-	return *o.Drop.Get()
-}
-
-// GetDropOk returns a tuple with the Drop field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperienceReceiptsItem) GetDropOk() (*ListWorldExperienceReceiptsItemDrop, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Drop.Get(), o.Drop.IsSet()
-}
-
-// HasDrop returns a boolean if a field has been set.
-func (o *ListWorldExperienceReceiptsItem) HasDrop() bool {
-	if o != nil && o.Drop.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDrop gets a reference to the given NullableListWorldExperienceReceiptsItemDrop and assigns it to the Drop field.
-func (o *ListWorldExperienceReceiptsItem) SetDrop(v ListWorldExperienceReceiptsItemDrop) {
-	o.Drop.Set(&v)
-}
-// SetDropNil sets the value for Drop to be an explicit nil
-func (o *ListWorldExperienceReceiptsItem) SetDropNil() {
-	o.Drop.Set(nil)
-}
-
-// UnsetDrop ensures that no value is present for Drop, not even an explicit nil
-func (o *ListWorldExperienceReceiptsItem) UnsetDrop() {
-	o.Drop.Unset()
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *ListWorldExperienceReceiptsItem) GetCreatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsItem) GetCreatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *ListWorldExperienceReceiptsItem) SetCreatedAt(v string) {
-	o.CreatedAt = v
-}
-
-func (o ListWorldExperienceReceiptsItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["receiptId"] = o.ReceiptId
-	}
-	if true {
-		toSerialize["orderId"] = o.OrderId
-	}
-	if true {
-		toSerialize["sub"] = o.Sub
-	}
-	if true {
-		toSerialize["productId"] = o.ProductId
-	}
-	if true {
-		toSerialize["productKind"] = o.ProductKind
-	}
-	if true {
-		toSerialize["priceCents"] = o.PriceCents
-	}
-	if true {
-		toSerialize["taxCents"] = o.TaxCents
-	}
-	if true {
-		toSerialize["refundedCents"] = o.RefundedCents
-	}
-	if true {
-		toSerialize["chargebackCents"] = o.ChargebackCents
-	}
-	if true {
-		toSerialize["netCents"] = o.NetCents
-	}
-	if true {
-		toSerialize["state"] = o.State
-	}
-	if true {
-		toSerialize["attempts"] = o.Attempts
-	}
-	if o.GrantedAt.IsSet() {
-		toSerialize["grantedAt"] = o.GrantedAt.Get()
-	}
-	if o.Drop.IsSet() {
-		toSerialize["drop"] = o.Drop.Get()
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperienceReceiptsItem struct {
-	value *ListWorldExperienceReceiptsItem
-	isSet bool
-}
-
-func (v NullableListWorldExperienceReceiptsItem) Get() *ListWorldExperienceReceiptsItem {
-	return v.value
-}
-
-func (v *NullableListWorldExperienceReceiptsItem) Set(val *ListWorldExperienceReceiptsItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperienceReceiptsItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperienceReceiptsItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperienceReceiptsItem(val *ListWorldExperienceReceiptsItem) *NullableListWorldExperienceReceiptsItem {
-	return &NullableListWorldExperienceReceiptsItem{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperienceReceiptsItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperienceReceiptsItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperienceReceiptsItemDrop struct for ListWorldExperienceReceiptsItemDrop
-type ListWorldExperienceReceiptsItemDrop struct {
-	Id string `json:"id"`
-	Name string `json:"name"`
-	Kind string `json:"kind"`
-	Rarity NullableString `json:"rarity,omitempty"`
-}
-
-// NewListWorldExperienceReceiptsItemDrop instantiates a new ListWorldExperienceReceiptsItemDrop object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperienceReceiptsItemDrop(id string, name string, kind string) *ListWorldExperienceReceiptsItemDrop {
-	this := ListWorldExperienceReceiptsItemDrop{}
-	this.Id = id
-	this.Name = name
-	this.Kind = kind
-	return &this
-}
-
-// NewListWorldExperienceReceiptsItemDropWithDefaults instantiates a new ListWorldExperienceReceiptsItemDrop object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperienceReceiptsItemDropWithDefaults() *ListWorldExperienceReceiptsItemDrop {
-	this := ListWorldExperienceReceiptsItemDrop{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListWorldExperienceReceiptsItemDrop) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsItemDrop) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListWorldExperienceReceiptsItemDrop) SetId(v string) {
-	o.Id = v
-}
-
-// GetName returns the Name field value
-func (o *ListWorldExperienceReceiptsItemDrop) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsItemDrop) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *ListWorldExperienceReceiptsItemDrop) SetName(v string) {
-	o.Name = v
-}
-
-// GetKind returns the Kind field value
-func (o *ListWorldExperienceReceiptsItemDrop) GetKind() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Kind
-}
-
-// GetKindOk returns a tuple with the Kind field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsItemDrop) GetKindOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Kind, true
-}
-
-// SetKind sets field value
-func (o *ListWorldExperienceReceiptsItemDrop) SetKind(v string) {
-	o.Kind = v
-}
-
-// GetRarity returns the Rarity field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperienceReceiptsItemDrop) GetRarity() string {
-	if o == nil || o.Rarity.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Rarity.Get()
-}
-
-// GetRarityOk returns a tuple with the Rarity field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperienceReceiptsItemDrop) GetRarityOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Rarity.Get(), o.Rarity.IsSet()
-}
-
-// HasRarity returns a boolean if a field has been set.
-func (o *ListWorldExperienceReceiptsItemDrop) HasRarity() bool {
-	if o != nil && o.Rarity.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRarity gets a reference to the given NullableString and assigns it to the Rarity field.
-func (o *ListWorldExperienceReceiptsItemDrop) SetRarity(v string) {
-	o.Rarity.Set(&v)
-}
-// SetRarityNil sets the value for Rarity to be an explicit nil
-func (o *ListWorldExperienceReceiptsItemDrop) SetRarityNil() {
-	o.Rarity.Set(nil)
-}
-
-// UnsetRarity ensures that no value is present for Rarity, not even an explicit nil
-func (o *ListWorldExperienceReceiptsItemDrop) UnsetRarity() {
-	o.Rarity.Unset()
-}
-
-func (o ListWorldExperienceReceiptsItemDrop) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["name"] = o.Name
-	}
-	if true {
-		toSerialize["kind"] = o.Kind
-	}
-	if o.Rarity.IsSet() {
-		toSerialize["rarity"] = o.Rarity.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperienceReceiptsItemDrop struct {
-	value *ListWorldExperienceReceiptsItemDrop
-	isSet bool
-}
-
-func (v NullableListWorldExperienceReceiptsItemDrop) Get() *ListWorldExperienceReceiptsItemDrop {
-	return v.value
-}
-
-func (v *NullableListWorldExperienceReceiptsItemDrop) Set(val *ListWorldExperienceReceiptsItemDrop) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperienceReceiptsItemDrop) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperienceReceiptsItemDrop) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperienceReceiptsItemDrop(val *ListWorldExperienceReceiptsItemDrop) *NullableListWorldExperienceReceiptsItemDrop {
-	return &NullableListWorldExperienceReceiptsItemDrop{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperienceReceiptsItemDrop) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperienceReceiptsItemDrop) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperienceReceiptsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldExperienceReceiptsResponse struct {
-	// The rows.
-	Data []ListWorldExperienceReceiptsItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListWorldExperienceReceiptsResponse instantiates a new ListWorldExperienceReceiptsResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperienceReceiptsResponse(data []ListWorldExperienceReceiptsItem) *ListWorldExperienceReceiptsResponse {
-	this := ListWorldExperienceReceiptsResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListWorldExperienceReceiptsResponseWithDefaults instantiates a new ListWorldExperienceReceiptsResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperienceReceiptsResponseWithDefaults() *ListWorldExperienceReceiptsResponse {
-	this := ListWorldExperienceReceiptsResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListWorldExperienceReceiptsResponse) GetData() []ListWorldExperienceReceiptsItem {
-	if o == nil {
-		var ret []ListWorldExperienceReceiptsItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsResponse) GetDataOk() ([]ListWorldExperienceReceiptsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListWorldExperienceReceiptsResponse) SetData(v []ListWorldExperienceReceiptsItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldExperienceReceiptsResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListWorldExperienceReceiptsResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldExperienceReceiptsResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldExperienceReceiptsResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceReceiptsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListWorldExperienceReceiptsResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldExperienceReceiptsResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListWorldExperienceReceiptsResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperienceReceiptsResponse struct {
-	value *ListWorldExperienceReceiptsResponse
-	isSet bool
-}
-
-func (v NullableListWorldExperienceReceiptsResponse) Get() *ListWorldExperienceReceiptsResponse {
-	return v.value
-}
-
-func (v *NullableListWorldExperienceReceiptsResponse) Set(val *ListWorldExperienceReceiptsResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperienceReceiptsResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperienceReceiptsResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperienceReceiptsResponse(val *ListWorldExperienceReceiptsResponse) *NullableListWorldExperienceReceiptsResponse {
-	return &NullableListWorldExperienceReceiptsResponse{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperienceReceiptsResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperienceReceiptsResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperienceRewardGrantsItem struct for ListWorldExperienceRewardGrantsItem
-type ListWorldExperienceRewardGrantsItem struct {
-	Id string `json:"id"`
-	Key string `json:"key"`
-	Kind string `json:"kind"`
-	Sub string `json:"sub"`
-	Amount NullableFloat32 `json:"amount,omitempty"`
-	CostCents float32 `json:"costCents"`
-	Status string `json:"status"`
-	ServerId NullableString `json:"serverId,omitempty"`
-	Day string `json:"day"`
-	CreatedAt string `json:"createdAt"`
-}
-
-// NewListWorldExperienceRewardGrantsItem instantiates a new ListWorldExperienceRewardGrantsItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperienceRewardGrantsItem(id string, key string, kind string, sub string, costCents float32, status string, day string, createdAt string) *ListWorldExperienceRewardGrantsItem {
-	this := ListWorldExperienceRewardGrantsItem{}
-	this.Id = id
-	this.Key = key
-	this.Kind = kind
-	this.Sub = sub
-	this.CostCents = costCents
-	this.Status = status
-	this.Day = day
-	this.CreatedAt = createdAt
-	return &this
-}
-
-// NewListWorldExperienceRewardGrantsItemWithDefaults instantiates a new ListWorldExperienceRewardGrantsItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperienceRewardGrantsItemWithDefaults() *ListWorldExperienceRewardGrantsItem {
-	this := ListWorldExperienceRewardGrantsItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListWorldExperienceRewardGrantsItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardGrantsItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListWorldExperienceRewardGrantsItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetKey returns the Key field value
-func (o *ListWorldExperienceRewardGrantsItem) GetKey() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Key
-}
-
-// GetKeyOk returns a tuple with the Key field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardGrantsItem) GetKeyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Key, true
-}
-
-// SetKey sets field value
-func (o *ListWorldExperienceRewardGrantsItem) SetKey(v string) {
-	o.Key = v
-}
-
-// GetKind returns the Kind field value
-func (o *ListWorldExperienceRewardGrantsItem) GetKind() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Kind
-}
-
-// GetKindOk returns a tuple with the Kind field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardGrantsItem) GetKindOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Kind, true
-}
-
-// SetKind sets field value
-func (o *ListWorldExperienceRewardGrantsItem) SetKind(v string) {
-	o.Kind = v
-}
-
-// GetSub returns the Sub field value
-func (o *ListWorldExperienceRewardGrantsItem) GetSub() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Sub
-}
-
-// GetSubOk returns a tuple with the Sub field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardGrantsItem) GetSubOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Sub, true
-}
-
-// SetSub sets field value
-func (o *ListWorldExperienceRewardGrantsItem) SetSub(v string) {
-	o.Sub = v
-}
-
-// GetAmount returns the Amount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperienceRewardGrantsItem) GetAmount() float32 {
-	if o == nil || o.Amount.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.Amount.Get()
-}
-
-// GetAmountOk returns a tuple with the Amount field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperienceRewardGrantsItem) GetAmountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Amount.Get(), o.Amount.IsSet()
-}
-
-// HasAmount returns a boolean if a field has been set.
-func (o *ListWorldExperienceRewardGrantsItem) HasAmount() bool {
-	if o != nil && o.Amount.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAmount gets a reference to the given NullableFloat32 and assigns it to the Amount field.
-func (o *ListWorldExperienceRewardGrantsItem) SetAmount(v float32) {
-	o.Amount.Set(&v)
-}
-// SetAmountNil sets the value for Amount to be an explicit nil
-func (o *ListWorldExperienceRewardGrantsItem) SetAmountNil() {
-	o.Amount.Set(nil)
-}
-
-// UnsetAmount ensures that no value is present for Amount, not even an explicit nil
-func (o *ListWorldExperienceRewardGrantsItem) UnsetAmount() {
-	o.Amount.Unset()
-}
-
-// GetCostCents returns the CostCents field value
-func (o *ListWorldExperienceRewardGrantsItem) GetCostCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.CostCents
-}
-
-// GetCostCentsOk returns a tuple with the CostCents field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardGrantsItem) GetCostCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CostCents, true
-}
-
-// SetCostCents sets field value
-func (o *ListWorldExperienceRewardGrantsItem) SetCostCents(v float32) {
-	o.CostCents = v
-}
-
-// GetStatus returns the Status field value
-func (o *ListWorldExperienceRewardGrantsItem) GetStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Status
-}
-
-// GetStatusOk returns a tuple with the Status field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardGrantsItem) GetStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Status, true
-}
-
-// SetStatus sets field value
-func (o *ListWorldExperienceRewardGrantsItem) SetStatus(v string) {
-	o.Status = v
-}
-
-// GetServerId returns the ServerId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperienceRewardGrantsItem) GetServerId() string {
-	if o == nil || o.ServerId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ServerId.Get()
-}
-
-// GetServerIdOk returns a tuple with the ServerId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperienceRewardGrantsItem) GetServerIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ServerId.Get(), o.ServerId.IsSet()
-}
-
-// HasServerId returns a boolean if a field has been set.
-func (o *ListWorldExperienceRewardGrantsItem) HasServerId() bool {
-	if o != nil && o.ServerId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetServerId gets a reference to the given NullableString and assigns it to the ServerId field.
-func (o *ListWorldExperienceRewardGrantsItem) SetServerId(v string) {
-	o.ServerId.Set(&v)
-}
-// SetServerIdNil sets the value for ServerId to be an explicit nil
-func (o *ListWorldExperienceRewardGrantsItem) SetServerIdNil() {
-	o.ServerId.Set(nil)
-}
-
-// UnsetServerId ensures that no value is present for ServerId, not even an explicit nil
-func (o *ListWorldExperienceRewardGrantsItem) UnsetServerId() {
-	o.ServerId.Unset()
-}
-
-// GetDay returns the Day field value
-func (o *ListWorldExperienceRewardGrantsItem) GetDay() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Day
-}
-
-// GetDayOk returns a tuple with the Day field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardGrantsItem) GetDayOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Day, true
-}
-
-// SetDay sets field value
-func (o *ListWorldExperienceRewardGrantsItem) SetDay(v string) {
-	o.Day = v
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *ListWorldExperienceRewardGrantsItem) GetCreatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardGrantsItem) GetCreatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *ListWorldExperienceRewardGrantsItem) SetCreatedAt(v string) {
-	o.CreatedAt = v
-}
-
-func (o ListWorldExperienceRewardGrantsItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["key"] = o.Key
-	}
-	if true {
-		toSerialize["kind"] = o.Kind
-	}
-	if true {
-		toSerialize["sub"] = o.Sub
-	}
-	if o.Amount.IsSet() {
-		toSerialize["amount"] = o.Amount.Get()
-	}
-	if true {
-		toSerialize["costCents"] = o.CostCents
-	}
-	if true {
-		toSerialize["status"] = o.Status
-	}
-	if o.ServerId.IsSet() {
-		toSerialize["serverId"] = o.ServerId.Get()
-	}
-	if true {
-		toSerialize["day"] = o.Day
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperienceRewardGrantsItem struct {
-	value *ListWorldExperienceRewardGrantsItem
-	isSet bool
-}
-
-func (v NullableListWorldExperienceRewardGrantsItem) Get() *ListWorldExperienceRewardGrantsItem {
-	return v.value
-}
-
-func (v *NullableListWorldExperienceRewardGrantsItem) Set(val *ListWorldExperienceRewardGrantsItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperienceRewardGrantsItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperienceRewardGrantsItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperienceRewardGrantsItem(val *ListWorldExperienceRewardGrantsItem) *NullableListWorldExperienceRewardGrantsItem {
-	return &NullableListWorldExperienceRewardGrantsItem{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperienceRewardGrantsItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperienceRewardGrantsItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperienceRewardGrantsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldExperienceRewardGrantsResponse struct {
-	// The rows.
-	Data []ListWorldExperienceRewardGrantsItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListWorldExperienceRewardGrantsResponse instantiates a new ListWorldExperienceRewardGrantsResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperienceRewardGrantsResponse(data []ListWorldExperienceRewardGrantsItem) *ListWorldExperienceRewardGrantsResponse {
-	this := ListWorldExperienceRewardGrantsResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListWorldExperienceRewardGrantsResponseWithDefaults instantiates a new ListWorldExperienceRewardGrantsResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperienceRewardGrantsResponseWithDefaults() *ListWorldExperienceRewardGrantsResponse {
-	this := ListWorldExperienceRewardGrantsResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListWorldExperienceRewardGrantsResponse) GetData() []ListWorldExperienceRewardGrantsItem {
-	if o == nil {
-		var ret []ListWorldExperienceRewardGrantsItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardGrantsResponse) GetDataOk() ([]ListWorldExperienceRewardGrantsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListWorldExperienceRewardGrantsResponse) SetData(v []ListWorldExperienceRewardGrantsItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldExperienceRewardGrantsResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardGrantsResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListWorldExperienceRewardGrantsResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldExperienceRewardGrantsResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldExperienceRewardGrantsResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardGrantsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListWorldExperienceRewardGrantsResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldExperienceRewardGrantsResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListWorldExperienceRewardGrantsResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperienceRewardGrantsResponse struct {
-	value *ListWorldExperienceRewardGrantsResponse
-	isSet bool
-}
-
-func (v NullableListWorldExperienceRewardGrantsResponse) Get() *ListWorldExperienceRewardGrantsResponse {
-	return v.value
-}
-
-func (v *NullableListWorldExperienceRewardGrantsResponse) Set(val *ListWorldExperienceRewardGrantsResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperienceRewardGrantsResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperienceRewardGrantsResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperienceRewardGrantsResponse(val *ListWorldExperienceRewardGrantsResponse) *NullableListWorldExperienceRewardGrantsResponse {
-	return &NullableListWorldExperienceRewardGrantsResponse{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperienceRewardGrantsResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperienceRewardGrantsResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperienceRewardLedgerItem struct for ListWorldExperienceRewardLedgerItem
-type ListWorldExperienceRewardLedgerItem struct {
-	Id string `json:"id"`
-	Kind string `json:"kind"`
-	AmountCents float32 `json:"amountCents"`
-	Actor string `json:"actor"`
-	GrantId NullableString `json:"grantId,omitempty"`
-	Memo NullableString `json:"memo,omitempty"`
-	CreatedAt string `json:"createdAt"`
-}
-
-// NewListWorldExperienceRewardLedgerItem instantiates a new ListWorldExperienceRewardLedgerItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperienceRewardLedgerItem(id string, kind string, amountCents float32, actor string, createdAt string) *ListWorldExperienceRewardLedgerItem {
-	this := ListWorldExperienceRewardLedgerItem{}
-	this.Id = id
-	this.Kind = kind
-	this.AmountCents = amountCents
-	this.Actor = actor
-	this.CreatedAt = createdAt
-	return &this
-}
-
-// NewListWorldExperienceRewardLedgerItemWithDefaults instantiates a new ListWorldExperienceRewardLedgerItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperienceRewardLedgerItemWithDefaults() *ListWorldExperienceRewardLedgerItem {
-	this := ListWorldExperienceRewardLedgerItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListWorldExperienceRewardLedgerItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardLedgerItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListWorldExperienceRewardLedgerItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetKind returns the Kind field value
-func (o *ListWorldExperienceRewardLedgerItem) GetKind() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Kind
-}
-
-// GetKindOk returns a tuple with the Kind field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardLedgerItem) GetKindOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Kind, true
-}
-
-// SetKind sets field value
-func (o *ListWorldExperienceRewardLedgerItem) SetKind(v string) {
-	o.Kind = v
-}
-
-// GetAmountCents returns the AmountCents field value
-func (o *ListWorldExperienceRewardLedgerItem) GetAmountCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.AmountCents
-}
-
-// GetAmountCentsOk returns a tuple with the AmountCents field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardLedgerItem) GetAmountCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.AmountCents, true
-}
-
-// SetAmountCents sets field value
-func (o *ListWorldExperienceRewardLedgerItem) SetAmountCents(v float32) {
-	o.AmountCents = v
-}
-
-// GetActor returns the Actor field value
-func (o *ListWorldExperienceRewardLedgerItem) GetActor() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Actor
-}
-
-// GetActorOk returns a tuple with the Actor field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardLedgerItem) GetActorOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Actor, true
-}
-
-// SetActor sets field value
-func (o *ListWorldExperienceRewardLedgerItem) SetActor(v string) {
-	o.Actor = v
-}
-
-// GetGrantId returns the GrantId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperienceRewardLedgerItem) GetGrantId() string {
-	if o == nil || o.GrantId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.GrantId.Get()
-}
-
-// GetGrantIdOk returns a tuple with the GrantId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperienceRewardLedgerItem) GetGrantIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.GrantId.Get(), o.GrantId.IsSet()
-}
-
-// HasGrantId returns a boolean if a field has been set.
-func (o *ListWorldExperienceRewardLedgerItem) HasGrantId() bool {
-	if o != nil && o.GrantId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetGrantId gets a reference to the given NullableString and assigns it to the GrantId field.
-func (o *ListWorldExperienceRewardLedgerItem) SetGrantId(v string) {
-	o.GrantId.Set(&v)
-}
-// SetGrantIdNil sets the value for GrantId to be an explicit nil
-func (o *ListWorldExperienceRewardLedgerItem) SetGrantIdNil() {
-	o.GrantId.Set(nil)
-}
-
-// UnsetGrantId ensures that no value is present for GrantId, not even an explicit nil
-func (o *ListWorldExperienceRewardLedgerItem) UnsetGrantId() {
-	o.GrantId.Unset()
-}
-
-// GetMemo returns the Memo field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperienceRewardLedgerItem) GetMemo() string {
-	if o == nil || o.Memo.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Memo.Get()
-}
-
-// GetMemoOk returns a tuple with the Memo field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperienceRewardLedgerItem) GetMemoOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Memo.Get(), o.Memo.IsSet()
-}
-
-// HasMemo returns a boolean if a field has been set.
-func (o *ListWorldExperienceRewardLedgerItem) HasMemo() bool {
-	if o != nil && o.Memo.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMemo gets a reference to the given NullableString and assigns it to the Memo field.
-func (o *ListWorldExperienceRewardLedgerItem) SetMemo(v string) {
-	o.Memo.Set(&v)
-}
-// SetMemoNil sets the value for Memo to be an explicit nil
-func (o *ListWorldExperienceRewardLedgerItem) SetMemoNil() {
-	o.Memo.Set(nil)
-}
-
-// UnsetMemo ensures that no value is present for Memo, not even an explicit nil
-func (o *ListWorldExperienceRewardLedgerItem) UnsetMemo() {
-	o.Memo.Unset()
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *ListWorldExperienceRewardLedgerItem) GetCreatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardLedgerItem) GetCreatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *ListWorldExperienceRewardLedgerItem) SetCreatedAt(v string) {
-	o.CreatedAt = v
-}
-
-func (o ListWorldExperienceRewardLedgerItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["kind"] = o.Kind
-	}
-	if true {
-		toSerialize["amountCents"] = o.AmountCents
-	}
-	if true {
-		toSerialize["actor"] = o.Actor
-	}
-	if o.GrantId.IsSet() {
-		toSerialize["grantId"] = o.GrantId.Get()
-	}
-	if o.Memo.IsSet() {
-		toSerialize["memo"] = o.Memo.Get()
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperienceRewardLedgerItem struct {
-	value *ListWorldExperienceRewardLedgerItem
-	isSet bool
-}
-
-func (v NullableListWorldExperienceRewardLedgerItem) Get() *ListWorldExperienceRewardLedgerItem {
-	return v.value
-}
-
-func (v *NullableListWorldExperienceRewardLedgerItem) Set(val *ListWorldExperienceRewardLedgerItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperienceRewardLedgerItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperienceRewardLedgerItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperienceRewardLedgerItem(val *ListWorldExperienceRewardLedgerItem) *NullableListWorldExperienceRewardLedgerItem {
-	return &NullableListWorldExperienceRewardLedgerItem{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperienceRewardLedgerItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperienceRewardLedgerItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperienceRewardLedgerResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldExperienceRewardLedgerResponse struct {
-	// The rows.
-	Data []ListWorldExperienceRewardLedgerItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListWorldExperienceRewardLedgerResponse instantiates a new ListWorldExperienceRewardLedgerResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperienceRewardLedgerResponse(data []ListWorldExperienceRewardLedgerItem) *ListWorldExperienceRewardLedgerResponse {
-	this := ListWorldExperienceRewardLedgerResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListWorldExperienceRewardLedgerResponseWithDefaults instantiates a new ListWorldExperienceRewardLedgerResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperienceRewardLedgerResponseWithDefaults() *ListWorldExperienceRewardLedgerResponse {
-	this := ListWorldExperienceRewardLedgerResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListWorldExperienceRewardLedgerResponse) GetData() []ListWorldExperienceRewardLedgerItem {
-	if o == nil {
-		var ret []ListWorldExperienceRewardLedgerItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardLedgerResponse) GetDataOk() ([]ListWorldExperienceRewardLedgerItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListWorldExperienceRewardLedgerResponse) SetData(v []ListWorldExperienceRewardLedgerItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldExperienceRewardLedgerResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardLedgerResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListWorldExperienceRewardLedgerResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldExperienceRewardLedgerResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldExperienceRewardLedgerResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardLedgerResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListWorldExperienceRewardLedgerResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldExperienceRewardLedgerResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListWorldExperienceRewardLedgerResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperienceRewardLedgerResponse struct {
-	value *ListWorldExperienceRewardLedgerResponse
-	isSet bool
-}
-
-func (v NullableListWorldExperienceRewardLedgerResponse) Get() *ListWorldExperienceRewardLedgerResponse {
-	return v.value
-}
-
-func (v *NullableListWorldExperienceRewardLedgerResponse) Set(val *ListWorldExperienceRewardLedgerResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperienceRewardLedgerResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperienceRewardLedgerResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperienceRewardLedgerResponse(val *ListWorldExperienceRewardLedgerResponse) *NullableListWorldExperienceRewardLedgerResponse {
-	return &NullableListWorldExperienceRewardLedgerResponse{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperienceRewardLedgerResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperienceRewardLedgerResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperienceRewardTopupsItem struct for ListWorldExperienceRewardTopupsItem
-type ListWorldExperienceRewardTopupsItem struct {
-	Id string `json:"id"`
-	ExperienceId string `json:"experienceId"`
-	Status string `json:"status"`
-	AmountCents float32 `json:"amountCents"`
-	FeeCents float32 `json:"feeCents"`
-	TotalCents float32 `json:"totalCents"`
-	Currency string `json:"currency"`
-	ExpiresAt string `json:"expiresAt"`
-	PaidAt NullableString `json:"paidAt,omitempty"`
-	ReturnedCents float32 `json:"returnedCents"`
-	ReversedCents float32 `json:"reversedCents"`
-	CheckoutPath string `json:"checkoutPath"`
-	CheckoutUrl string `json:"checkoutUrl"`
-}
-
-// NewListWorldExperienceRewardTopupsItem instantiates a new ListWorldExperienceRewardTopupsItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperienceRewardTopupsItem(id string, experienceId string, status string, amountCents float32, feeCents float32, totalCents float32, currency string, expiresAt string, returnedCents float32, reversedCents float32, checkoutPath string, checkoutUrl string) *ListWorldExperienceRewardTopupsItem {
-	this := ListWorldExperienceRewardTopupsItem{}
-	this.Id = id
-	this.ExperienceId = experienceId
-	this.Status = status
-	this.AmountCents = amountCents
-	this.FeeCents = feeCents
-	this.TotalCents = totalCents
-	this.Currency = currency
-	this.ExpiresAt = expiresAt
-	this.ReturnedCents = returnedCents
-	this.ReversedCents = reversedCents
-	this.CheckoutPath = checkoutPath
-	this.CheckoutUrl = checkoutUrl
-	return &this
-}
-
-// NewListWorldExperienceRewardTopupsItemWithDefaults instantiates a new ListWorldExperienceRewardTopupsItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperienceRewardTopupsItemWithDefaults() *ListWorldExperienceRewardTopupsItem {
-	this := ListWorldExperienceRewardTopupsItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListWorldExperienceRewardTopupsItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardTopupsItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListWorldExperienceRewardTopupsItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetExperienceId returns the ExperienceId field value
-func (o *ListWorldExperienceRewardTopupsItem) GetExperienceId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ExperienceId
-}
-
-// GetExperienceIdOk returns a tuple with the ExperienceId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardTopupsItem) GetExperienceIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ExperienceId, true
-}
-
-// SetExperienceId sets field value
-func (o *ListWorldExperienceRewardTopupsItem) SetExperienceId(v string) {
-	o.ExperienceId = v
-}
-
-// GetStatus returns the Status field value
-func (o *ListWorldExperienceRewardTopupsItem) GetStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Status
-}
-
-// GetStatusOk returns a tuple with the Status field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardTopupsItem) GetStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Status, true
-}
-
-// SetStatus sets field value
-func (o *ListWorldExperienceRewardTopupsItem) SetStatus(v string) {
-	o.Status = v
-}
-
-// GetAmountCents returns the AmountCents field value
-func (o *ListWorldExperienceRewardTopupsItem) GetAmountCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.AmountCents
-}
-
-// GetAmountCentsOk returns a tuple with the AmountCents field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardTopupsItem) GetAmountCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.AmountCents, true
-}
-
-// SetAmountCents sets field value
-func (o *ListWorldExperienceRewardTopupsItem) SetAmountCents(v float32) {
-	o.AmountCents = v
-}
-
-// GetFeeCents returns the FeeCents field value
-func (o *ListWorldExperienceRewardTopupsItem) GetFeeCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.FeeCents
-}
-
-// GetFeeCentsOk returns a tuple with the FeeCents field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardTopupsItem) GetFeeCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.FeeCents, true
-}
-
-// SetFeeCents sets field value
-func (o *ListWorldExperienceRewardTopupsItem) SetFeeCents(v float32) {
-	o.FeeCents = v
-}
-
-// GetTotalCents returns the TotalCents field value
-func (o *ListWorldExperienceRewardTopupsItem) GetTotalCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.TotalCents
-}
-
-// GetTotalCentsOk returns a tuple with the TotalCents field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardTopupsItem) GetTotalCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.TotalCents, true
-}
-
-// SetTotalCents sets field value
-func (o *ListWorldExperienceRewardTopupsItem) SetTotalCents(v float32) {
-	o.TotalCents = v
-}
-
-// GetCurrency returns the Currency field value
-func (o *ListWorldExperienceRewardTopupsItem) GetCurrency() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Currency
-}
-
-// GetCurrencyOk returns a tuple with the Currency field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardTopupsItem) GetCurrencyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Currency, true
-}
-
-// SetCurrency sets field value
-func (o *ListWorldExperienceRewardTopupsItem) SetCurrency(v string) {
-	o.Currency = v
-}
-
-// GetExpiresAt returns the ExpiresAt field value
-func (o *ListWorldExperienceRewardTopupsItem) GetExpiresAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ExpiresAt
-}
-
-// GetExpiresAtOk returns a tuple with the ExpiresAt field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardTopupsItem) GetExpiresAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ExpiresAt, true
-}
-
-// SetExpiresAt sets field value
-func (o *ListWorldExperienceRewardTopupsItem) SetExpiresAt(v string) {
-	o.ExpiresAt = v
-}
-
-// GetPaidAt returns the PaidAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperienceRewardTopupsItem) GetPaidAt() string {
-	if o == nil || o.PaidAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.PaidAt.Get()
-}
-
-// GetPaidAtOk returns a tuple with the PaidAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperienceRewardTopupsItem) GetPaidAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PaidAt.Get(), o.PaidAt.IsSet()
-}
-
-// HasPaidAt returns a boolean if a field has been set.
-func (o *ListWorldExperienceRewardTopupsItem) HasPaidAt() bool {
-	if o != nil && o.PaidAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPaidAt gets a reference to the given NullableString and assigns it to the PaidAt field.
-func (o *ListWorldExperienceRewardTopupsItem) SetPaidAt(v string) {
-	o.PaidAt.Set(&v)
-}
-// SetPaidAtNil sets the value for PaidAt to be an explicit nil
-func (o *ListWorldExperienceRewardTopupsItem) SetPaidAtNil() {
-	o.PaidAt.Set(nil)
-}
-
-// UnsetPaidAt ensures that no value is present for PaidAt, not even an explicit nil
-func (o *ListWorldExperienceRewardTopupsItem) UnsetPaidAt() {
-	o.PaidAt.Unset()
-}
-
-// GetReturnedCents returns the ReturnedCents field value
-func (o *ListWorldExperienceRewardTopupsItem) GetReturnedCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.ReturnedCents
-}
-
-// GetReturnedCentsOk returns a tuple with the ReturnedCents field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardTopupsItem) GetReturnedCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ReturnedCents, true
-}
-
-// SetReturnedCents sets field value
-func (o *ListWorldExperienceRewardTopupsItem) SetReturnedCents(v float32) {
-	o.ReturnedCents = v
-}
-
-// GetReversedCents returns the ReversedCents field value
-func (o *ListWorldExperienceRewardTopupsItem) GetReversedCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.ReversedCents
-}
-
-// GetReversedCentsOk returns a tuple with the ReversedCents field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardTopupsItem) GetReversedCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ReversedCents, true
-}
-
-// SetReversedCents sets field value
-func (o *ListWorldExperienceRewardTopupsItem) SetReversedCents(v float32) {
-	o.ReversedCents = v
-}
-
-// GetCheckoutPath returns the CheckoutPath field value
-func (o *ListWorldExperienceRewardTopupsItem) GetCheckoutPath() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CheckoutPath
-}
-
-// GetCheckoutPathOk returns a tuple with the CheckoutPath field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardTopupsItem) GetCheckoutPathOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CheckoutPath, true
-}
-
-// SetCheckoutPath sets field value
-func (o *ListWorldExperienceRewardTopupsItem) SetCheckoutPath(v string) {
-	o.CheckoutPath = v
-}
-
-// GetCheckoutUrl returns the CheckoutUrl field value
-func (o *ListWorldExperienceRewardTopupsItem) GetCheckoutUrl() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CheckoutUrl
-}
-
-// GetCheckoutUrlOk returns a tuple with the CheckoutUrl field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardTopupsItem) GetCheckoutUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CheckoutUrl, true
-}
-
-// SetCheckoutUrl sets field value
-func (o *ListWorldExperienceRewardTopupsItem) SetCheckoutUrl(v string) {
-	o.CheckoutUrl = v
-}
-
-func (o ListWorldExperienceRewardTopupsItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["experienceId"] = o.ExperienceId
-	}
-	if true {
-		toSerialize["status"] = o.Status
-	}
-	if true {
-		toSerialize["amountCents"] = o.AmountCents
-	}
-	if true {
-		toSerialize["feeCents"] = o.FeeCents
-	}
-	if true {
-		toSerialize["totalCents"] = o.TotalCents
-	}
-	if true {
-		toSerialize["currency"] = o.Currency
-	}
-	if true {
-		toSerialize["expiresAt"] = o.ExpiresAt
-	}
-	if o.PaidAt.IsSet() {
-		toSerialize["paidAt"] = o.PaidAt.Get()
-	}
-	if true {
-		toSerialize["returnedCents"] = o.ReturnedCents
-	}
-	if true {
-		toSerialize["reversedCents"] = o.ReversedCents
-	}
-	if true {
-		toSerialize["checkoutPath"] = o.CheckoutPath
-	}
-	if true {
-		toSerialize["checkoutUrl"] = o.CheckoutUrl
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperienceRewardTopupsItem struct {
-	value *ListWorldExperienceRewardTopupsItem
-	isSet bool
-}
-
-func (v NullableListWorldExperienceRewardTopupsItem) Get() *ListWorldExperienceRewardTopupsItem {
-	return v.value
-}
-
-func (v *NullableListWorldExperienceRewardTopupsItem) Set(val *ListWorldExperienceRewardTopupsItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperienceRewardTopupsItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperienceRewardTopupsItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperienceRewardTopupsItem(val *ListWorldExperienceRewardTopupsItem) *NullableListWorldExperienceRewardTopupsItem {
-	return &NullableListWorldExperienceRewardTopupsItem{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperienceRewardTopupsItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperienceRewardTopupsItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperienceRewardTopupsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldExperienceRewardTopupsResponse struct {
-	// The rows.
-	Data []ListWorldExperienceRewardTopupsItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListWorldExperienceRewardTopupsResponse instantiates a new ListWorldExperienceRewardTopupsResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperienceRewardTopupsResponse(data []ListWorldExperienceRewardTopupsItem) *ListWorldExperienceRewardTopupsResponse {
-	this := ListWorldExperienceRewardTopupsResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListWorldExperienceRewardTopupsResponseWithDefaults instantiates a new ListWorldExperienceRewardTopupsResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperienceRewardTopupsResponseWithDefaults() *ListWorldExperienceRewardTopupsResponse {
-	this := ListWorldExperienceRewardTopupsResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListWorldExperienceRewardTopupsResponse) GetData() []ListWorldExperienceRewardTopupsItem {
-	if o == nil {
-		var ret []ListWorldExperienceRewardTopupsItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardTopupsResponse) GetDataOk() ([]ListWorldExperienceRewardTopupsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListWorldExperienceRewardTopupsResponse) SetData(v []ListWorldExperienceRewardTopupsItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldExperienceRewardTopupsResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardTopupsResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListWorldExperienceRewardTopupsResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldExperienceRewardTopupsResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldExperienceRewardTopupsResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceRewardTopupsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListWorldExperienceRewardTopupsResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldExperienceRewardTopupsResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListWorldExperienceRewardTopupsResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperienceRewardTopupsResponse struct {
-	value *ListWorldExperienceRewardTopupsResponse
-	isSet bool
-}
-
-func (v NullableListWorldExperienceRewardTopupsResponse) Get() *ListWorldExperienceRewardTopupsResponse {
-	return v.value
-}
-
-func (v *NullableListWorldExperienceRewardTopupsResponse) Set(val *ListWorldExperienceRewardTopupsResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperienceRewardTopupsResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperienceRewardTopupsResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperienceRewardTopupsResponse(val *ListWorldExperienceRewardTopupsResponse) *NullableListWorldExperienceRewardTopupsResponse {
-	return &NullableListWorldExperienceRewardTopupsResponse{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperienceRewardTopupsResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperienceRewardTopupsResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperienceServersItem struct for ListWorldExperienceServersItem
-type ListWorldExperienceServersItem struct {
-	Id string `json:"id"`
-	PlaceId string `json:"placeId"`
-	VersionId string `json:"versionId"`
-	Region string `json:"region"`
-	Kind string `json:"kind"`
-	Status string `json:"status"`
-	Players float32 `json:"players"`
-	MaxPlayers float32 `json:"maxPlayers"`
-	Health map[string]interface{} `json:"health"`
-	StartedAt NullableString `json:"startedAt,omitempty"`
-	LastHeartbeatAt NullableString `json:"lastHeartbeatAt,omitempty"`
-}
-
-// NewListWorldExperienceServersItem instantiates a new ListWorldExperienceServersItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperienceServersItem(id string, placeId string, versionId string, region string, kind string, status string, players float32, maxPlayers float32, health map[string]interface{}) *ListWorldExperienceServersItem {
-	this := ListWorldExperienceServersItem{}
-	this.Id = id
-	this.PlaceId = placeId
-	this.VersionId = versionId
-	this.Region = region
-	this.Kind = kind
-	this.Status = status
-	this.Players = players
-	this.MaxPlayers = maxPlayers
-	this.Health = health
-	return &this
-}
-
-// NewListWorldExperienceServersItemWithDefaults instantiates a new ListWorldExperienceServersItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperienceServersItemWithDefaults() *ListWorldExperienceServersItem {
-	this := ListWorldExperienceServersItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListWorldExperienceServersItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceServersItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListWorldExperienceServersItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetPlaceId returns the PlaceId field value
-func (o *ListWorldExperienceServersItem) GetPlaceId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.PlaceId
-}
-
-// GetPlaceIdOk returns a tuple with the PlaceId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceServersItem) GetPlaceIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PlaceId, true
-}
-
-// SetPlaceId sets field value
-func (o *ListWorldExperienceServersItem) SetPlaceId(v string) {
-	o.PlaceId = v
-}
-
-// GetVersionId returns the VersionId field value
-func (o *ListWorldExperienceServersItem) GetVersionId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.VersionId
-}
-
-// GetVersionIdOk returns a tuple with the VersionId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceServersItem) GetVersionIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.VersionId, true
-}
-
-// SetVersionId sets field value
-func (o *ListWorldExperienceServersItem) SetVersionId(v string) {
-	o.VersionId = v
-}
-
-// GetRegion returns the Region field value
-func (o *ListWorldExperienceServersItem) GetRegion() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Region
-}
-
-// GetRegionOk returns a tuple with the Region field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceServersItem) GetRegionOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Region, true
-}
-
-// SetRegion sets field value
-func (o *ListWorldExperienceServersItem) SetRegion(v string) {
-	o.Region = v
-}
-
-// GetKind returns the Kind field value
-func (o *ListWorldExperienceServersItem) GetKind() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Kind
-}
-
-// GetKindOk returns a tuple with the Kind field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceServersItem) GetKindOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Kind, true
-}
-
-// SetKind sets field value
-func (o *ListWorldExperienceServersItem) SetKind(v string) {
-	o.Kind = v
-}
-
-// GetStatus returns the Status field value
-func (o *ListWorldExperienceServersItem) GetStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Status
-}
-
-// GetStatusOk returns a tuple with the Status field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceServersItem) GetStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Status, true
-}
-
-// SetStatus sets field value
-func (o *ListWorldExperienceServersItem) SetStatus(v string) {
-	o.Status = v
-}
-
-// GetPlayers returns the Players field value
-func (o *ListWorldExperienceServersItem) GetPlayers() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Players
-}
-
-// GetPlayersOk returns a tuple with the Players field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceServersItem) GetPlayersOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Players, true
-}
-
-// SetPlayers sets field value
-func (o *ListWorldExperienceServersItem) SetPlayers(v float32) {
-	o.Players = v
-}
-
-// GetMaxPlayers returns the MaxPlayers field value
-func (o *ListWorldExperienceServersItem) GetMaxPlayers() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.MaxPlayers
-}
-
-// GetMaxPlayersOk returns a tuple with the MaxPlayers field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceServersItem) GetMaxPlayersOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MaxPlayers, true
-}
-
-// SetMaxPlayers sets field value
-func (o *ListWorldExperienceServersItem) SetMaxPlayers(v float32) {
-	o.MaxPlayers = v
-}
-
-// GetHealth returns the Health field value
-func (o *ListWorldExperienceServersItem) GetHealth() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
-		return ret
-	}
-
-	return o.Health
-}
-
-// GetHealthOk returns a tuple with the Health field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceServersItem) GetHealthOk() (map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Health, true
-}
-
-// SetHealth sets field value
-func (o *ListWorldExperienceServersItem) SetHealth(v map[string]interface{}) {
-	o.Health = v
-}
-
-// GetStartedAt returns the StartedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperienceServersItem) GetStartedAt() string {
-	if o == nil || o.StartedAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.StartedAt.Get()
-}
-
-// GetStartedAtOk returns a tuple with the StartedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperienceServersItem) GetStartedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.StartedAt.Get(), o.StartedAt.IsSet()
-}
-
-// HasStartedAt returns a boolean if a field has been set.
-func (o *ListWorldExperienceServersItem) HasStartedAt() bool {
-	if o != nil && o.StartedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetStartedAt gets a reference to the given NullableString and assigns it to the StartedAt field.
-func (o *ListWorldExperienceServersItem) SetStartedAt(v string) {
-	o.StartedAt.Set(&v)
-}
-// SetStartedAtNil sets the value for StartedAt to be an explicit nil
-func (o *ListWorldExperienceServersItem) SetStartedAtNil() {
-	o.StartedAt.Set(nil)
-}
-
-// UnsetStartedAt ensures that no value is present for StartedAt, not even an explicit nil
-func (o *ListWorldExperienceServersItem) UnsetStartedAt() {
-	o.StartedAt.Unset()
-}
-
-// GetLastHeartbeatAt returns the LastHeartbeatAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperienceServersItem) GetLastHeartbeatAt() string {
-	if o == nil || o.LastHeartbeatAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.LastHeartbeatAt.Get()
-}
-
-// GetLastHeartbeatAtOk returns a tuple with the LastHeartbeatAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperienceServersItem) GetLastHeartbeatAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LastHeartbeatAt.Get(), o.LastHeartbeatAt.IsSet()
-}
-
-// HasLastHeartbeatAt returns a boolean if a field has been set.
-func (o *ListWorldExperienceServersItem) HasLastHeartbeatAt() bool {
-	if o != nil && o.LastHeartbeatAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastHeartbeatAt gets a reference to the given NullableString and assigns it to the LastHeartbeatAt field.
-func (o *ListWorldExperienceServersItem) SetLastHeartbeatAt(v string) {
-	o.LastHeartbeatAt.Set(&v)
-}
-// SetLastHeartbeatAtNil sets the value for LastHeartbeatAt to be an explicit nil
-func (o *ListWorldExperienceServersItem) SetLastHeartbeatAtNil() {
-	o.LastHeartbeatAt.Set(nil)
-}
-
-// UnsetLastHeartbeatAt ensures that no value is present for LastHeartbeatAt, not even an explicit nil
-func (o *ListWorldExperienceServersItem) UnsetLastHeartbeatAt() {
-	o.LastHeartbeatAt.Unset()
-}
-
-func (o ListWorldExperienceServersItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["placeId"] = o.PlaceId
-	}
-	if true {
-		toSerialize["versionId"] = o.VersionId
-	}
-	if true {
-		toSerialize["region"] = o.Region
-	}
-	if true {
-		toSerialize["kind"] = o.Kind
-	}
-	if true {
-		toSerialize["status"] = o.Status
-	}
-	if true {
-		toSerialize["players"] = o.Players
-	}
-	if true {
-		toSerialize["maxPlayers"] = o.MaxPlayers
-	}
-	if true {
-		toSerialize["health"] = o.Health
-	}
-	if o.StartedAt.IsSet() {
-		toSerialize["startedAt"] = o.StartedAt.Get()
-	}
-	if o.LastHeartbeatAt.IsSet() {
-		toSerialize["lastHeartbeatAt"] = o.LastHeartbeatAt.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperienceServersItem struct {
-	value *ListWorldExperienceServersItem
-	isSet bool
-}
-
-func (v NullableListWorldExperienceServersItem) Get() *ListWorldExperienceServersItem {
-	return v.value
-}
-
-func (v *NullableListWorldExperienceServersItem) Set(val *ListWorldExperienceServersItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperienceServersItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperienceServersItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperienceServersItem(val *ListWorldExperienceServersItem) *NullableListWorldExperienceServersItem {
-	return &NullableListWorldExperienceServersItem{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperienceServersItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperienceServersItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperienceServersResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldExperienceServersResponse struct {
-	// The rows.
-	Data []ListWorldExperienceServersItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListWorldExperienceServersResponse instantiates a new ListWorldExperienceServersResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperienceServersResponse(data []ListWorldExperienceServersItem) *ListWorldExperienceServersResponse {
-	this := ListWorldExperienceServersResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListWorldExperienceServersResponseWithDefaults instantiates a new ListWorldExperienceServersResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperienceServersResponseWithDefaults() *ListWorldExperienceServersResponse {
-	this := ListWorldExperienceServersResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListWorldExperienceServersResponse) GetData() []ListWorldExperienceServersItem {
-	if o == nil {
-		var ret []ListWorldExperienceServersItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceServersResponse) GetDataOk() ([]ListWorldExperienceServersItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListWorldExperienceServersResponse) SetData(v []ListWorldExperienceServersItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldExperienceServersResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceServersResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListWorldExperienceServersResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldExperienceServersResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldExperienceServersResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperienceServersResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListWorldExperienceServersResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldExperienceServersResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListWorldExperienceServersResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperienceServersResponse struct {
-	value *ListWorldExperienceServersResponse
-	isSet bool
-}
-
-func (v NullableListWorldExperienceServersResponse) Get() *ListWorldExperienceServersResponse {
-	return v.value
-}
-
-func (v *NullableListWorldExperienceServersResponse) Set(val *ListWorldExperienceServersResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperienceServersResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperienceServersResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperienceServersResponse(val *ListWorldExperienceServersResponse) *NullableListWorldExperienceServersResponse {
-	return &NullableListWorldExperienceServersResponse{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperienceServersResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperienceServersResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperiencesItem struct for ListWorldExperiencesItem
-type ListWorldExperiencesItem struct {
-	Id string `json:"id"`
-	Slug string `json:"slug"`
-	Name string `json:"name"`
-	Description string `json:"description"`
-	Genre string `json:"genre"`
-	Rating string `json:"rating"`
-	// Content descriptors + interactive elements from the rating questionnaire (0860).
-	RatingDescriptors []string `json:"ratingDescriptors"`
-	Visibility string `json:"visibility"`
-	Status string `json:"status"`
-	IconUrl NullableString `json:"iconUrl,omitempty"`
-	Tags []string `json:"tags"`
-	Devices []string `json:"devices"`
-	// 1170: Details (shared/carnival).
-	Languages []string `json:"languages"`
-	SocialLinks []KindUrl `json:"socialLinks"`
-	ChatSettings TextChatFilter `json:"chatSettings"`
-	Template NullableString `json:"template,omitempty"`
-	// A person has approved a publish of it (needed before it may be opened to the public).
-	Reviewed bool `json:"reviewed"`
-	CreatedAt string `json:"createdAt"`
-	UpdatedAt string `json:"updatedAt"`
-}
-
-// NewListWorldExperiencesItem instantiates a new ListWorldExperiencesItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperiencesItem(id string, slug string, name string, description string, genre string, rating string, ratingDescriptors []string, visibility string, status string, tags []string, devices []string, languages []string, socialLinks []KindUrl, chatSettings TextChatFilter, reviewed bool, createdAt string, updatedAt string) *ListWorldExperiencesItem {
-	this := ListWorldExperiencesItem{}
-	this.Id = id
-	this.Slug = slug
-	this.Name = name
-	this.Description = description
-	this.Genre = genre
-	this.Rating = rating
-	this.RatingDescriptors = ratingDescriptors
-	this.Visibility = visibility
-	this.Status = status
-	this.Tags = tags
-	this.Devices = devices
-	this.Languages = languages
-	this.SocialLinks = socialLinks
-	this.ChatSettings = chatSettings
-	this.Reviewed = reviewed
-	this.CreatedAt = createdAt
-	this.UpdatedAt = updatedAt
-	return &this
-}
-
-// NewListWorldExperiencesItemWithDefaults instantiates a new ListWorldExperiencesItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperiencesItemWithDefaults() *ListWorldExperiencesItem {
-	this := ListWorldExperiencesItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListWorldExperiencesItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListWorldExperiencesItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetSlug returns the Slug field value
-func (o *ListWorldExperiencesItem) GetSlug() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Slug
-}
-
-// GetSlugOk returns a tuple with the Slug field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesItem) GetSlugOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Slug, true
-}
-
-// SetSlug sets field value
-func (o *ListWorldExperiencesItem) SetSlug(v string) {
-	o.Slug = v
-}
-
-// GetName returns the Name field value
-func (o *ListWorldExperiencesItem) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesItem) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *ListWorldExperiencesItem) SetName(v string) {
-	o.Name = v
-}
-
-// GetDescription returns the Description field value
-func (o *ListWorldExperiencesItem) GetDescription() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Description
-}
-
-// GetDescriptionOk returns a tuple with the Description field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesItem) GetDescriptionOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Description, true
-}
-
-// SetDescription sets field value
-func (o *ListWorldExperiencesItem) SetDescription(v string) {
-	o.Description = v
-}
-
-// GetGenre returns the Genre field value
-func (o *ListWorldExperiencesItem) GetGenre() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Genre
-}
-
-// GetGenreOk returns a tuple with the Genre field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesItem) GetGenreOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Genre, true
-}
-
-// SetGenre sets field value
-func (o *ListWorldExperiencesItem) SetGenre(v string) {
-	o.Genre = v
-}
-
-// GetRating returns the Rating field value
-func (o *ListWorldExperiencesItem) GetRating() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Rating
-}
-
-// GetRatingOk returns a tuple with the Rating field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesItem) GetRatingOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Rating, true
-}
-
-// SetRating sets field value
-func (o *ListWorldExperiencesItem) SetRating(v string) {
-	o.Rating = v
-}
-
-// GetRatingDescriptors returns the RatingDescriptors field value
-func (o *ListWorldExperiencesItem) GetRatingDescriptors() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.RatingDescriptors
-}
-
-// GetRatingDescriptorsOk returns a tuple with the RatingDescriptors field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesItem) GetRatingDescriptorsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RatingDescriptors, true
-}
-
-// SetRatingDescriptors sets field value
-func (o *ListWorldExperiencesItem) SetRatingDescriptors(v []string) {
-	o.RatingDescriptors = v
-}
-
-// GetVisibility returns the Visibility field value
-func (o *ListWorldExperiencesItem) GetVisibility() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Visibility
-}
-
-// GetVisibilityOk returns a tuple with the Visibility field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesItem) GetVisibilityOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Visibility, true
-}
-
-// SetVisibility sets field value
-func (o *ListWorldExperiencesItem) SetVisibility(v string) {
-	o.Visibility = v
-}
-
-// GetStatus returns the Status field value
-func (o *ListWorldExperiencesItem) GetStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Status
-}
-
-// GetStatusOk returns a tuple with the Status field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesItem) GetStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Status, true
-}
-
-// SetStatus sets field value
-func (o *ListWorldExperiencesItem) SetStatus(v string) {
-	o.Status = v
-}
-
-// GetIconUrl returns the IconUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencesItem) GetIconUrl() string {
-	if o == nil || o.IconUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.IconUrl.Get()
-}
-
-// GetIconUrlOk returns a tuple with the IconUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencesItem) GetIconUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.IconUrl.Get(), o.IconUrl.IsSet()
-}
-
-// HasIconUrl returns a boolean if a field has been set.
-func (o *ListWorldExperiencesItem) HasIconUrl() bool {
-	if o != nil && o.IconUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetIconUrl gets a reference to the given NullableString and assigns it to the IconUrl field.
-func (o *ListWorldExperiencesItem) SetIconUrl(v string) {
-	o.IconUrl.Set(&v)
-}
-// SetIconUrlNil sets the value for IconUrl to be an explicit nil
-func (o *ListWorldExperiencesItem) SetIconUrlNil() {
-	o.IconUrl.Set(nil)
-}
-
-// UnsetIconUrl ensures that no value is present for IconUrl, not even an explicit nil
-func (o *ListWorldExperiencesItem) UnsetIconUrl() {
-	o.IconUrl.Unset()
-}
-
-// GetTags returns the Tags field value
-func (o *ListWorldExperiencesItem) GetTags() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Tags
-}
-
-// GetTagsOk returns a tuple with the Tags field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesItem) GetTagsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Tags, true
-}
-
-// SetTags sets field value
-func (o *ListWorldExperiencesItem) SetTags(v []string) {
-	o.Tags = v
-}
-
-// GetDevices returns the Devices field value
-func (o *ListWorldExperiencesItem) GetDevices() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Devices
-}
-
-// GetDevicesOk returns a tuple with the Devices field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesItem) GetDevicesOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Devices, true
-}
-
-// SetDevices sets field value
-func (o *ListWorldExperiencesItem) SetDevices(v []string) {
-	o.Devices = v
-}
-
-// GetLanguages returns the Languages field value
-func (o *ListWorldExperiencesItem) GetLanguages() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Languages
-}
-
-// GetLanguagesOk returns a tuple with the Languages field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesItem) GetLanguagesOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Languages, true
-}
-
-// SetLanguages sets field value
-func (o *ListWorldExperiencesItem) SetLanguages(v []string) {
-	o.Languages = v
-}
-
-// GetSocialLinks returns the SocialLinks field value
-func (o *ListWorldExperiencesItem) GetSocialLinks() []KindUrl {
-	if o == nil {
-		var ret []KindUrl
-		return ret
-	}
-
-	return o.SocialLinks
-}
-
-// GetSocialLinksOk returns a tuple with the SocialLinks field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesItem) GetSocialLinksOk() ([]KindUrl, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SocialLinks, true
-}
-
-// SetSocialLinks sets field value
-func (o *ListWorldExperiencesItem) SetSocialLinks(v []KindUrl) {
-	o.SocialLinks = v
-}
-
-// GetChatSettings returns the ChatSettings field value
-func (o *ListWorldExperiencesItem) GetChatSettings() TextChatFilter {
-	if o == nil {
-		var ret TextChatFilter
-		return ret
-	}
-
-	return o.ChatSettings
-}
-
-// GetChatSettingsOk returns a tuple with the ChatSettings field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesItem) GetChatSettingsOk() (*TextChatFilter, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ChatSettings, true
-}
-
-// SetChatSettings sets field value
-func (o *ListWorldExperiencesItem) SetChatSettings(v TextChatFilter) {
-	o.ChatSettings = v
-}
-
-// GetTemplate returns the Template field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldExperiencesItem) GetTemplate() string {
-	if o == nil || o.Template.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Template.Get()
-}
-
-// GetTemplateOk returns a tuple with the Template field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldExperiencesItem) GetTemplateOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Template.Get(), o.Template.IsSet()
-}
-
-// HasTemplate returns a boolean if a field has been set.
-func (o *ListWorldExperiencesItem) HasTemplate() bool {
-	if o != nil && o.Template.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTemplate gets a reference to the given NullableString and assigns it to the Template field.
-func (o *ListWorldExperiencesItem) SetTemplate(v string) {
-	o.Template.Set(&v)
-}
-// SetTemplateNil sets the value for Template to be an explicit nil
-func (o *ListWorldExperiencesItem) SetTemplateNil() {
-	o.Template.Set(nil)
-}
-
-// UnsetTemplate ensures that no value is present for Template, not even an explicit nil
-func (o *ListWorldExperiencesItem) UnsetTemplate() {
-	o.Template.Unset()
-}
-
-// GetReviewed returns the Reviewed field value
-func (o *ListWorldExperiencesItem) GetReviewed() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Reviewed
-}
-
-// GetReviewedOk returns a tuple with the Reviewed field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesItem) GetReviewedOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Reviewed, true
-}
-
-// SetReviewed sets field value
-func (o *ListWorldExperiencesItem) SetReviewed(v bool) {
-	o.Reviewed = v
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *ListWorldExperiencesItem) GetCreatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesItem) GetCreatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *ListWorldExperiencesItem) SetCreatedAt(v string) {
-	o.CreatedAt = v
-}
-
-// GetUpdatedAt returns the UpdatedAt field value
-func (o *ListWorldExperiencesItem) GetUpdatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.UpdatedAt
-}
-
-// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesItem) GetUpdatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UpdatedAt, true
-}
-
-// SetUpdatedAt sets field value
-func (o *ListWorldExperiencesItem) SetUpdatedAt(v string) {
-	o.UpdatedAt = v
-}
-
-func (o ListWorldExperiencesItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["slug"] = o.Slug
-	}
-	if true {
-		toSerialize["name"] = o.Name
-	}
-	if true {
-		toSerialize["description"] = o.Description
-	}
-	if true {
-		toSerialize["genre"] = o.Genre
-	}
-	if true {
-		toSerialize["rating"] = o.Rating
-	}
-	if true {
-		toSerialize["ratingDescriptors"] = o.RatingDescriptors
-	}
-	if true {
-		toSerialize["visibility"] = o.Visibility
-	}
-	if true {
-		toSerialize["status"] = o.Status
-	}
-	if o.IconUrl.IsSet() {
-		toSerialize["iconUrl"] = o.IconUrl.Get()
-	}
-	if true {
-		toSerialize["tags"] = o.Tags
-	}
-	if true {
-		toSerialize["devices"] = o.Devices
-	}
-	if true {
-		toSerialize["languages"] = o.Languages
-	}
-	if true {
-		toSerialize["socialLinks"] = o.SocialLinks
-	}
-	if true {
-		toSerialize["chatSettings"] = o.ChatSettings
-	}
-	if o.Template.IsSet() {
-		toSerialize["template"] = o.Template.Get()
-	}
-	if true {
-		toSerialize["reviewed"] = o.Reviewed
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	if true {
-		toSerialize["updatedAt"] = o.UpdatedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperiencesItem struct {
-	value *ListWorldExperiencesItem
-	isSet bool
-}
-
-func (v NullableListWorldExperiencesItem) Get() *ListWorldExperiencesItem {
-	return v.value
-}
-
-func (v *NullableListWorldExperiencesItem) Set(val *ListWorldExperiencesItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperiencesItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperiencesItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperiencesItem(val *ListWorldExperiencesItem) *NullableListWorldExperiencesItem {
-	return &NullableListWorldExperiencesItem{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperiencesItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperiencesItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldExperiencesResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldExperiencesResponse struct {
-	// The rows.
-	Data []ListWorldExperiencesItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListWorldExperiencesResponse instantiates a new ListWorldExperiencesResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldExperiencesResponse(data []ListWorldExperiencesItem) *ListWorldExperiencesResponse {
-	this := ListWorldExperiencesResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListWorldExperiencesResponseWithDefaults instantiates a new ListWorldExperiencesResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldExperiencesResponseWithDefaults() *ListWorldExperiencesResponse {
-	this := ListWorldExperiencesResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListWorldExperiencesResponse) GetData() []ListWorldExperiencesItem {
-	if o == nil {
-		var ret []ListWorldExperiencesItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesResponse) GetDataOk() ([]ListWorldExperiencesItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListWorldExperiencesResponse) SetData(v []ListWorldExperiencesItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldExperiencesResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListWorldExperiencesResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldExperiencesResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldExperiencesResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldExperiencesResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListWorldExperiencesResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldExperiencesResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListWorldExperiencesResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldExperiencesResponse struct {
-	value *ListWorldExperiencesResponse
-	isSet bool
-}
-
-func (v NullableListWorldExperiencesResponse) Get() *ListWorldExperiencesResponse {
-	return v.value
-}
-
-func (v *NullableListWorldExperiencesResponse) Set(val *ListWorldExperiencesResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldExperiencesResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldExperiencesResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldExperiencesResponse(val *ListWorldExperiencesResponse) *NullableListWorldExperiencesResponse {
-	return &NullableListWorldExperiencesResponse{value: val, isSet: true}
-}
-
-func (v NullableListWorldExperiencesResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldExperiencesResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldFollowingRoomsItem struct for ListWorldFollowingRoomsItem
-type ListWorldFollowingRoomsItem struct {
-	SceneId string `json:"sceneId"`
-	Name string `json:"name"`
-	PublicSlug NullableString `json:"publicSlug,omitempty"`
+	Title string `json:"title"`
 	CategorySlug NullableString `json:"categorySlug,omitempty"`
-	OwnerId string `json:"ownerId"`
-	OwnerName NullableString `json:"ownerName,omitempty"`
-	UpdatedAt time.Time `json:"updatedAt"`
+	StartsAt time.Time `json:"startsAt"`
+	EndsAt time.Time `json:"endsAt"`
+	Status string `json:"status"`
+	EntryModel string `json:"entryModel"`
+	EntryFeeCents NullableFloat32 `json:"entryFeeCents,omitempty"`
+	RevenueShareBps NullableFloat32 `json:"revenueShareBps,omitempty"`
+	TableCount float32 `json:"tableCount"`
+	// How many stands are taken. A count, never a roster — see the docblock.
+	ExhibitorCount float32 `json:"exhibitorCount"`
+	// The room it is held in, so a card can link straight into it.
+	PublicSlug NullableString `json:"publicSlug,omitempty"`
+	// A full-page convention (a rented hall, booth tiers; spec WD4): sellers book a tier on its booth page.
+	Tiered bool `json:"tiered"`
+	// When the doors open for visitors: the start (or when the host takes it live, if sooner).
+	DoorsOpenAt time.Time `json:"doorsOpenAt"`
+	// For a signed-in viewer (doors.ts): when THEIR doors open (earlier with live_early_entry), and whether they are.
+	YourDoorsOpenAt NullableString `json:"yourDoorsOpenAt,omitempty"`
+	DoorsOpen NullableBool `json:"doorsOpen,omitempty"`
 }
 
-// NewListWorldFollowingRoomsItem instantiates a new ListWorldFollowingRoomsItem object
+// NewListWorldConventionsItem instantiates a new ListWorldConventionsItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListWorldFollowingRoomsItem(sceneId string, name string, ownerId string, updatedAt time.Time) *ListWorldFollowingRoomsItem {
-	this := ListWorldFollowingRoomsItem{}
-	this.SceneId = sceneId
-	this.Name = name
-	this.OwnerId = ownerId
-	this.UpdatedAt = updatedAt
+func NewListWorldConventionsItem(id string, title string, startsAt time.Time, endsAt time.Time, status string, entryModel string, tableCount float32, exhibitorCount float32, tiered bool, doorsOpenAt time.Time) *ListWorldConventionsItem {
+	this := ListWorldConventionsItem{}
+	this.Id = id
+	this.Title = title
+	this.StartsAt = startsAt
+	this.EndsAt = endsAt
+	this.Status = status
+	this.EntryModel = entryModel
+	this.TableCount = tableCount
+	this.ExhibitorCount = exhibitorCount
+	this.Tiered = tiered
+	this.DoorsOpenAt = doorsOpenAt
 	return &this
 }
 
-// NewListWorldFollowingRoomsItemWithDefaults instantiates a new ListWorldFollowingRoomsItem object
+// NewListWorldConventionsItemWithDefaults instantiates a new ListWorldConventionsItem object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListWorldFollowingRoomsItemWithDefaults() *ListWorldFollowingRoomsItem {
-	this := ListWorldFollowingRoomsItem{}
+func NewListWorldConventionsItemWithDefaults() *ListWorldConventionsItem {
+	this := ListWorldConventionsItem{}
 	return &this
 }
 
-// GetSceneId returns the SceneId field value
-func (o *ListWorldFollowingRoomsItem) GetSceneId() string {
+// GetId returns the Id field value
+func (o *ListWorldConventionsItem) GetId() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.SceneId
+	return o.Id
 }
 
-// GetSceneIdOk returns a tuple with the SceneId field value
+// GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldFollowingRoomsItem) GetSceneIdOk() (*string, bool) {
+func (o *ListWorldConventionsItem) GetIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.SceneId, true
+	return &o.Id, true
 }
 
-// SetSceneId sets field value
-func (o *ListWorldFollowingRoomsItem) SetSceneId(v string) {
-	o.SceneId = v
+// SetId sets field value
+func (o *ListWorldConventionsItem) SetId(v string) {
+	o.Id = v
 }
 
-// GetName returns the Name field value
-func (o *ListWorldFollowingRoomsItem) GetName() string {
+// GetTitle returns the Title field value
+func (o *ListWorldConventionsItem) GetTitle() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Name
+	return o.Title
 }
 
-// GetNameOk returns a tuple with the Name field value
+// GetTitleOk returns a tuple with the Title field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldFollowingRoomsItem) GetNameOk() (*string, bool) {
+func (o *ListWorldConventionsItem) GetTitleOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Name, true
+	return &o.Title, true
 }
 
-// SetName sets field value
-func (o *ListWorldFollowingRoomsItem) SetName(v string) {
-	o.Name = v
-}
-
-// GetPublicSlug returns the PublicSlug field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldFollowingRoomsItem) GetPublicSlug() string {
-	if o == nil || o.PublicSlug.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.PublicSlug.Get()
-}
-
-// GetPublicSlugOk returns a tuple with the PublicSlug field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldFollowingRoomsItem) GetPublicSlugOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PublicSlug.Get(), o.PublicSlug.IsSet()
-}
-
-// HasPublicSlug returns a boolean if a field has been set.
-func (o *ListWorldFollowingRoomsItem) HasPublicSlug() bool {
-	if o != nil && o.PublicSlug.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPublicSlug gets a reference to the given NullableString and assigns it to the PublicSlug field.
-func (o *ListWorldFollowingRoomsItem) SetPublicSlug(v string) {
-	o.PublicSlug.Set(&v)
-}
-// SetPublicSlugNil sets the value for PublicSlug to be an explicit nil
-func (o *ListWorldFollowingRoomsItem) SetPublicSlugNil() {
-	o.PublicSlug.Set(nil)
-}
-
-// UnsetPublicSlug ensures that no value is present for PublicSlug, not even an explicit nil
-func (o *ListWorldFollowingRoomsItem) UnsetPublicSlug() {
-	o.PublicSlug.Unset()
+// SetTitle sets field value
+func (o *ListWorldConventionsItem) SetTitle(v string) {
+	o.Title = v
 }
 
 // GetCategorySlug returns the CategorySlug field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldFollowingRoomsItem) GetCategorySlug() string {
+func (o *ListWorldConventionsItem) GetCategorySlug() string {
 	if o == nil || o.CategorySlug.Get() == nil {
 		var ret string
 		return ret
@@ -8847,7 +128,7 @@ func (o *ListWorldFollowingRoomsItem) GetCategorySlug() string {
 // GetCategorySlugOk returns a tuple with the CategorySlug field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldFollowingRoomsItem) GetCategorySlugOk() (*string, bool) {
+func (o *ListWorldConventionsItem) GetCategorySlugOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -8855,7 +136,7 @@ func (o *ListWorldFollowingRoomsItem) GetCategorySlugOk() (*string, bool) {
 }
 
 // HasCategorySlug returns a boolean if a field has been set.
-func (o *ListWorldFollowingRoomsItem) HasCategorySlug() bool {
+func (o *ListWorldConventionsItem) HasCategorySlug() bool {
 	if o != nil && o.CategorySlug.IsSet() {
 		return true
 	}
@@ -8864,1211 +145,69 @@ func (o *ListWorldFollowingRoomsItem) HasCategorySlug() bool {
 }
 
 // SetCategorySlug gets a reference to the given NullableString and assigns it to the CategorySlug field.
-func (o *ListWorldFollowingRoomsItem) SetCategorySlug(v string) {
+func (o *ListWorldConventionsItem) SetCategorySlug(v string) {
 	o.CategorySlug.Set(&v)
 }
 // SetCategorySlugNil sets the value for CategorySlug to be an explicit nil
-func (o *ListWorldFollowingRoomsItem) SetCategorySlugNil() {
+func (o *ListWorldConventionsItem) SetCategorySlugNil() {
 	o.CategorySlug.Set(nil)
 }
 
 // UnsetCategorySlug ensures that no value is present for CategorySlug, not even an explicit nil
-func (o *ListWorldFollowingRoomsItem) UnsetCategorySlug() {
+func (o *ListWorldConventionsItem) UnsetCategorySlug() {
 	o.CategorySlug.Unset()
 }
 
-// GetOwnerId returns the OwnerId field value
-func (o *ListWorldFollowingRoomsItem) GetOwnerId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.OwnerId
-}
-
-// GetOwnerIdOk returns a tuple with the OwnerId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldFollowingRoomsItem) GetOwnerIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.OwnerId, true
-}
-
-// SetOwnerId sets field value
-func (o *ListWorldFollowingRoomsItem) SetOwnerId(v string) {
-	o.OwnerId = v
-}
-
-// GetOwnerName returns the OwnerName field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldFollowingRoomsItem) GetOwnerName() string {
-	if o == nil || o.OwnerName.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.OwnerName.Get()
-}
-
-// GetOwnerNameOk returns a tuple with the OwnerName field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldFollowingRoomsItem) GetOwnerNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.OwnerName.Get(), o.OwnerName.IsSet()
-}
-
-// HasOwnerName returns a boolean if a field has been set.
-func (o *ListWorldFollowingRoomsItem) HasOwnerName() bool {
-	if o != nil && o.OwnerName.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetOwnerName gets a reference to the given NullableString and assigns it to the OwnerName field.
-func (o *ListWorldFollowingRoomsItem) SetOwnerName(v string) {
-	o.OwnerName.Set(&v)
-}
-// SetOwnerNameNil sets the value for OwnerName to be an explicit nil
-func (o *ListWorldFollowingRoomsItem) SetOwnerNameNil() {
-	o.OwnerName.Set(nil)
-}
-
-// UnsetOwnerName ensures that no value is present for OwnerName, not even an explicit nil
-func (o *ListWorldFollowingRoomsItem) UnsetOwnerName() {
-	o.OwnerName.Unset()
-}
-
-// GetUpdatedAt returns the UpdatedAt field value
-func (o *ListWorldFollowingRoomsItem) GetUpdatedAt() time.Time {
+// GetStartsAt returns the StartsAt field value
+func (o *ListWorldConventionsItem) GetStartsAt() time.Time {
 	if o == nil {
 		var ret time.Time
 		return ret
 	}
 
-	return o.UpdatedAt
+	return o.StartsAt
 }
 
-// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
+// GetStartsAtOk returns a tuple with the StartsAt field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldFollowingRoomsItem) GetUpdatedAtOk() (*time.Time, bool) {
+func (o *ListWorldConventionsItem) GetStartsAtOk() (*time.Time, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.UpdatedAt, true
+	return &o.StartsAt, true
 }
 
-// SetUpdatedAt sets field value
-func (o *ListWorldFollowingRoomsItem) SetUpdatedAt(v time.Time) {
-	o.UpdatedAt = v
+// SetStartsAt sets field value
+func (o *ListWorldConventionsItem) SetStartsAt(v time.Time) {
+	o.StartsAt = v
 }
 
-func (o ListWorldFollowingRoomsItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["sceneId"] = o.SceneId
-	}
-	if true {
-		toSerialize["name"] = o.Name
-	}
-	if o.PublicSlug.IsSet() {
-		toSerialize["publicSlug"] = o.PublicSlug.Get()
-	}
-	if o.CategorySlug.IsSet() {
-		toSerialize["categorySlug"] = o.CategorySlug.Get()
-	}
-	if true {
-		toSerialize["ownerId"] = o.OwnerId
-	}
-	if o.OwnerName.IsSet() {
-		toSerialize["ownerName"] = o.OwnerName.Get()
-	}
-	if true {
-		toSerialize["updatedAt"] = o.UpdatedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldFollowingRoomsItem struct {
-	value *ListWorldFollowingRoomsItem
-	isSet bool
-}
-
-func (v NullableListWorldFollowingRoomsItem) Get() *ListWorldFollowingRoomsItem {
-	return v.value
-}
-
-func (v *NullableListWorldFollowingRoomsItem) Set(val *ListWorldFollowingRoomsItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldFollowingRoomsItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldFollowingRoomsItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldFollowingRoomsItem(val *ListWorldFollowingRoomsItem) *NullableListWorldFollowingRoomsItem {
-	return &NullableListWorldFollowingRoomsItem{value: val, isSet: true}
-}
-
-func (v NullableListWorldFollowingRoomsItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldFollowingRoomsItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldFollowingRoomsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldFollowingRoomsResponse struct {
-	// The rows.
-	Data []ListWorldFollowingRoomsItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListWorldFollowingRoomsResponse instantiates a new ListWorldFollowingRoomsResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldFollowingRoomsResponse(data []ListWorldFollowingRoomsItem) *ListWorldFollowingRoomsResponse {
-	this := ListWorldFollowingRoomsResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListWorldFollowingRoomsResponseWithDefaults instantiates a new ListWorldFollowingRoomsResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldFollowingRoomsResponseWithDefaults() *ListWorldFollowingRoomsResponse {
-	this := ListWorldFollowingRoomsResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListWorldFollowingRoomsResponse) GetData() []ListWorldFollowingRoomsItem {
-	if o == nil {
-		var ret []ListWorldFollowingRoomsItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldFollowingRoomsResponse) GetDataOk() ([]ListWorldFollowingRoomsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListWorldFollowingRoomsResponse) SetData(v []ListWorldFollowingRoomsItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldFollowingRoomsResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldFollowingRoomsResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListWorldFollowingRoomsResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldFollowingRoomsResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldFollowingRoomsResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldFollowingRoomsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListWorldFollowingRoomsResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldFollowingRoomsResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListWorldFollowingRoomsResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldFollowingRoomsResponse struct {
-	value *ListWorldFollowingRoomsResponse
-	isSet bool
-}
-
-func (v NullableListWorldFollowingRoomsResponse) Get() *ListWorldFollowingRoomsResponse {
-	return v.value
-}
-
-func (v *NullableListWorldFollowingRoomsResponse) Set(val *ListWorldFollowingRoomsResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldFollowingRoomsResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldFollowingRoomsResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldFollowingRoomsResponse(val *ListWorldFollowingRoomsResponse) *NullableListWorldFollowingRoomsResponse {
-	return &NullableListWorldFollowingRoomsResponse{value: val, isSet: true}
-}
-
-func (v NullableListWorldFollowingRoomsResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldFollowingRoomsResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldFollowsItem struct for ListWorldFollowsItem
-type ListWorldFollowsItem struct {
-	UserId string `json:"userId"`
-	DisplayName NullableString `json:"displayName,omitempty"`
-	// True when they follow back. This is what \"friend\" means here.
-	Mutual bool `json:"mutual"`
-	FollowedAt time.Time `json:"followedAt"`
-}
-
-// NewListWorldFollowsItem instantiates a new ListWorldFollowsItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldFollowsItem(userId string, mutual bool, followedAt time.Time) *ListWorldFollowsItem {
-	this := ListWorldFollowsItem{}
-	this.UserId = userId
-	this.Mutual = mutual
-	this.FollowedAt = followedAt
-	return &this
-}
-
-// NewListWorldFollowsItemWithDefaults instantiates a new ListWorldFollowsItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldFollowsItemWithDefaults() *ListWorldFollowsItem {
-	this := ListWorldFollowsItem{}
-	return &this
-}
-
-// GetUserId returns the UserId field value
-func (o *ListWorldFollowsItem) GetUserId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.UserId
-}
-
-// GetUserIdOk returns a tuple with the UserId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldFollowsItem) GetUserIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UserId, true
-}
-
-// SetUserId sets field value
-func (o *ListWorldFollowsItem) SetUserId(v string) {
-	o.UserId = v
-}
-
-// GetDisplayName returns the DisplayName field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldFollowsItem) GetDisplayName() string {
-	if o == nil || o.DisplayName.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.DisplayName.Get()
-}
-
-// GetDisplayNameOk returns a tuple with the DisplayName field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldFollowsItem) GetDisplayNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DisplayName.Get(), o.DisplayName.IsSet()
-}
-
-// HasDisplayName returns a boolean if a field has been set.
-func (o *ListWorldFollowsItem) HasDisplayName() bool {
-	if o != nil && o.DisplayName.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDisplayName gets a reference to the given NullableString and assigns it to the DisplayName field.
-func (o *ListWorldFollowsItem) SetDisplayName(v string) {
-	o.DisplayName.Set(&v)
-}
-// SetDisplayNameNil sets the value for DisplayName to be an explicit nil
-func (o *ListWorldFollowsItem) SetDisplayNameNil() {
-	o.DisplayName.Set(nil)
-}
-
-// UnsetDisplayName ensures that no value is present for DisplayName, not even an explicit nil
-func (o *ListWorldFollowsItem) UnsetDisplayName() {
-	o.DisplayName.Unset()
-}
-
-// GetMutual returns the Mutual field value
-func (o *ListWorldFollowsItem) GetMutual() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Mutual
-}
-
-// GetMutualOk returns a tuple with the Mutual field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldFollowsItem) GetMutualOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Mutual, true
-}
-
-// SetMutual sets field value
-func (o *ListWorldFollowsItem) SetMutual(v bool) {
-	o.Mutual = v
-}
-
-// GetFollowedAt returns the FollowedAt field value
-func (o *ListWorldFollowsItem) GetFollowedAt() time.Time {
+// GetEndsAt returns the EndsAt field value
+func (o *ListWorldConventionsItem) GetEndsAt() time.Time {
 	if o == nil {
 		var ret time.Time
 		return ret
 	}
 
-	return o.FollowedAt
+	return o.EndsAt
 }
 
-// GetFollowedAtOk returns a tuple with the FollowedAt field value
+// GetEndsAtOk returns a tuple with the EndsAt field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldFollowsItem) GetFollowedAtOk() (*time.Time, bool) {
+func (o *ListWorldConventionsItem) GetEndsAtOk() (*time.Time, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.FollowedAt, true
+	return &o.EndsAt, true
 }
 
-// SetFollowedAt sets field value
-func (o *ListWorldFollowsItem) SetFollowedAt(v time.Time) {
-	o.FollowedAt = v
-}
-
-func (o ListWorldFollowsItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["userId"] = o.UserId
-	}
-	if o.DisplayName.IsSet() {
-		toSerialize["displayName"] = o.DisplayName.Get()
-	}
-	if true {
-		toSerialize["mutual"] = o.Mutual
-	}
-	if true {
-		toSerialize["followedAt"] = o.FollowedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldFollowsItem struct {
-	value *ListWorldFollowsItem
-	isSet bool
-}
-
-func (v NullableListWorldFollowsItem) Get() *ListWorldFollowsItem {
-	return v.value
-}
-
-func (v *NullableListWorldFollowsItem) Set(val *ListWorldFollowsItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldFollowsItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldFollowsItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldFollowsItem(val *ListWorldFollowsItem) *NullableListWorldFollowsItem {
-	return &NullableListWorldFollowsItem{value: val, isSet: true}
-}
-
-func (v NullableListWorldFollowsItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldFollowsItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldFollowsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldFollowsResponse struct {
-	// The rows.
-	Data []ListWorldFollowsItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListWorldFollowsResponse instantiates a new ListWorldFollowsResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldFollowsResponse(data []ListWorldFollowsItem) *ListWorldFollowsResponse {
-	this := ListWorldFollowsResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListWorldFollowsResponseWithDefaults instantiates a new ListWorldFollowsResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldFollowsResponseWithDefaults() *ListWorldFollowsResponse {
-	this := ListWorldFollowsResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListWorldFollowsResponse) GetData() []ListWorldFollowsItem {
-	if o == nil {
-		var ret []ListWorldFollowsItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldFollowsResponse) GetDataOk() ([]ListWorldFollowsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListWorldFollowsResponse) SetData(v []ListWorldFollowsItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldFollowsResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldFollowsResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListWorldFollowsResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldFollowsResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldFollowsResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldFollowsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListWorldFollowsResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldFollowsResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListWorldFollowsResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldFollowsResponse struct {
-	value *ListWorldFollowsResponse
-	isSet bool
-}
-
-func (v NullableListWorldFollowsResponse) Get() *ListWorldFollowsResponse {
-	return v.value
-}
-
-func (v *NullableListWorldFollowsResponse) Set(val *ListWorldFollowsResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldFollowsResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldFollowsResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldFollowsResponse(val *ListWorldFollowsResponse) *NullableListWorldFollowsResponse {
-	return &NullableListWorldFollowsResponse{value: val, isSet: true}
-}
-
-func (v NullableListWorldFollowsResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldFollowsResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldFriendsItem struct for ListWorldFriendsItem
-type ListWorldFriendsItem struct {
-	UserId string `json:"userId"`
-	DisplayName NullableString `json:"displayName,omitempty"`
-	Room NullableNameSlug2 `json:"room,omitempty"`
-	HomeSlug NullableString `json:"homeSlug,omitempty"`
-}
-
-// NewListWorldFriendsItem instantiates a new ListWorldFriendsItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldFriendsItem(userId string) *ListWorldFriendsItem {
-	this := ListWorldFriendsItem{}
-	this.UserId = userId
-	return &this
-}
-
-// NewListWorldFriendsItemWithDefaults instantiates a new ListWorldFriendsItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldFriendsItemWithDefaults() *ListWorldFriendsItem {
-	this := ListWorldFriendsItem{}
-	return &this
-}
-
-// GetUserId returns the UserId field value
-func (o *ListWorldFriendsItem) GetUserId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.UserId
-}
-
-// GetUserIdOk returns a tuple with the UserId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldFriendsItem) GetUserIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UserId, true
-}
-
-// SetUserId sets field value
-func (o *ListWorldFriendsItem) SetUserId(v string) {
-	o.UserId = v
-}
-
-// GetDisplayName returns the DisplayName field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldFriendsItem) GetDisplayName() string {
-	if o == nil || o.DisplayName.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.DisplayName.Get()
-}
-
-// GetDisplayNameOk returns a tuple with the DisplayName field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldFriendsItem) GetDisplayNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DisplayName.Get(), o.DisplayName.IsSet()
-}
-
-// HasDisplayName returns a boolean if a field has been set.
-func (o *ListWorldFriendsItem) HasDisplayName() bool {
-	if o != nil && o.DisplayName.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDisplayName gets a reference to the given NullableString and assigns it to the DisplayName field.
-func (o *ListWorldFriendsItem) SetDisplayName(v string) {
-	o.DisplayName.Set(&v)
-}
-// SetDisplayNameNil sets the value for DisplayName to be an explicit nil
-func (o *ListWorldFriendsItem) SetDisplayNameNil() {
-	o.DisplayName.Set(nil)
-}
-
-// UnsetDisplayName ensures that no value is present for DisplayName, not even an explicit nil
-func (o *ListWorldFriendsItem) UnsetDisplayName() {
-	o.DisplayName.Unset()
-}
-
-// GetRoom returns the Room field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldFriendsItem) GetRoom() NameSlug2 {
-	if o == nil || o.Room.Get() == nil {
-		var ret NameSlug2
-		return ret
-	}
-	return *o.Room.Get()
-}
-
-// GetRoomOk returns a tuple with the Room field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldFriendsItem) GetRoomOk() (*NameSlug2, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Room.Get(), o.Room.IsSet()
-}
-
-// HasRoom returns a boolean if a field has been set.
-func (o *ListWorldFriendsItem) HasRoom() bool {
-	if o != nil && o.Room.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRoom gets a reference to the given NullableNameSlug2 and assigns it to the Room field.
-func (o *ListWorldFriendsItem) SetRoom(v NameSlug2) {
-	o.Room.Set(&v)
-}
-// SetRoomNil sets the value for Room to be an explicit nil
-func (o *ListWorldFriendsItem) SetRoomNil() {
-	o.Room.Set(nil)
-}
-
-// UnsetRoom ensures that no value is present for Room, not even an explicit nil
-func (o *ListWorldFriendsItem) UnsetRoom() {
-	o.Room.Unset()
-}
-
-// GetHomeSlug returns the HomeSlug field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldFriendsItem) GetHomeSlug() string {
-	if o == nil || o.HomeSlug.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.HomeSlug.Get()
-}
-
-// GetHomeSlugOk returns a tuple with the HomeSlug field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldFriendsItem) GetHomeSlugOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.HomeSlug.Get(), o.HomeSlug.IsSet()
-}
-
-// HasHomeSlug returns a boolean if a field has been set.
-func (o *ListWorldFriendsItem) HasHomeSlug() bool {
-	if o != nil && o.HomeSlug.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetHomeSlug gets a reference to the given NullableString and assigns it to the HomeSlug field.
-func (o *ListWorldFriendsItem) SetHomeSlug(v string) {
-	o.HomeSlug.Set(&v)
-}
-// SetHomeSlugNil sets the value for HomeSlug to be an explicit nil
-func (o *ListWorldFriendsItem) SetHomeSlugNil() {
-	o.HomeSlug.Set(nil)
-}
-
-// UnsetHomeSlug ensures that no value is present for HomeSlug, not even an explicit nil
-func (o *ListWorldFriendsItem) UnsetHomeSlug() {
-	o.HomeSlug.Unset()
-}
-
-func (o ListWorldFriendsItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["userId"] = o.UserId
-	}
-	if o.DisplayName.IsSet() {
-		toSerialize["displayName"] = o.DisplayName.Get()
-	}
-	if o.Room.IsSet() {
-		toSerialize["room"] = o.Room.Get()
-	}
-	if o.HomeSlug.IsSet() {
-		toSerialize["homeSlug"] = o.HomeSlug.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldFriendsItem struct {
-	value *ListWorldFriendsItem
-	isSet bool
-}
-
-func (v NullableListWorldFriendsItem) Get() *ListWorldFriendsItem {
-	return v.value
-}
-
-func (v *NullableListWorldFriendsItem) Set(val *ListWorldFriendsItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldFriendsItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldFriendsItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldFriendsItem(val *ListWorldFriendsItem) *NullableListWorldFriendsItem {
-	return &NullableListWorldFriendsItem{value: val, isSet: true}
-}
-
-func (v NullableListWorldFriendsItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldFriendsItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldFriendsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldFriendsResponse struct {
-	// The rows.
-	Data []ListWorldFriendsItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListWorldFriendsResponse instantiates a new ListWorldFriendsResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldFriendsResponse(data []ListWorldFriendsItem) *ListWorldFriendsResponse {
-	this := ListWorldFriendsResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListWorldFriendsResponseWithDefaults instantiates a new ListWorldFriendsResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldFriendsResponseWithDefaults() *ListWorldFriendsResponse {
-	this := ListWorldFriendsResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListWorldFriendsResponse) GetData() []ListWorldFriendsItem {
-	if o == nil {
-		var ret []ListWorldFriendsItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldFriendsResponse) GetDataOk() ([]ListWorldFriendsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListWorldFriendsResponse) SetData(v []ListWorldFriendsItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldFriendsResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldFriendsResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListWorldFriendsResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldFriendsResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldFriendsResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldFriendsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListWorldFriendsResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldFriendsResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListWorldFriendsResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldFriendsResponse struct {
-	value *ListWorldFriendsResponse
-	isSet bool
-}
-
-func (v NullableListWorldFriendsResponse) Get() *ListWorldFriendsResponse {
-	return v.value
-}
-
-func (v *NullableListWorldFriendsResponse) Set(val *ListWorldFriendsResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldFriendsResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldFriendsResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldFriendsResponse(val *ListWorldFriendsResponse) *NullableListWorldFriendsResponse {
-	return &NullableListWorldFriendsResponse{value: val, isSet: true}
-}
-
-func (v NullableListWorldFriendsResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldFriendsResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldGameMineItem struct for ListWorldGameMineItem
-type ListWorldGameMineItem struct {
-	Id string `json:"id"`
-	Engine string `json:"engine"`
-	Name string `json:"name"`
-	Status string `json:"status"`
-	Genre NullableString `json:"genre,omitempty"`
-	Template NullableString `json:"template,omitempty"`
-	ThumbnailUrl NullableString `json:"thumbnailUrl,omitempty"`
-	// The game's approved icon-role image (square); null/absent = none set (show the thumbnail).
-	IconUrl NullableString `json:"iconUrl,omitempty"`
-	// null = not live anywhere right now.
-	PlayersNow NullableFloat32 `json:"playersNow,omitempty"`
-	Role string `json:"role"`
-	UpdatedAt string `json:"updatedAt"`
-	CreatedAt string `json:"createdAt"`
-	Flags ListWorldGameMineItemFlags `json:"flags"`
-	// The caller's earned revenue from this game, integer USD cents: the sum of their creator_ledger rows for it (cash rail; reversals are negative rows, paid and unpaid alike). 0 = a 3D world that has earned nothing yet; null = not on the creator ledger (a Classic game) or an api that does not send it. Carnival games earn on the cash rail only (creator_ledger is USD cents), so there is no per-rail split.
-	RevenueCents NullableFloat32 `json:"revenueCents,omitempty"`
-}
-
-// NewListWorldGameMineItem instantiates a new ListWorldGameMineItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldGameMineItem(id string, engine string, name string, status string, role string, updatedAt string, createdAt string, flags ListWorldGameMineItemFlags) *ListWorldGameMineItem {
-	this := ListWorldGameMineItem{}
-	this.Id = id
-	this.Engine = engine
-	this.Name = name
-	this.Status = status
-	this.Role = role
-	this.UpdatedAt = updatedAt
-	this.CreatedAt = createdAt
-	this.Flags = flags
-	return &this
-}
-
-// NewListWorldGameMineItemWithDefaults instantiates a new ListWorldGameMineItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldGameMineItemWithDefaults() *ListWorldGameMineItem {
-	this := ListWorldGameMineItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListWorldGameMineItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldGameMineItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListWorldGameMineItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetEngine returns the Engine field value
-func (o *ListWorldGameMineItem) GetEngine() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Engine
-}
-
-// GetEngineOk returns a tuple with the Engine field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldGameMineItem) GetEngineOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Engine, true
-}
-
-// SetEngine sets field value
-func (o *ListWorldGameMineItem) SetEngine(v string) {
-	o.Engine = v
-}
-
-// GetName returns the Name field value
-func (o *ListWorldGameMineItem) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldGameMineItem) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *ListWorldGameMineItem) SetName(v string) {
-	o.Name = v
+// SetEndsAt sets field value
+func (o *ListWorldConventionsItem) SetEndsAt(v time.Time) {
+	o.EndsAt = v
 }
 
 // GetStatus returns the Status field value
-func (o *ListWorldGameMineItem) GetStatus() string {
+func (o *ListWorldConventionsItem) GetStatus() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -10079,7 +218,7 @@ func (o *ListWorldGameMineItem) GetStatus() string {
 
 // GetStatusOk returns a tuple with the Status field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGameMineItem) GetStatusOk() (*string, bool) {
+func (o *ListWorldConventionsItem) GetStatusOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -10087,621 +226,460 @@ func (o *ListWorldGameMineItem) GetStatusOk() (*string, bool) {
 }
 
 // SetStatus sets field value
-func (o *ListWorldGameMineItem) SetStatus(v string) {
+func (o *ListWorldConventionsItem) SetStatus(v string) {
 	o.Status = v
 }
 
-// GetGenre returns the Genre field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldGameMineItem) GetGenre() string {
-	if o == nil || o.Genre.Get() == nil {
+// GetEntryModel returns the EntryModel field value
+func (o *ListWorldConventionsItem) GetEntryModel() string {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Genre.Get()
+
+	return o.EntryModel
 }
 
-// GetGenreOk returns a tuple with the Genre field value if set, nil otherwise
+// GetEntryModelOk returns a tuple with the EntryModel field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldGameMineItem) GetGenreOk() (*string, bool) {
+func (o *ListWorldConventionsItem) GetEntryModelOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.Genre.Get(), o.Genre.IsSet()
+	return &o.EntryModel, true
 }
 
-// HasGenre returns a boolean if a field has been set.
-func (o *ListWorldGameMineItem) HasGenre() bool {
-	if o != nil && o.Genre.IsSet() {
-		return true
-	}
-
-	return false
+// SetEntryModel sets field value
+func (o *ListWorldConventionsItem) SetEntryModel(v string) {
+	o.EntryModel = v
 }
 
-// SetGenre gets a reference to the given NullableString and assigns it to the Genre field.
-func (o *ListWorldGameMineItem) SetGenre(v string) {
-	o.Genre.Set(&v)
-}
-// SetGenreNil sets the value for Genre to be an explicit nil
-func (o *ListWorldGameMineItem) SetGenreNil() {
-	o.Genre.Set(nil)
-}
-
-// UnsetGenre ensures that no value is present for Genre, not even an explicit nil
-func (o *ListWorldGameMineItem) UnsetGenre() {
-	o.Genre.Unset()
-}
-
-// GetTemplate returns the Template field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldGameMineItem) GetTemplate() string {
-	if o == nil || o.Template.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Template.Get()
-}
-
-// GetTemplateOk returns a tuple with the Template field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldGameMineItem) GetTemplateOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Template.Get(), o.Template.IsSet()
-}
-
-// HasTemplate returns a boolean if a field has been set.
-func (o *ListWorldGameMineItem) HasTemplate() bool {
-	if o != nil && o.Template.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTemplate gets a reference to the given NullableString and assigns it to the Template field.
-func (o *ListWorldGameMineItem) SetTemplate(v string) {
-	o.Template.Set(&v)
-}
-// SetTemplateNil sets the value for Template to be an explicit nil
-func (o *ListWorldGameMineItem) SetTemplateNil() {
-	o.Template.Set(nil)
-}
-
-// UnsetTemplate ensures that no value is present for Template, not even an explicit nil
-func (o *ListWorldGameMineItem) UnsetTemplate() {
-	o.Template.Unset()
-}
-
-// GetThumbnailUrl returns the ThumbnailUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldGameMineItem) GetThumbnailUrl() string {
-	if o == nil || o.ThumbnailUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ThumbnailUrl.Get()
-}
-
-// GetThumbnailUrlOk returns a tuple with the ThumbnailUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldGameMineItem) GetThumbnailUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ThumbnailUrl.Get(), o.ThumbnailUrl.IsSet()
-}
-
-// HasThumbnailUrl returns a boolean if a field has been set.
-func (o *ListWorldGameMineItem) HasThumbnailUrl() bool {
-	if o != nil && o.ThumbnailUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetThumbnailUrl gets a reference to the given NullableString and assigns it to the ThumbnailUrl field.
-func (o *ListWorldGameMineItem) SetThumbnailUrl(v string) {
-	o.ThumbnailUrl.Set(&v)
-}
-// SetThumbnailUrlNil sets the value for ThumbnailUrl to be an explicit nil
-func (o *ListWorldGameMineItem) SetThumbnailUrlNil() {
-	o.ThumbnailUrl.Set(nil)
-}
-
-// UnsetThumbnailUrl ensures that no value is present for ThumbnailUrl, not even an explicit nil
-func (o *ListWorldGameMineItem) UnsetThumbnailUrl() {
-	o.ThumbnailUrl.Unset()
-}
-
-// GetIconUrl returns the IconUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldGameMineItem) GetIconUrl() string {
-	if o == nil || o.IconUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.IconUrl.Get()
-}
-
-// GetIconUrlOk returns a tuple with the IconUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldGameMineItem) GetIconUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.IconUrl.Get(), o.IconUrl.IsSet()
-}
-
-// HasIconUrl returns a boolean if a field has been set.
-func (o *ListWorldGameMineItem) HasIconUrl() bool {
-	if o != nil && o.IconUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetIconUrl gets a reference to the given NullableString and assigns it to the IconUrl field.
-func (o *ListWorldGameMineItem) SetIconUrl(v string) {
-	o.IconUrl.Set(&v)
-}
-// SetIconUrlNil sets the value for IconUrl to be an explicit nil
-func (o *ListWorldGameMineItem) SetIconUrlNil() {
-	o.IconUrl.Set(nil)
-}
-
-// UnsetIconUrl ensures that no value is present for IconUrl, not even an explicit nil
-func (o *ListWorldGameMineItem) UnsetIconUrl() {
-	o.IconUrl.Unset()
-}
-
-// GetPlayersNow returns the PlayersNow field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldGameMineItem) GetPlayersNow() float32 {
-	if o == nil || o.PlayersNow.Get() == nil {
+// GetEntryFeeCents returns the EntryFeeCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldConventionsItem) GetEntryFeeCents() float32 {
+	if o == nil || o.EntryFeeCents.Get() == nil {
 		var ret float32
 		return ret
 	}
-	return *o.PlayersNow.Get()
+	return *o.EntryFeeCents.Get()
 }
 
-// GetPlayersNowOk returns a tuple with the PlayersNow field value if set, nil otherwise
+// GetEntryFeeCentsOk returns a tuple with the EntryFeeCents field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldGameMineItem) GetPlayersNowOk() (*float32, bool) {
+func (o *ListWorldConventionsItem) GetEntryFeeCentsOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.PlayersNow.Get(), o.PlayersNow.IsSet()
+	return o.EntryFeeCents.Get(), o.EntryFeeCents.IsSet()
 }
 
-// HasPlayersNow returns a boolean if a field has been set.
-func (o *ListWorldGameMineItem) HasPlayersNow() bool {
-	if o != nil && o.PlayersNow.IsSet() {
+// HasEntryFeeCents returns a boolean if a field has been set.
+func (o *ListWorldConventionsItem) HasEntryFeeCents() bool {
+	if o != nil && o.EntryFeeCents.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPlayersNow gets a reference to the given NullableFloat32 and assigns it to the PlayersNow field.
-func (o *ListWorldGameMineItem) SetPlayersNow(v float32) {
-	o.PlayersNow.Set(&v)
+// SetEntryFeeCents gets a reference to the given NullableFloat32 and assigns it to the EntryFeeCents field.
+func (o *ListWorldConventionsItem) SetEntryFeeCents(v float32) {
+	o.EntryFeeCents.Set(&v)
 }
-// SetPlayersNowNil sets the value for PlayersNow to be an explicit nil
-func (o *ListWorldGameMineItem) SetPlayersNowNil() {
-	o.PlayersNow.Set(nil)
-}
-
-// UnsetPlayersNow ensures that no value is present for PlayersNow, not even an explicit nil
-func (o *ListWorldGameMineItem) UnsetPlayersNow() {
-	o.PlayersNow.Unset()
+// SetEntryFeeCentsNil sets the value for EntryFeeCents to be an explicit nil
+func (o *ListWorldConventionsItem) SetEntryFeeCentsNil() {
+	o.EntryFeeCents.Set(nil)
 }
 
-// GetRole returns the Role field value
-func (o *ListWorldGameMineItem) GetRole() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Role
+// UnsetEntryFeeCents ensures that no value is present for EntryFeeCents, not even an explicit nil
+func (o *ListWorldConventionsItem) UnsetEntryFeeCents() {
+	o.EntryFeeCents.Unset()
 }
 
-// GetRoleOk returns a tuple with the Role field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldGameMineItem) GetRoleOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Role, true
-}
-
-// SetRole sets field value
-func (o *ListWorldGameMineItem) SetRole(v string) {
-	o.Role = v
-}
-
-// GetUpdatedAt returns the UpdatedAt field value
-func (o *ListWorldGameMineItem) GetUpdatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.UpdatedAt
-}
-
-// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldGameMineItem) GetUpdatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UpdatedAt, true
-}
-
-// SetUpdatedAt sets field value
-func (o *ListWorldGameMineItem) SetUpdatedAt(v string) {
-	o.UpdatedAt = v
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *ListWorldGameMineItem) GetCreatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldGameMineItem) GetCreatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *ListWorldGameMineItem) SetCreatedAt(v string) {
-	o.CreatedAt = v
-}
-
-// GetFlags returns the Flags field value
-func (o *ListWorldGameMineItem) GetFlags() ListWorldGameMineItemFlags {
-	if o == nil {
-		var ret ListWorldGameMineItemFlags
-		return ret
-	}
-
-	return o.Flags
-}
-
-// GetFlagsOk returns a tuple with the Flags field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldGameMineItem) GetFlagsOk() (*ListWorldGameMineItemFlags, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Flags, true
-}
-
-// SetFlags sets field value
-func (o *ListWorldGameMineItem) SetFlags(v ListWorldGameMineItemFlags) {
-	o.Flags = v
-}
-
-// GetRevenueCents returns the RevenueCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldGameMineItem) GetRevenueCents() float32 {
-	if o == nil || o.RevenueCents.Get() == nil {
+// GetRevenueShareBps returns the RevenueShareBps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldConventionsItem) GetRevenueShareBps() float32 {
+	if o == nil || o.RevenueShareBps.Get() == nil {
 		var ret float32
 		return ret
 	}
-	return *o.RevenueCents.Get()
+	return *o.RevenueShareBps.Get()
 }
 
-// GetRevenueCentsOk returns a tuple with the RevenueCents field value if set, nil otherwise
+// GetRevenueShareBpsOk returns a tuple with the RevenueShareBps field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldGameMineItem) GetRevenueCentsOk() (*float32, bool) {
+func (o *ListWorldConventionsItem) GetRevenueShareBpsOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.RevenueCents.Get(), o.RevenueCents.IsSet()
+	return o.RevenueShareBps.Get(), o.RevenueShareBps.IsSet()
 }
 
-// HasRevenueCents returns a boolean if a field has been set.
-func (o *ListWorldGameMineItem) HasRevenueCents() bool {
-	if o != nil && o.RevenueCents.IsSet() {
+// HasRevenueShareBps returns a boolean if a field has been set.
+func (o *ListWorldConventionsItem) HasRevenueShareBps() bool {
+	if o != nil && o.RevenueShareBps.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetRevenueCents gets a reference to the given NullableFloat32 and assigns it to the RevenueCents field.
-func (o *ListWorldGameMineItem) SetRevenueCents(v float32) {
-	o.RevenueCents.Set(&v)
+// SetRevenueShareBps gets a reference to the given NullableFloat32 and assigns it to the RevenueShareBps field.
+func (o *ListWorldConventionsItem) SetRevenueShareBps(v float32) {
+	o.RevenueShareBps.Set(&v)
 }
-// SetRevenueCentsNil sets the value for RevenueCents to be an explicit nil
-func (o *ListWorldGameMineItem) SetRevenueCentsNil() {
-	o.RevenueCents.Set(nil)
-}
-
-// UnsetRevenueCents ensures that no value is present for RevenueCents, not even an explicit nil
-func (o *ListWorldGameMineItem) UnsetRevenueCents() {
-	o.RevenueCents.Unset()
+// SetRevenueShareBpsNil sets the value for RevenueShareBps to be an explicit nil
+func (o *ListWorldConventionsItem) SetRevenueShareBpsNil() {
+	o.RevenueShareBps.Set(nil)
 }
 
-func (o ListWorldGameMineItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["engine"] = o.Engine
-	}
-	if true {
-		toSerialize["name"] = o.Name
-	}
-	if true {
-		toSerialize["status"] = o.Status
-	}
-	if o.Genre.IsSet() {
-		toSerialize["genre"] = o.Genre.Get()
-	}
-	if o.Template.IsSet() {
-		toSerialize["template"] = o.Template.Get()
-	}
-	if o.ThumbnailUrl.IsSet() {
-		toSerialize["thumbnailUrl"] = o.ThumbnailUrl.Get()
-	}
-	if o.IconUrl.IsSet() {
-		toSerialize["iconUrl"] = o.IconUrl.Get()
-	}
-	if o.PlayersNow.IsSet() {
-		toSerialize["playersNow"] = o.PlayersNow.Get()
-	}
-	if true {
-		toSerialize["role"] = o.Role
-	}
-	if true {
-		toSerialize["updatedAt"] = o.UpdatedAt
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	if true {
-		toSerialize["flags"] = o.Flags
-	}
-	if o.RevenueCents.IsSet() {
-		toSerialize["revenueCents"] = o.RevenueCents.Get()
-	}
-	return json.Marshal(toSerialize)
+// UnsetRevenueShareBps ensures that no value is present for RevenueShareBps, not even an explicit nil
+func (o *ListWorldConventionsItem) UnsetRevenueShareBps() {
+	o.RevenueShareBps.Unset()
 }
 
-type NullableListWorldGameMineItem struct {
-	value *ListWorldGameMineItem
-	isSet bool
-}
-
-func (v NullableListWorldGameMineItem) Get() *ListWorldGameMineItem {
-	return v.value
-}
-
-func (v *NullableListWorldGameMineItem) Set(val *ListWorldGameMineItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldGameMineItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldGameMineItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldGameMineItem(val *ListWorldGameMineItem) *NullableListWorldGameMineItem {
-	return &NullableListWorldGameMineItem{value: val, isSet: true}
-}
-
-func (v NullableListWorldGameMineItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldGameMineItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldGameMineItemFlags struct for ListWorldGameMineItemFlags
-type ListWorldGameMineItemFlags struct {
-	OpenReports float32 `json:"openReports"`
-	ChangesRequested bool `json:"changesRequested"`
-	Moderation string `json:"moderation"`
-}
-
-// NewListWorldGameMineItemFlags instantiates a new ListWorldGameMineItemFlags object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldGameMineItemFlags(openReports float32, changesRequested bool, moderation string) *ListWorldGameMineItemFlags {
-	this := ListWorldGameMineItemFlags{}
-	this.OpenReports = openReports
-	this.ChangesRequested = changesRequested
-	this.Moderation = moderation
-	return &this
-}
-
-// NewListWorldGameMineItemFlagsWithDefaults instantiates a new ListWorldGameMineItemFlags object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldGameMineItemFlagsWithDefaults() *ListWorldGameMineItemFlags {
-	this := ListWorldGameMineItemFlags{}
-	return &this
-}
-
-// GetOpenReports returns the OpenReports field value
-func (o *ListWorldGameMineItemFlags) GetOpenReports() float32 {
+// GetTableCount returns the TableCount field value
+func (o *ListWorldConventionsItem) GetTableCount() float32 {
 	if o == nil {
 		var ret float32
 		return ret
 	}
 
-	return o.OpenReports
+	return o.TableCount
 }
 
-// GetOpenReportsOk returns a tuple with the OpenReports field value
+// GetTableCountOk returns a tuple with the TableCount field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGameMineItemFlags) GetOpenReportsOk() (*float32, bool) {
+func (o *ListWorldConventionsItem) GetTableCountOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.OpenReports, true
+	return &o.TableCount, true
 }
 
-// SetOpenReports sets field value
-func (o *ListWorldGameMineItemFlags) SetOpenReports(v float32) {
-	o.OpenReports = v
+// SetTableCount sets field value
+func (o *ListWorldConventionsItem) SetTableCount(v float32) {
+	o.TableCount = v
 }
 
-// GetChangesRequested returns the ChangesRequested field value
-func (o *ListWorldGameMineItemFlags) GetChangesRequested() bool {
+// GetExhibitorCount returns the ExhibitorCount field value
+func (o *ListWorldConventionsItem) GetExhibitorCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ExhibitorCount
+}
+
+// GetExhibitorCountOk returns a tuple with the ExhibitorCount field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldConventionsItem) GetExhibitorCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ExhibitorCount, true
+}
+
+// SetExhibitorCount sets field value
+func (o *ListWorldConventionsItem) SetExhibitorCount(v float32) {
+	o.ExhibitorCount = v
+}
+
+// GetPublicSlug returns the PublicSlug field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldConventionsItem) GetPublicSlug() string {
+	if o == nil || o.PublicSlug.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PublicSlug.Get()
+}
+
+// GetPublicSlugOk returns a tuple with the PublicSlug field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldConventionsItem) GetPublicSlugOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PublicSlug.Get(), o.PublicSlug.IsSet()
+}
+
+// HasPublicSlug returns a boolean if a field has been set.
+func (o *ListWorldConventionsItem) HasPublicSlug() bool {
+	if o != nil && o.PublicSlug.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPublicSlug gets a reference to the given NullableString and assigns it to the PublicSlug field.
+func (o *ListWorldConventionsItem) SetPublicSlug(v string) {
+	o.PublicSlug.Set(&v)
+}
+// SetPublicSlugNil sets the value for PublicSlug to be an explicit nil
+func (o *ListWorldConventionsItem) SetPublicSlugNil() {
+	o.PublicSlug.Set(nil)
+}
+
+// UnsetPublicSlug ensures that no value is present for PublicSlug, not even an explicit nil
+func (o *ListWorldConventionsItem) UnsetPublicSlug() {
+	o.PublicSlug.Unset()
+}
+
+// GetTiered returns the Tiered field value
+func (o *ListWorldConventionsItem) GetTiered() bool {
 	if o == nil {
 		var ret bool
 		return ret
 	}
 
-	return o.ChangesRequested
+	return o.Tiered
 }
 
-// GetChangesRequestedOk returns a tuple with the ChangesRequested field value
+// GetTieredOk returns a tuple with the Tiered field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGameMineItemFlags) GetChangesRequestedOk() (*bool, bool) {
+func (o *ListWorldConventionsItem) GetTieredOk() (*bool, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.ChangesRequested, true
+	return &o.Tiered, true
 }
 
-// SetChangesRequested sets field value
-func (o *ListWorldGameMineItemFlags) SetChangesRequested(v bool) {
-	o.ChangesRequested = v
+// SetTiered sets field value
+func (o *ListWorldConventionsItem) SetTiered(v bool) {
+	o.Tiered = v
 }
 
-// GetModeration returns the Moderation field value
-func (o *ListWorldGameMineItemFlags) GetModeration() string {
+// GetDoorsOpenAt returns the DoorsOpenAt field value
+func (o *ListWorldConventionsItem) GetDoorsOpenAt() time.Time {
 	if o == nil {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 
-	return o.Moderation
+	return o.DoorsOpenAt
 }
 
-// GetModerationOk returns a tuple with the Moderation field value
+// GetDoorsOpenAtOk returns a tuple with the DoorsOpenAt field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGameMineItemFlags) GetModerationOk() (*string, bool) {
+func (o *ListWorldConventionsItem) GetDoorsOpenAtOk() (*time.Time, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Moderation, true
+	return &o.DoorsOpenAt, true
 }
 
-// SetModeration sets field value
-func (o *ListWorldGameMineItemFlags) SetModeration(v string) {
-	o.Moderation = v
+// SetDoorsOpenAt sets field value
+func (o *ListWorldConventionsItem) SetDoorsOpenAt(v time.Time) {
+	o.DoorsOpenAt = v
 }
 
-func (o ListWorldGameMineItemFlags) MarshalJSON() ([]byte, error) {
+// GetYourDoorsOpenAt returns the YourDoorsOpenAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldConventionsItem) GetYourDoorsOpenAt() string {
+	if o == nil || o.YourDoorsOpenAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.YourDoorsOpenAt.Get()
+}
+
+// GetYourDoorsOpenAtOk returns a tuple with the YourDoorsOpenAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldConventionsItem) GetYourDoorsOpenAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.YourDoorsOpenAt.Get(), o.YourDoorsOpenAt.IsSet()
+}
+
+// HasYourDoorsOpenAt returns a boolean if a field has been set.
+func (o *ListWorldConventionsItem) HasYourDoorsOpenAt() bool {
+	if o != nil && o.YourDoorsOpenAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetYourDoorsOpenAt gets a reference to the given NullableString and assigns it to the YourDoorsOpenAt field.
+func (o *ListWorldConventionsItem) SetYourDoorsOpenAt(v string) {
+	o.YourDoorsOpenAt.Set(&v)
+}
+// SetYourDoorsOpenAtNil sets the value for YourDoorsOpenAt to be an explicit nil
+func (o *ListWorldConventionsItem) SetYourDoorsOpenAtNil() {
+	o.YourDoorsOpenAt.Set(nil)
+}
+
+// UnsetYourDoorsOpenAt ensures that no value is present for YourDoorsOpenAt, not even an explicit nil
+func (o *ListWorldConventionsItem) UnsetYourDoorsOpenAt() {
+	o.YourDoorsOpenAt.Unset()
+}
+
+// GetDoorsOpen returns the DoorsOpen field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldConventionsItem) GetDoorsOpen() bool {
+	if o == nil || o.DoorsOpen.Get() == nil {
+		var ret bool
+		return ret
+	}
+	return *o.DoorsOpen.Get()
+}
+
+// GetDoorsOpenOk returns a tuple with the DoorsOpen field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldConventionsItem) GetDoorsOpenOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DoorsOpen.Get(), o.DoorsOpen.IsSet()
+}
+
+// HasDoorsOpen returns a boolean if a field has been set.
+func (o *ListWorldConventionsItem) HasDoorsOpen() bool {
+	if o != nil && o.DoorsOpen.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDoorsOpen gets a reference to the given NullableBool and assigns it to the DoorsOpen field.
+func (o *ListWorldConventionsItem) SetDoorsOpen(v bool) {
+	o.DoorsOpen.Set(&v)
+}
+// SetDoorsOpenNil sets the value for DoorsOpen to be an explicit nil
+func (o *ListWorldConventionsItem) SetDoorsOpenNil() {
+	o.DoorsOpen.Set(nil)
+}
+
+// UnsetDoorsOpen ensures that no value is present for DoorsOpen, not even an explicit nil
+func (o *ListWorldConventionsItem) UnsetDoorsOpen() {
+	o.DoorsOpen.Unset()
+}
+
+func (o ListWorldConventionsItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
-		toSerialize["openReports"] = o.OpenReports
+		toSerialize["id"] = o.Id
 	}
 	if true {
-		toSerialize["changesRequested"] = o.ChangesRequested
+		toSerialize["title"] = o.Title
+	}
+	if o.CategorySlug.IsSet() {
+		toSerialize["categorySlug"] = o.CategorySlug.Get()
 	}
 	if true {
-		toSerialize["moderation"] = o.Moderation
+		toSerialize["startsAt"] = o.StartsAt
+	}
+	if true {
+		toSerialize["endsAt"] = o.EndsAt
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if true {
+		toSerialize["entryModel"] = o.EntryModel
+	}
+	if o.EntryFeeCents.IsSet() {
+		toSerialize["entryFeeCents"] = o.EntryFeeCents.Get()
+	}
+	if o.RevenueShareBps.IsSet() {
+		toSerialize["revenueShareBps"] = o.RevenueShareBps.Get()
+	}
+	if true {
+		toSerialize["tableCount"] = o.TableCount
+	}
+	if true {
+		toSerialize["exhibitorCount"] = o.ExhibitorCount
+	}
+	if o.PublicSlug.IsSet() {
+		toSerialize["publicSlug"] = o.PublicSlug.Get()
+	}
+	if true {
+		toSerialize["tiered"] = o.Tiered
+	}
+	if true {
+		toSerialize["doorsOpenAt"] = o.DoorsOpenAt
+	}
+	if o.YourDoorsOpenAt.IsSet() {
+		toSerialize["yourDoorsOpenAt"] = o.YourDoorsOpenAt.Get()
+	}
+	if o.DoorsOpen.IsSet() {
+		toSerialize["doorsOpen"] = o.DoorsOpen.Get()
 	}
 	return json.Marshal(toSerialize)
 }
 
-type NullableListWorldGameMineItemFlags struct {
-	value *ListWorldGameMineItemFlags
+type NullableListWorldConventionsItem struct {
+	value *ListWorldConventionsItem
 	isSet bool
 }
 
-func (v NullableListWorldGameMineItemFlags) Get() *ListWorldGameMineItemFlags {
+func (v NullableListWorldConventionsItem) Get() *ListWorldConventionsItem {
 	return v.value
 }
 
-func (v *NullableListWorldGameMineItemFlags) Set(val *ListWorldGameMineItemFlags) {
+func (v *NullableListWorldConventionsItem) Set(val *ListWorldConventionsItem) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListWorldGameMineItemFlags) IsSet() bool {
+func (v NullableListWorldConventionsItem) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListWorldGameMineItemFlags) Unset() {
+func (v *NullableListWorldConventionsItem) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListWorldGameMineItemFlags(val *ListWorldGameMineItemFlags) *NullableListWorldGameMineItemFlags {
-	return &NullableListWorldGameMineItemFlags{value: val, isSet: true}
+func NewNullableListWorldConventionsItem(val *ListWorldConventionsItem) *NullableListWorldConventionsItem {
+	return &NullableListWorldConventionsItem{value: val, isSet: true}
 }
 
-func (v NullableListWorldGameMineItemFlags) MarshalJSON() ([]byte, error) {
+func (v NullableListWorldConventionsItem) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListWorldGameMineItemFlags) UnmarshalJSON(src []byte) error {
+func (v *NullableListWorldConventionsItem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListWorldGameMineResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldGameMineResponse struct {
+// ListWorldConventionsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldConventionsResponse struct {
 	// The rows.
-	Data []ListWorldGameMineItem `json:"data"`
+	Data []ListWorldConventionsItem `json:"data"`
 	Pagination *Pagination `json:"pagination,omitempty"`
 	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
 	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
 }
 
-// NewListWorldGameMineResponse instantiates a new ListWorldGameMineResponse object
+// NewListWorldConventionsResponse instantiates a new ListWorldConventionsResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListWorldGameMineResponse(data []ListWorldGameMineItem) *ListWorldGameMineResponse {
-	this := ListWorldGameMineResponse{}
+func NewListWorldConventionsResponse(data []ListWorldConventionsItem) *ListWorldConventionsResponse {
+	this := ListWorldConventionsResponse{}
 	this.Data = data
 	return &this
 }
 
-// NewListWorldGameMineResponseWithDefaults instantiates a new ListWorldGameMineResponse object
+// NewListWorldConventionsResponseWithDefaults instantiates a new ListWorldConventionsResponse object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListWorldGameMineResponseWithDefaults() *ListWorldGameMineResponse {
-	this := ListWorldGameMineResponse{}
+func NewListWorldConventionsResponseWithDefaults() *ListWorldConventionsResponse {
+	this := ListWorldConventionsResponse{}
 	return &this
 }
 
 // GetData returns the Data field value
-func (o *ListWorldGameMineResponse) GetData() []ListWorldGameMineItem {
+func (o *ListWorldConventionsResponse) GetData() []ListWorldConventionsItem {
 	if o == nil {
-		var ret []ListWorldGameMineItem
+		var ret []ListWorldConventionsItem
 		return ret
 	}
 
@@ -10710,7 +688,7 @@ func (o *ListWorldGameMineResponse) GetData() []ListWorldGameMineItem {
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGameMineResponse) GetDataOk() ([]ListWorldGameMineItem, bool) {
+func (o *ListWorldConventionsResponse) GetDataOk() ([]ListWorldConventionsItem, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -10718,12 +696,12 @@ func (o *ListWorldGameMineResponse) GetDataOk() ([]ListWorldGameMineItem, bool) 
 }
 
 // SetData sets field value
-func (o *ListWorldGameMineResponse) SetData(v []ListWorldGameMineItem) {
+func (o *ListWorldConventionsResponse) SetData(v []ListWorldConventionsItem) {
 	o.Data = v
 }
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldGameMineResponse) GetPagination() Pagination {
+func (o *ListWorldConventionsResponse) GetPagination() Pagination {
 	if o == nil || o.Pagination == nil {
 		var ret Pagination
 		return ret
@@ -10733,7 +711,7 @@ func (o *ListWorldGameMineResponse) GetPagination() Pagination {
 
 // GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListWorldGameMineResponse) GetPaginationOk() (*Pagination, bool) {
+func (o *ListWorldConventionsResponse) GetPaginationOk() (*Pagination, bool) {
 	if o == nil || o.Pagination == nil {
 		return nil, false
 	}
@@ -10741,7 +719,7 @@ func (o *ListWorldGameMineResponse) GetPaginationOk() (*Pagination, bool) {
 }
 
 // HasPagination returns a boolean if a field has been set.
-func (o *ListWorldGameMineResponse) HasPagination() bool {
+func (o *ListWorldConventionsResponse) HasPagination() bool {
 	if o != nil && o.Pagination != nil {
 		return true
 	}
@@ -10750,12 +728,12 @@ func (o *ListWorldGameMineResponse) HasPagination() bool {
 }
 
 // SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldGameMineResponse) SetPagination(v Pagination) {
+func (o *ListWorldConventionsResponse) SetPagination(v Pagination) {
 	o.Pagination = &v
 }
 
 // GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldGameMineResponse) GetMeta() map[string]map[string]interface{} {
+func (o *ListWorldConventionsResponse) GetMeta() map[string]map[string]interface{} {
 	if o == nil || o.Meta == nil {
 		var ret map[string]map[string]interface{}
 		return ret
@@ -10765,7 +743,7 @@ func (o *ListWorldGameMineResponse) GetMeta() map[string]map[string]interface{} 
 
 // GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListWorldGameMineResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+func (o *ListWorldConventionsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
 	if o == nil || o.Meta == nil {
 		return nil, false
 	}
@@ -10773,7 +751,7 @@ func (o *ListWorldGameMineResponse) GetMetaOk() (map[string]map[string]interface
 }
 
 // HasMeta returns a boolean if a field has been set.
-func (o *ListWorldGameMineResponse) HasMeta() bool {
+func (o *ListWorldConventionsResponse) HasMeta() bool {
 	if o != nil && o.Meta != nil {
 		return true
 	}
@@ -10782,11 +760,11 @@ func (o *ListWorldGameMineResponse) HasMeta() bool {
 }
 
 // SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldGameMineResponse) SetMeta(v map[string]map[string]interface{}) {
+func (o *ListWorldConventionsResponse) SetMeta(v map[string]map[string]interface{}) {
 	o.Meta = v
 }
 
-func (o ListWorldGameMineResponse) MarshalJSON() ([]byte, error) {
+func (o ListWorldConventionsResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["data"] = o.Data
@@ -10800,77 +778,150 @@ func (o ListWorldGameMineResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-type NullableListWorldGameMineResponse struct {
-	value *ListWorldGameMineResponse
+type NullableListWorldConventionsResponse struct {
+	value *ListWorldConventionsResponse
 	isSet bool
 }
 
-func (v NullableListWorldGameMineResponse) Get() *ListWorldGameMineResponse {
+func (v NullableListWorldConventionsResponse) Get() *ListWorldConventionsResponse {
 	return v.value
 }
 
-func (v *NullableListWorldGameMineResponse) Set(val *ListWorldGameMineResponse) {
+func (v *NullableListWorldConventionsResponse) Set(val *ListWorldConventionsResponse) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListWorldGameMineResponse) IsSet() bool {
+func (v NullableListWorldConventionsResponse) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListWorldGameMineResponse) Unset() {
+func (v *NullableListWorldConventionsResponse) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListWorldGameMineResponse(val *ListWorldGameMineResponse) *NullableListWorldGameMineResponse {
-	return &NullableListWorldGameMineResponse{value: val, isSet: true}
+func NewNullableListWorldConventionsResponse(val *ListWorldConventionsResponse) *NullableListWorldConventionsResponse {
+	return &NullableListWorldConventionsResponse{value: val, isSet: true}
 }
 
-func (v NullableListWorldGameMineResponse) MarshalJSON() ([]byte, error) {
+func (v NullableListWorldConventionsResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListWorldGameMineResponse) UnmarshalJSON(src []byte) error {
+func (v *NullableListWorldConventionsResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListWorldGamePackageReceiptsItem struct for ListWorldGamePackageReceiptsItem
-type ListWorldGamePackageReceiptsItem struct {
+// ListWorldCosmDesignsItem struct for ListWorldCosmDesignsItem
+type ListWorldCosmDesignsItem struct {
+	OnChain bool `json:"onChain"`
+	Popularity NullableListWorldCosmDesignsItemPopularity `json:"popularity,omitempty"`
 	Id string `json:"id"`
-	ItemId string `json:"itemId"`
-	Kind string `json:"kind"`
 	Name string `json:"name"`
-	PaidCents NullableFloat32 `json:"paidCents,omitempty"`
-	Edition NullableFloat32 `json:"edition,omitempty"`
-	AcquiredAt string `json:"acquiredAt"`
+	Slot string `json:"slot"`
+	Tier string `json:"tier"`
+	Active bool `json:"active"`
+	MaxSupply NullableFloat32 `json:"maxSupply,omitempty"`
+	MintedCount float32 `json:"mintedCount"`
+	ChainAutoUnlock bool `json:"chainAutoUnlock"`
+	PreviewImageUrl NullableString `json:"previewImageUrl,omitempty"`
 }
 
-// NewListWorldGamePackageReceiptsItem instantiates a new ListWorldGamePackageReceiptsItem object
+// NewListWorldCosmDesignsItem instantiates a new ListWorldCosmDesignsItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListWorldGamePackageReceiptsItem(id string, itemId string, kind string, name string, acquiredAt string) *ListWorldGamePackageReceiptsItem {
-	this := ListWorldGamePackageReceiptsItem{}
+func NewListWorldCosmDesignsItem(onChain bool, id string, name string, slot string, tier string, active bool, mintedCount float32, chainAutoUnlock bool) *ListWorldCosmDesignsItem {
+	this := ListWorldCosmDesignsItem{}
+	this.OnChain = onChain
 	this.Id = id
-	this.ItemId = itemId
-	this.Kind = kind
 	this.Name = name
-	this.AcquiredAt = acquiredAt
+	this.Slot = slot
+	this.Tier = tier
+	this.Active = active
+	this.MintedCount = mintedCount
+	this.ChainAutoUnlock = chainAutoUnlock
 	return &this
 }
 
-// NewListWorldGamePackageReceiptsItemWithDefaults instantiates a new ListWorldGamePackageReceiptsItem object
+// NewListWorldCosmDesignsItemWithDefaults instantiates a new ListWorldCosmDesignsItem object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListWorldGamePackageReceiptsItemWithDefaults() *ListWorldGamePackageReceiptsItem {
-	this := ListWorldGamePackageReceiptsItem{}
+func NewListWorldCosmDesignsItemWithDefaults() *ListWorldCosmDesignsItem {
+	this := ListWorldCosmDesignsItem{}
 	return &this
+}
+
+// GetOnChain returns the OnChain field value
+func (o *ListWorldCosmDesignsItem) GetOnChain() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.OnChain
+}
+
+// GetOnChainOk returns a tuple with the OnChain field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldCosmDesignsItem) GetOnChainOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OnChain, true
+}
+
+// SetOnChain sets field value
+func (o *ListWorldCosmDesignsItem) SetOnChain(v bool) {
+	o.OnChain = v
+}
+
+// GetPopularity returns the Popularity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldCosmDesignsItem) GetPopularity() ListWorldCosmDesignsItemPopularity {
+	if o == nil || o.Popularity.Get() == nil {
+		var ret ListWorldCosmDesignsItemPopularity
+		return ret
+	}
+	return *o.Popularity.Get()
+}
+
+// GetPopularityOk returns a tuple with the Popularity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldCosmDesignsItem) GetPopularityOk() (*ListWorldCosmDesignsItemPopularity, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Popularity.Get(), o.Popularity.IsSet()
+}
+
+// HasPopularity returns a boolean if a field has been set.
+func (o *ListWorldCosmDesignsItem) HasPopularity() bool {
+	if o != nil && o.Popularity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPopularity gets a reference to the given NullableListWorldCosmDesignsItemPopularity and assigns it to the Popularity field.
+func (o *ListWorldCosmDesignsItem) SetPopularity(v ListWorldCosmDesignsItemPopularity) {
+	o.Popularity.Set(&v)
+}
+// SetPopularityNil sets the value for Popularity to be an explicit nil
+func (o *ListWorldCosmDesignsItem) SetPopularityNil() {
+	o.Popularity.Set(nil)
+}
+
+// UnsetPopularity ensures that no value is present for Popularity, not even an explicit nil
+func (o *ListWorldCosmDesignsItem) UnsetPopularity() {
+	o.Popularity.Unset()
 }
 
 // GetId returns the Id field value
-func (o *ListWorldGamePackageReceiptsItem) GetId() string {
+func (o *ListWorldCosmDesignsItem) GetId() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -10881,7 +932,7 @@ func (o *ListWorldGamePackageReceiptsItem) GetId() string {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamePackageReceiptsItem) GetIdOk() (*string, bool) {
+func (o *ListWorldCosmDesignsItem) GetIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -10889,60 +940,12 @@ func (o *ListWorldGamePackageReceiptsItem) GetIdOk() (*string, bool) {
 }
 
 // SetId sets field value
-func (o *ListWorldGamePackageReceiptsItem) SetId(v string) {
+func (o *ListWorldCosmDesignsItem) SetId(v string) {
 	o.Id = v
 }
 
-// GetItemId returns the ItemId field value
-func (o *ListWorldGamePackageReceiptsItem) GetItemId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ItemId
-}
-
-// GetItemIdOk returns a tuple with the ItemId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldGamePackageReceiptsItem) GetItemIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ItemId, true
-}
-
-// SetItemId sets field value
-func (o *ListWorldGamePackageReceiptsItem) SetItemId(v string) {
-	o.ItemId = v
-}
-
-// GetKind returns the Kind field value
-func (o *ListWorldGamePackageReceiptsItem) GetKind() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Kind
-}
-
-// GetKindOk returns a tuple with the Kind field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldGamePackageReceiptsItem) GetKindOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Kind, true
-}
-
-// SetKind sets field value
-func (o *ListWorldGamePackageReceiptsItem) SetKind(v string) {
-	o.Kind = v
-}
-
 // GetName returns the Name field value
-func (o *ListWorldGamePackageReceiptsItem) GetName() string {
+func (o *ListWorldCosmDesignsItem) GetName() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -10953,7 +956,7 @@ func (o *ListWorldGamePackageReceiptsItem) GetName() string {
 
 // GetNameOk returns a tuple with the Name field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamePackageReceiptsItem) GetNameOk() (*string, bool) {
+func (o *ListWorldCosmDesignsItem) GetNameOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -10961,96 +964,833 @@ func (o *ListWorldGamePackageReceiptsItem) GetNameOk() (*string, bool) {
 }
 
 // SetName sets field value
-func (o *ListWorldGamePackageReceiptsItem) SetName(v string) {
+func (o *ListWorldCosmDesignsItem) SetName(v string) {
 	o.Name = v
 }
 
-// GetPaidCents returns the PaidCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldGamePackageReceiptsItem) GetPaidCents() float32 {
-	if o == nil || o.PaidCents.Get() == nil {
-		var ret float32
+// GetSlot returns the Slot field value
+func (o *ListWorldCosmDesignsItem) GetSlot() string {
+	if o == nil {
+		var ret string
 		return ret
 	}
-	return *o.PaidCents.Get()
+
+	return o.Slot
 }
 
-// GetPaidCentsOk returns a tuple with the PaidCents field value if set, nil otherwise
+// GetSlotOk returns a tuple with the Slot field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldGamePackageReceiptsItem) GetPaidCentsOk() (*float32, bool) {
+func (o *ListWorldCosmDesignsItem) GetSlotOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.PaidCents.Get(), o.PaidCents.IsSet()
+	return &o.Slot, true
 }
 
-// HasPaidCents returns a boolean if a field has been set.
-func (o *ListWorldGamePackageReceiptsItem) HasPaidCents() bool {
-	if o != nil && o.PaidCents.IsSet() {
+// SetSlot sets field value
+func (o *ListWorldCosmDesignsItem) SetSlot(v string) {
+	o.Slot = v
+}
+
+// GetTier returns the Tier field value
+func (o *ListWorldCosmDesignsItem) GetTier() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Tier
+}
+
+// GetTierOk returns a tuple with the Tier field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldCosmDesignsItem) GetTierOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Tier, true
+}
+
+// SetTier sets field value
+func (o *ListWorldCosmDesignsItem) SetTier(v string) {
+	o.Tier = v
+}
+
+// GetActive returns the Active field value
+func (o *ListWorldCosmDesignsItem) GetActive() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Active
+}
+
+// GetActiveOk returns a tuple with the Active field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldCosmDesignsItem) GetActiveOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Active, true
+}
+
+// SetActive sets field value
+func (o *ListWorldCosmDesignsItem) SetActive(v bool) {
+	o.Active = v
+}
+
+// GetMaxSupply returns the MaxSupply field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldCosmDesignsItem) GetMaxSupply() float32 {
+	if o == nil || o.MaxSupply.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MaxSupply.Get()
+}
+
+// GetMaxSupplyOk returns a tuple with the MaxSupply field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldCosmDesignsItem) GetMaxSupplyOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MaxSupply.Get(), o.MaxSupply.IsSet()
+}
+
+// HasMaxSupply returns a boolean if a field has been set.
+func (o *ListWorldCosmDesignsItem) HasMaxSupply() bool {
+	if o != nil && o.MaxSupply.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPaidCents gets a reference to the given NullableFloat32 and assigns it to the PaidCents field.
-func (o *ListWorldGamePackageReceiptsItem) SetPaidCents(v float32) {
-	o.PaidCents.Set(&v)
+// SetMaxSupply gets a reference to the given NullableFloat32 and assigns it to the MaxSupply field.
+func (o *ListWorldCosmDesignsItem) SetMaxSupply(v float32) {
+	o.MaxSupply.Set(&v)
 }
-// SetPaidCentsNil sets the value for PaidCents to be an explicit nil
-func (o *ListWorldGamePackageReceiptsItem) SetPaidCentsNil() {
-	o.PaidCents.Set(nil)
-}
-
-// UnsetPaidCents ensures that no value is present for PaidCents, not even an explicit nil
-func (o *ListWorldGamePackageReceiptsItem) UnsetPaidCents() {
-	o.PaidCents.Unset()
+// SetMaxSupplyNil sets the value for MaxSupply to be an explicit nil
+func (o *ListWorldCosmDesignsItem) SetMaxSupplyNil() {
+	o.MaxSupply.Set(nil)
 }
 
-// GetEdition returns the Edition field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldGamePackageReceiptsItem) GetEdition() float32 {
-	if o == nil || o.Edition.Get() == nil {
+// UnsetMaxSupply ensures that no value is present for MaxSupply, not even an explicit nil
+func (o *ListWorldCosmDesignsItem) UnsetMaxSupply() {
+	o.MaxSupply.Unset()
+}
+
+// GetMintedCount returns the MintedCount field value
+func (o *ListWorldCosmDesignsItem) GetMintedCount() float32 {
+	if o == nil {
 		var ret float32
 		return ret
 	}
-	return *o.Edition.Get()
+
+	return o.MintedCount
 }
 
-// GetEditionOk returns a tuple with the Edition field value if set, nil otherwise
+// GetMintedCountOk returns a tuple with the MintedCount field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldGamePackageReceiptsItem) GetEditionOk() (*float32, bool) {
+func (o *ListWorldCosmDesignsItem) GetMintedCountOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.Edition.Get(), o.Edition.IsSet()
+	return &o.MintedCount, true
 }
 
-// HasEdition returns a boolean if a field has been set.
-func (o *ListWorldGamePackageReceiptsItem) HasEdition() bool {
-	if o != nil && o.Edition.IsSet() {
+// SetMintedCount sets field value
+func (o *ListWorldCosmDesignsItem) SetMintedCount(v float32) {
+	o.MintedCount = v
+}
+
+// GetChainAutoUnlock returns the ChainAutoUnlock field value
+func (o *ListWorldCosmDesignsItem) GetChainAutoUnlock() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ChainAutoUnlock
+}
+
+// GetChainAutoUnlockOk returns a tuple with the ChainAutoUnlock field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldCosmDesignsItem) GetChainAutoUnlockOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ChainAutoUnlock, true
+}
+
+// SetChainAutoUnlock sets field value
+func (o *ListWorldCosmDesignsItem) SetChainAutoUnlock(v bool) {
+	o.ChainAutoUnlock = v
+}
+
+// GetPreviewImageUrl returns the PreviewImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldCosmDesignsItem) GetPreviewImageUrl() string {
+	if o == nil || o.PreviewImageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PreviewImageUrl.Get()
+}
+
+// GetPreviewImageUrlOk returns a tuple with the PreviewImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldCosmDesignsItem) GetPreviewImageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PreviewImageUrl.Get(), o.PreviewImageUrl.IsSet()
+}
+
+// HasPreviewImageUrl returns a boolean if a field has been set.
+func (o *ListWorldCosmDesignsItem) HasPreviewImageUrl() bool {
+	if o != nil && o.PreviewImageUrl.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetEdition gets a reference to the given NullableFloat32 and assigns it to the Edition field.
-func (o *ListWorldGamePackageReceiptsItem) SetEdition(v float32) {
-	o.Edition.Set(&v)
+// SetPreviewImageUrl gets a reference to the given NullableString and assigns it to the PreviewImageUrl field.
+func (o *ListWorldCosmDesignsItem) SetPreviewImageUrl(v string) {
+	o.PreviewImageUrl.Set(&v)
 }
-// SetEditionNil sets the value for Edition to be an explicit nil
-func (o *ListWorldGamePackageReceiptsItem) SetEditionNil() {
-	o.Edition.Set(nil)
+// SetPreviewImageUrlNil sets the value for PreviewImageUrl to be an explicit nil
+func (o *ListWorldCosmDesignsItem) SetPreviewImageUrlNil() {
+	o.PreviewImageUrl.Set(nil)
 }
 
-// UnsetEdition ensures that no value is present for Edition, not even an explicit nil
-func (o *ListWorldGamePackageReceiptsItem) UnsetEdition() {
-	o.Edition.Unset()
+// UnsetPreviewImageUrl ensures that no value is present for PreviewImageUrl, not even an explicit nil
+func (o *ListWorldCosmDesignsItem) UnsetPreviewImageUrl() {
+	o.PreviewImageUrl.Unset()
+}
+
+func (o ListWorldCosmDesignsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["onChain"] = o.OnChain
+	}
+	if o.Popularity.IsSet() {
+		toSerialize["popularity"] = o.Popularity.Get()
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["slot"] = o.Slot
+	}
+	if true {
+		toSerialize["tier"] = o.Tier
+	}
+	if true {
+		toSerialize["active"] = o.Active
+	}
+	if o.MaxSupply.IsSet() {
+		toSerialize["maxSupply"] = o.MaxSupply.Get()
+	}
+	if true {
+		toSerialize["mintedCount"] = o.MintedCount
+	}
+	if true {
+		toSerialize["chainAutoUnlock"] = o.ChainAutoUnlock
+	}
+	if o.PreviewImageUrl.IsSet() {
+		toSerialize["previewImageUrl"] = o.PreviewImageUrl.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldCosmDesignsItem struct {
+	value *ListWorldCosmDesignsItem
+	isSet bool
+}
+
+func (v NullableListWorldCosmDesignsItem) Get() *ListWorldCosmDesignsItem {
+	return v.value
+}
+
+func (v *NullableListWorldCosmDesignsItem) Set(val *ListWorldCosmDesignsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldCosmDesignsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldCosmDesignsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldCosmDesignsItem(val *ListWorldCosmDesignsItem) *NullableListWorldCosmDesignsItem {
+	return &NullableListWorldCosmDesignsItem{value: val, isSet: true}
+}
+
+func (v NullableListWorldCosmDesignsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldCosmDesignsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldCosmDesignsItemPopularity struct for ListWorldCosmDesignsItemPopularity
+type ListWorldCosmDesignsItemPopularity struct {
+	// Distinct people holding a live copy.
+	Holders float32 `json:"holders"`
+	// Copies issued so far (editions claimed).
+	Issued float32 `json:"issued"`
+	// The design's edition cap. Null = open edition, never eligible (minting it means nothing).
+	MaxSupply NullableFloat32 `json:"maxSupply,omitempty"`
+	// Copies resold between players (closed auction sales).
+	Resales float32 `json:"resales"`
+	// People wearing / placing it right now.
+	InUse float32 `json:"inUse"`
+	Progress float32 `json:"progress"`
+	Passed bool `json:"passed"`
+	Why NullableString `json:"why,omitempty"`
+}
+
+// NewListWorldCosmDesignsItemPopularity instantiates a new ListWorldCosmDesignsItemPopularity object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldCosmDesignsItemPopularity(holders float32, issued float32, resales float32, inUse float32, progress float32, passed bool) *ListWorldCosmDesignsItemPopularity {
+	this := ListWorldCosmDesignsItemPopularity{}
+	this.Holders = holders
+	this.Issued = issued
+	this.Resales = resales
+	this.InUse = inUse
+	this.Progress = progress
+	this.Passed = passed
+	return &this
+}
+
+// NewListWorldCosmDesignsItemPopularityWithDefaults instantiates a new ListWorldCosmDesignsItemPopularity object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldCosmDesignsItemPopularityWithDefaults() *ListWorldCosmDesignsItemPopularity {
+	this := ListWorldCosmDesignsItemPopularity{}
+	return &this
+}
+
+// GetHolders returns the Holders field value
+func (o *ListWorldCosmDesignsItemPopularity) GetHolders() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Holders
+}
+
+// GetHoldersOk returns a tuple with the Holders field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldCosmDesignsItemPopularity) GetHoldersOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Holders, true
+}
+
+// SetHolders sets field value
+func (o *ListWorldCosmDesignsItemPopularity) SetHolders(v float32) {
+	o.Holders = v
+}
+
+// GetIssued returns the Issued field value
+func (o *ListWorldCosmDesignsItemPopularity) GetIssued() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Issued
+}
+
+// GetIssuedOk returns a tuple with the Issued field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldCosmDesignsItemPopularity) GetIssuedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Issued, true
+}
+
+// SetIssued sets field value
+func (o *ListWorldCosmDesignsItemPopularity) SetIssued(v float32) {
+	o.Issued = v
+}
+
+// GetMaxSupply returns the MaxSupply field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldCosmDesignsItemPopularity) GetMaxSupply() float32 {
+	if o == nil || o.MaxSupply.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MaxSupply.Get()
+}
+
+// GetMaxSupplyOk returns a tuple with the MaxSupply field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldCosmDesignsItemPopularity) GetMaxSupplyOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MaxSupply.Get(), o.MaxSupply.IsSet()
+}
+
+// HasMaxSupply returns a boolean if a field has been set.
+func (o *ListWorldCosmDesignsItemPopularity) HasMaxSupply() bool {
+	if o != nil && o.MaxSupply.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxSupply gets a reference to the given NullableFloat32 and assigns it to the MaxSupply field.
+func (o *ListWorldCosmDesignsItemPopularity) SetMaxSupply(v float32) {
+	o.MaxSupply.Set(&v)
+}
+// SetMaxSupplyNil sets the value for MaxSupply to be an explicit nil
+func (o *ListWorldCosmDesignsItemPopularity) SetMaxSupplyNil() {
+	o.MaxSupply.Set(nil)
+}
+
+// UnsetMaxSupply ensures that no value is present for MaxSupply, not even an explicit nil
+func (o *ListWorldCosmDesignsItemPopularity) UnsetMaxSupply() {
+	o.MaxSupply.Unset()
+}
+
+// GetResales returns the Resales field value
+func (o *ListWorldCosmDesignsItemPopularity) GetResales() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Resales
+}
+
+// GetResalesOk returns a tuple with the Resales field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldCosmDesignsItemPopularity) GetResalesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Resales, true
+}
+
+// SetResales sets field value
+func (o *ListWorldCosmDesignsItemPopularity) SetResales(v float32) {
+	o.Resales = v
+}
+
+// GetInUse returns the InUse field value
+func (o *ListWorldCosmDesignsItemPopularity) GetInUse() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.InUse
+}
+
+// GetInUseOk returns a tuple with the InUse field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldCosmDesignsItemPopularity) GetInUseOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.InUse, true
+}
+
+// SetInUse sets field value
+func (o *ListWorldCosmDesignsItemPopularity) SetInUse(v float32) {
+	o.InUse = v
+}
+
+// GetProgress returns the Progress field value
+func (o *ListWorldCosmDesignsItemPopularity) GetProgress() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Progress
+}
+
+// GetProgressOk returns a tuple with the Progress field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldCosmDesignsItemPopularity) GetProgressOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Progress, true
+}
+
+// SetProgress sets field value
+func (o *ListWorldCosmDesignsItemPopularity) SetProgress(v float32) {
+	o.Progress = v
+}
+
+// GetPassed returns the Passed field value
+func (o *ListWorldCosmDesignsItemPopularity) GetPassed() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Passed
+}
+
+// GetPassedOk returns a tuple with the Passed field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldCosmDesignsItemPopularity) GetPassedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Passed, true
+}
+
+// SetPassed sets field value
+func (o *ListWorldCosmDesignsItemPopularity) SetPassed(v bool) {
+	o.Passed = v
+}
+
+// GetWhy returns the Why field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldCosmDesignsItemPopularity) GetWhy() string {
+	if o == nil || o.Why.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Why.Get()
+}
+
+// GetWhyOk returns a tuple with the Why field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldCosmDesignsItemPopularity) GetWhyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Why.Get(), o.Why.IsSet()
+}
+
+// HasWhy returns a boolean if a field has been set.
+func (o *ListWorldCosmDesignsItemPopularity) HasWhy() bool {
+	if o != nil && o.Why.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWhy gets a reference to the given NullableString and assigns it to the Why field.
+func (o *ListWorldCosmDesignsItemPopularity) SetWhy(v string) {
+	o.Why.Set(&v)
+}
+// SetWhyNil sets the value for Why to be an explicit nil
+func (o *ListWorldCosmDesignsItemPopularity) SetWhyNil() {
+	o.Why.Set(nil)
+}
+
+// UnsetWhy ensures that no value is present for Why, not even an explicit nil
+func (o *ListWorldCosmDesignsItemPopularity) UnsetWhy() {
+	o.Why.Unset()
+}
+
+func (o ListWorldCosmDesignsItemPopularity) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["holders"] = o.Holders
+	}
+	if true {
+		toSerialize["issued"] = o.Issued
+	}
+	if o.MaxSupply.IsSet() {
+		toSerialize["maxSupply"] = o.MaxSupply.Get()
+	}
+	if true {
+		toSerialize["resales"] = o.Resales
+	}
+	if true {
+		toSerialize["inUse"] = o.InUse
+	}
+	if true {
+		toSerialize["progress"] = o.Progress
+	}
+	if true {
+		toSerialize["passed"] = o.Passed
+	}
+	if o.Why.IsSet() {
+		toSerialize["why"] = o.Why.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldCosmDesignsItemPopularity struct {
+	value *ListWorldCosmDesignsItemPopularity
+	isSet bool
+}
+
+func (v NullableListWorldCosmDesignsItemPopularity) Get() *ListWorldCosmDesignsItemPopularity {
+	return v.value
+}
+
+func (v *NullableListWorldCosmDesignsItemPopularity) Set(val *ListWorldCosmDesignsItemPopularity) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldCosmDesignsItemPopularity) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldCosmDesignsItemPopularity) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldCosmDesignsItemPopularity(val *ListWorldCosmDesignsItemPopularity) *NullableListWorldCosmDesignsItemPopularity {
+	return &NullableListWorldCosmDesignsItemPopularity{value: val, isSet: true}
+}
+
+func (v NullableListWorldCosmDesignsItemPopularity) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldCosmDesignsItemPopularity) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldCosmDesignsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldCosmDesignsResponse struct {
+	// The rows.
+	Data []ListWorldCosmDesignsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListWorldCosmDesignsResponse instantiates a new ListWorldCosmDesignsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldCosmDesignsResponse(data []ListWorldCosmDesignsItem) *ListWorldCosmDesignsResponse {
+	this := ListWorldCosmDesignsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListWorldCosmDesignsResponseWithDefaults instantiates a new ListWorldCosmDesignsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldCosmDesignsResponseWithDefaults() *ListWorldCosmDesignsResponse {
+	this := ListWorldCosmDesignsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListWorldCosmDesignsResponse) GetData() []ListWorldCosmDesignsItem {
+	if o == nil {
+		var ret []ListWorldCosmDesignsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldCosmDesignsResponse) GetDataOk() ([]ListWorldCosmDesignsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListWorldCosmDesignsResponse) SetData(v []ListWorldCosmDesignsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListWorldCosmDesignsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldCosmDesignsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListWorldCosmDesignsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListWorldCosmDesignsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListWorldCosmDesignsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldCosmDesignsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListWorldCosmDesignsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListWorldCosmDesignsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListWorldCosmDesignsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldCosmDesignsResponse struct {
+	value *ListWorldCosmDesignsResponse
+	isSet bool
+}
+
+func (v NullableListWorldCosmDesignsResponse) Get() *ListWorldCosmDesignsResponse {
+	return v.value
+}
+
+func (v *NullableListWorldCosmDesignsResponse) Set(val *ListWorldCosmDesignsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldCosmDesignsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldCosmDesignsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldCosmDesignsResponse(val *ListWorldCosmDesignsResponse) *NullableListWorldCosmDesignsResponse {
+	return &NullableListWorldCosmDesignsResponse{value: val, isSet: true}
+}
+
+func (v NullableListWorldCosmDesignsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldCosmDesignsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldCosmInventoryItem struct for ListWorldCosmInventoryItem
+type ListWorldCosmInventoryItem struct {
+	AcquiredAt string `json:"acquiredAt"`
+	OwnershipId string `json:"ownershipId"`
+	CosmeticId string `json:"cosmeticId"`
+	Sku string `json:"sku"`
+	Name string `json:"name"`
+	Slot string `json:"slot"`
+	Tier string `json:"tier"`
+	AcquiredVia string `json:"acquiredVia"`
+	Bound bool `json:"bound"`
+	EditionNumber NullableFloat32 `json:"editionNumber,omitempty"`
+	Fusable bool `json:"fusable"`
+	PreviewImageUrl NullableString `json:"previewImageUrl,omitempty"`
+	UnlocksKey NullableString `json:"unlocksKey,omitempty"`
+	UnlocksValue NullableString `json:"unlocksValue,omitempty"`
+}
+
+// NewListWorldCosmInventoryItem instantiates a new ListWorldCosmInventoryItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldCosmInventoryItem(acquiredAt string, ownershipId string, cosmeticId string, sku string, name string, slot string, tier string, acquiredVia string, bound bool, fusable bool) *ListWorldCosmInventoryItem {
+	this := ListWorldCosmInventoryItem{}
+	this.AcquiredAt = acquiredAt
+	this.OwnershipId = ownershipId
+	this.CosmeticId = cosmeticId
+	this.Sku = sku
+	this.Name = name
+	this.Slot = slot
+	this.Tier = tier
+	this.AcquiredVia = acquiredVia
+	this.Bound = bound
+	this.Fusable = fusable
+	return &this
+}
+
+// NewListWorldCosmInventoryItemWithDefaults instantiates a new ListWorldCosmInventoryItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldCosmInventoryItemWithDefaults() *ListWorldCosmInventoryItem {
+	this := ListWorldCosmInventoryItem{}
+	return &this
 }
 
 // GetAcquiredAt returns the AcquiredAt field value
-func (o *ListWorldGamePackageReceiptsItem) GetAcquiredAt() string {
+func (o *ListWorldCosmInventoryItem) GetAcquiredAt() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -11061,7 +1801,7 @@ func (o *ListWorldGamePackageReceiptsItem) GetAcquiredAt() string {
 
 // GetAcquiredAtOk returns a tuple with the AcquiredAt field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamePackageReceiptsItem) GetAcquiredAtOk() (*string, bool) {
+func (o *ListWorldCosmInventoryItem) GetAcquiredAtOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -11069,323 +1809,84 @@ func (o *ListWorldGamePackageReceiptsItem) GetAcquiredAtOk() (*string, bool) {
 }
 
 // SetAcquiredAt sets field value
-func (o *ListWorldGamePackageReceiptsItem) SetAcquiredAt(v string) {
+func (o *ListWorldCosmInventoryItem) SetAcquiredAt(v string) {
 	o.AcquiredAt = v
 }
 
-func (o ListWorldGamePackageReceiptsItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["itemId"] = o.ItemId
-	}
-	if true {
-		toSerialize["kind"] = o.Kind
-	}
-	if true {
-		toSerialize["name"] = o.Name
-	}
-	if o.PaidCents.IsSet() {
-		toSerialize["paidCents"] = o.PaidCents.Get()
-	}
-	if o.Edition.IsSet() {
-		toSerialize["edition"] = o.Edition.Get()
-	}
-	if true {
-		toSerialize["acquiredAt"] = o.AcquiredAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldGamePackageReceiptsItem struct {
-	value *ListWorldGamePackageReceiptsItem
-	isSet bool
-}
-
-func (v NullableListWorldGamePackageReceiptsItem) Get() *ListWorldGamePackageReceiptsItem {
-	return v.value
-}
-
-func (v *NullableListWorldGamePackageReceiptsItem) Set(val *ListWorldGamePackageReceiptsItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldGamePackageReceiptsItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldGamePackageReceiptsItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldGamePackageReceiptsItem(val *ListWorldGamePackageReceiptsItem) *NullableListWorldGamePackageReceiptsItem {
-	return &NullableListWorldGamePackageReceiptsItem{value: val, isSet: true}
-}
-
-func (v NullableListWorldGamePackageReceiptsItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldGamePackageReceiptsItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldGamePackageReceiptsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldGamePackageReceiptsResponse struct {
-	// The rows.
-	Data []ListWorldGamePackageReceiptsItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListWorldGamePackageReceiptsResponse instantiates a new ListWorldGamePackageReceiptsResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldGamePackageReceiptsResponse(data []ListWorldGamePackageReceiptsItem) *ListWorldGamePackageReceiptsResponse {
-	this := ListWorldGamePackageReceiptsResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListWorldGamePackageReceiptsResponseWithDefaults instantiates a new ListWorldGamePackageReceiptsResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldGamePackageReceiptsResponseWithDefaults() *ListWorldGamePackageReceiptsResponse {
-	this := ListWorldGamePackageReceiptsResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListWorldGamePackageReceiptsResponse) GetData() []ListWorldGamePackageReceiptsItem {
-	if o == nil {
-		var ret []ListWorldGamePackageReceiptsItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldGamePackageReceiptsResponse) GetDataOk() ([]ListWorldGamePackageReceiptsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListWorldGamePackageReceiptsResponse) SetData(v []ListWorldGamePackageReceiptsItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldGamePackageReceiptsResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldGamePackageReceiptsResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListWorldGamePackageReceiptsResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldGamePackageReceiptsResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldGamePackageReceiptsResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListWorldGamePackageReceiptsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListWorldGamePackageReceiptsResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldGamePackageReceiptsResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListWorldGamePackageReceiptsResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListWorldGamePackageReceiptsResponse struct {
-	value *ListWorldGamePackageReceiptsResponse
-	isSet bool
-}
-
-func (v NullableListWorldGamePackageReceiptsResponse) Get() *ListWorldGamePackageReceiptsResponse {
-	return v.value
-}
-
-func (v *NullableListWorldGamePackageReceiptsResponse) Set(val *ListWorldGamePackageReceiptsResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldGamePackageReceiptsResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldGamePackageReceiptsResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldGamePackageReceiptsResponse(val *ListWorldGamePackageReceiptsResponse) *NullableListWorldGamePackageReceiptsResponse {
-	return &NullableListWorldGamePackageReceiptsResponse{value: val, isSet: true}
-}
-
-func (v NullableListWorldGamePackageReceiptsResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldGamePackageReceiptsResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldGamePackagesItem struct for ListWorldGamePackagesItem
-type ListWorldGamePackagesItem struct {
-	Id string `json:"id"`
-	Slug string `json:"slug"`
-	Name string `json:"name"`
-	DesignId string `json:"designId"`
-	CreatedAt time.Time `json:"createdAt"`
-	UpdatedAt time.Time `json:"updatedAt"`
-	UnpublishedAt NullableTime `json:"unpublishedAt,omitempty"`
-	Versions []GetWorldGamePackageResponseDataVersions `json:"versions"`
-}
-
-// NewListWorldGamePackagesItem instantiates a new ListWorldGamePackagesItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListWorldGamePackagesItem(id string, slug string, name string, designId string, createdAt time.Time, updatedAt time.Time, versions []GetWorldGamePackageResponseDataVersions) *ListWorldGamePackagesItem {
-	this := ListWorldGamePackagesItem{}
-	this.Id = id
-	this.Slug = slug
-	this.Name = name
-	this.DesignId = designId
-	this.CreatedAt = createdAt
-	this.UpdatedAt = updatedAt
-	this.Versions = versions
-	return &this
-}
-
-// NewListWorldGamePackagesItemWithDefaults instantiates a new ListWorldGamePackagesItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListWorldGamePackagesItemWithDefaults() *ListWorldGamePackagesItem {
-	this := ListWorldGamePackagesItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListWorldGamePackagesItem) GetId() string {
+// GetOwnershipId returns the OwnershipId field value
+func (o *ListWorldCosmInventoryItem) GetOwnershipId() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Id
+	return o.OwnershipId
 }
 
-// GetIdOk returns a tuple with the Id field value
+// GetOwnershipIdOk returns a tuple with the OwnershipId field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamePackagesItem) GetIdOk() (*string, bool) {
+func (o *ListWorldCosmInventoryItem) GetOwnershipIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Id, true
+	return &o.OwnershipId, true
 }
 
-// SetId sets field value
-func (o *ListWorldGamePackagesItem) SetId(v string) {
-	o.Id = v
+// SetOwnershipId sets field value
+func (o *ListWorldCosmInventoryItem) SetOwnershipId(v string) {
+	o.OwnershipId = v
 }
 
-// GetSlug returns the Slug field value
-func (o *ListWorldGamePackagesItem) GetSlug() string {
+// GetCosmeticId returns the CosmeticId field value
+func (o *ListWorldCosmInventoryItem) GetCosmeticId() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Slug
+	return o.CosmeticId
 }
 
-// GetSlugOk returns a tuple with the Slug field value
+// GetCosmeticIdOk returns a tuple with the CosmeticId field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamePackagesItem) GetSlugOk() (*string, bool) {
+func (o *ListWorldCosmInventoryItem) GetCosmeticIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Slug, true
+	return &o.CosmeticId, true
 }
 
-// SetSlug sets field value
-func (o *ListWorldGamePackagesItem) SetSlug(v string) {
-	o.Slug = v
+// SetCosmeticId sets field value
+func (o *ListWorldCosmInventoryItem) SetCosmeticId(v string) {
+	o.CosmeticId = v
+}
+
+// GetSku returns the Sku field value
+func (o *ListWorldCosmInventoryItem) GetSku() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Sku
+}
+
+// GetSkuOk returns a tuple with the Sku field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldCosmInventoryItem) GetSkuOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Sku, true
+}
+
+// SetSku sets field value
+func (o *ListWorldCosmInventoryItem) SetSku(v string) {
+	o.Sku = v
 }
 
 // GetName returns the Name field value
-func (o *ListWorldGamePackagesItem) GetName() string {
+func (o *ListWorldCosmInventoryItem) GetName() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -11396,7 +1897,7 @@ func (o *ListWorldGamePackagesItem) GetName() string {
 
 // GetNameOk returns a tuple with the Name field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamePackagesItem) GetNameOk() (*string, bool) {
+func (o *ListWorldCosmInventoryItem) GetNameOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -11404,244 +1905,412 @@ func (o *ListWorldGamePackagesItem) GetNameOk() (*string, bool) {
 }
 
 // SetName sets field value
-func (o *ListWorldGamePackagesItem) SetName(v string) {
+func (o *ListWorldCosmInventoryItem) SetName(v string) {
 	o.Name = v
 }
 
-// GetDesignId returns the DesignId field value
-func (o *ListWorldGamePackagesItem) GetDesignId() string {
+// GetSlot returns the Slot field value
+func (o *ListWorldCosmInventoryItem) GetSlot() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.DesignId
+	return o.Slot
 }
 
-// GetDesignIdOk returns a tuple with the DesignId field value
+// GetSlotOk returns a tuple with the Slot field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamePackagesItem) GetDesignIdOk() (*string, bool) {
+func (o *ListWorldCosmInventoryItem) GetSlotOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.DesignId, true
+	return &o.Slot, true
 }
 
-// SetDesignId sets field value
-func (o *ListWorldGamePackagesItem) SetDesignId(v string) {
-	o.DesignId = v
+// SetSlot sets field value
+func (o *ListWorldCosmInventoryItem) SetSlot(v string) {
+	o.Slot = v
 }
 
-// GetCreatedAt returns the CreatedAt field value
-func (o *ListWorldGamePackagesItem) GetCreatedAt() time.Time {
+// GetTier returns the Tier field value
+func (o *ListWorldCosmInventoryItem) GetTier() string {
 	if o == nil {
-		var ret time.Time
+		var ret string
 		return ret
 	}
 
-	return o.CreatedAt
+	return o.Tier
 }
 
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// GetTierOk returns a tuple with the Tier field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamePackagesItem) GetCreatedAtOk() (*time.Time, bool) {
+func (o *ListWorldCosmInventoryItem) GetTierOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.CreatedAt, true
+	return &o.Tier, true
 }
 
-// SetCreatedAt sets field value
-func (o *ListWorldGamePackagesItem) SetCreatedAt(v time.Time) {
-	o.CreatedAt = v
+// SetTier sets field value
+func (o *ListWorldCosmInventoryItem) SetTier(v string) {
+	o.Tier = v
 }
 
-// GetUpdatedAt returns the UpdatedAt field value
-func (o *ListWorldGamePackagesItem) GetUpdatedAt() time.Time {
+// GetAcquiredVia returns the AcquiredVia field value
+func (o *ListWorldCosmInventoryItem) GetAcquiredVia() string {
 	if o == nil {
-		var ret time.Time
+		var ret string
 		return ret
 	}
 
-	return o.UpdatedAt
+	return o.AcquiredVia
 }
 
-// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
+// GetAcquiredViaOk returns a tuple with the AcquiredVia field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamePackagesItem) GetUpdatedAtOk() (*time.Time, bool) {
+func (o *ListWorldCosmInventoryItem) GetAcquiredViaOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.UpdatedAt, true
+	return &o.AcquiredVia, true
 }
 
-// SetUpdatedAt sets field value
-func (o *ListWorldGamePackagesItem) SetUpdatedAt(v time.Time) {
-	o.UpdatedAt = v
+// SetAcquiredVia sets field value
+func (o *ListWorldCosmInventoryItem) SetAcquiredVia(v string) {
+	o.AcquiredVia = v
 }
 
-// GetUnpublishedAt returns the UnpublishedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldGamePackagesItem) GetUnpublishedAt() time.Time {
-	if o == nil || o.UnpublishedAt.Get() == nil {
-		var ret time.Time
+// GetBound returns the Bound field value
+func (o *ListWorldCosmInventoryItem) GetBound() bool {
+	if o == nil {
+		var ret bool
 		return ret
 	}
-	return *o.UnpublishedAt.Get()
+
+	return o.Bound
 }
 
-// GetUnpublishedAtOk returns a tuple with the UnpublishedAt field value if set, nil otherwise
+// GetBoundOk returns a tuple with the Bound field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldCosmInventoryItem) GetBoundOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Bound, true
+}
+
+// SetBound sets field value
+func (o *ListWorldCosmInventoryItem) SetBound(v bool) {
+	o.Bound = v
+}
+
+// GetEditionNumber returns the EditionNumber field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldCosmInventoryItem) GetEditionNumber() float32 {
+	if o == nil || o.EditionNumber.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.EditionNumber.Get()
+}
+
+// GetEditionNumberOk returns a tuple with the EditionNumber field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldGamePackagesItem) GetUnpublishedAtOk() (*time.Time, bool) {
+func (o *ListWorldCosmInventoryItem) GetEditionNumberOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.UnpublishedAt.Get(), o.UnpublishedAt.IsSet()
+	return o.EditionNumber.Get(), o.EditionNumber.IsSet()
 }
 
-// HasUnpublishedAt returns a boolean if a field has been set.
-func (o *ListWorldGamePackagesItem) HasUnpublishedAt() bool {
-	if o != nil && o.UnpublishedAt.IsSet() {
+// HasEditionNumber returns a boolean if a field has been set.
+func (o *ListWorldCosmInventoryItem) HasEditionNumber() bool {
+	if o != nil && o.EditionNumber.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetUnpublishedAt gets a reference to the given NullableTime and assigns it to the UnpublishedAt field.
-func (o *ListWorldGamePackagesItem) SetUnpublishedAt(v time.Time) {
-	o.UnpublishedAt.Set(&v)
+// SetEditionNumber gets a reference to the given NullableFloat32 and assigns it to the EditionNumber field.
+func (o *ListWorldCosmInventoryItem) SetEditionNumber(v float32) {
+	o.EditionNumber.Set(&v)
 }
-// SetUnpublishedAtNil sets the value for UnpublishedAt to be an explicit nil
-func (o *ListWorldGamePackagesItem) SetUnpublishedAtNil() {
-	o.UnpublishedAt.Set(nil)
-}
-
-// UnsetUnpublishedAt ensures that no value is present for UnpublishedAt, not even an explicit nil
-func (o *ListWorldGamePackagesItem) UnsetUnpublishedAt() {
-	o.UnpublishedAt.Unset()
+// SetEditionNumberNil sets the value for EditionNumber to be an explicit nil
+func (o *ListWorldCosmInventoryItem) SetEditionNumberNil() {
+	o.EditionNumber.Set(nil)
 }
 
-// GetVersions returns the Versions field value
-func (o *ListWorldGamePackagesItem) GetVersions() []GetWorldGamePackageResponseDataVersions {
+// UnsetEditionNumber ensures that no value is present for EditionNumber, not even an explicit nil
+func (o *ListWorldCosmInventoryItem) UnsetEditionNumber() {
+	o.EditionNumber.Unset()
+}
+
+// GetFusable returns the Fusable field value
+func (o *ListWorldCosmInventoryItem) GetFusable() bool {
 	if o == nil {
-		var ret []GetWorldGamePackageResponseDataVersions
+		var ret bool
 		return ret
 	}
 
-	return o.Versions
+	return o.Fusable
 }
 
-// GetVersionsOk returns a tuple with the Versions field value
+// GetFusableOk returns a tuple with the Fusable field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamePackagesItem) GetVersionsOk() ([]GetWorldGamePackageResponseDataVersions, bool) {
+func (o *ListWorldCosmInventoryItem) GetFusableOk() (*bool, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.Versions, true
+	return &o.Fusable, true
 }
 
-// SetVersions sets field value
-func (o *ListWorldGamePackagesItem) SetVersions(v []GetWorldGamePackageResponseDataVersions) {
-	o.Versions = v
+// SetFusable sets field value
+func (o *ListWorldCosmInventoryItem) SetFusable(v bool) {
+	o.Fusable = v
 }
 
-func (o ListWorldGamePackagesItem) MarshalJSON() ([]byte, error) {
+// GetPreviewImageUrl returns the PreviewImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldCosmInventoryItem) GetPreviewImageUrl() string {
+	if o == nil || o.PreviewImageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PreviewImageUrl.Get()
+}
+
+// GetPreviewImageUrlOk returns a tuple with the PreviewImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldCosmInventoryItem) GetPreviewImageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PreviewImageUrl.Get(), o.PreviewImageUrl.IsSet()
+}
+
+// HasPreviewImageUrl returns a boolean if a field has been set.
+func (o *ListWorldCosmInventoryItem) HasPreviewImageUrl() bool {
+	if o != nil && o.PreviewImageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPreviewImageUrl gets a reference to the given NullableString and assigns it to the PreviewImageUrl field.
+func (o *ListWorldCosmInventoryItem) SetPreviewImageUrl(v string) {
+	o.PreviewImageUrl.Set(&v)
+}
+// SetPreviewImageUrlNil sets the value for PreviewImageUrl to be an explicit nil
+func (o *ListWorldCosmInventoryItem) SetPreviewImageUrlNil() {
+	o.PreviewImageUrl.Set(nil)
+}
+
+// UnsetPreviewImageUrl ensures that no value is present for PreviewImageUrl, not even an explicit nil
+func (o *ListWorldCosmInventoryItem) UnsetPreviewImageUrl() {
+	o.PreviewImageUrl.Unset()
+}
+
+// GetUnlocksKey returns the UnlocksKey field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldCosmInventoryItem) GetUnlocksKey() string {
+	if o == nil || o.UnlocksKey.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.UnlocksKey.Get()
+}
+
+// GetUnlocksKeyOk returns a tuple with the UnlocksKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldCosmInventoryItem) GetUnlocksKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UnlocksKey.Get(), o.UnlocksKey.IsSet()
+}
+
+// HasUnlocksKey returns a boolean if a field has been set.
+func (o *ListWorldCosmInventoryItem) HasUnlocksKey() bool {
+	if o != nil && o.UnlocksKey.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUnlocksKey gets a reference to the given NullableString and assigns it to the UnlocksKey field.
+func (o *ListWorldCosmInventoryItem) SetUnlocksKey(v string) {
+	o.UnlocksKey.Set(&v)
+}
+// SetUnlocksKeyNil sets the value for UnlocksKey to be an explicit nil
+func (o *ListWorldCosmInventoryItem) SetUnlocksKeyNil() {
+	o.UnlocksKey.Set(nil)
+}
+
+// UnsetUnlocksKey ensures that no value is present for UnlocksKey, not even an explicit nil
+func (o *ListWorldCosmInventoryItem) UnsetUnlocksKey() {
+	o.UnlocksKey.Unset()
+}
+
+// GetUnlocksValue returns the UnlocksValue field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldCosmInventoryItem) GetUnlocksValue() string {
+	if o == nil || o.UnlocksValue.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.UnlocksValue.Get()
+}
+
+// GetUnlocksValueOk returns a tuple with the UnlocksValue field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldCosmInventoryItem) GetUnlocksValueOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UnlocksValue.Get(), o.UnlocksValue.IsSet()
+}
+
+// HasUnlocksValue returns a boolean if a field has been set.
+func (o *ListWorldCosmInventoryItem) HasUnlocksValue() bool {
+	if o != nil && o.UnlocksValue.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUnlocksValue gets a reference to the given NullableString and assigns it to the UnlocksValue field.
+func (o *ListWorldCosmInventoryItem) SetUnlocksValue(v string) {
+	o.UnlocksValue.Set(&v)
+}
+// SetUnlocksValueNil sets the value for UnlocksValue to be an explicit nil
+func (o *ListWorldCosmInventoryItem) SetUnlocksValueNil() {
+	o.UnlocksValue.Set(nil)
+}
+
+// UnsetUnlocksValue ensures that no value is present for UnlocksValue, not even an explicit nil
+func (o *ListWorldCosmInventoryItem) UnsetUnlocksValue() {
+	o.UnlocksValue.Unset()
+}
+
+func (o ListWorldCosmInventoryItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
-		toSerialize["id"] = o.Id
+		toSerialize["acquiredAt"] = o.AcquiredAt
 	}
 	if true {
-		toSerialize["slug"] = o.Slug
+		toSerialize["ownershipId"] = o.OwnershipId
+	}
+	if true {
+		toSerialize["cosmeticId"] = o.CosmeticId
+	}
+	if true {
+		toSerialize["sku"] = o.Sku
 	}
 	if true {
 		toSerialize["name"] = o.Name
 	}
 	if true {
-		toSerialize["designId"] = o.DesignId
+		toSerialize["slot"] = o.Slot
 	}
 	if true {
-		toSerialize["createdAt"] = o.CreatedAt
+		toSerialize["tier"] = o.Tier
 	}
 	if true {
-		toSerialize["updatedAt"] = o.UpdatedAt
-	}
-	if o.UnpublishedAt.IsSet() {
-		toSerialize["unpublishedAt"] = o.UnpublishedAt.Get()
+		toSerialize["acquiredVia"] = o.AcquiredVia
 	}
 	if true {
-		toSerialize["versions"] = o.Versions
+		toSerialize["bound"] = o.Bound
+	}
+	if o.EditionNumber.IsSet() {
+		toSerialize["editionNumber"] = o.EditionNumber.Get()
+	}
+	if true {
+		toSerialize["fusable"] = o.Fusable
+	}
+	if o.PreviewImageUrl.IsSet() {
+		toSerialize["previewImageUrl"] = o.PreviewImageUrl.Get()
+	}
+	if o.UnlocksKey.IsSet() {
+		toSerialize["unlocksKey"] = o.UnlocksKey.Get()
+	}
+	if o.UnlocksValue.IsSet() {
+		toSerialize["unlocksValue"] = o.UnlocksValue.Get()
 	}
 	return json.Marshal(toSerialize)
 }
 
-type NullableListWorldGamePackagesItem struct {
-	value *ListWorldGamePackagesItem
+type NullableListWorldCosmInventoryItem struct {
+	value *ListWorldCosmInventoryItem
 	isSet bool
 }
 
-func (v NullableListWorldGamePackagesItem) Get() *ListWorldGamePackagesItem {
+func (v NullableListWorldCosmInventoryItem) Get() *ListWorldCosmInventoryItem {
 	return v.value
 }
 
-func (v *NullableListWorldGamePackagesItem) Set(val *ListWorldGamePackagesItem) {
+func (v *NullableListWorldCosmInventoryItem) Set(val *ListWorldCosmInventoryItem) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListWorldGamePackagesItem) IsSet() bool {
+func (v NullableListWorldCosmInventoryItem) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListWorldGamePackagesItem) Unset() {
+func (v *NullableListWorldCosmInventoryItem) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListWorldGamePackagesItem(val *ListWorldGamePackagesItem) *NullableListWorldGamePackagesItem {
-	return &NullableListWorldGamePackagesItem{value: val, isSet: true}
+func NewNullableListWorldCosmInventoryItem(val *ListWorldCosmInventoryItem) *NullableListWorldCosmInventoryItem {
+	return &NullableListWorldCosmInventoryItem{value: val, isSet: true}
 }
 
-func (v NullableListWorldGamePackagesItem) MarshalJSON() ([]byte, error) {
+func (v NullableListWorldCosmInventoryItem) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListWorldGamePackagesItem) UnmarshalJSON(src []byte) error {
+func (v *NullableListWorldCosmInventoryItem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListWorldGamePackagesResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldGamePackagesResponse struct {
+// ListWorldCosmInventoryResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldCosmInventoryResponse struct {
 	// The rows.
-	Data []ListWorldGamePackagesItem `json:"data"`
+	Data []ListWorldCosmInventoryItem `json:"data"`
 	Pagination *Pagination `json:"pagination,omitempty"`
 	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
 	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
 }
 
-// NewListWorldGamePackagesResponse instantiates a new ListWorldGamePackagesResponse object
+// NewListWorldCosmInventoryResponse instantiates a new ListWorldCosmInventoryResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListWorldGamePackagesResponse(data []ListWorldGamePackagesItem) *ListWorldGamePackagesResponse {
-	this := ListWorldGamePackagesResponse{}
+func NewListWorldCosmInventoryResponse(data []ListWorldCosmInventoryItem) *ListWorldCosmInventoryResponse {
+	this := ListWorldCosmInventoryResponse{}
 	this.Data = data
 	return &this
 }
 
-// NewListWorldGamePackagesResponseWithDefaults instantiates a new ListWorldGamePackagesResponse object
+// NewListWorldCosmInventoryResponseWithDefaults instantiates a new ListWorldCosmInventoryResponse object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListWorldGamePackagesResponseWithDefaults() *ListWorldGamePackagesResponse {
-	this := ListWorldGamePackagesResponse{}
+func NewListWorldCosmInventoryResponseWithDefaults() *ListWorldCosmInventoryResponse {
+	this := ListWorldCosmInventoryResponse{}
 	return &this
 }
 
 // GetData returns the Data field value
-func (o *ListWorldGamePackagesResponse) GetData() []ListWorldGamePackagesItem {
+func (o *ListWorldCosmInventoryResponse) GetData() []ListWorldCosmInventoryItem {
 	if o == nil {
-		var ret []ListWorldGamePackagesItem
+		var ret []ListWorldCosmInventoryItem
 		return ret
 	}
 
@@ -11650,7 +2319,7 @@ func (o *ListWorldGamePackagesResponse) GetData() []ListWorldGamePackagesItem {
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamePackagesResponse) GetDataOk() ([]ListWorldGamePackagesItem, bool) {
+func (o *ListWorldCosmInventoryResponse) GetDataOk() ([]ListWorldCosmInventoryItem, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -11658,12 +2327,12 @@ func (o *ListWorldGamePackagesResponse) GetDataOk() ([]ListWorldGamePackagesItem
 }
 
 // SetData sets field value
-func (o *ListWorldGamePackagesResponse) SetData(v []ListWorldGamePackagesItem) {
+func (o *ListWorldCosmInventoryResponse) SetData(v []ListWorldCosmInventoryItem) {
 	o.Data = v
 }
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldGamePackagesResponse) GetPagination() Pagination {
+func (o *ListWorldCosmInventoryResponse) GetPagination() Pagination {
 	if o == nil || o.Pagination == nil {
 		var ret Pagination
 		return ret
@@ -11673,7 +2342,7 @@ func (o *ListWorldGamePackagesResponse) GetPagination() Pagination {
 
 // GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamePackagesResponse) GetPaginationOk() (*Pagination, bool) {
+func (o *ListWorldCosmInventoryResponse) GetPaginationOk() (*Pagination, bool) {
 	if o == nil || o.Pagination == nil {
 		return nil, false
 	}
@@ -11681,7 +2350,7 @@ func (o *ListWorldGamePackagesResponse) GetPaginationOk() (*Pagination, bool) {
 }
 
 // HasPagination returns a boolean if a field has been set.
-func (o *ListWorldGamePackagesResponse) HasPagination() bool {
+func (o *ListWorldCosmInventoryResponse) HasPagination() bool {
 	if o != nil && o.Pagination != nil {
 		return true
 	}
@@ -11690,12 +2359,12 @@ func (o *ListWorldGamePackagesResponse) HasPagination() bool {
 }
 
 // SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldGamePackagesResponse) SetPagination(v Pagination) {
+func (o *ListWorldCosmInventoryResponse) SetPagination(v Pagination) {
 	o.Pagination = &v
 }
 
 // GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldGamePackagesResponse) GetMeta() map[string]map[string]interface{} {
+func (o *ListWorldCosmInventoryResponse) GetMeta() map[string]map[string]interface{} {
 	if o == nil || o.Meta == nil {
 		var ret map[string]map[string]interface{}
 		return ret
@@ -11705,7 +2374,7 @@ func (o *ListWorldGamePackagesResponse) GetMeta() map[string]map[string]interfac
 
 // GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamePackagesResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+func (o *ListWorldCosmInventoryResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
 	if o == nil || o.Meta == nil {
 		return nil, false
 	}
@@ -11713,7 +2382,7 @@ func (o *ListWorldGamePackagesResponse) GetMetaOk() (map[string]map[string]inter
 }
 
 // HasMeta returns a boolean if a field has been set.
-func (o *ListWorldGamePackagesResponse) HasMeta() bool {
+func (o *ListWorldCosmInventoryResponse) HasMeta() bool {
 	if o != nil && o.Meta != nil {
 		return true
 	}
@@ -11722,11 +2391,11 @@ func (o *ListWorldGamePackagesResponse) HasMeta() bool {
 }
 
 // SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldGamePackagesResponse) SetMeta(v map[string]map[string]interface{}) {
+func (o *ListWorldCosmInventoryResponse) SetMeta(v map[string]map[string]interface{}) {
 	o.Meta = v
 }
 
-func (o ListWorldGamePackagesResponse) MarshalJSON() ([]byte, error) {
+func (o ListWorldCosmInventoryResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["data"] = o.Data
@@ -11740,80 +2409,112 @@ func (o ListWorldGamePackagesResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-type NullableListWorldGamePackagesResponse struct {
-	value *ListWorldGamePackagesResponse
+type NullableListWorldCosmInventoryResponse struct {
+	value *ListWorldCosmInventoryResponse
 	isSet bool
 }
 
-func (v NullableListWorldGamePackagesResponse) Get() *ListWorldGamePackagesResponse {
+func (v NullableListWorldCosmInventoryResponse) Get() *ListWorldCosmInventoryResponse {
 	return v.value
 }
 
-func (v *NullableListWorldGamePackagesResponse) Set(val *ListWorldGamePackagesResponse) {
+func (v *NullableListWorldCosmInventoryResponse) Set(val *ListWorldCosmInventoryResponse) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListWorldGamePackagesResponse) IsSet() bool {
+func (v NullableListWorldCosmInventoryResponse) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListWorldGamePackagesResponse) Unset() {
+func (v *NullableListWorldCosmInventoryResponse) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListWorldGamePackagesResponse(val *ListWorldGamePackagesResponse) *NullableListWorldGamePackagesResponse {
-	return &NullableListWorldGamePackagesResponse{value: val, isSet: true}
+func NewNullableListWorldCosmInventoryResponse(val *ListWorldCosmInventoryResponse) *NullableListWorldCosmInventoryResponse {
+	return &NullableListWorldCosmInventoryResponse{value: val, isSet: true}
 }
 
-func (v NullableListWorldGamePackagesResponse) MarshalJSON() ([]byte, error) {
+func (v NullableListWorldCosmInventoryResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListWorldGamePackagesResponse) UnmarshalJSON(src []byte) error {
+func (v *NullableListWorldCosmInventoryResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListWorldGameRewardsItem struct for ListWorldGameRewardsItem
-type ListWorldGameRewardsItem struct {
+// ListWorldDecorCatalogueItem struct for ListWorldDecorCatalogueItem
+type ListWorldDecorCatalogueItem struct {
 	Id string `json:"id"`
-	PackageId string `json:"packageId"`
-	Game string `json:"game"`
-	RewardId string `json:"rewardId"`
-	Grant string `json:"grant"`
-	Amount NullableFloat32 `json:"amount,omitempty"`
-	Status string `json:"status"`
-	At time.Time `json:"at"`
+	Sku string `json:"sku"`
+	Name string `json:"name"`
+	Description NullableString `json:"description,omitempty"`
+	Surface string `json:"surface"`
+	Slot string `json:"slot"`
+	Tier string `json:"tier"`
+	// Dollar price, paid in CBX at spot. Premium only.
+	PriceCents NullableFloat32 `json:"priceCents,omitempty"`
+	// COSM price as a base-unit STRING, earned only.
+	PriceBaseUnits NullableString `json:"priceBaseUnits,omitempty"`
+	MaxSupply NullableFloat32 `json:"maxSupply,omitempty"`
+	MintedCount float32 `json:"mintedCount"`
+	// Editions left, or null when unlimited.
+	Remaining NullableFloat32 `json:"remaining,omitempty"`
+	SoldOut bool `json:"soldOut"`
+	PreviewImageUrl NullableString `json:"previewImageUrl,omitempty"`
+	// 2D swatch colour from the shared vocabulary or the row's mesh params.
+	Tint NullableString `json:"tint,omitempty"`
+	// Generative profile (scripts/models/), when the item is a mesh; the web previews `/models/<meshProfile>.glb` in 3D when one is published.
+	MeshProfile NullableString `json:"meshProfile,omitempty"`
+	UnlocksKey NullableString `json:"unlocksKey,omitempty"`
+	UnlocksValue NullableString `json:"unlocksValue,omitempty"`
+	// User-generated (has a designer), as opposed to first-party.
+	Ugc bool `json:"ugc"`
+	// How this SKU is bought on crossly.net. Empty = not purchasable.
+	BuyWith []ListWorldDecorCatalogueItemBuyWithItem `json:"buyWith"`
+	Owned bool `json:"owned"`
+	// Live copies held (decor is a quantity: each copy is one placement / one space).
+	OwnedCount float32 `json:"ownedCount"`
+	// The most one purchase may take now: min(10, editions left). 0 when sold out.
+	MaxPerBuy float32 `json:"maxPerBuy"`
+	OwnershipId NullableString `json:"ownershipId,omitempty"`
+	EditionNumber NullableFloat32 `json:"editionNumber,omitempty"`
 }
 
-// NewListWorldGameRewardsItem instantiates a new ListWorldGameRewardsItem object
+// NewListWorldDecorCatalogueItem instantiates a new ListWorldDecorCatalogueItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListWorldGameRewardsItem(id string, packageId string, game string, rewardId string, grant string, status string, at time.Time) *ListWorldGameRewardsItem {
-	this := ListWorldGameRewardsItem{}
+func NewListWorldDecorCatalogueItem(id string, sku string, name string, surface string, slot string, tier string, mintedCount float32, soldOut bool, ugc bool, buyWith []ListWorldDecorCatalogueItemBuyWithItem, owned bool, ownedCount float32, maxPerBuy float32) *ListWorldDecorCatalogueItem {
+	this := ListWorldDecorCatalogueItem{}
 	this.Id = id
-	this.PackageId = packageId
-	this.Game = game
-	this.RewardId = rewardId
-	this.Grant = grant
-	this.Status = status
-	this.At = at
+	this.Sku = sku
+	this.Name = name
+	this.Surface = surface
+	this.Slot = slot
+	this.Tier = tier
+	this.MintedCount = mintedCount
+	this.SoldOut = soldOut
+	this.Ugc = ugc
+	this.BuyWith = buyWith
+	this.Owned = owned
+	this.OwnedCount = ownedCount
+	this.MaxPerBuy = maxPerBuy
 	return &this
 }
 
-// NewListWorldGameRewardsItemWithDefaults instantiates a new ListWorldGameRewardsItem object
+// NewListWorldDecorCatalogueItemWithDefaults instantiates a new ListWorldDecorCatalogueItem object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListWorldGameRewardsItemWithDefaults() *ListWorldGameRewardsItem {
-	this := ListWorldGameRewardsItem{}
+func NewListWorldDecorCatalogueItemWithDefaults() *ListWorldDecorCatalogueItem {
+	this := ListWorldDecorCatalogueItem{}
 	return &this
 }
 
 // GetId returns the Id field value
-func (o *ListWorldGameRewardsItem) GetId() string {
+func (o *ListWorldDecorCatalogueItem) GetId() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -11824,7 +2525,7 @@ func (o *ListWorldGameRewardsItem) GetId() string {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGameRewardsItem) GetIdOk() (*string, bool) {
+func (o *ListWorldDecorCatalogueItem) GetIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -11832,150 +2533,6656 @@ func (o *ListWorldGameRewardsItem) GetIdOk() (*string, bool) {
 }
 
 // SetId sets field value
-func (o *ListWorldGameRewardsItem) SetId(v string) {
+func (o *ListWorldDecorCatalogueItem) SetId(v string) {
 	o.Id = v
 }
 
-// GetPackageId returns the PackageId field value
-func (o *ListWorldGameRewardsItem) GetPackageId() string {
+// GetSku returns the Sku field value
+func (o *ListWorldDecorCatalogueItem) GetSku() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.PackageId
+	return o.Sku
 }
 
-// GetPackageIdOk returns a tuple with the PackageId field value
+// GetSkuOk returns a tuple with the Sku field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGameRewardsItem) GetPackageIdOk() (*string, bool) {
+func (o *ListWorldDecorCatalogueItem) GetSkuOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.PackageId, true
+	return &o.Sku, true
 }
 
-// SetPackageId sets field value
-func (o *ListWorldGameRewardsItem) SetPackageId(v string) {
-	o.PackageId = v
+// SetSku sets field value
+func (o *ListWorldDecorCatalogueItem) SetSku(v string) {
+	o.Sku = v
 }
 
-// GetGame returns the Game field value
-func (o *ListWorldGameRewardsItem) GetGame() string {
+// GetName returns the Name field value
+func (o *ListWorldDecorCatalogueItem) GetName() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Game
+	return o.Name
 }
 
-// GetGameOk returns a tuple with the Game field value
+// GetNameOk returns a tuple with the Name field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGameRewardsItem) GetGameOk() (*string, bool) {
+func (o *ListWorldDecorCatalogueItem) GetNameOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Game, true
+	return &o.Name, true
 }
 
-// SetGame sets field value
-func (o *ListWorldGameRewardsItem) SetGame(v string) {
-	o.Game = v
+// SetName sets field value
+func (o *ListWorldDecorCatalogueItem) SetName(v string) {
+	o.Name = v
 }
 
-// GetRewardId returns the RewardId field value
-func (o *ListWorldGameRewardsItem) GetRewardId() string {
-	if o == nil {
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorCatalogueItem) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
 		var ret string
 		return ret
 	}
-
-	return o.RewardId
+	return *o.Description.Get()
 }
 
-// GetRewardIdOk returns a tuple with the RewardId field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldGameRewardsItem) GetRewardIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.RewardId, true
-}
-
-// SetRewardId sets field value
-func (o *ListWorldGameRewardsItem) SetRewardId(v string) {
-	o.RewardId = v
-}
-
-// GetGrant returns the Grant field value
-func (o *ListWorldGameRewardsItem) GetGrant() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Grant
-}
-
-// GetGrantOk returns a tuple with the Grant field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldGameRewardsItem) GetGrantOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Grant, true
-}
-
-// SetGrant sets field value
-func (o *ListWorldGameRewardsItem) SetGrant(v string) {
-	o.Grant = v
-}
-
-// GetAmount returns the Amount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldGameRewardsItem) GetAmount() float32 {
-	if o == nil || o.Amount.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.Amount.Get()
-}
-
-// GetAmountOk returns a tuple with the Amount field value if set, nil otherwise
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldGameRewardsItem) GetAmountOk() (*float32, bool) {
+func (o *ListWorldDecorCatalogueItem) GetDescriptionOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.Amount.Get(), o.Amount.IsSet()
+	return o.Description.Get(), o.Description.IsSet()
 }
 
-// HasAmount returns a boolean if a field has been set.
-func (o *ListWorldGameRewardsItem) HasAmount() bool {
-	if o != nil && o.Amount.IsSet() {
+// HasDescription returns a boolean if a field has been set.
+func (o *ListWorldDecorCatalogueItem) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetAmount gets a reference to the given NullableFloat32 and assigns it to the Amount field.
-func (o *ListWorldGameRewardsItem) SetAmount(v float32) {
-	o.Amount.Set(&v)
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *ListWorldDecorCatalogueItem) SetDescription(v string) {
+	o.Description.Set(&v)
 }
-// SetAmountNil sets the value for Amount to be an explicit nil
-func (o *ListWorldGameRewardsItem) SetAmountNil() {
-	o.Amount.Set(nil)
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *ListWorldDecorCatalogueItem) SetDescriptionNil() {
+	o.Description.Set(nil)
 }
 
-// UnsetAmount ensures that no value is present for Amount, not even an explicit nil
-func (o *ListWorldGameRewardsItem) UnsetAmount() {
-	o.Amount.Unset()
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *ListWorldDecorCatalogueItem) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetSurface returns the Surface field value
+func (o *ListWorldDecorCatalogueItem) GetSurface() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Surface
+}
+
+// GetSurfaceOk returns a tuple with the Surface field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorCatalogueItem) GetSurfaceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Surface, true
+}
+
+// SetSurface sets field value
+func (o *ListWorldDecorCatalogueItem) SetSurface(v string) {
+	o.Surface = v
+}
+
+// GetSlot returns the Slot field value
+func (o *ListWorldDecorCatalogueItem) GetSlot() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Slot
+}
+
+// GetSlotOk returns a tuple with the Slot field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorCatalogueItem) GetSlotOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Slot, true
+}
+
+// SetSlot sets field value
+func (o *ListWorldDecorCatalogueItem) SetSlot(v string) {
+	o.Slot = v
+}
+
+// GetTier returns the Tier field value
+func (o *ListWorldDecorCatalogueItem) GetTier() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Tier
+}
+
+// GetTierOk returns a tuple with the Tier field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorCatalogueItem) GetTierOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Tier, true
+}
+
+// SetTier sets field value
+func (o *ListWorldDecorCatalogueItem) SetTier(v string) {
+	o.Tier = v
+}
+
+// GetPriceCents returns the PriceCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorCatalogueItem) GetPriceCents() float32 {
+	if o == nil || o.PriceCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PriceCents.Get()
+}
+
+// GetPriceCentsOk returns a tuple with the PriceCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorCatalogueItem) GetPriceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PriceCents.Get(), o.PriceCents.IsSet()
+}
+
+// HasPriceCents returns a boolean if a field has been set.
+func (o *ListWorldDecorCatalogueItem) HasPriceCents() bool {
+	if o != nil && o.PriceCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPriceCents gets a reference to the given NullableFloat32 and assigns it to the PriceCents field.
+func (o *ListWorldDecorCatalogueItem) SetPriceCents(v float32) {
+	o.PriceCents.Set(&v)
+}
+// SetPriceCentsNil sets the value for PriceCents to be an explicit nil
+func (o *ListWorldDecorCatalogueItem) SetPriceCentsNil() {
+	o.PriceCents.Set(nil)
+}
+
+// UnsetPriceCents ensures that no value is present for PriceCents, not even an explicit nil
+func (o *ListWorldDecorCatalogueItem) UnsetPriceCents() {
+	o.PriceCents.Unset()
+}
+
+// GetPriceBaseUnits returns the PriceBaseUnits field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorCatalogueItem) GetPriceBaseUnits() string {
+	if o == nil || o.PriceBaseUnits.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PriceBaseUnits.Get()
+}
+
+// GetPriceBaseUnitsOk returns a tuple with the PriceBaseUnits field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorCatalogueItem) GetPriceBaseUnitsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PriceBaseUnits.Get(), o.PriceBaseUnits.IsSet()
+}
+
+// HasPriceBaseUnits returns a boolean if a field has been set.
+func (o *ListWorldDecorCatalogueItem) HasPriceBaseUnits() bool {
+	if o != nil && o.PriceBaseUnits.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPriceBaseUnits gets a reference to the given NullableString and assigns it to the PriceBaseUnits field.
+func (o *ListWorldDecorCatalogueItem) SetPriceBaseUnits(v string) {
+	o.PriceBaseUnits.Set(&v)
+}
+// SetPriceBaseUnitsNil sets the value for PriceBaseUnits to be an explicit nil
+func (o *ListWorldDecorCatalogueItem) SetPriceBaseUnitsNil() {
+	o.PriceBaseUnits.Set(nil)
+}
+
+// UnsetPriceBaseUnits ensures that no value is present for PriceBaseUnits, not even an explicit nil
+func (o *ListWorldDecorCatalogueItem) UnsetPriceBaseUnits() {
+	o.PriceBaseUnits.Unset()
+}
+
+// GetMaxSupply returns the MaxSupply field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorCatalogueItem) GetMaxSupply() float32 {
+	if o == nil || o.MaxSupply.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MaxSupply.Get()
+}
+
+// GetMaxSupplyOk returns a tuple with the MaxSupply field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorCatalogueItem) GetMaxSupplyOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MaxSupply.Get(), o.MaxSupply.IsSet()
+}
+
+// HasMaxSupply returns a boolean if a field has been set.
+func (o *ListWorldDecorCatalogueItem) HasMaxSupply() bool {
+	if o != nil && o.MaxSupply.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxSupply gets a reference to the given NullableFloat32 and assigns it to the MaxSupply field.
+func (o *ListWorldDecorCatalogueItem) SetMaxSupply(v float32) {
+	o.MaxSupply.Set(&v)
+}
+// SetMaxSupplyNil sets the value for MaxSupply to be an explicit nil
+func (o *ListWorldDecorCatalogueItem) SetMaxSupplyNil() {
+	o.MaxSupply.Set(nil)
+}
+
+// UnsetMaxSupply ensures that no value is present for MaxSupply, not even an explicit nil
+func (o *ListWorldDecorCatalogueItem) UnsetMaxSupply() {
+	o.MaxSupply.Unset()
+}
+
+// GetMintedCount returns the MintedCount field value
+func (o *ListWorldDecorCatalogueItem) GetMintedCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.MintedCount
+}
+
+// GetMintedCountOk returns a tuple with the MintedCount field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorCatalogueItem) GetMintedCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MintedCount, true
+}
+
+// SetMintedCount sets field value
+func (o *ListWorldDecorCatalogueItem) SetMintedCount(v float32) {
+	o.MintedCount = v
+}
+
+// GetRemaining returns the Remaining field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorCatalogueItem) GetRemaining() float32 {
+	if o == nil || o.Remaining.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Remaining.Get()
+}
+
+// GetRemainingOk returns a tuple with the Remaining field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorCatalogueItem) GetRemainingOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Remaining.Get(), o.Remaining.IsSet()
+}
+
+// HasRemaining returns a boolean if a field has been set.
+func (o *ListWorldDecorCatalogueItem) HasRemaining() bool {
+	if o != nil && o.Remaining.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRemaining gets a reference to the given NullableFloat32 and assigns it to the Remaining field.
+func (o *ListWorldDecorCatalogueItem) SetRemaining(v float32) {
+	o.Remaining.Set(&v)
+}
+// SetRemainingNil sets the value for Remaining to be an explicit nil
+func (o *ListWorldDecorCatalogueItem) SetRemainingNil() {
+	o.Remaining.Set(nil)
+}
+
+// UnsetRemaining ensures that no value is present for Remaining, not even an explicit nil
+func (o *ListWorldDecorCatalogueItem) UnsetRemaining() {
+	o.Remaining.Unset()
+}
+
+// GetSoldOut returns the SoldOut field value
+func (o *ListWorldDecorCatalogueItem) GetSoldOut() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.SoldOut
+}
+
+// GetSoldOutOk returns a tuple with the SoldOut field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorCatalogueItem) GetSoldOutOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SoldOut, true
+}
+
+// SetSoldOut sets field value
+func (o *ListWorldDecorCatalogueItem) SetSoldOut(v bool) {
+	o.SoldOut = v
+}
+
+// GetPreviewImageUrl returns the PreviewImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorCatalogueItem) GetPreviewImageUrl() string {
+	if o == nil || o.PreviewImageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PreviewImageUrl.Get()
+}
+
+// GetPreviewImageUrlOk returns a tuple with the PreviewImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorCatalogueItem) GetPreviewImageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PreviewImageUrl.Get(), o.PreviewImageUrl.IsSet()
+}
+
+// HasPreviewImageUrl returns a boolean if a field has been set.
+func (o *ListWorldDecorCatalogueItem) HasPreviewImageUrl() bool {
+	if o != nil && o.PreviewImageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPreviewImageUrl gets a reference to the given NullableString and assigns it to the PreviewImageUrl field.
+func (o *ListWorldDecorCatalogueItem) SetPreviewImageUrl(v string) {
+	o.PreviewImageUrl.Set(&v)
+}
+// SetPreviewImageUrlNil sets the value for PreviewImageUrl to be an explicit nil
+func (o *ListWorldDecorCatalogueItem) SetPreviewImageUrlNil() {
+	o.PreviewImageUrl.Set(nil)
+}
+
+// UnsetPreviewImageUrl ensures that no value is present for PreviewImageUrl, not even an explicit nil
+func (o *ListWorldDecorCatalogueItem) UnsetPreviewImageUrl() {
+	o.PreviewImageUrl.Unset()
+}
+
+// GetTint returns the Tint field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorCatalogueItem) GetTint() string {
+	if o == nil || o.Tint.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Tint.Get()
+}
+
+// GetTintOk returns a tuple with the Tint field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorCatalogueItem) GetTintOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Tint.Get(), o.Tint.IsSet()
+}
+
+// HasTint returns a boolean if a field has been set.
+func (o *ListWorldDecorCatalogueItem) HasTint() bool {
+	if o != nil && o.Tint.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTint gets a reference to the given NullableString and assigns it to the Tint field.
+func (o *ListWorldDecorCatalogueItem) SetTint(v string) {
+	o.Tint.Set(&v)
+}
+// SetTintNil sets the value for Tint to be an explicit nil
+func (o *ListWorldDecorCatalogueItem) SetTintNil() {
+	o.Tint.Set(nil)
+}
+
+// UnsetTint ensures that no value is present for Tint, not even an explicit nil
+func (o *ListWorldDecorCatalogueItem) UnsetTint() {
+	o.Tint.Unset()
+}
+
+// GetMeshProfile returns the MeshProfile field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorCatalogueItem) GetMeshProfile() string {
+	if o == nil || o.MeshProfile.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.MeshProfile.Get()
+}
+
+// GetMeshProfileOk returns a tuple with the MeshProfile field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorCatalogueItem) GetMeshProfileOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MeshProfile.Get(), o.MeshProfile.IsSet()
+}
+
+// HasMeshProfile returns a boolean if a field has been set.
+func (o *ListWorldDecorCatalogueItem) HasMeshProfile() bool {
+	if o != nil && o.MeshProfile.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMeshProfile gets a reference to the given NullableString and assigns it to the MeshProfile field.
+func (o *ListWorldDecorCatalogueItem) SetMeshProfile(v string) {
+	o.MeshProfile.Set(&v)
+}
+// SetMeshProfileNil sets the value for MeshProfile to be an explicit nil
+func (o *ListWorldDecorCatalogueItem) SetMeshProfileNil() {
+	o.MeshProfile.Set(nil)
+}
+
+// UnsetMeshProfile ensures that no value is present for MeshProfile, not even an explicit nil
+func (o *ListWorldDecorCatalogueItem) UnsetMeshProfile() {
+	o.MeshProfile.Unset()
+}
+
+// GetUnlocksKey returns the UnlocksKey field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorCatalogueItem) GetUnlocksKey() string {
+	if o == nil || o.UnlocksKey.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.UnlocksKey.Get()
+}
+
+// GetUnlocksKeyOk returns a tuple with the UnlocksKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorCatalogueItem) GetUnlocksKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UnlocksKey.Get(), o.UnlocksKey.IsSet()
+}
+
+// HasUnlocksKey returns a boolean if a field has been set.
+func (o *ListWorldDecorCatalogueItem) HasUnlocksKey() bool {
+	if o != nil && o.UnlocksKey.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUnlocksKey gets a reference to the given NullableString and assigns it to the UnlocksKey field.
+func (o *ListWorldDecorCatalogueItem) SetUnlocksKey(v string) {
+	o.UnlocksKey.Set(&v)
+}
+// SetUnlocksKeyNil sets the value for UnlocksKey to be an explicit nil
+func (o *ListWorldDecorCatalogueItem) SetUnlocksKeyNil() {
+	o.UnlocksKey.Set(nil)
+}
+
+// UnsetUnlocksKey ensures that no value is present for UnlocksKey, not even an explicit nil
+func (o *ListWorldDecorCatalogueItem) UnsetUnlocksKey() {
+	o.UnlocksKey.Unset()
+}
+
+// GetUnlocksValue returns the UnlocksValue field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorCatalogueItem) GetUnlocksValue() string {
+	if o == nil || o.UnlocksValue.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.UnlocksValue.Get()
+}
+
+// GetUnlocksValueOk returns a tuple with the UnlocksValue field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorCatalogueItem) GetUnlocksValueOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UnlocksValue.Get(), o.UnlocksValue.IsSet()
+}
+
+// HasUnlocksValue returns a boolean if a field has been set.
+func (o *ListWorldDecorCatalogueItem) HasUnlocksValue() bool {
+	if o != nil && o.UnlocksValue.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUnlocksValue gets a reference to the given NullableString and assigns it to the UnlocksValue field.
+func (o *ListWorldDecorCatalogueItem) SetUnlocksValue(v string) {
+	o.UnlocksValue.Set(&v)
+}
+// SetUnlocksValueNil sets the value for UnlocksValue to be an explicit nil
+func (o *ListWorldDecorCatalogueItem) SetUnlocksValueNil() {
+	o.UnlocksValue.Set(nil)
+}
+
+// UnsetUnlocksValue ensures that no value is present for UnlocksValue, not even an explicit nil
+func (o *ListWorldDecorCatalogueItem) UnsetUnlocksValue() {
+	o.UnlocksValue.Unset()
+}
+
+// GetUgc returns the Ugc field value
+func (o *ListWorldDecorCatalogueItem) GetUgc() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Ugc
+}
+
+// GetUgcOk returns a tuple with the Ugc field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorCatalogueItem) GetUgcOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Ugc, true
+}
+
+// SetUgc sets field value
+func (o *ListWorldDecorCatalogueItem) SetUgc(v bool) {
+	o.Ugc = v
+}
+
+// GetBuyWith returns the BuyWith field value
+func (o *ListWorldDecorCatalogueItem) GetBuyWith() []ListWorldDecorCatalogueItemBuyWithItem {
+	if o == nil {
+		var ret []ListWorldDecorCatalogueItemBuyWithItem
+		return ret
+	}
+
+	return o.BuyWith
+}
+
+// GetBuyWithOk returns a tuple with the BuyWith field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorCatalogueItem) GetBuyWithOk() ([]ListWorldDecorCatalogueItemBuyWithItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BuyWith, true
+}
+
+// SetBuyWith sets field value
+func (o *ListWorldDecorCatalogueItem) SetBuyWith(v []ListWorldDecorCatalogueItemBuyWithItem) {
+	o.BuyWith = v
+}
+
+// GetOwned returns the Owned field value
+func (o *ListWorldDecorCatalogueItem) GetOwned() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Owned
+}
+
+// GetOwnedOk returns a tuple with the Owned field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorCatalogueItem) GetOwnedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Owned, true
+}
+
+// SetOwned sets field value
+func (o *ListWorldDecorCatalogueItem) SetOwned(v bool) {
+	o.Owned = v
+}
+
+// GetOwnedCount returns the OwnedCount field value
+func (o *ListWorldDecorCatalogueItem) GetOwnedCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.OwnedCount
+}
+
+// GetOwnedCountOk returns a tuple with the OwnedCount field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorCatalogueItem) GetOwnedCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OwnedCount, true
+}
+
+// SetOwnedCount sets field value
+func (o *ListWorldDecorCatalogueItem) SetOwnedCount(v float32) {
+	o.OwnedCount = v
+}
+
+// GetMaxPerBuy returns the MaxPerBuy field value
+func (o *ListWorldDecorCatalogueItem) GetMaxPerBuy() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.MaxPerBuy
+}
+
+// GetMaxPerBuyOk returns a tuple with the MaxPerBuy field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorCatalogueItem) GetMaxPerBuyOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MaxPerBuy, true
+}
+
+// SetMaxPerBuy sets field value
+func (o *ListWorldDecorCatalogueItem) SetMaxPerBuy(v float32) {
+	o.MaxPerBuy = v
+}
+
+// GetOwnershipId returns the OwnershipId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorCatalogueItem) GetOwnershipId() string {
+	if o == nil || o.OwnershipId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OwnershipId.Get()
+}
+
+// GetOwnershipIdOk returns a tuple with the OwnershipId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorCatalogueItem) GetOwnershipIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OwnershipId.Get(), o.OwnershipId.IsSet()
+}
+
+// HasOwnershipId returns a boolean if a field has been set.
+func (o *ListWorldDecorCatalogueItem) HasOwnershipId() bool {
+	if o != nil && o.OwnershipId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOwnershipId gets a reference to the given NullableString and assigns it to the OwnershipId field.
+func (o *ListWorldDecorCatalogueItem) SetOwnershipId(v string) {
+	o.OwnershipId.Set(&v)
+}
+// SetOwnershipIdNil sets the value for OwnershipId to be an explicit nil
+func (o *ListWorldDecorCatalogueItem) SetOwnershipIdNil() {
+	o.OwnershipId.Set(nil)
+}
+
+// UnsetOwnershipId ensures that no value is present for OwnershipId, not even an explicit nil
+func (o *ListWorldDecorCatalogueItem) UnsetOwnershipId() {
+	o.OwnershipId.Unset()
+}
+
+// GetEditionNumber returns the EditionNumber field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorCatalogueItem) GetEditionNumber() float32 {
+	if o == nil || o.EditionNumber.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.EditionNumber.Get()
+}
+
+// GetEditionNumberOk returns a tuple with the EditionNumber field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorCatalogueItem) GetEditionNumberOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EditionNumber.Get(), o.EditionNumber.IsSet()
+}
+
+// HasEditionNumber returns a boolean if a field has been set.
+func (o *ListWorldDecorCatalogueItem) HasEditionNumber() bool {
+	if o != nil && o.EditionNumber.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEditionNumber gets a reference to the given NullableFloat32 and assigns it to the EditionNumber field.
+func (o *ListWorldDecorCatalogueItem) SetEditionNumber(v float32) {
+	o.EditionNumber.Set(&v)
+}
+// SetEditionNumberNil sets the value for EditionNumber to be an explicit nil
+func (o *ListWorldDecorCatalogueItem) SetEditionNumberNil() {
+	o.EditionNumber.Set(nil)
+}
+
+// UnsetEditionNumber ensures that no value is present for EditionNumber, not even an explicit nil
+func (o *ListWorldDecorCatalogueItem) UnsetEditionNumber() {
+	o.EditionNumber.Unset()
+}
+
+func (o ListWorldDecorCatalogueItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["sku"] = o.Sku
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if true {
+		toSerialize["surface"] = o.Surface
+	}
+	if true {
+		toSerialize["slot"] = o.Slot
+	}
+	if true {
+		toSerialize["tier"] = o.Tier
+	}
+	if o.PriceCents.IsSet() {
+		toSerialize["priceCents"] = o.PriceCents.Get()
+	}
+	if o.PriceBaseUnits.IsSet() {
+		toSerialize["priceBaseUnits"] = o.PriceBaseUnits.Get()
+	}
+	if o.MaxSupply.IsSet() {
+		toSerialize["maxSupply"] = o.MaxSupply.Get()
+	}
+	if true {
+		toSerialize["mintedCount"] = o.MintedCount
+	}
+	if o.Remaining.IsSet() {
+		toSerialize["remaining"] = o.Remaining.Get()
+	}
+	if true {
+		toSerialize["soldOut"] = o.SoldOut
+	}
+	if o.PreviewImageUrl.IsSet() {
+		toSerialize["previewImageUrl"] = o.PreviewImageUrl.Get()
+	}
+	if o.Tint.IsSet() {
+		toSerialize["tint"] = o.Tint.Get()
+	}
+	if o.MeshProfile.IsSet() {
+		toSerialize["meshProfile"] = o.MeshProfile.Get()
+	}
+	if o.UnlocksKey.IsSet() {
+		toSerialize["unlocksKey"] = o.UnlocksKey.Get()
+	}
+	if o.UnlocksValue.IsSet() {
+		toSerialize["unlocksValue"] = o.UnlocksValue.Get()
+	}
+	if true {
+		toSerialize["ugc"] = o.Ugc
+	}
+	if true {
+		toSerialize["buyWith"] = o.BuyWith
+	}
+	if true {
+		toSerialize["owned"] = o.Owned
+	}
+	if true {
+		toSerialize["ownedCount"] = o.OwnedCount
+	}
+	if true {
+		toSerialize["maxPerBuy"] = o.MaxPerBuy
+	}
+	if o.OwnershipId.IsSet() {
+		toSerialize["ownershipId"] = o.OwnershipId.Get()
+	}
+	if o.EditionNumber.IsSet() {
+		toSerialize["editionNumber"] = o.EditionNumber.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldDecorCatalogueItem struct {
+	value *ListWorldDecorCatalogueItem
+	isSet bool
+}
+
+func (v NullableListWorldDecorCatalogueItem) Get() *ListWorldDecorCatalogueItem {
+	return v.value
+}
+
+func (v *NullableListWorldDecorCatalogueItem) Set(val *ListWorldDecorCatalogueItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDecorCatalogueItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDecorCatalogueItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDecorCatalogueItem(val *ListWorldDecorCatalogueItem) *NullableListWorldDecorCatalogueItem {
+	return &NullableListWorldDecorCatalogueItem{value: val, isSet: true}
+}
+
+func (v NullableListWorldDecorCatalogueItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDecorCatalogueItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldDecorCatalogueItemBuyWithItem the model 'ListWorldDecorCatalogueItemBuyWithItem'
+type ListWorldDecorCatalogueItemBuyWithItem string
+
+// List of ListWorldDecorCatalogueItemBuyWithItem
+const (
+	LISTWORLDDECORCATALOGUEITEMBUYWITHITEM_COSM ListWorldDecorCatalogueItemBuyWithItem = "cosm"
+	LISTWORLDDECORCATALOGUEITEMBUYWITHITEM_CBX ListWorldDecorCatalogueItemBuyWithItem = "cbx"
+)
+
+// All allowed values of ListWorldDecorCatalogueItemBuyWithItem enum
+var AllowedListWorldDecorCatalogueItemBuyWithItemEnumValues = []ListWorldDecorCatalogueItemBuyWithItem{
+	"cosm",
+	"cbx",
+}
+
+func (v *ListWorldDecorCatalogueItemBuyWithItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := ListWorldDecorCatalogueItemBuyWithItem(value)
+	for _, existing := range AllowedListWorldDecorCatalogueItemBuyWithItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid ListWorldDecorCatalogueItemBuyWithItem", value)
+}
+
+// NewListWorldDecorCatalogueItemBuyWithItemFromValue returns a pointer to a valid ListWorldDecorCatalogueItemBuyWithItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewListWorldDecorCatalogueItemBuyWithItemFromValue(v string) (*ListWorldDecorCatalogueItemBuyWithItem, error) {
+	ev := ListWorldDecorCatalogueItemBuyWithItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for ListWorldDecorCatalogueItemBuyWithItem: valid values are %v", v, AllowedListWorldDecorCatalogueItemBuyWithItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v ListWorldDecorCatalogueItemBuyWithItem) IsValid() bool {
+	for _, existing := range AllowedListWorldDecorCatalogueItemBuyWithItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to ListWorldDecorCatalogueItemBuyWithItem value
+func (v ListWorldDecorCatalogueItemBuyWithItem) Ptr() *ListWorldDecorCatalogueItemBuyWithItem {
+	return &v
+}
+
+type NullableListWorldDecorCatalogueItemBuyWithItem struct {
+	value *ListWorldDecorCatalogueItemBuyWithItem
+	isSet bool
+}
+
+func (v NullableListWorldDecorCatalogueItemBuyWithItem) Get() *ListWorldDecorCatalogueItemBuyWithItem {
+	return v.value
+}
+
+func (v *NullableListWorldDecorCatalogueItemBuyWithItem) Set(val *ListWorldDecorCatalogueItemBuyWithItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDecorCatalogueItemBuyWithItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDecorCatalogueItemBuyWithItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDecorCatalogueItemBuyWithItem(val *ListWorldDecorCatalogueItemBuyWithItem) *NullableListWorldDecorCatalogueItemBuyWithItem {
+	return &NullableListWorldDecorCatalogueItemBuyWithItem{value: val, isSet: true}
+}
+
+func (v NullableListWorldDecorCatalogueItemBuyWithItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDecorCatalogueItemBuyWithItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldDecorCatalogueResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldDecorCatalogueResponse struct {
+	// The rows.
+	Data []ListWorldDecorCatalogueItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListWorldDecorCatalogueResponse instantiates a new ListWorldDecorCatalogueResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldDecorCatalogueResponse(data []ListWorldDecorCatalogueItem) *ListWorldDecorCatalogueResponse {
+	this := ListWorldDecorCatalogueResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListWorldDecorCatalogueResponseWithDefaults instantiates a new ListWorldDecorCatalogueResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldDecorCatalogueResponseWithDefaults() *ListWorldDecorCatalogueResponse {
+	this := ListWorldDecorCatalogueResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListWorldDecorCatalogueResponse) GetData() []ListWorldDecorCatalogueItem {
+	if o == nil {
+		var ret []ListWorldDecorCatalogueItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorCatalogueResponse) GetDataOk() ([]ListWorldDecorCatalogueItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListWorldDecorCatalogueResponse) SetData(v []ListWorldDecorCatalogueItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListWorldDecorCatalogueResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorCatalogueResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListWorldDecorCatalogueResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListWorldDecorCatalogueResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListWorldDecorCatalogueResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorCatalogueResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListWorldDecorCatalogueResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListWorldDecorCatalogueResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListWorldDecorCatalogueResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldDecorCatalogueResponse struct {
+	value *ListWorldDecorCatalogueResponse
+	isSet bool
+}
+
+func (v NullableListWorldDecorCatalogueResponse) Get() *ListWorldDecorCatalogueResponse {
+	return v.value
+}
+
+func (v *NullableListWorldDecorCatalogueResponse) Set(val *ListWorldDecorCatalogueResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDecorCatalogueResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDecorCatalogueResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDecorCatalogueResponse(val *ListWorldDecorCatalogueResponse) *NullableListWorldDecorCatalogueResponse {
+	return &NullableListWorldDecorCatalogueResponse{value: val, isSet: true}
+}
+
+func (v NullableListWorldDecorCatalogueResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDecorCatalogueResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldDecorDesignsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldDecorDesignsResponse struct {
+	// The rows.
+	Data []map[string]interface{} `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListWorldDecorDesignsResponse instantiates a new ListWorldDecorDesignsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldDecorDesignsResponse(data []map[string]interface{}) *ListWorldDecorDesignsResponse {
+	this := ListWorldDecorDesignsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListWorldDecorDesignsResponseWithDefaults instantiates a new ListWorldDecorDesignsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldDecorDesignsResponseWithDefaults() *ListWorldDecorDesignsResponse {
+	this := ListWorldDecorDesignsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListWorldDecorDesignsResponse) GetData() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorDesignsResponse) GetDataOk() ([]map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListWorldDecorDesignsResponse) SetData(v []map[string]interface{}) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListWorldDecorDesignsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorDesignsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListWorldDecorDesignsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListWorldDecorDesignsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListWorldDecorDesignsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorDesignsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListWorldDecorDesignsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListWorldDecorDesignsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListWorldDecorDesignsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldDecorDesignsResponse struct {
+	value *ListWorldDecorDesignsResponse
+	isSet bool
+}
+
+func (v NullableListWorldDecorDesignsResponse) Get() *ListWorldDecorDesignsResponse {
+	return v.value
+}
+
+func (v *NullableListWorldDecorDesignsResponse) Set(val *ListWorldDecorDesignsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDecorDesignsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDecorDesignsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDecorDesignsResponse(val *ListWorldDecorDesignsResponse) *NullableListWorldDecorDesignsResponse {
+	return &NullableListWorldDecorDesignsResponse{value: val, isSet: true}
+}
+
+func (v NullableListWorldDecorDesignsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDecorDesignsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldDecorInventoryItem struct for ListWorldDecorInventoryItem
+type ListWorldDecorInventoryItem struct {
+	Key string `json:"key"`
+	Value string `json:"value"`
+	// `key:value`, the Decor Shop's `item` and the editors' id.
+	Pair string `json:"pair"`
+	Name string `json:"name"`
+	Sku NullableString `json:"sku,omitempty"`
+	Surface string `json:"surface"`
+	// Placed per placement (a prop) rather than applied per space (a finish).
+	Placeable bool `json:"placeable"`
+	Tint NullableString `json:"tint,omitempty"`
+	Owned float32 `json:"owned"`
+	Placed float32 `json:"placed"`
+	Available float32 `json:"available"`
+	Placements []ListWorldDecorInventoryItemPlacements `json:"placements"`
+	// Units a held NFT / COSM copy grants (world-kit/capability-decor.ts): placeable, not copies, never for sale.
+	Granted float32 `json:"granted"`
+	// The live copies, oldest first: edition numbers are the collectible part.
+	Copies []ListWorldDecorInventoryItemCopies `json:"copies"`
+}
+
+// NewListWorldDecorInventoryItem instantiates a new ListWorldDecorInventoryItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldDecorInventoryItem(key string, value string, pair string, name string, surface string, placeable bool, owned float32, placed float32, available float32, placements []ListWorldDecorInventoryItemPlacements, granted float32, copies []ListWorldDecorInventoryItemCopies) *ListWorldDecorInventoryItem {
+	this := ListWorldDecorInventoryItem{}
+	this.Key = key
+	this.Value = value
+	this.Pair = pair
+	this.Name = name
+	this.Surface = surface
+	this.Placeable = placeable
+	this.Owned = owned
+	this.Placed = placed
+	this.Available = available
+	this.Placements = placements
+	this.Granted = granted
+	this.Copies = copies
+	return &this
+}
+
+// NewListWorldDecorInventoryItemWithDefaults instantiates a new ListWorldDecorInventoryItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldDecorInventoryItemWithDefaults() *ListWorldDecorInventoryItem {
+	this := ListWorldDecorInventoryItem{}
+	return &this
+}
+
+// GetKey returns the Key field value
+func (o *ListWorldDecorInventoryItem) GetKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Key
+}
+
+// GetKeyOk returns a tuple with the Key field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryItem) GetKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Key, true
+}
+
+// SetKey sets field value
+func (o *ListWorldDecorInventoryItem) SetKey(v string) {
+	o.Key = v
+}
+
+// GetValue returns the Value field value
+func (o *ListWorldDecorInventoryItem) GetValue() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Value
+}
+
+// GetValueOk returns a tuple with the Value field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryItem) GetValueOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Value, true
+}
+
+// SetValue sets field value
+func (o *ListWorldDecorInventoryItem) SetValue(v string) {
+	o.Value = v
+}
+
+// GetPair returns the Pair field value
+func (o *ListWorldDecorInventoryItem) GetPair() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Pair
+}
+
+// GetPairOk returns a tuple with the Pair field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryItem) GetPairOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Pair, true
+}
+
+// SetPair sets field value
+func (o *ListWorldDecorInventoryItem) SetPair(v string) {
+	o.Pair = v
+}
+
+// GetName returns the Name field value
+func (o *ListWorldDecorInventoryItem) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryItem) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *ListWorldDecorInventoryItem) SetName(v string) {
+	o.Name = v
+}
+
+// GetSku returns the Sku field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorInventoryItem) GetSku() string {
+	if o == nil || o.Sku.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Sku.Get()
+}
+
+// GetSkuOk returns a tuple with the Sku field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorInventoryItem) GetSkuOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Sku.Get(), o.Sku.IsSet()
+}
+
+// HasSku returns a boolean if a field has been set.
+func (o *ListWorldDecorInventoryItem) HasSku() bool {
+	if o != nil && o.Sku.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSku gets a reference to the given NullableString and assigns it to the Sku field.
+func (o *ListWorldDecorInventoryItem) SetSku(v string) {
+	o.Sku.Set(&v)
+}
+// SetSkuNil sets the value for Sku to be an explicit nil
+func (o *ListWorldDecorInventoryItem) SetSkuNil() {
+	o.Sku.Set(nil)
+}
+
+// UnsetSku ensures that no value is present for Sku, not even an explicit nil
+func (o *ListWorldDecorInventoryItem) UnsetSku() {
+	o.Sku.Unset()
+}
+
+// GetSurface returns the Surface field value
+func (o *ListWorldDecorInventoryItem) GetSurface() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Surface
+}
+
+// GetSurfaceOk returns a tuple with the Surface field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryItem) GetSurfaceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Surface, true
+}
+
+// SetSurface sets field value
+func (o *ListWorldDecorInventoryItem) SetSurface(v string) {
+	o.Surface = v
+}
+
+// GetPlaceable returns the Placeable field value
+func (o *ListWorldDecorInventoryItem) GetPlaceable() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Placeable
+}
+
+// GetPlaceableOk returns a tuple with the Placeable field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryItem) GetPlaceableOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Placeable, true
+}
+
+// SetPlaceable sets field value
+func (o *ListWorldDecorInventoryItem) SetPlaceable(v bool) {
+	o.Placeable = v
+}
+
+// GetTint returns the Tint field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorInventoryItem) GetTint() string {
+	if o == nil || o.Tint.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Tint.Get()
+}
+
+// GetTintOk returns a tuple with the Tint field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorInventoryItem) GetTintOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Tint.Get(), o.Tint.IsSet()
+}
+
+// HasTint returns a boolean if a field has been set.
+func (o *ListWorldDecorInventoryItem) HasTint() bool {
+	if o != nil && o.Tint.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTint gets a reference to the given NullableString and assigns it to the Tint field.
+func (o *ListWorldDecorInventoryItem) SetTint(v string) {
+	o.Tint.Set(&v)
+}
+// SetTintNil sets the value for Tint to be an explicit nil
+func (o *ListWorldDecorInventoryItem) SetTintNil() {
+	o.Tint.Set(nil)
+}
+
+// UnsetTint ensures that no value is present for Tint, not even an explicit nil
+func (o *ListWorldDecorInventoryItem) UnsetTint() {
+	o.Tint.Unset()
+}
+
+// GetOwned returns the Owned field value
+func (o *ListWorldDecorInventoryItem) GetOwned() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Owned
+}
+
+// GetOwnedOk returns a tuple with the Owned field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryItem) GetOwnedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Owned, true
+}
+
+// SetOwned sets field value
+func (o *ListWorldDecorInventoryItem) SetOwned(v float32) {
+	o.Owned = v
+}
+
+// GetPlaced returns the Placed field value
+func (o *ListWorldDecorInventoryItem) GetPlaced() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Placed
+}
+
+// GetPlacedOk returns a tuple with the Placed field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryItem) GetPlacedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Placed, true
+}
+
+// SetPlaced sets field value
+func (o *ListWorldDecorInventoryItem) SetPlaced(v float32) {
+	o.Placed = v
+}
+
+// GetAvailable returns the Available field value
+func (o *ListWorldDecorInventoryItem) GetAvailable() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Available
+}
+
+// GetAvailableOk returns a tuple with the Available field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryItem) GetAvailableOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Available, true
+}
+
+// SetAvailable sets field value
+func (o *ListWorldDecorInventoryItem) SetAvailable(v float32) {
+	o.Available = v
+}
+
+// GetPlacements returns the Placements field value
+func (o *ListWorldDecorInventoryItem) GetPlacements() []ListWorldDecorInventoryItemPlacements {
+	if o == nil {
+		var ret []ListWorldDecorInventoryItemPlacements
+		return ret
+	}
+
+	return o.Placements
+}
+
+// GetPlacementsOk returns a tuple with the Placements field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryItem) GetPlacementsOk() ([]ListWorldDecorInventoryItemPlacements, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Placements, true
+}
+
+// SetPlacements sets field value
+func (o *ListWorldDecorInventoryItem) SetPlacements(v []ListWorldDecorInventoryItemPlacements) {
+	o.Placements = v
+}
+
+// GetGranted returns the Granted field value
+func (o *ListWorldDecorInventoryItem) GetGranted() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Granted
+}
+
+// GetGrantedOk returns a tuple with the Granted field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryItem) GetGrantedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Granted, true
+}
+
+// SetGranted sets field value
+func (o *ListWorldDecorInventoryItem) SetGranted(v float32) {
+	o.Granted = v
+}
+
+// GetCopies returns the Copies field value
+func (o *ListWorldDecorInventoryItem) GetCopies() []ListWorldDecorInventoryItemCopies {
+	if o == nil {
+		var ret []ListWorldDecorInventoryItemCopies
+		return ret
+	}
+
+	return o.Copies
+}
+
+// GetCopiesOk returns a tuple with the Copies field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryItem) GetCopiesOk() ([]ListWorldDecorInventoryItemCopies, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Copies, true
+}
+
+// SetCopies sets field value
+func (o *ListWorldDecorInventoryItem) SetCopies(v []ListWorldDecorInventoryItemCopies) {
+	o.Copies = v
+}
+
+func (o ListWorldDecorInventoryItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["key"] = o.Key
+	}
+	if true {
+		toSerialize["value"] = o.Value
+	}
+	if true {
+		toSerialize["pair"] = o.Pair
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if o.Sku.IsSet() {
+		toSerialize["sku"] = o.Sku.Get()
+	}
+	if true {
+		toSerialize["surface"] = o.Surface
+	}
+	if true {
+		toSerialize["placeable"] = o.Placeable
+	}
+	if o.Tint.IsSet() {
+		toSerialize["tint"] = o.Tint.Get()
+	}
+	if true {
+		toSerialize["owned"] = o.Owned
+	}
+	if true {
+		toSerialize["placed"] = o.Placed
+	}
+	if true {
+		toSerialize["available"] = o.Available
+	}
+	if true {
+		toSerialize["placements"] = o.Placements
+	}
+	if true {
+		toSerialize["granted"] = o.Granted
+	}
+	if true {
+		toSerialize["copies"] = o.Copies
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldDecorInventoryItem struct {
+	value *ListWorldDecorInventoryItem
+	isSet bool
+}
+
+func (v NullableListWorldDecorInventoryItem) Get() *ListWorldDecorInventoryItem {
+	return v.value
+}
+
+func (v *NullableListWorldDecorInventoryItem) Set(val *ListWorldDecorInventoryItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDecorInventoryItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDecorInventoryItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDecorInventoryItem(val *ListWorldDecorInventoryItem) *NullableListWorldDecorInventoryItem {
+	return &NullableListWorldDecorInventoryItem{value: val, isSet: true}
+}
+
+func (v NullableListWorldDecorInventoryItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDecorInventoryItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldDecorInventoryItemCopies struct for ListWorldDecorInventoryItemCopies
+type ListWorldDecorInventoryItemCopies struct {
+	OwnershipId string `json:"ownershipId"`
+	EditionNumber NullableFloat32 `json:"editionNumber,omitempty"`
+}
+
+// NewListWorldDecorInventoryItemCopies instantiates a new ListWorldDecorInventoryItemCopies object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldDecorInventoryItemCopies(ownershipId string) *ListWorldDecorInventoryItemCopies {
+	this := ListWorldDecorInventoryItemCopies{}
+	this.OwnershipId = ownershipId
+	return &this
+}
+
+// NewListWorldDecorInventoryItemCopiesWithDefaults instantiates a new ListWorldDecorInventoryItemCopies object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldDecorInventoryItemCopiesWithDefaults() *ListWorldDecorInventoryItemCopies {
+	this := ListWorldDecorInventoryItemCopies{}
+	return &this
+}
+
+// GetOwnershipId returns the OwnershipId field value
+func (o *ListWorldDecorInventoryItemCopies) GetOwnershipId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.OwnershipId
+}
+
+// GetOwnershipIdOk returns a tuple with the OwnershipId field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryItemCopies) GetOwnershipIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OwnershipId, true
+}
+
+// SetOwnershipId sets field value
+func (o *ListWorldDecorInventoryItemCopies) SetOwnershipId(v string) {
+	o.OwnershipId = v
+}
+
+// GetEditionNumber returns the EditionNumber field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorInventoryItemCopies) GetEditionNumber() float32 {
+	if o == nil || o.EditionNumber.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.EditionNumber.Get()
+}
+
+// GetEditionNumberOk returns a tuple with the EditionNumber field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorInventoryItemCopies) GetEditionNumberOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EditionNumber.Get(), o.EditionNumber.IsSet()
+}
+
+// HasEditionNumber returns a boolean if a field has been set.
+func (o *ListWorldDecorInventoryItemCopies) HasEditionNumber() bool {
+	if o != nil && o.EditionNumber.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEditionNumber gets a reference to the given NullableFloat32 and assigns it to the EditionNumber field.
+func (o *ListWorldDecorInventoryItemCopies) SetEditionNumber(v float32) {
+	o.EditionNumber.Set(&v)
+}
+// SetEditionNumberNil sets the value for EditionNumber to be an explicit nil
+func (o *ListWorldDecorInventoryItemCopies) SetEditionNumberNil() {
+	o.EditionNumber.Set(nil)
+}
+
+// UnsetEditionNumber ensures that no value is present for EditionNumber, not even an explicit nil
+func (o *ListWorldDecorInventoryItemCopies) UnsetEditionNumber() {
+	o.EditionNumber.Unset()
+}
+
+func (o ListWorldDecorInventoryItemCopies) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["ownershipId"] = o.OwnershipId
+	}
+	if o.EditionNumber.IsSet() {
+		toSerialize["editionNumber"] = o.EditionNumber.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldDecorInventoryItemCopies struct {
+	value *ListWorldDecorInventoryItemCopies
+	isSet bool
+}
+
+func (v NullableListWorldDecorInventoryItemCopies) Get() *ListWorldDecorInventoryItemCopies {
+	return v.value
+}
+
+func (v *NullableListWorldDecorInventoryItemCopies) Set(val *ListWorldDecorInventoryItemCopies) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDecorInventoryItemCopies) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDecorInventoryItemCopies) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDecorInventoryItemCopies(val *ListWorldDecorInventoryItemCopies) *NullableListWorldDecorInventoryItemCopies {
+	return &NullableListWorldDecorInventoryItemCopies{value: val, isSet: true}
+}
+
+func (v NullableListWorldDecorInventoryItemCopies) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDecorInventoryItemCopies) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldDecorInventoryItemPlacements struct for ListWorldDecorInventoryItemPlacements
+type ListWorldDecorInventoryItemPlacements struct {
+	Space CreateWorldDecorRetractResponseDataInventorySpaces `json:"space"`
+	// Copies in use there: placements of a prop, 1 for a finish.
+	Count float32 `json:"count"`
+}
+
+// NewListWorldDecorInventoryItemPlacements instantiates a new ListWorldDecorInventoryItemPlacements object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldDecorInventoryItemPlacements(space CreateWorldDecorRetractResponseDataInventorySpaces, count float32) *ListWorldDecorInventoryItemPlacements {
+	this := ListWorldDecorInventoryItemPlacements{}
+	this.Space = space
+	this.Count = count
+	return &this
+}
+
+// NewListWorldDecorInventoryItemPlacementsWithDefaults instantiates a new ListWorldDecorInventoryItemPlacements object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldDecorInventoryItemPlacementsWithDefaults() *ListWorldDecorInventoryItemPlacements {
+	this := ListWorldDecorInventoryItemPlacements{}
+	return &this
+}
+
+// GetSpace returns the Space field value
+func (o *ListWorldDecorInventoryItemPlacements) GetSpace() CreateWorldDecorRetractResponseDataInventorySpaces {
+	if o == nil {
+		var ret CreateWorldDecorRetractResponseDataInventorySpaces
+		return ret
+	}
+
+	return o.Space
+}
+
+// GetSpaceOk returns a tuple with the Space field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryItemPlacements) GetSpaceOk() (*CreateWorldDecorRetractResponseDataInventorySpaces, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Space, true
+}
+
+// SetSpace sets field value
+func (o *ListWorldDecorInventoryItemPlacements) SetSpace(v CreateWorldDecorRetractResponseDataInventorySpaces) {
+	o.Space = v
+}
+
+// GetCount returns the Count field value
+func (o *ListWorldDecorInventoryItemPlacements) GetCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Count
+}
+
+// GetCountOk returns a tuple with the Count field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryItemPlacements) GetCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Count, true
+}
+
+// SetCount sets field value
+func (o *ListWorldDecorInventoryItemPlacements) SetCount(v float32) {
+	o.Count = v
+}
+
+func (o ListWorldDecorInventoryItemPlacements) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["space"] = o.Space
+	}
+	if true {
+		toSerialize["count"] = o.Count
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldDecorInventoryItemPlacements struct {
+	value *ListWorldDecorInventoryItemPlacements
+	isSet bool
+}
+
+func (v NullableListWorldDecorInventoryItemPlacements) Get() *ListWorldDecorInventoryItemPlacements {
+	return v.value
+}
+
+func (v *NullableListWorldDecorInventoryItemPlacements) Set(val *ListWorldDecorInventoryItemPlacements) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDecorInventoryItemPlacements) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDecorInventoryItemPlacements) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDecorInventoryItemPlacements(val *ListWorldDecorInventoryItemPlacements) *NullableListWorldDecorInventoryItemPlacements {
+	return &NullableListWorldDecorInventoryItemPlacements{value: val, isSet: true}
+}
+
+func (v NullableListWorldDecorInventoryItemPlacements) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDecorInventoryItemPlacements) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldDecorInventoryResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldDecorInventoryResponse struct {
+	// The rows.
+	Data []ListWorldDecorInventoryItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListWorldDecorInventoryResponse instantiates a new ListWorldDecorInventoryResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldDecorInventoryResponse(data []ListWorldDecorInventoryItem) *ListWorldDecorInventoryResponse {
+	this := ListWorldDecorInventoryResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListWorldDecorInventoryResponseWithDefaults instantiates a new ListWorldDecorInventoryResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldDecorInventoryResponseWithDefaults() *ListWorldDecorInventoryResponse {
+	this := ListWorldDecorInventoryResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListWorldDecorInventoryResponse) GetData() []ListWorldDecorInventoryItem {
+	if o == nil {
+		var ret []ListWorldDecorInventoryItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryResponse) GetDataOk() ([]ListWorldDecorInventoryItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListWorldDecorInventoryResponse) SetData(v []ListWorldDecorInventoryItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListWorldDecorInventoryResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListWorldDecorInventoryResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListWorldDecorInventoryResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListWorldDecorInventoryResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorInventoryResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListWorldDecorInventoryResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListWorldDecorInventoryResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListWorldDecorInventoryResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldDecorInventoryResponse struct {
+	value *ListWorldDecorInventoryResponse
+	isSet bool
+}
+
+func (v NullableListWorldDecorInventoryResponse) Get() *ListWorldDecorInventoryResponse {
+	return v.value
+}
+
+func (v *NullableListWorldDecorInventoryResponse) Set(val *ListWorldDecorInventoryResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDecorInventoryResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDecorInventoryResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDecorInventoryResponse(val *ListWorldDecorInventoryResponse) *NullableListWorldDecorInventoryResponse {
+	return &NullableListWorldDecorInventoryResponse{value: val, isSet: true}
+}
+
+func (v NullableListWorldDecorInventoryResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDecorInventoryResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldDecorMarketItem struct for ListWorldDecorMarketItem
+type ListWorldDecorMarketItem struct {
+	ListingId string `json:"listingId"`
+	Key string `json:"key"`
+	Value string `json:"value"`
+	Pair string `json:"pair"`
+	Name string `json:"name"`
+	EditionNumber NullableFloat32 `json:"editionNumber,omitempty"`
+	MaxSupply NullableFloat32 `json:"maxSupply,omitempty"`
+	// COSM, as a decimal string (amounts cross the wire as strings).
+	Ask string `json:"ask"`
+	AskBaseUnits string `json:"askBaseUnits"`
+	PreviewImageUrl NullableString `json:"previewImageUrl,omitempty"`
+	SellerName string `json:"sellerName"`
+	Mine bool `json:"mine"`
+	// Your own listings only: which copy is up (so your inventory can say \"listed\").
+	OwnershipId NullableString `json:"ownershipId,omitempty"`
+	ListedAt string `json:"listedAt"`
+}
+
+// NewListWorldDecorMarketItem instantiates a new ListWorldDecorMarketItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldDecorMarketItem(listingId string, key string, value string, pair string, name string, ask string, askBaseUnits string, sellerName string, mine bool, listedAt string) *ListWorldDecorMarketItem {
+	this := ListWorldDecorMarketItem{}
+	this.ListingId = listingId
+	this.Key = key
+	this.Value = value
+	this.Pair = pair
+	this.Name = name
+	this.Ask = ask
+	this.AskBaseUnits = askBaseUnits
+	this.SellerName = sellerName
+	this.Mine = mine
+	this.ListedAt = listedAt
+	return &this
+}
+
+// NewListWorldDecorMarketItemWithDefaults instantiates a new ListWorldDecorMarketItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldDecorMarketItemWithDefaults() *ListWorldDecorMarketItem {
+	this := ListWorldDecorMarketItem{}
+	return &this
+}
+
+// GetListingId returns the ListingId field value
+func (o *ListWorldDecorMarketItem) GetListingId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ListingId
+}
+
+// GetListingIdOk returns a tuple with the ListingId field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMarketItem) GetListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ListingId, true
+}
+
+// SetListingId sets field value
+func (o *ListWorldDecorMarketItem) SetListingId(v string) {
+	o.ListingId = v
+}
+
+// GetKey returns the Key field value
+func (o *ListWorldDecorMarketItem) GetKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Key
+}
+
+// GetKeyOk returns a tuple with the Key field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMarketItem) GetKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Key, true
+}
+
+// SetKey sets field value
+func (o *ListWorldDecorMarketItem) SetKey(v string) {
+	o.Key = v
+}
+
+// GetValue returns the Value field value
+func (o *ListWorldDecorMarketItem) GetValue() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Value
+}
+
+// GetValueOk returns a tuple with the Value field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMarketItem) GetValueOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Value, true
+}
+
+// SetValue sets field value
+func (o *ListWorldDecorMarketItem) SetValue(v string) {
+	o.Value = v
+}
+
+// GetPair returns the Pair field value
+func (o *ListWorldDecorMarketItem) GetPair() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Pair
+}
+
+// GetPairOk returns a tuple with the Pair field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMarketItem) GetPairOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Pair, true
+}
+
+// SetPair sets field value
+func (o *ListWorldDecorMarketItem) SetPair(v string) {
+	o.Pair = v
+}
+
+// GetName returns the Name field value
+func (o *ListWorldDecorMarketItem) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMarketItem) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *ListWorldDecorMarketItem) SetName(v string) {
+	o.Name = v
+}
+
+// GetEditionNumber returns the EditionNumber field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorMarketItem) GetEditionNumber() float32 {
+	if o == nil || o.EditionNumber.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.EditionNumber.Get()
+}
+
+// GetEditionNumberOk returns a tuple with the EditionNumber field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorMarketItem) GetEditionNumberOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EditionNumber.Get(), o.EditionNumber.IsSet()
+}
+
+// HasEditionNumber returns a boolean if a field has been set.
+func (o *ListWorldDecorMarketItem) HasEditionNumber() bool {
+	if o != nil && o.EditionNumber.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEditionNumber gets a reference to the given NullableFloat32 and assigns it to the EditionNumber field.
+func (o *ListWorldDecorMarketItem) SetEditionNumber(v float32) {
+	o.EditionNumber.Set(&v)
+}
+// SetEditionNumberNil sets the value for EditionNumber to be an explicit nil
+func (o *ListWorldDecorMarketItem) SetEditionNumberNil() {
+	o.EditionNumber.Set(nil)
+}
+
+// UnsetEditionNumber ensures that no value is present for EditionNumber, not even an explicit nil
+func (o *ListWorldDecorMarketItem) UnsetEditionNumber() {
+	o.EditionNumber.Unset()
+}
+
+// GetMaxSupply returns the MaxSupply field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorMarketItem) GetMaxSupply() float32 {
+	if o == nil || o.MaxSupply.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MaxSupply.Get()
+}
+
+// GetMaxSupplyOk returns a tuple with the MaxSupply field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorMarketItem) GetMaxSupplyOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MaxSupply.Get(), o.MaxSupply.IsSet()
+}
+
+// HasMaxSupply returns a boolean if a field has been set.
+func (o *ListWorldDecorMarketItem) HasMaxSupply() bool {
+	if o != nil && o.MaxSupply.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxSupply gets a reference to the given NullableFloat32 and assigns it to the MaxSupply field.
+func (o *ListWorldDecorMarketItem) SetMaxSupply(v float32) {
+	o.MaxSupply.Set(&v)
+}
+// SetMaxSupplyNil sets the value for MaxSupply to be an explicit nil
+func (o *ListWorldDecorMarketItem) SetMaxSupplyNil() {
+	o.MaxSupply.Set(nil)
+}
+
+// UnsetMaxSupply ensures that no value is present for MaxSupply, not even an explicit nil
+func (o *ListWorldDecorMarketItem) UnsetMaxSupply() {
+	o.MaxSupply.Unset()
+}
+
+// GetAsk returns the Ask field value
+func (o *ListWorldDecorMarketItem) GetAsk() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Ask
+}
+
+// GetAskOk returns a tuple with the Ask field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMarketItem) GetAskOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Ask, true
+}
+
+// SetAsk sets field value
+func (o *ListWorldDecorMarketItem) SetAsk(v string) {
+	o.Ask = v
+}
+
+// GetAskBaseUnits returns the AskBaseUnits field value
+func (o *ListWorldDecorMarketItem) GetAskBaseUnits() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AskBaseUnits
+}
+
+// GetAskBaseUnitsOk returns a tuple with the AskBaseUnits field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMarketItem) GetAskBaseUnitsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AskBaseUnits, true
+}
+
+// SetAskBaseUnits sets field value
+func (o *ListWorldDecorMarketItem) SetAskBaseUnits(v string) {
+	o.AskBaseUnits = v
+}
+
+// GetPreviewImageUrl returns the PreviewImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorMarketItem) GetPreviewImageUrl() string {
+	if o == nil || o.PreviewImageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PreviewImageUrl.Get()
+}
+
+// GetPreviewImageUrlOk returns a tuple with the PreviewImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorMarketItem) GetPreviewImageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PreviewImageUrl.Get(), o.PreviewImageUrl.IsSet()
+}
+
+// HasPreviewImageUrl returns a boolean if a field has been set.
+func (o *ListWorldDecorMarketItem) HasPreviewImageUrl() bool {
+	if o != nil && o.PreviewImageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPreviewImageUrl gets a reference to the given NullableString and assigns it to the PreviewImageUrl field.
+func (o *ListWorldDecorMarketItem) SetPreviewImageUrl(v string) {
+	o.PreviewImageUrl.Set(&v)
+}
+// SetPreviewImageUrlNil sets the value for PreviewImageUrl to be an explicit nil
+func (o *ListWorldDecorMarketItem) SetPreviewImageUrlNil() {
+	o.PreviewImageUrl.Set(nil)
+}
+
+// UnsetPreviewImageUrl ensures that no value is present for PreviewImageUrl, not even an explicit nil
+func (o *ListWorldDecorMarketItem) UnsetPreviewImageUrl() {
+	o.PreviewImageUrl.Unset()
+}
+
+// GetSellerName returns the SellerName field value
+func (o *ListWorldDecorMarketItem) GetSellerName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SellerName
+}
+
+// GetSellerNameOk returns a tuple with the SellerName field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMarketItem) GetSellerNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SellerName, true
+}
+
+// SetSellerName sets field value
+func (o *ListWorldDecorMarketItem) SetSellerName(v string) {
+	o.SellerName = v
+}
+
+// GetMine returns the Mine field value
+func (o *ListWorldDecorMarketItem) GetMine() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Mine
+}
+
+// GetMineOk returns a tuple with the Mine field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMarketItem) GetMineOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mine, true
+}
+
+// SetMine sets field value
+func (o *ListWorldDecorMarketItem) SetMine(v bool) {
+	o.Mine = v
+}
+
+// GetOwnershipId returns the OwnershipId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorMarketItem) GetOwnershipId() string {
+	if o == nil || o.OwnershipId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OwnershipId.Get()
+}
+
+// GetOwnershipIdOk returns a tuple with the OwnershipId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorMarketItem) GetOwnershipIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OwnershipId.Get(), o.OwnershipId.IsSet()
+}
+
+// HasOwnershipId returns a boolean if a field has been set.
+func (o *ListWorldDecorMarketItem) HasOwnershipId() bool {
+	if o != nil && o.OwnershipId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOwnershipId gets a reference to the given NullableString and assigns it to the OwnershipId field.
+func (o *ListWorldDecorMarketItem) SetOwnershipId(v string) {
+	o.OwnershipId.Set(&v)
+}
+// SetOwnershipIdNil sets the value for OwnershipId to be an explicit nil
+func (o *ListWorldDecorMarketItem) SetOwnershipIdNil() {
+	o.OwnershipId.Set(nil)
+}
+
+// UnsetOwnershipId ensures that no value is present for OwnershipId, not even an explicit nil
+func (o *ListWorldDecorMarketItem) UnsetOwnershipId() {
+	o.OwnershipId.Unset()
+}
+
+// GetListedAt returns the ListedAt field value
+func (o *ListWorldDecorMarketItem) GetListedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ListedAt
+}
+
+// GetListedAtOk returns a tuple with the ListedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMarketItem) GetListedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ListedAt, true
+}
+
+// SetListedAt sets field value
+func (o *ListWorldDecorMarketItem) SetListedAt(v string) {
+	o.ListedAt = v
+}
+
+func (o ListWorldDecorMarketItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["listingId"] = o.ListingId
+	}
+	if true {
+		toSerialize["key"] = o.Key
+	}
+	if true {
+		toSerialize["value"] = o.Value
+	}
+	if true {
+		toSerialize["pair"] = o.Pair
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if o.EditionNumber.IsSet() {
+		toSerialize["editionNumber"] = o.EditionNumber.Get()
+	}
+	if o.MaxSupply.IsSet() {
+		toSerialize["maxSupply"] = o.MaxSupply.Get()
+	}
+	if true {
+		toSerialize["ask"] = o.Ask
+	}
+	if true {
+		toSerialize["askBaseUnits"] = o.AskBaseUnits
+	}
+	if o.PreviewImageUrl.IsSet() {
+		toSerialize["previewImageUrl"] = o.PreviewImageUrl.Get()
+	}
+	if true {
+		toSerialize["sellerName"] = o.SellerName
+	}
+	if true {
+		toSerialize["mine"] = o.Mine
+	}
+	if o.OwnershipId.IsSet() {
+		toSerialize["ownershipId"] = o.OwnershipId.Get()
+	}
+	if true {
+		toSerialize["listedAt"] = o.ListedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldDecorMarketItem struct {
+	value *ListWorldDecorMarketItem
+	isSet bool
+}
+
+func (v NullableListWorldDecorMarketItem) Get() *ListWorldDecorMarketItem {
+	return v.value
+}
+
+func (v *NullableListWorldDecorMarketItem) Set(val *ListWorldDecorMarketItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDecorMarketItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDecorMarketItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDecorMarketItem(val *ListWorldDecorMarketItem) *NullableListWorldDecorMarketItem {
+	return &NullableListWorldDecorMarketItem{value: val, isSet: true}
+}
+
+func (v NullableListWorldDecorMarketItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDecorMarketItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldDecorMarketResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldDecorMarketResponse struct {
+	// The rows.
+	Data []ListWorldDecorMarketItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListWorldDecorMarketResponse instantiates a new ListWorldDecorMarketResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldDecorMarketResponse(data []ListWorldDecorMarketItem) *ListWorldDecorMarketResponse {
+	this := ListWorldDecorMarketResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListWorldDecorMarketResponseWithDefaults instantiates a new ListWorldDecorMarketResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldDecorMarketResponseWithDefaults() *ListWorldDecorMarketResponse {
+	this := ListWorldDecorMarketResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListWorldDecorMarketResponse) GetData() []ListWorldDecorMarketItem {
+	if o == nil {
+		var ret []ListWorldDecorMarketItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMarketResponse) GetDataOk() ([]ListWorldDecorMarketItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListWorldDecorMarketResponse) SetData(v []ListWorldDecorMarketItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListWorldDecorMarketResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMarketResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListWorldDecorMarketResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListWorldDecorMarketResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListWorldDecorMarketResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMarketResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListWorldDecorMarketResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListWorldDecorMarketResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListWorldDecorMarketResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldDecorMarketResponse struct {
+	value *ListWorldDecorMarketResponse
+	isSet bool
+}
+
+func (v NullableListWorldDecorMarketResponse) Get() *ListWorldDecorMarketResponse {
+	return v.value
+}
+
+func (v *NullableListWorldDecorMarketResponse) Set(val *ListWorldDecorMarketResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDecorMarketResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDecorMarketResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDecorMarketResponse(val *ListWorldDecorMarketResponse) *NullableListWorldDecorMarketResponse {
+	return &NullableListWorldDecorMarketResponse{value: val, isSet: true}
+}
+
+func (v NullableListWorldDecorMarketResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDecorMarketResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldDecorMineItem struct for ListWorldDecorMineItem
+type ListWorldDecorMineItem struct {
+	OwnershipId string `json:"ownershipId"`
+	CosmeticId string `json:"cosmeticId"`
+	Sku string `json:"sku"`
+	Name string `json:"name"`
+	Surface string `json:"surface"`
+	Slot string `json:"slot"`
+	Tier string `json:"tier"`
+	AcquiredVia string `json:"acquiredVia"`
+	Bound bool `json:"bound"`
+	EditionNumber NullableFloat32 `json:"editionNumber,omitempty"`
+	MaxSupply NullableFloat32 `json:"maxSupply,omitempty"`
+	AcquiredAt string `json:"acquiredAt"`
+	PreviewImageUrl NullableString `json:"previewImageUrl,omitempty"`
+	Tint NullableString `json:"tint,omitempty"`
+	UnlocksKey NullableString `json:"unlocksKey,omitempty"`
+	UnlocksValue NullableString `json:"unlocksValue,omitempty"`
+	MintState string `json:"mintState"`
+	MintAddress NullableString `json:"mintAddress,omitempty"`
+	// Can be minted now: held, unbound, and the mint service is on.
+	Mintable bool `json:"mintable"`
+}
+
+// NewListWorldDecorMineItem instantiates a new ListWorldDecorMineItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldDecorMineItem(ownershipId string, cosmeticId string, sku string, name string, surface string, slot string, tier string, acquiredVia string, bound bool, acquiredAt string, mintState string, mintable bool) *ListWorldDecorMineItem {
+	this := ListWorldDecorMineItem{}
+	this.OwnershipId = ownershipId
+	this.CosmeticId = cosmeticId
+	this.Sku = sku
+	this.Name = name
+	this.Surface = surface
+	this.Slot = slot
+	this.Tier = tier
+	this.AcquiredVia = acquiredVia
+	this.Bound = bound
+	this.AcquiredAt = acquiredAt
+	this.MintState = mintState
+	this.Mintable = mintable
+	return &this
+}
+
+// NewListWorldDecorMineItemWithDefaults instantiates a new ListWorldDecorMineItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldDecorMineItemWithDefaults() *ListWorldDecorMineItem {
+	this := ListWorldDecorMineItem{}
+	return &this
+}
+
+// GetOwnershipId returns the OwnershipId field value
+func (o *ListWorldDecorMineItem) GetOwnershipId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.OwnershipId
+}
+
+// GetOwnershipIdOk returns a tuple with the OwnershipId field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMineItem) GetOwnershipIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OwnershipId, true
+}
+
+// SetOwnershipId sets field value
+func (o *ListWorldDecorMineItem) SetOwnershipId(v string) {
+	o.OwnershipId = v
+}
+
+// GetCosmeticId returns the CosmeticId field value
+func (o *ListWorldDecorMineItem) GetCosmeticId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CosmeticId
+}
+
+// GetCosmeticIdOk returns a tuple with the CosmeticId field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMineItem) GetCosmeticIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CosmeticId, true
+}
+
+// SetCosmeticId sets field value
+func (o *ListWorldDecorMineItem) SetCosmeticId(v string) {
+	o.CosmeticId = v
+}
+
+// GetSku returns the Sku field value
+func (o *ListWorldDecorMineItem) GetSku() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Sku
+}
+
+// GetSkuOk returns a tuple with the Sku field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMineItem) GetSkuOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Sku, true
+}
+
+// SetSku sets field value
+func (o *ListWorldDecorMineItem) SetSku(v string) {
+	o.Sku = v
+}
+
+// GetName returns the Name field value
+func (o *ListWorldDecorMineItem) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMineItem) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *ListWorldDecorMineItem) SetName(v string) {
+	o.Name = v
+}
+
+// GetSurface returns the Surface field value
+func (o *ListWorldDecorMineItem) GetSurface() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Surface
+}
+
+// GetSurfaceOk returns a tuple with the Surface field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMineItem) GetSurfaceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Surface, true
+}
+
+// SetSurface sets field value
+func (o *ListWorldDecorMineItem) SetSurface(v string) {
+	o.Surface = v
+}
+
+// GetSlot returns the Slot field value
+func (o *ListWorldDecorMineItem) GetSlot() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Slot
+}
+
+// GetSlotOk returns a tuple with the Slot field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMineItem) GetSlotOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Slot, true
+}
+
+// SetSlot sets field value
+func (o *ListWorldDecorMineItem) SetSlot(v string) {
+	o.Slot = v
+}
+
+// GetTier returns the Tier field value
+func (o *ListWorldDecorMineItem) GetTier() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Tier
+}
+
+// GetTierOk returns a tuple with the Tier field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMineItem) GetTierOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Tier, true
+}
+
+// SetTier sets field value
+func (o *ListWorldDecorMineItem) SetTier(v string) {
+	o.Tier = v
+}
+
+// GetAcquiredVia returns the AcquiredVia field value
+func (o *ListWorldDecorMineItem) GetAcquiredVia() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AcquiredVia
+}
+
+// GetAcquiredViaOk returns a tuple with the AcquiredVia field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMineItem) GetAcquiredViaOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AcquiredVia, true
+}
+
+// SetAcquiredVia sets field value
+func (o *ListWorldDecorMineItem) SetAcquiredVia(v string) {
+	o.AcquiredVia = v
+}
+
+// GetBound returns the Bound field value
+func (o *ListWorldDecorMineItem) GetBound() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Bound
+}
+
+// GetBoundOk returns a tuple with the Bound field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMineItem) GetBoundOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Bound, true
+}
+
+// SetBound sets field value
+func (o *ListWorldDecorMineItem) SetBound(v bool) {
+	o.Bound = v
+}
+
+// GetEditionNumber returns the EditionNumber field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorMineItem) GetEditionNumber() float32 {
+	if o == nil || o.EditionNumber.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.EditionNumber.Get()
+}
+
+// GetEditionNumberOk returns a tuple with the EditionNumber field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorMineItem) GetEditionNumberOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EditionNumber.Get(), o.EditionNumber.IsSet()
+}
+
+// HasEditionNumber returns a boolean if a field has been set.
+func (o *ListWorldDecorMineItem) HasEditionNumber() bool {
+	if o != nil && o.EditionNumber.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEditionNumber gets a reference to the given NullableFloat32 and assigns it to the EditionNumber field.
+func (o *ListWorldDecorMineItem) SetEditionNumber(v float32) {
+	o.EditionNumber.Set(&v)
+}
+// SetEditionNumberNil sets the value for EditionNumber to be an explicit nil
+func (o *ListWorldDecorMineItem) SetEditionNumberNil() {
+	o.EditionNumber.Set(nil)
+}
+
+// UnsetEditionNumber ensures that no value is present for EditionNumber, not even an explicit nil
+func (o *ListWorldDecorMineItem) UnsetEditionNumber() {
+	o.EditionNumber.Unset()
+}
+
+// GetMaxSupply returns the MaxSupply field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorMineItem) GetMaxSupply() float32 {
+	if o == nil || o.MaxSupply.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MaxSupply.Get()
+}
+
+// GetMaxSupplyOk returns a tuple with the MaxSupply field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorMineItem) GetMaxSupplyOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MaxSupply.Get(), o.MaxSupply.IsSet()
+}
+
+// HasMaxSupply returns a boolean if a field has been set.
+func (o *ListWorldDecorMineItem) HasMaxSupply() bool {
+	if o != nil && o.MaxSupply.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxSupply gets a reference to the given NullableFloat32 and assigns it to the MaxSupply field.
+func (o *ListWorldDecorMineItem) SetMaxSupply(v float32) {
+	o.MaxSupply.Set(&v)
+}
+// SetMaxSupplyNil sets the value for MaxSupply to be an explicit nil
+func (o *ListWorldDecorMineItem) SetMaxSupplyNil() {
+	o.MaxSupply.Set(nil)
+}
+
+// UnsetMaxSupply ensures that no value is present for MaxSupply, not even an explicit nil
+func (o *ListWorldDecorMineItem) UnsetMaxSupply() {
+	o.MaxSupply.Unset()
+}
+
+// GetAcquiredAt returns the AcquiredAt field value
+func (o *ListWorldDecorMineItem) GetAcquiredAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AcquiredAt
+}
+
+// GetAcquiredAtOk returns a tuple with the AcquiredAt field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMineItem) GetAcquiredAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AcquiredAt, true
+}
+
+// SetAcquiredAt sets field value
+func (o *ListWorldDecorMineItem) SetAcquiredAt(v string) {
+	o.AcquiredAt = v
+}
+
+// GetPreviewImageUrl returns the PreviewImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorMineItem) GetPreviewImageUrl() string {
+	if o == nil || o.PreviewImageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PreviewImageUrl.Get()
+}
+
+// GetPreviewImageUrlOk returns a tuple with the PreviewImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorMineItem) GetPreviewImageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PreviewImageUrl.Get(), o.PreviewImageUrl.IsSet()
+}
+
+// HasPreviewImageUrl returns a boolean if a field has been set.
+func (o *ListWorldDecorMineItem) HasPreviewImageUrl() bool {
+	if o != nil && o.PreviewImageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPreviewImageUrl gets a reference to the given NullableString and assigns it to the PreviewImageUrl field.
+func (o *ListWorldDecorMineItem) SetPreviewImageUrl(v string) {
+	o.PreviewImageUrl.Set(&v)
+}
+// SetPreviewImageUrlNil sets the value for PreviewImageUrl to be an explicit nil
+func (o *ListWorldDecorMineItem) SetPreviewImageUrlNil() {
+	o.PreviewImageUrl.Set(nil)
+}
+
+// UnsetPreviewImageUrl ensures that no value is present for PreviewImageUrl, not even an explicit nil
+func (o *ListWorldDecorMineItem) UnsetPreviewImageUrl() {
+	o.PreviewImageUrl.Unset()
+}
+
+// GetTint returns the Tint field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorMineItem) GetTint() string {
+	if o == nil || o.Tint.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Tint.Get()
+}
+
+// GetTintOk returns a tuple with the Tint field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorMineItem) GetTintOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Tint.Get(), o.Tint.IsSet()
+}
+
+// HasTint returns a boolean if a field has been set.
+func (o *ListWorldDecorMineItem) HasTint() bool {
+	if o != nil && o.Tint.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTint gets a reference to the given NullableString and assigns it to the Tint field.
+func (o *ListWorldDecorMineItem) SetTint(v string) {
+	o.Tint.Set(&v)
+}
+// SetTintNil sets the value for Tint to be an explicit nil
+func (o *ListWorldDecorMineItem) SetTintNil() {
+	o.Tint.Set(nil)
+}
+
+// UnsetTint ensures that no value is present for Tint, not even an explicit nil
+func (o *ListWorldDecorMineItem) UnsetTint() {
+	o.Tint.Unset()
+}
+
+// GetUnlocksKey returns the UnlocksKey field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorMineItem) GetUnlocksKey() string {
+	if o == nil || o.UnlocksKey.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.UnlocksKey.Get()
+}
+
+// GetUnlocksKeyOk returns a tuple with the UnlocksKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorMineItem) GetUnlocksKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UnlocksKey.Get(), o.UnlocksKey.IsSet()
+}
+
+// HasUnlocksKey returns a boolean if a field has been set.
+func (o *ListWorldDecorMineItem) HasUnlocksKey() bool {
+	if o != nil && o.UnlocksKey.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUnlocksKey gets a reference to the given NullableString and assigns it to the UnlocksKey field.
+func (o *ListWorldDecorMineItem) SetUnlocksKey(v string) {
+	o.UnlocksKey.Set(&v)
+}
+// SetUnlocksKeyNil sets the value for UnlocksKey to be an explicit nil
+func (o *ListWorldDecorMineItem) SetUnlocksKeyNil() {
+	o.UnlocksKey.Set(nil)
+}
+
+// UnsetUnlocksKey ensures that no value is present for UnlocksKey, not even an explicit nil
+func (o *ListWorldDecorMineItem) UnsetUnlocksKey() {
+	o.UnlocksKey.Unset()
+}
+
+// GetUnlocksValue returns the UnlocksValue field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorMineItem) GetUnlocksValue() string {
+	if o == nil || o.UnlocksValue.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.UnlocksValue.Get()
+}
+
+// GetUnlocksValueOk returns a tuple with the UnlocksValue field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorMineItem) GetUnlocksValueOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UnlocksValue.Get(), o.UnlocksValue.IsSet()
+}
+
+// HasUnlocksValue returns a boolean if a field has been set.
+func (o *ListWorldDecorMineItem) HasUnlocksValue() bool {
+	if o != nil && o.UnlocksValue.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUnlocksValue gets a reference to the given NullableString and assigns it to the UnlocksValue field.
+func (o *ListWorldDecorMineItem) SetUnlocksValue(v string) {
+	o.UnlocksValue.Set(&v)
+}
+// SetUnlocksValueNil sets the value for UnlocksValue to be an explicit nil
+func (o *ListWorldDecorMineItem) SetUnlocksValueNil() {
+	o.UnlocksValue.Set(nil)
+}
+
+// UnsetUnlocksValue ensures that no value is present for UnlocksValue, not even an explicit nil
+func (o *ListWorldDecorMineItem) UnsetUnlocksValue() {
+	o.UnlocksValue.Unset()
+}
+
+// GetMintState returns the MintState field value
+func (o *ListWorldDecorMineItem) GetMintState() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MintState
+}
+
+// GetMintStateOk returns a tuple with the MintState field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMineItem) GetMintStateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MintState, true
+}
+
+// SetMintState sets field value
+func (o *ListWorldDecorMineItem) SetMintState(v string) {
+	o.MintState = v
+}
+
+// GetMintAddress returns the MintAddress field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorMineItem) GetMintAddress() string {
+	if o == nil || o.MintAddress.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.MintAddress.Get()
+}
+
+// GetMintAddressOk returns a tuple with the MintAddress field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorMineItem) GetMintAddressOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MintAddress.Get(), o.MintAddress.IsSet()
+}
+
+// HasMintAddress returns a boolean if a field has been set.
+func (o *ListWorldDecorMineItem) HasMintAddress() bool {
+	if o != nil && o.MintAddress.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMintAddress gets a reference to the given NullableString and assigns it to the MintAddress field.
+func (o *ListWorldDecorMineItem) SetMintAddress(v string) {
+	o.MintAddress.Set(&v)
+}
+// SetMintAddressNil sets the value for MintAddress to be an explicit nil
+func (o *ListWorldDecorMineItem) SetMintAddressNil() {
+	o.MintAddress.Set(nil)
+}
+
+// UnsetMintAddress ensures that no value is present for MintAddress, not even an explicit nil
+func (o *ListWorldDecorMineItem) UnsetMintAddress() {
+	o.MintAddress.Unset()
+}
+
+// GetMintable returns the Mintable field value
+func (o *ListWorldDecorMineItem) GetMintable() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Mintable
+}
+
+// GetMintableOk returns a tuple with the Mintable field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMineItem) GetMintableOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mintable, true
+}
+
+// SetMintable sets field value
+func (o *ListWorldDecorMineItem) SetMintable(v bool) {
+	o.Mintable = v
+}
+
+func (o ListWorldDecorMineItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["ownershipId"] = o.OwnershipId
+	}
+	if true {
+		toSerialize["cosmeticId"] = o.CosmeticId
+	}
+	if true {
+		toSerialize["sku"] = o.Sku
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["surface"] = o.Surface
+	}
+	if true {
+		toSerialize["slot"] = o.Slot
+	}
+	if true {
+		toSerialize["tier"] = o.Tier
+	}
+	if true {
+		toSerialize["acquiredVia"] = o.AcquiredVia
+	}
+	if true {
+		toSerialize["bound"] = o.Bound
+	}
+	if o.EditionNumber.IsSet() {
+		toSerialize["editionNumber"] = o.EditionNumber.Get()
+	}
+	if o.MaxSupply.IsSet() {
+		toSerialize["maxSupply"] = o.MaxSupply.Get()
+	}
+	if true {
+		toSerialize["acquiredAt"] = o.AcquiredAt
+	}
+	if o.PreviewImageUrl.IsSet() {
+		toSerialize["previewImageUrl"] = o.PreviewImageUrl.Get()
+	}
+	if o.Tint.IsSet() {
+		toSerialize["tint"] = o.Tint.Get()
+	}
+	if o.UnlocksKey.IsSet() {
+		toSerialize["unlocksKey"] = o.UnlocksKey.Get()
+	}
+	if o.UnlocksValue.IsSet() {
+		toSerialize["unlocksValue"] = o.UnlocksValue.Get()
+	}
+	if true {
+		toSerialize["mintState"] = o.MintState
+	}
+	if o.MintAddress.IsSet() {
+		toSerialize["mintAddress"] = o.MintAddress.Get()
+	}
+	if true {
+		toSerialize["mintable"] = o.Mintable
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldDecorMineItem struct {
+	value *ListWorldDecorMineItem
+	isSet bool
+}
+
+func (v NullableListWorldDecorMineItem) Get() *ListWorldDecorMineItem {
+	return v.value
+}
+
+func (v *NullableListWorldDecorMineItem) Set(val *ListWorldDecorMineItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDecorMineItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDecorMineItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDecorMineItem(val *ListWorldDecorMineItem) *NullableListWorldDecorMineItem {
+	return &NullableListWorldDecorMineItem{value: val, isSet: true}
+}
+
+func (v NullableListWorldDecorMineItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDecorMineItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldDecorMineResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldDecorMineResponse struct {
+	// The rows.
+	Data []ListWorldDecorMineItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListWorldDecorMineResponse instantiates a new ListWorldDecorMineResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldDecorMineResponse(data []ListWorldDecorMineItem) *ListWorldDecorMineResponse {
+	this := ListWorldDecorMineResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListWorldDecorMineResponseWithDefaults instantiates a new ListWorldDecorMineResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldDecorMineResponseWithDefaults() *ListWorldDecorMineResponse {
+	this := ListWorldDecorMineResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListWorldDecorMineResponse) GetData() []ListWorldDecorMineItem {
+	if o == nil {
+		var ret []ListWorldDecorMineItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMineResponse) GetDataOk() ([]ListWorldDecorMineItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListWorldDecorMineResponse) SetData(v []ListWorldDecorMineItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListWorldDecorMineResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMineResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListWorldDecorMineResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListWorldDecorMineResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListWorldDecorMineResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorMineResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListWorldDecorMineResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListWorldDecorMineResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListWorldDecorMineResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldDecorMineResponse struct {
+	value *ListWorldDecorMineResponse
+	isSet bool
+}
+
+func (v NullableListWorldDecorMineResponse) Get() *ListWorldDecorMineResponse {
+	return v.value
+}
+
+func (v *NullableListWorldDecorMineResponse) Set(val *ListWorldDecorMineResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDecorMineResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDecorMineResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDecorMineResponse(val *ListWorldDecorMineResponse) *NullableListWorldDecorMineResponse {
+	return &NullableListWorldDecorMineResponse{value: val, isSet: true}
+}
+
+func (v NullableListWorldDecorMineResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDecorMineResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldDecorStreetsItem struct for ListWorldDecorStreetsItem
+type ListWorldDecorStreetsItem struct {
+	Street string `json:"street"`
+	Name string `json:"name"`
+	// Crossly's street (Main Street, a neighbourhood): only ops may change it.
+	Platform bool `json:"platform"`
+	// Whether the caller may change it.
+	CanEdit bool `json:"canEdit"`
+	Decor ListWorldDecorStreetsItemDecor `json:"decor"`
+	// The store the street belongs to (s5-65; null: a platform street, or not stamped yet = the default store).
+	StoreId NullableString `json:"storeId,omitempty"`
+	Store NullableIdName2 `json:"store,omitempty"`
+}
+
+// NewListWorldDecorStreetsItem instantiates a new ListWorldDecorStreetsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldDecorStreetsItem(street string, name string, platform bool, canEdit bool, decor ListWorldDecorStreetsItemDecor) *ListWorldDecorStreetsItem {
+	this := ListWorldDecorStreetsItem{}
+	this.Street = street
+	this.Name = name
+	this.Platform = platform
+	this.CanEdit = canEdit
+	this.Decor = decor
+	return &this
+}
+
+// NewListWorldDecorStreetsItemWithDefaults instantiates a new ListWorldDecorStreetsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldDecorStreetsItemWithDefaults() *ListWorldDecorStreetsItem {
+	this := ListWorldDecorStreetsItem{}
+	return &this
+}
+
+// GetStreet returns the Street field value
+func (o *ListWorldDecorStreetsItem) GetStreet() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Street
+}
+
+// GetStreetOk returns a tuple with the Street field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorStreetsItem) GetStreetOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Street, true
+}
+
+// SetStreet sets field value
+func (o *ListWorldDecorStreetsItem) SetStreet(v string) {
+	o.Street = v
+}
+
+// GetName returns the Name field value
+func (o *ListWorldDecorStreetsItem) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorStreetsItem) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *ListWorldDecorStreetsItem) SetName(v string) {
+	o.Name = v
+}
+
+// GetPlatform returns the Platform field value
+func (o *ListWorldDecorStreetsItem) GetPlatform() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorStreetsItem) GetPlatformOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *ListWorldDecorStreetsItem) SetPlatform(v bool) {
+	o.Platform = v
+}
+
+// GetCanEdit returns the CanEdit field value
+func (o *ListWorldDecorStreetsItem) GetCanEdit() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.CanEdit
+}
+
+// GetCanEditOk returns a tuple with the CanEdit field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorStreetsItem) GetCanEditOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CanEdit, true
+}
+
+// SetCanEdit sets field value
+func (o *ListWorldDecorStreetsItem) SetCanEdit(v bool) {
+	o.CanEdit = v
+}
+
+// GetDecor returns the Decor field value
+func (o *ListWorldDecorStreetsItem) GetDecor() ListWorldDecorStreetsItemDecor {
+	if o == nil {
+		var ret ListWorldDecorStreetsItemDecor
+		return ret
+	}
+
+	return o.Decor
+}
+
+// GetDecorOk returns a tuple with the Decor field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorStreetsItem) GetDecorOk() (*ListWorldDecorStreetsItemDecor, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Decor, true
+}
+
+// SetDecor sets field value
+func (o *ListWorldDecorStreetsItem) SetDecor(v ListWorldDecorStreetsItemDecor) {
+	o.Decor = v
+}
+
+// GetStoreId returns the StoreId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorStreetsItem) GetStoreId() string {
+	if o == nil || o.StoreId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StoreId.Get()
+}
+
+// GetStoreIdOk returns a tuple with the StoreId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorStreetsItem) GetStoreIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StoreId.Get(), o.StoreId.IsSet()
+}
+
+// HasStoreId returns a boolean if a field has been set.
+func (o *ListWorldDecorStreetsItem) HasStoreId() bool {
+	if o != nil && o.StoreId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStoreId gets a reference to the given NullableString and assigns it to the StoreId field.
+func (o *ListWorldDecorStreetsItem) SetStoreId(v string) {
+	o.StoreId.Set(&v)
+}
+// SetStoreIdNil sets the value for StoreId to be an explicit nil
+func (o *ListWorldDecorStreetsItem) SetStoreIdNil() {
+	o.StoreId.Set(nil)
+}
+
+// UnsetStoreId ensures that no value is present for StoreId, not even an explicit nil
+func (o *ListWorldDecorStreetsItem) UnsetStoreId() {
+	o.StoreId.Unset()
+}
+
+// GetStore returns the Store field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorStreetsItem) GetStore() IdName2 {
+	if o == nil || o.Store.Get() == nil {
+		var ret IdName2
+		return ret
+	}
+	return *o.Store.Get()
+}
+
+// GetStoreOk returns a tuple with the Store field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorStreetsItem) GetStoreOk() (*IdName2, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Store.Get(), o.Store.IsSet()
+}
+
+// HasStore returns a boolean if a field has been set.
+func (o *ListWorldDecorStreetsItem) HasStore() bool {
+	if o != nil && o.Store.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStore gets a reference to the given NullableIdName2 and assigns it to the Store field.
+func (o *ListWorldDecorStreetsItem) SetStore(v IdName2) {
+	o.Store.Set(&v)
+}
+// SetStoreNil sets the value for Store to be an explicit nil
+func (o *ListWorldDecorStreetsItem) SetStoreNil() {
+	o.Store.Set(nil)
+}
+
+// UnsetStore ensures that no value is present for Store, not even an explicit nil
+func (o *ListWorldDecorStreetsItem) UnsetStore() {
+	o.Store.Unset()
+}
+
+func (o ListWorldDecorStreetsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["street"] = o.Street
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if true {
+		toSerialize["canEdit"] = o.CanEdit
+	}
+	if true {
+		toSerialize["decor"] = o.Decor
+	}
+	if o.StoreId.IsSet() {
+		toSerialize["storeId"] = o.StoreId.Get()
+	}
+	if o.Store.IsSet() {
+		toSerialize["store"] = o.Store.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldDecorStreetsItem struct {
+	value *ListWorldDecorStreetsItem
+	isSet bool
+}
+
+func (v NullableListWorldDecorStreetsItem) Get() *ListWorldDecorStreetsItem {
+	return v.value
+}
+
+func (v *NullableListWorldDecorStreetsItem) Set(val *ListWorldDecorStreetsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDecorStreetsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDecorStreetsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDecorStreetsItem(val *ListWorldDecorStreetsItem) *NullableListWorldDecorStreetsItem {
+	return &NullableListWorldDecorStreetsItem{value: val, isSet: true}
+}
+
+func (v NullableListWorldDecorStreetsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDecorStreetsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldDecorStreetsItemDecor struct for ListWorldDecorStreetsItemDecor
+type ListWorldDecorStreetsItemDecor struct {
+	Lamp NullableString `json:"lamp,omitempty"`
+	Banner NullableString `json:"banner,omitempty"`
+	BannerColour NullableString `json:"bannerColour,omitempty"`
+	Paving NullableString `json:"paving,omitempty"`
+	Arch NullableString `json:"arch,omitempty"`
+}
+
+// NewListWorldDecorStreetsItemDecor instantiates a new ListWorldDecorStreetsItemDecor object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldDecorStreetsItemDecor() *ListWorldDecorStreetsItemDecor {
+	this := ListWorldDecorStreetsItemDecor{}
+	return &this
+}
+
+// NewListWorldDecorStreetsItemDecorWithDefaults instantiates a new ListWorldDecorStreetsItemDecor object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldDecorStreetsItemDecorWithDefaults() *ListWorldDecorStreetsItemDecor {
+	this := ListWorldDecorStreetsItemDecor{}
+	return &this
+}
+
+// GetLamp returns the Lamp field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorStreetsItemDecor) GetLamp() string {
+	if o == nil || o.Lamp.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Lamp.Get()
+}
+
+// GetLampOk returns a tuple with the Lamp field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorStreetsItemDecor) GetLampOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Lamp.Get(), o.Lamp.IsSet()
+}
+
+// HasLamp returns a boolean if a field has been set.
+func (o *ListWorldDecorStreetsItemDecor) HasLamp() bool {
+	if o != nil && o.Lamp.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLamp gets a reference to the given NullableString and assigns it to the Lamp field.
+func (o *ListWorldDecorStreetsItemDecor) SetLamp(v string) {
+	o.Lamp.Set(&v)
+}
+// SetLampNil sets the value for Lamp to be an explicit nil
+func (o *ListWorldDecorStreetsItemDecor) SetLampNil() {
+	o.Lamp.Set(nil)
+}
+
+// UnsetLamp ensures that no value is present for Lamp, not even an explicit nil
+func (o *ListWorldDecorStreetsItemDecor) UnsetLamp() {
+	o.Lamp.Unset()
+}
+
+// GetBanner returns the Banner field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorStreetsItemDecor) GetBanner() string {
+	if o == nil || o.Banner.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Banner.Get()
+}
+
+// GetBannerOk returns a tuple with the Banner field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorStreetsItemDecor) GetBannerOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Banner.Get(), o.Banner.IsSet()
+}
+
+// HasBanner returns a boolean if a field has been set.
+func (o *ListWorldDecorStreetsItemDecor) HasBanner() bool {
+	if o != nil && o.Banner.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBanner gets a reference to the given NullableString and assigns it to the Banner field.
+func (o *ListWorldDecorStreetsItemDecor) SetBanner(v string) {
+	o.Banner.Set(&v)
+}
+// SetBannerNil sets the value for Banner to be an explicit nil
+func (o *ListWorldDecorStreetsItemDecor) SetBannerNil() {
+	o.Banner.Set(nil)
+}
+
+// UnsetBanner ensures that no value is present for Banner, not even an explicit nil
+func (o *ListWorldDecorStreetsItemDecor) UnsetBanner() {
+	o.Banner.Unset()
+}
+
+// GetBannerColour returns the BannerColour field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorStreetsItemDecor) GetBannerColour() string {
+	if o == nil || o.BannerColour.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BannerColour.Get()
+}
+
+// GetBannerColourOk returns a tuple with the BannerColour field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorStreetsItemDecor) GetBannerColourOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BannerColour.Get(), o.BannerColour.IsSet()
+}
+
+// HasBannerColour returns a boolean if a field has been set.
+func (o *ListWorldDecorStreetsItemDecor) HasBannerColour() bool {
+	if o != nil && o.BannerColour.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBannerColour gets a reference to the given NullableString and assigns it to the BannerColour field.
+func (o *ListWorldDecorStreetsItemDecor) SetBannerColour(v string) {
+	o.BannerColour.Set(&v)
+}
+// SetBannerColourNil sets the value for BannerColour to be an explicit nil
+func (o *ListWorldDecorStreetsItemDecor) SetBannerColourNil() {
+	o.BannerColour.Set(nil)
+}
+
+// UnsetBannerColour ensures that no value is present for BannerColour, not even an explicit nil
+func (o *ListWorldDecorStreetsItemDecor) UnsetBannerColour() {
+	o.BannerColour.Unset()
+}
+
+// GetPaving returns the Paving field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorStreetsItemDecor) GetPaving() string {
+	if o == nil || o.Paving.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Paving.Get()
+}
+
+// GetPavingOk returns a tuple with the Paving field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorStreetsItemDecor) GetPavingOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Paving.Get(), o.Paving.IsSet()
+}
+
+// HasPaving returns a boolean if a field has been set.
+func (o *ListWorldDecorStreetsItemDecor) HasPaving() bool {
+	if o != nil && o.Paving.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPaving gets a reference to the given NullableString and assigns it to the Paving field.
+func (o *ListWorldDecorStreetsItemDecor) SetPaving(v string) {
+	o.Paving.Set(&v)
+}
+// SetPavingNil sets the value for Paving to be an explicit nil
+func (o *ListWorldDecorStreetsItemDecor) SetPavingNil() {
+	o.Paving.Set(nil)
+}
+
+// UnsetPaving ensures that no value is present for Paving, not even an explicit nil
+func (o *ListWorldDecorStreetsItemDecor) UnsetPaving() {
+	o.Paving.Unset()
+}
+
+// GetArch returns the Arch field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDecorStreetsItemDecor) GetArch() string {
+	if o == nil || o.Arch.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Arch.Get()
+}
+
+// GetArchOk returns a tuple with the Arch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDecorStreetsItemDecor) GetArchOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Arch.Get(), o.Arch.IsSet()
+}
+
+// HasArch returns a boolean if a field has been set.
+func (o *ListWorldDecorStreetsItemDecor) HasArch() bool {
+	if o != nil && o.Arch.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetArch gets a reference to the given NullableString and assigns it to the Arch field.
+func (o *ListWorldDecorStreetsItemDecor) SetArch(v string) {
+	o.Arch.Set(&v)
+}
+// SetArchNil sets the value for Arch to be an explicit nil
+func (o *ListWorldDecorStreetsItemDecor) SetArchNil() {
+	o.Arch.Set(nil)
+}
+
+// UnsetArch ensures that no value is present for Arch, not even an explicit nil
+func (o *ListWorldDecorStreetsItemDecor) UnsetArch() {
+	o.Arch.Unset()
+}
+
+func (o ListWorldDecorStreetsItemDecor) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Lamp.IsSet() {
+		toSerialize["lamp"] = o.Lamp.Get()
+	}
+	if o.Banner.IsSet() {
+		toSerialize["banner"] = o.Banner.Get()
+	}
+	if o.BannerColour.IsSet() {
+		toSerialize["bannerColour"] = o.BannerColour.Get()
+	}
+	if o.Paving.IsSet() {
+		toSerialize["paving"] = o.Paving.Get()
+	}
+	if o.Arch.IsSet() {
+		toSerialize["arch"] = o.Arch.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldDecorStreetsItemDecor struct {
+	value *ListWorldDecorStreetsItemDecor
+	isSet bool
+}
+
+func (v NullableListWorldDecorStreetsItemDecor) Get() *ListWorldDecorStreetsItemDecor {
+	return v.value
+}
+
+func (v *NullableListWorldDecorStreetsItemDecor) Set(val *ListWorldDecorStreetsItemDecor) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDecorStreetsItemDecor) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDecorStreetsItemDecor) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDecorStreetsItemDecor(val *ListWorldDecorStreetsItemDecor) *NullableListWorldDecorStreetsItemDecor {
+	return &NullableListWorldDecorStreetsItemDecor{value: val, isSet: true}
+}
+
+func (v NullableListWorldDecorStreetsItemDecor) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDecorStreetsItemDecor) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldDecorStreetsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldDecorStreetsResponse struct {
+	// The rows.
+	Data []ListWorldDecorStreetsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListWorldDecorStreetsResponse instantiates a new ListWorldDecorStreetsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldDecorStreetsResponse(data []ListWorldDecorStreetsItem) *ListWorldDecorStreetsResponse {
+	this := ListWorldDecorStreetsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListWorldDecorStreetsResponseWithDefaults instantiates a new ListWorldDecorStreetsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldDecorStreetsResponseWithDefaults() *ListWorldDecorStreetsResponse {
+	this := ListWorldDecorStreetsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListWorldDecorStreetsResponse) GetData() []ListWorldDecorStreetsItem {
+	if o == nil {
+		var ret []ListWorldDecorStreetsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorStreetsResponse) GetDataOk() ([]ListWorldDecorStreetsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListWorldDecorStreetsResponse) SetData(v []ListWorldDecorStreetsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListWorldDecorStreetsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorStreetsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListWorldDecorStreetsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListWorldDecorStreetsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListWorldDecorStreetsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldDecorStreetsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListWorldDecorStreetsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListWorldDecorStreetsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListWorldDecorStreetsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldDecorStreetsResponse struct {
+	value *ListWorldDecorStreetsResponse
+	isSet bool
+}
+
+func (v NullableListWorldDecorStreetsResponse) Get() *ListWorldDecorStreetsResponse {
+	return v.value
+}
+
+func (v *NullableListWorldDecorStreetsResponse) Set(val *ListWorldDecorStreetsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDecorStreetsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDecorStreetsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDecorStreetsResponse(val *ListWorldDecorStreetsResponse) *NullableListWorldDecorStreetsResponse {
+	return &NullableListWorldDecorStreetsResponse{value: val, isSet: true}
+}
+
+func (v NullableListWorldDecorStreetsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDecorStreetsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldDmsItem struct for ListWorldDmsItem
+type ListWorldDmsItem struct {
+	UserId string `json:"userId"`
+	Name string `json:"name"`
+	Last NullableListWorldDmsItemLast `json:"last,omitempty"`
+	Unread float32 `json:"unread"`
+}
+
+// NewListWorldDmsItem instantiates a new ListWorldDmsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldDmsItem(userId string, name string, unread float32) *ListWorldDmsItem {
+	this := ListWorldDmsItem{}
+	this.UserId = userId
+	this.Name = name
+	this.Unread = unread
+	return &this
+}
+
+// NewListWorldDmsItemWithDefaults instantiates a new ListWorldDmsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldDmsItemWithDefaults() *ListWorldDmsItem {
+	this := ListWorldDmsItem{}
+	return &this
+}
+
+// GetUserId returns the UserId field value
+func (o *ListWorldDmsItem) GetUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UserId
+}
+
+// GetUserIdOk returns a tuple with the UserId field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDmsItem) GetUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UserId, true
+}
+
+// SetUserId sets field value
+func (o *ListWorldDmsItem) SetUserId(v string) {
+	o.UserId = v
+}
+
+// GetName returns the Name field value
+func (o *ListWorldDmsItem) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDmsItem) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *ListWorldDmsItem) SetName(v string) {
+	o.Name = v
+}
+
+// GetLast returns the Last field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldDmsItem) GetLast() ListWorldDmsItemLast {
+	if o == nil || o.Last.Get() == nil {
+		var ret ListWorldDmsItemLast
+		return ret
+	}
+	return *o.Last.Get()
+}
+
+// GetLastOk returns a tuple with the Last field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldDmsItem) GetLastOk() (*ListWorldDmsItemLast, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Last.Get(), o.Last.IsSet()
+}
+
+// HasLast returns a boolean if a field has been set.
+func (o *ListWorldDmsItem) HasLast() bool {
+	if o != nil && o.Last.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLast gets a reference to the given NullableListWorldDmsItemLast and assigns it to the Last field.
+func (o *ListWorldDmsItem) SetLast(v ListWorldDmsItemLast) {
+	o.Last.Set(&v)
+}
+// SetLastNil sets the value for Last to be an explicit nil
+func (o *ListWorldDmsItem) SetLastNil() {
+	o.Last.Set(nil)
+}
+
+// UnsetLast ensures that no value is present for Last, not even an explicit nil
+func (o *ListWorldDmsItem) UnsetLast() {
+	o.Last.Unset()
+}
+
+// GetUnread returns the Unread field value
+func (o *ListWorldDmsItem) GetUnread() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Unread
+}
+
+// GetUnreadOk returns a tuple with the Unread field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDmsItem) GetUnreadOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Unread, true
+}
+
+// SetUnread sets field value
+func (o *ListWorldDmsItem) SetUnread(v float32) {
+	o.Unread = v
+}
+
+func (o ListWorldDmsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["userId"] = o.UserId
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if o.Last.IsSet() {
+		toSerialize["last"] = o.Last.Get()
+	}
+	if true {
+		toSerialize["unread"] = o.Unread
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldDmsItem struct {
+	value *ListWorldDmsItem
+	isSet bool
+}
+
+func (v NullableListWorldDmsItem) Get() *ListWorldDmsItem {
+	return v.value
+}
+
+func (v *NullableListWorldDmsItem) Set(val *ListWorldDmsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDmsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDmsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDmsItem(val *ListWorldDmsItem) *NullableListWorldDmsItem {
+	return &NullableListWorldDmsItem{value: val, isSet: true}
+}
+
+func (v NullableListWorldDmsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDmsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldDmsItemLast struct for ListWorldDmsItemLast
+type ListWorldDmsItemLast struct {
+	Text string `json:"text"`
+	At string `json:"at"`
+	Mine bool `json:"mine"`
+}
+
+// NewListWorldDmsItemLast instantiates a new ListWorldDmsItemLast object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldDmsItemLast(text string, at string, mine bool) *ListWorldDmsItemLast {
+	this := ListWorldDmsItemLast{}
+	this.Text = text
+	this.At = at
+	this.Mine = mine
+	return &this
+}
+
+// NewListWorldDmsItemLastWithDefaults instantiates a new ListWorldDmsItemLast object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldDmsItemLastWithDefaults() *ListWorldDmsItemLast {
+	this := ListWorldDmsItemLast{}
+	return &this
+}
+
+// GetText returns the Text field value
+func (o *ListWorldDmsItemLast) GetText() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Text
+}
+
+// GetTextOk returns a tuple with the Text field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDmsItemLast) GetTextOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Text, true
+}
+
+// SetText sets field value
+func (o *ListWorldDmsItemLast) SetText(v string) {
+	o.Text = v
+}
+
+// GetAt returns the At field value
+func (o *ListWorldDmsItemLast) GetAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.At
+}
+
+// GetAtOk returns a tuple with the At field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDmsItemLast) GetAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.At, true
+}
+
+// SetAt sets field value
+func (o *ListWorldDmsItemLast) SetAt(v string) {
+	o.At = v
+}
+
+// GetMine returns the Mine field value
+func (o *ListWorldDmsItemLast) GetMine() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Mine
+}
+
+// GetMineOk returns a tuple with the Mine field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDmsItemLast) GetMineOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mine, true
+}
+
+// SetMine sets field value
+func (o *ListWorldDmsItemLast) SetMine(v bool) {
+	o.Mine = v
+}
+
+func (o ListWorldDmsItemLast) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["text"] = o.Text
+	}
+	if true {
+		toSerialize["at"] = o.At
+	}
+	if true {
+		toSerialize["mine"] = o.Mine
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldDmsItemLast struct {
+	value *ListWorldDmsItemLast
+	isSet bool
+}
+
+func (v NullableListWorldDmsItemLast) Get() *ListWorldDmsItemLast {
+	return v.value
+}
+
+func (v *NullableListWorldDmsItemLast) Set(val *ListWorldDmsItemLast) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDmsItemLast) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDmsItemLast) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDmsItemLast(val *ListWorldDmsItemLast) *NullableListWorldDmsItemLast {
+	return &NullableListWorldDmsItemLast{value: val, isSet: true}
+}
+
+func (v NullableListWorldDmsItemLast) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDmsItemLast) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldDmsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldDmsResponse struct {
+	// The rows.
+	Data []ListWorldDmsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListWorldDmsResponse instantiates a new ListWorldDmsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldDmsResponse(data []ListWorldDmsItem) *ListWorldDmsResponse {
+	this := ListWorldDmsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListWorldDmsResponseWithDefaults instantiates a new ListWorldDmsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldDmsResponseWithDefaults() *ListWorldDmsResponse {
+	this := ListWorldDmsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListWorldDmsResponse) GetData() []ListWorldDmsItem {
+	if o == nil {
+		var ret []ListWorldDmsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldDmsResponse) GetDataOk() ([]ListWorldDmsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListWorldDmsResponse) SetData(v []ListWorldDmsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListWorldDmsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldDmsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListWorldDmsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListWorldDmsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListWorldDmsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldDmsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListWorldDmsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListWorldDmsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListWorldDmsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldDmsResponse struct {
+	value *ListWorldDmsResponse
+	isSet bool
+}
+
+func (v NullableListWorldDmsResponse) Get() *ListWorldDmsResponse {
+	return v.value
+}
+
+func (v *NullableListWorldDmsResponse) Set(val *ListWorldDmsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldDmsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldDmsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldDmsResponse(val *ListWorldDmsResponse) *NullableListWorldDmsResponse {
+	return &NullableListWorldDmsResponse{value: val, isSet: true}
+}
+
+func (v NullableListWorldDmsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldDmsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldEarningAffiliateItem struct for ListWorldEarningAffiliateItem
+type ListWorldEarningAffiliateItem struct {
+	Id string `json:"id"`
+	ExperienceId NullableString `json:"experienceId,omitempty"`
+	TouchKind string `json:"touchKind"`
+	TouchedAt string `json:"touchedAt"`
+	FeeCents float32 `json:"feeCents"`
+	RealisedFeeCents float32 `json:"realisedFeeCents"`
+	AffiliateBps float32 `json:"affiliateBps"`
+	AffiliateCents float32 `json:"affiliateCents"`
+	State string `json:"state"`
+	VoidReason NullableString `json:"voidReason,omitempty"`
+	RealisedAt NullableString `json:"realisedAt,omitempty"`
+	CreatedAt string `json:"createdAt"`
+}
+
+// NewListWorldEarningAffiliateItem instantiates a new ListWorldEarningAffiliateItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldEarningAffiliateItem(id string, touchKind string, touchedAt string, feeCents float32, realisedFeeCents float32, affiliateBps float32, affiliateCents float32, state string, createdAt string) *ListWorldEarningAffiliateItem {
+	this := ListWorldEarningAffiliateItem{}
+	this.Id = id
+	this.TouchKind = touchKind
+	this.TouchedAt = touchedAt
+	this.FeeCents = feeCents
+	this.RealisedFeeCents = realisedFeeCents
+	this.AffiliateBps = affiliateBps
+	this.AffiliateCents = affiliateCents
+	this.State = state
+	this.CreatedAt = createdAt
+	return &this
+}
+
+// NewListWorldEarningAffiliateItemWithDefaults instantiates a new ListWorldEarningAffiliateItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldEarningAffiliateItemWithDefaults() *ListWorldEarningAffiliateItem {
+	this := ListWorldEarningAffiliateItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListWorldEarningAffiliateItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningAffiliateItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListWorldEarningAffiliateItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetExperienceId returns the ExperienceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldEarningAffiliateItem) GetExperienceId() string {
+	if o == nil || o.ExperienceId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ExperienceId.Get()
+}
+
+// GetExperienceIdOk returns a tuple with the ExperienceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldEarningAffiliateItem) GetExperienceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ExperienceId.Get(), o.ExperienceId.IsSet()
+}
+
+// HasExperienceId returns a boolean if a field has been set.
+func (o *ListWorldEarningAffiliateItem) HasExperienceId() bool {
+	if o != nil && o.ExperienceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExperienceId gets a reference to the given NullableString and assigns it to the ExperienceId field.
+func (o *ListWorldEarningAffiliateItem) SetExperienceId(v string) {
+	o.ExperienceId.Set(&v)
+}
+// SetExperienceIdNil sets the value for ExperienceId to be an explicit nil
+func (o *ListWorldEarningAffiliateItem) SetExperienceIdNil() {
+	o.ExperienceId.Set(nil)
+}
+
+// UnsetExperienceId ensures that no value is present for ExperienceId, not even an explicit nil
+func (o *ListWorldEarningAffiliateItem) UnsetExperienceId() {
+	o.ExperienceId.Unset()
+}
+
+// GetTouchKind returns the TouchKind field value
+func (o *ListWorldEarningAffiliateItem) GetTouchKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TouchKind
+}
+
+// GetTouchKindOk returns a tuple with the TouchKind field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningAffiliateItem) GetTouchKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TouchKind, true
+}
+
+// SetTouchKind sets field value
+func (o *ListWorldEarningAffiliateItem) SetTouchKind(v string) {
+	o.TouchKind = v
+}
+
+// GetTouchedAt returns the TouchedAt field value
+func (o *ListWorldEarningAffiliateItem) GetTouchedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TouchedAt
+}
+
+// GetTouchedAtOk returns a tuple with the TouchedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningAffiliateItem) GetTouchedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TouchedAt, true
+}
+
+// SetTouchedAt sets field value
+func (o *ListWorldEarningAffiliateItem) SetTouchedAt(v string) {
+	o.TouchedAt = v
+}
+
+// GetFeeCents returns the FeeCents field value
+func (o *ListWorldEarningAffiliateItem) GetFeeCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.FeeCents
+}
+
+// GetFeeCentsOk returns a tuple with the FeeCents field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningAffiliateItem) GetFeeCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FeeCents, true
+}
+
+// SetFeeCents sets field value
+func (o *ListWorldEarningAffiliateItem) SetFeeCents(v float32) {
+	o.FeeCents = v
+}
+
+// GetRealisedFeeCents returns the RealisedFeeCents field value
+func (o *ListWorldEarningAffiliateItem) GetRealisedFeeCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.RealisedFeeCents
+}
+
+// GetRealisedFeeCentsOk returns a tuple with the RealisedFeeCents field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningAffiliateItem) GetRealisedFeeCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.RealisedFeeCents, true
+}
+
+// SetRealisedFeeCents sets field value
+func (o *ListWorldEarningAffiliateItem) SetRealisedFeeCents(v float32) {
+	o.RealisedFeeCents = v
+}
+
+// GetAffiliateBps returns the AffiliateBps field value
+func (o *ListWorldEarningAffiliateItem) GetAffiliateBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AffiliateBps
+}
+
+// GetAffiliateBpsOk returns a tuple with the AffiliateBps field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningAffiliateItem) GetAffiliateBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AffiliateBps, true
+}
+
+// SetAffiliateBps sets field value
+func (o *ListWorldEarningAffiliateItem) SetAffiliateBps(v float32) {
+	o.AffiliateBps = v
+}
+
+// GetAffiliateCents returns the AffiliateCents field value
+func (o *ListWorldEarningAffiliateItem) GetAffiliateCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AffiliateCents
+}
+
+// GetAffiliateCentsOk returns a tuple with the AffiliateCents field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningAffiliateItem) GetAffiliateCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AffiliateCents, true
+}
+
+// SetAffiliateCents sets field value
+func (o *ListWorldEarningAffiliateItem) SetAffiliateCents(v float32) {
+	o.AffiliateCents = v
+}
+
+// GetState returns the State field value
+func (o *ListWorldEarningAffiliateItem) GetState() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.State
+}
+
+// GetStateOk returns a tuple with the State field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningAffiliateItem) GetStateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.State, true
+}
+
+// SetState sets field value
+func (o *ListWorldEarningAffiliateItem) SetState(v string) {
+	o.State = v
+}
+
+// GetVoidReason returns the VoidReason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldEarningAffiliateItem) GetVoidReason() string {
+	if o == nil || o.VoidReason.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.VoidReason.Get()
+}
+
+// GetVoidReasonOk returns a tuple with the VoidReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldEarningAffiliateItem) GetVoidReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.VoidReason.Get(), o.VoidReason.IsSet()
+}
+
+// HasVoidReason returns a boolean if a field has been set.
+func (o *ListWorldEarningAffiliateItem) HasVoidReason() bool {
+	if o != nil && o.VoidReason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVoidReason gets a reference to the given NullableString and assigns it to the VoidReason field.
+func (o *ListWorldEarningAffiliateItem) SetVoidReason(v string) {
+	o.VoidReason.Set(&v)
+}
+// SetVoidReasonNil sets the value for VoidReason to be an explicit nil
+func (o *ListWorldEarningAffiliateItem) SetVoidReasonNil() {
+	o.VoidReason.Set(nil)
+}
+
+// UnsetVoidReason ensures that no value is present for VoidReason, not even an explicit nil
+func (o *ListWorldEarningAffiliateItem) UnsetVoidReason() {
+	o.VoidReason.Unset()
+}
+
+// GetRealisedAt returns the RealisedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldEarningAffiliateItem) GetRealisedAt() string {
+	if o == nil || o.RealisedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.RealisedAt.Get()
+}
+
+// GetRealisedAtOk returns a tuple with the RealisedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldEarningAffiliateItem) GetRealisedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RealisedAt.Get(), o.RealisedAt.IsSet()
+}
+
+// HasRealisedAt returns a boolean if a field has been set.
+func (o *ListWorldEarningAffiliateItem) HasRealisedAt() bool {
+	if o != nil && o.RealisedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRealisedAt gets a reference to the given NullableString and assigns it to the RealisedAt field.
+func (o *ListWorldEarningAffiliateItem) SetRealisedAt(v string) {
+	o.RealisedAt.Set(&v)
+}
+// SetRealisedAtNil sets the value for RealisedAt to be an explicit nil
+func (o *ListWorldEarningAffiliateItem) SetRealisedAtNil() {
+	o.RealisedAt.Set(nil)
+}
+
+// UnsetRealisedAt ensures that no value is present for RealisedAt, not even an explicit nil
+func (o *ListWorldEarningAffiliateItem) UnsetRealisedAt() {
+	o.RealisedAt.Unset()
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListWorldEarningAffiliateItem) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningAffiliateItem) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListWorldEarningAffiliateItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+func (o ListWorldEarningAffiliateItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if o.ExperienceId.IsSet() {
+		toSerialize["experienceId"] = o.ExperienceId.Get()
+	}
+	if true {
+		toSerialize["touchKind"] = o.TouchKind
+	}
+	if true {
+		toSerialize["touchedAt"] = o.TouchedAt
+	}
+	if true {
+		toSerialize["feeCents"] = o.FeeCents
+	}
+	if true {
+		toSerialize["realisedFeeCents"] = o.RealisedFeeCents
+	}
+	if true {
+		toSerialize["affiliateBps"] = o.AffiliateBps
+	}
+	if true {
+		toSerialize["affiliateCents"] = o.AffiliateCents
+	}
+	if true {
+		toSerialize["state"] = o.State
+	}
+	if o.VoidReason.IsSet() {
+		toSerialize["voidReason"] = o.VoidReason.Get()
+	}
+	if o.RealisedAt.IsSet() {
+		toSerialize["realisedAt"] = o.RealisedAt.Get()
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldEarningAffiliateItem struct {
+	value *ListWorldEarningAffiliateItem
+	isSet bool
+}
+
+func (v NullableListWorldEarningAffiliateItem) Get() *ListWorldEarningAffiliateItem {
+	return v.value
+}
+
+func (v *NullableListWorldEarningAffiliateItem) Set(val *ListWorldEarningAffiliateItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldEarningAffiliateItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldEarningAffiliateItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldEarningAffiliateItem(val *ListWorldEarningAffiliateItem) *NullableListWorldEarningAffiliateItem {
+	return &NullableListWorldEarningAffiliateItem{value: val, isSet: true}
+}
+
+func (v NullableListWorldEarningAffiliateItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldEarningAffiliateItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldEarningAffiliateResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldEarningAffiliateResponse struct {
+	// The rows.
+	Data []ListWorldEarningAffiliateItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListWorldEarningAffiliateResponse instantiates a new ListWorldEarningAffiliateResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldEarningAffiliateResponse(data []ListWorldEarningAffiliateItem) *ListWorldEarningAffiliateResponse {
+	this := ListWorldEarningAffiliateResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListWorldEarningAffiliateResponseWithDefaults instantiates a new ListWorldEarningAffiliateResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldEarningAffiliateResponseWithDefaults() *ListWorldEarningAffiliateResponse {
+	this := ListWorldEarningAffiliateResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListWorldEarningAffiliateResponse) GetData() []ListWorldEarningAffiliateItem {
+	if o == nil {
+		var ret []ListWorldEarningAffiliateItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningAffiliateResponse) GetDataOk() ([]ListWorldEarningAffiliateItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListWorldEarningAffiliateResponse) SetData(v []ListWorldEarningAffiliateItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListWorldEarningAffiliateResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningAffiliateResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListWorldEarningAffiliateResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListWorldEarningAffiliateResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListWorldEarningAffiliateResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningAffiliateResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListWorldEarningAffiliateResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListWorldEarningAffiliateResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListWorldEarningAffiliateResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldEarningAffiliateResponse struct {
+	value *ListWorldEarningAffiliateResponse
+	isSet bool
+}
+
+func (v NullableListWorldEarningAffiliateResponse) Get() *ListWorldEarningAffiliateResponse {
+	return v.value
+}
+
+func (v *NullableListWorldEarningAffiliateResponse) Set(val *ListWorldEarningAffiliateResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldEarningAffiliateResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldEarningAffiliateResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldEarningAffiliateResponse(val *ListWorldEarningAffiliateResponse) *NullableListWorldEarningAffiliateResponse {
+	return &NullableListWorldEarningAffiliateResponse{value: val, isSet: true}
+}
+
+func (v NullableListWorldEarningAffiliateResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldEarningAffiliateResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldEarningLedgerItem struct for ListWorldEarningLedgerItem
+type ListWorldEarningLedgerItem struct {
+	Id string `json:"id"`
+	Source string `json:"source"`
+	EntryKind string `json:"entryKind"`
+	ExperienceId NullableString `json:"experienceId,omitempty"`
+	OrderRef NullableString `json:"orderRef,omitempty"`
+	ProductRef NullableString `json:"productRef,omitempty"`
+	ProductName NullableString `json:"productName,omitempty"`
+	GrossCents NullableFloat32 `json:"grossCents,omitempty"`
+	NetCents NullableFloat32 `json:"netCents,omitempty"`
+	ShareBps NullableFloat32 `json:"shareBps,omitempty"`
+	AmountCents float32 `json:"amountCents"`
+	State string `json:"state"`
+	MaturesAt string `json:"maturesAt"`
+	TermsVersion float32 `json:"termsVersion"`
+	CreatedAt string `json:"createdAt"`
+}
+
+// NewListWorldEarningLedgerItem instantiates a new ListWorldEarningLedgerItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldEarningLedgerItem(id string, source string, entryKind string, amountCents float32, state string, maturesAt string, termsVersion float32, createdAt string) *ListWorldEarningLedgerItem {
+	this := ListWorldEarningLedgerItem{}
+	this.Id = id
+	this.Source = source
+	this.EntryKind = entryKind
+	this.AmountCents = amountCents
+	this.State = state
+	this.MaturesAt = maturesAt
+	this.TermsVersion = termsVersion
+	this.CreatedAt = createdAt
+	return &this
+}
+
+// NewListWorldEarningLedgerItemWithDefaults instantiates a new ListWorldEarningLedgerItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldEarningLedgerItemWithDefaults() *ListWorldEarningLedgerItem {
+	this := ListWorldEarningLedgerItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListWorldEarningLedgerItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningLedgerItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListWorldEarningLedgerItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetSource returns the Source field value
+func (o *ListWorldEarningLedgerItem) GetSource() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningLedgerItem) GetSourceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Source, true
+}
+
+// SetSource sets field value
+func (o *ListWorldEarningLedgerItem) SetSource(v string) {
+	o.Source = v
+}
+
+// GetEntryKind returns the EntryKind field value
+func (o *ListWorldEarningLedgerItem) GetEntryKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.EntryKind
+}
+
+// GetEntryKindOk returns a tuple with the EntryKind field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningLedgerItem) GetEntryKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EntryKind, true
+}
+
+// SetEntryKind sets field value
+func (o *ListWorldEarningLedgerItem) SetEntryKind(v string) {
+	o.EntryKind = v
+}
+
+// GetExperienceId returns the ExperienceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldEarningLedgerItem) GetExperienceId() string {
+	if o == nil || o.ExperienceId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ExperienceId.Get()
+}
+
+// GetExperienceIdOk returns a tuple with the ExperienceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldEarningLedgerItem) GetExperienceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ExperienceId.Get(), o.ExperienceId.IsSet()
+}
+
+// HasExperienceId returns a boolean if a field has been set.
+func (o *ListWorldEarningLedgerItem) HasExperienceId() bool {
+	if o != nil && o.ExperienceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExperienceId gets a reference to the given NullableString and assigns it to the ExperienceId field.
+func (o *ListWorldEarningLedgerItem) SetExperienceId(v string) {
+	o.ExperienceId.Set(&v)
+}
+// SetExperienceIdNil sets the value for ExperienceId to be an explicit nil
+func (o *ListWorldEarningLedgerItem) SetExperienceIdNil() {
+	o.ExperienceId.Set(nil)
+}
+
+// UnsetExperienceId ensures that no value is present for ExperienceId, not even an explicit nil
+func (o *ListWorldEarningLedgerItem) UnsetExperienceId() {
+	o.ExperienceId.Unset()
+}
+
+// GetOrderRef returns the OrderRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldEarningLedgerItem) GetOrderRef() string {
+	if o == nil || o.OrderRef.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OrderRef.Get()
+}
+
+// GetOrderRefOk returns a tuple with the OrderRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldEarningLedgerItem) GetOrderRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OrderRef.Get(), o.OrderRef.IsSet()
+}
+
+// HasOrderRef returns a boolean if a field has been set.
+func (o *ListWorldEarningLedgerItem) HasOrderRef() bool {
+	if o != nil && o.OrderRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOrderRef gets a reference to the given NullableString and assigns it to the OrderRef field.
+func (o *ListWorldEarningLedgerItem) SetOrderRef(v string) {
+	o.OrderRef.Set(&v)
+}
+// SetOrderRefNil sets the value for OrderRef to be an explicit nil
+func (o *ListWorldEarningLedgerItem) SetOrderRefNil() {
+	o.OrderRef.Set(nil)
+}
+
+// UnsetOrderRef ensures that no value is present for OrderRef, not even an explicit nil
+func (o *ListWorldEarningLedgerItem) UnsetOrderRef() {
+	o.OrderRef.Unset()
+}
+
+// GetProductRef returns the ProductRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldEarningLedgerItem) GetProductRef() string {
+	if o == nil || o.ProductRef.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ProductRef.Get()
+}
+
+// GetProductRefOk returns a tuple with the ProductRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldEarningLedgerItem) GetProductRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ProductRef.Get(), o.ProductRef.IsSet()
+}
+
+// HasProductRef returns a boolean if a field has been set.
+func (o *ListWorldEarningLedgerItem) HasProductRef() bool {
+	if o != nil && o.ProductRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProductRef gets a reference to the given NullableString and assigns it to the ProductRef field.
+func (o *ListWorldEarningLedgerItem) SetProductRef(v string) {
+	o.ProductRef.Set(&v)
+}
+// SetProductRefNil sets the value for ProductRef to be an explicit nil
+func (o *ListWorldEarningLedgerItem) SetProductRefNil() {
+	o.ProductRef.Set(nil)
+}
+
+// UnsetProductRef ensures that no value is present for ProductRef, not even an explicit nil
+func (o *ListWorldEarningLedgerItem) UnsetProductRef() {
+	o.ProductRef.Unset()
+}
+
+// GetProductName returns the ProductName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldEarningLedgerItem) GetProductName() string {
+	if o == nil || o.ProductName.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ProductName.Get()
+}
+
+// GetProductNameOk returns a tuple with the ProductName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldEarningLedgerItem) GetProductNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ProductName.Get(), o.ProductName.IsSet()
+}
+
+// HasProductName returns a boolean if a field has been set.
+func (o *ListWorldEarningLedgerItem) HasProductName() bool {
+	if o != nil && o.ProductName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProductName gets a reference to the given NullableString and assigns it to the ProductName field.
+func (o *ListWorldEarningLedgerItem) SetProductName(v string) {
+	o.ProductName.Set(&v)
+}
+// SetProductNameNil sets the value for ProductName to be an explicit nil
+func (o *ListWorldEarningLedgerItem) SetProductNameNil() {
+	o.ProductName.Set(nil)
+}
+
+// UnsetProductName ensures that no value is present for ProductName, not even an explicit nil
+func (o *ListWorldEarningLedgerItem) UnsetProductName() {
+	o.ProductName.Unset()
+}
+
+// GetGrossCents returns the GrossCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldEarningLedgerItem) GetGrossCents() float32 {
+	if o == nil || o.GrossCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.GrossCents.Get()
+}
+
+// GetGrossCentsOk returns a tuple with the GrossCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldEarningLedgerItem) GetGrossCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.GrossCents.Get(), o.GrossCents.IsSet()
+}
+
+// HasGrossCents returns a boolean if a field has been set.
+func (o *ListWorldEarningLedgerItem) HasGrossCents() bool {
+	if o != nil && o.GrossCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGrossCents gets a reference to the given NullableFloat32 and assigns it to the GrossCents field.
+func (o *ListWorldEarningLedgerItem) SetGrossCents(v float32) {
+	o.GrossCents.Set(&v)
+}
+// SetGrossCentsNil sets the value for GrossCents to be an explicit nil
+func (o *ListWorldEarningLedgerItem) SetGrossCentsNil() {
+	o.GrossCents.Set(nil)
+}
+
+// UnsetGrossCents ensures that no value is present for GrossCents, not even an explicit nil
+func (o *ListWorldEarningLedgerItem) UnsetGrossCents() {
+	o.GrossCents.Unset()
+}
+
+// GetNetCents returns the NetCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldEarningLedgerItem) GetNetCents() float32 {
+	if o == nil || o.NetCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.NetCents.Get()
+}
+
+// GetNetCentsOk returns a tuple with the NetCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldEarningLedgerItem) GetNetCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.NetCents.Get(), o.NetCents.IsSet()
+}
+
+// HasNetCents returns a boolean if a field has been set.
+func (o *ListWorldEarningLedgerItem) HasNetCents() bool {
+	if o != nil && o.NetCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNetCents gets a reference to the given NullableFloat32 and assigns it to the NetCents field.
+func (o *ListWorldEarningLedgerItem) SetNetCents(v float32) {
+	o.NetCents.Set(&v)
+}
+// SetNetCentsNil sets the value for NetCents to be an explicit nil
+func (o *ListWorldEarningLedgerItem) SetNetCentsNil() {
+	o.NetCents.Set(nil)
+}
+
+// UnsetNetCents ensures that no value is present for NetCents, not even an explicit nil
+func (o *ListWorldEarningLedgerItem) UnsetNetCents() {
+	o.NetCents.Unset()
+}
+
+// GetShareBps returns the ShareBps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldEarningLedgerItem) GetShareBps() float32 {
+	if o == nil || o.ShareBps.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ShareBps.Get()
+}
+
+// GetShareBpsOk returns a tuple with the ShareBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldEarningLedgerItem) GetShareBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ShareBps.Get(), o.ShareBps.IsSet()
+}
+
+// HasShareBps returns a boolean if a field has been set.
+func (o *ListWorldEarningLedgerItem) HasShareBps() bool {
+	if o != nil && o.ShareBps.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetShareBps gets a reference to the given NullableFloat32 and assigns it to the ShareBps field.
+func (o *ListWorldEarningLedgerItem) SetShareBps(v float32) {
+	o.ShareBps.Set(&v)
+}
+// SetShareBpsNil sets the value for ShareBps to be an explicit nil
+func (o *ListWorldEarningLedgerItem) SetShareBpsNil() {
+	o.ShareBps.Set(nil)
+}
+
+// UnsetShareBps ensures that no value is present for ShareBps, not even an explicit nil
+func (o *ListWorldEarningLedgerItem) UnsetShareBps() {
+	o.ShareBps.Unset()
+}
+
+// GetAmountCents returns the AmountCents field value
+func (o *ListWorldEarningLedgerItem) GetAmountCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AmountCents
+}
+
+// GetAmountCentsOk returns a tuple with the AmountCents field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningLedgerItem) GetAmountCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AmountCents, true
+}
+
+// SetAmountCents sets field value
+func (o *ListWorldEarningLedgerItem) SetAmountCents(v float32) {
+	o.AmountCents = v
+}
+
+// GetState returns the State field value
+func (o *ListWorldEarningLedgerItem) GetState() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.State
+}
+
+// GetStateOk returns a tuple with the State field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningLedgerItem) GetStateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.State, true
+}
+
+// SetState sets field value
+func (o *ListWorldEarningLedgerItem) SetState(v string) {
+	o.State = v
+}
+
+// GetMaturesAt returns the MaturesAt field value
+func (o *ListWorldEarningLedgerItem) GetMaturesAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MaturesAt
+}
+
+// GetMaturesAtOk returns a tuple with the MaturesAt field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningLedgerItem) GetMaturesAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MaturesAt, true
+}
+
+// SetMaturesAt sets field value
+func (o *ListWorldEarningLedgerItem) SetMaturesAt(v string) {
+	o.MaturesAt = v
+}
+
+// GetTermsVersion returns the TermsVersion field value
+func (o *ListWorldEarningLedgerItem) GetTermsVersion() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.TermsVersion
+}
+
+// GetTermsVersionOk returns a tuple with the TermsVersion field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningLedgerItem) GetTermsVersionOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TermsVersion, true
+}
+
+// SetTermsVersion sets field value
+func (o *ListWorldEarningLedgerItem) SetTermsVersion(v float32) {
+	o.TermsVersion = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListWorldEarningLedgerItem) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningLedgerItem) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListWorldEarningLedgerItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+func (o ListWorldEarningLedgerItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["source"] = o.Source
+	}
+	if true {
+		toSerialize["entryKind"] = o.EntryKind
+	}
+	if o.ExperienceId.IsSet() {
+		toSerialize["experienceId"] = o.ExperienceId.Get()
+	}
+	if o.OrderRef.IsSet() {
+		toSerialize["orderRef"] = o.OrderRef.Get()
+	}
+	if o.ProductRef.IsSet() {
+		toSerialize["productRef"] = o.ProductRef.Get()
+	}
+	if o.ProductName.IsSet() {
+		toSerialize["productName"] = o.ProductName.Get()
+	}
+	if o.GrossCents.IsSet() {
+		toSerialize["grossCents"] = o.GrossCents.Get()
+	}
+	if o.NetCents.IsSet() {
+		toSerialize["netCents"] = o.NetCents.Get()
+	}
+	if o.ShareBps.IsSet() {
+		toSerialize["shareBps"] = o.ShareBps.Get()
+	}
+	if true {
+		toSerialize["amountCents"] = o.AmountCents
+	}
+	if true {
+		toSerialize["state"] = o.State
+	}
+	if true {
+		toSerialize["maturesAt"] = o.MaturesAt
+	}
+	if true {
+		toSerialize["termsVersion"] = o.TermsVersion
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldEarningLedgerItem struct {
+	value *ListWorldEarningLedgerItem
+	isSet bool
+}
+
+func (v NullableListWorldEarningLedgerItem) Get() *ListWorldEarningLedgerItem {
+	return v.value
+}
+
+func (v *NullableListWorldEarningLedgerItem) Set(val *ListWorldEarningLedgerItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldEarningLedgerItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldEarningLedgerItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldEarningLedgerItem(val *ListWorldEarningLedgerItem) *NullableListWorldEarningLedgerItem {
+	return &NullableListWorldEarningLedgerItem{value: val, isSet: true}
+}
+
+func (v NullableListWorldEarningLedgerItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldEarningLedgerItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldEarningLedgerResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldEarningLedgerResponse struct {
+	// The rows.
+	Data []ListWorldEarningLedgerItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListWorldEarningLedgerResponse instantiates a new ListWorldEarningLedgerResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldEarningLedgerResponse(data []ListWorldEarningLedgerItem) *ListWorldEarningLedgerResponse {
+	this := ListWorldEarningLedgerResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListWorldEarningLedgerResponseWithDefaults instantiates a new ListWorldEarningLedgerResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldEarningLedgerResponseWithDefaults() *ListWorldEarningLedgerResponse {
+	this := ListWorldEarningLedgerResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListWorldEarningLedgerResponse) GetData() []ListWorldEarningLedgerItem {
+	if o == nil {
+		var ret []ListWorldEarningLedgerItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningLedgerResponse) GetDataOk() ([]ListWorldEarningLedgerItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListWorldEarningLedgerResponse) SetData(v []ListWorldEarningLedgerItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListWorldEarningLedgerResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningLedgerResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListWorldEarningLedgerResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListWorldEarningLedgerResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListWorldEarningLedgerResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningLedgerResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListWorldEarningLedgerResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListWorldEarningLedgerResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListWorldEarningLedgerResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldEarningLedgerResponse struct {
+	value *ListWorldEarningLedgerResponse
+	isSet bool
+}
+
+func (v NullableListWorldEarningLedgerResponse) Get() *ListWorldEarningLedgerResponse {
+	return v.value
+}
+
+func (v *NullableListWorldEarningLedgerResponse) Set(val *ListWorldEarningLedgerResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldEarningLedgerResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldEarningLedgerResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldEarningLedgerResponse(val *ListWorldEarningLedgerResponse) *NullableListWorldEarningLedgerResponse {
+	return &NullableListWorldEarningLedgerResponse{value: val, isSet: true}
+}
+
+func (v NullableListWorldEarningLedgerResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldEarningLedgerResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldEarningPayoutsItem struct for ListWorldEarningPayoutsItem
+type ListWorldEarningPayoutsItem struct {
+	Id string `json:"id"`
+	Period string `json:"period"`
+	AmountCents float32 `json:"amountCents"`
+	Status string `json:"status"`
+	Failure NullableString `json:"failure,omitempty"`
+	// 'creator' or 'own_connect_fallback' (1057); null on payouts from before it.
+	DestinationKind NullableString `json:"destinationKind,omitempty"`
+	CreatedAt string `json:"createdAt"`
+	PaidAt NullableString `json:"paidAt,omitempty"`
+}
+
+// NewListWorldEarningPayoutsItem instantiates a new ListWorldEarningPayoutsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldEarningPayoutsItem(id string, period string, amountCents float32, status string, createdAt string) *ListWorldEarningPayoutsItem {
+	this := ListWorldEarningPayoutsItem{}
+	this.Id = id
+	this.Period = period
+	this.AmountCents = amountCents
+	this.Status = status
+	this.CreatedAt = createdAt
+	return &this
+}
+
+// NewListWorldEarningPayoutsItemWithDefaults instantiates a new ListWorldEarningPayoutsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldEarningPayoutsItemWithDefaults() *ListWorldEarningPayoutsItem {
+	this := ListWorldEarningPayoutsItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListWorldEarningPayoutsItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningPayoutsItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListWorldEarningPayoutsItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetPeriod returns the Period field value
+func (o *ListWorldEarningPayoutsItem) GetPeriod() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Period
+}
+
+// GetPeriodOk returns a tuple with the Period field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningPayoutsItem) GetPeriodOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Period, true
+}
+
+// SetPeriod sets field value
+func (o *ListWorldEarningPayoutsItem) SetPeriod(v string) {
+	o.Period = v
+}
+
+// GetAmountCents returns the AmountCents field value
+func (o *ListWorldEarningPayoutsItem) GetAmountCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AmountCents
+}
+
+// GetAmountCentsOk returns a tuple with the AmountCents field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningPayoutsItem) GetAmountCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AmountCents, true
+}
+
+// SetAmountCents sets field value
+func (o *ListWorldEarningPayoutsItem) SetAmountCents(v float32) {
+	o.AmountCents = v
 }
 
 // GetStatus returns the Status field value
-func (o *ListWorldGameRewardsItem) GetStatus() string {
+func (o *ListWorldEarningPayoutsItem) GetStatus() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -11986,7 +9193,7 @@ func (o *ListWorldGameRewardsItem) GetStatus() string {
 
 // GetStatusOk returns a tuple with the Status field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGameRewardsItem) GetStatusOk() (*string, bool) {
+func (o *ListWorldEarningPayoutsItem) GetStatusOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -11994,130 +9201,256 @@ func (o *ListWorldGameRewardsItem) GetStatusOk() (*string, bool) {
 }
 
 // SetStatus sets field value
-func (o *ListWorldGameRewardsItem) SetStatus(v string) {
+func (o *ListWorldEarningPayoutsItem) SetStatus(v string) {
 	o.Status = v
 }
 
-// GetAt returns the At field value
-func (o *ListWorldGameRewardsItem) GetAt() time.Time {
-	if o == nil {
-		var ret time.Time
+// GetFailure returns the Failure field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldEarningPayoutsItem) GetFailure() string {
+	if o == nil || o.Failure.Get() == nil {
+		var ret string
 		return ret
 	}
-
-	return o.At
+	return *o.Failure.Get()
 }
 
-// GetAtOk returns a tuple with the At field value
+// GetFailureOk returns a tuple with the Failure field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListWorldGameRewardsItem) GetAtOk() (*time.Time, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldEarningPayoutsItem) GetFailureOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.At, true
+	return o.Failure.Get(), o.Failure.IsSet()
 }
 
-// SetAt sets field value
-func (o *ListWorldGameRewardsItem) SetAt(v time.Time) {
-	o.At = v
+// HasFailure returns a boolean if a field has been set.
+func (o *ListWorldEarningPayoutsItem) HasFailure() bool {
+	if o != nil && o.Failure.IsSet() {
+		return true
+	}
+
+	return false
 }
 
-func (o ListWorldGameRewardsItem) MarshalJSON() ([]byte, error) {
+// SetFailure gets a reference to the given NullableString and assigns it to the Failure field.
+func (o *ListWorldEarningPayoutsItem) SetFailure(v string) {
+	o.Failure.Set(&v)
+}
+// SetFailureNil sets the value for Failure to be an explicit nil
+func (o *ListWorldEarningPayoutsItem) SetFailureNil() {
+	o.Failure.Set(nil)
+}
+
+// UnsetFailure ensures that no value is present for Failure, not even an explicit nil
+func (o *ListWorldEarningPayoutsItem) UnsetFailure() {
+	o.Failure.Unset()
+}
+
+// GetDestinationKind returns the DestinationKind field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldEarningPayoutsItem) GetDestinationKind() string {
+	if o == nil || o.DestinationKind.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DestinationKind.Get()
+}
+
+// GetDestinationKindOk returns a tuple with the DestinationKind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldEarningPayoutsItem) GetDestinationKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DestinationKind.Get(), o.DestinationKind.IsSet()
+}
+
+// HasDestinationKind returns a boolean if a field has been set.
+func (o *ListWorldEarningPayoutsItem) HasDestinationKind() bool {
+	if o != nil && o.DestinationKind.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDestinationKind gets a reference to the given NullableString and assigns it to the DestinationKind field.
+func (o *ListWorldEarningPayoutsItem) SetDestinationKind(v string) {
+	o.DestinationKind.Set(&v)
+}
+// SetDestinationKindNil sets the value for DestinationKind to be an explicit nil
+func (o *ListWorldEarningPayoutsItem) SetDestinationKindNil() {
+	o.DestinationKind.Set(nil)
+}
+
+// UnsetDestinationKind ensures that no value is present for DestinationKind, not even an explicit nil
+func (o *ListWorldEarningPayoutsItem) UnsetDestinationKind() {
+	o.DestinationKind.Unset()
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListWorldEarningPayoutsItem) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldEarningPayoutsItem) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListWorldEarningPayoutsItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+// GetPaidAt returns the PaidAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldEarningPayoutsItem) GetPaidAt() string {
+	if o == nil || o.PaidAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PaidAt.Get()
+}
+
+// GetPaidAtOk returns a tuple with the PaidAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldEarningPayoutsItem) GetPaidAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PaidAt.Get(), o.PaidAt.IsSet()
+}
+
+// HasPaidAt returns a boolean if a field has been set.
+func (o *ListWorldEarningPayoutsItem) HasPaidAt() bool {
+	if o != nil && o.PaidAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPaidAt gets a reference to the given NullableString and assigns it to the PaidAt field.
+func (o *ListWorldEarningPayoutsItem) SetPaidAt(v string) {
+	o.PaidAt.Set(&v)
+}
+// SetPaidAtNil sets the value for PaidAt to be an explicit nil
+func (o *ListWorldEarningPayoutsItem) SetPaidAtNil() {
+	o.PaidAt.Set(nil)
+}
+
+// UnsetPaidAt ensures that no value is present for PaidAt, not even an explicit nil
+func (o *ListWorldEarningPayoutsItem) UnsetPaidAt() {
+	o.PaidAt.Unset()
+}
+
+func (o ListWorldEarningPayoutsItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["id"] = o.Id
 	}
 	if true {
-		toSerialize["packageId"] = o.PackageId
+		toSerialize["period"] = o.Period
 	}
 	if true {
-		toSerialize["game"] = o.Game
-	}
-	if true {
-		toSerialize["rewardId"] = o.RewardId
-	}
-	if true {
-		toSerialize["grant"] = o.Grant
-	}
-	if o.Amount.IsSet() {
-		toSerialize["amount"] = o.Amount.Get()
+		toSerialize["amountCents"] = o.AmountCents
 	}
 	if true {
 		toSerialize["status"] = o.Status
 	}
+	if o.Failure.IsSet() {
+		toSerialize["failure"] = o.Failure.Get()
+	}
+	if o.DestinationKind.IsSet() {
+		toSerialize["destinationKind"] = o.DestinationKind.Get()
+	}
 	if true {
-		toSerialize["at"] = o.At
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if o.PaidAt.IsSet() {
+		toSerialize["paidAt"] = o.PaidAt.Get()
 	}
 	return json.Marshal(toSerialize)
 }
 
-type NullableListWorldGameRewardsItem struct {
-	value *ListWorldGameRewardsItem
+type NullableListWorldEarningPayoutsItem struct {
+	value *ListWorldEarningPayoutsItem
 	isSet bool
 }
 
-func (v NullableListWorldGameRewardsItem) Get() *ListWorldGameRewardsItem {
+func (v NullableListWorldEarningPayoutsItem) Get() *ListWorldEarningPayoutsItem {
 	return v.value
 }
 
-func (v *NullableListWorldGameRewardsItem) Set(val *ListWorldGameRewardsItem) {
+func (v *NullableListWorldEarningPayoutsItem) Set(val *ListWorldEarningPayoutsItem) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListWorldGameRewardsItem) IsSet() bool {
+func (v NullableListWorldEarningPayoutsItem) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListWorldGameRewardsItem) Unset() {
+func (v *NullableListWorldEarningPayoutsItem) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListWorldGameRewardsItem(val *ListWorldGameRewardsItem) *NullableListWorldGameRewardsItem {
-	return &NullableListWorldGameRewardsItem{value: val, isSet: true}
+func NewNullableListWorldEarningPayoutsItem(val *ListWorldEarningPayoutsItem) *NullableListWorldEarningPayoutsItem {
+	return &NullableListWorldEarningPayoutsItem{value: val, isSet: true}
 }
 
-func (v NullableListWorldGameRewardsItem) MarshalJSON() ([]byte, error) {
+func (v NullableListWorldEarningPayoutsItem) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListWorldGameRewardsItem) UnmarshalJSON(src []byte) error {
+func (v *NullableListWorldEarningPayoutsItem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListWorldGameRewardsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldGameRewardsResponse struct {
+// ListWorldEarningPayoutsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldEarningPayoutsResponse struct {
 	// The rows.
-	Data []ListWorldGameRewardsItem `json:"data"`
+	Data []ListWorldEarningPayoutsItem `json:"data"`
 	Pagination *Pagination `json:"pagination,omitempty"`
 	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
 	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
 }
 
-// NewListWorldGameRewardsResponse instantiates a new ListWorldGameRewardsResponse object
+// NewListWorldEarningPayoutsResponse instantiates a new ListWorldEarningPayoutsResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListWorldGameRewardsResponse(data []ListWorldGameRewardsItem) *ListWorldGameRewardsResponse {
-	this := ListWorldGameRewardsResponse{}
+func NewListWorldEarningPayoutsResponse(data []ListWorldEarningPayoutsItem) *ListWorldEarningPayoutsResponse {
+	this := ListWorldEarningPayoutsResponse{}
 	this.Data = data
 	return &this
 }
 
-// NewListWorldGameRewardsResponseWithDefaults instantiates a new ListWorldGameRewardsResponse object
+// NewListWorldEarningPayoutsResponseWithDefaults instantiates a new ListWorldEarningPayoutsResponse object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListWorldGameRewardsResponseWithDefaults() *ListWorldGameRewardsResponse {
-	this := ListWorldGameRewardsResponse{}
+func NewListWorldEarningPayoutsResponseWithDefaults() *ListWorldEarningPayoutsResponse {
+	this := ListWorldEarningPayoutsResponse{}
 	return &this
 }
 
 // GetData returns the Data field value
-func (o *ListWorldGameRewardsResponse) GetData() []ListWorldGameRewardsItem {
+func (o *ListWorldEarningPayoutsResponse) GetData() []ListWorldEarningPayoutsItem {
 	if o == nil {
-		var ret []ListWorldGameRewardsItem
+		var ret []ListWorldEarningPayoutsItem
 		return ret
 	}
 
@@ -12126,7 +9459,7 @@ func (o *ListWorldGameRewardsResponse) GetData() []ListWorldGameRewardsItem {
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGameRewardsResponse) GetDataOk() ([]ListWorldGameRewardsItem, bool) {
+func (o *ListWorldEarningPayoutsResponse) GetDataOk() ([]ListWorldEarningPayoutsItem, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -12134,12 +9467,12 @@ func (o *ListWorldGameRewardsResponse) GetDataOk() ([]ListWorldGameRewardsItem, 
 }
 
 // SetData sets field value
-func (o *ListWorldGameRewardsResponse) SetData(v []ListWorldGameRewardsItem) {
+func (o *ListWorldEarningPayoutsResponse) SetData(v []ListWorldEarningPayoutsItem) {
 	o.Data = v
 }
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldGameRewardsResponse) GetPagination() Pagination {
+func (o *ListWorldEarningPayoutsResponse) GetPagination() Pagination {
 	if o == nil || o.Pagination == nil {
 		var ret Pagination
 		return ret
@@ -12149,7 +9482,7 @@ func (o *ListWorldGameRewardsResponse) GetPagination() Pagination {
 
 // GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListWorldGameRewardsResponse) GetPaginationOk() (*Pagination, bool) {
+func (o *ListWorldEarningPayoutsResponse) GetPaginationOk() (*Pagination, bool) {
 	if o == nil || o.Pagination == nil {
 		return nil, false
 	}
@@ -12157,7 +9490,7 @@ func (o *ListWorldGameRewardsResponse) GetPaginationOk() (*Pagination, bool) {
 }
 
 // HasPagination returns a boolean if a field has been set.
-func (o *ListWorldGameRewardsResponse) HasPagination() bool {
+func (o *ListWorldEarningPayoutsResponse) HasPagination() bool {
 	if o != nil && o.Pagination != nil {
 		return true
 	}
@@ -12166,12 +9499,12 @@ func (o *ListWorldGameRewardsResponse) HasPagination() bool {
 }
 
 // SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldGameRewardsResponse) SetPagination(v Pagination) {
+func (o *ListWorldEarningPayoutsResponse) SetPagination(v Pagination) {
 	o.Pagination = &v
 }
 
 // GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldGameRewardsResponse) GetMeta() map[string]map[string]interface{} {
+func (o *ListWorldEarningPayoutsResponse) GetMeta() map[string]map[string]interface{} {
 	if o == nil || o.Meta == nil {
 		var ret map[string]map[string]interface{}
 		return ret
@@ -12181,7 +9514,7 @@ func (o *ListWorldGameRewardsResponse) GetMeta() map[string]map[string]interface
 
 // GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListWorldGameRewardsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+func (o *ListWorldEarningPayoutsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
 	if o == nil || o.Meta == nil {
 		return nil, false
 	}
@@ -12189,7 +9522,7 @@ func (o *ListWorldGameRewardsResponse) GetMetaOk() (map[string]map[string]interf
 }
 
 // HasMeta returns a boolean if a field has been set.
-func (o *ListWorldGameRewardsResponse) HasMeta() bool {
+func (o *ListWorldEarningPayoutsResponse) HasMeta() bool {
 	if o != nil && o.Meta != nil {
 		return true
 	}
@@ -12198,11 +9531,11 @@ func (o *ListWorldGameRewardsResponse) HasMeta() bool {
 }
 
 // SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldGameRewardsResponse) SetMeta(v map[string]map[string]interface{}) {
+func (o *ListWorldEarningPayoutsResponse) SetMeta(v map[string]map[string]interface{}) {
 	o.Meta = v
 }
 
-func (o ListWorldGameRewardsResponse) MarshalJSON() ([]byte, error) {
+func (o ListWorldEarningPayoutsResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["data"] = o.Data
@@ -12216,92 +9549,85 @@ func (o ListWorldGameRewardsResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-type NullableListWorldGameRewardsResponse struct {
-	value *ListWorldGameRewardsResponse
+type NullableListWorldEarningPayoutsResponse struct {
+	value *ListWorldEarningPayoutsResponse
 	isSet bool
 }
 
-func (v NullableListWorldGameRewardsResponse) Get() *ListWorldGameRewardsResponse {
+func (v NullableListWorldEarningPayoutsResponse) Get() *ListWorldEarningPayoutsResponse {
 	return v.value
 }
 
-func (v *NullableListWorldGameRewardsResponse) Set(val *ListWorldGameRewardsResponse) {
+func (v *NullableListWorldEarningPayoutsResponse) Set(val *ListWorldEarningPayoutsResponse) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListWorldGameRewardsResponse) IsSet() bool {
+func (v NullableListWorldEarningPayoutsResponse) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListWorldGameRewardsResponse) Unset() {
+func (v *NullableListWorldEarningPayoutsResponse) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListWorldGameRewardsResponse(val *ListWorldGameRewardsResponse) *NullableListWorldGameRewardsResponse {
-	return &NullableListWorldGameRewardsResponse{value: val, isSet: true}
+func NewNullableListWorldEarningPayoutsResponse(val *ListWorldEarningPayoutsResponse) *NullableListWorldEarningPayoutsResponse {
+	return &NullableListWorldEarningPayoutsResponse{value: val, isSet: true}
 }
 
-func (v NullableListWorldGameRewardsResponse) MarshalJSON() ([]byte, error) {
+func (v NullableListWorldEarningPayoutsResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListWorldGameRewardsResponse) UnmarshalJSON(src []byte) error {
+func (v *NullableListWorldEarningPayoutsResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListWorldGamesItem struct for ListWorldGamesItem
-type ListWorldGamesItem struct {
+// ListWorldExperienceActivityItem struct for ListWorldExperienceActivityItem
+type ListWorldExperienceActivityItem struct {
 	Id string `json:"id"`
-	Slug string `json:"slug"`
-	Name string `json:"name"`
-	Version string `json:"version"`
-	Description string `json:"description"`
-	Mode string `json:"mode"`
-	Players MinMax `json:"players"`
-	Places []ListWorldGamesItemPlacesItem `json:"places"`
-	Rating string `json:"rating"`
-	Scoring NullableGetWorldGameLeaderboardResponseDataScoring `json:"scoring,omitempty"`
-	Contests NullableGetWorldGameResponseDataContests `json:"contests,omitempty"`
-	Rewards []GetWorldGameResponseDataRewards `json:"rewards"`
-	Thumbnail NullableString `json:"thumbnail,omitempty"`
-	Fits map[string]interface{} `json:"fits,omitempty"`
-	Piece GetWorldGameResponseDataPiece `json:"piece"`
-	Author NullableString `json:"author,omitempty"`
+	PlaceId NullableString `json:"placeId,omitempty"`
+	Actor NullableListWorldCollaborationsItemInvitedBy `json:"actor,omitempty"`
+	Via string `json:"via"`
+	Action string `json:"action"`
+	Summary string `json:"summary"`
+	Targets []string `json:"targets"`
+	SeqFrom NullableFloat32 `json:"seqFrom,omitempty"`
+	SeqTo NullableFloat32 `json:"seqTo,omitempty"`
+	Revertible bool `json:"revertible"`
+	RevertedAt NullableString `json:"revertedAt,omitempty"`
+	RevertedBy NullableString `json:"revertedBy,omitempty"`
+	CreatedAt string `json:"createdAt"`
 }
 
-// NewListWorldGamesItem instantiates a new ListWorldGamesItem object
+// NewListWorldExperienceActivityItem instantiates a new ListWorldExperienceActivityItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListWorldGamesItem(id string, slug string, name string, version string, description string, mode string, players MinMax, places []ListWorldGamesItemPlacesItem, rating string, rewards []GetWorldGameResponseDataRewards, piece GetWorldGameResponseDataPiece) *ListWorldGamesItem {
-	this := ListWorldGamesItem{}
+func NewListWorldExperienceActivityItem(id string, via string, action string, summary string, targets []string, revertible bool, createdAt string) *ListWorldExperienceActivityItem {
+	this := ListWorldExperienceActivityItem{}
 	this.Id = id
-	this.Slug = slug
-	this.Name = name
-	this.Version = version
-	this.Description = description
-	this.Mode = mode
-	this.Players = players
-	this.Places = places
-	this.Rating = rating
-	this.Rewards = rewards
-	this.Piece = piece
+	this.Via = via
+	this.Action = action
+	this.Summary = summary
+	this.Targets = targets
+	this.Revertible = revertible
+	this.CreatedAt = createdAt
 	return &this
 }
 
-// NewListWorldGamesItemWithDefaults instantiates a new ListWorldGamesItem object
+// NewListWorldExperienceActivityItemWithDefaults instantiates a new ListWorldExperienceActivityItem object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListWorldGamesItemWithDefaults() *ListWorldGamesItem {
-	this := ListWorldGamesItem{}
+func NewListWorldExperienceActivityItemWithDefaults() *ListWorldExperienceActivityItem {
+	this := ListWorldExperienceActivityItem{}
 	return &this
 }
 
 // GetId returns the Id field value
-func (o *ListWorldGamesItem) GetId() string {
+func (o *ListWorldExperienceActivityItem) GetId() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -12312,7 +9638,7 @@ func (o *ListWorldGamesItem) GetId() string {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamesItem) GetIdOk() (*string, bool) {
+func (o *ListWorldExperienceActivityItem) GetIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -12320,36 +9646,1249 @@ func (o *ListWorldGamesItem) GetIdOk() (*string, bool) {
 }
 
 // SetId sets field value
-func (o *ListWorldGamesItem) SetId(v string) {
+func (o *ListWorldExperienceActivityItem) SetId(v string) {
 	o.Id = v
 }
 
-// GetSlug returns the Slug field value
-func (o *ListWorldGamesItem) GetSlug() string {
+// GetPlaceId returns the PlaceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldExperienceActivityItem) GetPlaceId() string {
+	if o == nil || o.PlaceId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PlaceId.Get()
+}
+
+// GetPlaceIdOk returns a tuple with the PlaceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldExperienceActivityItem) GetPlaceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PlaceId.Get(), o.PlaceId.IsSet()
+}
+
+// HasPlaceId returns a boolean if a field has been set.
+func (o *ListWorldExperienceActivityItem) HasPlaceId() bool {
+	if o != nil && o.PlaceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPlaceId gets a reference to the given NullableString and assigns it to the PlaceId field.
+func (o *ListWorldExperienceActivityItem) SetPlaceId(v string) {
+	o.PlaceId.Set(&v)
+}
+// SetPlaceIdNil sets the value for PlaceId to be an explicit nil
+func (o *ListWorldExperienceActivityItem) SetPlaceIdNil() {
+	o.PlaceId.Set(nil)
+}
+
+// UnsetPlaceId ensures that no value is present for PlaceId, not even an explicit nil
+func (o *ListWorldExperienceActivityItem) UnsetPlaceId() {
+	o.PlaceId.Unset()
+}
+
+// GetActor returns the Actor field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldExperienceActivityItem) GetActor() ListWorldCollaborationsItemInvitedBy {
+	if o == nil || o.Actor.Get() == nil {
+		var ret ListWorldCollaborationsItemInvitedBy
+		return ret
+	}
+	return *o.Actor.Get()
+}
+
+// GetActorOk returns a tuple with the Actor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldExperienceActivityItem) GetActorOk() (*ListWorldCollaborationsItemInvitedBy, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Actor.Get(), o.Actor.IsSet()
+}
+
+// HasActor returns a boolean if a field has been set.
+func (o *ListWorldExperienceActivityItem) HasActor() bool {
+	if o != nil && o.Actor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetActor gets a reference to the given NullableListWorldCollaborationsItemInvitedBy and assigns it to the Actor field.
+func (o *ListWorldExperienceActivityItem) SetActor(v ListWorldCollaborationsItemInvitedBy) {
+	o.Actor.Set(&v)
+}
+// SetActorNil sets the value for Actor to be an explicit nil
+func (o *ListWorldExperienceActivityItem) SetActorNil() {
+	o.Actor.Set(nil)
+}
+
+// UnsetActor ensures that no value is present for Actor, not even an explicit nil
+func (o *ListWorldExperienceActivityItem) UnsetActor() {
+	o.Actor.Unset()
+}
+
+// GetVia returns the Via field value
+func (o *ListWorldExperienceActivityItem) GetVia() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Slug
+	return o.Via
 }
 
-// GetSlugOk returns a tuple with the Slug field value
+// GetViaOk returns a tuple with the Via field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamesItem) GetSlugOk() (*string, bool) {
+func (o *ListWorldExperienceActivityItem) GetViaOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Slug, true
+	return &o.Via, true
 }
 
-// SetSlug sets field value
-func (o *ListWorldGamesItem) SetSlug(v string) {
-	o.Slug = v
+// SetVia sets field value
+func (o *ListWorldExperienceActivityItem) SetVia(v string) {
+	o.Via = v
+}
+
+// GetAction returns the Action field value
+func (o *ListWorldExperienceActivityItem) GetAction() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Action
+}
+
+// GetActionOk returns a tuple with the Action field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceActivityItem) GetActionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Action, true
+}
+
+// SetAction sets field value
+func (o *ListWorldExperienceActivityItem) SetAction(v string) {
+	o.Action = v
+}
+
+// GetSummary returns the Summary field value
+func (o *ListWorldExperienceActivityItem) GetSummary() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Summary
+}
+
+// GetSummaryOk returns a tuple with the Summary field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceActivityItem) GetSummaryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Summary, true
+}
+
+// SetSummary sets field value
+func (o *ListWorldExperienceActivityItem) SetSummary(v string) {
+	o.Summary = v
+}
+
+// GetTargets returns the Targets field value
+func (o *ListWorldExperienceActivityItem) GetTargets() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Targets
+}
+
+// GetTargetsOk returns a tuple with the Targets field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceActivityItem) GetTargetsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Targets, true
+}
+
+// SetTargets sets field value
+func (o *ListWorldExperienceActivityItem) SetTargets(v []string) {
+	o.Targets = v
+}
+
+// GetSeqFrom returns the SeqFrom field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldExperienceActivityItem) GetSeqFrom() float32 {
+	if o == nil || o.SeqFrom.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.SeqFrom.Get()
+}
+
+// GetSeqFromOk returns a tuple with the SeqFrom field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldExperienceActivityItem) GetSeqFromOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SeqFrom.Get(), o.SeqFrom.IsSet()
+}
+
+// HasSeqFrom returns a boolean if a field has been set.
+func (o *ListWorldExperienceActivityItem) HasSeqFrom() bool {
+	if o != nil && o.SeqFrom.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSeqFrom gets a reference to the given NullableFloat32 and assigns it to the SeqFrom field.
+func (o *ListWorldExperienceActivityItem) SetSeqFrom(v float32) {
+	o.SeqFrom.Set(&v)
+}
+// SetSeqFromNil sets the value for SeqFrom to be an explicit nil
+func (o *ListWorldExperienceActivityItem) SetSeqFromNil() {
+	o.SeqFrom.Set(nil)
+}
+
+// UnsetSeqFrom ensures that no value is present for SeqFrom, not even an explicit nil
+func (o *ListWorldExperienceActivityItem) UnsetSeqFrom() {
+	o.SeqFrom.Unset()
+}
+
+// GetSeqTo returns the SeqTo field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldExperienceActivityItem) GetSeqTo() float32 {
+	if o == nil || o.SeqTo.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.SeqTo.Get()
+}
+
+// GetSeqToOk returns a tuple with the SeqTo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldExperienceActivityItem) GetSeqToOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SeqTo.Get(), o.SeqTo.IsSet()
+}
+
+// HasSeqTo returns a boolean if a field has been set.
+func (o *ListWorldExperienceActivityItem) HasSeqTo() bool {
+	if o != nil && o.SeqTo.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSeqTo gets a reference to the given NullableFloat32 and assigns it to the SeqTo field.
+func (o *ListWorldExperienceActivityItem) SetSeqTo(v float32) {
+	o.SeqTo.Set(&v)
+}
+// SetSeqToNil sets the value for SeqTo to be an explicit nil
+func (o *ListWorldExperienceActivityItem) SetSeqToNil() {
+	o.SeqTo.Set(nil)
+}
+
+// UnsetSeqTo ensures that no value is present for SeqTo, not even an explicit nil
+func (o *ListWorldExperienceActivityItem) UnsetSeqTo() {
+	o.SeqTo.Unset()
+}
+
+// GetRevertible returns the Revertible field value
+func (o *ListWorldExperienceActivityItem) GetRevertible() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Revertible
+}
+
+// GetRevertibleOk returns a tuple with the Revertible field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceActivityItem) GetRevertibleOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Revertible, true
+}
+
+// SetRevertible sets field value
+func (o *ListWorldExperienceActivityItem) SetRevertible(v bool) {
+	o.Revertible = v
+}
+
+// GetRevertedAt returns the RevertedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldExperienceActivityItem) GetRevertedAt() string {
+	if o == nil || o.RevertedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.RevertedAt.Get()
+}
+
+// GetRevertedAtOk returns a tuple with the RevertedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldExperienceActivityItem) GetRevertedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RevertedAt.Get(), o.RevertedAt.IsSet()
+}
+
+// HasRevertedAt returns a boolean if a field has been set.
+func (o *ListWorldExperienceActivityItem) HasRevertedAt() bool {
+	if o != nil && o.RevertedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRevertedAt gets a reference to the given NullableString and assigns it to the RevertedAt field.
+func (o *ListWorldExperienceActivityItem) SetRevertedAt(v string) {
+	o.RevertedAt.Set(&v)
+}
+// SetRevertedAtNil sets the value for RevertedAt to be an explicit nil
+func (o *ListWorldExperienceActivityItem) SetRevertedAtNil() {
+	o.RevertedAt.Set(nil)
+}
+
+// UnsetRevertedAt ensures that no value is present for RevertedAt, not even an explicit nil
+func (o *ListWorldExperienceActivityItem) UnsetRevertedAt() {
+	o.RevertedAt.Unset()
+}
+
+// GetRevertedBy returns the RevertedBy field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldExperienceActivityItem) GetRevertedBy() string {
+	if o == nil || o.RevertedBy.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.RevertedBy.Get()
+}
+
+// GetRevertedByOk returns a tuple with the RevertedBy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldExperienceActivityItem) GetRevertedByOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RevertedBy.Get(), o.RevertedBy.IsSet()
+}
+
+// HasRevertedBy returns a boolean if a field has been set.
+func (o *ListWorldExperienceActivityItem) HasRevertedBy() bool {
+	if o != nil && o.RevertedBy.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRevertedBy gets a reference to the given NullableString and assigns it to the RevertedBy field.
+func (o *ListWorldExperienceActivityItem) SetRevertedBy(v string) {
+	o.RevertedBy.Set(&v)
+}
+// SetRevertedByNil sets the value for RevertedBy to be an explicit nil
+func (o *ListWorldExperienceActivityItem) SetRevertedByNil() {
+	o.RevertedBy.Set(nil)
+}
+
+// UnsetRevertedBy ensures that no value is present for RevertedBy, not even an explicit nil
+func (o *ListWorldExperienceActivityItem) UnsetRevertedBy() {
+	o.RevertedBy.Unset()
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListWorldExperienceActivityItem) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceActivityItem) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListWorldExperienceActivityItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+func (o ListWorldExperienceActivityItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if o.PlaceId.IsSet() {
+		toSerialize["placeId"] = o.PlaceId.Get()
+	}
+	if o.Actor.IsSet() {
+		toSerialize["actor"] = o.Actor.Get()
+	}
+	if true {
+		toSerialize["via"] = o.Via
+	}
+	if true {
+		toSerialize["action"] = o.Action
+	}
+	if true {
+		toSerialize["summary"] = o.Summary
+	}
+	if true {
+		toSerialize["targets"] = o.Targets
+	}
+	if o.SeqFrom.IsSet() {
+		toSerialize["seqFrom"] = o.SeqFrom.Get()
+	}
+	if o.SeqTo.IsSet() {
+		toSerialize["seqTo"] = o.SeqTo.Get()
+	}
+	if true {
+		toSerialize["revertible"] = o.Revertible
+	}
+	if o.RevertedAt.IsSet() {
+		toSerialize["revertedAt"] = o.RevertedAt.Get()
+	}
+	if o.RevertedBy.IsSet() {
+		toSerialize["revertedBy"] = o.RevertedBy.Get()
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldExperienceActivityItem struct {
+	value *ListWorldExperienceActivityItem
+	isSet bool
+}
+
+func (v NullableListWorldExperienceActivityItem) Get() *ListWorldExperienceActivityItem {
+	return v.value
+}
+
+func (v *NullableListWorldExperienceActivityItem) Set(val *ListWorldExperienceActivityItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldExperienceActivityItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldExperienceActivityItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldExperienceActivityItem(val *ListWorldExperienceActivityItem) *NullableListWorldExperienceActivityItem {
+	return &NullableListWorldExperienceActivityItem{value: val, isSet: true}
+}
+
+func (v NullableListWorldExperienceActivityItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldExperienceActivityItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldExperienceActivityResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldExperienceActivityResponse struct {
+	// The rows.
+	Data []ListWorldExperienceActivityItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListWorldExperienceActivityResponse instantiates a new ListWorldExperienceActivityResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldExperienceActivityResponse(data []ListWorldExperienceActivityItem) *ListWorldExperienceActivityResponse {
+	this := ListWorldExperienceActivityResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListWorldExperienceActivityResponseWithDefaults instantiates a new ListWorldExperienceActivityResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldExperienceActivityResponseWithDefaults() *ListWorldExperienceActivityResponse {
+	this := ListWorldExperienceActivityResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListWorldExperienceActivityResponse) GetData() []ListWorldExperienceActivityItem {
+	if o == nil {
+		var ret []ListWorldExperienceActivityItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceActivityResponse) GetDataOk() ([]ListWorldExperienceActivityItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListWorldExperienceActivityResponse) SetData(v []ListWorldExperienceActivityItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListWorldExperienceActivityResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceActivityResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListWorldExperienceActivityResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListWorldExperienceActivityResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListWorldExperienceActivityResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceActivityResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListWorldExperienceActivityResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListWorldExperienceActivityResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListWorldExperienceActivityResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldExperienceActivityResponse struct {
+	value *ListWorldExperienceActivityResponse
+	isSet bool
+}
+
+func (v NullableListWorldExperienceActivityResponse) Get() *ListWorldExperienceActivityResponse {
+	return v.value
+}
+
+func (v *NullableListWorldExperienceActivityResponse) Set(val *ListWorldExperienceActivityResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldExperienceActivityResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldExperienceActivityResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldExperienceActivityResponse(val *ListWorldExperienceActivityResponse) *NullableListWorldExperienceActivityResponse {
+	return &NullableListWorldExperienceActivityResponse{value: val, isSet: true}
+}
+
+func (v NullableListWorldExperienceActivityResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldExperienceActivityResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldExperienceAlertsItem struct for ListWorldExperienceAlertsItem
+type ListWorldExperienceAlertsItem struct {
+	Id string `json:"id"`
+	Kind string `json:"kind"`
+	Severity string `json:"severity"`
+	Message string `json:"message"`
+	Data map[string]interface{} `json:"data"`
+	FiredAt string `json:"firedAt"`
+	Delivered bool `json:"delivered"`
+	Suppressed NullableString `json:"suppressed,omitempty"`
+	AcknowledgedAt NullableString `json:"acknowledgedAt,omitempty"`
+}
+
+// NewListWorldExperienceAlertsItem instantiates a new ListWorldExperienceAlertsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldExperienceAlertsItem(id string, kind string, severity string, message string, data map[string]interface{}, firedAt string, delivered bool) *ListWorldExperienceAlertsItem {
+	this := ListWorldExperienceAlertsItem{}
+	this.Id = id
+	this.Kind = kind
+	this.Severity = severity
+	this.Message = message
+	this.Data = data
+	this.FiredAt = firedAt
+	this.Delivered = delivered
+	return &this
+}
+
+// NewListWorldExperienceAlertsItemWithDefaults instantiates a new ListWorldExperienceAlertsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldExperienceAlertsItemWithDefaults() *ListWorldExperienceAlertsItem {
+	this := ListWorldExperienceAlertsItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListWorldExperienceAlertsItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAlertsItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListWorldExperienceAlertsItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetKind returns the Kind field value
+func (o *ListWorldExperienceAlertsItem) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAlertsItem) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *ListWorldExperienceAlertsItem) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetSeverity returns the Severity field value
+func (o *ListWorldExperienceAlertsItem) GetSeverity() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Severity
+}
+
+// GetSeverityOk returns a tuple with the Severity field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAlertsItem) GetSeverityOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Severity, true
+}
+
+// SetSeverity sets field value
+func (o *ListWorldExperienceAlertsItem) SetSeverity(v string) {
+	o.Severity = v
+}
+
+// GetMessage returns the Message field value
+func (o *ListWorldExperienceAlertsItem) GetMessage() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Message
+}
+
+// GetMessageOk returns a tuple with the Message field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAlertsItem) GetMessageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Message, true
+}
+
+// SetMessage sets field value
+func (o *ListWorldExperienceAlertsItem) SetMessage(v string) {
+	o.Message = v
+}
+
+// GetData returns the Data field value
+func (o *ListWorldExperienceAlertsItem) GetData() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAlertsItem) GetDataOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListWorldExperienceAlertsItem) SetData(v map[string]interface{}) {
+	o.Data = v
+}
+
+// GetFiredAt returns the FiredAt field value
+func (o *ListWorldExperienceAlertsItem) GetFiredAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.FiredAt
+}
+
+// GetFiredAtOk returns a tuple with the FiredAt field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAlertsItem) GetFiredAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FiredAt, true
+}
+
+// SetFiredAt sets field value
+func (o *ListWorldExperienceAlertsItem) SetFiredAt(v string) {
+	o.FiredAt = v
+}
+
+// GetDelivered returns the Delivered field value
+func (o *ListWorldExperienceAlertsItem) GetDelivered() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Delivered
+}
+
+// GetDeliveredOk returns a tuple with the Delivered field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAlertsItem) GetDeliveredOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Delivered, true
+}
+
+// SetDelivered sets field value
+func (o *ListWorldExperienceAlertsItem) SetDelivered(v bool) {
+	o.Delivered = v
+}
+
+// GetSuppressed returns the Suppressed field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldExperienceAlertsItem) GetSuppressed() string {
+	if o == nil || o.Suppressed.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Suppressed.Get()
+}
+
+// GetSuppressedOk returns a tuple with the Suppressed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldExperienceAlertsItem) GetSuppressedOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Suppressed.Get(), o.Suppressed.IsSet()
+}
+
+// HasSuppressed returns a boolean if a field has been set.
+func (o *ListWorldExperienceAlertsItem) HasSuppressed() bool {
+	if o != nil && o.Suppressed.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSuppressed gets a reference to the given NullableString and assigns it to the Suppressed field.
+func (o *ListWorldExperienceAlertsItem) SetSuppressed(v string) {
+	o.Suppressed.Set(&v)
+}
+// SetSuppressedNil sets the value for Suppressed to be an explicit nil
+func (o *ListWorldExperienceAlertsItem) SetSuppressedNil() {
+	o.Suppressed.Set(nil)
+}
+
+// UnsetSuppressed ensures that no value is present for Suppressed, not even an explicit nil
+func (o *ListWorldExperienceAlertsItem) UnsetSuppressed() {
+	o.Suppressed.Unset()
+}
+
+// GetAcknowledgedAt returns the AcknowledgedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldExperienceAlertsItem) GetAcknowledgedAt() string {
+	if o == nil || o.AcknowledgedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AcknowledgedAt.Get()
+}
+
+// GetAcknowledgedAtOk returns a tuple with the AcknowledgedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldExperienceAlertsItem) GetAcknowledgedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AcknowledgedAt.Get(), o.AcknowledgedAt.IsSet()
+}
+
+// HasAcknowledgedAt returns a boolean if a field has been set.
+func (o *ListWorldExperienceAlertsItem) HasAcknowledgedAt() bool {
+	if o != nil && o.AcknowledgedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAcknowledgedAt gets a reference to the given NullableString and assigns it to the AcknowledgedAt field.
+func (o *ListWorldExperienceAlertsItem) SetAcknowledgedAt(v string) {
+	o.AcknowledgedAt.Set(&v)
+}
+// SetAcknowledgedAtNil sets the value for AcknowledgedAt to be an explicit nil
+func (o *ListWorldExperienceAlertsItem) SetAcknowledgedAtNil() {
+	o.AcknowledgedAt.Set(nil)
+}
+
+// UnsetAcknowledgedAt ensures that no value is present for AcknowledgedAt, not even an explicit nil
+func (o *ListWorldExperienceAlertsItem) UnsetAcknowledgedAt() {
+	o.AcknowledgedAt.Unset()
+}
+
+func (o ListWorldExperienceAlertsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["severity"] = o.Severity
+	}
+	if true {
+		toSerialize["message"] = o.Message
+	}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if true {
+		toSerialize["firedAt"] = o.FiredAt
+	}
+	if true {
+		toSerialize["delivered"] = o.Delivered
+	}
+	if o.Suppressed.IsSet() {
+		toSerialize["suppressed"] = o.Suppressed.Get()
+	}
+	if o.AcknowledgedAt.IsSet() {
+		toSerialize["acknowledgedAt"] = o.AcknowledgedAt.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldExperienceAlertsItem struct {
+	value *ListWorldExperienceAlertsItem
+	isSet bool
+}
+
+func (v NullableListWorldExperienceAlertsItem) Get() *ListWorldExperienceAlertsItem {
+	return v.value
+}
+
+func (v *NullableListWorldExperienceAlertsItem) Set(val *ListWorldExperienceAlertsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldExperienceAlertsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldExperienceAlertsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldExperienceAlertsItem(val *ListWorldExperienceAlertsItem) *NullableListWorldExperienceAlertsItem {
+	return &NullableListWorldExperienceAlertsItem{value: val, isSet: true}
+}
+
+func (v NullableListWorldExperienceAlertsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldExperienceAlertsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldExperienceAlertsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldExperienceAlertsResponse struct {
+	// The rows.
+	Data []ListWorldExperienceAlertsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListWorldExperienceAlertsResponse instantiates a new ListWorldExperienceAlertsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldExperienceAlertsResponse(data []ListWorldExperienceAlertsItem) *ListWorldExperienceAlertsResponse {
+	this := ListWorldExperienceAlertsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListWorldExperienceAlertsResponseWithDefaults instantiates a new ListWorldExperienceAlertsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldExperienceAlertsResponseWithDefaults() *ListWorldExperienceAlertsResponse {
+	this := ListWorldExperienceAlertsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListWorldExperienceAlertsResponse) GetData() []ListWorldExperienceAlertsItem {
+	if o == nil {
+		var ret []ListWorldExperienceAlertsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAlertsResponse) GetDataOk() ([]ListWorldExperienceAlertsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListWorldExperienceAlertsResponse) SetData(v []ListWorldExperienceAlertsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListWorldExperienceAlertsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAlertsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListWorldExperienceAlertsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListWorldExperienceAlertsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListWorldExperienceAlertsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAlertsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListWorldExperienceAlertsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListWorldExperienceAlertsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListWorldExperienceAlertsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldExperienceAlertsResponse struct {
+	value *ListWorldExperienceAlertsResponse
+	isSet bool
+}
+
+func (v NullableListWorldExperienceAlertsResponse) Get() *ListWorldExperienceAlertsResponse {
+	return v.value
+}
+
+func (v *NullableListWorldExperienceAlertsResponse) Set(val *ListWorldExperienceAlertsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldExperienceAlertsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldExperienceAlertsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldExperienceAlertsResponse(val *ListWorldExperienceAlertsResponse) *NullableListWorldExperienceAlertsResponse {
+	return &NullableListWorldExperienceAlertsResponse{value: val, isSet: true}
+}
+
+func (v NullableListWorldExperienceAlertsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldExperienceAlertsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldExperienceAssetsItem struct for ListWorldExperienceAssetsItem
+type ListWorldExperienceAssetsItem struct {
+	Id string `json:"id"`
+	Name string `json:"name"`
+	Sha256 string `json:"sha256"`
+	MeshPath string `json:"meshPath"`
+	LodPath NullableString `json:"lodPath,omitempty"`
+	// A URL the caller can load now: the plain path once reviewed, else a short-lived signed one.
+	PreviewUrl string `json:"previewUrl"`
+	LodPreviewUrl NullableString `json:"lodPreviewUrl,omitempty"`
+	Bytes float32 `json:"bytes"`
+	Triangles float32 `json:"triangles"`
+	LodTriangles NullableFloat32 `json:"lodTriangles,omitempty"`
+	MeshSize []float32 `json:"meshSize"`
+	HullPoints float32 `json:"hullPoints"`
+	// pending = only you and your team see it until a reviewed publish uses it.
+	Moderation string `json:"moderation"`
+	Report ListCreatorItemModelsItemReport `json:"report"`
+	CreatedAt string `json:"createdAt"`
+}
+
+// NewListWorldExperienceAssetsItem instantiates a new ListWorldExperienceAssetsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldExperienceAssetsItem(id string, name string, sha256 string, meshPath string, previewUrl string, bytes float32, triangles float32, meshSize []float32, hullPoints float32, moderation string, report ListCreatorItemModelsItemReport, createdAt string) *ListWorldExperienceAssetsItem {
+	this := ListWorldExperienceAssetsItem{}
+	this.Id = id
+	this.Name = name
+	this.Sha256 = sha256
+	this.MeshPath = meshPath
+	this.PreviewUrl = previewUrl
+	this.Bytes = bytes
+	this.Triangles = triangles
+	this.MeshSize = meshSize
+	this.HullPoints = hullPoints
+	this.Moderation = moderation
+	this.Report = report
+	this.CreatedAt = createdAt
+	return &this
+}
+
+// NewListWorldExperienceAssetsItemWithDefaults instantiates a new ListWorldExperienceAssetsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldExperienceAssetsItemWithDefaults() *ListWorldExperienceAssetsItem {
+	this := ListWorldExperienceAssetsItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListWorldExperienceAssetsItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAssetsItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListWorldExperienceAssetsItem) SetId(v string) {
+	o.Id = v
 }
 
 // GetName returns the Name field value
-func (o *ListWorldGamesItem) GetName() string {
+func (o *ListWorldExperienceAssetsItem) GetName() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -12360,7 +10899,7 @@ func (o *ListWorldGamesItem) GetName() string {
 
 // GetNameOk returns a tuple with the Name field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamesItem) GetNameOk() (*string, bool) {
+func (o *ListWorldExperienceAssetsItem) GetNameOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -12368,14 +10907,1485 @@ func (o *ListWorldGamesItem) GetNameOk() (*string, bool) {
 }
 
 // SetName sets field value
-func (o *ListWorldGamesItem) SetName(v string) {
+func (o *ListWorldExperienceAssetsItem) SetName(v string) {
 	o.Name = v
 }
 
-// GetVersion returns the Version field value
-func (o *ListWorldGamesItem) GetVersion() string {
+// GetSha256 returns the Sha256 field value
+func (o *ListWorldExperienceAssetsItem) GetSha256() string {
 	if o == nil {
 		var ret string
+		return ret
+	}
+
+	return o.Sha256
+}
+
+// GetSha256Ok returns a tuple with the Sha256 field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAssetsItem) GetSha256Ok() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Sha256, true
+}
+
+// SetSha256 sets field value
+func (o *ListWorldExperienceAssetsItem) SetSha256(v string) {
+	o.Sha256 = v
+}
+
+// GetMeshPath returns the MeshPath field value
+func (o *ListWorldExperienceAssetsItem) GetMeshPath() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MeshPath
+}
+
+// GetMeshPathOk returns a tuple with the MeshPath field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAssetsItem) GetMeshPathOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MeshPath, true
+}
+
+// SetMeshPath sets field value
+func (o *ListWorldExperienceAssetsItem) SetMeshPath(v string) {
+	o.MeshPath = v
+}
+
+// GetLodPath returns the LodPath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldExperienceAssetsItem) GetLodPath() string {
+	if o == nil || o.LodPath.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LodPath.Get()
+}
+
+// GetLodPathOk returns a tuple with the LodPath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldExperienceAssetsItem) GetLodPathOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LodPath.Get(), o.LodPath.IsSet()
+}
+
+// HasLodPath returns a boolean if a field has been set.
+func (o *ListWorldExperienceAssetsItem) HasLodPath() bool {
+	if o != nil && o.LodPath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLodPath gets a reference to the given NullableString and assigns it to the LodPath field.
+func (o *ListWorldExperienceAssetsItem) SetLodPath(v string) {
+	o.LodPath.Set(&v)
+}
+// SetLodPathNil sets the value for LodPath to be an explicit nil
+func (o *ListWorldExperienceAssetsItem) SetLodPathNil() {
+	o.LodPath.Set(nil)
+}
+
+// UnsetLodPath ensures that no value is present for LodPath, not even an explicit nil
+func (o *ListWorldExperienceAssetsItem) UnsetLodPath() {
+	o.LodPath.Unset()
+}
+
+// GetPreviewUrl returns the PreviewUrl field value
+func (o *ListWorldExperienceAssetsItem) GetPreviewUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PreviewUrl
+}
+
+// GetPreviewUrlOk returns a tuple with the PreviewUrl field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAssetsItem) GetPreviewUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PreviewUrl, true
+}
+
+// SetPreviewUrl sets field value
+func (o *ListWorldExperienceAssetsItem) SetPreviewUrl(v string) {
+	o.PreviewUrl = v
+}
+
+// GetLodPreviewUrl returns the LodPreviewUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldExperienceAssetsItem) GetLodPreviewUrl() string {
+	if o == nil || o.LodPreviewUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LodPreviewUrl.Get()
+}
+
+// GetLodPreviewUrlOk returns a tuple with the LodPreviewUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldExperienceAssetsItem) GetLodPreviewUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LodPreviewUrl.Get(), o.LodPreviewUrl.IsSet()
+}
+
+// HasLodPreviewUrl returns a boolean if a field has been set.
+func (o *ListWorldExperienceAssetsItem) HasLodPreviewUrl() bool {
+	if o != nil && o.LodPreviewUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLodPreviewUrl gets a reference to the given NullableString and assigns it to the LodPreviewUrl field.
+func (o *ListWorldExperienceAssetsItem) SetLodPreviewUrl(v string) {
+	o.LodPreviewUrl.Set(&v)
+}
+// SetLodPreviewUrlNil sets the value for LodPreviewUrl to be an explicit nil
+func (o *ListWorldExperienceAssetsItem) SetLodPreviewUrlNil() {
+	o.LodPreviewUrl.Set(nil)
+}
+
+// UnsetLodPreviewUrl ensures that no value is present for LodPreviewUrl, not even an explicit nil
+func (o *ListWorldExperienceAssetsItem) UnsetLodPreviewUrl() {
+	o.LodPreviewUrl.Unset()
+}
+
+// GetBytes returns the Bytes field value
+func (o *ListWorldExperienceAssetsItem) GetBytes() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Bytes
+}
+
+// GetBytesOk returns a tuple with the Bytes field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAssetsItem) GetBytesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Bytes, true
+}
+
+// SetBytes sets field value
+func (o *ListWorldExperienceAssetsItem) SetBytes(v float32) {
+	o.Bytes = v
+}
+
+// GetTriangles returns the Triangles field value
+func (o *ListWorldExperienceAssetsItem) GetTriangles() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Triangles
+}
+
+// GetTrianglesOk returns a tuple with the Triangles field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAssetsItem) GetTrianglesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Triangles, true
+}
+
+// SetTriangles sets field value
+func (o *ListWorldExperienceAssetsItem) SetTriangles(v float32) {
+	o.Triangles = v
+}
+
+// GetLodTriangles returns the LodTriangles field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldExperienceAssetsItem) GetLodTriangles() float32 {
+	if o == nil || o.LodTriangles.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.LodTriangles.Get()
+}
+
+// GetLodTrianglesOk returns a tuple with the LodTriangles field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldExperienceAssetsItem) GetLodTrianglesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LodTriangles.Get(), o.LodTriangles.IsSet()
+}
+
+// HasLodTriangles returns a boolean if a field has been set.
+func (o *ListWorldExperienceAssetsItem) HasLodTriangles() bool {
+	if o != nil && o.LodTriangles.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLodTriangles gets a reference to the given NullableFloat32 and assigns it to the LodTriangles field.
+func (o *ListWorldExperienceAssetsItem) SetLodTriangles(v float32) {
+	o.LodTriangles.Set(&v)
+}
+// SetLodTrianglesNil sets the value for LodTriangles to be an explicit nil
+func (o *ListWorldExperienceAssetsItem) SetLodTrianglesNil() {
+	o.LodTriangles.Set(nil)
+}
+
+// UnsetLodTriangles ensures that no value is present for LodTriangles, not even an explicit nil
+func (o *ListWorldExperienceAssetsItem) UnsetLodTriangles() {
+	o.LodTriangles.Unset()
+}
+
+// GetMeshSize returns the MeshSize field value
+func (o *ListWorldExperienceAssetsItem) GetMeshSize() []float32 {
+	if o == nil {
+		var ret []float32
+		return ret
+	}
+
+	return o.MeshSize
+}
+
+// GetMeshSizeOk returns a tuple with the MeshSize field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAssetsItem) GetMeshSizeOk() ([]float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MeshSize, true
+}
+
+// SetMeshSize sets field value
+func (o *ListWorldExperienceAssetsItem) SetMeshSize(v []float32) {
+	o.MeshSize = v
+}
+
+// GetHullPoints returns the HullPoints field value
+func (o *ListWorldExperienceAssetsItem) GetHullPoints() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.HullPoints
+}
+
+// GetHullPointsOk returns a tuple with the HullPoints field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAssetsItem) GetHullPointsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.HullPoints, true
+}
+
+// SetHullPoints sets field value
+func (o *ListWorldExperienceAssetsItem) SetHullPoints(v float32) {
+	o.HullPoints = v
+}
+
+// GetModeration returns the Moderation field value
+func (o *ListWorldExperienceAssetsItem) GetModeration() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Moderation
+}
+
+// GetModerationOk returns a tuple with the Moderation field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAssetsItem) GetModerationOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Moderation, true
+}
+
+// SetModeration sets field value
+func (o *ListWorldExperienceAssetsItem) SetModeration(v string) {
+	o.Moderation = v
+}
+
+// GetReport returns the Report field value
+func (o *ListWorldExperienceAssetsItem) GetReport() ListCreatorItemModelsItemReport {
+	if o == nil {
+		var ret ListCreatorItemModelsItemReport
+		return ret
+	}
+
+	return o.Report
+}
+
+// GetReportOk returns a tuple with the Report field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAssetsItem) GetReportOk() (*ListCreatorItemModelsItemReport, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Report, true
+}
+
+// SetReport sets field value
+func (o *ListWorldExperienceAssetsItem) SetReport(v ListCreatorItemModelsItemReport) {
+	o.Report = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListWorldExperienceAssetsItem) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAssetsItem) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListWorldExperienceAssetsItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+func (o ListWorldExperienceAssetsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["sha256"] = o.Sha256
+	}
+	if true {
+		toSerialize["meshPath"] = o.MeshPath
+	}
+	if o.LodPath.IsSet() {
+		toSerialize["lodPath"] = o.LodPath.Get()
+	}
+	if true {
+		toSerialize["previewUrl"] = o.PreviewUrl
+	}
+	if o.LodPreviewUrl.IsSet() {
+		toSerialize["lodPreviewUrl"] = o.LodPreviewUrl.Get()
+	}
+	if true {
+		toSerialize["bytes"] = o.Bytes
+	}
+	if true {
+		toSerialize["triangles"] = o.Triangles
+	}
+	if o.LodTriangles.IsSet() {
+		toSerialize["lodTriangles"] = o.LodTriangles.Get()
+	}
+	if true {
+		toSerialize["meshSize"] = o.MeshSize
+	}
+	if true {
+		toSerialize["hullPoints"] = o.HullPoints
+	}
+	if true {
+		toSerialize["moderation"] = o.Moderation
+	}
+	if true {
+		toSerialize["report"] = o.Report
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldExperienceAssetsItem struct {
+	value *ListWorldExperienceAssetsItem
+	isSet bool
+}
+
+func (v NullableListWorldExperienceAssetsItem) Get() *ListWorldExperienceAssetsItem {
+	return v.value
+}
+
+func (v *NullableListWorldExperienceAssetsItem) Set(val *ListWorldExperienceAssetsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldExperienceAssetsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldExperienceAssetsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldExperienceAssetsItem(val *ListWorldExperienceAssetsItem) *NullableListWorldExperienceAssetsItem {
+	return &NullableListWorldExperienceAssetsItem{value: val, isSet: true}
+}
+
+func (v NullableListWorldExperienceAssetsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldExperienceAssetsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldExperienceAssetsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldExperienceAssetsResponse struct {
+	// The rows.
+	Data []ListWorldExperienceAssetsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListWorldExperienceAssetsResponse instantiates a new ListWorldExperienceAssetsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldExperienceAssetsResponse(data []ListWorldExperienceAssetsItem) *ListWorldExperienceAssetsResponse {
+	this := ListWorldExperienceAssetsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListWorldExperienceAssetsResponseWithDefaults instantiates a new ListWorldExperienceAssetsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldExperienceAssetsResponseWithDefaults() *ListWorldExperienceAssetsResponse {
+	this := ListWorldExperienceAssetsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListWorldExperienceAssetsResponse) GetData() []ListWorldExperienceAssetsItem {
+	if o == nil {
+		var ret []ListWorldExperienceAssetsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAssetsResponse) GetDataOk() ([]ListWorldExperienceAssetsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListWorldExperienceAssetsResponse) SetData(v []ListWorldExperienceAssetsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListWorldExperienceAssetsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAssetsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListWorldExperienceAssetsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListWorldExperienceAssetsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListWorldExperienceAssetsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAssetsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListWorldExperienceAssetsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListWorldExperienceAssetsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListWorldExperienceAssetsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldExperienceAssetsResponse struct {
+	value *ListWorldExperienceAssetsResponse
+	isSet bool
+}
+
+func (v NullableListWorldExperienceAssetsResponse) Get() *ListWorldExperienceAssetsResponse {
+	return v.value
+}
+
+func (v *NullableListWorldExperienceAssetsResponse) Set(val *ListWorldExperienceAssetsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldExperienceAssetsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldExperienceAssetsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldExperienceAssetsResponse(val *ListWorldExperienceAssetsResponse) *NullableListWorldExperienceAssetsResponse {
+	return &NullableListWorldExperienceAssetsResponse{value: val, isSet: true}
+}
+
+func (v NullableListWorldExperienceAssetsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldExperienceAssetsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldExperienceAuditItem struct for ListWorldExperienceAuditItem
+type ListWorldExperienceAuditItem struct {
+	Id string `json:"id"`
+	Actor string `json:"actor"`
+	Action string `json:"action"`
+	Detail map[string]interface{} `json:"detail"`
+	At string `json:"at"`
+}
+
+// NewListWorldExperienceAuditItem instantiates a new ListWorldExperienceAuditItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldExperienceAuditItem(id string, actor string, action string, detail map[string]interface{}, at string) *ListWorldExperienceAuditItem {
+	this := ListWorldExperienceAuditItem{}
+	this.Id = id
+	this.Actor = actor
+	this.Action = action
+	this.Detail = detail
+	this.At = at
+	return &this
+}
+
+// NewListWorldExperienceAuditItemWithDefaults instantiates a new ListWorldExperienceAuditItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldExperienceAuditItemWithDefaults() *ListWorldExperienceAuditItem {
+	this := ListWorldExperienceAuditItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListWorldExperienceAuditItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAuditItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListWorldExperienceAuditItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetActor returns the Actor field value
+func (o *ListWorldExperienceAuditItem) GetActor() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Actor
+}
+
+// GetActorOk returns a tuple with the Actor field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAuditItem) GetActorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Actor, true
+}
+
+// SetActor sets field value
+func (o *ListWorldExperienceAuditItem) SetActor(v string) {
+	o.Actor = v
+}
+
+// GetAction returns the Action field value
+func (o *ListWorldExperienceAuditItem) GetAction() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Action
+}
+
+// GetActionOk returns a tuple with the Action field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAuditItem) GetActionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Action, true
+}
+
+// SetAction sets field value
+func (o *ListWorldExperienceAuditItem) SetAction(v string) {
+	o.Action = v
+}
+
+// GetDetail returns the Detail field value
+func (o *ListWorldExperienceAuditItem) GetDetail() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Detail
+}
+
+// GetDetailOk returns a tuple with the Detail field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAuditItem) GetDetailOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Detail, true
+}
+
+// SetDetail sets field value
+func (o *ListWorldExperienceAuditItem) SetDetail(v map[string]interface{}) {
+	o.Detail = v
+}
+
+// GetAt returns the At field value
+func (o *ListWorldExperienceAuditItem) GetAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.At
+}
+
+// GetAtOk returns a tuple with the At field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAuditItem) GetAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.At, true
+}
+
+// SetAt sets field value
+func (o *ListWorldExperienceAuditItem) SetAt(v string) {
+	o.At = v
+}
+
+func (o ListWorldExperienceAuditItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["actor"] = o.Actor
+	}
+	if true {
+		toSerialize["action"] = o.Action
+	}
+	if true {
+		toSerialize["detail"] = o.Detail
+	}
+	if true {
+		toSerialize["at"] = o.At
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldExperienceAuditItem struct {
+	value *ListWorldExperienceAuditItem
+	isSet bool
+}
+
+func (v NullableListWorldExperienceAuditItem) Get() *ListWorldExperienceAuditItem {
+	return v.value
+}
+
+func (v *NullableListWorldExperienceAuditItem) Set(val *ListWorldExperienceAuditItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldExperienceAuditItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldExperienceAuditItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldExperienceAuditItem(val *ListWorldExperienceAuditItem) *NullableListWorldExperienceAuditItem {
+	return &NullableListWorldExperienceAuditItem{value: val, isSet: true}
+}
+
+func (v NullableListWorldExperienceAuditItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldExperienceAuditItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldExperienceAuditResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldExperienceAuditResponse struct {
+	// The rows.
+	Data []ListWorldExperienceAuditItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListWorldExperienceAuditResponse instantiates a new ListWorldExperienceAuditResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldExperienceAuditResponse(data []ListWorldExperienceAuditItem) *ListWorldExperienceAuditResponse {
+	this := ListWorldExperienceAuditResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListWorldExperienceAuditResponseWithDefaults instantiates a new ListWorldExperienceAuditResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldExperienceAuditResponseWithDefaults() *ListWorldExperienceAuditResponse {
+	this := ListWorldExperienceAuditResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListWorldExperienceAuditResponse) GetData() []ListWorldExperienceAuditItem {
+	if o == nil {
+		var ret []ListWorldExperienceAuditItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAuditResponse) GetDataOk() ([]ListWorldExperienceAuditItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListWorldExperienceAuditResponse) SetData(v []ListWorldExperienceAuditItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListWorldExperienceAuditResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAuditResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListWorldExperienceAuditResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListWorldExperienceAuditResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListWorldExperienceAuditResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceAuditResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListWorldExperienceAuditResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListWorldExperienceAuditResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListWorldExperienceAuditResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldExperienceAuditResponse struct {
+	value *ListWorldExperienceAuditResponse
+	isSet bool
+}
+
+func (v NullableListWorldExperienceAuditResponse) Get() *ListWorldExperienceAuditResponse {
+	return v.value
+}
+
+func (v *NullableListWorldExperienceAuditResponse) Set(val *ListWorldExperienceAuditResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldExperienceAuditResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldExperienceAuditResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldExperienceAuditResponse(val *ListWorldExperienceAuditResponse) *NullableListWorldExperienceAuditResponse {
+	return &NullableListWorldExperienceAuditResponse{value: val, isSet: true}
+}
+
+func (v NullableListWorldExperienceAuditResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldExperienceAuditResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldExperienceBansItem struct for ListWorldExperienceBansItem
+type ListWorldExperienceBansItem struct {
+	Sub string `json:"sub"`
+	Reason string `json:"reason"`
+	DisplayReason string `json:"displayReason"`
+	ExpiresAt NullableString `json:"expiresAt,omitempty"`
+	ApplyToAlts bool `json:"applyToAlts"`
+	IssuedBy string `json:"issuedBy"`
+	CreatedAt string `json:"createdAt"`
+}
+
+// NewListWorldExperienceBansItem instantiates a new ListWorldExperienceBansItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldExperienceBansItem(sub string, reason string, displayReason string, applyToAlts bool, issuedBy string, createdAt string) *ListWorldExperienceBansItem {
+	this := ListWorldExperienceBansItem{}
+	this.Sub = sub
+	this.Reason = reason
+	this.DisplayReason = displayReason
+	this.ApplyToAlts = applyToAlts
+	this.IssuedBy = issuedBy
+	this.CreatedAt = createdAt
+	return &this
+}
+
+// NewListWorldExperienceBansItemWithDefaults instantiates a new ListWorldExperienceBansItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldExperienceBansItemWithDefaults() *ListWorldExperienceBansItem {
+	this := ListWorldExperienceBansItem{}
+	return &this
+}
+
+// GetSub returns the Sub field value
+func (o *ListWorldExperienceBansItem) GetSub() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Sub
+}
+
+// GetSubOk returns a tuple with the Sub field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceBansItem) GetSubOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Sub, true
+}
+
+// SetSub sets field value
+func (o *ListWorldExperienceBansItem) SetSub(v string) {
+	o.Sub = v
+}
+
+// GetReason returns the Reason field value
+func (o *ListWorldExperienceBansItem) GetReason() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Reason
+}
+
+// GetReasonOk returns a tuple with the Reason field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceBansItem) GetReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Reason, true
+}
+
+// SetReason sets field value
+func (o *ListWorldExperienceBansItem) SetReason(v string) {
+	o.Reason = v
+}
+
+// GetDisplayReason returns the DisplayReason field value
+func (o *ListWorldExperienceBansItem) GetDisplayReason() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.DisplayReason
+}
+
+// GetDisplayReasonOk returns a tuple with the DisplayReason field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceBansItem) GetDisplayReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DisplayReason, true
+}
+
+// SetDisplayReason sets field value
+func (o *ListWorldExperienceBansItem) SetDisplayReason(v string) {
+	o.DisplayReason = v
+}
+
+// GetExpiresAt returns the ExpiresAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListWorldExperienceBansItem) GetExpiresAt() string {
+	if o == nil || o.ExpiresAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ExpiresAt.Get()
+}
+
+// GetExpiresAtOk returns a tuple with the ExpiresAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListWorldExperienceBansItem) GetExpiresAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ExpiresAt.Get(), o.ExpiresAt.IsSet()
+}
+
+// HasExpiresAt returns a boolean if a field has been set.
+func (o *ListWorldExperienceBansItem) HasExpiresAt() bool {
+	if o != nil && o.ExpiresAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExpiresAt gets a reference to the given NullableString and assigns it to the ExpiresAt field.
+func (o *ListWorldExperienceBansItem) SetExpiresAt(v string) {
+	o.ExpiresAt.Set(&v)
+}
+// SetExpiresAtNil sets the value for ExpiresAt to be an explicit nil
+func (o *ListWorldExperienceBansItem) SetExpiresAtNil() {
+	o.ExpiresAt.Set(nil)
+}
+
+// UnsetExpiresAt ensures that no value is present for ExpiresAt, not even an explicit nil
+func (o *ListWorldExperienceBansItem) UnsetExpiresAt() {
+	o.ExpiresAt.Unset()
+}
+
+// GetApplyToAlts returns the ApplyToAlts field value
+func (o *ListWorldExperienceBansItem) GetApplyToAlts() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ApplyToAlts
+}
+
+// GetApplyToAltsOk returns a tuple with the ApplyToAlts field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceBansItem) GetApplyToAltsOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ApplyToAlts, true
+}
+
+// SetApplyToAlts sets field value
+func (o *ListWorldExperienceBansItem) SetApplyToAlts(v bool) {
+	o.ApplyToAlts = v
+}
+
+// GetIssuedBy returns the IssuedBy field value
+func (o *ListWorldExperienceBansItem) GetIssuedBy() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.IssuedBy
+}
+
+// GetIssuedByOk returns a tuple with the IssuedBy field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceBansItem) GetIssuedByOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.IssuedBy, true
+}
+
+// SetIssuedBy sets field value
+func (o *ListWorldExperienceBansItem) SetIssuedBy(v string) {
+	o.IssuedBy = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListWorldExperienceBansItem) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceBansItem) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListWorldExperienceBansItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+func (o ListWorldExperienceBansItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["sub"] = o.Sub
+	}
+	if true {
+		toSerialize["reason"] = o.Reason
+	}
+	if true {
+		toSerialize["displayReason"] = o.DisplayReason
+	}
+	if o.ExpiresAt.IsSet() {
+		toSerialize["expiresAt"] = o.ExpiresAt.Get()
+	}
+	if true {
+		toSerialize["applyToAlts"] = o.ApplyToAlts
+	}
+	if true {
+		toSerialize["issuedBy"] = o.IssuedBy
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldExperienceBansItem struct {
+	value *ListWorldExperienceBansItem
+	isSet bool
+}
+
+func (v NullableListWorldExperienceBansItem) Get() *ListWorldExperienceBansItem {
+	return v.value
+}
+
+func (v *NullableListWorldExperienceBansItem) Set(val *ListWorldExperienceBansItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldExperienceBansItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldExperienceBansItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldExperienceBansItem(val *ListWorldExperienceBansItem) *NullableListWorldExperienceBansItem {
+	return &NullableListWorldExperienceBansItem{value: val, isSet: true}
+}
+
+func (v NullableListWorldExperienceBansItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldExperienceBansItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldExperienceBansResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldExperienceBansResponse struct {
+	// The rows.
+	Data []ListWorldExperienceBansItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListWorldExperienceBansResponse instantiates a new ListWorldExperienceBansResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldExperienceBansResponse(data []ListWorldExperienceBansItem) *ListWorldExperienceBansResponse {
+	this := ListWorldExperienceBansResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListWorldExperienceBansResponseWithDefaults instantiates a new ListWorldExperienceBansResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldExperienceBansResponseWithDefaults() *ListWorldExperienceBansResponse {
+	this := ListWorldExperienceBansResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListWorldExperienceBansResponse) GetData() []ListWorldExperienceBansItem {
+	if o == nil {
+		var ret []ListWorldExperienceBansItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceBansResponse) GetDataOk() ([]ListWorldExperienceBansItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListWorldExperienceBansResponse) SetData(v []ListWorldExperienceBansItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListWorldExperienceBansResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceBansResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListWorldExperienceBansResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListWorldExperienceBansResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListWorldExperienceBansResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceBansResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListWorldExperienceBansResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListWorldExperienceBansResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListWorldExperienceBansResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldExperienceBansResponse struct {
+	value *ListWorldExperienceBansResponse
+	isSet bool
+}
+
+func (v NullableListWorldExperienceBansResponse) Get() *ListWorldExperienceBansResponse {
+	return v.value
+}
+
+func (v *NullableListWorldExperienceBansResponse) Set(val *ListWorldExperienceBansResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldExperienceBansResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldExperienceBansResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldExperienceBansResponse(val *ListWorldExperienceBansResponse) *NullableListWorldExperienceBansResponse {
+	return &NullableListWorldExperienceBansResponse{value: val, isSet: true}
+}
+
+func (v NullableListWorldExperienceBansResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldExperienceBansResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldExperienceConfigVersionsItem struct for ListWorldExperienceConfigVersionsItem
+type ListWorldExperienceConfigVersionsItem struct {
+	Version float32 `json:"version"`
+	ChangedKeys []string `json:"changedKeys"`
+	Note string `json:"note"`
+	Actor string `json:"actor"`
+	CreatedAt string `json:"createdAt"`
+	Values map[string]interface{} `json:"values"`
+	Rules []WorldExperienceConfigResponseDataRules `json:"rules"`
+}
+
+// NewListWorldExperienceConfigVersionsItem instantiates a new ListWorldExperienceConfigVersionsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldExperienceConfigVersionsItem(version float32, changedKeys []string, note string, actor string, createdAt string, values map[string]interface{}, rules []WorldExperienceConfigResponseDataRules) *ListWorldExperienceConfigVersionsItem {
+	this := ListWorldExperienceConfigVersionsItem{}
+	this.Version = version
+	this.ChangedKeys = changedKeys
+	this.Note = note
+	this.Actor = actor
+	this.CreatedAt = createdAt
+	this.Values = values
+	this.Rules = rules
+	return &this
+}
+
+// NewListWorldExperienceConfigVersionsItemWithDefaults instantiates a new ListWorldExperienceConfigVersionsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldExperienceConfigVersionsItemWithDefaults() *ListWorldExperienceConfigVersionsItem {
+	this := ListWorldExperienceConfigVersionsItem{}
+	return &this
+}
+
+// GetVersion returns the Version field value
+func (o *ListWorldExperienceConfigVersionsItem) GetVersion() float32 {
+	if o == nil {
+		var ret float32
 		return ret
 	}
 
@@ -12384,7 +12394,7 @@ func (o *ListWorldGamesItem) GetVersion() string {
 
 // GetVersionOk returns a tuple with the Version field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamesItem) GetVersionOk() (*string, bool) {
+func (o *ListWorldExperienceConfigVersionsItem) GetVersionOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -12392,599 +12402,648 @@ func (o *ListWorldGamesItem) GetVersionOk() (*string, bool) {
 }
 
 // SetVersion sets field value
-func (o *ListWorldGamesItem) SetVersion(v string) {
+func (o *ListWorldExperienceConfigVersionsItem) SetVersion(v float32) {
 	o.Version = v
 }
 
-// GetDescription returns the Description field value
-func (o *ListWorldGamesItem) GetDescription() string {
+// GetChangedKeys returns the ChangedKeys field value
+func (o *ListWorldExperienceConfigVersionsItem) GetChangedKeys() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.ChangedKeys
+}
+
+// GetChangedKeysOk returns a tuple with the ChangedKeys field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceConfigVersionsItem) GetChangedKeysOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ChangedKeys, true
+}
+
+// SetChangedKeys sets field value
+func (o *ListWorldExperienceConfigVersionsItem) SetChangedKeys(v []string) {
+	o.ChangedKeys = v
+}
+
+// GetNote returns the Note field value
+func (o *ListWorldExperienceConfigVersionsItem) GetNote() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Description
+	return o.Note
 }
 
-// GetDescriptionOk returns a tuple with the Description field value
+// GetNoteOk returns a tuple with the Note field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamesItem) GetDescriptionOk() (*string, bool) {
+func (o *ListWorldExperienceConfigVersionsItem) GetNoteOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Description, true
+	return &o.Note, true
 }
 
-// SetDescription sets field value
-func (o *ListWorldGamesItem) SetDescription(v string) {
-	o.Description = v
+// SetNote sets field value
+func (o *ListWorldExperienceConfigVersionsItem) SetNote(v string) {
+	o.Note = v
 }
 
-// GetMode returns the Mode field value
-func (o *ListWorldGamesItem) GetMode() string {
+// GetActor returns the Actor field value
+func (o *ListWorldExperienceConfigVersionsItem) GetActor() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Mode
+	return o.Actor
 }
 
-// GetModeOk returns a tuple with the Mode field value
+// GetActorOk returns a tuple with the Actor field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamesItem) GetModeOk() (*string, bool) {
+func (o *ListWorldExperienceConfigVersionsItem) GetActorOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Mode, true
+	return &o.Actor, true
 }
 
-// SetMode sets field value
-func (o *ListWorldGamesItem) SetMode(v string) {
-	o.Mode = v
+// SetActor sets field value
+func (o *ListWorldExperienceConfigVersionsItem) SetActor(v string) {
+	o.Actor = v
 }
 
-// GetPlayers returns the Players field value
-func (o *ListWorldGamesItem) GetPlayers() MinMax {
-	if o == nil {
-		var ret MinMax
-		return ret
-	}
-
-	return o.Players
-}
-
-// GetPlayersOk returns a tuple with the Players field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldGamesItem) GetPlayersOk() (*MinMax, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Players, true
-}
-
-// SetPlayers sets field value
-func (o *ListWorldGamesItem) SetPlayers(v MinMax) {
-	o.Players = v
-}
-
-// GetPlaces returns the Places field value
-func (o *ListWorldGamesItem) GetPlaces() []ListWorldGamesItemPlacesItem {
-	if o == nil {
-		var ret []ListWorldGamesItemPlacesItem
-		return ret
-	}
-
-	return o.Places
-}
-
-// GetPlacesOk returns a tuple with the Places field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldGamesItem) GetPlacesOk() ([]ListWorldGamesItemPlacesItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Places, true
-}
-
-// SetPlaces sets field value
-func (o *ListWorldGamesItem) SetPlaces(v []ListWorldGamesItemPlacesItem) {
-	o.Places = v
-}
-
-// GetRating returns the Rating field value
-func (o *ListWorldGamesItem) GetRating() string {
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListWorldExperienceConfigVersionsItem) GetCreatedAt() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Rating
+	return o.CreatedAt
 }
 
-// GetRatingOk returns a tuple with the Rating field value
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamesItem) GetRatingOk() (*string, bool) {
+func (o *ListWorldExperienceConfigVersionsItem) GetCreatedAtOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Rating, true
+	return &o.CreatedAt, true
 }
 
-// SetRating sets field value
-func (o *ListWorldGamesItem) SetRating(v string) {
-	o.Rating = v
+// SetCreatedAt sets field value
+func (o *ListWorldExperienceConfigVersionsItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
 }
 
-// GetScoring returns the Scoring field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldGamesItem) GetScoring() GetWorldGameLeaderboardResponseDataScoring {
-	if o == nil || o.Scoring.Get() == nil {
-		var ret GetWorldGameLeaderboardResponseDataScoring
-		return ret
-	}
-	return *o.Scoring.Get()
-}
-
-// GetScoringOk returns a tuple with the Scoring field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldGamesItem) GetScoringOk() (*GetWorldGameLeaderboardResponseDataScoring, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Scoring.Get(), o.Scoring.IsSet()
-}
-
-// HasScoring returns a boolean if a field has been set.
-func (o *ListWorldGamesItem) HasScoring() bool {
-	if o != nil && o.Scoring.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetScoring gets a reference to the given NullableGetWorldGameLeaderboardResponseDataScoring and assigns it to the Scoring field.
-func (o *ListWorldGamesItem) SetScoring(v GetWorldGameLeaderboardResponseDataScoring) {
-	o.Scoring.Set(&v)
-}
-// SetScoringNil sets the value for Scoring to be an explicit nil
-func (o *ListWorldGamesItem) SetScoringNil() {
-	o.Scoring.Set(nil)
-}
-
-// UnsetScoring ensures that no value is present for Scoring, not even an explicit nil
-func (o *ListWorldGamesItem) UnsetScoring() {
-	o.Scoring.Unset()
-}
-
-// GetContests returns the Contests field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldGamesItem) GetContests() GetWorldGameResponseDataContests {
-	if o == nil || o.Contests.Get() == nil {
-		var ret GetWorldGameResponseDataContests
-		return ret
-	}
-	return *o.Contests.Get()
-}
-
-// GetContestsOk returns a tuple with the Contests field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldGamesItem) GetContestsOk() (*GetWorldGameResponseDataContests, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Contests.Get(), o.Contests.IsSet()
-}
-
-// HasContests returns a boolean if a field has been set.
-func (o *ListWorldGamesItem) HasContests() bool {
-	if o != nil && o.Contests.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetContests gets a reference to the given NullableGetWorldGameResponseDataContests and assigns it to the Contests field.
-func (o *ListWorldGamesItem) SetContests(v GetWorldGameResponseDataContests) {
-	o.Contests.Set(&v)
-}
-// SetContestsNil sets the value for Contests to be an explicit nil
-func (o *ListWorldGamesItem) SetContestsNil() {
-	o.Contests.Set(nil)
-}
-
-// UnsetContests ensures that no value is present for Contests, not even an explicit nil
-func (o *ListWorldGamesItem) UnsetContests() {
-	o.Contests.Unset()
-}
-
-// GetRewards returns the Rewards field value
-func (o *ListWorldGamesItem) GetRewards() []GetWorldGameResponseDataRewards {
+// GetValues returns the Values field value
+func (o *ListWorldExperienceConfigVersionsItem) GetValues() map[string]interface{} {
 	if o == nil {
-		var ret []GetWorldGameResponseDataRewards
-		return ret
-	}
-
-	return o.Rewards
-}
-
-// GetRewardsOk returns a tuple with the Rewards field value
-// and a boolean to check if the value has been set.
-func (o *ListWorldGamesItem) GetRewardsOk() ([]GetWorldGameResponseDataRewards, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Rewards, true
-}
-
-// SetRewards sets field value
-func (o *ListWorldGamesItem) SetRewards(v []GetWorldGameResponseDataRewards) {
-	o.Rewards = v
-}
-
-// GetThumbnail returns the Thumbnail field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldGamesItem) GetThumbnail() string {
-	if o == nil || o.Thumbnail.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Thumbnail.Get()
-}
-
-// GetThumbnailOk returns a tuple with the Thumbnail field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldGamesItem) GetThumbnailOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Thumbnail.Get(), o.Thumbnail.IsSet()
-}
-
-// HasThumbnail returns a boolean if a field has been set.
-func (o *ListWorldGamesItem) HasThumbnail() bool {
-	if o != nil && o.Thumbnail.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetThumbnail gets a reference to the given NullableString and assigns it to the Thumbnail field.
-func (o *ListWorldGamesItem) SetThumbnail(v string) {
-	o.Thumbnail.Set(&v)
-}
-// SetThumbnailNil sets the value for Thumbnail to be an explicit nil
-func (o *ListWorldGamesItem) SetThumbnailNil() {
-	o.Thumbnail.Set(nil)
-}
-
-// UnsetThumbnail ensures that no value is present for Thumbnail, not even an explicit nil
-func (o *ListWorldGamesItem) UnsetThumbnail() {
-	o.Thumbnail.Unset()
-}
-
-// GetFits returns the Fits field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldGamesItem) GetFits() map[string]interface{} {
-	if o == nil  {
 		var ret map[string]interface{}
 		return ret
 	}
-	return o.Fits
+
+	return o.Values
 }
 
-// GetFitsOk returns a tuple with the Fits field value if set, nil otherwise
+// GetValuesOk returns a tuple with the Values field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldGamesItem) GetFitsOk() (map[string]interface{}, bool) {
-	if o == nil || o.Fits == nil {
+func (o *ListWorldExperienceConfigVersionsItem) GetValuesOk() (map[string]interface{}, bool) {
+	if o == nil  {
 		return nil, false
 	}
-	return o.Fits, true
+	return o.Values, true
 }
 
-// HasFits returns a boolean if a field has been set.
-func (o *ListWorldGamesItem) HasFits() bool {
-	if o != nil && o.Fits != nil {
+// SetValues sets field value
+func (o *ListWorldExperienceConfigVersionsItem) SetValues(v map[string]interface{}) {
+	o.Values = v
+}
+
+// GetRules returns the Rules field value
+func (o *ListWorldExperienceConfigVersionsItem) GetRules() []WorldExperienceConfigResponseDataRules {
+	if o == nil {
+		var ret []WorldExperienceConfigResponseDataRules
+		return ret
+	}
+
+	return o.Rules
+}
+
+// GetRulesOk returns a tuple with the Rules field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceConfigVersionsItem) GetRulesOk() ([]WorldExperienceConfigResponseDataRules, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Rules, true
+}
+
+// SetRules sets field value
+func (o *ListWorldExperienceConfigVersionsItem) SetRules(v []WorldExperienceConfigResponseDataRules) {
+	o.Rules = v
+}
+
+func (o ListWorldExperienceConfigVersionsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["version"] = o.Version
+	}
+	if true {
+		toSerialize["changedKeys"] = o.ChangedKeys
+	}
+	if true {
+		toSerialize["note"] = o.Note
+	}
+	if true {
+		toSerialize["actor"] = o.Actor
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if true {
+		toSerialize["values"] = o.Values
+	}
+	if true {
+		toSerialize["rules"] = o.Rules
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldExperienceConfigVersionsItem struct {
+	value *ListWorldExperienceConfigVersionsItem
+	isSet bool
+}
+
+func (v NullableListWorldExperienceConfigVersionsItem) Get() *ListWorldExperienceConfigVersionsItem {
+	return v.value
+}
+
+func (v *NullableListWorldExperienceConfigVersionsItem) Set(val *ListWorldExperienceConfigVersionsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldExperienceConfigVersionsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldExperienceConfigVersionsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldExperienceConfigVersionsItem(val *ListWorldExperienceConfigVersionsItem) *NullableListWorldExperienceConfigVersionsItem {
+	return &NullableListWorldExperienceConfigVersionsItem{value: val, isSet: true}
+}
+
+func (v NullableListWorldExperienceConfigVersionsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldExperienceConfigVersionsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldExperienceConfigVersionsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldExperienceConfigVersionsResponse struct {
+	// The rows.
+	Data []ListWorldExperienceConfigVersionsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListWorldExperienceConfigVersionsResponse instantiates a new ListWorldExperienceConfigVersionsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldExperienceConfigVersionsResponse(data []ListWorldExperienceConfigVersionsItem) *ListWorldExperienceConfigVersionsResponse {
+	this := ListWorldExperienceConfigVersionsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListWorldExperienceConfigVersionsResponseWithDefaults instantiates a new ListWorldExperienceConfigVersionsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldExperienceConfigVersionsResponseWithDefaults() *ListWorldExperienceConfigVersionsResponse {
+	this := ListWorldExperienceConfigVersionsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListWorldExperienceConfigVersionsResponse) GetData() []ListWorldExperienceConfigVersionsItem {
+	if o == nil {
+		var ret []ListWorldExperienceConfigVersionsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceConfigVersionsResponse) GetDataOk() ([]ListWorldExperienceConfigVersionsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListWorldExperienceConfigVersionsResponse) SetData(v []ListWorldExperienceConfigVersionsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListWorldExperienceConfigVersionsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceConfigVersionsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListWorldExperienceConfigVersionsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
 		return true
 	}
 
 	return false
 }
 
-// SetFits gets a reference to the given map[string]interface{} and assigns it to the Fits field.
-func (o *ListWorldGamesItem) SetFits(v map[string]interface{}) {
-	o.Fits = v
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListWorldExperienceConfigVersionsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
 }
 
-// GetPiece returns the Piece field value
-func (o *ListWorldGamesItem) GetPiece() GetWorldGameResponseDataPiece {
-	if o == nil {
-		var ret GetWorldGameResponseDataPiece
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListWorldExperienceConfigVersionsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
 		return ret
 	}
-
-	return o.Piece
+	return o.Meta
 }
 
-// GetPieceOk returns a tuple with the Piece field value
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamesItem) GetPieceOk() (*GetWorldGameResponseDataPiece, bool) {
-	if o == nil  {
+func (o *ListWorldExperienceConfigVersionsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
 		return nil, false
 	}
-	return &o.Piece, true
+	return o.Meta, true
 }
 
-// SetPiece sets field value
-func (o *ListWorldGamesItem) SetPiece(v GetWorldGameResponseDataPiece) {
-	o.Piece = v
+// HasMeta returns a boolean if a field has been set.
+func (o *ListWorldExperienceConfigVersionsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
 }
 
-// GetAuthor returns the Author field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListWorldGamesItem) GetAuthor() string {
-	if o == nil || o.Author.Get() == nil {
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListWorldExperienceConfigVersionsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListWorldExperienceConfigVersionsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListWorldExperienceConfigVersionsResponse struct {
+	value *ListWorldExperienceConfigVersionsResponse
+	isSet bool
+}
+
+func (v NullableListWorldExperienceConfigVersionsResponse) Get() *ListWorldExperienceConfigVersionsResponse {
+	return v.value
+}
+
+func (v *NullableListWorldExperienceConfigVersionsResponse) Set(val *ListWorldExperienceConfigVersionsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListWorldExperienceConfigVersionsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListWorldExperienceConfigVersionsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListWorldExperienceConfigVersionsResponse(val *ListWorldExperienceConfigVersionsResponse) *NullableListWorldExperienceConfigVersionsResponse {
+	return &NullableListWorldExperienceConfigVersionsResponse{value: val, isSet: true}
+}
+
+func (v NullableListWorldExperienceConfigVersionsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListWorldExperienceConfigVersionsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListWorldExperienceDatastoreEntriesItem struct for ListWorldExperienceDatastoreEntriesItem
+type ListWorldExperienceDatastoreEntriesItem struct {
+	Key string `json:"key"`
+	Scope string `json:"scope"`
+	Version float32 `json:"version"`
+	SizeBytes float32 `json:"sizeBytes"`
+	UserIds []string `json:"userIds"`
+	UpdatedAt string `json:"updatedAt"`
+}
+
+// NewListWorldExperienceDatastoreEntriesItem instantiates a new ListWorldExperienceDatastoreEntriesItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListWorldExperienceDatastoreEntriesItem(key string, scope string, version float32, sizeBytes float32, userIds []string, updatedAt string) *ListWorldExperienceDatastoreEntriesItem {
+	this := ListWorldExperienceDatastoreEntriesItem{}
+	this.Key = key
+	this.Scope = scope
+	this.Version = version
+	this.SizeBytes = sizeBytes
+	this.UserIds = userIds
+	this.UpdatedAt = updatedAt
+	return &this
+}
+
+// NewListWorldExperienceDatastoreEntriesItemWithDefaults instantiates a new ListWorldExperienceDatastoreEntriesItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListWorldExperienceDatastoreEntriesItemWithDefaults() *ListWorldExperienceDatastoreEntriesItem {
+	this := ListWorldExperienceDatastoreEntriesItem{}
+	return &this
+}
+
+// GetKey returns the Key field value
+func (o *ListWorldExperienceDatastoreEntriesItem) GetKey() string {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Author.Get()
+
+	return o.Key
 }
 
-// GetAuthorOk returns a tuple with the Author field value if set, nil otherwise
+// GetKeyOk returns a tuple with the Key field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListWorldGamesItem) GetAuthorOk() (*string, bool) {
+func (o *ListWorldExperienceDatastoreEntriesItem) GetKeyOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.Author.Get(), o.Author.IsSet()
+	return &o.Key, true
 }
 
-// HasAuthor returns a boolean if a field has been set.
-func (o *ListWorldGamesItem) HasAuthor() bool {
-	if o != nil && o.Author.IsSet() {
-		return true
+// SetKey sets field value
+func (o *ListWorldExperienceDatastoreEntriesItem) SetKey(v string) {
+	o.Key = v
+}
+
+// GetScope returns the Scope field value
+func (o *ListWorldExperienceDatastoreEntriesItem) GetScope() string {
+	if o == nil {
+		var ret string
+		return ret
 	}
 
-	return false
+	return o.Scope
 }
 
-// SetAuthor gets a reference to the given NullableString and assigns it to the Author field.
-func (o *ListWorldGamesItem) SetAuthor(v string) {
-	o.Author.Set(&v)
-}
-// SetAuthorNil sets the value for Author to be an explicit nil
-func (o *ListWorldGamesItem) SetAuthorNil() {
-	o.Author.Set(nil)
-}
-
-// UnsetAuthor ensures that no value is present for Author, not even an explicit nil
-func (o *ListWorldGamesItem) UnsetAuthor() {
-	o.Author.Unset()
+// GetScopeOk returns a tuple with the Scope field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceDatastoreEntriesItem) GetScopeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Scope, true
 }
 
-func (o ListWorldGamesItem) MarshalJSON() ([]byte, error) {
+// SetScope sets field value
+func (o *ListWorldExperienceDatastoreEntriesItem) SetScope(v string) {
+	o.Scope = v
+}
+
+// GetVersion returns the Version field value
+func (o *ListWorldExperienceDatastoreEntriesItem) GetVersion() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Version
+}
+
+// GetVersionOk returns a tuple with the Version field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceDatastoreEntriesItem) GetVersionOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Version, true
+}
+
+// SetVersion sets field value
+func (o *ListWorldExperienceDatastoreEntriesItem) SetVersion(v float32) {
+	o.Version = v
+}
+
+// GetSizeBytes returns the SizeBytes field value
+func (o *ListWorldExperienceDatastoreEntriesItem) GetSizeBytes() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.SizeBytes
+}
+
+// GetSizeBytesOk returns a tuple with the SizeBytes field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceDatastoreEntriesItem) GetSizeBytesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SizeBytes, true
+}
+
+// SetSizeBytes sets field value
+func (o *ListWorldExperienceDatastoreEntriesItem) SetSizeBytes(v float32) {
+	o.SizeBytes = v
+}
+
+// GetUserIds returns the UserIds field value
+func (o *ListWorldExperienceDatastoreEntriesItem) GetUserIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.UserIds
+}
+
+// GetUserIdsOk returns a tuple with the UserIds field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceDatastoreEntriesItem) GetUserIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UserIds, true
+}
+
+// SetUserIds sets field value
+func (o *ListWorldExperienceDatastoreEntriesItem) SetUserIds(v []string) {
+	o.UserIds = v
+}
+
+// GetUpdatedAt returns the UpdatedAt field value
+func (o *ListWorldExperienceDatastoreEntriesItem) GetUpdatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UpdatedAt
+}
+
+// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceDatastoreEntriesItem) GetUpdatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UpdatedAt, true
+}
+
+// SetUpdatedAt sets field value
+func (o *ListWorldExperienceDatastoreEntriesItem) SetUpdatedAt(v string) {
+	o.UpdatedAt = v
+}
+
+func (o ListWorldExperienceDatastoreEntriesItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
-		toSerialize["id"] = o.Id
+		toSerialize["key"] = o.Key
 	}
 	if true {
-		toSerialize["slug"] = o.Slug
-	}
-	if true {
-		toSerialize["name"] = o.Name
+		toSerialize["scope"] = o.Scope
 	}
 	if true {
 		toSerialize["version"] = o.Version
 	}
 	if true {
-		toSerialize["description"] = o.Description
+		toSerialize["sizeBytes"] = o.SizeBytes
 	}
 	if true {
-		toSerialize["mode"] = o.Mode
+		toSerialize["userIds"] = o.UserIds
 	}
 	if true {
-		toSerialize["players"] = o.Players
-	}
-	if true {
-		toSerialize["places"] = o.Places
-	}
-	if true {
-		toSerialize["rating"] = o.Rating
-	}
-	if o.Scoring.IsSet() {
-		toSerialize["scoring"] = o.Scoring.Get()
-	}
-	if o.Contests.IsSet() {
-		toSerialize["contests"] = o.Contests.Get()
-	}
-	if true {
-		toSerialize["rewards"] = o.Rewards
-	}
-	if o.Thumbnail.IsSet() {
-		toSerialize["thumbnail"] = o.Thumbnail.Get()
-	}
-	if o.Fits != nil {
-		toSerialize["fits"] = o.Fits
-	}
-	if true {
-		toSerialize["piece"] = o.Piece
-	}
-	if o.Author.IsSet() {
-		toSerialize["author"] = o.Author.Get()
+		toSerialize["updatedAt"] = o.UpdatedAt
 	}
 	return json.Marshal(toSerialize)
 }
 
-type NullableListWorldGamesItem struct {
-	value *ListWorldGamesItem
+type NullableListWorldExperienceDatastoreEntriesItem struct {
+	value *ListWorldExperienceDatastoreEntriesItem
 	isSet bool
 }
 
-func (v NullableListWorldGamesItem) Get() *ListWorldGamesItem {
+func (v NullableListWorldExperienceDatastoreEntriesItem) Get() *ListWorldExperienceDatastoreEntriesItem {
 	return v.value
 }
 
-func (v *NullableListWorldGamesItem) Set(val *ListWorldGamesItem) {
+func (v *NullableListWorldExperienceDatastoreEntriesItem) Set(val *ListWorldExperienceDatastoreEntriesItem) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListWorldGamesItem) IsSet() bool {
+func (v NullableListWorldExperienceDatastoreEntriesItem) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListWorldGamesItem) Unset() {
+func (v *NullableListWorldExperienceDatastoreEntriesItem) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListWorldGamesItem(val *ListWorldGamesItem) *NullableListWorldGamesItem {
-	return &NullableListWorldGamesItem{value: val, isSet: true}
+func NewNullableListWorldExperienceDatastoreEntriesItem(val *ListWorldExperienceDatastoreEntriesItem) *NullableListWorldExperienceDatastoreEntriesItem {
+	return &NullableListWorldExperienceDatastoreEntriesItem{value: val, isSet: true}
 }
 
-func (v NullableListWorldGamesItem) MarshalJSON() ([]byte, error) {
+func (v NullableListWorldExperienceDatastoreEntriesItem) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListWorldGamesItem) UnmarshalJSON(src []byte) error {
+func (v *NullableListWorldExperienceDatastoreEntriesItem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListWorldGamesItemPlacesItem the model 'ListWorldGamesItemPlacesItem'
-type ListWorldGamesItemPlacesItem string
-
-// List of ListWorldGamesItemPlacesItem
-const (
-	LISTWORLDGAMESITEMPLACESITEM_HOME ListWorldGamesItemPlacesItem = "home"
-	LISTWORLDGAMESITEMPLACESITEM_BOUTIQUE ListWorldGamesItemPlacesItem = "boutique"
-	LISTWORLDGAMESITEMPLACESITEM_SPACE ListWorldGamesItemPlacesItem = "space"
-	LISTWORLDGAMESITEMPLACESITEM_OWN ListWorldGamesItemPlacesItem = "own"
-	LISTWORLDGAMESITEMPLACESITEM_COMMONS ListWorldGamesItemPlacesItem = "commons"
-)
-
-// All allowed values of ListWorldGamesItemPlacesItem enum
-var AllowedListWorldGamesItemPlacesItemEnumValues = []ListWorldGamesItemPlacesItem{
-	"home",
-	"boutique",
-	"space",
-	"own",
-	"commons",
-}
-
-func (v *ListWorldGamesItemPlacesItem) UnmarshalJSON(src []byte) error {
-	var value string
-	err := json.Unmarshal(src, &value)
-	if err != nil {
-		return err
-	}
-	enumTypeValue := ListWorldGamesItemPlacesItem(value)
-	for _, existing := range AllowedListWorldGamesItemPlacesItemEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid ListWorldGamesItemPlacesItem", value)
-}
-
-// NewListWorldGamesItemPlacesItemFromValue returns a pointer to a valid ListWorldGamesItemPlacesItem
-// for the value passed as argument, or an error if the value passed is not allowed by the enum
-func NewListWorldGamesItemPlacesItemFromValue(v string) (*ListWorldGamesItemPlacesItem, error) {
-	ev := ListWorldGamesItemPlacesItem(v)
-	if ev.IsValid() {
-		return &ev, nil
-	} else {
-		return nil, fmt.Errorf("invalid value '%v' for ListWorldGamesItemPlacesItem: valid values are %v", v, AllowedListWorldGamesItemPlacesItemEnumValues)
-	}
-}
-
-// IsValid return true if the value is valid for the enum, false otherwise
-func (v ListWorldGamesItemPlacesItem) IsValid() bool {
-	for _, existing := range AllowedListWorldGamesItemPlacesItemEnumValues {
-		if existing == v {
-			return true
-		}
-	}
-	return false
-}
-
-// Ptr returns reference to ListWorldGamesItemPlacesItem value
-func (v ListWorldGamesItemPlacesItem) Ptr() *ListWorldGamesItemPlacesItem {
-	return &v
-}
-
-type NullableListWorldGamesItemPlacesItem struct {
-	value *ListWorldGamesItemPlacesItem
-	isSet bool
-}
-
-func (v NullableListWorldGamesItemPlacesItem) Get() *ListWorldGamesItemPlacesItem {
-	return v.value
-}
-
-func (v *NullableListWorldGamesItemPlacesItem) Set(val *ListWorldGamesItemPlacesItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListWorldGamesItemPlacesItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListWorldGamesItemPlacesItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListWorldGamesItemPlacesItem(val *ListWorldGamesItemPlacesItem) *NullableListWorldGamesItemPlacesItem {
-	return &NullableListWorldGamesItemPlacesItem{value: val, isSet: true}
-}
-
-func (v NullableListWorldGamesItemPlacesItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListWorldGamesItemPlacesItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListWorldGamesResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldGamesResponse struct {
+// ListWorldExperienceDatastoreEntriesResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldExperienceDatastoreEntriesResponse struct {
 	// The rows.
-	Data []ListWorldGamesItem `json:"data"`
+	Data []ListWorldExperienceDatastoreEntriesItem `json:"data"`
 	Pagination *Pagination `json:"pagination,omitempty"`
 	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
 	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
 }
 
-// NewListWorldGamesResponse instantiates a new ListWorldGamesResponse object
+// NewListWorldExperienceDatastoreEntriesResponse instantiates a new ListWorldExperienceDatastoreEntriesResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListWorldGamesResponse(data []ListWorldGamesItem) *ListWorldGamesResponse {
-	this := ListWorldGamesResponse{}
+func NewListWorldExperienceDatastoreEntriesResponse(data []ListWorldExperienceDatastoreEntriesItem) *ListWorldExperienceDatastoreEntriesResponse {
+	this := ListWorldExperienceDatastoreEntriesResponse{}
 	this.Data = data
 	return &this
 }
 
-// NewListWorldGamesResponseWithDefaults instantiates a new ListWorldGamesResponse object
+// NewListWorldExperienceDatastoreEntriesResponseWithDefaults instantiates a new ListWorldExperienceDatastoreEntriesResponse object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListWorldGamesResponseWithDefaults() *ListWorldGamesResponse {
-	this := ListWorldGamesResponse{}
+func NewListWorldExperienceDatastoreEntriesResponseWithDefaults() *ListWorldExperienceDatastoreEntriesResponse {
+	this := ListWorldExperienceDatastoreEntriesResponse{}
 	return &this
 }
 
 // GetData returns the Data field value
-func (o *ListWorldGamesResponse) GetData() []ListWorldGamesItem {
+func (o *ListWorldExperienceDatastoreEntriesResponse) GetData() []ListWorldExperienceDatastoreEntriesItem {
 	if o == nil {
-		var ret []ListWorldGamesItem
+		var ret []ListWorldExperienceDatastoreEntriesItem
 		return ret
 	}
 
@@ -12993,7 +13052,7 @@ func (o *ListWorldGamesResponse) GetData() []ListWorldGamesItem {
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamesResponse) GetDataOk() ([]ListWorldGamesItem, bool) {
+func (o *ListWorldExperienceDatastoreEntriesResponse) GetDataOk() ([]ListWorldExperienceDatastoreEntriesItem, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -13001,12 +13060,12 @@ func (o *ListWorldGamesResponse) GetDataOk() ([]ListWorldGamesItem, bool) {
 }
 
 // SetData sets field value
-func (o *ListWorldGamesResponse) SetData(v []ListWorldGamesItem) {
+func (o *ListWorldExperienceDatastoreEntriesResponse) SetData(v []ListWorldExperienceDatastoreEntriesItem) {
 	o.Data = v
 }
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldGamesResponse) GetPagination() Pagination {
+func (o *ListWorldExperienceDatastoreEntriesResponse) GetPagination() Pagination {
 	if o == nil || o.Pagination == nil {
 		var ret Pagination
 		return ret
@@ -13016,7 +13075,7 @@ func (o *ListWorldGamesResponse) GetPagination() Pagination {
 
 // GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamesResponse) GetPaginationOk() (*Pagination, bool) {
+func (o *ListWorldExperienceDatastoreEntriesResponse) GetPaginationOk() (*Pagination, bool) {
 	if o == nil || o.Pagination == nil {
 		return nil, false
 	}
@@ -13024,7 +13083,7 @@ func (o *ListWorldGamesResponse) GetPaginationOk() (*Pagination, bool) {
 }
 
 // HasPagination returns a boolean if a field has been set.
-func (o *ListWorldGamesResponse) HasPagination() bool {
+func (o *ListWorldExperienceDatastoreEntriesResponse) HasPagination() bool {
 	if o != nil && o.Pagination != nil {
 		return true
 	}
@@ -13033,12 +13092,12 @@ func (o *ListWorldGamesResponse) HasPagination() bool {
 }
 
 // SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldGamesResponse) SetPagination(v Pagination) {
+func (o *ListWorldExperienceDatastoreEntriesResponse) SetPagination(v Pagination) {
 	o.Pagination = &v
 }
 
 // GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldGamesResponse) GetMeta() map[string]map[string]interface{} {
+func (o *ListWorldExperienceDatastoreEntriesResponse) GetMeta() map[string]map[string]interface{} {
 	if o == nil || o.Meta == nil {
 		var ret map[string]map[string]interface{}
 		return ret
@@ -13048,7 +13107,7 @@ func (o *ListWorldGamesResponse) GetMeta() map[string]map[string]interface{} {
 
 // GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListWorldGamesResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+func (o *ListWorldExperienceDatastoreEntriesResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
 	if o == nil || o.Meta == nil {
 		return nil, false
 	}
@@ -13056,7 +13115,7 @@ func (o *ListWorldGamesResponse) GetMetaOk() (map[string]map[string]interface{},
 }
 
 // HasMeta returns a boolean if a field has been set.
-func (o *ListWorldGamesResponse) HasMeta() bool {
+func (o *ListWorldExperienceDatastoreEntriesResponse) HasMeta() bool {
 	if o != nil && o.Meta != nil {
 		return true
 	}
@@ -13065,11 +13124,11 @@ func (o *ListWorldGamesResponse) HasMeta() bool {
 }
 
 // SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldGamesResponse) SetMeta(v map[string]map[string]interface{}) {
+func (o *ListWorldExperienceDatastoreEntriesResponse) SetMeta(v map[string]map[string]interface{}) {
 	o.Meta = v
 }
 
-func (o ListWorldGamesResponse) MarshalJSON() ([]byte, error) {
+func (o ListWorldExperienceDatastoreEntriesResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["data"] = o.Data
@@ -13083,193 +13142,309 @@ func (o ListWorldGamesResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-type NullableListWorldGamesResponse struct {
-	value *ListWorldGamesResponse
+type NullableListWorldExperienceDatastoreEntriesResponse struct {
+	value *ListWorldExperienceDatastoreEntriesResponse
 	isSet bool
 }
 
-func (v NullableListWorldGamesResponse) Get() *ListWorldGamesResponse {
+func (v NullableListWorldExperienceDatastoreEntriesResponse) Get() *ListWorldExperienceDatastoreEntriesResponse {
 	return v.value
 }
 
-func (v *NullableListWorldGamesResponse) Set(val *ListWorldGamesResponse) {
+func (v *NullableListWorldExperienceDatastoreEntriesResponse) Set(val *ListWorldExperienceDatastoreEntriesResponse) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListWorldGamesResponse) IsSet() bool {
+func (v NullableListWorldExperienceDatastoreEntriesResponse) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListWorldGamesResponse) Unset() {
+func (v *NullableListWorldExperienceDatastoreEntriesResponse) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListWorldGamesResponse(val *ListWorldGamesResponse) *NullableListWorldGamesResponse {
-	return &NullableListWorldGamesResponse{value: val, isSet: true}
+func NewNullableListWorldExperienceDatastoreEntriesResponse(val *ListWorldExperienceDatastoreEntriesResponse) *NullableListWorldExperienceDatastoreEntriesResponse {
+	return &NullableListWorldExperienceDatastoreEntriesResponse{value: val, isSet: true}
 }
 
-func (v NullableListWorldGamesResponse) MarshalJSON() ([]byte, error) {
+func (v NullableListWorldExperienceDatastoreEntriesResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListWorldGamesResponse) UnmarshalJSON(src []byte) error {
+func (v *NullableListWorldExperienceDatastoreEntriesResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListWorldHomeBuildingItem struct for ListWorldHomeBuildingItem
-type ListWorldHomeBuildingItem struct {
-	Slug string `json:"slug"`
-	OwnerName string `json:"ownerName"`
+// ListWorldExperienceDatastoreEntryVersionsItem struct for ListWorldExperienceDatastoreEntryVersionsItem
+type ListWorldExperienceDatastoreEntryVersionsItem struct {
+	Version float32 `json:"version"`
+	SizeBytes float32 `json:"sizeBytes"`
+	Deleted bool `json:"deleted"`
+	Author string `json:"author"`
+	Current bool `json:"current"`
+	CreatedAt string `json:"createdAt"`
 }
 
-// NewListWorldHomeBuildingItem instantiates a new ListWorldHomeBuildingItem object
+// NewListWorldExperienceDatastoreEntryVersionsItem instantiates a new ListWorldExperienceDatastoreEntryVersionsItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListWorldHomeBuildingItem(slug string, ownerName string) *ListWorldHomeBuildingItem {
-	this := ListWorldHomeBuildingItem{}
-	this.Slug = slug
-	this.OwnerName = ownerName
+func NewListWorldExperienceDatastoreEntryVersionsItem(version float32, sizeBytes float32, deleted bool, author string, current bool, createdAt string) *ListWorldExperienceDatastoreEntryVersionsItem {
+	this := ListWorldExperienceDatastoreEntryVersionsItem{}
+	this.Version = version
+	this.SizeBytes = sizeBytes
+	this.Deleted = deleted
+	this.Author = author
+	this.Current = current
+	this.CreatedAt = createdAt
 	return &this
 }
 
-// NewListWorldHomeBuildingItemWithDefaults instantiates a new ListWorldHomeBuildingItem object
+// NewListWorldExperienceDatastoreEntryVersionsItemWithDefaults instantiates a new ListWorldExperienceDatastoreEntryVersionsItem object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListWorldHomeBuildingItemWithDefaults() *ListWorldHomeBuildingItem {
-	this := ListWorldHomeBuildingItem{}
+func NewListWorldExperienceDatastoreEntryVersionsItemWithDefaults() *ListWorldExperienceDatastoreEntryVersionsItem {
+	this := ListWorldExperienceDatastoreEntryVersionsItem{}
 	return &this
 }
 
-// GetSlug returns the Slug field value
-func (o *ListWorldHomeBuildingItem) GetSlug() string {
+// GetVersion returns the Version field value
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) GetVersion() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Version
+}
+
+// GetVersionOk returns a tuple with the Version field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) GetVersionOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Version, true
+}
+
+// SetVersion sets field value
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) SetVersion(v float32) {
+	o.Version = v
+}
+
+// GetSizeBytes returns the SizeBytes field value
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) GetSizeBytes() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.SizeBytes
+}
+
+// GetSizeBytesOk returns a tuple with the SizeBytes field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) GetSizeBytesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SizeBytes, true
+}
+
+// SetSizeBytes sets field value
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) SetSizeBytes(v float32) {
+	o.SizeBytes = v
+}
+
+// GetDeleted returns the Deleted field value
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) GetDeleted() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Deleted
+}
+
+// GetDeletedOk returns a tuple with the Deleted field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) GetDeletedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Deleted, true
+}
+
+// SetDeleted sets field value
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) SetDeleted(v bool) {
+	o.Deleted = v
+}
+
+// GetAuthor returns the Author field value
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) GetAuthor() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Slug
+	return o.Author
 }
 
-// GetSlugOk returns a tuple with the Slug field value
+// GetAuthorOk returns a tuple with the Author field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldHomeBuildingItem) GetSlugOk() (*string, bool) {
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) GetAuthorOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Slug, true
+	return &o.Author, true
 }
 
-// SetSlug sets field value
-func (o *ListWorldHomeBuildingItem) SetSlug(v string) {
-	o.Slug = v
+// SetAuthor sets field value
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) SetAuthor(v string) {
+	o.Author = v
 }
 
-// GetOwnerName returns the OwnerName field value
-func (o *ListWorldHomeBuildingItem) GetOwnerName() string {
+// GetCurrent returns the Current field value
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) GetCurrent() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Current
+}
+
+// GetCurrentOk returns a tuple with the Current field value
+// and a boolean to check if the value has been set.
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) GetCurrentOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Current, true
+}
+
+// SetCurrent sets field value
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) SetCurrent(v bool) {
+	o.Current = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) GetCreatedAt() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.OwnerName
+	return o.CreatedAt
 }
 
-// GetOwnerNameOk returns a tuple with the OwnerName field value
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldHomeBuildingItem) GetOwnerNameOk() (*string, bool) {
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) GetCreatedAtOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.OwnerName, true
+	return &o.CreatedAt, true
 }
 
-// SetOwnerName sets field value
-func (o *ListWorldHomeBuildingItem) SetOwnerName(v string) {
-	o.OwnerName = v
+// SetCreatedAt sets field value
+func (o *ListWorldExperienceDatastoreEntryVersionsItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
 }
 
-func (o ListWorldHomeBuildingItem) MarshalJSON() ([]byte, error) {
+func (o ListWorldExperienceDatastoreEntryVersionsItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
-		toSerialize["slug"] = o.Slug
+		toSerialize["version"] = o.Version
 	}
 	if true {
-		toSerialize["ownerName"] = o.OwnerName
+		toSerialize["sizeBytes"] = o.SizeBytes
+	}
+	if true {
+		toSerialize["deleted"] = o.Deleted
+	}
+	if true {
+		toSerialize["author"] = o.Author
+	}
+	if true {
+		toSerialize["current"] = o.Current
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
 	}
 	return json.Marshal(toSerialize)
 }
 
-type NullableListWorldHomeBuildingItem struct {
-	value *ListWorldHomeBuildingItem
+type NullableListWorldExperienceDatastoreEntryVersionsItem struct {
+	value *ListWorldExperienceDatastoreEntryVersionsItem
 	isSet bool
 }
 
-func (v NullableListWorldHomeBuildingItem) Get() *ListWorldHomeBuildingItem {
+func (v NullableListWorldExperienceDatastoreEntryVersionsItem) Get() *ListWorldExperienceDatastoreEntryVersionsItem {
 	return v.value
 }
 
-func (v *NullableListWorldHomeBuildingItem) Set(val *ListWorldHomeBuildingItem) {
+func (v *NullableListWorldExperienceDatastoreEntryVersionsItem) Set(val *ListWorldExperienceDatastoreEntryVersionsItem) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListWorldHomeBuildingItem) IsSet() bool {
+func (v NullableListWorldExperienceDatastoreEntryVersionsItem) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListWorldHomeBuildingItem) Unset() {
+func (v *NullableListWorldExperienceDatastoreEntryVersionsItem) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListWorldHomeBuildingItem(val *ListWorldHomeBuildingItem) *NullableListWorldHomeBuildingItem {
-	return &NullableListWorldHomeBuildingItem{value: val, isSet: true}
+func NewNullableListWorldExperienceDatastoreEntryVersionsItem(val *ListWorldExperienceDatastoreEntryVersionsItem) *NullableListWorldExperienceDatastoreEntryVersionsItem {
+	return &NullableListWorldExperienceDatastoreEntryVersionsItem{value: val, isSet: true}
 }
 
-func (v NullableListWorldHomeBuildingItem) MarshalJSON() ([]byte, error) {
+func (v NullableListWorldExperienceDatastoreEntryVersionsItem) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListWorldHomeBuildingItem) UnmarshalJSON(src []byte) error {
+func (v *NullableListWorldExperienceDatastoreEntryVersionsItem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListWorldHomeBuildingResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListWorldHomeBuildingResponse struct {
+// ListWorldExperienceDatastoreEntryVersionsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListWorldExperienceDatastoreEntryVersionsResponse struct {
 	// The rows.
-	Data []ListWorldHomeBuildingItem `json:"data"`
+	Data []ListWorldExperienceDatastoreEntryVersionsItem `json:"data"`
 	Pagination *Pagination `json:"pagination,omitempty"`
 	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
 	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
 }
 
-// NewListWorldHomeBuildingResponse instantiates a new ListWorldHomeBuildingResponse object
+// NewListWorldExperienceDatastoreEntryVersionsResponse instantiates a new ListWorldExperienceDatastoreEntryVersionsResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListWorldHomeBuildingResponse(data []ListWorldHomeBuildingItem) *ListWorldHomeBuildingResponse {
-	this := ListWorldHomeBuildingResponse{}
+func NewListWorldExperienceDatastoreEntryVersionsResponse(data []ListWorldExperienceDatastoreEntryVersionsItem) *ListWorldExperienceDatastoreEntryVersionsResponse {
+	this := ListWorldExperienceDatastoreEntryVersionsResponse{}
 	this.Data = data
 	return &this
 }
 
-// NewListWorldHomeBuildingResponseWithDefaults instantiates a new ListWorldHomeBuildingResponse object
+// NewListWorldExperienceDatastoreEntryVersionsResponseWithDefaults instantiates a new ListWorldExperienceDatastoreEntryVersionsResponse object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListWorldHomeBuildingResponseWithDefaults() *ListWorldHomeBuildingResponse {
-	this := ListWorldHomeBuildingResponse{}
+func NewListWorldExperienceDatastoreEntryVersionsResponseWithDefaults() *ListWorldExperienceDatastoreEntryVersionsResponse {
+	this := ListWorldExperienceDatastoreEntryVersionsResponse{}
 	return &this
 }
 
 // GetData returns the Data field value
-func (o *ListWorldHomeBuildingResponse) GetData() []ListWorldHomeBuildingItem {
+func (o *ListWorldExperienceDatastoreEntryVersionsResponse) GetData() []ListWorldExperienceDatastoreEntryVersionsItem {
 	if o == nil {
-		var ret []ListWorldHomeBuildingItem
+		var ret []ListWorldExperienceDatastoreEntryVersionsItem
 		return ret
 	}
 
@@ -13278,7 +13453,7 @@ func (o *ListWorldHomeBuildingResponse) GetData() []ListWorldHomeBuildingItem {
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *ListWorldHomeBuildingResponse) GetDataOk() ([]ListWorldHomeBuildingItem, bool) {
+func (o *ListWorldExperienceDatastoreEntryVersionsResponse) GetDataOk() ([]ListWorldExperienceDatastoreEntryVersionsItem, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -13286,12 +13461,12 @@ func (o *ListWorldHomeBuildingResponse) GetDataOk() ([]ListWorldHomeBuildingItem
 }
 
 // SetData sets field value
-func (o *ListWorldHomeBuildingResponse) SetData(v []ListWorldHomeBuildingItem) {
+func (o *ListWorldExperienceDatastoreEntryVersionsResponse) SetData(v []ListWorldExperienceDatastoreEntryVersionsItem) {
 	o.Data = v
 }
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListWorldHomeBuildingResponse) GetPagination() Pagination {
+func (o *ListWorldExperienceDatastoreEntryVersionsResponse) GetPagination() Pagination {
 	if o == nil || o.Pagination == nil {
 		var ret Pagination
 		return ret
@@ -13301,7 +13476,7 @@ func (o *ListWorldHomeBuildingResponse) GetPagination() Pagination {
 
 // GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListWorldHomeBuildingResponse) GetPaginationOk() (*Pagination, bool) {
+func (o *ListWorldExperienceDatastoreEntryVersionsResponse) GetPaginationOk() (*Pagination, bool) {
 	if o == nil || o.Pagination == nil {
 		return nil, false
 	}
@@ -13309,7 +13484,7 @@ func (o *ListWorldHomeBuildingResponse) GetPaginationOk() (*Pagination, bool) {
 }
 
 // HasPagination returns a boolean if a field has been set.
-func (o *ListWorldHomeBuildingResponse) HasPagination() bool {
+func (o *ListWorldExperienceDatastoreEntryVersionsResponse) HasPagination() bool {
 	if o != nil && o.Pagination != nil {
 		return true
 	}
@@ -13318,12 +13493,12 @@ func (o *ListWorldHomeBuildingResponse) HasPagination() bool {
 }
 
 // SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListWorldHomeBuildingResponse) SetPagination(v Pagination) {
+func (o *ListWorldExperienceDatastoreEntryVersionsResponse) SetPagination(v Pagination) {
 	o.Pagination = &v
 }
 
 // GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListWorldHomeBuildingResponse) GetMeta() map[string]map[string]interface{} {
+func (o *ListWorldExperienceDatastoreEntryVersionsResponse) GetMeta() map[string]map[string]interface{} {
 	if o == nil || o.Meta == nil {
 		var ret map[string]map[string]interface{}
 		return ret
@@ -13333,7 +13508,7 @@ func (o *ListWorldHomeBuildingResponse) GetMeta() map[string]map[string]interfac
 
 // GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListWorldHomeBuildingResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+func (o *ListWorldExperienceDatastoreEntryVersionsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
 	if o == nil || o.Meta == nil {
 		return nil, false
 	}
@@ -13341,7 +13516,7 @@ func (o *ListWorldHomeBuildingResponse) GetMetaOk() (map[string]map[string]inter
 }
 
 // HasMeta returns a boolean if a field has been set.
-func (o *ListWorldHomeBuildingResponse) HasMeta() bool {
+func (o *ListWorldExperienceDatastoreEntryVersionsResponse) HasMeta() bool {
 	if o != nil && o.Meta != nil {
 		return true
 	}
@@ -13350,11 +13525,11 @@ func (o *ListWorldHomeBuildingResponse) HasMeta() bool {
 }
 
 // SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListWorldHomeBuildingResponse) SetMeta(v map[string]map[string]interface{}) {
+func (o *ListWorldExperienceDatastoreEntryVersionsResponse) SetMeta(v map[string]map[string]interface{}) {
 	o.Meta = v
 }
 
-func (o ListWorldHomeBuildingResponse) MarshalJSON() ([]byte, error) {
+func (o ListWorldExperienceDatastoreEntryVersionsResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["data"] = o.Data
@@ -13368,38 +13543,38 @@ func (o ListWorldHomeBuildingResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-type NullableListWorldHomeBuildingResponse struct {
-	value *ListWorldHomeBuildingResponse
+type NullableListWorldExperienceDatastoreEntryVersionsResponse struct {
+	value *ListWorldExperienceDatastoreEntryVersionsResponse
 	isSet bool
 }
 
-func (v NullableListWorldHomeBuildingResponse) Get() *ListWorldHomeBuildingResponse {
+func (v NullableListWorldExperienceDatastoreEntryVersionsResponse) Get() *ListWorldExperienceDatastoreEntryVersionsResponse {
 	return v.value
 }
 
-func (v *NullableListWorldHomeBuildingResponse) Set(val *ListWorldHomeBuildingResponse) {
+func (v *NullableListWorldExperienceDatastoreEntryVersionsResponse) Set(val *ListWorldExperienceDatastoreEntryVersionsResponse) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListWorldHomeBuildingResponse) IsSet() bool {
+func (v NullableListWorldExperienceDatastoreEntryVersionsResponse) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListWorldHomeBuildingResponse) Unset() {
+func (v *NullableListWorldExperienceDatastoreEntryVersionsResponse) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListWorldHomeBuildingResponse(val *ListWorldHomeBuildingResponse) *NullableListWorldHomeBuildingResponse {
-	return &NullableListWorldHomeBuildingResponse{value: val, isSet: true}
+func NewNullableListWorldExperienceDatastoreEntryVersionsResponse(val *ListWorldExperienceDatastoreEntryVersionsResponse) *NullableListWorldExperienceDatastoreEntryVersionsResponse {
+	return &NullableListWorldExperienceDatastoreEntryVersionsResponse{value: val, isSet: true}
 }
 
-func (v NullableListWorldHomeBuildingResponse) MarshalJSON() ([]byte, error) {
+func (v NullableListWorldExperienceDatastoreEntryVersionsResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListWorldHomeBuildingResponse) UnmarshalJSON(src []byte) error {
+func (v *NullableListWorldExperienceDatastoreEntryVersionsResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

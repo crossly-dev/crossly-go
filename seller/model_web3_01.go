@@ -15,6 +15,400 @@ import (
 	"time"
 )
 
+// CreateWeb3AlertRequest struct for CreateWeb3AlertRequest
+type CreateWeb3AlertRequest struct {
+	Chain string `json:"chain"`
+	Contract string `json:"contract"`
+	Price string `json:"price"`
+	TokenId *string `json:"tokenId,omitempty"`
+}
+
+// NewCreateWeb3AlertRequest instantiates a new CreateWeb3AlertRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3AlertRequest(chain string, contract string, price string) *CreateWeb3AlertRequest {
+	this := CreateWeb3AlertRequest{}
+	this.Chain = chain
+	this.Contract = contract
+	this.Price = price
+	return &this
+}
+
+// NewCreateWeb3AlertRequestWithDefaults instantiates a new CreateWeb3AlertRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3AlertRequestWithDefaults() *CreateWeb3AlertRequest {
+	this := CreateWeb3AlertRequest{}
+	return &this
+}
+
+// GetChain returns the Chain field value
+func (o *CreateWeb3AlertRequest) GetChain() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Chain
+}
+
+// GetChainOk returns a tuple with the Chain field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3AlertRequest) GetChainOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Chain, true
+}
+
+// SetChain sets field value
+func (o *CreateWeb3AlertRequest) SetChain(v string) {
+	o.Chain = v
+}
+
+// GetContract returns the Contract field value
+func (o *CreateWeb3AlertRequest) GetContract() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Contract
+}
+
+// GetContractOk returns a tuple with the Contract field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3AlertRequest) GetContractOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Contract, true
+}
+
+// SetContract sets field value
+func (o *CreateWeb3AlertRequest) SetContract(v string) {
+	o.Contract = v
+}
+
+// GetPrice returns the Price field value
+func (o *CreateWeb3AlertRequest) GetPrice() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Price
+}
+
+// GetPriceOk returns a tuple with the Price field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3AlertRequest) GetPriceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Price, true
+}
+
+// SetPrice sets field value
+func (o *CreateWeb3AlertRequest) SetPrice(v string) {
+	o.Price = v
+}
+
+// GetTokenId returns the TokenId field value if set, zero value otherwise.
+func (o *CreateWeb3AlertRequest) GetTokenId() string {
+	if o == nil || o.TokenId == nil {
+		var ret string
+		return ret
+	}
+	return *o.TokenId
+}
+
+// GetTokenIdOk returns a tuple with the TokenId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3AlertRequest) GetTokenIdOk() (*string, bool) {
+	if o == nil || o.TokenId == nil {
+		return nil, false
+	}
+	return o.TokenId, true
+}
+
+// HasTokenId returns a boolean if a field has been set.
+func (o *CreateWeb3AlertRequest) HasTokenId() bool {
+	if o != nil && o.TokenId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTokenId gets a reference to the given string and assigns it to the TokenId field.
+func (o *CreateWeb3AlertRequest) SetTokenId(v string) {
+	o.TokenId = &v
+}
+
+func (o CreateWeb3AlertRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["chain"] = o.Chain
+	}
+	if true {
+		toSerialize["contract"] = o.Contract
+	}
+	if true {
+		toSerialize["price"] = o.Price
+	}
+	if o.TokenId != nil {
+		toSerialize["tokenId"] = o.TokenId
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3AlertRequest struct {
+	value *CreateWeb3AlertRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3AlertRequest) Get() *CreateWeb3AlertRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3AlertRequest) Set(val *CreateWeb3AlertRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3AlertRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3AlertRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3AlertRequest(val *CreateWeb3AlertRequest) *NullableCreateWeb3AlertRequest {
+	return &NullableCreateWeb3AlertRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3AlertRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3AlertRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3AuctionRequest struct for CreateWeb3AuctionRequest
+type CreateWeb3AuctionRequest struct {
+	Chain string `json:"chain"`
+	Contract string `json:"contract"`
+	TokenId string `json:"tokenId"`
+	Reserve string `json:"reserve"`
+	Hours interface{} `json:"hours"`
+}
+
+// NewCreateWeb3AuctionRequest instantiates a new CreateWeb3AuctionRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3AuctionRequest(chain string, contract string, tokenId string, reserve string, hours interface{}) *CreateWeb3AuctionRequest {
+	this := CreateWeb3AuctionRequest{}
+	this.Chain = chain
+	this.Contract = contract
+	this.TokenId = tokenId
+	this.Reserve = reserve
+	this.Hours = hours
+	return &this
+}
+
+// NewCreateWeb3AuctionRequestWithDefaults instantiates a new CreateWeb3AuctionRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3AuctionRequestWithDefaults() *CreateWeb3AuctionRequest {
+	this := CreateWeb3AuctionRequest{}
+	return &this
+}
+
+// GetChain returns the Chain field value
+func (o *CreateWeb3AuctionRequest) GetChain() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Chain
+}
+
+// GetChainOk returns a tuple with the Chain field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3AuctionRequest) GetChainOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Chain, true
+}
+
+// SetChain sets field value
+func (o *CreateWeb3AuctionRequest) SetChain(v string) {
+	o.Chain = v
+}
+
+// GetContract returns the Contract field value
+func (o *CreateWeb3AuctionRequest) GetContract() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Contract
+}
+
+// GetContractOk returns a tuple with the Contract field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3AuctionRequest) GetContractOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Contract, true
+}
+
+// SetContract sets field value
+func (o *CreateWeb3AuctionRequest) SetContract(v string) {
+	o.Contract = v
+}
+
+// GetTokenId returns the TokenId field value
+func (o *CreateWeb3AuctionRequest) GetTokenId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TokenId
+}
+
+// GetTokenIdOk returns a tuple with the TokenId field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3AuctionRequest) GetTokenIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TokenId, true
+}
+
+// SetTokenId sets field value
+func (o *CreateWeb3AuctionRequest) SetTokenId(v string) {
+	o.TokenId = v
+}
+
+// GetReserve returns the Reserve field value
+func (o *CreateWeb3AuctionRequest) GetReserve() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Reserve
+}
+
+// GetReserveOk returns a tuple with the Reserve field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3AuctionRequest) GetReserveOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Reserve, true
+}
+
+// SetReserve sets field value
+func (o *CreateWeb3AuctionRequest) SetReserve(v string) {
+	o.Reserve = v
+}
+
+// GetHours returns the Hours field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *CreateWeb3AuctionRequest) GetHours() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+
+	return o.Hours
+}
+
+// GetHoursOk returns a tuple with the Hours field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3AuctionRequest) GetHoursOk() (*interface{}, bool) {
+	if o == nil || o.Hours == nil {
+		return nil, false
+	}
+	return &o.Hours, true
+}
+
+// SetHours sets field value
+func (o *CreateWeb3AuctionRequest) SetHours(v interface{}) {
+	o.Hours = v
+}
+
+func (o CreateWeb3AuctionRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["chain"] = o.Chain
+	}
+	if true {
+		toSerialize["contract"] = o.Contract
+	}
+	if true {
+		toSerialize["tokenId"] = o.TokenId
+	}
+	if true {
+		toSerialize["reserve"] = o.Reserve
+	}
+	if o.Hours != nil {
+		toSerialize["hours"] = o.Hours
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3AuctionRequest struct {
+	value *CreateWeb3AuctionRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3AuctionRequest) Get() *CreateWeb3AuctionRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3AuctionRequest) Set(val *CreateWeb3AuctionRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3AuctionRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3AuctionRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3AuctionRequest(val *CreateWeb3AuctionRequest) *NullableCreateWeb3AuctionRequest {
+	return &NullableCreateWeb3AuctionRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3AuctionRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3AuctionRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateWeb3AuctionResponse struct for CreateWeb3AuctionResponse
 type CreateWeb3AuctionResponse struct {
 	Auction ListWeb3AuctionsItem `json:"auction"`
@@ -102,6 +496,126 @@ func (v NullableCreateWeb3AuctionResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableCreateWeb3AuctionResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3CreatorClaimRequest struct for CreateWeb3CreatorClaimRequest
+type CreateWeb3CreatorClaimRequest struct {
+	Chain string `json:"chain"`
+	Contract string `json:"contract"`
+}
+
+// NewCreateWeb3CreatorClaimRequest instantiates a new CreateWeb3CreatorClaimRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3CreatorClaimRequest(chain string, contract string) *CreateWeb3CreatorClaimRequest {
+	this := CreateWeb3CreatorClaimRequest{}
+	this.Chain = chain
+	this.Contract = contract
+	return &this
+}
+
+// NewCreateWeb3CreatorClaimRequestWithDefaults instantiates a new CreateWeb3CreatorClaimRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3CreatorClaimRequestWithDefaults() *CreateWeb3CreatorClaimRequest {
+	this := CreateWeb3CreatorClaimRequest{}
+	return &this
+}
+
+// GetChain returns the Chain field value
+func (o *CreateWeb3CreatorClaimRequest) GetChain() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Chain
+}
+
+// GetChainOk returns a tuple with the Chain field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3CreatorClaimRequest) GetChainOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Chain, true
+}
+
+// SetChain sets field value
+func (o *CreateWeb3CreatorClaimRequest) SetChain(v string) {
+	o.Chain = v
+}
+
+// GetContract returns the Contract field value
+func (o *CreateWeb3CreatorClaimRequest) GetContract() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Contract
+}
+
+// GetContractOk returns a tuple with the Contract field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3CreatorClaimRequest) GetContractOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Contract, true
+}
+
+// SetContract sets field value
+func (o *CreateWeb3CreatorClaimRequest) SetContract(v string) {
+	o.Contract = v
+}
+
+func (o CreateWeb3CreatorClaimRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["chain"] = o.Chain
+	}
+	if true {
+		toSerialize["contract"] = o.Contract
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3CreatorClaimRequest struct {
+	value *CreateWeb3CreatorClaimRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3CreatorClaimRequest) Get() *CreateWeb3CreatorClaimRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3CreatorClaimRequest) Set(val *CreateWeb3CreatorClaimRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3CreatorClaimRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3CreatorClaimRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3CreatorClaimRequest(val *CreateWeb3CreatorClaimRequest) *NullableCreateWeb3CreatorClaimRequest {
+	return &NullableCreateWeb3CreatorClaimRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3CreatorClaimRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3CreatorClaimRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -438,6 +952,658 @@ func (v *NullableCreateWeb3CrosslistItem) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateWeb3CrosslistRequest struct for CreateWeb3CrosslistRequest
+type CreateWeb3CrosslistRequest struct {
+	Chain string `json:"chain"`
+	Orders []CreateWeb3CrosslistRequestOrders `json:"orders"`
+}
+
+// NewCreateWeb3CrosslistRequest instantiates a new CreateWeb3CrosslistRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3CrosslistRequest(chain string, orders []CreateWeb3CrosslistRequestOrders) *CreateWeb3CrosslistRequest {
+	this := CreateWeb3CrosslistRequest{}
+	this.Chain = chain
+	this.Orders = orders
+	return &this
+}
+
+// NewCreateWeb3CrosslistRequestWithDefaults instantiates a new CreateWeb3CrosslistRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3CrosslistRequestWithDefaults() *CreateWeb3CrosslistRequest {
+	this := CreateWeb3CrosslistRequest{}
+	return &this
+}
+
+// GetChain returns the Chain field value
+func (o *CreateWeb3CrosslistRequest) GetChain() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Chain
+}
+
+// GetChainOk returns a tuple with the Chain field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3CrosslistRequest) GetChainOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Chain, true
+}
+
+// SetChain sets field value
+func (o *CreateWeb3CrosslistRequest) SetChain(v string) {
+	o.Chain = v
+}
+
+// GetOrders returns the Orders field value
+func (o *CreateWeb3CrosslistRequest) GetOrders() []CreateWeb3CrosslistRequestOrders {
+	if o == nil {
+		var ret []CreateWeb3CrosslistRequestOrders
+		return ret
+	}
+
+	return o.Orders
+}
+
+// GetOrdersOk returns a tuple with the Orders field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3CrosslistRequest) GetOrdersOk() ([]CreateWeb3CrosslistRequestOrders, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Orders, true
+}
+
+// SetOrders sets field value
+func (o *CreateWeb3CrosslistRequest) SetOrders(v []CreateWeb3CrosslistRequestOrders) {
+	o.Orders = v
+}
+
+func (o CreateWeb3CrosslistRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["chain"] = o.Chain
+	}
+	if true {
+		toSerialize["orders"] = o.Orders
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3CrosslistRequest struct {
+	value *CreateWeb3CrosslistRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3CrosslistRequest) Get() *CreateWeb3CrosslistRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3CrosslistRequest) Set(val *CreateWeb3CrosslistRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3CrosslistRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3CrosslistRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3CrosslistRequest(val *CreateWeb3CrosslistRequest) *NullableCreateWeb3CrosslistRequest {
+	return &NullableCreateWeb3CrosslistRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3CrosslistRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3CrosslistRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3CrosslistRequestOrders struct for CreateWeb3CrosslistRequestOrders
+type CreateWeb3CrosslistRequestOrders struct {
+	Marketplace string `json:"marketplace"`
+	Components CreateWeb3CrosslistRequestOrdersComponents `json:"components"`
+	Signature string `json:"signature"`
+}
+
+// NewCreateWeb3CrosslistRequestOrders instantiates a new CreateWeb3CrosslistRequestOrders object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3CrosslistRequestOrders(marketplace string, components CreateWeb3CrosslistRequestOrdersComponents, signature string) *CreateWeb3CrosslistRequestOrders {
+	this := CreateWeb3CrosslistRequestOrders{}
+	this.Marketplace = marketplace
+	this.Components = components
+	this.Signature = signature
+	return &this
+}
+
+// NewCreateWeb3CrosslistRequestOrdersWithDefaults instantiates a new CreateWeb3CrosslistRequestOrders object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3CrosslistRequestOrdersWithDefaults() *CreateWeb3CrosslistRequestOrders {
+	this := CreateWeb3CrosslistRequestOrders{}
+	return &this
+}
+
+// GetMarketplace returns the Marketplace field value
+func (o *CreateWeb3CrosslistRequestOrders) GetMarketplace() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Marketplace
+}
+
+// GetMarketplaceOk returns a tuple with the Marketplace field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3CrosslistRequestOrders) GetMarketplaceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Marketplace, true
+}
+
+// SetMarketplace sets field value
+func (o *CreateWeb3CrosslistRequestOrders) SetMarketplace(v string) {
+	o.Marketplace = v
+}
+
+// GetComponents returns the Components field value
+func (o *CreateWeb3CrosslistRequestOrders) GetComponents() CreateWeb3CrosslistRequestOrdersComponents {
+	if o == nil {
+		var ret CreateWeb3CrosslistRequestOrdersComponents
+		return ret
+	}
+
+	return o.Components
+}
+
+// GetComponentsOk returns a tuple with the Components field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3CrosslistRequestOrders) GetComponentsOk() (*CreateWeb3CrosslistRequestOrdersComponents, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Components, true
+}
+
+// SetComponents sets field value
+func (o *CreateWeb3CrosslistRequestOrders) SetComponents(v CreateWeb3CrosslistRequestOrdersComponents) {
+	o.Components = v
+}
+
+// GetSignature returns the Signature field value
+func (o *CreateWeb3CrosslistRequestOrders) GetSignature() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Signature
+}
+
+// GetSignatureOk returns a tuple with the Signature field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3CrosslistRequestOrders) GetSignatureOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Signature, true
+}
+
+// SetSignature sets field value
+func (o *CreateWeb3CrosslistRequestOrders) SetSignature(v string) {
+	o.Signature = v
+}
+
+func (o CreateWeb3CrosslistRequestOrders) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["marketplace"] = o.Marketplace
+	}
+	if true {
+		toSerialize["components"] = o.Components
+	}
+	if true {
+		toSerialize["signature"] = o.Signature
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3CrosslistRequestOrders struct {
+	value *CreateWeb3CrosslistRequestOrders
+	isSet bool
+}
+
+func (v NullableCreateWeb3CrosslistRequestOrders) Get() *CreateWeb3CrosslistRequestOrders {
+	return v.value
+}
+
+func (v *NullableCreateWeb3CrosslistRequestOrders) Set(val *CreateWeb3CrosslistRequestOrders) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3CrosslistRequestOrders) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3CrosslistRequestOrders) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3CrosslistRequestOrders(val *CreateWeb3CrosslistRequestOrders) *NullableCreateWeb3CrosslistRequestOrders {
+	return &NullableCreateWeb3CrosslistRequestOrders{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3CrosslistRequestOrders) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3CrosslistRequestOrders) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3CrosslistRequestOrdersComponents struct for CreateWeb3CrosslistRequestOrdersComponents
+type CreateWeb3CrosslistRequestOrdersComponents struct {
+	Offerer string `json:"offerer"`
+	Zone string `json:"zone"`
+	Offer []map[string]interface{} `json:"offer"`
+	Consideration []map[string]interface{} `json:"consideration"`
+	OrderType interface{} `json:"orderType"`
+	StartTime string `json:"startTime"`
+	EndTime string `json:"endTime"`
+	ZoneHash string `json:"zoneHash"`
+	Salt string `json:"salt"`
+	ConduitKey string `json:"conduitKey"`
+	Counter string `json:"counter"`
+}
+
+// NewCreateWeb3CrosslistRequestOrdersComponents instantiates a new CreateWeb3CrosslistRequestOrdersComponents object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3CrosslistRequestOrdersComponents(offerer string, zone string, offer []map[string]interface{}, consideration []map[string]interface{}, orderType interface{}, startTime string, endTime string, zoneHash string, salt string, conduitKey string, counter string) *CreateWeb3CrosslistRequestOrdersComponents {
+	this := CreateWeb3CrosslistRequestOrdersComponents{}
+	this.Offerer = offerer
+	this.Zone = zone
+	this.Offer = offer
+	this.Consideration = consideration
+	this.OrderType = orderType
+	this.StartTime = startTime
+	this.EndTime = endTime
+	this.ZoneHash = zoneHash
+	this.Salt = salt
+	this.ConduitKey = conduitKey
+	this.Counter = counter
+	return &this
+}
+
+// NewCreateWeb3CrosslistRequestOrdersComponentsWithDefaults instantiates a new CreateWeb3CrosslistRequestOrdersComponents object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3CrosslistRequestOrdersComponentsWithDefaults() *CreateWeb3CrosslistRequestOrdersComponents {
+	this := CreateWeb3CrosslistRequestOrdersComponents{}
+	return &this
+}
+
+// GetOfferer returns the Offerer field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetOfferer() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Offerer
+}
+
+// GetOffererOk returns a tuple with the Offerer field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetOffererOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Offerer, true
+}
+
+// SetOfferer sets field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) SetOfferer(v string) {
+	o.Offerer = v
+}
+
+// GetZone returns the Zone field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetZone() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Zone
+}
+
+// GetZoneOk returns a tuple with the Zone field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetZoneOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Zone, true
+}
+
+// SetZone sets field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) SetZone(v string) {
+	o.Zone = v
+}
+
+// GetOffer returns the Offer field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetOffer() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+
+	return o.Offer
+}
+
+// GetOfferOk returns a tuple with the Offer field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetOfferOk() ([]map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Offer, true
+}
+
+// SetOffer sets field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) SetOffer(v []map[string]interface{}) {
+	o.Offer = v
+}
+
+// GetConsideration returns the Consideration field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetConsideration() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+
+	return o.Consideration
+}
+
+// GetConsiderationOk returns a tuple with the Consideration field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetConsiderationOk() ([]map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Consideration, true
+}
+
+// SetConsideration sets field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) SetConsideration(v []map[string]interface{}) {
+	o.Consideration = v
+}
+
+// GetOrderType returns the OrderType field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetOrderType() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+
+	return o.OrderType
+}
+
+// GetOrderTypeOk returns a tuple with the OrderType field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetOrderTypeOk() (*interface{}, bool) {
+	if o == nil || o.OrderType == nil {
+		return nil, false
+	}
+	return &o.OrderType, true
+}
+
+// SetOrderType sets field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) SetOrderType(v interface{}) {
+	o.OrderType = v
+}
+
+// GetStartTime returns the StartTime field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetStartTime() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StartTime
+}
+
+// GetStartTimeOk returns a tuple with the StartTime field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetStartTimeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StartTime, true
+}
+
+// SetStartTime sets field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) SetStartTime(v string) {
+	o.StartTime = v
+}
+
+// GetEndTime returns the EndTime field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetEndTime() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.EndTime
+}
+
+// GetEndTimeOk returns a tuple with the EndTime field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetEndTimeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EndTime, true
+}
+
+// SetEndTime sets field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) SetEndTime(v string) {
+	o.EndTime = v
+}
+
+// GetZoneHash returns the ZoneHash field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetZoneHash() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ZoneHash
+}
+
+// GetZoneHashOk returns a tuple with the ZoneHash field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetZoneHashOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ZoneHash, true
+}
+
+// SetZoneHash sets field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) SetZoneHash(v string) {
+	o.ZoneHash = v
+}
+
+// GetSalt returns the Salt field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetSalt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Salt
+}
+
+// GetSaltOk returns a tuple with the Salt field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetSaltOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Salt, true
+}
+
+// SetSalt sets field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) SetSalt(v string) {
+	o.Salt = v
+}
+
+// GetConduitKey returns the ConduitKey field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetConduitKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ConduitKey
+}
+
+// GetConduitKeyOk returns a tuple with the ConduitKey field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetConduitKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ConduitKey, true
+}
+
+// SetConduitKey sets field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) SetConduitKey(v string) {
+	o.ConduitKey = v
+}
+
+// GetCounter returns the Counter field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetCounter() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Counter
+}
+
+// GetCounterOk returns a tuple with the Counter field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3CrosslistRequestOrdersComponents) GetCounterOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Counter, true
+}
+
+// SetCounter sets field value
+func (o *CreateWeb3CrosslistRequestOrdersComponents) SetCounter(v string) {
+	o.Counter = v
+}
+
+func (o CreateWeb3CrosslistRequestOrdersComponents) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["offerer"] = o.Offerer
+	}
+	if true {
+		toSerialize["zone"] = o.Zone
+	}
+	if true {
+		toSerialize["offer"] = o.Offer
+	}
+	if true {
+		toSerialize["consideration"] = o.Consideration
+	}
+	if o.OrderType != nil {
+		toSerialize["orderType"] = o.OrderType
+	}
+	if true {
+		toSerialize["startTime"] = o.StartTime
+	}
+	if true {
+		toSerialize["endTime"] = o.EndTime
+	}
+	if true {
+		toSerialize["zoneHash"] = o.ZoneHash
+	}
+	if true {
+		toSerialize["salt"] = o.Salt
+	}
+	if true {
+		toSerialize["conduitKey"] = o.ConduitKey
+	}
+	if true {
+		toSerialize["counter"] = o.Counter
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3CrosslistRequestOrdersComponents struct {
+	value *CreateWeb3CrosslistRequestOrdersComponents
+	isSet bool
+}
+
+func (v NullableCreateWeb3CrosslistRequestOrdersComponents) Get() *CreateWeb3CrosslistRequestOrdersComponents {
+	return v.value
+}
+
+func (v *NullableCreateWeb3CrosslistRequestOrdersComponents) Set(val *CreateWeb3CrosslistRequestOrdersComponents) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3CrosslistRequestOrdersComponents) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3CrosslistRequestOrdersComponents) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3CrosslistRequestOrdersComponents(val *CreateWeb3CrosslistRequestOrdersComponents) *NullableCreateWeb3CrosslistRequestOrdersComponents {
+	return &NullableCreateWeb3CrosslistRequestOrdersComponents{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3CrosslistRequestOrdersComponents) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3CrosslistRequestOrdersComponents) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateWeb3CrosslistResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
 type CreateWeb3CrosslistResponse struct {
 	// The rows.
@@ -690,6 +1856,155 @@ func (v NullableCreateWeb3DropRemindResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableCreateWeb3DropRemindResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3FavoriteRequest struct for CreateWeb3FavoriteRequest
+type CreateWeb3FavoriteRequest struct {
+	Chain string `json:"chain"`
+	Contract string `json:"contract"`
+	TokenId string `json:"tokenId"`
+}
+
+// NewCreateWeb3FavoriteRequest instantiates a new CreateWeb3FavoriteRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3FavoriteRequest(chain string, contract string, tokenId string) *CreateWeb3FavoriteRequest {
+	this := CreateWeb3FavoriteRequest{}
+	this.Chain = chain
+	this.Contract = contract
+	this.TokenId = tokenId
+	return &this
+}
+
+// NewCreateWeb3FavoriteRequestWithDefaults instantiates a new CreateWeb3FavoriteRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3FavoriteRequestWithDefaults() *CreateWeb3FavoriteRequest {
+	this := CreateWeb3FavoriteRequest{}
+	return &this
+}
+
+// GetChain returns the Chain field value
+func (o *CreateWeb3FavoriteRequest) GetChain() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Chain
+}
+
+// GetChainOk returns a tuple with the Chain field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3FavoriteRequest) GetChainOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Chain, true
+}
+
+// SetChain sets field value
+func (o *CreateWeb3FavoriteRequest) SetChain(v string) {
+	o.Chain = v
+}
+
+// GetContract returns the Contract field value
+func (o *CreateWeb3FavoriteRequest) GetContract() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Contract
+}
+
+// GetContractOk returns a tuple with the Contract field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3FavoriteRequest) GetContractOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Contract, true
+}
+
+// SetContract sets field value
+func (o *CreateWeb3FavoriteRequest) SetContract(v string) {
+	o.Contract = v
+}
+
+// GetTokenId returns the TokenId field value
+func (o *CreateWeb3FavoriteRequest) GetTokenId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TokenId
+}
+
+// GetTokenIdOk returns a tuple with the TokenId field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3FavoriteRequest) GetTokenIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TokenId, true
+}
+
+// SetTokenId sets field value
+func (o *CreateWeb3FavoriteRequest) SetTokenId(v string) {
+	o.TokenId = v
+}
+
+func (o CreateWeb3FavoriteRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["chain"] = o.Chain
+	}
+	if true {
+		toSerialize["contract"] = o.Contract
+	}
+	if true {
+		toSerialize["tokenId"] = o.TokenId
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3FavoriteRequest struct {
+	value *CreateWeb3FavoriteRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3FavoriteRequest) Get() *CreateWeb3FavoriteRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3FavoriteRequest) Set(val *CreateWeb3FavoriteRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3FavoriteRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3FavoriteRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3FavoriteRequest(val *CreateWeb3FavoriteRequest) *NullableCreateWeb3FavoriteRequest {
+	return &NullableCreateWeb3FavoriteRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3FavoriteRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3FavoriteRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1524,6 +2839,1065 @@ func (v *NullableCreateWeb3LaunchFollowCreatorResponse) UnmarshalJSON(src []byte
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateWeb3LaunchRequest struct for CreateWeb3LaunchRequest
+type CreateWeb3LaunchRequest struct {
+	Chain string `json:"chain"`
+	Name string `json:"name"`
+	Symbol string `json:"symbol"`
+	MaxSupply float32 `json:"maxSupply"`
+	PriceWei string `json:"priceWei"`
+	PublicStart string `json:"publicStart"`
+	OwnerAddress NullableString `json:"ownerAddress,omitempty"`
+	Description NullableString `json:"description,omitempty"`
+	ImageUrl NullableString `json:"imageUrl,omitempty"`
+	HolderStart NullableString `json:"holderStart,omitempty"`
+	EndTime NullableString `json:"endTime,omitempty"`
+	HolderGate NullableString `json:"holderGate,omitempty"`
+	MaxPerWallet *float32 `json:"maxPerWallet,omitempty"`
+	RoyaltyBps *float32 `json:"royaltyBps,omitempty"`
+	// Creator Studio (migration 1163): the card set this collection takes on chain, or the creations it mints.
+	CardSetId NullableString `json:"cardSetId,omitempty"`
+	CreationRefs []string `json:"creationRefs,omitempty"`
+	// Migration 1178 (R-studio-15): the mint flow's Holder perks step. Changed later on its own route.
+	HolderPerks []CreateWeb3LaunchRequestHolderPerksItem `json:"holderPerks,omitempty"`
+}
+
+// NewCreateWeb3LaunchRequest instantiates a new CreateWeb3LaunchRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3LaunchRequest(chain string, name string, symbol string, maxSupply float32, priceWei string, publicStart string) *CreateWeb3LaunchRequest {
+	this := CreateWeb3LaunchRequest{}
+	this.Chain = chain
+	this.Name = name
+	this.Symbol = symbol
+	this.MaxSupply = maxSupply
+	this.PriceWei = priceWei
+	this.PublicStart = publicStart
+	return &this
+}
+
+// NewCreateWeb3LaunchRequestWithDefaults instantiates a new CreateWeb3LaunchRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3LaunchRequestWithDefaults() *CreateWeb3LaunchRequest {
+	this := CreateWeb3LaunchRequest{}
+	return &this
+}
+
+// GetChain returns the Chain field value
+func (o *CreateWeb3LaunchRequest) GetChain() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Chain
+}
+
+// GetChainOk returns a tuple with the Chain field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3LaunchRequest) GetChainOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Chain, true
+}
+
+// SetChain sets field value
+func (o *CreateWeb3LaunchRequest) SetChain(v string) {
+	o.Chain = v
+}
+
+// GetName returns the Name field value
+func (o *CreateWeb3LaunchRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3LaunchRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateWeb3LaunchRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetSymbol returns the Symbol field value
+func (o *CreateWeb3LaunchRequest) GetSymbol() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Symbol
+}
+
+// GetSymbolOk returns a tuple with the Symbol field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3LaunchRequest) GetSymbolOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Symbol, true
+}
+
+// SetSymbol sets field value
+func (o *CreateWeb3LaunchRequest) SetSymbol(v string) {
+	o.Symbol = v
+}
+
+// GetMaxSupply returns the MaxSupply field value
+func (o *CreateWeb3LaunchRequest) GetMaxSupply() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.MaxSupply
+}
+
+// GetMaxSupplyOk returns a tuple with the MaxSupply field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3LaunchRequest) GetMaxSupplyOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MaxSupply, true
+}
+
+// SetMaxSupply sets field value
+func (o *CreateWeb3LaunchRequest) SetMaxSupply(v float32) {
+	o.MaxSupply = v
+}
+
+// GetPriceWei returns the PriceWei field value
+func (o *CreateWeb3LaunchRequest) GetPriceWei() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PriceWei
+}
+
+// GetPriceWeiOk returns a tuple with the PriceWei field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3LaunchRequest) GetPriceWeiOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PriceWei, true
+}
+
+// SetPriceWei sets field value
+func (o *CreateWeb3LaunchRequest) SetPriceWei(v string) {
+	o.PriceWei = v
+}
+
+// GetPublicStart returns the PublicStart field value
+func (o *CreateWeb3LaunchRequest) GetPublicStart() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PublicStart
+}
+
+// GetPublicStartOk returns a tuple with the PublicStart field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3LaunchRequest) GetPublicStartOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PublicStart, true
+}
+
+// SetPublicStart sets field value
+func (o *CreateWeb3LaunchRequest) SetPublicStart(v string) {
+	o.PublicStart = v
+}
+
+// GetOwnerAddress returns the OwnerAddress field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWeb3LaunchRequest) GetOwnerAddress() string {
+	if o == nil || o.OwnerAddress.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OwnerAddress.Get()
+}
+
+// GetOwnerAddressOk returns a tuple with the OwnerAddress field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3LaunchRequest) GetOwnerAddressOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OwnerAddress.Get(), o.OwnerAddress.IsSet()
+}
+
+// HasOwnerAddress returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequest) HasOwnerAddress() bool {
+	if o != nil && o.OwnerAddress.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOwnerAddress gets a reference to the given NullableString and assigns it to the OwnerAddress field.
+func (o *CreateWeb3LaunchRequest) SetOwnerAddress(v string) {
+	o.OwnerAddress.Set(&v)
+}
+// SetOwnerAddressNil sets the value for OwnerAddress to be an explicit nil
+func (o *CreateWeb3LaunchRequest) SetOwnerAddressNil() {
+	o.OwnerAddress.Set(nil)
+}
+
+// UnsetOwnerAddress ensures that no value is present for OwnerAddress, not even an explicit nil
+func (o *CreateWeb3LaunchRequest) UnsetOwnerAddress() {
+	o.OwnerAddress.Unset()
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWeb3LaunchRequest) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3LaunchRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequest) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *CreateWeb3LaunchRequest) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *CreateWeb3LaunchRequest) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *CreateWeb3LaunchRequest) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetImageUrl returns the ImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWeb3LaunchRequest) GetImageUrl() string {
+	if o == nil || o.ImageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ImageUrl.Get()
+}
+
+// GetImageUrlOk returns a tuple with the ImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3LaunchRequest) GetImageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ImageUrl.Get(), o.ImageUrl.IsSet()
+}
+
+// HasImageUrl returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequest) HasImageUrl() bool {
+	if o != nil && o.ImageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetImageUrl gets a reference to the given NullableString and assigns it to the ImageUrl field.
+func (o *CreateWeb3LaunchRequest) SetImageUrl(v string) {
+	o.ImageUrl.Set(&v)
+}
+// SetImageUrlNil sets the value for ImageUrl to be an explicit nil
+func (o *CreateWeb3LaunchRequest) SetImageUrlNil() {
+	o.ImageUrl.Set(nil)
+}
+
+// UnsetImageUrl ensures that no value is present for ImageUrl, not even an explicit nil
+func (o *CreateWeb3LaunchRequest) UnsetImageUrl() {
+	o.ImageUrl.Unset()
+}
+
+// GetHolderStart returns the HolderStart field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWeb3LaunchRequest) GetHolderStart() string {
+	if o == nil || o.HolderStart.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.HolderStart.Get()
+}
+
+// GetHolderStartOk returns a tuple with the HolderStart field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3LaunchRequest) GetHolderStartOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.HolderStart.Get(), o.HolderStart.IsSet()
+}
+
+// HasHolderStart returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequest) HasHolderStart() bool {
+	if o != nil && o.HolderStart.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHolderStart gets a reference to the given NullableString and assigns it to the HolderStart field.
+func (o *CreateWeb3LaunchRequest) SetHolderStart(v string) {
+	o.HolderStart.Set(&v)
+}
+// SetHolderStartNil sets the value for HolderStart to be an explicit nil
+func (o *CreateWeb3LaunchRequest) SetHolderStartNil() {
+	o.HolderStart.Set(nil)
+}
+
+// UnsetHolderStart ensures that no value is present for HolderStart, not even an explicit nil
+func (o *CreateWeb3LaunchRequest) UnsetHolderStart() {
+	o.HolderStart.Unset()
+}
+
+// GetEndTime returns the EndTime field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWeb3LaunchRequest) GetEndTime() string {
+	if o == nil || o.EndTime.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.EndTime.Get()
+}
+
+// GetEndTimeOk returns a tuple with the EndTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3LaunchRequest) GetEndTimeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EndTime.Get(), o.EndTime.IsSet()
+}
+
+// HasEndTime returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequest) HasEndTime() bool {
+	if o != nil && o.EndTime.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndTime gets a reference to the given NullableString and assigns it to the EndTime field.
+func (o *CreateWeb3LaunchRequest) SetEndTime(v string) {
+	o.EndTime.Set(&v)
+}
+// SetEndTimeNil sets the value for EndTime to be an explicit nil
+func (o *CreateWeb3LaunchRequest) SetEndTimeNil() {
+	o.EndTime.Set(nil)
+}
+
+// UnsetEndTime ensures that no value is present for EndTime, not even an explicit nil
+func (o *CreateWeb3LaunchRequest) UnsetEndTime() {
+	o.EndTime.Unset()
+}
+
+// GetHolderGate returns the HolderGate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWeb3LaunchRequest) GetHolderGate() string {
+	if o == nil || o.HolderGate.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.HolderGate.Get()
+}
+
+// GetHolderGateOk returns a tuple with the HolderGate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3LaunchRequest) GetHolderGateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.HolderGate.Get(), o.HolderGate.IsSet()
+}
+
+// HasHolderGate returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequest) HasHolderGate() bool {
+	if o != nil && o.HolderGate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHolderGate gets a reference to the given NullableString and assigns it to the HolderGate field.
+func (o *CreateWeb3LaunchRequest) SetHolderGate(v string) {
+	o.HolderGate.Set(&v)
+}
+// SetHolderGateNil sets the value for HolderGate to be an explicit nil
+func (o *CreateWeb3LaunchRequest) SetHolderGateNil() {
+	o.HolderGate.Set(nil)
+}
+
+// UnsetHolderGate ensures that no value is present for HolderGate, not even an explicit nil
+func (o *CreateWeb3LaunchRequest) UnsetHolderGate() {
+	o.HolderGate.Unset()
+}
+
+// GetMaxPerWallet returns the MaxPerWallet field value if set, zero value otherwise.
+func (o *CreateWeb3LaunchRequest) GetMaxPerWallet() float32 {
+	if o == nil || o.MaxPerWallet == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MaxPerWallet
+}
+
+// GetMaxPerWalletOk returns a tuple with the MaxPerWallet field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3LaunchRequest) GetMaxPerWalletOk() (*float32, bool) {
+	if o == nil || o.MaxPerWallet == nil {
+		return nil, false
+	}
+	return o.MaxPerWallet, true
+}
+
+// HasMaxPerWallet returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequest) HasMaxPerWallet() bool {
+	if o != nil && o.MaxPerWallet != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxPerWallet gets a reference to the given float32 and assigns it to the MaxPerWallet field.
+func (o *CreateWeb3LaunchRequest) SetMaxPerWallet(v float32) {
+	o.MaxPerWallet = &v
+}
+
+// GetRoyaltyBps returns the RoyaltyBps field value if set, zero value otherwise.
+func (o *CreateWeb3LaunchRequest) GetRoyaltyBps() float32 {
+	if o == nil || o.RoyaltyBps == nil {
+		var ret float32
+		return ret
+	}
+	return *o.RoyaltyBps
+}
+
+// GetRoyaltyBpsOk returns a tuple with the RoyaltyBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3LaunchRequest) GetRoyaltyBpsOk() (*float32, bool) {
+	if o == nil || o.RoyaltyBps == nil {
+		return nil, false
+	}
+	return o.RoyaltyBps, true
+}
+
+// HasRoyaltyBps returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequest) HasRoyaltyBps() bool {
+	if o != nil && o.RoyaltyBps != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRoyaltyBps gets a reference to the given float32 and assigns it to the RoyaltyBps field.
+func (o *CreateWeb3LaunchRequest) SetRoyaltyBps(v float32) {
+	o.RoyaltyBps = &v
+}
+
+// GetCardSetId returns the CardSetId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWeb3LaunchRequest) GetCardSetId() string {
+	if o == nil || o.CardSetId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CardSetId.Get()
+}
+
+// GetCardSetIdOk returns a tuple with the CardSetId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3LaunchRequest) GetCardSetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CardSetId.Get(), o.CardSetId.IsSet()
+}
+
+// HasCardSetId returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequest) HasCardSetId() bool {
+	if o != nil && o.CardSetId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCardSetId gets a reference to the given NullableString and assigns it to the CardSetId field.
+func (o *CreateWeb3LaunchRequest) SetCardSetId(v string) {
+	o.CardSetId.Set(&v)
+}
+// SetCardSetIdNil sets the value for CardSetId to be an explicit nil
+func (o *CreateWeb3LaunchRequest) SetCardSetIdNil() {
+	o.CardSetId.Set(nil)
+}
+
+// UnsetCardSetId ensures that no value is present for CardSetId, not even an explicit nil
+func (o *CreateWeb3LaunchRequest) UnsetCardSetId() {
+	o.CardSetId.Unset()
+}
+
+// GetCreationRefs returns the CreationRefs field value if set, zero value otherwise.
+func (o *CreateWeb3LaunchRequest) GetCreationRefs() []string {
+	if o == nil || o.CreationRefs == nil {
+		var ret []string
+		return ret
+	}
+	return o.CreationRefs
+}
+
+// GetCreationRefsOk returns a tuple with the CreationRefs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3LaunchRequest) GetCreationRefsOk() ([]string, bool) {
+	if o == nil || o.CreationRefs == nil {
+		return nil, false
+	}
+	return o.CreationRefs, true
+}
+
+// HasCreationRefs returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequest) HasCreationRefs() bool {
+	if o != nil && o.CreationRefs != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCreationRefs gets a reference to the given []string and assigns it to the CreationRefs field.
+func (o *CreateWeb3LaunchRequest) SetCreationRefs(v []string) {
+	o.CreationRefs = v
+}
+
+// GetHolderPerks returns the HolderPerks field value if set, zero value otherwise.
+func (o *CreateWeb3LaunchRequest) GetHolderPerks() []CreateWeb3LaunchRequestHolderPerksItem {
+	if o == nil || o.HolderPerks == nil {
+		var ret []CreateWeb3LaunchRequestHolderPerksItem
+		return ret
+	}
+	return o.HolderPerks
+}
+
+// GetHolderPerksOk returns a tuple with the HolderPerks field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3LaunchRequest) GetHolderPerksOk() ([]CreateWeb3LaunchRequestHolderPerksItem, bool) {
+	if o == nil || o.HolderPerks == nil {
+		return nil, false
+	}
+	return o.HolderPerks, true
+}
+
+// HasHolderPerks returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequest) HasHolderPerks() bool {
+	if o != nil && o.HolderPerks != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetHolderPerks gets a reference to the given []CreateWeb3LaunchRequestHolderPerksItem and assigns it to the HolderPerks field.
+func (o *CreateWeb3LaunchRequest) SetHolderPerks(v []CreateWeb3LaunchRequestHolderPerksItem) {
+	o.HolderPerks = v
+}
+
+func (o CreateWeb3LaunchRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["chain"] = o.Chain
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["symbol"] = o.Symbol
+	}
+	if true {
+		toSerialize["maxSupply"] = o.MaxSupply
+	}
+	if true {
+		toSerialize["priceWei"] = o.PriceWei
+	}
+	if true {
+		toSerialize["publicStart"] = o.PublicStart
+	}
+	if o.OwnerAddress.IsSet() {
+		toSerialize["ownerAddress"] = o.OwnerAddress.Get()
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if o.ImageUrl.IsSet() {
+		toSerialize["imageUrl"] = o.ImageUrl.Get()
+	}
+	if o.HolderStart.IsSet() {
+		toSerialize["holderStart"] = o.HolderStart.Get()
+	}
+	if o.EndTime.IsSet() {
+		toSerialize["endTime"] = o.EndTime.Get()
+	}
+	if o.HolderGate.IsSet() {
+		toSerialize["holderGate"] = o.HolderGate.Get()
+	}
+	if o.MaxPerWallet != nil {
+		toSerialize["maxPerWallet"] = o.MaxPerWallet
+	}
+	if o.RoyaltyBps != nil {
+		toSerialize["royaltyBps"] = o.RoyaltyBps
+	}
+	if o.CardSetId.IsSet() {
+		toSerialize["cardSetId"] = o.CardSetId.Get()
+	}
+	if o.CreationRefs != nil {
+		toSerialize["creationRefs"] = o.CreationRefs
+	}
+	if o.HolderPerks != nil {
+		toSerialize["holderPerks"] = o.HolderPerks
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3LaunchRequest struct {
+	value *CreateWeb3LaunchRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3LaunchRequest) Get() *CreateWeb3LaunchRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3LaunchRequest) Set(val *CreateWeb3LaunchRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3LaunchRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3LaunchRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3LaunchRequest(val *CreateWeb3LaunchRequest) *NullableCreateWeb3LaunchRequest {
+	return &NullableCreateWeb3LaunchRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3LaunchRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3LaunchRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3LaunchRequestHolderPerksItem struct for CreateWeb3LaunchRequestHolderPerksItem
+type CreateWeb3LaunchRequestHolderPerksItem struct {
+	Type string `json:"type"`
+	Percent *float32 `json:"percent,omitempty"`
+	Note NullableString `json:"note,omitempty"`
+	Hours *float32 `json:"hours,omitempty"`
+	CreationRef *string `json:"creationRef,omitempty"`
+	// The item's name as the creator picked it (shown to holders).
+	Name *string `json:"name,omitempty"`
+	TierId *string `json:"tierId,omitempty"`
+	// The tier's name when it was picked (shown to holders).
+	TierName *string `json:"tierName,omitempty"`
+}
+
+// NewCreateWeb3LaunchRequestHolderPerksItem instantiates a new CreateWeb3LaunchRequestHolderPerksItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3LaunchRequestHolderPerksItem(type_ string) *CreateWeb3LaunchRequestHolderPerksItem {
+	this := CreateWeb3LaunchRequestHolderPerksItem{}
+	this.Type = type_
+	return &this
+}
+
+// NewCreateWeb3LaunchRequestHolderPerksItemWithDefaults instantiates a new CreateWeb3LaunchRequestHolderPerksItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3LaunchRequestHolderPerksItemWithDefaults() *CreateWeb3LaunchRequestHolderPerksItem {
+	this := CreateWeb3LaunchRequestHolderPerksItem{}
+	return &this
+}
+
+// GetType returns the Type field value
+func (o *CreateWeb3LaunchRequestHolderPerksItem) GetType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) GetTypeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Type, true
+}
+
+// SetType sets field value
+func (o *CreateWeb3LaunchRequestHolderPerksItem) SetType(v string) {
+	o.Type = v
+}
+
+// GetPercent returns the Percent field value if set, zero value otherwise.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) GetPercent() float32 {
+	if o == nil || o.Percent == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Percent
+}
+
+// GetPercentOk returns a tuple with the Percent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) GetPercentOk() (*float32, bool) {
+	if o == nil || o.Percent == nil {
+		return nil, false
+	}
+	return o.Percent, true
+}
+
+// HasPercent returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) HasPercent() bool {
+	if o != nil && o.Percent != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPercent gets a reference to the given float32 and assigns it to the Percent field.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) SetPercent(v float32) {
+	o.Percent = &v
+}
+
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWeb3LaunchRequestHolderPerksItem) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3LaunchRequestHolderPerksItem) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *CreateWeb3LaunchRequestHolderPerksItem) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *CreateWeb3LaunchRequestHolderPerksItem) UnsetNote() {
+	o.Note.Unset()
+}
+
+// GetHours returns the Hours field value if set, zero value otherwise.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) GetHours() float32 {
+	if o == nil || o.Hours == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Hours
+}
+
+// GetHoursOk returns a tuple with the Hours field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) GetHoursOk() (*float32, bool) {
+	if o == nil || o.Hours == nil {
+		return nil, false
+	}
+	return o.Hours, true
+}
+
+// HasHours returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) HasHours() bool {
+	if o != nil && o.Hours != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetHours gets a reference to the given float32 and assigns it to the Hours field.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) SetHours(v float32) {
+	o.Hours = &v
+}
+
+// GetCreationRef returns the CreationRef field value if set, zero value otherwise.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) GetCreationRef() string {
+	if o == nil || o.CreationRef == nil {
+		var ret string
+		return ret
+	}
+	return *o.CreationRef
+}
+
+// GetCreationRefOk returns a tuple with the CreationRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) GetCreationRefOk() (*string, bool) {
+	if o == nil || o.CreationRef == nil {
+		return nil, false
+	}
+	return o.CreationRef, true
+}
+
+// HasCreationRef returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) HasCreationRef() bool {
+	if o != nil && o.CreationRef != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCreationRef gets a reference to the given string and assigns it to the CreationRef field.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) SetCreationRef(v string) {
+	o.CreationRef = &v
+}
+
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) GetName() string {
+	if o == nil || o.Name == nil {
+		var ret string
+		return ret
+	}
+	return *o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) GetNameOk() (*string, bool) {
+	if o == nil || o.Name == nil {
+		return nil, false
+	}
+	return o.Name, true
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) HasName() bool {
+	if o != nil && o.Name != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) SetName(v string) {
+	o.Name = &v
+}
+
+// GetTierId returns the TierId field value if set, zero value otherwise.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) GetTierId() string {
+	if o == nil || o.TierId == nil {
+		var ret string
+		return ret
+	}
+	return *o.TierId
+}
+
+// GetTierIdOk returns a tuple with the TierId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) GetTierIdOk() (*string, bool) {
+	if o == nil || o.TierId == nil {
+		return nil, false
+	}
+	return o.TierId, true
+}
+
+// HasTierId returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) HasTierId() bool {
+	if o != nil && o.TierId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTierId gets a reference to the given string and assigns it to the TierId field.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) SetTierId(v string) {
+	o.TierId = &v
+}
+
+// GetTierName returns the TierName field value if set, zero value otherwise.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) GetTierName() string {
+	if o == nil || o.TierName == nil {
+		var ret string
+		return ret
+	}
+	return *o.TierName
+}
+
+// GetTierNameOk returns a tuple with the TierName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) GetTierNameOk() (*string, bool) {
+	if o == nil || o.TierName == nil {
+		return nil, false
+	}
+	return o.TierName, true
+}
+
+// HasTierName returns a boolean if a field has been set.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) HasTierName() bool {
+	if o != nil && o.TierName != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTierName gets a reference to the given string and assigns it to the TierName field.
+func (o *CreateWeb3LaunchRequestHolderPerksItem) SetTierName(v string) {
+	o.TierName = &v
+}
+
+func (o CreateWeb3LaunchRequestHolderPerksItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["type"] = o.Type
+	}
+	if o.Percent != nil {
+		toSerialize["percent"] = o.Percent
+	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
+	if o.Hours != nil {
+		toSerialize["hours"] = o.Hours
+	}
+	if o.CreationRef != nil {
+		toSerialize["creationRef"] = o.CreationRef
+	}
+	if o.Name != nil {
+		toSerialize["name"] = o.Name
+	}
+	if o.TierId != nil {
+		toSerialize["tierId"] = o.TierId
+	}
+	if o.TierName != nil {
+		toSerialize["tierName"] = o.TierName
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3LaunchRequestHolderPerksItem struct {
+	value *CreateWeb3LaunchRequestHolderPerksItem
+	isSet bool
+}
+
+func (v NullableCreateWeb3LaunchRequestHolderPerksItem) Get() *CreateWeb3LaunchRequestHolderPerksItem {
+	return v.value
+}
+
+func (v *NullableCreateWeb3LaunchRequestHolderPerksItem) Set(val *CreateWeb3LaunchRequestHolderPerksItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3LaunchRequestHolderPerksItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3LaunchRequestHolderPerksItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3LaunchRequestHolderPerksItem(val *CreateWeb3LaunchRequestHolderPerksItem) *NullableCreateWeb3LaunchRequestHolderPerksItem {
+	return &NullableCreateWeb3LaunchRequestHolderPerksItem{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3LaunchRequestHolderPerksItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3LaunchRequestHolderPerksItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateWeb3LaunchRevealResponse struct for CreateWeb3LaunchRevealResponse
 type CreateWeb3LaunchRevealResponse struct {
 	RevealedAt string `json:"revealedAt"`
@@ -1611,6 +3985,126 @@ func (v NullableCreateWeb3LaunchRevealResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableCreateWeb3LaunchRevealResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3OrderFulfillmentBatchRequest struct for CreateWeb3OrderFulfillmentBatchRequest
+type CreateWeb3OrderFulfillmentBatchRequest struct {
+	Chain string `json:"chain"`
+	OrderHashes []string `json:"orderHashes"`
+}
+
+// NewCreateWeb3OrderFulfillmentBatchRequest instantiates a new CreateWeb3OrderFulfillmentBatchRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3OrderFulfillmentBatchRequest(chain string, orderHashes []string) *CreateWeb3OrderFulfillmentBatchRequest {
+	this := CreateWeb3OrderFulfillmentBatchRequest{}
+	this.Chain = chain
+	this.OrderHashes = orderHashes
+	return &this
+}
+
+// NewCreateWeb3OrderFulfillmentBatchRequestWithDefaults instantiates a new CreateWeb3OrderFulfillmentBatchRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3OrderFulfillmentBatchRequestWithDefaults() *CreateWeb3OrderFulfillmentBatchRequest {
+	this := CreateWeb3OrderFulfillmentBatchRequest{}
+	return &this
+}
+
+// GetChain returns the Chain field value
+func (o *CreateWeb3OrderFulfillmentBatchRequest) GetChain() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Chain
+}
+
+// GetChainOk returns a tuple with the Chain field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderFulfillmentBatchRequest) GetChainOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Chain, true
+}
+
+// SetChain sets field value
+func (o *CreateWeb3OrderFulfillmentBatchRequest) SetChain(v string) {
+	o.Chain = v
+}
+
+// GetOrderHashes returns the OrderHashes field value
+func (o *CreateWeb3OrderFulfillmentBatchRequest) GetOrderHashes() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.OrderHashes
+}
+
+// GetOrderHashesOk returns a tuple with the OrderHashes field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderFulfillmentBatchRequest) GetOrderHashesOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OrderHashes, true
+}
+
+// SetOrderHashes sets field value
+func (o *CreateWeb3OrderFulfillmentBatchRequest) SetOrderHashes(v []string) {
+	o.OrderHashes = v
+}
+
+func (o CreateWeb3OrderFulfillmentBatchRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["chain"] = o.Chain
+	}
+	if true {
+		toSerialize["orderHashes"] = o.OrderHashes
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3OrderFulfillmentBatchRequest struct {
+	value *CreateWeb3OrderFulfillmentBatchRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3OrderFulfillmentBatchRequest) Get() *CreateWeb3OrderFulfillmentBatchRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3OrderFulfillmentBatchRequest) Set(val *CreateWeb3OrderFulfillmentBatchRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3OrderFulfillmentBatchRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3OrderFulfillmentBatchRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3OrderFulfillmentBatchRequest(val *CreateWeb3OrderFulfillmentBatchRequest) *NullableCreateWeb3OrderFulfillmentBatchRequest {
+	return &NullableCreateWeb3OrderFulfillmentBatchRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3OrderFulfillmentBatchRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3OrderFulfillmentBatchRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -2481,6 +4975,1207 @@ func (v *NullableCreateWeb3OrderFulfillmentBatchResponseSkipped) UnmarshalJSON(s
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateWeb3OrderRequest struct for CreateWeb3OrderRequest
+type CreateWeb3OrderRequest struct {
+	Chain string `json:"chain"`
+	Signature string `json:"signature"`
+	Components CreateWeb3OrderRequestComponents `json:"components"`
+	Criteria *CreateWeb3OrderRequestCriteria `json:"criteria,omitempty"`
+	// A private listing: the one wallet that may buy it.
+	ReservedFor *string `json:"reservedFor,omitempty"`
+}
+
+// NewCreateWeb3OrderRequest instantiates a new CreateWeb3OrderRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3OrderRequest(chain string, signature string, components CreateWeb3OrderRequestComponents) *CreateWeb3OrderRequest {
+	this := CreateWeb3OrderRequest{}
+	this.Chain = chain
+	this.Signature = signature
+	this.Components = components
+	return &this
+}
+
+// NewCreateWeb3OrderRequestWithDefaults instantiates a new CreateWeb3OrderRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3OrderRequestWithDefaults() *CreateWeb3OrderRequest {
+	this := CreateWeb3OrderRequest{}
+	return &this
+}
+
+// GetChain returns the Chain field value
+func (o *CreateWeb3OrderRequest) GetChain() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Chain
+}
+
+// GetChainOk returns a tuple with the Chain field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequest) GetChainOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Chain, true
+}
+
+// SetChain sets field value
+func (o *CreateWeb3OrderRequest) SetChain(v string) {
+	o.Chain = v
+}
+
+// GetSignature returns the Signature field value
+func (o *CreateWeb3OrderRequest) GetSignature() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Signature
+}
+
+// GetSignatureOk returns a tuple with the Signature field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequest) GetSignatureOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Signature, true
+}
+
+// SetSignature sets field value
+func (o *CreateWeb3OrderRequest) SetSignature(v string) {
+	o.Signature = v
+}
+
+// GetComponents returns the Components field value
+func (o *CreateWeb3OrderRequest) GetComponents() CreateWeb3OrderRequestComponents {
+	if o == nil {
+		var ret CreateWeb3OrderRequestComponents
+		return ret
+	}
+
+	return o.Components
+}
+
+// GetComponentsOk returns a tuple with the Components field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequest) GetComponentsOk() (*CreateWeb3OrderRequestComponents, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Components, true
+}
+
+// SetComponents sets field value
+func (o *CreateWeb3OrderRequest) SetComponents(v CreateWeb3OrderRequestComponents) {
+	o.Components = v
+}
+
+// GetCriteria returns the Criteria field value if set, zero value otherwise.
+func (o *CreateWeb3OrderRequest) GetCriteria() CreateWeb3OrderRequestCriteria {
+	if o == nil || o.Criteria == nil {
+		var ret CreateWeb3OrderRequestCriteria
+		return ret
+	}
+	return *o.Criteria
+}
+
+// GetCriteriaOk returns a tuple with the Criteria field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequest) GetCriteriaOk() (*CreateWeb3OrderRequestCriteria, bool) {
+	if o == nil || o.Criteria == nil {
+		return nil, false
+	}
+	return o.Criteria, true
+}
+
+// HasCriteria returns a boolean if a field has been set.
+func (o *CreateWeb3OrderRequest) HasCriteria() bool {
+	if o != nil && o.Criteria != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCriteria gets a reference to the given CreateWeb3OrderRequestCriteria and assigns it to the Criteria field.
+func (o *CreateWeb3OrderRequest) SetCriteria(v CreateWeb3OrderRequestCriteria) {
+	o.Criteria = &v
+}
+
+// GetReservedFor returns the ReservedFor field value if set, zero value otherwise.
+func (o *CreateWeb3OrderRequest) GetReservedFor() string {
+	if o == nil || o.ReservedFor == nil {
+		var ret string
+		return ret
+	}
+	return *o.ReservedFor
+}
+
+// GetReservedForOk returns a tuple with the ReservedFor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequest) GetReservedForOk() (*string, bool) {
+	if o == nil || o.ReservedFor == nil {
+		return nil, false
+	}
+	return o.ReservedFor, true
+}
+
+// HasReservedFor returns a boolean if a field has been set.
+func (o *CreateWeb3OrderRequest) HasReservedFor() bool {
+	if o != nil && o.ReservedFor != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReservedFor gets a reference to the given string and assigns it to the ReservedFor field.
+func (o *CreateWeb3OrderRequest) SetReservedFor(v string) {
+	o.ReservedFor = &v
+}
+
+func (o CreateWeb3OrderRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["chain"] = o.Chain
+	}
+	if true {
+		toSerialize["signature"] = o.Signature
+	}
+	if true {
+		toSerialize["components"] = o.Components
+	}
+	if o.Criteria != nil {
+		toSerialize["criteria"] = o.Criteria
+	}
+	if o.ReservedFor != nil {
+		toSerialize["reservedFor"] = o.ReservedFor
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3OrderRequest struct {
+	value *CreateWeb3OrderRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3OrderRequest) Get() *CreateWeb3OrderRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3OrderRequest) Set(val *CreateWeb3OrderRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3OrderRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3OrderRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3OrderRequest(val *CreateWeb3OrderRequest) *NullableCreateWeb3OrderRequest {
+	return &NullableCreateWeb3OrderRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3OrderRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3OrderRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3OrderRequestComponents struct for CreateWeb3OrderRequestComponents
+type CreateWeb3OrderRequestComponents struct {
+	Offerer string `json:"offerer"`
+	Zone string `json:"zone"`
+	Offer []CreateWeb3OrderRequestComponentsOffer `json:"offer"`
+	Consideration []CreateWeb3OrderRequestComponentsConsideration `json:"consideration"`
+	OrderType interface{} `json:"orderType"`
+	StartTime string `json:"startTime"`
+	EndTime string `json:"endTime"`
+	ZoneHash string `json:"zoneHash"`
+	Salt string `json:"salt"`
+	ConduitKey string `json:"conduitKey"`
+	Counter string `json:"counter"`
+}
+
+// NewCreateWeb3OrderRequestComponents instantiates a new CreateWeb3OrderRequestComponents object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3OrderRequestComponents(offerer string, zone string, offer []CreateWeb3OrderRequestComponentsOffer, consideration []CreateWeb3OrderRequestComponentsConsideration, orderType interface{}, startTime string, endTime string, zoneHash string, salt string, conduitKey string, counter string) *CreateWeb3OrderRequestComponents {
+	this := CreateWeb3OrderRequestComponents{}
+	this.Offerer = offerer
+	this.Zone = zone
+	this.Offer = offer
+	this.Consideration = consideration
+	this.OrderType = orderType
+	this.StartTime = startTime
+	this.EndTime = endTime
+	this.ZoneHash = zoneHash
+	this.Salt = salt
+	this.ConduitKey = conduitKey
+	this.Counter = counter
+	return &this
+}
+
+// NewCreateWeb3OrderRequestComponentsWithDefaults instantiates a new CreateWeb3OrderRequestComponents object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3OrderRequestComponentsWithDefaults() *CreateWeb3OrderRequestComponents {
+	this := CreateWeb3OrderRequestComponents{}
+	return &this
+}
+
+// GetOfferer returns the Offerer field value
+func (o *CreateWeb3OrderRequestComponents) GetOfferer() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Offerer
+}
+
+// GetOffererOk returns a tuple with the Offerer field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponents) GetOffererOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Offerer, true
+}
+
+// SetOfferer sets field value
+func (o *CreateWeb3OrderRequestComponents) SetOfferer(v string) {
+	o.Offerer = v
+}
+
+// GetZone returns the Zone field value
+func (o *CreateWeb3OrderRequestComponents) GetZone() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Zone
+}
+
+// GetZoneOk returns a tuple with the Zone field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponents) GetZoneOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Zone, true
+}
+
+// SetZone sets field value
+func (o *CreateWeb3OrderRequestComponents) SetZone(v string) {
+	o.Zone = v
+}
+
+// GetOffer returns the Offer field value
+func (o *CreateWeb3OrderRequestComponents) GetOffer() []CreateWeb3OrderRequestComponentsOffer {
+	if o == nil {
+		var ret []CreateWeb3OrderRequestComponentsOffer
+		return ret
+	}
+
+	return o.Offer
+}
+
+// GetOfferOk returns a tuple with the Offer field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponents) GetOfferOk() ([]CreateWeb3OrderRequestComponentsOffer, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Offer, true
+}
+
+// SetOffer sets field value
+func (o *CreateWeb3OrderRequestComponents) SetOffer(v []CreateWeb3OrderRequestComponentsOffer) {
+	o.Offer = v
+}
+
+// GetConsideration returns the Consideration field value
+func (o *CreateWeb3OrderRequestComponents) GetConsideration() []CreateWeb3OrderRequestComponentsConsideration {
+	if o == nil {
+		var ret []CreateWeb3OrderRequestComponentsConsideration
+		return ret
+	}
+
+	return o.Consideration
+}
+
+// GetConsiderationOk returns a tuple with the Consideration field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponents) GetConsiderationOk() ([]CreateWeb3OrderRequestComponentsConsideration, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Consideration, true
+}
+
+// SetConsideration sets field value
+func (o *CreateWeb3OrderRequestComponents) SetConsideration(v []CreateWeb3OrderRequestComponentsConsideration) {
+	o.Consideration = v
+}
+
+// GetOrderType returns the OrderType field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *CreateWeb3OrderRequestComponents) GetOrderType() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+
+	return o.OrderType
+}
+
+// GetOrderTypeOk returns a tuple with the OrderType field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3OrderRequestComponents) GetOrderTypeOk() (*interface{}, bool) {
+	if o == nil || o.OrderType == nil {
+		return nil, false
+	}
+	return &o.OrderType, true
+}
+
+// SetOrderType sets field value
+func (o *CreateWeb3OrderRequestComponents) SetOrderType(v interface{}) {
+	o.OrderType = v
+}
+
+// GetStartTime returns the StartTime field value
+func (o *CreateWeb3OrderRequestComponents) GetStartTime() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StartTime
+}
+
+// GetStartTimeOk returns a tuple with the StartTime field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponents) GetStartTimeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StartTime, true
+}
+
+// SetStartTime sets field value
+func (o *CreateWeb3OrderRequestComponents) SetStartTime(v string) {
+	o.StartTime = v
+}
+
+// GetEndTime returns the EndTime field value
+func (o *CreateWeb3OrderRequestComponents) GetEndTime() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.EndTime
+}
+
+// GetEndTimeOk returns a tuple with the EndTime field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponents) GetEndTimeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EndTime, true
+}
+
+// SetEndTime sets field value
+func (o *CreateWeb3OrderRequestComponents) SetEndTime(v string) {
+	o.EndTime = v
+}
+
+// GetZoneHash returns the ZoneHash field value
+func (o *CreateWeb3OrderRequestComponents) GetZoneHash() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ZoneHash
+}
+
+// GetZoneHashOk returns a tuple with the ZoneHash field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponents) GetZoneHashOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ZoneHash, true
+}
+
+// SetZoneHash sets field value
+func (o *CreateWeb3OrderRequestComponents) SetZoneHash(v string) {
+	o.ZoneHash = v
+}
+
+// GetSalt returns the Salt field value
+func (o *CreateWeb3OrderRequestComponents) GetSalt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Salt
+}
+
+// GetSaltOk returns a tuple with the Salt field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponents) GetSaltOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Salt, true
+}
+
+// SetSalt sets field value
+func (o *CreateWeb3OrderRequestComponents) SetSalt(v string) {
+	o.Salt = v
+}
+
+// GetConduitKey returns the ConduitKey field value
+func (o *CreateWeb3OrderRequestComponents) GetConduitKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ConduitKey
+}
+
+// GetConduitKeyOk returns a tuple with the ConduitKey field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponents) GetConduitKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ConduitKey, true
+}
+
+// SetConduitKey sets field value
+func (o *CreateWeb3OrderRequestComponents) SetConduitKey(v string) {
+	o.ConduitKey = v
+}
+
+// GetCounter returns the Counter field value
+func (o *CreateWeb3OrderRequestComponents) GetCounter() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Counter
+}
+
+// GetCounterOk returns a tuple with the Counter field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponents) GetCounterOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Counter, true
+}
+
+// SetCounter sets field value
+func (o *CreateWeb3OrderRequestComponents) SetCounter(v string) {
+	o.Counter = v
+}
+
+func (o CreateWeb3OrderRequestComponents) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["offerer"] = o.Offerer
+	}
+	if true {
+		toSerialize["zone"] = o.Zone
+	}
+	if true {
+		toSerialize["offer"] = o.Offer
+	}
+	if true {
+		toSerialize["consideration"] = o.Consideration
+	}
+	if o.OrderType != nil {
+		toSerialize["orderType"] = o.OrderType
+	}
+	if true {
+		toSerialize["startTime"] = o.StartTime
+	}
+	if true {
+		toSerialize["endTime"] = o.EndTime
+	}
+	if true {
+		toSerialize["zoneHash"] = o.ZoneHash
+	}
+	if true {
+		toSerialize["salt"] = o.Salt
+	}
+	if true {
+		toSerialize["conduitKey"] = o.ConduitKey
+	}
+	if true {
+		toSerialize["counter"] = o.Counter
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3OrderRequestComponents struct {
+	value *CreateWeb3OrderRequestComponents
+	isSet bool
+}
+
+func (v NullableCreateWeb3OrderRequestComponents) Get() *CreateWeb3OrderRequestComponents {
+	return v.value
+}
+
+func (v *NullableCreateWeb3OrderRequestComponents) Set(val *CreateWeb3OrderRequestComponents) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3OrderRequestComponents) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3OrderRequestComponents) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3OrderRequestComponents(val *CreateWeb3OrderRequestComponents) *NullableCreateWeb3OrderRequestComponents {
+	return &NullableCreateWeb3OrderRequestComponents{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3OrderRequestComponents) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3OrderRequestComponents) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3OrderRequestComponentsConsideration struct for CreateWeb3OrderRequestComponentsConsideration
+type CreateWeb3OrderRequestComponentsConsideration struct {
+	ItemType interface{} `json:"itemType"`
+	Token string `json:"token"`
+	IdentifierOrCriteria string `json:"identifierOrCriteria"`
+	StartAmount string `json:"startAmount"`
+	EndAmount string `json:"endAmount"`
+	Recipient string `json:"recipient"`
+}
+
+// NewCreateWeb3OrderRequestComponentsConsideration instantiates a new CreateWeb3OrderRequestComponentsConsideration object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3OrderRequestComponentsConsideration(itemType interface{}, token string, identifierOrCriteria string, startAmount string, endAmount string, recipient string) *CreateWeb3OrderRequestComponentsConsideration {
+	this := CreateWeb3OrderRequestComponentsConsideration{}
+	this.ItemType = itemType
+	this.Token = token
+	this.IdentifierOrCriteria = identifierOrCriteria
+	this.StartAmount = startAmount
+	this.EndAmount = endAmount
+	this.Recipient = recipient
+	return &this
+}
+
+// NewCreateWeb3OrderRequestComponentsConsiderationWithDefaults instantiates a new CreateWeb3OrderRequestComponentsConsideration object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3OrderRequestComponentsConsiderationWithDefaults() *CreateWeb3OrderRequestComponentsConsideration {
+	this := CreateWeb3OrderRequestComponentsConsideration{}
+	return &this
+}
+
+// GetItemType returns the ItemType field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *CreateWeb3OrderRequestComponentsConsideration) GetItemType() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+
+	return o.ItemType
+}
+
+// GetItemTypeOk returns a tuple with the ItemType field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3OrderRequestComponentsConsideration) GetItemTypeOk() (*interface{}, bool) {
+	if o == nil || o.ItemType == nil {
+		return nil, false
+	}
+	return &o.ItemType, true
+}
+
+// SetItemType sets field value
+func (o *CreateWeb3OrderRequestComponentsConsideration) SetItemType(v interface{}) {
+	o.ItemType = v
+}
+
+// GetToken returns the Token field value
+func (o *CreateWeb3OrderRequestComponentsConsideration) GetToken() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Token
+}
+
+// GetTokenOk returns a tuple with the Token field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponentsConsideration) GetTokenOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Token, true
+}
+
+// SetToken sets field value
+func (o *CreateWeb3OrderRequestComponentsConsideration) SetToken(v string) {
+	o.Token = v
+}
+
+// GetIdentifierOrCriteria returns the IdentifierOrCriteria field value
+func (o *CreateWeb3OrderRequestComponentsConsideration) GetIdentifierOrCriteria() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.IdentifierOrCriteria
+}
+
+// GetIdentifierOrCriteriaOk returns a tuple with the IdentifierOrCriteria field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponentsConsideration) GetIdentifierOrCriteriaOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.IdentifierOrCriteria, true
+}
+
+// SetIdentifierOrCriteria sets field value
+func (o *CreateWeb3OrderRequestComponentsConsideration) SetIdentifierOrCriteria(v string) {
+	o.IdentifierOrCriteria = v
+}
+
+// GetStartAmount returns the StartAmount field value
+func (o *CreateWeb3OrderRequestComponentsConsideration) GetStartAmount() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StartAmount
+}
+
+// GetStartAmountOk returns a tuple with the StartAmount field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponentsConsideration) GetStartAmountOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StartAmount, true
+}
+
+// SetStartAmount sets field value
+func (o *CreateWeb3OrderRequestComponentsConsideration) SetStartAmount(v string) {
+	o.StartAmount = v
+}
+
+// GetEndAmount returns the EndAmount field value
+func (o *CreateWeb3OrderRequestComponentsConsideration) GetEndAmount() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.EndAmount
+}
+
+// GetEndAmountOk returns a tuple with the EndAmount field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponentsConsideration) GetEndAmountOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EndAmount, true
+}
+
+// SetEndAmount sets field value
+func (o *CreateWeb3OrderRequestComponentsConsideration) SetEndAmount(v string) {
+	o.EndAmount = v
+}
+
+// GetRecipient returns the Recipient field value
+func (o *CreateWeb3OrderRequestComponentsConsideration) GetRecipient() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Recipient
+}
+
+// GetRecipientOk returns a tuple with the Recipient field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponentsConsideration) GetRecipientOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Recipient, true
+}
+
+// SetRecipient sets field value
+func (o *CreateWeb3OrderRequestComponentsConsideration) SetRecipient(v string) {
+	o.Recipient = v
+}
+
+func (o CreateWeb3OrderRequestComponentsConsideration) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ItemType != nil {
+		toSerialize["itemType"] = o.ItemType
+	}
+	if true {
+		toSerialize["token"] = o.Token
+	}
+	if true {
+		toSerialize["identifierOrCriteria"] = o.IdentifierOrCriteria
+	}
+	if true {
+		toSerialize["startAmount"] = o.StartAmount
+	}
+	if true {
+		toSerialize["endAmount"] = o.EndAmount
+	}
+	if true {
+		toSerialize["recipient"] = o.Recipient
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3OrderRequestComponentsConsideration struct {
+	value *CreateWeb3OrderRequestComponentsConsideration
+	isSet bool
+}
+
+func (v NullableCreateWeb3OrderRequestComponentsConsideration) Get() *CreateWeb3OrderRequestComponentsConsideration {
+	return v.value
+}
+
+func (v *NullableCreateWeb3OrderRequestComponentsConsideration) Set(val *CreateWeb3OrderRequestComponentsConsideration) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3OrderRequestComponentsConsideration) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3OrderRequestComponentsConsideration) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3OrderRequestComponentsConsideration(val *CreateWeb3OrderRequestComponentsConsideration) *NullableCreateWeb3OrderRequestComponentsConsideration {
+	return &NullableCreateWeb3OrderRequestComponentsConsideration{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3OrderRequestComponentsConsideration) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3OrderRequestComponentsConsideration) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3OrderRequestComponentsOffer struct for CreateWeb3OrderRequestComponentsOffer
+type CreateWeb3OrderRequestComponentsOffer struct {
+	ItemType interface{} `json:"itemType"`
+	Token string `json:"token"`
+	IdentifierOrCriteria string `json:"identifierOrCriteria"`
+	StartAmount string `json:"startAmount"`
+	EndAmount string `json:"endAmount"`
+}
+
+// NewCreateWeb3OrderRequestComponentsOffer instantiates a new CreateWeb3OrderRequestComponentsOffer object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3OrderRequestComponentsOffer(itemType interface{}, token string, identifierOrCriteria string, startAmount string, endAmount string) *CreateWeb3OrderRequestComponentsOffer {
+	this := CreateWeb3OrderRequestComponentsOffer{}
+	this.ItemType = itemType
+	this.Token = token
+	this.IdentifierOrCriteria = identifierOrCriteria
+	this.StartAmount = startAmount
+	this.EndAmount = endAmount
+	return &this
+}
+
+// NewCreateWeb3OrderRequestComponentsOfferWithDefaults instantiates a new CreateWeb3OrderRequestComponentsOffer object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3OrderRequestComponentsOfferWithDefaults() *CreateWeb3OrderRequestComponentsOffer {
+	this := CreateWeb3OrderRequestComponentsOffer{}
+	return &this
+}
+
+// GetItemType returns the ItemType field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *CreateWeb3OrderRequestComponentsOffer) GetItemType() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+
+	return o.ItemType
+}
+
+// GetItemTypeOk returns a tuple with the ItemType field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3OrderRequestComponentsOffer) GetItemTypeOk() (*interface{}, bool) {
+	if o == nil || o.ItemType == nil {
+		return nil, false
+	}
+	return &o.ItemType, true
+}
+
+// SetItemType sets field value
+func (o *CreateWeb3OrderRequestComponentsOffer) SetItemType(v interface{}) {
+	o.ItemType = v
+}
+
+// GetToken returns the Token field value
+func (o *CreateWeb3OrderRequestComponentsOffer) GetToken() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Token
+}
+
+// GetTokenOk returns a tuple with the Token field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponentsOffer) GetTokenOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Token, true
+}
+
+// SetToken sets field value
+func (o *CreateWeb3OrderRequestComponentsOffer) SetToken(v string) {
+	o.Token = v
+}
+
+// GetIdentifierOrCriteria returns the IdentifierOrCriteria field value
+func (o *CreateWeb3OrderRequestComponentsOffer) GetIdentifierOrCriteria() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.IdentifierOrCriteria
+}
+
+// GetIdentifierOrCriteriaOk returns a tuple with the IdentifierOrCriteria field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponentsOffer) GetIdentifierOrCriteriaOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.IdentifierOrCriteria, true
+}
+
+// SetIdentifierOrCriteria sets field value
+func (o *CreateWeb3OrderRequestComponentsOffer) SetIdentifierOrCriteria(v string) {
+	o.IdentifierOrCriteria = v
+}
+
+// GetStartAmount returns the StartAmount field value
+func (o *CreateWeb3OrderRequestComponentsOffer) GetStartAmount() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StartAmount
+}
+
+// GetStartAmountOk returns a tuple with the StartAmount field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponentsOffer) GetStartAmountOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StartAmount, true
+}
+
+// SetStartAmount sets field value
+func (o *CreateWeb3OrderRequestComponentsOffer) SetStartAmount(v string) {
+	o.StartAmount = v
+}
+
+// GetEndAmount returns the EndAmount field value
+func (o *CreateWeb3OrderRequestComponentsOffer) GetEndAmount() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.EndAmount
+}
+
+// GetEndAmountOk returns a tuple with the EndAmount field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestComponentsOffer) GetEndAmountOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EndAmount, true
+}
+
+// SetEndAmount sets field value
+func (o *CreateWeb3OrderRequestComponentsOffer) SetEndAmount(v string) {
+	o.EndAmount = v
+}
+
+func (o CreateWeb3OrderRequestComponentsOffer) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ItemType != nil {
+		toSerialize["itemType"] = o.ItemType
+	}
+	if true {
+		toSerialize["token"] = o.Token
+	}
+	if true {
+		toSerialize["identifierOrCriteria"] = o.IdentifierOrCriteria
+	}
+	if true {
+		toSerialize["startAmount"] = o.StartAmount
+	}
+	if true {
+		toSerialize["endAmount"] = o.EndAmount
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3OrderRequestComponentsOffer struct {
+	value *CreateWeb3OrderRequestComponentsOffer
+	isSet bool
+}
+
+func (v NullableCreateWeb3OrderRequestComponentsOffer) Get() *CreateWeb3OrderRequestComponentsOffer {
+	return v.value
+}
+
+func (v *NullableCreateWeb3OrderRequestComponentsOffer) Set(val *CreateWeb3OrderRequestComponentsOffer) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3OrderRequestComponentsOffer) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3OrderRequestComponentsOffer) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3OrderRequestComponentsOffer(val *CreateWeb3OrderRequestComponentsOffer) *NullableCreateWeb3OrderRequestComponentsOffer {
+	return &NullableCreateWeb3OrderRequestComponentsOffer{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3OrderRequestComponentsOffer) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3OrderRequestComponentsOffer) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3OrderRequestCriteria struct for CreateWeb3OrderRequestCriteria
+type CreateWeb3OrderRequestCriteria struct {
+	TraitType string `json:"traitType"`
+	Value string `json:"value"`
+	TokenIds []string `json:"tokenIds"`
+}
+
+// NewCreateWeb3OrderRequestCriteria instantiates a new CreateWeb3OrderRequestCriteria object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3OrderRequestCriteria(traitType string, value string, tokenIds []string) *CreateWeb3OrderRequestCriteria {
+	this := CreateWeb3OrderRequestCriteria{}
+	this.TraitType = traitType
+	this.Value = value
+	this.TokenIds = tokenIds
+	return &this
+}
+
+// NewCreateWeb3OrderRequestCriteriaWithDefaults instantiates a new CreateWeb3OrderRequestCriteria object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3OrderRequestCriteriaWithDefaults() *CreateWeb3OrderRequestCriteria {
+	this := CreateWeb3OrderRequestCriteria{}
+	return &this
+}
+
+// GetTraitType returns the TraitType field value
+func (o *CreateWeb3OrderRequestCriteria) GetTraitType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TraitType
+}
+
+// GetTraitTypeOk returns a tuple with the TraitType field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestCriteria) GetTraitTypeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TraitType, true
+}
+
+// SetTraitType sets field value
+func (o *CreateWeb3OrderRequestCriteria) SetTraitType(v string) {
+	o.TraitType = v
+}
+
+// GetValue returns the Value field value
+func (o *CreateWeb3OrderRequestCriteria) GetValue() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Value
+}
+
+// GetValueOk returns a tuple with the Value field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestCriteria) GetValueOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Value, true
+}
+
+// SetValue sets field value
+func (o *CreateWeb3OrderRequestCriteria) SetValue(v string) {
+	o.Value = v
+}
+
+// GetTokenIds returns the TokenIds field value
+func (o *CreateWeb3OrderRequestCriteria) GetTokenIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.TokenIds
+}
+
+// GetTokenIdsOk returns a tuple with the TokenIds field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderRequestCriteria) GetTokenIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TokenIds, true
+}
+
+// SetTokenIds sets field value
+func (o *CreateWeb3OrderRequestCriteria) SetTokenIds(v []string) {
+	o.TokenIds = v
+}
+
+func (o CreateWeb3OrderRequestCriteria) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["traitType"] = o.TraitType
+	}
+	if true {
+		toSerialize["value"] = o.Value
+	}
+	if true {
+		toSerialize["tokenIds"] = o.TokenIds
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3OrderRequestCriteria struct {
+	value *CreateWeb3OrderRequestCriteria
+	isSet bool
+}
+
+func (v NullableCreateWeb3OrderRequestCriteria) Get() *CreateWeb3OrderRequestCriteria {
+	return v.value
+}
+
+func (v *NullableCreateWeb3OrderRequestCriteria) Set(val *CreateWeb3OrderRequestCriteria) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3OrderRequestCriteria) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3OrderRequestCriteria) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3OrderRequestCriteria(val *CreateWeb3OrderRequestCriteria) *NullableCreateWeb3OrderRequestCriteria {
+	return &NullableCreateWeb3OrderRequestCriteria{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3OrderRequestCriteria) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3OrderRequestCriteria) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateWeb3OrderResponse struct for CreateWeb3OrderResponse
 type CreateWeb3OrderResponse struct {
 	Order CreateWeb3OrderResponseOrder `json:"order"`
@@ -2579,13 +6274,13 @@ type CreateWeb3OrderResponseOrder struct {
 	UpdatedAt time.Time `json:"updatedAt"`
 	UserId NullableString `json:"userId,omitempty"`
 	Status string `json:"status"`
-	Quantity float32 `json:"quantity"`
-	InventoryItemId NullableString `json:"inventoryItemId,omitempty"`
 	Currency string `json:"currency"`
-	Bundle []CreateWeb3OrderResponseOrderBundle `json:"bundle,omitempty"`
-	LastCheckedAt NullableTime `json:"lastCheckedAt,omitempty"`
 	StorefrontId NullableString `json:"storefrontId,omitempty"`
 	Kind string `json:"kind"`
+	Quantity float32 `json:"quantity"`
+	InventoryItemId NullableString `json:"inventoryItemId,omitempty"`
+	Bundle []CreateWeb3OrderResponseOrderBundle `json:"bundle,omitempty"`
+	LastCheckedAt NullableTime `json:"lastCheckedAt,omitempty"`
 	Marketplace string `json:"marketplace"`
 	TokenId NullableString `json:"tokenId,omitempty"`
 	ExternalUrl NullableString `json:"externalUrl,omitempty"`
@@ -2614,15 +6309,15 @@ type CreateWeb3OrderResponseOrder struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateWeb3OrderResponseOrder(id string, createdAt time.Time, updatedAt time.Time, status string, quantity float32, currency string, kind string, marketplace string, chain string, contract string, orderHash string, maker string, priceWei string, startTime time.Time, endTime time.Time, signature string) *CreateWeb3OrderResponseOrder {
+func NewCreateWeb3OrderResponseOrder(id string, createdAt time.Time, updatedAt time.Time, status string, currency string, kind string, quantity float32, marketplace string, chain string, contract string, orderHash string, maker string, priceWei string, startTime time.Time, endTime time.Time, signature string) *CreateWeb3OrderResponseOrder {
 	this := CreateWeb3OrderResponseOrder{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
 	this.Status = status
-	this.Quantity = quantity
 	this.Currency = currency
 	this.Kind = kind
+	this.Quantity = quantity
 	this.Marketplace = marketplace
 	this.Chain = chain
 	this.Contract = contract
@@ -2781,6 +6476,96 @@ func (o *CreateWeb3OrderResponseOrder) SetStatus(v string) {
 	o.Status = v
 }
 
+// GetCurrency returns the Currency field value
+func (o *CreateWeb3OrderResponseOrder) GetCurrency() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Currency
+}
+
+// GetCurrencyOk returns a tuple with the Currency field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderResponseOrder) GetCurrencyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Currency, true
+}
+
+// SetCurrency sets field value
+func (o *CreateWeb3OrderResponseOrder) SetCurrency(v string) {
+	o.Currency = v
+}
+
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWeb3OrderResponseOrder) GetStorefrontId() string {
+	if o == nil || o.StorefrontId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId.Get()
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3OrderResponseOrder) GetStorefrontIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *CreateWeb3OrderResponseOrder) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
+func (o *CreateWeb3OrderResponseOrder) SetStorefrontId(v string) {
+	o.StorefrontId.Set(&v)
+}
+// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
+func (o *CreateWeb3OrderResponseOrder) SetStorefrontIdNil() {
+	o.StorefrontId.Set(nil)
+}
+
+// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
+func (o *CreateWeb3OrderResponseOrder) UnsetStorefrontId() {
+	o.StorefrontId.Unset()
+}
+
+// GetKind returns the Kind field value
+func (o *CreateWeb3OrderResponseOrder) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3OrderResponseOrder) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *CreateWeb3OrderResponseOrder) SetKind(v string) {
+	o.Kind = v
+}
+
 // GetQuantity returns the Quantity field value
 func (o *CreateWeb3OrderResponseOrder) GetQuantity() float32 {
 	if o == nil {
@@ -2845,30 +6630,6 @@ func (o *CreateWeb3OrderResponseOrder) SetInventoryItemIdNil() {
 // UnsetInventoryItemId ensures that no value is present for InventoryItemId, not even an explicit nil
 func (o *CreateWeb3OrderResponseOrder) UnsetInventoryItemId() {
 	o.InventoryItemId.Unset()
-}
-
-// GetCurrency returns the Currency field value
-func (o *CreateWeb3OrderResponseOrder) GetCurrency() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Currency
-}
-
-// GetCurrencyOk returns a tuple with the Currency field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3OrderResponseOrder) GetCurrencyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Currency, true
-}
-
-// SetCurrency sets field value
-func (o *CreateWeb3OrderResponseOrder) SetCurrency(v string) {
-	o.Currency = v
 }
 
 // GetBundle returns the Bundle field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -2944,72 +6705,6 @@ func (o *CreateWeb3OrderResponseOrder) SetLastCheckedAtNil() {
 // UnsetLastCheckedAt ensures that no value is present for LastCheckedAt, not even an explicit nil
 func (o *CreateWeb3OrderResponseOrder) UnsetLastCheckedAt() {
 	o.LastCheckedAt.Unset()
-}
-
-// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWeb3OrderResponseOrder) GetStorefrontId() string {
-	if o == nil || o.StorefrontId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.StorefrontId.Get()
-}
-
-// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWeb3OrderResponseOrder) GetStorefrontIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
-}
-
-// HasStorefrontId returns a boolean if a field has been set.
-func (o *CreateWeb3OrderResponseOrder) HasStorefrontId() bool {
-	if o != nil && o.StorefrontId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
-func (o *CreateWeb3OrderResponseOrder) SetStorefrontId(v string) {
-	o.StorefrontId.Set(&v)
-}
-// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
-func (o *CreateWeb3OrderResponseOrder) SetStorefrontIdNil() {
-	o.StorefrontId.Set(nil)
-}
-
-// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
-func (o *CreateWeb3OrderResponseOrder) UnsetStorefrontId() {
-	o.StorefrontId.Unset()
-}
-
-// GetKind returns the Kind field value
-func (o *CreateWeb3OrderResponseOrder) GetKind() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Kind
-}
-
-// GetKindOk returns a tuple with the Kind field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3OrderResponseOrder) GetKindOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Kind, true
-}
-
-// SetKind sets field value
-func (o *CreateWeb3OrderResponseOrder) SetKind(v string) {
-	o.Kind = v
 }
 
 // GetMarketplace returns the Marketplace field value
@@ -3792,25 +7487,25 @@ func (o CreateWeb3OrderResponseOrder) MarshalJSON() ([]byte, error) {
 		toSerialize["status"] = o.Status
 	}
 	if true {
-		toSerialize["quantity"] = o.Quantity
-	}
-	if o.InventoryItemId.IsSet() {
-		toSerialize["inventoryItemId"] = o.InventoryItemId.Get()
-	}
-	if true {
 		toSerialize["currency"] = o.Currency
-	}
-	if o.Bundle != nil {
-		toSerialize["bundle"] = o.Bundle
-	}
-	if o.LastCheckedAt.IsSet() {
-		toSerialize["lastCheckedAt"] = o.LastCheckedAt.Get()
 	}
 	if o.StorefrontId.IsSet() {
 		toSerialize["storefrontId"] = o.StorefrontId.Get()
 	}
 	if true {
 		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["quantity"] = o.Quantity
+	}
+	if o.InventoryItemId.IsSet() {
+		toSerialize["inventoryItemId"] = o.InventoryItemId.Get()
+	}
+	if o.Bundle != nil {
+		toSerialize["bundle"] = o.Bundle
+	}
+	if o.LastCheckedAt.IsSet() {
+		toSerialize["lastCheckedAt"] = o.LastCheckedAt.Get()
 	}
 	if true {
 		toSerialize["marketplace"] = o.Marketplace
@@ -4244,6 +7939,442 @@ func (v *NullableCreateWeb3OrderResponseOrderCriteria) UnmarshalJSON(src []byte)
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateWeb3PhygitalRedeemRequest struct for CreateWeb3PhygitalRedeemRequest
+type CreateWeb3PhygitalRedeemRequest struct {
+	ShipTo CreateWeb3PhygitalRedeemRequestShipTo `json:"shipTo"`
+}
+
+// NewCreateWeb3PhygitalRedeemRequest instantiates a new CreateWeb3PhygitalRedeemRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3PhygitalRedeemRequest(shipTo CreateWeb3PhygitalRedeemRequestShipTo) *CreateWeb3PhygitalRedeemRequest {
+	this := CreateWeb3PhygitalRedeemRequest{}
+	this.ShipTo = shipTo
+	return &this
+}
+
+// NewCreateWeb3PhygitalRedeemRequestWithDefaults instantiates a new CreateWeb3PhygitalRedeemRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3PhygitalRedeemRequestWithDefaults() *CreateWeb3PhygitalRedeemRequest {
+	this := CreateWeb3PhygitalRedeemRequest{}
+	return &this
+}
+
+// GetShipTo returns the ShipTo field value
+func (o *CreateWeb3PhygitalRedeemRequest) GetShipTo() CreateWeb3PhygitalRedeemRequestShipTo {
+	if o == nil {
+		var ret CreateWeb3PhygitalRedeemRequestShipTo
+		return ret
+	}
+
+	return o.ShipTo
+}
+
+// GetShipToOk returns a tuple with the ShipTo field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3PhygitalRedeemRequest) GetShipToOk() (*CreateWeb3PhygitalRedeemRequestShipTo, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ShipTo, true
+}
+
+// SetShipTo sets field value
+func (o *CreateWeb3PhygitalRedeemRequest) SetShipTo(v CreateWeb3PhygitalRedeemRequestShipTo) {
+	o.ShipTo = v
+}
+
+func (o CreateWeb3PhygitalRedeemRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["shipTo"] = o.ShipTo
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3PhygitalRedeemRequest struct {
+	value *CreateWeb3PhygitalRedeemRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3PhygitalRedeemRequest) Get() *CreateWeb3PhygitalRedeemRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3PhygitalRedeemRequest) Set(val *CreateWeb3PhygitalRedeemRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3PhygitalRedeemRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3PhygitalRedeemRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3PhygitalRedeemRequest(val *CreateWeb3PhygitalRedeemRequest) *NullableCreateWeb3PhygitalRedeemRequest {
+	return &NullableCreateWeb3PhygitalRedeemRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3PhygitalRedeemRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3PhygitalRedeemRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3PhygitalRedeemRequestShipTo struct for CreateWeb3PhygitalRedeemRequestShipTo
+type CreateWeb3PhygitalRedeemRequestShipTo struct {
+	Name string `json:"name"`
+	Line1 string `json:"line1"`
+	City string `json:"city"`
+	PostalCode string `json:"postalCode"`
+	Country string `json:"country"`
+	Line2 NullableString `json:"line2,omitempty"`
+	Region NullableString `json:"region,omitempty"`
+	Phone NullableString `json:"phone,omitempty"`
+}
+
+// NewCreateWeb3PhygitalRedeemRequestShipTo instantiates a new CreateWeb3PhygitalRedeemRequestShipTo object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3PhygitalRedeemRequestShipTo(name string, line1 string, city string, postalCode string, country string) *CreateWeb3PhygitalRedeemRequestShipTo {
+	this := CreateWeb3PhygitalRedeemRequestShipTo{}
+	this.Name = name
+	this.Line1 = line1
+	this.City = city
+	this.PostalCode = postalCode
+	this.Country = country
+	return &this
+}
+
+// NewCreateWeb3PhygitalRedeemRequestShipToWithDefaults instantiates a new CreateWeb3PhygitalRedeemRequestShipTo object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3PhygitalRedeemRequestShipToWithDefaults() *CreateWeb3PhygitalRedeemRequestShipTo {
+	this := CreateWeb3PhygitalRedeemRequestShipTo{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) SetName(v string) {
+	o.Name = v
+}
+
+// GetLine1 returns the Line1 field value
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) GetLine1() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Line1
+}
+
+// GetLine1Ok returns a tuple with the Line1 field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) GetLine1Ok() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Line1, true
+}
+
+// SetLine1 sets field value
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) SetLine1(v string) {
+	o.Line1 = v
+}
+
+// GetCity returns the City field value
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) GetCity() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.City
+}
+
+// GetCityOk returns a tuple with the City field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) GetCityOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.City, true
+}
+
+// SetCity sets field value
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) SetCity(v string) {
+	o.City = v
+}
+
+// GetPostalCode returns the PostalCode field value
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) GetPostalCode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PostalCode
+}
+
+// GetPostalCodeOk returns a tuple with the PostalCode field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) GetPostalCodeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PostalCode, true
+}
+
+// SetPostalCode sets field value
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) SetPostalCode(v string) {
+	o.PostalCode = v
+}
+
+// GetCountry returns the Country field value
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) GetCountry() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Country
+}
+
+// GetCountryOk returns a tuple with the Country field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) GetCountryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Country, true
+}
+
+// SetCountry sets field value
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) SetCountry(v string) {
+	o.Country = v
+}
+
+// GetLine2 returns the Line2 field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) GetLine2() string {
+	if o == nil || o.Line2.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Line2.Get()
+}
+
+// GetLine2Ok returns a tuple with the Line2 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) GetLine2Ok() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Line2.Get(), o.Line2.IsSet()
+}
+
+// HasLine2 returns a boolean if a field has been set.
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) HasLine2() bool {
+	if o != nil && o.Line2.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLine2 gets a reference to the given NullableString and assigns it to the Line2 field.
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) SetLine2(v string) {
+	o.Line2.Set(&v)
+}
+// SetLine2Nil sets the value for Line2 to be an explicit nil
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) SetLine2Nil() {
+	o.Line2.Set(nil)
+}
+
+// UnsetLine2 ensures that no value is present for Line2, not even an explicit nil
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) UnsetLine2() {
+	o.Line2.Unset()
+}
+
+// GetRegion returns the Region field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) GetRegion() string {
+	if o == nil || o.Region.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Region.Get()
+}
+
+// GetRegionOk returns a tuple with the Region field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) GetRegionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Region.Get(), o.Region.IsSet()
+}
+
+// HasRegion returns a boolean if a field has been set.
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) HasRegion() bool {
+	if o != nil && o.Region.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRegion gets a reference to the given NullableString and assigns it to the Region field.
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) SetRegion(v string) {
+	o.Region.Set(&v)
+}
+// SetRegionNil sets the value for Region to be an explicit nil
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) SetRegionNil() {
+	o.Region.Set(nil)
+}
+
+// UnsetRegion ensures that no value is present for Region, not even an explicit nil
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) UnsetRegion() {
+	o.Region.Unset()
+}
+
+// GetPhone returns the Phone field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) GetPhone() string {
+	if o == nil || o.Phone.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Phone.Get()
+}
+
+// GetPhoneOk returns a tuple with the Phone field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) GetPhoneOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Phone.Get(), o.Phone.IsSet()
+}
+
+// HasPhone returns a boolean if a field has been set.
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) HasPhone() bool {
+	if o != nil && o.Phone.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPhone gets a reference to the given NullableString and assigns it to the Phone field.
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) SetPhone(v string) {
+	o.Phone.Set(&v)
+}
+// SetPhoneNil sets the value for Phone to be an explicit nil
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) SetPhoneNil() {
+	o.Phone.Set(nil)
+}
+
+// UnsetPhone ensures that no value is present for Phone, not even an explicit nil
+func (o *CreateWeb3PhygitalRedeemRequestShipTo) UnsetPhone() {
+	o.Phone.Unset()
+}
+
+func (o CreateWeb3PhygitalRedeemRequestShipTo) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["line1"] = o.Line1
+	}
+	if true {
+		toSerialize["city"] = o.City
+	}
+	if true {
+		toSerialize["postalCode"] = o.PostalCode
+	}
+	if true {
+		toSerialize["country"] = o.Country
+	}
+	if o.Line2.IsSet() {
+		toSerialize["line2"] = o.Line2.Get()
+	}
+	if o.Region.IsSet() {
+		toSerialize["region"] = o.Region.Get()
+	}
+	if o.Phone.IsSet() {
+		toSerialize["phone"] = o.Phone.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3PhygitalRedeemRequestShipTo struct {
+	value *CreateWeb3PhygitalRedeemRequestShipTo
+	isSet bool
+}
+
+func (v NullableCreateWeb3PhygitalRedeemRequestShipTo) Get() *CreateWeb3PhygitalRedeemRequestShipTo {
+	return v.value
+}
+
+func (v *NullableCreateWeb3PhygitalRedeemRequestShipTo) Set(val *CreateWeb3PhygitalRedeemRequestShipTo) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3PhygitalRedeemRequestShipTo) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3PhygitalRedeemRequestShipTo) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3PhygitalRedeemRequestShipTo(val *CreateWeb3PhygitalRedeemRequestShipTo) *NullableCreateWeb3PhygitalRedeemRequestShipTo {
+	return &NullableCreateWeb3PhygitalRedeemRequestShipTo{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3PhygitalRedeemRequestShipTo) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3PhygitalRedeemRequestShipTo) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateWeb3PhygitalRedeemResponse struct for CreateWeb3PhygitalRedeemResponse
 type CreateWeb3PhygitalRedeemResponse struct {
 	RedemptionId string `json:"redemptionId"`
@@ -4331,6 +8462,379 @@ func (v NullableCreateWeb3PhygitalRedeemResponse) MarshalJSON() ([]byte, error) 
 }
 
 func (v *NullableCreateWeb3PhygitalRedeemResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3PhygitalRedemptionShipRequest struct for CreateWeb3PhygitalRedemptionShipRequest
+type CreateWeb3PhygitalRedemptionShipRequest struct {
+	Carrier string `json:"carrier"`
+	TrackingNumber string `json:"trackingNumber"`
+}
+
+// NewCreateWeb3PhygitalRedemptionShipRequest instantiates a new CreateWeb3PhygitalRedemptionShipRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3PhygitalRedemptionShipRequest(carrier string, trackingNumber string) *CreateWeb3PhygitalRedemptionShipRequest {
+	this := CreateWeb3PhygitalRedemptionShipRequest{}
+	this.Carrier = carrier
+	this.TrackingNumber = trackingNumber
+	return &this
+}
+
+// NewCreateWeb3PhygitalRedemptionShipRequestWithDefaults instantiates a new CreateWeb3PhygitalRedemptionShipRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3PhygitalRedemptionShipRequestWithDefaults() *CreateWeb3PhygitalRedemptionShipRequest {
+	this := CreateWeb3PhygitalRedemptionShipRequest{}
+	return &this
+}
+
+// GetCarrier returns the Carrier field value
+func (o *CreateWeb3PhygitalRedemptionShipRequest) GetCarrier() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Carrier
+}
+
+// GetCarrierOk returns a tuple with the Carrier field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3PhygitalRedemptionShipRequest) GetCarrierOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Carrier, true
+}
+
+// SetCarrier sets field value
+func (o *CreateWeb3PhygitalRedemptionShipRequest) SetCarrier(v string) {
+	o.Carrier = v
+}
+
+// GetTrackingNumber returns the TrackingNumber field value
+func (o *CreateWeb3PhygitalRedemptionShipRequest) GetTrackingNumber() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TrackingNumber
+}
+
+// GetTrackingNumberOk returns a tuple with the TrackingNumber field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3PhygitalRedemptionShipRequest) GetTrackingNumberOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TrackingNumber, true
+}
+
+// SetTrackingNumber sets field value
+func (o *CreateWeb3PhygitalRedemptionShipRequest) SetTrackingNumber(v string) {
+	o.TrackingNumber = v
+}
+
+func (o CreateWeb3PhygitalRedemptionShipRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["carrier"] = o.Carrier
+	}
+	if true {
+		toSerialize["trackingNumber"] = o.TrackingNumber
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3PhygitalRedemptionShipRequest struct {
+	value *CreateWeb3PhygitalRedemptionShipRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3PhygitalRedemptionShipRequest) Get() *CreateWeb3PhygitalRedemptionShipRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3PhygitalRedemptionShipRequest) Set(val *CreateWeb3PhygitalRedemptionShipRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3PhygitalRedemptionShipRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3PhygitalRedemptionShipRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3PhygitalRedemptionShipRequest(val *CreateWeb3PhygitalRedemptionShipRequest) *NullableCreateWeb3PhygitalRedemptionShipRequest {
+	return &NullableCreateWeb3PhygitalRedemptionShipRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3PhygitalRedemptionShipRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3PhygitalRedemptionShipRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3PhygitalRequest struct for CreateWeb3PhygitalRequest
+type CreateWeb3PhygitalRequest struct {
+	Chain string `json:"chain"`
+	Contract string `json:"contract"`
+	TokenId string `json:"tokenId"`
+	InventoryItemId string `json:"inventoryItemId"`
+	Title string `json:"title"`
+	Description NullableString `json:"description,omitempty"`
+}
+
+// NewCreateWeb3PhygitalRequest instantiates a new CreateWeb3PhygitalRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3PhygitalRequest(chain string, contract string, tokenId string, inventoryItemId string, title string) *CreateWeb3PhygitalRequest {
+	this := CreateWeb3PhygitalRequest{}
+	this.Chain = chain
+	this.Contract = contract
+	this.TokenId = tokenId
+	this.InventoryItemId = inventoryItemId
+	this.Title = title
+	return &this
+}
+
+// NewCreateWeb3PhygitalRequestWithDefaults instantiates a new CreateWeb3PhygitalRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3PhygitalRequestWithDefaults() *CreateWeb3PhygitalRequest {
+	this := CreateWeb3PhygitalRequest{}
+	return &this
+}
+
+// GetChain returns the Chain field value
+func (o *CreateWeb3PhygitalRequest) GetChain() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Chain
+}
+
+// GetChainOk returns a tuple with the Chain field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3PhygitalRequest) GetChainOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Chain, true
+}
+
+// SetChain sets field value
+func (o *CreateWeb3PhygitalRequest) SetChain(v string) {
+	o.Chain = v
+}
+
+// GetContract returns the Contract field value
+func (o *CreateWeb3PhygitalRequest) GetContract() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Contract
+}
+
+// GetContractOk returns a tuple with the Contract field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3PhygitalRequest) GetContractOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Contract, true
+}
+
+// SetContract sets field value
+func (o *CreateWeb3PhygitalRequest) SetContract(v string) {
+	o.Contract = v
+}
+
+// GetTokenId returns the TokenId field value
+func (o *CreateWeb3PhygitalRequest) GetTokenId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TokenId
+}
+
+// GetTokenIdOk returns a tuple with the TokenId field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3PhygitalRequest) GetTokenIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TokenId, true
+}
+
+// SetTokenId sets field value
+func (o *CreateWeb3PhygitalRequest) SetTokenId(v string) {
+	o.TokenId = v
+}
+
+// GetInventoryItemId returns the InventoryItemId field value
+func (o *CreateWeb3PhygitalRequest) GetInventoryItemId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.InventoryItemId
+}
+
+// GetInventoryItemIdOk returns a tuple with the InventoryItemId field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3PhygitalRequest) GetInventoryItemIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.InventoryItemId, true
+}
+
+// SetInventoryItemId sets field value
+func (o *CreateWeb3PhygitalRequest) SetInventoryItemId(v string) {
+	o.InventoryItemId = v
+}
+
+// GetTitle returns the Title field value
+func (o *CreateWeb3PhygitalRequest) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3PhygitalRequest) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *CreateWeb3PhygitalRequest) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWeb3PhygitalRequest) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3PhygitalRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateWeb3PhygitalRequest) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *CreateWeb3PhygitalRequest) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *CreateWeb3PhygitalRequest) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *CreateWeb3PhygitalRequest) UnsetDescription() {
+	o.Description.Unset()
+}
+
+func (o CreateWeb3PhygitalRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["chain"] = o.Chain
+	}
+	if true {
+		toSerialize["contract"] = o.Contract
+	}
+	if true {
+		toSerialize["tokenId"] = o.TokenId
+	}
+	if true {
+		toSerialize["inventoryItemId"] = o.InventoryItemId
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3PhygitalRequest struct {
+	value *CreateWeb3PhygitalRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3PhygitalRequest) Get() *CreateWeb3PhygitalRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3PhygitalRequest) Set(val *CreateWeb3PhygitalRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3PhygitalRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3PhygitalRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3PhygitalRequest(val *CreateWeb3PhygitalRequest) *NullableCreateWeb3PhygitalRequest {
+	return &NullableCreateWeb3PhygitalRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3PhygitalRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3PhygitalRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -5295,6 +9799,273 @@ func (v NullableCreateWeb3PhygitalResponsePhygitalRedemption) MarshalJSON() ([]b
 }
 
 func (v *NullableCreateWeb3PhygitalResponsePhygitalRedemption) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3RaribleDraftRequest struct for CreateWeb3RaribleDraftRequest
+type CreateWeb3RaribleDraftRequest struct {
+	Chain string `json:"chain"`
+	Maker string `json:"maker"`
+	Contract string `json:"contract"`
+	TokenId string `json:"tokenId"`
+	Standard string `json:"standard"`
+	PriceWei string `json:"priceWei"`
+	Days interface{} `json:"days"`
+}
+
+// NewCreateWeb3RaribleDraftRequest instantiates a new CreateWeb3RaribleDraftRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3RaribleDraftRequest(chain string, maker string, contract string, tokenId string, standard string, priceWei string, days interface{}) *CreateWeb3RaribleDraftRequest {
+	this := CreateWeb3RaribleDraftRequest{}
+	this.Chain = chain
+	this.Maker = maker
+	this.Contract = contract
+	this.TokenId = tokenId
+	this.Standard = standard
+	this.PriceWei = priceWei
+	this.Days = days
+	return &this
+}
+
+// NewCreateWeb3RaribleDraftRequestWithDefaults instantiates a new CreateWeb3RaribleDraftRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3RaribleDraftRequestWithDefaults() *CreateWeb3RaribleDraftRequest {
+	this := CreateWeb3RaribleDraftRequest{}
+	return &this
+}
+
+// GetChain returns the Chain field value
+func (o *CreateWeb3RaribleDraftRequest) GetChain() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Chain
+}
+
+// GetChainOk returns a tuple with the Chain field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3RaribleDraftRequest) GetChainOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Chain, true
+}
+
+// SetChain sets field value
+func (o *CreateWeb3RaribleDraftRequest) SetChain(v string) {
+	o.Chain = v
+}
+
+// GetMaker returns the Maker field value
+func (o *CreateWeb3RaribleDraftRequest) GetMaker() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Maker
+}
+
+// GetMakerOk returns a tuple with the Maker field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3RaribleDraftRequest) GetMakerOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Maker, true
+}
+
+// SetMaker sets field value
+func (o *CreateWeb3RaribleDraftRequest) SetMaker(v string) {
+	o.Maker = v
+}
+
+// GetContract returns the Contract field value
+func (o *CreateWeb3RaribleDraftRequest) GetContract() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Contract
+}
+
+// GetContractOk returns a tuple with the Contract field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3RaribleDraftRequest) GetContractOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Contract, true
+}
+
+// SetContract sets field value
+func (o *CreateWeb3RaribleDraftRequest) SetContract(v string) {
+	o.Contract = v
+}
+
+// GetTokenId returns the TokenId field value
+func (o *CreateWeb3RaribleDraftRequest) GetTokenId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TokenId
+}
+
+// GetTokenIdOk returns a tuple with the TokenId field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3RaribleDraftRequest) GetTokenIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TokenId, true
+}
+
+// SetTokenId sets field value
+func (o *CreateWeb3RaribleDraftRequest) SetTokenId(v string) {
+	o.TokenId = v
+}
+
+// GetStandard returns the Standard field value
+func (o *CreateWeb3RaribleDraftRequest) GetStandard() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Standard
+}
+
+// GetStandardOk returns a tuple with the Standard field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3RaribleDraftRequest) GetStandardOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Standard, true
+}
+
+// SetStandard sets field value
+func (o *CreateWeb3RaribleDraftRequest) SetStandard(v string) {
+	o.Standard = v
+}
+
+// GetPriceWei returns the PriceWei field value
+func (o *CreateWeb3RaribleDraftRequest) GetPriceWei() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PriceWei
+}
+
+// GetPriceWeiOk returns a tuple with the PriceWei field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3RaribleDraftRequest) GetPriceWeiOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PriceWei, true
+}
+
+// SetPriceWei sets field value
+func (o *CreateWeb3RaribleDraftRequest) SetPriceWei(v string) {
+	o.PriceWei = v
+}
+
+// GetDays returns the Days field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *CreateWeb3RaribleDraftRequest) GetDays() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+
+	return o.Days
+}
+
+// GetDaysOk returns a tuple with the Days field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3RaribleDraftRequest) GetDaysOk() (*interface{}, bool) {
+	if o == nil || o.Days == nil {
+		return nil, false
+	}
+	return &o.Days, true
+}
+
+// SetDays sets field value
+func (o *CreateWeb3RaribleDraftRequest) SetDays(v interface{}) {
+	o.Days = v
+}
+
+func (o CreateWeb3RaribleDraftRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["chain"] = o.Chain
+	}
+	if true {
+		toSerialize["maker"] = o.Maker
+	}
+	if true {
+		toSerialize["contract"] = o.Contract
+	}
+	if true {
+		toSerialize["tokenId"] = o.TokenId
+	}
+	if true {
+		toSerialize["standard"] = o.Standard
+	}
+	if true {
+		toSerialize["priceWei"] = o.PriceWei
+	}
+	if o.Days != nil {
+		toSerialize["days"] = o.Days
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3RaribleDraftRequest struct {
+	value *CreateWeb3RaribleDraftRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3RaribleDraftRequest) Get() *CreateWeb3RaribleDraftRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3RaribleDraftRequest) Set(val *CreateWeb3RaribleDraftRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3RaribleDraftRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3RaribleDraftRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3RaribleDraftRequest(val *CreateWeb3RaribleDraftRequest) *NullableCreateWeb3RaribleDraftRequest {
+	return &NullableCreateWeb3RaribleDraftRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3RaribleDraftRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3RaribleDraftRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -6841,6 +11612,577 @@ func (v *NullableCreateWeb3RaribleDraftResponseTypedDataTypes) UnmarshalJSON(src
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateWeb3RaribleListingRequest struct for CreateWeb3RaribleListingRequest
+type CreateWeb3RaribleListingRequest struct {
+	TokenId string `json:"tokenId"`
+	Standard string `json:"standard"`
+	Chain string `json:"chain"`
+	Contract string `json:"contract"`
+	Maker string `json:"maker"`
+	PriceWei string `json:"priceWei"`
+	Salt string `json:"salt"`
+	Start interface{} `json:"start"`
+	End interface{} `json:"end"`
+	Signature string `json:"signature"`
+}
+
+// NewCreateWeb3RaribleListingRequest instantiates a new CreateWeb3RaribleListingRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3RaribleListingRequest(tokenId string, standard string, chain string, contract string, maker string, priceWei string, salt string, start interface{}, end interface{}, signature string) *CreateWeb3RaribleListingRequest {
+	this := CreateWeb3RaribleListingRequest{}
+	this.TokenId = tokenId
+	this.Standard = standard
+	this.Chain = chain
+	this.Contract = contract
+	this.Maker = maker
+	this.PriceWei = priceWei
+	this.Salt = salt
+	this.Start = start
+	this.End = end
+	this.Signature = signature
+	return &this
+}
+
+// NewCreateWeb3RaribleListingRequestWithDefaults instantiates a new CreateWeb3RaribleListingRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3RaribleListingRequestWithDefaults() *CreateWeb3RaribleListingRequest {
+	this := CreateWeb3RaribleListingRequest{}
+	return &this
+}
+
+// GetTokenId returns the TokenId field value
+func (o *CreateWeb3RaribleListingRequest) GetTokenId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TokenId
+}
+
+// GetTokenIdOk returns a tuple with the TokenId field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3RaribleListingRequest) GetTokenIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TokenId, true
+}
+
+// SetTokenId sets field value
+func (o *CreateWeb3RaribleListingRequest) SetTokenId(v string) {
+	o.TokenId = v
+}
+
+// GetStandard returns the Standard field value
+func (o *CreateWeb3RaribleListingRequest) GetStandard() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Standard
+}
+
+// GetStandardOk returns a tuple with the Standard field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3RaribleListingRequest) GetStandardOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Standard, true
+}
+
+// SetStandard sets field value
+func (o *CreateWeb3RaribleListingRequest) SetStandard(v string) {
+	o.Standard = v
+}
+
+// GetChain returns the Chain field value
+func (o *CreateWeb3RaribleListingRequest) GetChain() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Chain
+}
+
+// GetChainOk returns a tuple with the Chain field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3RaribleListingRequest) GetChainOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Chain, true
+}
+
+// SetChain sets field value
+func (o *CreateWeb3RaribleListingRequest) SetChain(v string) {
+	o.Chain = v
+}
+
+// GetContract returns the Contract field value
+func (o *CreateWeb3RaribleListingRequest) GetContract() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Contract
+}
+
+// GetContractOk returns a tuple with the Contract field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3RaribleListingRequest) GetContractOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Contract, true
+}
+
+// SetContract sets field value
+func (o *CreateWeb3RaribleListingRequest) SetContract(v string) {
+	o.Contract = v
+}
+
+// GetMaker returns the Maker field value
+func (o *CreateWeb3RaribleListingRequest) GetMaker() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Maker
+}
+
+// GetMakerOk returns a tuple with the Maker field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3RaribleListingRequest) GetMakerOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Maker, true
+}
+
+// SetMaker sets field value
+func (o *CreateWeb3RaribleListingRequest) SetMaker(v string) {
+	o.Maker = v
+}
+
+// GetPriceWei returns the PriceWei field value
+func (o *CreateWeb3RaribleListingRequest) GetPriceWei() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PriceWei
+}
+
+// GetPriceWeiOk returns a tuple with the PriceWei field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3RaribleListingRequest) GetPriceWeiOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PriceWei, true
+}
+
+// SetPriceWei sets field value
+func (o *CreateWeb3RaribleListingRequest) SetPriceWei(v string) {
+	o.PriceWei = v
+}
+
+// GetSalt returns the Salt field value
+func (o *CreateWeb3RaribleListingRequest) GetSalt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Salt
+}
+
+// GetSaltOk returns a tuple with the Salt field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3RaribleListingRequest) GetSaltOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Salt, true
+}
+
+// SetSalt sets field value
+func (o *CreateWeb3RaribleListingRequest) SetSalt(v string) {
+	o.Salt = v
+}
+
+// GetStart returns the Start field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *CreateWeb3RaribleListingRequest) GetStart() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+
+	return o.Start
+}
+
+// GetStartOk returns a tuple with the Start field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3RaribleListingRequest) GetStartOk() (*interface{}, bool) {
+	if o == nil || o.Start == nil {
+		return nil, false
+	}
+	return &o.Start, true
+}
+
+// SetStart sets field value
+func (o *CreateWeb3RaribleListingRequest) SetStart(v interface{}) {
+	o.Start = v
+}
+
+// GetEnd returns the End field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *CreateWeb3RaribleListingRequest) GetEnd() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+
+	return o.End
+}
+
+// GetEndOk returns a tuple with the End field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3RaribleListingRequest) GetEndOk() (*interface{}, bool) {
+	if o == nil || o.End == nil {
+		return nil, false
+	}
+	return &o.End, true
+}
+
+// SetEnd sets field value
+func (o *CreateWeb3RaribleListingRequest) SetEnd(v interface{}) {
+	o.End = v
+}
+
+// GetSignature returns the Signature field value
+func (o *CreateWeb3RaribleListingRequest) GetSignature() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Signature
+}
+
+// GetSignatureOk returns a tuple with the Signature field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3RaribleListingRequest) GetSignatureOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Signature, true
+}
+
+// SetSignature sets field value
+func (o *CreateWeb3RaribleListingRequest) SetSignature(v string) {
+	o.Signature = v
+}
+
+func (o CreateWeb3RaribleListingRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["tokenId"] = o.TokenId
+	}
+	if true {
+		toSerialize["standard"] = o.Standard
+	}
+	if true {
+		toSerialize["chain"] = o.Chain
+	}
+	if true {
+		toSerialize["contract"] = o.Contract
+	}
+	if true {
+		toSerialize["maker"] = o.Maker
+	}
+	if true {
+		toSerialize["priceWei"] = o.PriceWei
+	}
+	if true {
+		toSerialize["salt"] = o.Salt
+	}
+	if o.Start != nil {
+		toSerialize["start"] = o.Start
+	}
+	if o.End != nil {
+		toSerialize["end"] = o.End
+	}
+	if true {
+		toSerialize["signature"] = o.Signature
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3RaribleListingRequest struct {
+	value *CreateWeb3RaribleListingRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3RaribleListingRequest) Get() *CreateWeb3RaribleListingRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3RaribleListingRequest) Set(val *CreateWeb3RaribleListingRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3RaribleListingRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3RaribleListingRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3RaribleListingRequest(val *CreateWeb3RaribleListingRequest) *NullableCreateWeb3RaribleListingRequest {
+	return &NullableCreateWeb3RaribleListingRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3RaribleListingRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3RaribleListingRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3SolanaListTxRequest struct for CreateWeb3SolanaListTxRequest
+type CreateWeb3SolanaListTxRequest struct {
+	Mint string `json:"mint"`
+	Owner string `json:"owner"`
+	PriceSol string `json:"priceSol"`
+	Blockhash string `json:"blockhash"`
+	ExpireInDays interface{} `json:"expireInDays,omitempty"`
+}
+
+// NewCreateWeb3SolanaListTxRequest instantiates a new CreateWeb3SolanaListTxRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3SolanaListTxRequest(mint string, owner string, priceSol string, blockhash string) *CreateWeb3SolanaListTxRequest {
+	this := CreateWeb3SolanaListTxRequest{}
+	this.Mint = mint
+	this.Owner = owner
+	this.PriceSol = priceSol
+	this.Blockhash = blockhash
+	return &this
+}
+
+// NewCreateWeb3SolanaListTxRequestWithDefaults instantiates a new CreateWeb3SolanaListTxRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3SolanaListTxRequestWithDefaults() *CreateWeb3SolanaListTxRequest {
+	this := CreateWeb3SolanaListTxRequest{}
+	return &this
+}
+
+// GetMint returns the Mint field value
+func (o *CreateWeb3SolanaListTxRequest) GetMint() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Mint
+}
+
+// GetMintOk returns a tuple with the Mint field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaListTxRequest) GetMintOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mint, true
+}
+
+// SetMint sets field value
+func (o *CreateWeb3SolanaListTxRequest) SetMint(v string) {
+	o.Mint = v
+}
+
+// GetOwner returns the Owner field value
+func (o *CreateWeb3SolanaListTxRequest) GetOwner() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Owner
+}
+
+// GetOwnerOk returns a tuple with the Owner field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaListTxRequest) GetOwnerOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Owner, true
+}
+
+// SetOwner sets field value
+func (o *CreateWeb3SolanaListTxRequest) SetOwner(v string) {
+	o.Owner = v
+}
+
+// GetPriceSol returns the PriceSol field value
+func (o *CreateWeb3SolanaListTxRequest) GetPriceSol() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PriceSol
+}
+
+// GetPriceSolOk returns a tuple with the PriceSol field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaListTxRequest) GetPriceSolOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PriceSol, true
+}
+
+// SetPriceSol sets field value
+func (o *CreateWeb3SolanaListTxRequest) SetPriceSol(v string) {
+	o.PriceSol = v
+}
+
+// GetBlockhash returns the Blockhash field value
+func (o *CreateWeb3SolanaListTxRequest) GetBlockhash() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Blockhash
+}
+
+// GetBlockhashOk returns a tuple with the Blockhash field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaListTxRequest) GetBlockhashOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Blockhash, true
+}
+
+// SetBlockhash sets field value
+func (o *CreateWeb3SolanaListTxRequest) SetBlockhash(v string) {
+	o.Blockhash = v
+}
+
+// GetExpireInDays returns the ExpireInDays field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWeb3SolanaListTxRequest) GetExpireInDays() interface{} {
+	if o == nil  {
+		var ret interface{}
+		return ret
+	}
+	return o.ExpireInDays
+}
+
+// GetExpireInDaysOk returns a tuple with the ExpireInDays field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3SolanaListTxRequest) GetExpireInDaysOk() (*interface{}, bool) {
+	if o == nil || o.ExpireInDays == nil {
+		return nil, false
+	}
+	return &o.ExpireInDays, true
+}
+
+// HasExpireInDays returns a boolean if a field has been set.
+func (o *CreateWeb3SolanaListTxRequest) HasExpireInDays() bool {
+	if o != nil && o.ExpireInDays != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExpireInDays gets a reference to the given interface{} and assigns it to the ExpireInDays field.
+func (o *CreateWeb3SolanaListTxRequest) SetExpireInDays(v interface{}) {
+	o.ExpireInDays = v
+}
+
+func (o CreateWeb3SolanaListTxRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["mint"] = o.Mint
+	}
+	if true {
+		toSerialize["owner"] = o.Owner
+	}
+	if true {
+		toSerialize["priceSol"] = o.PriceSol
+	}
+	if true {
+		toSerialize["blockhash"] = o.Blockhash
+	}
+	if o.ExpireInDays != nil {
+		toSerialize["expireInDays"] = o.ExpireInDays
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3SolanaListTxRequest struct {
+	value *CreateWeb3SolanaListTxRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3SolanaListTxRequest) Get() *CreateWeb3SolanaListTxRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3SolanaListTxRequest) Set(val *CreateWeb3SolanaListTxRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3SolanaListTxRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3SolanaListTxRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3SolanaListTxRequest(val *CreateWeb3SolanaListTxRequest) *NullableCreateWeb3SolanaListTxRequest {
+	return &NullableCreateWeb3SolanaListTxRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3SolanaListTxRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3SolanaListTxRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateWeb3SolanaListTxResponse struct for CreateWeb3SolanaListTxResponse
 type CreateWeb3SolanaListTxResponse struct {
 	// Base64 transactions (v0 or legacy), to be signed and sent in order.
@@ -6933,6 +12275,588 @@ func (v *NullableCreateWeb3SolanaListTxResponse) UnmarshalJSON(src []byte) error
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateWeb3SolanaListingRequest struct for CreateWeb3SolanaListingRequest
+type CreateWeb3SolanaListingRequest struct {
+	Owner string `json:"owner"`
+	Mint string `json:"mint"`
+	PriceSol string `json:"priceSol"`
+	Signature string `json:"signature"`
+	ExpireInDays interface{} `json:"expireInDays,omitempty"`
+}
+
+// NewCreateWeb3SolanaListingRequest instantiates a new CreateWeb3SolanaListingRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3SolanaListingRequest(owner string, mint string, priceSol string, signature string) *CreateWeb3SolanaListingRequest {
+	this := CreateWeb3SolanaListingRequest{}
+	this.Owner = owner
+	this.Mint = mint
+	this.PriceSol = priceSol
+	this.Signature = signature
+	return &this
+}
+
+// NewCreateWeb3SolanaListingRequestWithDefaults instantiates a new CreateWeb3SolanaListingRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3SolanaListingRequestWithDefaults() *CreateWeb3SolanaListingRequest {
+	this := CreateWeb3SolanaListingRequest{}
+	return &this
+}
+
+// GetOwner returns the Owner field value
+func (o *CreateWeb3SolanaListingRequest) GetOwner() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Owner
+}
+
+// GetOwnerOk returns a tuple with the Owner field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaListingRequest) GetOwnerOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Owner, true
+}
+
+// SetOwner sets field value
+func (o *CreateWeb3SolanaListingRequest) SetOwner(v string) {
+	o.Owner = v
+}
+
+// GetMint returns the Mint field value
+func (o *CreateWeb3SolanaListingRequest) GetMint() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Mint
+}
+
+// GetMintOk returns a tuple with the Mint field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaListingRequest) GetMintOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mint, true
+}
+
+// SetMint sets field value
+func (o *CreateWeb3SolanaListingRequest) SetMint(v string) {
+	o.Mint = v
+}
+
+// GetPriceSol returns the PriceSol field value
+func (o *CreateWeb3SolanaListingRequest) GetPriceSol() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PriceSol
+}
+
+// GetPriceSolOk returns a tuple with the PriceSol field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaListingRequest) GetPriceSolOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PriceSol, true
+}
+
+// SetPriceSol sets field value
+func (o *CreateWeb3SolanaListingRequest) SetPriceSol(v string) {
+	o.PriceSol = v
+}
+
+// GetSignature returns the Signature field value
+func (o *CreateWeb3SolanaListingRequest) GetSignature() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Signature
+}
+
+// GetSignatureOk returns a tuple with the Signature field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaListingRequest) GetSignatureOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Signature, true
+}
+
+// SetSignature sets field value
+func (o *CreateWeb3SolanaListingRequest) SetSignature(v string) {
+	o.Signature = v
+}
+
+// GetExpireInDays returns the ExpireInDays field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWeb3SolanaListingRequest) GetExpireInDays() interface{} {
+	if o == nil  {
+		var ret interface{}
+		return ret
+	}
+	return o.ExpireInDays
+}
+
+// GetExpireInDaysOk returns a tuple with the ExpireInDays field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWeb3SolanaListingRequest) GetExpireInDaysOk() (*interface{}, bool) {
+	if o == nil || o.ExpireInDays == nil {
+		return nil, false
+	}
+	return &o.ExpireInDays, true
+}
+
+// HasExpireInDays returns a boolean if a field has been set.
+func (o *CreateWeb3SolanaListingRequest) HasExpireInDays() bool {
+	if o != nil && o.ExpireInDays != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExpireInDays gets a reference to the given interface{} and assigns it to the ExpireInDays field.
+func (o *CreateWeb3SolanaListingRequest) SetExpireInDays(v interface{}) {
+	o.ExpireInDays = v
+}
+
+func (o CreateWeb3SolanaListingRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["owner"] = o.Owner
+	}
+	if true {
+		toSerialize["mint"] = o.Mint
+	}
+	if true {
+		toSerialize["priceSol"] = o.PriceSol
+	}
+	if true {
+		toSerialize["signature"] = o.Signature
+	}
+	if o.ExpireInDays != nil {
+		toSerialize["expireInDays"] = o.ExpireInDays
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3SolanaListingRequest struct {
+	value *CreateWeb3SolanaListingRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3SolanaListingRequest) Get() *CreateWeb3SolanaListingRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3SolanaListingRequest) Set(val *CreateWeb3SolanaListingRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3SolanaListingRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3SolanaListingRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3SolanaListingRequest(val *CreateWeb3SolanaListingRequest) *NullableCreateWeb3SolanaListingRequest {
+	return &NullableCreateWeb3SolanaListingRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3SolanaListingRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3SolanaListingRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3SolanaOfferAcceptTxRequest struct for CreateWeb3SolanaOfferAcceptTxRequest
+type CreateWeb3SolanaOfferAcceptTxRequest struct {
+	Seller string `json:"seller"`
+	Blockhash string `json:"blockhash"`
+}
+
+// NewCreateWeb3SolanaOfferAcceptTxRequest instantiates a new CreateWeb3SolanaOfferAcceptTxRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3SolanaOfferAcceptTxRequest(seller string, blockhash string) *CreateWeb3SolanaOfferAcceptTxRequest {
+	this := CreateWeb3SolanaOfferAcceptTxRequest{}
+	this.Seller = seller
+	this.Blockhash = blockhash
+	return &this
+}
+
+// NewCreateWeb3SolanaOfferAcceptTxRequestWithDefaults instantiates a new CreateWeb3SolanaOfferAcceptTxRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3SolanaOfferAcceptTxRequestWithDefaults() *CreateWeb3SolanaOfferAcceptTxRequest {
+	this := CreateWeb3SolanaOfferAcceptTxRequest{}
+	return &this
+}
+
+// GetSeller returns the Seller field value
+func (o *CreateWeb3SolanaOfferAcceptTxRequest) GetSeller() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Seller
+}
+
+// GetSellerOk returns a tuple with the Seller field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaOfferAcceptTxRequest) GetSellerOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Seller, true
+}
+
+// SetSeller sets field value
+func (o *CreateWeb3SolanaOfferAcceptTxRequest) SetSeller(v string) {
+	o.Seller = v
+}
+
+// GetBlockhash returns the Blockhash field value
+func (o *CreateWeb3SolanaOfferAcceptTxRequest) GetBlockhash() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Blockhash
+}
+
+// GetBlockhashOk returns a tuple with the Blockhash field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaOfferAcceptTxRequest) GetBlockhashOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Blockhash, true
+}
+
+// SetBlockhash sets field value
+func (o *CreateWeb3SolanaOfferAcceptTxRequest) SetBlockhash(v string) {
+	o.Blockhash = v
+}
+
+func (o CreateWeb3SolanaOfferAcceptTxRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["seller"] = o.Seller
+	}
+	if true {
+		toSerialize["blockhash"] = o.Blockhash
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3SolanaOfferAcceptTxRequest struct {
+	value *CreateWeb3SolanaOfferAcceptTxRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3SolanaOfferAcceptTxRequest) Get() *CreateWeb3SolanaOfferAcceptTxRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3SolanaOfferAcceptTxRequest) Set(val *CreateWeb3SolanaOfferAcceptTxRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3SolanaOfferAcceptTxRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3SolanaOfferAcceptTxRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3SolanaOfferAcceptTxRequest(val *CreateWeb3SolanaOfferAcceptTxRequest) *NullableCreateWeb3SolanaOfferAcceptTxRequest {
+	return &NullableCreateWeb3SolanaOfferAcceptTxRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3SolanaOfferAcceptTxRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3SolanaOfferAcceptTxRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3SolanaOfferCancelTxRequest struct for CreateWeb3SolanaOfferCancelTxRequest
+type CreateWeb3SolanaOfferCancelTxRequest struct {
+	Blockhash string `json:"blockhash"`
+}
+
+// NewCreateWeb3SolanaOfferCancelTxRequest instantiates a new CreateWeb3SolanaOfferCancelTxRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3SolanaOfferCancelTxRequest(blockhash string) *CreateWeb3SolanaOfferCancelTxRequest {
+	this := CreateWeb3SolanaOfferCancelTxRequest{}
+	this.Blockhash = blockhash
+	return &this
+}
+
+// NewCreateWeb3SolanaOfferCancelTxRequestWithDefaults instantiates a new CreateWeb3SolanaOfferCancelTxRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3SolanaOfferCancelTxRequestWithDefaults() *CreateWeb3SolanaOfferCancelTxRequest {
+	this := CreateWeb3SolanaOfferCancelTxRequest{}
+	return &this
+}
+
+// GetBlockhash returns the Blockhash field value
+func (o *CreateWeb3SolanaOfferCancelTxRequest) GetBlockhash() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Blockhash
+}
+
+// GetBlockhashOk returns a tuple with the Blockhash field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaOfferCancelTxRequest) GetBlockhashOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Blockhash, true
+}
+
+// SetBlockhash sets field value
+func (o *CreateWeb3SolanaOfferCancelTxRequest) SetBlockhash(v string) {
+	o.Blockhash = v
+}
+
+func (o CreateWeb3SolanaOfferCancelTxRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["blockhash"] = o.Blockhash
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3SolanaOfferCancelTxRequest struct {
+	value *CreateWeb3SolanaOfferCancelTxRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3SolanaOfferCancelTxRequest) Get() *CreateWeb3SolanaOfferCancelTxRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3SolanaOfferCancelTxRequest) Set(val *CreateWeb3SolanaOfferCancelTxRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3SolanaOfferCancelTxRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3SolanaOfferCancelTxRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3SolanaOfferCancelTxRequest(val *CreateWeb3SolanaOfferCancelTxRequest) *NullableCreateWeb3SolanaOfferCancelTxRequest {
+	return &NullableCreateWeb3SolanaOfferCancelTxRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3SolanaOfferCancelTxRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3SolanaOfferCancelTxRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3SolanaOfferConfirmRequest struct for CreateWeb3SolanaOfferConfirmRequest
+type CreateWeb3SolanaOfferConfirmRequest struct {
+	Signature string `json:"signature"`
+	Action string `json:"action"`
+	Seller *string `json:"seller,omitempty"`
+}
+
+// NewCreateWeb3SolanaOfferConfirmRequest instantiates a new CreateWeb3SolanaOfferConfirmRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3SolanaOfferConfirmRequest(signature string, action string) *CreateWeb3SolanaOfferConfirmRequest {
+	this := CreateWeb3SolanaOfferConfirmRequest{}
+	this.Signature = signature
+	this.Action = action
+	return &this
+}
+
+// NewCreateWeb3SolanaOfferConfirmRequestWithDefaults instantiates a new CreateWeb3SolanaOfferConfirmRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3SolanaOfferConfirmRequestWithDefaults() *CreateWeb3SolanaOfferConfirmRequest {
+	this := CreateWeb3SolanaOfferConfirmRequest{}
+	return &this
+}
+
+// GetSignature returns the Signature field value
+func (o *CreateWeb3SolanaOfferConfirmRequest) GetSignature() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Signature
+}
+
+// GetSignatureOk returns a tuple with the Signature field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaOfferConfirmRequest) GetSignatureOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Signature, true
+}
+
+// SetSignature sets field value
+func (o *CreateWeb3SolanaOfferConfirmRequest) SetSignature(v string) {
+	o.Signature = v
+}
+
+// GetAction returns the Action field value
+func (o *CreateWeb3SolanaOfferConfirmRequest) GetAction() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Action
+}
+
+// GetActionOk returns a tuple with the Action field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaOfferConfirmRequest) GetActionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Action, true
+}
+
+// SetAction sets field value
+func (o *CreateWeb3SolanaOfferConfirmRequest) SetAction(v string) {
+	o.Action = v
+}
+
+// GetSeller returns the Seller field value if set, zero value otherwise.
+func (o *CreateWeb3SolanaOfferConfirmRequest) GetSeller() string {
+	if o == nil || o.Seller == nil {
+		var ret string
+		return ret
+	}
+	return *o.Seller
+}
+
+// GetSellerOk returns a tuple with the Seller field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaOfferConfirmRequest) GetSellerOk() (*string, bool) {
+	if o == nil || o.Seller == nil {
+		return nil, false
+	}
+	return o.Seller, true
+}
+
+// HasSeller returns a boolean if a field has been set.
+func (o *CreateWeb3SolanaOfferConfirmRequest) HasSeller() bool {
+	if o != nil && o.Seller != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSeller gets a reference to the given string and assigns it to the Seller field.
+func (o *CreateWeb3SolanaOfferConfirmRequest) SetSeller(v string) {
+	o.Seller = &v
+}
+
+func (o CreateWeb3SolanaOfferConfirmRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["signature"] = o.Signature
+	}
+	if true {
+		toSerialize["action"] = o.Action
+	}
+	if o.Seller != nil {
+		toSerialize["seller"] = o.Seller
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3SolanaOfferConfirmRequest struct {
+	value *CreateWeb3SolanaOfferConfirmRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3SolanaOfferConfirmRequest) Get() *CreateWeb3SolanaOfferConfirmRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3SolanaOfferConfirmRequest) Set(val *CreateWeb3SolanaOfferConfirmRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3SolanaOfferConfirmRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3SolanaOfferConfirmRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3SolanaOfferConfirmRequest(val *CreateWeb3SolanaOfferConfirmRequest) *NullableCreateWeb3SolanaOfferConfirmRequest {
+	return &NullableCreateWeb3SolanaOfferConfirmRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3SolanaOfferConfirmRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3SolanaOfferConfirmRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateWeb3SolanaOfferConfirmResponse struct for CreateWeb3SolanaOfferConfirmResponse
 type CreateWeb3SolanaOfferConfirmResponse struct {
 	Status string `json:"status"`
@@ -7020,6 +12944,362 @@ func (v NullableCreateWeb3SolanaOfferConfirmResponse) MarshalJSON() ([]byte, err
 }
 
 func (v *NullableCreateWeb3SolanaOfferConfirmResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3SolanaOfferRequest struct for CreateWeb3SolanaOfferRequest
+type CreateWeb3SolanaOfferRequest struct {
+	Mint string `json:"mint"`
+	Buyer string `json:"buyer"`
+	PriceSol string `json:"priceSol"`
+	Signature string `json:"signature"`
+}
+
+// NewCreateWeb3SolanaOfferRequest instantiates a new CreateWeb3SolanaOfferRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3SolanaOfferRequest(mint string, buyer string, priceSol string, signature string) *CreateWeb3SolanaOfferRequest {
+	this := CreateWeb3SolanaOfferRequest{}
+	this.Mint = mint
+	this.Buyer = buyer
+	this.PriceSol = priceSol
+	this.Signature = signature
+	return &this
+}
+
+// NewCreateWeb3SolanaOfferRequestWithDefaults instantiates a new CreateWeb3SolanaOfferRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3SolanaOfferRequestWithDefaults() *CreateWeb3SolanaOfferRequest {
+	this := CreateWeb3SolanaOfferRequest{}
+	return &this
+}
+
+// GetMint returns the Mint field value
+func (o *CreateWeb3SolanaOfferRequest) GetMint() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Mint
+}
+
+// GetMintOk returns a tuple with the Mint field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaOfferRequest) GetMintOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mint, true
+}
+
+// SetMint sets field value
+func (o *CreateWeb3SolanaOfferRequest) SetMint(v string) {
+	o.Mint = v
+}
+
+// GetBuyer returns the Buyer field value
+func (o *CreateWeb3SolanaOfferRequest) GetBuyer() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Buyer
+}
+
+// GetBuyerOk returns a tuple with the Buyer field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaOfferRequest) GetBuyerOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Buyer, true
+}
+
+// SetBuyer sets field value
+func (o *CreateWeb3SolanaOfferRequest) SetBuyer(v string) {
+	o.Buyer = v
+}
+
+// GetPriceSol returns the PriceSol field value
+func (o *CreateWeb3SolanaOfferRequest) GetPriceSol() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PriceSol
+}
+
+// GetPriceSolOk returns a tuple with the PriceSol field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaOfferRequest) GetPriceSolOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PriceSol, true
+}
+
+// SetPriceSol sets field value
+func (o *CreateWeb3SolanaOfferRequest) SetPriceSol(v string) {
+	o.PriceSol = v
+}
+
+// GetSignature returns the Signature field value
+func (o *CreateWeb3SolanaOfferRequest) GetSignature() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Signature
+}
+
+// GetSignatureOk returns a tuple with the Signature field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaOfferRequest) GetSignatureOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Signature, true
+}
+
+// SetSignature sets field value
+func (o *CreateWeb3SolanaOfferRequest) SetSignature(v string) {
+	o.Signature = v
+}
+
+func (o CreateWeb3SolanaOfferRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["mint"] = o.Mint
+	}
+	if true {
+		toSerialize["buyer"] = o.Buyer
+	}
+	if true {
+		toSerialize["priceSol"] = o.PriceSol
+	}
+	if true {
+		toSerialize["signature"] = o.Signature
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3SolanaOfferRequest struct {
+	value *CreateWeb3SolanaOfferRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3SolanaOfferRequest) Get() *CreateWeb3SolanaOfferRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3SolanaOfferRequest) Set(val *CreateWeb3SolanaOfferRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3SolanaOfferRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3SolanaOfferRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3SolanaOfferRequest(val *CreateWeb3SolanaOfferRequest) *NullableCreateWeb3SolanaOfferRequest {
+	return &NullableCreateWeb3SolanaOfferRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3SolanaOfferRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3SolanaOfferRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWeb3SolanaOfferTxRequest struct for CreateWeb3SolanaOfferTxRequest
+type CreateWeb3SolanaOfferTxRequest struct {
+	Mint string `json:"mint"`
+	Buyer string `json:"buyer"`
+	PriceSol string `json:"priceSol"`
+	Blockhash string `json:"blockhash"`
+}
+
+// NewCreateWeb3SolanaOfferTxRequest instantiates a new CreateWeb3SolanaOfferTxRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWeb3SolanaOfferTxRequest(mint string, buyer string, priceSol string, blockhash string) *CreateWeb3SolanaOfferTxRequest {
+	this := CreateWeb3SolanaOfferTxRequest{}
+	this.Mint = mint
+	this.Buyer = buyer
+	this.PriceSol = priceSol
+	this.Blockhash = blockhash
+	return &this
+}
+
+// NewCreateWeb3SolanaOfferTxRequestWithDefaults instantiates a new CreateWeb3SolanaOfferTxRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWeb3SolanaOfferTxRequestWithDefaults() *CreateWeb3SolanaOfferTxRequest {
+	this := CreateWeb3SolanaOfferTxRequest{}
+	return &this
+}
+
+// GetMint returns the Mint field value
+func (o *CreateWeb3SolanaOfferTxRequest) GetMint() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Mint
+}
+
+// GetMintOk returns a tuple with the Mint field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaOfferTxRequest) GetMintOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mint, true
+}
+
+// SetMint sets field value
+func (o *CreateWeb3SolanaOfferTxRequest) SetMint(v string) {
+	o.Mint = v
+}
+
+// GetBuyer returns the Buyer field value
+func (o *CreateWeb3SolanaOfferTxRequest) GetBuyer() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Buyer
+}
+
+// GetBuyerOk returns a tuple with the Buyer field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaOfferTxRequest) GetBuyerOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Buyer, true
+}
+
+// SetBuyer sets field value
+func (o *CreateWeb3SolanaOfferTxRequest) SetBuyer(v string) {
+	o.Buyer = v
+}
+
+// GetPriceSol returns the PriceSol field value
+func (o *CreateWeb3SolanaOfferTxRequest) GetPriceSol() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PriceSol
+}
+
+// GetPriceSolOk returns a tuple with the PriceSol field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaOfferTxRequest) GetPriceSolOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PriceSol, true
+}
+
+// SetPriceSol sets field value
+func (o *CreateWeb3SolanaOfferTxRequest) SetPriceSol(v string) {
+	o.PriceSol = v
+}
+
+// GetBlockhash returns the Blockhash field value
+func (o *CreateWeb3SolanaOfferTxRequest) GetBlockhash() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Blockhash
+}
+
+// GetBlockhashOk returns a tuple with the Blockhash field value
+// and a boolean to check if the value has been set.
+func (o *CreateWeb3SolanaOfferTxRequest) GetBlockhashOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Blockhash, true
+}
+
+// SetBlockhash sets field value
+func (o *CreateWeb3SolanaOfferTxRequest) SetBlockhash(v string) {
+	o.Blockhash = v
+}
+
+func (o CreateWeb3SolanaOfferTxRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["mint"] = o.Mint
+	}
+	if true {
+		toSerialize["buyer"] = o.Buyer
+	}
+	if true {
+		toSerialize["priceSol"] = o.PriceSol
+	}
+	if true {
+		toSerialize["blockhash"] = o.Blockhash
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWeb3SolanaOfferTxRequest struct {
+	value *CreateWeb3SolanaOfferTxRequest
+	isSet bool
+}
+
+func (v NullableCreateWeb3SolanaOfferTxRequest) Get() *CreateWeb3SolanaOfferTxRequest {
+	return v.value
+}
+
+func (v *NullableCreateWeb3SolanaOfferTxRequest) Set(val *CreateWeb3SolanaOfferTxRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWeb3SolanaOfferTxRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWeb3SolanaOfferTxRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWeb3SolanaOfferTxRequest(val *CreateWeb3SolanaOfferTxRequest) *NullableCreateWeb3SolanaOfferTxRequest {
+	return &NullableCreateWeb3SolanaOfferTxRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWeb3SolanaOfferTxRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWeb3SolanaOfferTxRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -7144,6031 +13424,122 @@ func (v *NullableCreateWeb3SolanaOfferTxResponse) UnmarshalJSON(src []byte) erro
 	return json.Unmarshal(src, &v.value)
 }
 
-// CreateWeb3SolanaOrderBuyTxResponse struct for CreateWeb3SolanaOrderBuyTxResponse
-type CreateWeb3SolanaOrderBuyTxResponse struct {
-	// Base64 transactions (v0 or legacy), to be signed and sent in order.
-	Txs []TxV0Object `json:"txs"`
-	PriceLamports string `json:"priceLamports"`
-	Marketplace string `json:"marketplace"`
+// CreateWeb3SolanaOrderBuyTxRequest struct for CreateWeb3SolanaOrderBuyTxRequest
+type CreateWeb3SolanaOrderBuyTxRequest struct {
+	Buyer string `json:"buyer"`
+	Blockhash string `json:"blockhash"`
 }
 
-// NewCreateWeb3SolanaOrderBuyTxResponse instantiates a new CreateWeb3SolanaOrderBuyTxResponse object
+// NewCreateWeb3SolanaOrderBuyTxRequest instantiates a new CreateWeb3SolanaOrderBuyTxRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateWeb3SolanaOrderBuyTxResponse(txs []TxV0Object, priceLamports string, marketplace string) *CreateWeb3SolanaOrderBuyTxResponse {
-	this := CreateWeb3SolanaOrderBuyTxResponse{}
-	this.Txs = txs
-	this.PriceLamports = priceLamports
-	this.Marketplace = marketplace
+func NewCreateWeb3SolanaOrderBuyTxRequest(buyer string, blockhash string) *CreateWeb3SolanaOrderBuyTxRequest {
+	this := CreateWeb3SolanaOrderBuyTxRequest{}
+	this.Buyer = buyer
+	this.Blockhash = blockhash
 	return &this
 }
 
-// NewCreateWeb3SolanaOrderBuyTxResponseWithDefaults instantiates a new CreateWeb3SolanaOrderBuyTxResponse object
+// NewCreateWeb3SolanaOrderBuyTxRequestWithDefaults instantiates a new CreateWeb3SolanaOrderBuyTxRequest object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3SolanaOrderBuyTxResponseWithDefaults() *CreateWeb3SolanaOrderBuyTxResponse {
-	this := CreateWeb3SolanaOrderBuyTxResponse{}
+func NewCreateWeb3SolanaOrderBuyTxRequestWithDefaults() *CreateWeb3SolanaOrderBuyTxRequest {
+	this := CreateWeb3SolanaOrderBuyTxRequest{}
 	return &this
 }
 
-// GetTxs returns the Txs field value
-func (o *CreateWeb3SolanaOrderBuyTxResponse) GetTxs() []TxV0Object {
-	if o == nil {
-		var ret []TxV0Object
-		return ret
-	}
-
-	return o.Txs
-}
-
-// GetTxsOk returns a tuple with the Txs field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3SolanaOrderBuyTxResponse) GetTxsOk() ([]TxV0Object, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Txs, true
-}
-
-// SetTxs sets field value
-func (o *CreateWeb3SolanaOrderBuyTxResponse) SetTxs(v []TxV0Object) {
-	o.Txs = v
-}
-
-// GetPriceLamports returns the PriceLamports field value
-func (o *CreateWeb3SolanaOrderBuyTxResponse) GetPriceLamports() string {
+// GetBuyer returns the Buyer field value
+func (o *CreateWeb3SolanaOrderBuyTxRequest) GetBuyer() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.PriceLamports
+	return o.Buyer
 }
 
-// GetPriceLamportsOk returns a tuple with the PriceLamports field value
+// GetBuyerOk returns a tuple with the Buyer field value
 // and a boolean to check if the value has been set.
-func (o *CreateWeb3SolanaOrderBuyTxResponse) GetPriceLamportsOk() (*string, bool) {
+func (o *CreateWeb3SolanaOrderBuyTxRequest) GetBuyerOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.PriceLamports, true
+	return &o.Buyer, true
 }
 
-// SetPriceLamports sets field value
-func (o *CreateWeb3SolanaOrderBuyTxResponse) SetPriceLamports(v string) {
-	o.PriceLamports = v
+// SetBuyer sets field value
+func (o *CreateWeb3SolanaOrderBuyTxRequest) SetBuyer(v string) {
+	o.Buyer = v
 }
 
-// GetMarketplace returns the Marketplace field value
-func (o *CreateWeb3SolanaOrderBuyTxResponse) GetMarketplace() string {
+// GetBlockhash returns the Blockhash field value
+func (o *CreateWeb3SolanaOrderBuyTxRequest) GetBlockhash() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Marketplace
+	return o.Blockhash
 }
 
-// GetMarketplaceOk returns a tuple with the Marketplace field value
+// GetBlockhashOk returns a tuple with the Blockhash field value
 // and a boolean to check if the value has been set.
-func (o *CreateWeb3SolanaOrderBuyTxResponse) GetMarketplaceOk() (*string, bool) {
+func (o *CreateWeb3SolanaOrderBuyTxRequest) GetBlockhashOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Marketplace, true
+	return &o.Blockhash, true
 }
 
-// SetMarketplace sets field value
-func (o *CreateWeb3SolanaOrderBuyTxResponse) SetMarketplace(v string) {
-	o.Marketplace = v
+// SetBlockhash sets field value
+func (o *CreateWeb3SolanaOrderBuyTxRequest) SetBlockhash(v string) {
+	o.Blockhash = v
 }
 
-func (o CreateWeb3SolanaOrderBuyTxResponse) MarshalJSON() ([]byte, error) {
+func (o CreateWeb3SolanaOrderBuyTxRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
-		toSerialize["txs"] = o.Txs
+		toSerialize["buyer"] = o.Buyer
 	}
 	if true {
-		toSerialize["priceLamports"] = o.PriceLamports
-	}
-	if true {
-		toSerialize["marketplace"] = o.Marketplace
+		toSerialize["blockhash"] = o.Blockhash
 	}
 	return json.Marshal(toSerialize)
 }
 
-type NullableCreateWeb3SolanaOrderBuyTxResponse struct {
-	value *CreateWeb3SolanaOrderBuyTxResponse
+type NullableCreateWeb3SolanaOrderBuyTxRequest struct {
+	value *CreateWeb3SolanaOrderBuyTxRequest
 	isSet bool
 }
 
-func (v NullableCreateWeb3SolanaOrderBuyTxResponse) Get() *CreateWeb3SolanaOrderBuyTxResponse {
+func (v NullableCreateWeb3SolanaOrderBuyTxRequest) Get() *CreateWeb3SolanaOrderBuyTxRequest {
 	return v.value
 }
 
-func (v *NullableCreateWeb3SolanaOrderBuyTxResponse) Set(val *CreateWeb3SolanaOrderBuyTxResponse) {
+func (v *NullableCreateWeb3SolanaOrderBuyTxRequest) Set(val *CreateWeb3SolanaOrderBuyTxRequest) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableCreateWeb3SolanaOrderBuyTxResponse) IsSet() bool {
+func (v NullableCreateWeb3SolanaOrderBuyTxRequest) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableCreateWeb3SolanaOrderBuyTxResponse) Unset() {
+func (v *NullableCreateWeb3SolanaOrderBuyTxRequest) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableCreateWeb3SolanaOrderBuyTxResponse(val *CreateWeb3SolanaOrderBuyTxResponse) *NullableCreateWeb3SolanaOrderBuyTxResponse {
-	return &NullableCreateWeb3SolanaOrderBuyTxResponse{value: val, isSet: true}
+func NewNullableCreateWeb3SolanaOrderBuyTxRequest(val *CreateWeb3SolanaOrderBuyTxRequest) *NullableCreateWeb3SolanaOrderBuyTxRequest {
+	return &NullableCreateWeb3SolanaOrderBuyTxRequest{value: val, isSet: true}
 }
 
-func (v NullableCreateWeb3SolanaOrderBuyTxResponse) MarshalJSON() ([]byte, error) {
+func (v NullableCreateWeb3SolanaOrderBuyTxRequest) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableCreateWeb3SolanaOrderBuyTxResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3SolanaTensorBidConfirmResponse struct for CreateWeb3SolanaTensorBidConfirmResponse
-type CreateWeb3SolanaTensorBidConfirmResponse struct {
-	Status string `json:"status"`
-}
-
-// NewCreateWeb3SolanaTensorBidConfirmResponse instantiates a new CreateWeb3SolanaTensorBidConfirmResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3SolanaTensorBidConfirmResponse(status string) *CreateWeb3SolanaTensorBidConfirmResponse {
-	this := CreateWeb3SolanaTensorBidConfirmResponse{}
-	this.Status = status
-	return &this
-}
-
-// NewCreateWeb3SolanaTensorBidConfirmResponseWithDefaults instantiates a new CreateWeb3SolanaTensorBidConfirmResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3SolanaTensorBidConfirmResponseWithDefaults() *CreateWeb3SolanaTensorBidConfirmResponse {
-	this := CreateWeb3SolanaTensorBidConfirmResponse{}
-	return &this
-}
-
-// GetStatus returns the Status field value
-func (o *CreateWeb3SolanaTensorBidConfirmResponse) GetStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Status
-}
-
-// GetStatusOk returns a tuple with the Status field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3SolanaTensorBidConfirmResponse) GetStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Status, true
-}
-
-// SetStatus sets field value
-func (o *CreateWeb3SolanaTensorBidConfirmResponse) SetStatus(v string) {
-	o.Status = v
-}
-
-func (o CreateWeb3SolanaTensorBidConfirmResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["status"] = o.Status
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3SolanaTensorBidConfirmResponse struct {
-	value *CreateWeb3SolanaTensorBidConfirmResponse
-	isSet bool
-}
-
-func (v NullableCreateWeb3SolanaTensorBidConfirmResponse) Get() *CreateWeb3SolanaTensorBidConfirmResponse {
-	return v.value
-}
-
-func (v *NullableCreateWeb3SolanaTensorBidConfirmResponse) Set(val *CreateWeb3SolanaTensorBidConfirmResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3SolanaTensorBidConfirmResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3SolanaTensorBidConfirmResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3SolanaTensorBidConfirmResponse(val *CreateWeb3SolanaTensorBidConfirmResponse) *NullableCreateWeb3SolanaTensorBidConfirmResponse {
-	return &NullableCreateWeb3SolanaTensorBidConfirmResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3SolanaTensorBidConfirmResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3SolanaTensorBidConfirmResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3SolanaTensorBidPlaceTxResponse struct for CreateWeb3SolanaTensorBidPlaceTxResponse
-type CreateWeb3SolanaTensorBidPlaceTxResponse struct {
-	Txs []CreateWeb3SolanaTensorBidPlaceTxResponseTxs `json:"txs"`
-}
-
-// NewCreateWeb3SolanaTensorBidPlaceTxResponse instantiates a new CreateWeb3SolanaTensorBidPlaceTxResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3SolanaTensorBidPlaceTxResponse(txs []CreateWeb3SolanaTensorBidPlaceTxResponseTxs) *CreateWeb3SolanaTensorBidPlaceTxResponse {
-	this := CreateWeb3SolanaTensorBidPlaceTxResponse{}
-	this.Txs = txs
-	return &this
-}
-
-// NewCreateWeb3SolanaTensorBidPlaceTxResponseWithDefaults instantiates a new CreateWeb3SolanaTensorBidPlaceTxResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3SolanaTensorBidPlaceTxResponseWithDefaults() *CreateWeb3SolanaTensorBidPlaceTxResponse {
-	this := CreateWeb3SolanaTensorBidPlaceTxResponse{}
-	return &this
-}
-
-// GetTxs returns the Txs field value
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponse) GetTxs() []CreateWeb3SolanaTensorBidPlaceTxResponseTxs {
-	if o == nil {
-		var ret []CreateWeb3SolanaTensorBidPlaceTxResponseTxs
-		return ret
-	}
-
-	return o.Txs
-}
-
-// GetTxsOk returns a tuple with the Txs field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponse) GetTxsOk() ([]CreateWeb3SolanaTensorBidPlaceTxResponseTxs, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Txs, true
-}
-
-// SetTxs sets field value
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponse) SetTxs(v []CreateWeb3SolanaTensorBidPlaceTxResponseTxs) {
-	o.Txs = v
-}
-
-func (o CreateWeb3SolanaTensorBidPlaceTxResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["txs"] = o.Txs
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3SolanaTensorBidPlaceTxResponse struct {
-	value *CreateWeb3SolanaTensorBidPlaceTxResponse
-	isSet bool
-}
-
-func (v NullableCreateWeb3SolanaTensorBidPlaceTxResponse) Get() *CreateWeb3SolanaTensorBidPlaceTxResponse {
-	return v.value
-}
-
-func (v *NullableCreateWeb3SolanaTensorBidPlaceTxResponse) Set(val *CreateWeb3SolanaTensorBidPlaceTxResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3SolanaTensorBidPlaceTxResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3SolanaTensorBidPlaceTxResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3SolanaTensorBidPlaceTxResponse(val *CreateWeb3SolanaTensorBidPlaceTxResponse) *NullableCreateWeb3SolanaTensorBidPlaceTxResponse {
-	return &NullableCreateWeb3SolanaTensorBidPlaceTxResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3SolanaTensorBidPlaceTxResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3SolanaTensorBidPlaceTxResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3SolanaTensorBidPlaceTxResponseTxs struct for CreateWeb3SolanaTensorBidPlaceTxResponseTxs
-type CreateWeb3SolanaTensorBidPlaceTxResponseTxs struct {
-	Tx NullableString `json:"tx,omitempty"`
-	TxV0 string `json:"txV0"`
-	LastValidBlockHeight NullableFloat32 `json:"lastValidBlockHeight,omitempty"`
-}
-
-// NewCreateWeb3SolanaTensorBidPlaceTxResponseTxs instantiates a new CreateWeb3SolanaTensorBidPlaceTxResponseTxs object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3SolanaTensorBidPlaceTxResponseTxs(txV0 string) *CreateWeb3SolanaTensorBidPlaceTxResponseTxs {
-	this := CreateWeb3SolanaTensorBidPlaceTxResponseTxs{}
-	this.TxV0 = txV0
-	return &this
-}
-
-// NewCreateWeb3SolanaTensorBidPlaceTxResponseTxsWithDefaults instantiates a new CreateWeb3SolanaTensorBidPlaceTxResponseTxs object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3SolanaTensorBidPlaceTxResponseTxsWithDefaults() *CreateWeb3SolanaTensorBidPlaceTxResponseTxs {
-	this := CreateWeb3SolanaTensorBidPlaceTxResponseTxs{}
-	return &this
-}
-
-// GetTx returns the Tx field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponseTxs) GetTx() string {
-	if o == nil || o.Tx.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Tx.Get()
-}
-
-// GetTxOk returns a tuple with the Tx field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponseTxs) GetTxOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Tx.Get(), o.Tx.IsSet()
-}
-
-// HasTx returns a boolean if a field has been set.
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponseTxs) HasTx() bool {
-	if o != nil && o.Tx.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTx gets a reference to the given NullableString and assigns it to the Tx field.
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponseTxs) SetTx(v string) {
-	o.Tx.Set(&v)
-}
-// SetTxNil sets the value for Tx to be an explicit nil
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponseTxs) SetTxNil() {
-	o.Tx.Set(nil)
-}
-
-// UnsetTx ensures that no value is present for Tx, not even an explicit nil
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponseTxs) UnsetTx() {
-	o.Tx.Unset()
-}
-
-// GetTxV0 returns the TxV0 field value
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponseTxs) GetTxV0() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.TxV0
-}
-
-// GetTxV0Ok returns a tuple with the TxV0 field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponseTxs) GetTxV0Ok() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.TxV0, true
-}
-
-// SetTxV0 sets field value
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponseTxs) SetTxV0(v string) {
-	o.TxV0 = v
-}
-
-// GetLastValidBlockHeight returns the LastValidBlockHeight field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponseTxs) GetLastValidBlockHeight() float32 {
-	if o == nil || o.LastValidBlockHeight.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.LastValidBlockHeight.Get()
-}
-
-// GetLastValidBlockHeightOk returns a tuple with the LastValidBlockHeight field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponseTxs) GetLastValidBlockHeightOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LastValidBlockHeight.Get(), o.LastValidBlockHeight.IsSet()
-}
-
-// HasLastValidBlockHeight returns a boolean if a field has been set.
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponseTxs) HasLastValidBlockHeight() bool {
-	if o != nil && o.LastValidBlockHeight.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastValidBlockHeight gets a reference to the given NullableFloat32 and assigns it to the LastValidBlockHeight field.
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponseTxs) SetLastValidBlockHeight(v float32) {
-	o.LastValidBlockHeight.Set(&v)
-}
-// SetLastValidBlockHeightNil sets the value for LastValidBlockHeight to be an explicit nil
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponseTxs) SetLastValidBlockHeightNil() {
-	o.LastValidBlockHeight.Set(nil)
-}
-
-// UnsetLastValidBlockHeight ensures that no value is present for LastValidBlockHeight, not even an explicit nil
-func (o *CreateWeb3SolanaTensorBidPlaceTxResponseTxs) UnsetLastValidBlockHeight() {
-	o.LastValidBlockHeight.Unset()
-}
-
-func (o CreateWeb3SolanaTensorBidPlaceTxResponseTxs) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if o.Tx.IsSet() {
-		toSerialize["tx"] = o.Tx.Get()
-	}
-	if true {
-		toSerialize["txV0"] = o.TxV0
-	}
-	if o.LastValidBlockHeight.IsSet() {
-		toSerialize["lastValidBlockHeight"] = o.LastValidBlockHeight.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3SolanaTensorBidPlaceTxResponseTxs struct {
-	value *CreateWeb3SolanaTensorBidPlaceTxResponseTxs
-	isSet bool
-}
-
-func (v NullableCreateWeb3SolanaTensorBidPlaceTxResponseTxs) Get() *CreateWeb3SolanaTensorBidPlaceTxResponseTxs {
-	return v.value
-}
-
-func (v *NullableCreateWeb3SolanaTensorBidPlaceTxResponseTxs) Set(val *CreateWeb3SolanaTensorBidPlaceTxResponseTxs) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3SolanaTensorBidPlaceTxResponseTxs) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3SolanaTensorBidPlaceTxResponseTxs) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3SolanaTensorBidPlaceTxResponseTxs(val *CreateWeb3SolanaTensorBidPlaceTxResponseTxs) *NullableCreateWeb3SolanaTensorBidPlaceTxResponseTxs {
-	return &NullableCreateWeb3SolanaTensorBidPlaceTxResponseTxs{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3SolanaTensorBidPlaceTxResponseTxs) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3SolanaTensorBidPlaceTxResponseTxs) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3StakingStakeResponse struct for CreateWeb3StakingStakeResponse
-type CreateWeb3StakingStakeResponse struct {
-	Data CreateWeb3StakingStakeResponseData `json:"data"`
-}
-
-// NewCreateWeb3StakingStakeResponse instantiates a new CreateWeb3StakingStakeResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3StakingStakeResponse(data CreateWeb3StakingStakeResponseData) *CreateWeb3StakingStakeResponse {
-	this := CreateWeb3StakingStakeResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewCreateWeb3StakingStakeResponseWithDefaults instantiates a new CreateWeb3StakingStakeResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3StakingStakeResponseWithDefaults() *CreateWeb3StakingStakeResponse {
-	this := CreateWeb3StakingStakeResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *CreateWeb3StakingStakeResponse) GetData() CreateWeb3StakingStakeResponseData {
-	if o == nil {
-		var ret CreateWeb3StakingStakeResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StakingStakeResponse) GetDataOk() (*CreateWeb3StakingStakeResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *CreateWeb3StakingStakeResponse) SetData(v CreateWeb3StakingStakeResponseData) {
-	o.Data = v
-}
-
-func (o CreateWeb3StakingStakeResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3StakingStakeResponse struct {
-	value *CreateWeb3StakingStakeResponse
-	isSet bool
-}
-
-func (v NullableCreateWeb3StakingStakeResponse) Get() *CreateWeb3StakingStakeResponse {
-	return v.value
-}
-
-func (v *NullableCreateWeb3StakingStakeResponse) Set(val *CreateWeb3StakingStakeResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3StakingStakeResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3StakingStakeResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3StakingStakeResponse(val *CreateWeb3StakingStakeResponse) *NullableCreateWeb3StakingStakeResponse {
-	return &NullableCreateWeb3StakingStakeResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3StakingStakeResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3StakingStakeResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3StakingStakeResponseData struct for CreateWeb3StakingStakeResponseData
-type CreateWeb3StakingStakeResponseData struct {
-	TierSlug string `json:"tierSlug"`
-	StakedBaseUnits string `json:"stakedBaseUnits"`
-}
-
-// NewCreateWeb3StakingStakeResponseData instantiates a new CreateWeb3StakingStakeResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3StakingStakeResponseData(tierSlug string, stakedBaseUnits string) *CreateWeb3StakingStakeResponseData {
-	this := CreateWeb3StakingStakeResponseData{}
-	this.TierSlug = tierSlug
-	this.StakedBaseUnits = stakedBaseUnits
-	return &this
-}
-
-// NewCreateWeb3StakingStakeResponseDataWithDefaults instantiates a new CreateWeb3StakingStakeResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3StakingStakeResponseDataWithDefaults() *CreateWeb3StakingStakeResponseData {
-	this := CreateWeb3StakingStakeResponseData{}
-	return &this
-}
-
-// GetTierSlug returns the TierSlug field value
-func (o *CreateWeb3StakingStakeResponseData) GetTierSlug() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.TierSlug
-}
-
-// GetTierSlugOk returns a tuple with the TierSlug field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StakingStakeResponseData) GetTierSlugOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.TierSlug, true
-}
-
-// SetTierSlug sets field value
-func (o *CreateWeb3StakingStakeResponseData) SetTierSlug(v string) {
-	o.TierSlug = v
-}
-
-// GetStakedBaseUnits returns the StakedBaseUnits field value
-func (o *CreateWeb3StakingStakeResponseData) GetStakedBaseUnits() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.StakedBaseUnits
-}
-
-// GetStakedBaseUnitsOk returns a tuple with the StakedBaseUnits field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StakingStakeResponseData) GetStakedBaseUnitsOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.StakedBaseUnits, true
-}
-
-// SetStakedBaseUnits sets field value
-func (o *CreateWeb3StakingStakeResponseData) SetStakedBaseUnits(v string) {
-	o.StakedBaseUnits = v
-}
-
-func (o CreateWeb3StakingStakeResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["tierSlug"] = o.TierSlug
-	}
-	if true {
-		toSerialize["stakedBaseUnits"] = o.StakedBaseUnits
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3StakingStakeResponseData struct {
-	value *CreateWeb3StakingStakeResponseData
-	isSet bool
-}
-
-func (v NullableCreateWeb3StakingStakeResponseData) Get() *CreateWeb3StakingStakeResponseData {
-	return v.value
-}
-
-func (v *NullableCreateWeb3StakingStakeResponseData) Set(val *CreateWeb3StakingStakeResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3StakingStakeResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3StakingStakeResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3StakingStakeResponseData(val *CreateWeb3StakingStakeResponseData) *NullableCreateWeb3StakingStakeResponseData {
-	return &NullableCreateWeb3StakingStakeResponseData{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3StakingStakeResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3StakingStakeResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3StakingUnstakeResponse struct for CreateWeb3StakingUnstakeResponse
-type CreateWeb3StakingUnstakeResponse struct {
-	Data CreateWeb3StakingUnstakeResponseData `json:"data"`
-}
-
-// NewCreateWeb3StakingUnstakeResponse instantiates a new CreateWeb3StakingUnstakeResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3StakingUnstakeResponse(data CreateWeb3StakingUnstakeResponseData) *CreateWeb3StakingUnstakeResponse {
-	this := CreateWeb3StakingUnstakeResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewCreateWeb3StakingUnstakeResponseWithDefaults instantiates a new CreateWeb3StakingUnstakeResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3StakingUnstakeResponseWithDefaults() *CreateWeb3StakingUnstakeResponse {
-	this := CreateWeb3StakingUnstakeResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *CreateWeb3StakingUnstakeResponse) GetData() CreateWeb3StakingUnstakeResponseData {
-	if o == nil {
-		var ret CreateWeb3StakingUnstakeResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StakingUnstakeResponse) GetDataOk() (*CreateWeb3StakingUnstakeResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *CreateWeb3StakingUnstakeResponse) SetData(v CreateWeb3StakingUnstakeResponseData) {
-	o.Data = v
-}
-
-func (o CreateWeb3StakingUnstakeResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3StakingUnstakeResponse struct {
-	value *CreateWeb3StakingUnstakeResponse
-	isSet bool
-}
-
-func (v NullableCreateWeb3StakingUnstakeResponse) Get() *CreateWeb3StakingUnstakeResponse {
-	return v.value
-}
-
-func (v *NullableCreateWeb3StakingUnstakeResponse) Set(val *CreateWeb3StakingUnstakeResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3StakingUnstakeResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3StakingUnstakeResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3StakingUnstakeResponse(val *CreateWeb3StakingUnstakeResponse) *NullableCreateWeb3StakingUnstakeResponse {
-	return &NullableCreateWeb3StakingUnstakeResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3StakingUnstakeResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3StakingUnstakeResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3StakingUnstakeResponseData struct for CreateWeb3StakingUnstakeResponseData
-type CreateWeb3StakingUnstakeResponseData struct {
-	UnlocksAt string `json:"unlocksAt"`
-	CooldownDays float32 `json:"cooldownDays"`
-}
-
-// NewCreateWeb3StakingUnstakeResponseData instantiates a new CreateWeb3StakingUnstakeResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3StakingUnstakeResponseData(unlocksAt string, cooldownDays float32) *CreateWeb3StakingUnstakeResponseData {
-	this := CreateWeb3StakingUnstakeResponseData{}
-	this.UnlocksAt = unlocksAt
-	this.CooldownDays = cooldownDays
-	return &this
-}
-
-// NewCreateWeb3StakingUnstakeResponseDataWithDefaults instantiates a new CreateWeb3StakingUnstakeResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3StakingUnstakeResponseDataWithDefaults() *CreateWeb3StakingUnstakeResponseData {
-	this := CreateWeb3StakingUnstakeResponseData{}
-	return &this
-}
-
-// GetUnlocksAt returns the UnlocksAt field value
-func (o *CreateWeb3StakingUnstakeResponseData) GetUnlocksAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.UnlocksAt
-}
-
-// GetUnlocksAtOk returns a tuple with the UnlocksAt field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StakingUnstakeResponseData) GetUnlocksAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UnlocksAt, true
-}
-
-// SetUnlocksAt sets field value
-func (o *CreateWeb3StakingUnstakeResponseData) SetUnlocksAt(v string) {
-	o.UnlocksAt = v
-}
-
-// GetCooldownDays returns the CooldownDays field value
-func (o *CreateWeb3StakingUnstakeResponseData) GetCooldownDays() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.CooldownDays
-}
-
-// GetCooldownDaysOk returns a tuple with the CooldownDays field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StakingUnstakeResponseData) GetCooldownDaysOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CooldownDays, true
-}
-
-// SetCooldownDays sets field value
-func (o *CreateWeb3StakingUnstakeResponseData) SetCooldownDays(v float32) {
-	o.CooldownDays = v
-}
-
-func (o CreateWeb3StakingUnstakeResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["unlocksAt"] = o.UnlocksAt
-	}
-	if true {
-		toSerialize["cooldownDays"] = o.CooldownDays
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3StakingUnstakeResponseData struct {
-	value *CreateWeb3StakingUnstakeResponseData
-	isSet bool
-}
-
-func (v NullableCreateWeb3StakingUnstakeResponseData) Get() *CreateWeb3StakingUnstakeResponseData {
-	return v.value
-}
-
-func (v *NullableCreateWeb3StakingUnstakeResponseData) Set(val *CreateWeb3StakingUnstakeResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3StakingUnstakeResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3StakingUnstakeResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3StakingUnstakeResponseData(val *CreateWeb3StakingUnstakeResponseData) *NullableCreateWeb3StakingUnstakeResponseData {
-	return &NullableCreateWeb3StakingUnstakeResponseData{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3StakingUnstakeResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3StakingUnstakeResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3StoreWalletResponse struct for CreateWeb3StoreWalletResponse
-type CreateWeb3StoreWalletResponse struct {
-	Wallet ListWeb3StoreWalletsItem `json:"wallet"`
-}
-
-// NewCreateWeb3StoreWalletResponse instantiates a new CreateWeb3StoreWalletResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3StoreWalletResponse(wallet ListWeb3StoreWalletsItem) *CreateWeb3StoreWalletResponse {
-	this := CreateWeb3StoreWalletResponse{}
-	this.Wallet = wallet
-	return &this
-}
-
-// NewCreateWeb3StoreWalletResponseWithDefaults instantiates a new CreateWeb3StoreWalletResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3StoreWalletResponseWithDefaults() *CreateWeb3StoreWalletResponse {
-	this := CreateWeb3StoreWalletResponse{}
-	return &this
-}
-
-// GetWallet returns the Wallet field value
-func (o *CreateWeb3StoreWalletResponse) GetWallet() ListWeb3StoreWalletsItem {
-	if o == nil {
-		var ret ListWeb3StoreWalletsItem
-		return ret
-	}
-
-	return o.Wallet
-}
-
-// GetWalletOk returns a tuple with the Wallet field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StoreWalletResponse) GetWalletOk() (*ListWeb3StoreWalletsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Wallet, true
-}
-
-// SetWallet sets field value
-func (o *CreateWeb3StoreWalletResponse) SetWallet(v ListWeb3StoreWalletsItem) {
-	o.Wallet = v
-}
-
-func (o CreateWeb3StoreWalletResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["wallet"] = o.Wallet
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3StoreWalletResponse struct {
-	value *CreateWeb3StoreWalletResponse
-	isSet bool
-}
-
-func (v NullableCreateWeb3StoreWalletResponse) Get() *CreateWeb3StoreWalletResponse {
-	return v.value
-}
-
-func (v *NullableCreateWeb3StoreWalletResponse) Set(val *CreateWeb3StoreWalletResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3StoreWalletResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3StoreWalletResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3StoreWalletResponse(val *CreateWeb3StoreWalletResponse) *NullableCreateWeb3StoreWalletResponse {
-	return &NullableCreateWeb3StoreWalletResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3StoreWalletResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3StoreWalletResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3StoreWalletSyncResponse struct for CreateWeb3StoreWalletSyncResponse
-type CreateWeb3StoreWalletSyncResponse struct {
-	Data CreateWeb3StoreWalletSyncResponseData `json:"data"`
-}
-
-// NewCreateWeb3StoreWalletSyncResponse instantiates a new CreateWeb3StoreWalletSyncResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3StoreWalletSyncResponse(data CreateWeb3StoreWalletSyncResponseData) *CreateWeb3StoreWalletSyncResponse {
-	this := CreateWeb3StoreWalletSyncResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewCreateWeb3StoreWalletSyncResponseWithDefaults instantiates a new CreateWeb3StoreWalletSyncResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3StoreWalletSyncResponseWithDefaults() *CreateWeb3StoreWalletSyncResponse {
-	this := CreateWeb3StoreWalletSyncResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *CreateWeb3StoreWalletSyncResponse) GetData() CreateWeb3StoreWalletSyncResponseData {
-	if o == nil {
-		var ret CreateWeb3StoreWalletSyncResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StoreWalletSyncResponse) GetDataOk() (*CreateWeb3StoreWalletSyncResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *CreateWeb3StoreWalletSyncResponse) SetData(v CreateWeb3StoreWalletSyncResponseData) {
-	o.Data = v
-}
-
-func (o CreateWeb3StoreWalletSyncResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3StoreWalletSyncResponse struct {
-	value *CreateWeb3StoreWalletSyncResponse
-	isSet bool
-}
-
-func (v NullableCreateWeb3StoreWalletSyncResponse) Get() *CreateWeb3StoreWalletSyncResponse {
-	return v.value
-}
-
-func (v *NullableCreateWeb3StoreWalletSyncResponse) Set(val *CreateWeb3StoreWalletSyncResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3StoreWalletSyncResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3StoreWalletSyncResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3StoreWalletSyncResponse(val *CreateWeb3StoreWalletSyncResponse) *NullableCreateWeb3StoreWalletSyncResponse {
-	return &NullableCreateWeb3StoreWalletSyncResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3StoreWalletSyncResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3StoreWalletSyncResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3StoreWalletSyncResponseData struct for CreateWeb3StoreWalletSyncResponseData
-type CreateWeb3StoreWalletSyncResponseData struct {
-	WalletId string `json:"walletId"`
-	Added float32 `json:"added"`
-	Updated float32 `json:"updated"`
-	Removed float32 `json:"removed"`
-	// New NFTs left out because the wallet's auto-import is off (add them from the import picker).
-	Skipped float32 `json:"skipped"`
-	Chains []CreateWeb3StoreWalletSyncResponseDataChains `json:"chains"`
-	SyncedAt string `json:"syncedAt"`
-}
-
-// NewCreateWeb3StoreWalletSyncResponseData instantiates a new CreateWeb3StoreWalletSyncResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3StoreWalletSyncResponseData(walletId string, added float32, updated float32, removed float32, skipped float32, chains []CreateWeb3StoreWalletSyncResponseDataChains, syncedAt string) *CreateWeb3StoreWalletSyncResponseData {
-	this := CreateWeb3StoreWalletSyncResponseData{}
-	this.WalletId = walletId
-	this.Added = added
-	this.Updated = updated
-	this.Removed = removed
-	this.Skipped = skipped
-	this.Chains = chains
-	this.SyncedAt = syncedAt
-	return &this
-}
-
-// NewCreateWeb3StoreWalletSyncResponseDataWithDefaults instantiates a new CreateWeb3StoreWalletSyncResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3StoreWalletSyncResponseDataWithDefaults() *CreateWeb3StoreWalletSyncResponseData {
-	this := CreateWeb3StoreWalletSyncResponseData{}
-	return &this
-}
-
-// GetWalletId returns the WalletId field value
-func (o *CreateWeb3StoreWalletSyncResponseData) GetWalletId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.WalletId
-}
-
-// GetWalletIdOk returns a tuple with the WalletId field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StoreWalletSyncResponseData) GetWalletIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.WalletId, true
-}
-
-// SetWalletId sets field value
-func (o *CreateWeb3StoreWalletSyncResponseData) SetWalletId(v string) {
-	o.WalletId = v
-}
-
-// GetAdded returns the Added field value
-func (o *CreateWeb3StoreWalletSyncResponseData) GetAdded() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Added
-}
-
-// GetAddedOk returns a tuple with the Added field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StoreWalletSyncResponseData) GetAddedOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Added, true
-}
-
-// SetAdded sets field value
-func (o *CreateWeb3StoreWalletSyncResponseData) SetAdded(v float32) {
-	o.Added = v
-}
-
-// GetUpdated returns the Updated field value
-func (o *CreateWeb3StoreWalletSyncResponseData) GetUpdated() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Updated
-}
-
-// GetUpdatedOk returns a tuple with the Updated field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StoreWalletSyncResponseData) GetUpdatedOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Updated, true
-}
-
-// SetUpdated sets field value
-func (o *CreateWeb3StoreWalletSyncResponseData) SetUpdated(v float32) {
-	o.Updated = v
-}
-
-// GetRemoved returns the Removed field value
-func (o *CreateWeb3StoreWalletSyncResponseData) GetRemoved() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Removed
-}
-
-// GetRemovedOk returns a tuple with the Removed field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StoreWalletSyncResponseData) GetRemovedOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Removed, true
-}
-
-// SetRemoved sets field value
-func (o *CreateWeb3StoreWalletSyncResponseData) SetRemoved(v float32) {
-	o.Removed = v
-}
-
-// GetSkipped returns the Skipped field value
-func (o *CreateWeb3StoreWalletSyncResponseData) GetSkipped() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Skipped
-}
-
-// GetSkippedOk returns a tuple with the Skipped field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StoreWalletSyncResponseData) GetSkippedOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Skipped, true
-}
-
-// SetSkipped sets field value
-func (o *CreateWeb3StoreWalletSyncResponseData) SetSkipped(v float32) {
-	o.Skipped = v
-}
-
-// GetChains returns the Chains field value
-func (o *CreateWeb3StoreWalletSyncResponseData) GetChains() []CreateWeb3StoreWalletSyncResponseDataChains {
-	if o == nil {
-		var ret []CreateWeb3StoreWalletSyncResponseDataChains
-		return ret
-	}
-
-	return o.Chains
-}
-
-// GetChainsOk returns a tuple with the Chains field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StoreWalletSyncResponseData) GetChainsOk() ([]CreateWeb3StoreWalletSyncResponseDataChains, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Chains, true
-}
-
-// SetChains sets field value
-func (o *CreateWeb3StoreWalletSyncResponseData) SetChains(v []CreateWeb3StoreWalletSyncResponseDataChains) {
-	o.Chains = v
-}
-
-// GetSyncedAt returns the SyncedAt field value
-func (o *CreateWeb3StoreWalletSyncResponseData) GetSyncedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.SyncedAt
-}
-
-// GetSyncedAtOk returns a tuple with the SyncedAt field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StoreWalletSyncResponseData) GetSyncedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SyncedAt, true
-}
-
-// SetSyncedAt sets field value
-func (o *CreateWeb3StoreWalletSyncResponseData) SetSyncedAt(v string) {
-	o.SyncedAt = v
-}
-
-func (o CreateWeb3StoreWalletSyncResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["walletId"] = o.WalletId
-	}
-	if true {
-		toSerialize["added"] = o.Added
-	}
-	if true {
-		toSerialize["updated"] = o.Updated
-	}
-	if true {
-		toSerialize["removed"] = o.Removed
-	}
-	if true {
-		toSerialize["skipped"] = o.Skipped
-	}
-	if true {
-		toSerialize["chains"] = o.Chains
-	}
-	if true {
-		toSerialize["syncedAt"] = o.SyncedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3StoreWalletSyncResponseData struct {
-	value *CreateWeb3StoreWalletSyncResponseData
-	isSet bool
-}
-
-func (v NullableCreateWeb3StoreWalletSyncResponseData) Get() *CreateWeb3StoreWalletSyncResponseData {
-	return v.value
-}
-
-func (v *NullableCreateWeb3StoreWalletSyncResponseData) Set(val *CreateWeb3StoreWalletSyncResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3StoreWalletSyncResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3StoreWalletSyncResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3StoreWalletSyncResponseData(val *CreateWeb3StoreWalletSyncResponseData) *NullableCreateWeb3StoreWalletSyncResponseData {
-	return &NullableCreateWeb3StoreWalletSyncResponseData{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3StoreWalletSyncResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3StoreWalletSyncResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3StoreWalletSyncResponseDataChains struct for CreateWeb3StoreWalletSyncResponseDataChains
-type CreateWeb3StoreWalletSyncResponseDataChains struct {
-	Chain string `json:"chain"`
-	Found float32 `json:"found"`
-	Complete bool `json:"complete"`
-	Error NullableString `json:"error,omitempty"`
-}
-
-// NewCreateWeb3StoreWalletSyncResponseDataChains instantiates a new CreateWeb3StoreWalletSyncResponseDataChains object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3StoreWalletSyncResponseDataChains(chain string, found float32, complete bool) *CreateWeb3StoreWalletSyncResponseDataChains {
-	this := CreateWeb3StoreWalletSyncResponseDataChains{}
-	this.Chain = chain
-	this.Found = found
-	this.Complete = complete
-	return &this
-}
-
-// NewCreateWeb3StoreWalletSyncResponseDataChainsWithDefaults instantiates a new CreateWeb3StoreWalletSyncResponseDataChains object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3StoreWalletSyncResponseDataChainsWithDefaults() *CreateWeb3StoreWalletSyncResponseDataChains {
-	this := CreateWeb3StoreWalletSyncResponseDataChains{}
-	return &this
-}
-
-// GetChain returns the Chain field value
-func (o *CreateWeb3StoreWalletSyncResponseDataChains) GetChain() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Chain
-}
-
-// GetChainOk returns a tuple with the Chain field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StoreWalletSyncResponseDataChains) GetChainOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Chain, true
-}
-
-// SetChain sets field value
-func (o *CreateWeb3StoreWalletSyncResponseDataChains) SetChain(v string) {
-	o.Chain = v
-}
-
-// GetFound returns the Found field value
-func (o *CreateWeb3StoreWalletSyncResponseDataChains) GetFound() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Found
-}
-
-// GetFoundOk returns a tuple with the Found field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StoreWalletSyncResponseDataChains) GetFoundOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Found, true
-}
-
-// SetFound sets field value
-func (o *CreateWeb3StoreWalletSyncResponseDataChains) SetFound(v float32) {
-	o.Found = v
-}
-
-// GetComplete returns the Complete field value
-func (o *CreateWeb3StoreWalletSyncResponseDataChains) GetComplete() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Complete
-}
-
-// GetCompleteOk returns a tuple with the Complete field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3StoreWalletSyncResponseDataChains) GetCompleteOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Complete, true
-}
-
-// SetComplete sets field value
-func (o *CreateWeb3StoreWalletSyncResponseDataChains) SetComplete(v bool) {
-	o.Complete = v
-}
-
-// GetError returns the Error field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWeb3StoreWalletSyncResponseDataChains) GetError() string {
-	if o == nil || o.Error.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Error.Get()
-}
-
-// GetErrorOk returns a tuple with the Error field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWeb3StoreWalletSyncResponseDataChains) GetErrorOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Error.Get(), o.Error.IsSet()
-}
-
-// HasError returns a boolean if a field has been set.
-func (o *CreateWeb3StoreWalletSyncResponseDataChains) HasError() bool {
-	if o != nil && o.Error.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetError gets a reference to the given NullableString and assigns it to the Error field.
-func (o *CreateWeb3StoreWalletSyncResponseDataChains) SetError(v string) {
-	o.Error.Set(&v)
-}
-// SetErrorNil sets the value for Error to be an explicit nil
-func (o *CreateWeb3StoreWalletSyncResponseDataChains) SetErrorNil() {
-	o.Error.Set(nil)
-}
-
-// UnsetError ensures that no value is present for Error, not even an explicit nil
-func (o *CreateWeb3StoreWalletSyncResponseDataChains) UnsetError() {
-	o.Error.Unset()
-}
-
-func (o CreateWeb3StoreWalletSyncResponseDataChains) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["chain"] = o.Chain
-	}
-	if true {
-		toSerialize["found"] = o.Found
-	}
-	if true {
-		toSerialize["complete"] = o.Complete
-	}
-	if o.Error.IsSet() {
-		toSerialize["error"] = o.Error.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3StoreWalletSyncResponseDataChains struct {
-	value *CreateWeb3StoreWalletSyncResponseDataChains
-	isSet bool
-}
-
-func (v NullableCreateWeb3StoreWalletSyncResponseDataChains) Get() *CreateWeb3StoreWalletSyncResponseDataChains {
-	return v.value
-}
-
-func (v *NullableCreateWeb3StoreWalletSyncResponseDataChains) Set(val *CreateWeb3StoreWalletSyncResponseDataChains) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3StoreWalletSyncResponseDataChains) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3StoreWalletSyncResponseDataChains) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3StoreWalletSyncResponseDataChains(val *CreateWeb3StoreWalletSyncResponseDataChains) *NullableCreateWeb3StoreWalletSyncResponseDataChains {
-	return &NullableCreateWeb3StoreWalletSyncResponseDataChains{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3StoreWalletSyncResponseDataChains) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3StoreWalletSyncResponseDataChains) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3TokenRefreshResponse struct for CreateWeb3TokenRefreshResponse
-type CreateWeb3TokenRefreshResponse struct {
-	Refreshed bool `json:"refreshed"`
-	ImageChanged bool `json:"imageChanged"`
-}
-
-// NewCreateWeb3TokenRefreshResponse instantiates a new CreateWeb3TokenRefreshResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3TokenRefreshResponse(refreshed bool, imageChanged bool) *CreateWeb3TokenRefreshResponse {
-	this := CreateWeb3TokenRefreshResponse{}
-	this.Refreshed = refreshed
-	this.ImageChanged = imageChanged
-	return &this
-}
-
-// NewCreateWeb3TokenRefreshResponseWithDefaults instantiates a new CreateWeb3TokenRefreshResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3TokenRefreshResponseWithDefaults() *CreateWeb3TokenRefreshResponse {
-	this := CreateWeb3TokenRefreshResponse{}
-	return &this
-}
-
-// GetRefreshed returns the Refreshed field value
-func (o *CreateWeb3TokenRefreshResponse) GetRefreshed() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Refreshed
-}
-
-// GetRefreshedOk returns a tuple with the Refreshed field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3TokenRefreshResponse) GetRefreshedOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Refreshed, true
-}
-
-// SetRefreshed sets field value
-func (o *CreateWeb3TokenRefreshResponse) SetRefreshed(v bool) {
-	o.Refreshed = v
-}
-
-// GetImageChanged returns the ImageChanged field value
-func (o *CreateWeb3TokenRefreshResponse) GetImageChanged() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.ImageChanged
-}
-
-// GetImageChangedOk returns a tuple with the ImageChanged field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3TokenRefreshResponse) GetImageChangedOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ImageChanged, true
-}
-
-// SetImageChanged sets field value
-func (o *CreateWeb3TokenRefreshResponse) SetImageChanged(v bool) {
-	o.ImageChanged = v
-}
-
-func (o CreateWeb3TokenRefreshResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["refreshed"] = o.Refreshed
-	}
-	if true {
-		toSerialize["imageChanged"] = o.ImageChanged
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3TokenRefreshResponse struct {
-	value *CreateWeb3TokenRefreshResponse
-	isSet bool
-}
-
-func (v NullableCreateWeb3TokenRefreshResponse) Get() *CreateWeb3TokenRefreshResponse {
-	return v.value
-}
-
-func (v *NullableCreateWeb3TokenRefreshResponse) Set(val *CreateWeb3TokenRefreshResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3TokenRefreshResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3TokenRefreshResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3TokenRefreshResponse(val *CreateWeb3TokenRefreshResponse) *NullableCreateWeb3TokenRefreshResponse {
-	return &NullableCreateWeb3TokenRefreshResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3TokenRefreshResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3TokenRefreshResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3TransactionResponse struct for CreateWeb3TransactionResponse
-type CreateWeb3TransactionResponse struct {
-	Filled []string `json:"filled"`
-	Cancelled []string `json:"cancelled"`
-}
-
-// NewCreateWeb3TransactionResponse instantiates a new CreateWeb3TransactionResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3TransactionResponse(filled []string, cancelled []string) *CreateWeb3TransactionResponse {
-	this := CreateWeb3TransactionResponse{}
-	this.Filled = filled
-	this.Cancelled = cancelled
-	return &this
-}
-
-// NewCreateWeb3TransactionResponseWithDefaults instantiates a new CreateWeb3TransactionResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3TransactionResponseWithDefaults() *CreateWeb3TransactionResponse {
-	this := CreateWeb3TransactionResponse{}
-	return &this
-}
-
-// GetFilled returns the Filled field value
-func (o *CreateWeb3TransactionResponse) GetFilled() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Filled
-}
-
-// GetFilledOk returns a tuple with the Filled field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3TransactionResponse) GetFilledOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Filled, true
-}
-
-// SetFilled sets field value
-func (o *CreateWeb3TransactionResponse) SetFilled(v []string) {
-	o.Filled = v
-}
-
-// GetCancelled returns the Cancelled field value
-func (o *CreateWeb3TransactionResponse) GetCancelled() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Cancelled
-}
-
-// GetCancelledOk returns a tuple with the Cancelled field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3TransactionResponse) GetCancelledOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Cancelled, true
-}
-
-// SetCancelled sets field value
-func (o *CreateWeb3TransactionResponse) SetCancelled(v []string) {
-	o.Cancelled = v
-}
-
-func (o CreateWeb3TransactionResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["filled"] = o.Filled
-	}
-	if true {
-		toSerialize["cancelled"] = o.Cancelled
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3TransactionResponse struct {
-	value *CreateWeb3TransactionResponse
-	isSet bool
-}
-
-func (v NullableCreateWeb3TransactionResponse) Get() *CreateWeb3TransactionResponse {
-	return v.value
-}
-
-func (v *NullableCreateWeb3TransactionResponse) Set(val *CreateWeb3TransactionResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3TransactionResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3TransactionResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3TransactionResponse(val *CreateWeb3TransactionResponse) *NullableCreateWeb3TransactionResponse {
-	return &NullableCreateWeb3TransactionResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3TransactionResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3TransactionResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3WalletChallengeResponse struct for CreateWeb3WalletChallengeResponse
-type CreateWeb3WalletChallengeResponse struct {
-	WalletId string `json:"walletId"`
-	Message string `json:"message"`
-}
-
-// NewCreateWeb3WalletChallengeResponse instantiates a new CreateWeb3WalletChallengeResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3WalletChallengeResponse(walletId string, message string) *CreateWeb3WalletChallengeResponse {
-	this := CreateWeb3WalletChallengeResponse{}
-	this.WalletId = walletId
-	this.Message = message
-	return &this
-}
-
-// NewCreateWeb3WalletChallengeResponseWithDefaults instantiates a new CreateWeb3WalletChallengeResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3WalletChallengeResponseWithDefaults() *CreateWeb3WalletChallengeResponse {
-	this := CreateWeb3WalletChallengeResponse{}
-	return &this
-}
-
-// GetWalletId returns the WalletId field value
-func (o *CreateWeb3WalletChallengeResponse) GetWalletId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.WalletId
-}
-
-// GetWalletIdOk returns a tuple with the WalletId field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3WalletChallengeResponse) GetWalletIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.WalletId, true
-}
-
-// SetWalletId sets field value
-func (o *CreateWeb3WalletChallengeResponse) SetWalletId(v string) {
-	o.WalletId = v
-}
-
-// GetMessage returns the Message field value
-func (o *CreateWeb3WalletChallengeResponse) GetMessage() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Message
-}
-
-// GetMessageOk returns a tuple with the Message field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3WalletChallengeResponse) GetMessageOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Message, true
-}
-
-// SetMessage sets field value
-func (o *CreateWeb3WalletChallengeResponse) SetMessage(v string) {
-	o.Message = v
-}
-
-func (o CreateWeb3WalletChallengeResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["walletId"] = o.WalletId
-	}
-	if true {
-		toSerialize["message"] = o.Message
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3WalletChallengeResponse struct {
-	value *CreateWeb3WalletChallengeResponse
-	isSet bool
-}
-
-func (v NullableCreateWeb3WalletChallengeResponse) Get() *CreateWeb3WalletChallengeResponse {
-	return v.value
-}
-
-func (v *NullableCreateWeb3WalletChallengeResponse) Set(val *CreateWeb3WalletChallengeResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3WalletChallengeResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3WalletChallengeResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3WalletChallengeResponse(val *CreateWeb3WalletChallengeResponse) *NullableCreateWeb3WalletChallengeResponse {
-	return &NullableCreateWeb3WalletChallengeResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3WalletChallengeResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3WalletChallengeResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3WalletImportResponse struct for CreateWeb3WalletImportResponse
-type CreateWeb3WalletImportResponse struct {
-	Data CreateWeb3WalletImportResponseData `json:"data"`
-}
-
-// NewCreateWeb3WalletImportResponse instantiates a new CreateWeb3WalletImportResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3WalletImportResponse(data CreateWeb3WalletImportResponseData) *CreateWeb3WalletImportResponse {
-	this := CreateWeb3WalletImportResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewCreateWeb3WalletImportResponseWithDefaults instantiates a new CreateWeb3WalletImportResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3WalletImportResponseWithDefaults() *CreateWeb3WalletImportResponse {
-	this := CreateWeb3WalletImportResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *CreateWeb3WalletImportResponse) GetData() CreateWeb3WalletImportResponseData {
-	if o == nil {
-		var ret CreateWeb3WalletImportResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3WalletImportResponse) GetDataOk() (*CreateWeb3WalletImportResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *CreateWeb3WalletImportResponse) SetData(v CreateWeb3WalletImportResponseData) {
-	o.Data = v
-}
-
-func (o CreateWeb3WalletImportResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3WalletImportResponse struct {
-	value *CreateWeb3WalletImportResponse
-	isSet bool
-}
-
-func (v NullableCreateWeb3WalletImportResponse) Get() *CreateWeb3WalletImportResponse {
-	return v.value
-}
-
-func (v *NullableCreateWeb3WalletImportResponse) Set(val *CreateWeb3WalletImportResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3WalletImportResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3WalletImportResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3WalletImportResponse(val *CreateWeb3WalletImportResponse) *NullableCreateWeb3WalletImportResponse {
-	return &NullableCreateWeb3WalletImportResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3WalletImportResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3WalletImportResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3WalletImportResponseData struct for CreateWeb3WalletImportResponseData
-type CreateWeb3WalletImportResponseData struct {
-	WalletId string `json:"walletId"`
-	Added float32 `json:"added"`
-	Updated float32 `json:"updated"`
-	NotInWallet float32 `json:"notInWallet"`
-}
-
-// NewCreateWeb3WalletImportResponseData instantiates a new CreateWeb3WalletImportResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3WalletImportResponseData(walletId string, added float32, updated float32, notInWallet float32) *CreateWeb3WalletImportResponseData {
-	this := CreateWeb3WalletImportResponseData{}
-	this.WalletId = walletId
-	this.Added = added
-	this.Updated = updated
-	this.NotInWallet = notInWallet
-	return &this
-}
-
-// NewCreateWeb3WalletImportResponseDataWithDefaults instantiates a new CreateWeb3WalletImportResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3WalletImportResponseDataWithDefaults() *CreateWeb3WalletImportResponseData {
-	this := CreateWeb3WalletImportResponseData{}
-	return &this
-}
-
-// GetWalletId returns the WalletId field value
-func (o *CreateWeb3WalletImportResponseData) GetWalletId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.WalletId
-}
-
-// GetWalletIdOk returns a tuple with the WalletId field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3WalletImportResponseData) GetWalletIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.WalletId, true
-}
-
-// SetWalletId sets field value
-func (o *CreateWeb3WalletImportResponseData) SetWalletId(v string) {
-	o.WalletId = v
-}
-
-// GetAdded returns the Added field value
-func (o *CreateWeb3WalletImportResponseData) GetAdded() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Added
-}
-
-// GetAddedOk returns a tuple with the Added field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3WalletImportResponseData) GetAddedOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Added, true
-}
-
-// SetAdded sets field value
-func (o *CreateWeb3WalletImportResponseData) SetAdded(v float32) {
-	o.Added = v
-}
-
-// GetUpdated returns the Updated field value
-func (o *CreateWeb3WalletImportResponseData) GetUpdated() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Updated
-}
-
-// GetUpdatedOk returns a tuple with the Updated field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3WalletImportResponseData) GetUpdatedOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Updated, true
-}
-
-// SetUpdated sets field value
-func (o *CreateWeb3WalletImportResponseData) SetUpdated(v float32) {
-	o.Updated = v
-}
-
-// GetNotInWallet returns the NotInWallet field value
-func (o *CreateWeb3WalletImportResponseData) GetNotInWallet() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.NotInWallet
-}
-
-// GetNotInWalletOk returns a tuple with the NotInWallet field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3WalletImportResponseData) GetNotInWalletOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.NotInWallet, true
-}
-
-// SetNotInWallet sets field value
-func (o *CreateWeb3WalletImportResponseData) SetNotInWallet(v float32) {
-	o.NotInWallet = v
-}
-
-func (o CreateWeb3WalletImportResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["walletId"] = o.WalletId
-	}
-	if true {
-		toSerialize["added"] = o.Added
-	}
-	if true {
-		toSerialize["updated"] = o.Updated
-	}
-	if true {
-		toSerialize["notInWallet"] = o.NotInWallet
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3WalletImportResponseData struct {
-	value *CreateWeb3WalletImportResponseData
-	isSet bool
-}
-
-func (v NullableCreateWeb3WalletImportResponseData) Get() *CreateWeb3WalletImportResponseData {
-	return v.value
-}
-
-func (v *NullableCreateWeb3WalletImportResponseData) Set(val *CreateWeb3WalletImportResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3WalletImportResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3WalletImportResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3WalletImportResponseData(val *CreateWeb3WalletImportResponseData) *NullableCreateWeb3WalletImportResponseData {
-	return &NullableCreateWeb3WalletImportResponseData{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3WalletImportResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3WalletImportResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3WalletSyncResponse struct for CreateWeb3WalletSyncResponse
-type CreateWeb3WalletSyncResponse struct {
-	Summary CreateWeb3StoreWalletSyncResponseData `json:"summary"`
-}
-
-// NewCreateWeb3WalletSyncResponse instantiates a new CreateWeb3WalletSyncResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3WalletSyncResponse(summary CreateWeb3StoreWalletSyncResponseData) *CreateWeb3WalletSyncResponse {
-	this := CreateWeb3WalletSyncResponse{}
-	this.Summary = summary
-	return &this
-}
-
-// NewCreateWeb3WalletSyncResponseWithDefaults instantiates a new CreateWeb3WalletSyncResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3WalletSyncResponseWithDefaults() *CreateWeb3WalletSyncResponse {
-	this := CreateWeb3WalletSyncResponse{}
-	return &this
-}
-
-// GetSummary returns the Summary field value
-func (o *CreateWeb3WalletSyncResponse) GetSummary() CreateWeb3StoreWalletSyncResponseData {
-	if o == nil {
-		var ret CreateWeb3StoreWalletSyncResponseData
-		return ret
-	}
-
-	return o.Summary
-}
-
-// GetSummaryOk returns a tuple with the Summary field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3WalletSyncResponse) GetSummaryOk() (*CreateWeb3StoreWalletSyncResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Summary, true
-}
-
-// SetSummary sets field value
-func (o *CreateWeb3WalletSyncResponse) SetSummary(v CreateWeb3StoreWalletSyncResponseData) {
-	o.Summary = v
-}
-
-func (o CreateWeb3WalletSyncResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["summary"] = o.Summary
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3WalletSyncResponse struct {
-	value *CreateWeb3WalletSyncResponse
-	isSet bool
-}
-
-func (v NullableCreateWeb3WalletSyncResponse) Get() *CreateWeb3WalletSyncResponse {
-	return v.value
-}
-
-func (v *NullableCreateWeb3WalletSyncResponse) Set(val *CreateWeb3WalletSyncResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3WalletSyncResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3WalletSyncResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3WalletSyncResponse(val *CreateWeb3WalletSyncResponse) *NullableCreateWeb3WalletSyncResponse {
-	return &NullableCreateWeb3WalletSyncResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3WalletSyncResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3WalletSyncResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWeb3WalletVerifyResponse struct for CreateWeb3WalletVerifyResponse
-type CreateWeb3WalletVerifyResponse struct {
-	Wallet ListWeb3WalletsItem `json:"wallet"`
-}
-
-// NewCreateWeb3WalletVerifyResponse instantiates a new CreateWeb3WalletVerifyResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWeb3WalletVerifyResponse(wallet ListWeb3WalletsItem) *CreateWeb3WalletVerifyResponse {
-	this := CreateWeb3WalletVerifyResponse{}
-	this.Wallet = wallet
-	return &this
-}
-
-// NewCreateWeb3WalletVerifyResponseWithDefaults instantiates a new CreateWeb3WalletVerifyResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWeb3WalletVerifyResponseWithDefaults() *CreateWeb3WalletVerifyResponse {
-	this := CreateWeb3WalletVerifyResponse{}
-	return &this
-}
-
-// GetWallet returns the Wallet field value
-func (o *CreateWeb3WalletVerifyResponse) GetWallet() ListWeb3WalletsItem {
-	if o == nil {
-		var ret ListWeb3WalletsItem
-		return ret
-	}
-
-	return o.Wallet
-}
-
-// GetWalletOk returns a tuple with the Wallet field value
-// and a boolean to check if the value has been set.
-func (o *CreateWeb3WalletVerifyResponse) GetWalletOk() (*ListWeb3WalletsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Wallet, true
-}
-
-// SetWallet sets field value
-func (o *CreateWeb3WalletVerifyResponse) SetWallet(v ListWeb3WalletsItem) {
-	o.Wallet = v
-}
-
-func (o CreateWeb3WalletVerifyResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["wallet"] = o.Wallet
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWeb3WalletVerifyResponse struct {
-	value *CreateWeb3WalletVerifyResponse
-	isSet bool
-}
-
-func (v NullableCreateWeb3WalletVerifyResponse) Get() *CreateWeb3WalletVerifyResponse {
-	return v.value
-}
-
-func (v *NullableCreateWeb3WalletVerifyResponse) Set(val *CreateWeb3WalletVerifyResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWeb3WalletVerifyResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWeb3WalletVerifyResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWeb3WalletVerifyResponse(val *CreateWeb3WalletVerifyResponse) *NullableCreateWeb3WalletVerifyResponse {
-	return &NullableCreateWeb3WalletVerifyResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWeb3WalletVerifyResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWeb3WalletVerifyResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWeb3AuctionResponse struct for GetWeb3AuctionResponse
-type GetWeb3AuctionResponse struct {
-	Auction NullableGetWeb3AuctionResponseAuction `json:"auction,omitempty"`
-}
-
-// NewGetWeb3AuctionResponse instantiates a new GetWeb3AuctionResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWeb3AuctionResponse() *GetWeb3AuctionResponse {
-	this := GetWeb3AuctionResponse{}
-	return &this
-}
-
-// NewGetWeb3AuctionResponseWithDefaults instantiates a new GetWeb3AuctionResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWeb3AuctionResponseWithDefaults() *GetWeb3AuctionResponse {
-	this := GetWeb3AuctionResponse{}
-	return &this
-}
-
-// GetAuction returns the Auction field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWeb3AuctionResponse) GetAuction() GetWeb3AuctionResponseAuction {
-	if o == nil || o.Auction.Get() == nil {
-		var ret GetWeb3AuctionResponseAuction
-		return ret
-	}
-	return *o.Auction.Get()
-}
-
-// GetAuctionOk returns a tuple with the Auction field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWeb3AuctionResponse) GetAuctionOk() (*GetWeb3AuctionResponseAuction, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Auction.Get(), o.Auction.IsSet()
-}
-
-// HasAuction returns a boolean if a field has been set.
-func (o *GetWeb3AuctionResponse) HasAuction() bool {
-	if o != nil && o.Auction.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAuction gets a reference to the given NullableGetWeb3AuctionResponseAuction and assigns it to the Auction field.
-func (o *GetWeb3AuctionResponse) SetAuction(v GetWeb3AuctionResponseAuction) {
-	o.Auction.Set(&v)
-}
-// SetAuctionNil sets the value for Auction to be an explicit nil
-func (o *GetWeb3AuctionResponse) SetAuctionNil() {
-	o.Auction.Set(nil)
-}
-
-// UnsetAuction ensures that no value is present for Auction, not even an explicit nil
-func (o *GetWeb3AuctionResponse) UnsetAuction() {
-	o.Auction.Unset()
-}
-
-func (o GetWeb3AuctionResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if o.Auction.IsSet() {
-		toSerialize["auction"] = o.Auction.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWeb3AuctionResponse struct {
-	value *GetWeb3AuctionResponse
-	isSet bool
-}
-
-func (v NullableGetWeb3AuctionResponse) Get() *GetWeb3AuctionResponse {
-	return v.value
-}
-
-func (v *NullableGetWeb3AuctionResponse) Set(val *GetWeb3AuctionResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWeb3AuctionResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWeb3AuctionResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWeb3AuctionResponse(val *GetWeb3AuctionResponse) *NullableGetWeb3AuctionResponse {
-	return &NullableGetWeb3AuctionResponse{value: val, isSet: true}
-}
-
-func (v NullableGetWeb3AuctionResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWeb3AuctionResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWeb3AuctionResponseAuction struct for GetWeb3AuctionResponseAuction
-type GetWeb3AuctionResponseAuction struct {
-	Id string `json:"id"`
-	Chain string `json:"chain"`
-	Contract string `json:"contract"`
-	TokenId string `json:"tokenId"`
-	Seller string `json:"seller"`
-	Name NullableString `json:"name,omitempty"`
-	ImageUrl NullableString `json:"imageUrl,omitempty"`
-	ReserveWei string `json:"reserveWei"`
-	StartsAt string `json:"startsAt"`
-	EndsAt string `json:"endsAt"`
-	Status string `json:"status"`
-	TopBid NullableListWeb3AuctionsItemTopBid `json:"topBid,omitempty"`
-	Bids float32 `json:"bids"`
-	// The least the next bid can be.
-	MinNextBidWei string `json:"minNextBidWei"`
-}
-
-// NewGetWeb3AuctionResponseAuction instantiates a new GetWeb3AuctionResponseAuction object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWeb3AuctionResponseAuction(id string, chain string, contract string, tokenId string, seller string, reserveWei string, startsAt string, endsAt string, status string, bids float32, minNextBidWei string) *GetWeb3AuctionResponseAuction {
-	this := GetWeb3AuctionResponseAuction{}
-	this.Id = id
-	this.Chain = chain
-	this.Contract = contract
-	this.TokenId = tokenId
-	this.Seller = seller
-	this.ReserveWei = reserveWei
-	this.StartsAt = startsAt
-	this.EndsAt = endsAt
-	this.Status = status
-	this.Bids = bids
-	this.MinNextBidWei = minNextBidWei
-	return &this
-}
-
-// NewGetWeb3AuctionResponseAuctionWithDefaults instantiates a new GetWeb3AuctionResponseAuction object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWeb3AuctionResponseAuctionWithDefaults() *GetWeb3AuctionResponseAuction {
-	this := GetWeb3AuctionResponseAuction{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *GetWeb3AuctionResponseAuction) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3AuctionResponseAuction) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *GetWeb3AuctionResponseAuction) SetId(v string) {
-	o.Id = v
-}
-
-// GetChain returns the Chain field value
-func (o *GetWeb3AuctionResponseAuction) GetChain() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Chain
-}
-
-// GetChainOk returns a tuple with the Chain field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3AuctionResponseAuction) GetChainOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Chain, true
-}
-
-// SetChain sets field value
-func (o *GetWeb3AuctionResponseAuction) SetChain(v string) {
-	o.Chain = v
-}
-
-// GetContract returns the Contract field value
-func (o *GetWeb3AuctionResponseAuction) GetContract() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Contract
-}
-
-// GetContractOk returns a tuple with the Contract field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3AuctionResponseAuction) GetContractOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Contract, true
-}
-
-// SetContract sets field value
-func (o *GetWeb3AuctionResponseAuction) SetContract(v string) {
-	o.Contract = v
-}
-
-// GetTokenId returns the TokenId field value
-func (o *GetWeb3AuctionResponseAuction) GetTokenId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.TokenId
-}
-
-// GetTokenIdOk returns a tuple with the TokenId field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3AuctionResponseAuction) GetTokenIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.TokenId, true
-}
-
-// SetTokenId sets field value
-func (o *GetWeb3AuctionResponseAuction) SetTokenId(v string) {
-	o.TokenId = v
-}
-
-// GetSeller returns the Seller field value
-func (o *GetWeb3AuctionResponseAuction) GetSeller() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Seller
-}
-
-// GetSellerOk returns a tuple with the Seller field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3AuctionResponseAuction) GetSellerOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Seller, true
-}
-
-// SetSeller sets field value
-func (o *GetWeb3AuctionResponseAuction) SetSeller(v string) {
-	o.Seller = v
-}
-
-// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWeb3AuctionResponseAuction) GetName() string {
-	if o == nil || o.Name.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Name.Get()
-}
-
-// GetNameOk returns a tuple with the Name field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWeb3AuctionResponseAuction) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Name.Get(), o.Name.IsSet()
-}
-
-// HasName returns a boolean if a field has been set.
-func (o *GetWeb3AuctionResponseAuction) HasName() bool {
-	if o != nil && o.Name.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetName gets a reference to the given NullableString and assigns it to the Name field.
-func (o *GetWeb3AuctionResponseAuction) SetName(v string) {
-	o.Name.Set(&v)
-}
-// SetNameNil sets the value for Name to be an explicit nil
-func (o *GetWeb3AuctionResponseAuction) SetNameNil() {
-	o.Name.Set(nil)
-}
-
-// UnsetName ensures that no value is present for Name, not even an explicit nil
-func (o *GetWeb3AuctionResponseAuction) UnsetName() {
-	o.Name.Unset()
-}
-
-// GetImageUrl returns the ImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWeb3AuctionResponseAuction) GetImageUrl() string {
-	if o == nil || o.ImageUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ImageUrl.Get()
-}
-
-// GetImageUrlOk returns a tuple with the ImageUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWeb3AuctionResponseAuction) GetImageUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ImageUrl.Get(), o.ImageUrl.IsSet()
-}
-
-// HasImageUrl returns a boolean if a field has been set.
-func (o *GetWeb3AuctionResponseAuction) HasImageUrl() bool {
-	if o != nil && o.ImageUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetImageUrl gets a reference to the given NullableString and assigns it to the ImageUrl field.
-func (o *GetWeb3AuctionResponseAuction) SetImageUrl(v string) {
-	o.ImageUrl.Set(&v)
-}
-// SetImageUrlNil sets the value for ImageUrl to be an explicit nil
-func (o *GetWeb3AuctionResponseAuction) SetImageUrlNil() {
-	o.ImageUrl.Set(nil)
-}
-
-// UnsetImageUrl ensures that no value is present for ImageUrl, not even an explicit nil
-func (o *GetWeb3AuctionResponseAuction) UnsetImageUrl() {
-	o.ImageUrl.Unset()
-}
-
-// GetReserveWei returns the ReserveWei field value
-func (o *GetWeb3AuctionResponseAuction) GetReserveWei() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ReserveWei
-}
-
-// GetReserveWeiOk returns a tuple with the ReserveWei field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3AuctionResponseAuction) GetReserveWeiOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ReserveWei, true
-}
-
-// SetReserveWei sets field value
-func (o *GetWeb3AuctionResponseAuction) SetReserveWei(v string) {
-	o.ReserveWei = v
-}
-
-// GetStartsAt returns the StartsAt field value
-func (o *GetWeb3AuctionResponseAuction) GetStartsAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.StartsAt
-}
-
-// GetStartsAtOk returns a tuple with the StartsAt field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3AuctionResponseAuction) GetStartsAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.StartsAt, true
-}
-
-// SetStartsAt sets field value
-func (o *GetWeb3AuctionResponseAuction) SetStartsAt(v string) {
-	o.StartsAt = v
-}
-
-// GetEndsAt returns the EndsAt field value
-func (o *GetWeb3AuctionResponseAuction) GetEndsAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.EndsAt
-}
-
-// GetEndsAtOk returns a tuple with the EndsAt field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3AuctionResponseAuction) GetEndsAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.EndsAt, true
-}
-
-// SetEndsAt sets field value
-func (o *GetWeb3AuctionResponseAuction) SetEndsAt(v string) {
-	o.EndsAt = v
-}
-
-// GetStatus returns the Status field value
-func (o *GetWeb3AuctionResponseAuction) GetStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Status
-}
-
-// GetStatusOk returns a tuple with the Status field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3AuctionResponseAuction) GetStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Status, true
-}
-
-// SetStatus sets field value
-func (o *GetWeb3AuctionResponseAuction) SetStatus(v string) {
-	o.Status = v
-}
-
-// GetTopBid returns the TopBid field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWeb3AuctionResponseAuction) GetTopBid() ListWeb3AuctionsItemTopBid {
-	if o == nil || o.TopBid.Get() == nil {
-		var ret ListWeb3AuctionsItemTopBid
-		return ret
-	}
-	return *o.TopBid.Get()
-}
-
-// GetTopBidOk returns a tuple with the TopBid field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWeb3AuctionResponseAuction) GetTopBidOk() (*ListWeb3AuctionsItemTopBid, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.TopBid.Get(), o.TopBid.IsSet()
-}
-
-// HasTopBid returns a boolean if a field has been set.
-func (o *GetWeb3AuctionResponseAuction) HasTopBid() bool {
-	if o != nil && o.TopBid.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTopBid gets a reference to the given NullableListWeb3AuctionsItemTopBid and assigns it to the TopBid field.
-func (o *GetWeb3AuctionResponseAuction) SetTopBid(v ListWeb3AuctionsItemTopBid) {
-	o.TopBid.Set(&v)
-}
-// SetTopBidNil sets the value for TopBid to be an explicit nil
-func (o *GetWeb3AuctionResponseAuction) SetTopBidNil() {
-	o.TopBid.Set(nil)
-}
-
-// UnsetTopBid ensures that no value is present for TopBid, not even an explicit nil
-func (o *GetWeb3AuctionResponseAuction) UnsetTopBid() {
-	o.TopBid.Unset()
-}
-
-// GetBids returns the Bids field value
-func (o *GetWeb3AuctionResponseAuction) GetBids() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Bids
-}
-
-// GetBidsOk returns a tuple with the Bids field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3AuctionResponseAuction) GetBidsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Bids, true
-}
-
-// SetBids sets field value
-func (o *GetWeb3AuctionResponseAuction) SetBids(v float32) {
-	o.Bids = v
-}
-
-// GetMinNextBidWei returns the MinNextBidWei field value
-func (o *GetWeb3AuctionResponseAuction) GetMinNextBidWei() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.MinNextBidWei
-}
-
-// GetMinNextBidWeiOk returns a tuple with the MinNextBidWei field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3AuctionResponseAuction) GetMinNextBidWeiOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MinNextBidWei, true
-}
-
-// SetMinNextBidWei sets field value
-func (o *GetWeb3AuctionResponseAuction) SetMinNextBidWei(v string) {
-	o.MinNextBidWei = v
-}
-
-func (o GetWeb3AuctionResponseAuction) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["chain"] = o.Chain
-	}
-	if true {
-		toSerialize["contract"] = o.Contract
-	}
-	if true {
-		toSerialize["tokenId"] = o.TokenId
-	}
-	if true {
-		toSerialize["seller"] = o.Seller
-	}
-	if o.Name.IsSet() {
-		toSerialize["name"] = o.Name.Get()
-	}
-	if o.ImageUrl.IsSet() {
-		toSerialize["imageUrl"] = o.ImageUrl.Get()
-	}
-	if true {
-		toSerialize["reserveWei"] = o.ReserveWei
-	}
-	if true {
-		toSerialize["startsAt"] = o.StartsAt
-	}
-	if true {
-		toSerialize["endsAt"] = o.EndsAt
-	}
-	if true {
-		toSerialize["status"] = o.Status
-	}
-	if o.TopBid.IsSet() {
-		toSerialize["topBid"] = o.TopBid.Get()
-	}
-	if true {
-		toSerialize["bids"] = o.Bids
-	}
-	if true {
-		toSerialize["minNextBidWei"] = o.MinNextBidWei
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWeb3AuctionResponseAuction struct {
-	value *GetWeb3AuctionResponseAuction
-	isSet bool
-}
-
-func (v NullableGetWeb3AuctionResponseAuction) Get() *GetWeb3AuctionResponseAuction {
-	return v.value
-}
-
-func (v *NullableGetWeb3AuctionResponseAuction) Set(val *GetWeb3AuctionResponseAuction) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWeb3AuctionResponseAuction) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWeb3AuctionResponseAuction) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWeb3AuctionResponseAuction(val *GetWeb3AuctionResponseAuction) *NullableGetWeb3AuctionResponseAuction {
-	return &NullableGetWeb3AuctionResponseAuction{value: val, isSet: true}
-}
-
-func (v NullableGetWeb3AuctionResponseAuction) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWeb3AuctionResponseAuction) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWeb3BalanceResponse struct for GetWeb3BalanceResponse
-type GetWeb3BalanceResponse struct {
-	Data GetWeb3BalanceResponseData `json:"data"`
-}
-
-// NewGetWeb3BalanceResponse instantiates a new GetWeb3BalanceResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWeb3BalanceResponse(data GetWeb3BalanceResponseData) *GetWeb3BalanceResponse {
-	this := GetWeb3BalanceResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewGetWeb3BalanceResponseWithDefaults instantiates a new GetWeb3BalanceResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWeb3BalanceResponseWithDefaults() *GetWeb3BalanceResponse {
-	this := GetWeb3BalanceResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *GetWeb3BalanceResponse) GetData() GetWeb3BalanceResponseData {
-	if o == nil {
-		var ret GetWeb3BalanceResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponse) GetDataOk() (*GetWeb3BalanceResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *GetWeb3BalanceResponse) SetData(v GetWeb3BalanceResponseData) {
-	o.Data = v
-}
-
-func (o GetWeb3BalanceResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWeb3BalanceResponse struct {
-	value *GetWeb3BalanceResponse
-	isSet bool
-}
-
-func (v NullableGetWeb3BalanceResponse) Get() *GetWeb3BalanceResponse {
-	return v.value
-}
-
-func (v *NullableGetWeb3BalanceResponse) Set(val *GetWeb3BalanceResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWeb3BalanceResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWeb3BalanceResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWeb3BalanceResponse(val *GetWeb3BalanceResponse) *NullableGetWeb3BalanceResponse {
-	return &NullableGetWeb3BalanceResponse{value: val, isSet: true}
-}
-
-func (v NullableGetWeb3BalanceResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWeb3BalanceResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWeb3BalanceResponseData struct for GetWeb3BalanceResponseData
-type GetWeb3BalanceResponseData struct {
-	// False while CBX is not provisioned on this deployment; `reason` says why.
-	Available bool `json:"available"`
-	Reason NullableString `json:"reason,omitempty"`
-	Decimals float32 `json:"decimals"`
-	// A CBX mint exists, so wallets can hold it.
-	ChainLive bool `json:"chainLive"`
-	Credit GetWeb3BalanceResponseDataCredit `json:"credit"`
-	Connected GetWeb3BalanceResponseDataConnected `json:"connected"`
-	Wallets []GetWeb3BalanceResponseDataWallets `json:"wallets"`
-	Totals GetWeb3BalanceResponseDataTotals `json:"totals"`
-}
-
-// NewGetWeb3BalanceResponseData instantiates a new GetWeb3BalanceResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWeb3BalanceResponseData(available bool, decimals float32, chainLive bool, credit GetWeb3BalanceResponseDataCredit, connected GetWeb3BalanceResponseDataConnected, wallets []GetWeb3BalanceResponseDataWallets, totals GetWeb3BalanceResponseDataTotals) *GetWeb3BalanceResponseData {
-	this := GetWeb3BalanceResponseData{}
-	this.Available = available
-	this.Decimals = decimals
-	this.ChainLive = chainLive
-	this.Credit = credit
-	this.Connected = connected
-	this.Wallets = wallets
-	this.Totals = totals
-	return &this
-}
-
-// NewGetWeb3BalanceResponseDataWithDefaults instantiates a new GetWeb3BalanceResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWeb3BalanceResponseDataWithDefaults() *GetWeb3BalanceResponseData {
-	this := GetWeb3BalanceResponseData{}
-	return &this
-}
-
-// GetAvailable returns the Available field value
-func (o *GetWeb3BalanceResponseData) GetAvailable() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Available
-}
-
-// GetAvailableOk returns a tuple with the Available field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseData) GetAvailableOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Available, true
-}
-
-// SetAvailable sets field value
-func (o *GetWeb3BalanceResponseData) SetAvailable(v bool) {
-	o.Available = v
-}
-
-// GetReason returns the Reason field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWeb3BalanceResponseData) GetReason() string {
-	if o == nil || o.Reason.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Reason.Get()
-}
-
-// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWeb3BalanceResponseData) GetReasonOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Reason.Get(), o.Reason.IsSet()
-}
-
-// HasReason returns a boolean if a field has been set.
-func (o *GetWeb3BalanceResponseData) HasReason() bool {
-	if o != nil && o.Reason.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetReason gets a reference to the given NullableString and assigns it to the Reason field.
-func (o *GetWeb3BalanceResponseData) SetReason(v string) {
-	o.Reason.Set(&v)
-}
-// SetReasonNil sets the value for Reason to be an explicit nil
-func (o *GetWeb3BalanceResponseData) SetReasonNil() {
-	o.Reason.Set(nil)
-}
-
-// UnsetReason ensures that no value is present for Reason, not even an explicit nil
-func (o *GetWeb3BalanceResponseData) UnsetReason() {
-	o.Reason.Unset()
-}
-
-// GetDecimals returns the Decimals field value
-func (o *GetWeb3BalanceResponseData) GetDecimals() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Decimals
-}
-
-// GetDecimalsOk returns a tuple with the Decimals field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseData) GetDecimalsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Decimals, true
-}
-
-// SetDecimals sets field value
-func (o *GetWeb3BalanceResponseData) SetDecimals(v float32) {
-	o.Decimals = v
-}
-
-// GetChainLive returns the ChainLive field value
-func (o *GetWeb3BalanceResponseData) GetChainLive() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.ChainLive
-}
-
-// GetChainLiveOk returns a tuple with the ChainLive field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseData) GetChainLiveOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ChainLive, true
-}
-
-// SetChainLive sets field value
-func (o *GetWeb3BalanceResponseData) SetChainLive(v bool) {
-	o.ChainLive = v
-}
-
-// GetCredit returns the Credit field value
-func (o *GetWeb3BalanceResponseData) GetCredit() GetWeb3BalanceResponseDataCredit {
-	if o == nil {
-		var ret GetWeb3BalanceResponseDataCredit
-		return ret
-	}
-
-	return o.Credit
-}
-
-// GetCreditOk returns a tuple with the Credit field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseData) GetCreditOk() (*GetWeb3BalanceResponseDataCredit, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Credit, true
-}
-
-// SetCredit sets field value
-func (o *GetWeb3BalanceResponseData) SetCredit(v GetWeb3BalanceResponseDataCredit) {
-	o.Credit = v
-}
-
-// GetConnected returns the Connected field value
-func (o *GetWeb3BalanceResponseData) GetConnected() GetWeb3BalanceResponseDataConnected {
-	if o == nil {
-		var ret GetWeb3BalanceResponseDataConnected
-		return ret
-	}
-
-	return o.Connected
-}
-
-// GetConnectedOk returns a tuple with the Connected field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseData) GetConnectedOk() (*GetWeb3BalanceResponseDataConnected, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Connected, true
-}
-
-// SetConnected sets field value
-func (o *GetWeb3BalanceResponseData) SetConnected(v GetWeb3BalanceResponseDataConnected) {
-	o.Connected = v
-}
-
-// GetWallets returns the Wallets field value
-func (o *GetWeb3BalanceResponseData) GetWallets() []GetWeb3BalanceResponseDataWallets {
-	if o == nil {
-		var ret []GetWeb3BalanceResponseDataWallets
-		return ret
-	}
-
-	return o.Wallets
-}
-
-// GetWalletsOk returns a tuple with the Wallets field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseData) GetWalletsOk() ([]GetWeb3BalanceResponseDataWallets, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Wallets, true
-}
-
-// SetWallets sets field value
-func (o *GetWeb3BalanceResponseData) SetWallets(v []GetWeb3BalanceResponseDataWallets) {
-	o.Wallets = v
-}
-
-// GetTotals returns the Totals field value
-func (o *GetWeb3BalanceResponseData) GetTotals() GetWeb3BalanceResponseDataTotals {
-	if o == nil {
-		var ret GetWeb3BalanceResponseDataTotals
-		return ret
-	}
-
-	return o.Totals
-}
-
-// GetTotalsOk returns a tuple with the Totals field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseData) GetTotalsOk() (*GetWeb3BalanceResponseDataTotals, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Totals, true
-}
-
-// SetTotals sets field value
-func (o *GetWeb3BalanceResponseData) SetTotals(v GetWeb3BalanceResponseDataTotals) {
-	o.Totals = v
-}
-
-func (o GetWeb3BalanceResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["available"] = o.Available
-	}
-	if o.Reason.IsSet() {
-		toSerialize["reason"] = o.Reason.Get()
-	}
-	if true {
-		toSerialize["decimals"] = o.Decimals
-	}
-	if true {
-		toSerialize["chainLive"] = o.ChainLive
-	}
-	if true {
-		toSerialize["credit"] = o.Credit
-	}
-	if true {
-		toSerialize["connected"] = o.Connected
-	}
-	if true {
-		toSerialize["wallets"] = o.Wallets
-	}
-	if true {
-		toSerialize["totals"] = o.Totals
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWeb3BalanceResponseData struct {
-	value *GetWeb3BalanceResponseData
-	isSet bool
-}
-
-func (v NullableGetWeb3BalanceResponseData) Get() *GetWeb3BalanceResponseData {
-	return v.value
-}
-
-func (v *NullableGetWeb3BalanceResponseData) Set(val *GetWeb3BalanceResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWeb3BalanceResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWeb3BalanceResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWeb3BalanceResponseData(val *GetWeb3BalanceResponseData) *NullableGetWeb3BalanceResponseData {
-	return &NullableGetWeb3BalanceResponseData{value: val, isSet: true}
-}
-
-func (v NullableGetWeb3BalanceResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWeb3BalanceResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWeb3BalanceResponseDataConnected CONNECTED: headroom on the delegation over your own wallet. A ceiling on what we may pull, not a balance.
-type GetWeb3BalanceResponseDataConnected struct {
-	HeadroomBaseUnits string `json:"headroomBaseUnits"`
-}
-
-// NewGetWeb3BalanceResponseDataConnected instantiates a new GetWeb3BalanceResponseDataConnected object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWeb3BalanceResponseDataConnected(headroomBaseUnits string) *GetWeb3BalanceResponseDataConnected {
-	this := GetWeb3BalanceResponseDataConnected{}
-	this.HeadroomBaseUnits = headroomBaseUnits
-	return &this
-}
-
-// NewGetWeb3BalanceResponseDataConnectedWithDefaults instantiates a new GetWeb3BalanceResponseDataConnected object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWeb3BalanceResponseDataConnectedWithDefaults() *GetWeb3BalanceResponseDataConnected {
-	this := GetWeb3BalanceResponseDataConnected{}
-	return &this
-}
-
-// GetHeadroomBaseUnits returns the HeadroomBaseUnits field value
-func (o *GetWeb3BalanceResponseDataConnected) GetHeadroomBaseUnits() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.HeadroomBaseUnits
-}
-
-// GetHeadroomBaseUnitsOk returns a tuple with the HeadroomBaseUnits field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataConnected) GetHeadroomBaseUnitsOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.HeadroomBaseUnits, true
-}
-
-// SetHeadroomBaseUnits sets field value
-func (o *GetWeb3BalanceResponseDataConnected) SetHeadroomBaseUnits(v string) {
-	o.HeadroomBaseUnits = v
-}
-
-func (o GetWeb3BalanceResponseDataConnected) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["headroomBaseUnits"] = o.HeadroomBaseUnits
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWeb3BalanceResponseDataConnected struct {
-	value *GetWeb3BalanceResponseDataConnected
-	isSet bool
-}
-
-func (v NullableGetWeb3BalanceResponseDataConnected) Get() *GetWeb3BalanceResponseDataConnected {
-	return v.value
-}
-
-func (v *NullableGetWeb3BalanceResponseDataConnected) Set(val *GetWeb3BalanceResponseDataConnected) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWeb3BalanceResponseDataConnected) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWeb3BalanceResponseDataConnected) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWeb3BalanceResponseDataConnected(val *GetWeb3BalanceResponseDataConnected) *NullableGetWeb3BalanceResponseDataConnected {
-	return &NullableGetWeb3BalanceResponseDataConnected{value: val, isSet: true}
-}
-
-func (v NullableGetWeb3BalanceResponseDataConnected) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWeb3BalanceResponseDataConnected) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWeb3BalanceResponseDataCredit Platform-held CBX: EARNED (withdrawable once matured, minus anything staked) and GRANTED (spend-only).
-type GetWeb3BalanceResponseDataCredit struct {
-	EarnedBaseUnits string `json:"earnedBaseUnits"`
-	StakedBaseUnits string `json:"stakedBaseUnits"`
-	WithdrawableBaseUnits string `json:"withdrawableBaseUnits"`
-	GrantedBaseUnits string `json:"grantedBaseUnits"`
-	// Crossly Funding CBX: spendable only on the approved uses of your funding line, never withdrawn.
-	FundingRestrictedBaseUnits string `json:"fundingRestrictedBaseUnits"`
-}
-
-// NewGetWeb3BalanceResponseDataCredit instantiates a new GetWeb3BalanceResponseDataCredit object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWeb3BalanceResponseDataCredit(earnedBaseUnits string, stakedBaseUnits string, withdrawableBaseUnits string, grantedBaseUnits string, fundingRestrictedBaseUnits string) *GetWeb3BalanceResponseDataCredit {
-	this := GetWeb3BalanceResponseDataCredit{}
-	this.EarnedBaseUnits = earnedBaseUnits
-	this.StakedBaseUnits = stakedBaseUnits
-	this.WithdrawableBaseUnits = withdrawableBaseUnits
-	this.GrantedBaseUnits = grantedBaseUnits
-	this.FundingRestrictedBaseUnits = fundingRestrictedBaseUnits
-	return &this
-}
-
-// NewGetWeb3BalanceResponseDataCreditWithDefaults instantiates a new GetWeb3BalanceResponseDataCredit object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWeb3BalanceResponseDataCreditWithDefaults() *GetWeb3BalanceResponseDataCredit {
-	this := GetWeb3BalanceResponseDataCredit{}
-	return &this
-}
-
-// GetEarnedBaseUnits returns the EarnedBaseUnits field value
-func (o *GetWeb3BalanceResponseDataCredit) GetEarnedBaseUnits() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.EarnedBaseUnits
-}
-
-// GetEarnedBaseUnitsOk returns a tuple with the EarnedBaseUnits field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataCredit) GetEarnedBaseUnitsOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.EarnedBaseUnits, true
-}
-
-// SetEarnedBaseUnits sets field value
-func (o *GetWeb3BalanceResponseDataCredit) SetEarnedBaseUnits(v string) {
-	o.EarnedBaseUnits = v
-}
-
-// GetStakedBaseUnits returns the StakedBaseUnits field value
-func (o *GetWeb3BalanceResponseDataCredit) GetStakedBaseUnits() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.StakedBaseUnits
-}
-
-// GetStakedBaseUnitsOk returns a tuple with the StakedBaseUnits field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataCredit) GetStakedBaseUnitsOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.StakedBaseUnits, true
-}
-
-// SetStakedBaseUnits sets field value
-func (o *GetWeb3BalanceResponseDataCredit) SetStakedBaseUnits(v string) {
-	o.StakedBaseUnits = v
-}
-
-// GetWithdrawableBaseUnits returns the WithdrawableBaseUnits field value
-func (o *GetWeb3BalanceResponseDataCredit) GetWithdrawableBaseUnits() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.WithdrawableBaseUnits
-}
-
-// GetWithdrawableBaseUnitsOk returns a tuple with the WithdrawableBaseUnits field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataCredit) GetWithdrawableBaseUnitsOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.WithdrawableBaseUnits, true
-}
-
-// SetWithdrawableBaseUnits sets field value
-func (o *GetWeb3BalanceResponseDataCredit) SetWithdrawableBaseUnits(v string) {
-	o.WithdrawableBaseUnits = v
-}
-
-// GetGrantedBaseUnits returns the GrantedBaseUnits field value
-func (o *GetWeb3BalanceResponseDataCredit) GetGrantedBaseUnits() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.GrantedBaseUnits
-}
-
-// GetGrantedBaseUnitsOk returns a tuple with the GrantedBaseUnits field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataCredit) GetGrantedBaseUnitsOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.GrantedBaseUnits, true
-}
-
-// SetGrantedBaseUnits sets field value
-func (o *GetWeb3BalanceResponseDataCredit) SetGrantedBaseUnits(v string) {
-	o.GrantedBaseUnits = v
-}
-
-// GetFundingRestrictedBaseUnits returns the FundingRestrictedBaseUnits field value
-func (o *GetWeb3BalanceResponseDataCredit) GetFundingRestrictedBaseUnits() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.FundingRestrictedBaseUnits
-}
-
-// GetFundingRestrictedBaseUnitsOk returns a tuple with the FundingRestrictedBaseUnits field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataCredit) GetFundingRestrictedBaseUnitsOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.FundingRestrictedBaseUnits, true
-}
-
-// SetFundingRestrictedBaseUnits sets field value
-func (o *GetWeb3BalanceResponseDataCredit) SetFundingRestrictedBaseUnits(v string) {
-	o.FundingRestrictedBaseUnits = v
-}
-
-func (o GetWeb3BalanceResponseDataCredit) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["earnedBaseUnits"] = o.EarnedBaseUnits
-	}
-	if true {
-		toSerialize["stakedBaseUnits"] = o.StakedBaseUnits
-	}
-	if true {
-		toSerialize["withdrawableBaseUnits"] = o.WithdrawableBaseUnits
-	}
-	if true {
-		toSerialize["grantedBaseUnits"] = o.GrantedBaseUnits
-	}
-	if true {
-		toSerialize["fundingRestrictedBaseUnits"] = o.FundingRestrictedBaseUnits
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWeb3BalanceResponseDataCredit struct {
-	value *GetWeb3BalanceResponseDataCredit
-	isSet bool
-}
-
-func (v NullableGetWeb3BalanceResponseDataCredit) Get() *GetWeb3BalanceResponseDataCredit {
-	return v.value
-}
-
-func (v *NullableGetWeb3BalanceResponseDataCredit) Set(val *GetWeb3BalanceResponseDataCredit) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWeb3BalanceResponseDataCredit) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWeb3BalanceResponseDataCredit) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWeb3BalanceResponseDataCredit(val *GetWeb3BalanceResponseDataCredit) *NullableGetWeb3BalanceResponseDataCredit {
-	return &NullableGetWeb3BalanceResponseDataCredit{value: val, isSet: true}
-}
-
-func (v NullableGetWeb3BalanceResponseDataCredit) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWeb3BalanceResponseDataCredit) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWeb3BalanceResponseDataTotals struct for GetWeb3BalanceResponseDataTotals
-type GetWeb3BalanceResponseDataTotals struct {
-	// EARNED + GRANTED: CBX Crossly holds for you.
-	CreditBaseUnits string `json:"creditBaseUnits"`
-	// Sum of every linked wallet's own on-chain CBX that could be read.
-	WalletsBaseUnits string `json:"walletsBaseUnits"`
-	// Credit + wallets: every CBX that is yours or yours to spend. CONNECTED headroom is never added (it is permission over wallet tokens already counted).
-	AllBaseUnits string `json:"allBaseUnits"`
-	// What a Crossly checkout could draw, in planSpend order: granted, then earned (unstaked), then connected headroom.
-	SpendableBaseUnits string `json:"spendableBaseUnits"`
-	// Wallets whose CBX could not be read, so the wallet total is a floor.
-	UnreadWallets float32 `json:"unreadWallets"`
-}
-
-// NewGetWeb3BalanceResponseDataTotals instantiates a new GetWeb3BalanceResponseDataTotals object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWeb3BalanceResponseDataTotals(creditBaseUnits string, walletsBaseUnits string, allBaseUnits string, spendableBaseUnits string, unreadWallets float32) *GetWeb3BalanceResponseDataTotals {
-	this := GetWeb3BalanceResponseDataTotals{}
-	this.CreditBaseUnits = creditBaseUnits
-	this.WalletsBaseUnits = walletsBaseUnits
-	this.AllBaseUnits = allBaseUnits
-	this.SpendableBaseUnits = spendableBaseUnits
-	this.UnreadWallets = unreadWallets
-	return &this
-}
-
-// NewGetWeb3BalanceResponseDataTotalsWithDefaults instantiates a new GetWeb3BalanceResponseDataTotals object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWeb3BalanceResponseDataTotalsWithDefaults() *GetWeb3BalanceResponseDataTotals {
-	this := GetWeb3BalanceResponseDataTotals{}
-	return &this
-}
-
-// GetCreditBaseUnits returns the CreditBaseUnits field value
-func (o *GetWeb3BalanceResponseDataTotals) GetCreditBaseUnits() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreditBaseUnits
-}
-
-// GetCreditBaseUnitsOk returns a tuple with the CreditBaseUnits field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataTotals) GetCreditBaseUnitsOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreditBaseUnits, true
-}
-
-// SetCreditBaseUnits sets field value
-func (o *GetWeb3BalanceResponseDataTotals) SetCreditBaseUnits(v string) {
-	o.CreditBaseUnits = v
-}
-
-// GetWalletsBaseUnits returns the WalletsBaseUnits field value
-func (o *GetWeb3BalanceResponseDataTotals) GetWalletsBaseUnits() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.WalletsBaseUnits
-}
-
-// GetWalletsBaseUnitsOk returns a tuple with the WalletsBaseUnits field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataTotals) GetWalletsBaseUnitsOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.WalletsBaseUnits, true
-}
-
-// SetWalletsBaseUnits sets field value
-func (o *GetWeb3BalanceResponseDataTotals) SetWalletsBaseUnits(v string) {
-	o.WalletsBaseUnits = v
-}
-
-// GetAllBaseUnits returns the AllBaseUnits field value
-func (o *GetWeb3BalanceResponseDataTotals) GetAllBaseUnits() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.AllBaseUnits
-}
-
-// GetAllBaseUnitsOk returns a tuple with the AllBaseUnits field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataTotals) GetAllBaseUnitsOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.AllBaseUnits, true
-}
-
-// SetAllBaseUnits sets field value
-func (o *GetWeb3BalanceResponseDataTotals) SetAllBaseUnits(v string) {
-	o.AllBaseUnits = v
-}
-
-// GetSpendableBaseUnits returns the SpendableBaseUnits field value
-func (o *GetWeb3BalanceResponseDataTotals) GetSpendableBaseUnits() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.SpendableBaseUnits
-}
-
-// GetSpendableBaseUnitsOk returns a tuple with the SpendableBaseUnits field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataTotals) GetSpendableBaseUnitsOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SpendableBaseUnits, true
-}
-
-// SetSpendableBaseUnits sets field value
-func (o *GetWeb3BalanceResponseDataTotals) SetSpendableBaseUnits(v string) {
-	o.SpendableBaseUnits = v
-}
-
-// GetUnreadWallets returns the UnreadWallets field value
-func (o *GetWeb3BalanceResponseDataTotals) GetUnreadWallets() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.UnreadWallets
-}
-
-// GetUnreadWalletsOk returns a tuple with the UnreadWallets field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataTotals) GetUnreadWalletsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UnreadWallets, true
-}
-
-// SetUnreadWallets sets field value
-func (o *GetWeb3BalanceResponseDataTotals) SetUnreadWallets(v float32) {
-	o.UnreadWallets = v
-}
-
-func (o GetWeb3BalanceResponseDataTotals) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["creditBaseUnits"] = o.CreditBaseUnits
-	}
-	if true {
-		toSerialize["walletsBaseUnits"] = o.WalletsBaseUnits
-	}
-	if true {
-		toSerialize["allBaseUnits"] = o.AllBaseUnits
-	}
-	if true {
-		toSerialize["spendableBaseUnits"] = o.SpendableBaseUnits
-	}
-	if true {
-		toSerialize["unreadWallets"] = o.UnreadWallets
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWeb3BalanceResponseDataTotals struct {
-	value *GetWeb3BalanceResponseDataTotals
-	isSet bool
-}
-
-func (v NullableGetWeb3BalanceResponseDataTotals) Get() *GetWeb3BalanceResponseDataTotals {
-	return v.value
-}
-
-func (v *NullableGetWeb3BalanceResponseDataTotals) Set(val *GetWeb3BalanceResponseDataTotals) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWeb3BalanceResponseDataTotals) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWeb3BalanceResponseDataTotals) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWeb3BalanceResponseDataTotals(val *GetWeb3BalanceResponseDataTotals) *NullableGetWeb3BalanceResponseDataTotals {
-	return &NullableGetWeb3BalanceResponseDataTotals{value: val, isSet: true}
-}
-
-func (v NullableGetWeb3BalanceResponseDataTotals) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWeb3BalanceResponseDataTotals) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWeb3BalanceResponseDataWallets struct for GetWeb3BalanceResponseDataWallets
-type GetWeb3BalanceResponseDataWallets struct {
-	WalletId string `json:"walletId"`
-	Family string `json:"family"`
-	Address string `json:"address"`
-	Label NullableString `json:"label,omitempty"`
-	IsCrosslyWallet bool `json:"isCrosslyWallet"`
-	HeldBaseUnits NullableString `json:"heldBaseUnits,omitempty"`
-	Status string `json:"status"`
-	WithdrawalAddress bool `json:"withdrawalAddress"`
-	DelegationHeadroomBaseUnits NullableString `json:"delegationHeadroomBaseUnits,omitempty"`
-	Native []map[string]interface{} `json:"native"`
-}
-
-// NewGetWeb3BalanceResponseDataWallets instantiates a new GetWeb3BalanceResponseDataWallets object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWeb3BalanceResponseDataWallets(walletId string, family string, address string, isCrosslyWallet bool, status string, withdrawalAddress bool, native []map[string]interface{}) *GetWeb3BalanceResponseDataWallets {
-	this := GetWeb3BalanceResponseDataWallets{}
-	this.WalletId = walletId
-	this.Family = family
-	this.Address = address
-	this.IsCrosslyWallet = isCrosslyWallet
-	this.Status = status
-	this.WithdrawalAddress = withdrawalAddress
-	this.Native = native
-	return &this
-}
-
-// NewGetWeb3BalanceResponseDataWalletsWithDefaults instantiates a new GetWeb3BalanceResponseDataWallets object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWeb3BalanceResponseDataWalletsWithDefaults() *GetWeb3BalanceResponseDataWallets {
-	this := GetWeb3BalanceResponseDataWallets{}
-	return &this
-}
-
-// GetWalletId returns the WalletId field value
-func (o *GetWeb3BalanceResponseDataWallets) GetWalletId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.WalletId
-}
-
-// GetWalletIdOk returns a tuple with the WalletId field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataWallets) GetWalletIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.WalletId, true
-}
-
-// SetWalletId sets field value
-func (o *GetWeb3BalanceResponseDataWallets) SetWalletId(v string) {
-	o.WalletId = v
-}
-
-// GetFamily returns the Family field value
-func (o *GetWeb3BalanceResponseDataWallets) GetFamily() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Family
-}
-
-// GetFamilyOk returns a tuple with the Family field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataWallets) GetFamilyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Family, true
-}
-
-// SetFamily sets field value
-func (o *GetWeb3BalanceResponseDataWallets) SetFamily(v string) {
-	o.Family = v
-}
-
-// GetAddress returns the Address field value
-func (o *GetWeb3BalanceResponseDataWallets) GetAddress() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Address
-}
-
-// GetAddressOk returns a tuple with the Address field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataWallets) GetAddressOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Address, true
-}
-
-// SetAddress sets field value
-func (o *GetWeb3BalanceResponseDataWallets) SetAddress(v string) {
-	o.Address = v
-}
-
-// GetLabel returns the Label field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWeb3BalanceResponseDataWallets) GetLabel() string {
-	if o == nil || o.Label.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Label.Get()
-}
-
-// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWeb3BalanceResponseDataWallets) GetLabelOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Label.Get(), o.Label.IsSet()
-}
-
-// HasLabel returns a boolean if a field has been set.
-func (o *GetWeb3BalanceResponseDataWallets) HasLabel() bool {
-	if o != nil && o.Label.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLabel gets a reference to the given NullableString and assigns it to the Label field.
-func (o *GetWeb3BalanceResponseDataWallets) SetLabel(v string) {
-	o.Label.Set(&v)
-}
-// SetLabelNil sets the value for Label to be an explicit nil
-func (o *GetWeb3BalanceResponseDataWallets) SetLabelNil() {
-	o.Label.Set(nil)
-}
-
-// UnsetLabel ensures that no value is present for Label, not even an explicit nil
-func (o *GetWeb3BalanceResponseDataWallets) UnsetLabel() {
-	o.Label.Unset()
-}
-
-// GetIsCrosslyWallet returns the IsCrosslyWallet field value
-func (o *GetWeb3BalanceResponseDataWallets) GetIsCrosslyWallet() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.IsCrosslyWallet
-}
-
-// GetIsCrosslyWalletOk returns a tuple with the IsCrosslyWallet field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataWallets) GetIsCrosslyWalletOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.IsCrosslyWallet, true
-}
-
-// SetIsCrosslyWallet sets field value
-func (o *GetWeb3BalanceResponseDataWallets) SetIsCrosslyWallet(v bool) {
-	o.IsCrosslyWallet = v
-}
-
-// GetHeldBaseUnits returns the HeldBaseUnits field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWeb3BalanceResponseDataWallets) GetHeldBaseUnits() string {
-	if o == nil || o.HeldBaseUnits.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.HeldBaseUnits.Get()
-}
-
-// GetHeldBaseUnitsOk returns a tuple with the HeldBaseUnits field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWeb3BalanceResponseDataWallets) GetHeldBaseUnitsOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.HeldBaseUnits.Get(), o.HeldBaseUnits.IsSet()
-}
-
-// HasHeldBaseUnits returns a boolean if a field has been set.
-func (o *GetWeb3BalanceResponseDataWallets) HasHeldBaseUnits() bool {
-	if o != nil && o.HeldBaseUnits.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetHeldBaseUnits gets a reference to the given NullableString and assigns it to the HeldBaseUnits field.
-func (o *GetWeb3BalanceResponseDataWallets) SetHeldBaseUnits(v string) {
-	o.HeldBaseUnits.Set(&v)
-}
-// SetHeldBaseUnitsNil sets the value for HeldBaseUnits to be an explicit nil
-func (o *GetWeb3BalanceResponseDataWallets) SetHeldBaseUnitsNil() {
-	o.HeldBaseUnits.Set(nil)
-}
-
-// UnsetHeldBaseUnits ensures that no value is present for HeldBaseUnits, not even an explicit nil
-func (o *GetWeb3BalanceResponseDataWallets) UnsetHeldBaseUnits() {
-	o.HeldBaseUnits.Unset()
-}
-
-// GetStatus returns the Status field value
-func (o *GetWeb3BalanceResponseDataWallets) GetStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Status
-}
-
-// GetStatusOk returns a tuple with the Status field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataWallets) GetStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Status, true
-}
-
-// SetStatus sets field value
-func (o *GetWeb3BalanceResponseDataWallets) SetStatus(v string) {
-	o.Status = v
-}
-
-// GetWithdrawalAddress returns the WithdrawalAddress field value
-func (o *GetWeb3BalanceResponseDataWallets) GetWithdrawalAddress() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.WithdrawalAddress
-}
-
-// GetWithdrawalAddressOk returns a tuple with the WithdrawalAddress field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataWallets) GetWithdrawalAddressOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.WithdrawalAddress, true
-}
-
-// SetWithdrawalAddress sets field value
-func (o *GetWeb3BalanceResponseDataWallets) SetWithdrawalAddress(v bool) {
-	o.WithdrawalAddress = v
-}
-
-// GetDelegationHeadroomBaseUnits returns the DelegationHeadroomBaseUnits field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWeb3BalanceResponseDataWallets) GetDelegationHeadroomBaseUnits() string {
-	if o == nil || o.DelegationHeadroomBaseUnits.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.DelegationHeadroomBaseUnits.Get()
-}
-
-// GetDelegationHeadroomBaseUnitsOk returns a tuple with the DelegationHeadroomBaseUnits field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWeb3BalanceResponseDataWallets) GetDelegationHeadroomBaseUnitsOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DelegationHeadroomBaseUnits.Get(), o.DelegationHeadroomBaseUnits.IsSet()
-}
-
-// HasDelegationHeadroomBaseUnits returns a boolean if a field has been set.
-func (o *GetWeb3BalanceResponseDataWallets) HasDelegationHeadroomBaseUnits() bool {
-	if o != nil && o.DelegationHeadroomBaseUnits.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDelegationHeadroomBaseUnits gets a reference to the given NullableString and assigns it to the DelegationHeadroomBaseUnits field.
-func (o *GetWeb3BalanceResponseDataWallets) SetDelegationHeadroomBaseUnits(v string) {
-	o.DelegationHeadroomBaseUnits.Set(&v)
-}
-// SetDelegationHeadroomBaseUnitsNil sets the value for DelegationHeadroomBaseUnits to be an explicit nil
-func (o *GetWeb3BalanceResponseDataWallets) SetDelegationHeadroomBaseUnitsNil() {
-	o.DelegationHeadroomBaseUnits.Set(nil)
-}
-
-// UnsetDelegationHeadroomBaseUnits ensures that no value is present for DelegationHeadroomBaseUnits, not even an explicit nil
-func (o *GetWeb3BalanceResponseDataWallets) UnsetDelegationHeadroomBaseUnits() {
-	o.DelegationHeadroomBaseUnits.Unset()
-}
-
-// GetNative returns the Native field value
-func (o *GetWeb3BalanceResponseDataWallets) GetNative() []map[string]interface{} {
-	if o == nil {
-		var ret []map[string]interface{}
-		return ret
-	}
-
-	return o.Native
-}
-
-// GetNativeOk returns a tuple with the Native field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BalanceResponseDataWallets) GetNativeOk() ([]map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Native, true
-}
-
-// SetNative sets field value
-func (o *GetWeb3BalanceResponseDataWallets) SetNative(v []map[string]interface{}) {
-	o.Native = v
-}
-
-func (o GetWeb3BalanceResponseDataWallets) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["walletId"] = o.WalletId
-	}
-	if true {
-		toSerialize["family"] = o.Family
-	}
-	if true {
-		toSerialize["address"] = o.Address
-	}
-	if o.Label.IsSet() {
-		toSerialize["label"] = o.Label.Get()
-	}
-	if true {
-		toSerialize["isCrosslyWallet"] = o.IsCrosslyWallet
-	}
-	if o.HeldBaseUnits.IsSet() {
-		toSerialize["heldBaseUnits"] = o.HeldBaseUnits.Get()
-	}
-	if true {
-		toSerialize["status"] = o.Status
-	}
-	if true {
-		toSerialize["withdrawalAddress"] = o.WithdrawalAddress
-	}
-	if o.DelegationHeadroomBaseUnits.IsSet() {
-		toSerialize["delegationHeadroomBaseUnits"] = o.DelegationHeadroomBaseUnits.Get()
-	}
-	if true {
-		toSerialize["native"] = o.Native
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWeb3BalanceResponseDataWallets struct {
-	value *GetWeb3BalanceResponseDataWallets
-	isSet bool
-}
-
-func (v NullableGetWeb3BalanceResponseDataWallets) Get() *GetWeb3BalanceResponseDataWallets {
-	return v.value
-}
-
-func (v *NullableGetWeb3BalanceResponseDataWallets) Set(val *GetWeb3BalanceResponseDataWallets) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWeb3BalanceResponseDataWallets) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWeb3BalanceResponseDataWallets) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWeb3BalanceResponseDataWallets(val *GetWeb3BalanceResponseDataWallets) *NullableGetWeb3BalanceResponseDataWallets {
-	return &NullableGetWeb3BalanceResponseDataWallets{value: val, isSet: true}
-}
-
-func (v NullableGetWeb3BalanceResponseDataWallets) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWeb3BalanceResponseDataWallets) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWeb3BrowseResponse struct for GetWeb3BrowseResponse
-type GetWeb3BrowseResponse struct {
-	Categories []GetWeb3BrowseResponseCategories `json:"categories"`
-	Chains []GetWeb3BrowseResponseChains `json:"chains"`
-	Total float32 `json:"total"`
-	Top GetWeb3BrowseResponseTop `json:"top"`
-	Letters GetWeb3BrowseResponseTop `json:"letters"`
-}
-
-// NewGetWeb3BrowseResponse instantiates a new GetWeb3BrowseResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWeb3BrowseResponse(categories []GetWeb3BrowseResponseCategories, chains []GetWeb3BrowseResponseChains, total float32, top GetWeb3BrowseResponseTop, letters GetWeb3BrowseResponseTop) *GetWeb3BrowseResponse {
-	this := GetWeb3BrowseResponse{}
-	this.Categories = categories
-	this.Chains = chains
-	this.Total = total
-	this.Top = top
-	this.Letters = letters
-	return &this
-}
-
-// NewGetWeb3BrowseResponseWithDefaults instantiates a new GetWeb3BrowseResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWeb3BrowseResponseWithDefaults() *GetWeb3BrowseResponse {
-	this := GetWeb3BrowseResponse{}
-	return &this
-}
-
-// GetCategories returns the Categories field value
-func (o *GetWeb3BrowseResponse) GetCategories() []GetWeb3BrowseResponseCategories {
-	if o == nil {
-		var ret []GetWeb3BrowseResponseCategories
-		return ret
-	}
-
-	return o.Categories
-}
-
-// GetCategoriesOk returns a tuple with the Categories field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BrowseResponse) GetCategoriesOk() ([]GetWeb3BrowseResponseCategories, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Categories, true
-}
-
-// SetCategories sets field value
-func (o *GetWeb3BrowseResponse) SetCategories(v []GetWeb3BrowseResponseCategories) {
-	o.Categories = v
-}
-
-// GetChains returns the Chains field value
-func (o *GetWeb3BrowseResponse) GetChains() []GetWeb3BrowseResponseChains {
-	if o == nil {
-		var ret []GetWeb3BrowseResponseChains
-		return ret
-	}
-
-	return o.Chains
-}
-
-// GetChainsOk returns a tuple with the Chains field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BrowseResponse) GetChainsOk() ([]GetWeb3BrowseResponseChains, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Chains, true
-}
-
-// SetChains sets field value
-func (o *GetWeb3BrowseResponse) SetChains(v []GetWeb3BrowseResponseChains) {
-	o.Chains = v
-}
-
-// GetTotal returns the Total field value
-func (o *GetWeb3BrowseResponse) GetTotal() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Total
-}
-
-// GetTotalOk returns a tuple with the Total field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BrowseResponse) GetTotalOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Total, true
-}
-
-// SetTotal sets field value
-func (o *GetWeb3BrowseResponse) SetTotal(v float32) {
-	o.Total = v
-}
-
-// GetTop returns the Top field value
-func (o *GetWeb3BrowseResponse) GetTop() GetWeb3BrowseResponseTop {
-	if o == nil {
-		var ret GetWeb3BrowseResponseTop
-		return ret
-	}
-
-	return o.Top
-}
-
-// GetTopOk returns a tuple with the Top field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BrowseResponse) GetTopOk() (*GetWeb3BrowseResponseTop, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Top, true
-}
-
-// SetTop sets field value
-func (o *GetWeb3BrowseResponse) SetTop(v GetWeb3BrowseResponseTop) {
-	o.Top = v
-}
-
-// GetLetters returns the Letters field value
-func (o *GetWeb3BrowseResponse) GetLetters() GetWeb3BrowseResponseTop {
-	if o == nil {
-		var ret GetWeb3BrowseResponseTop
-		return ret
-	}
-
-	return o.Letters
-}
-
-// GetLettersOk returns a tuple with the Letters field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BrowseResponse) GetLettersOk() (*GetWeb3BrowseResponseTop, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Letters, true
-}
-
-// SetLetters sets field value
-func (o *GetWeb3BrowseResponse) SetLetters(v GetWeb3BrowseResponseTop) {
-	o.Letters = v
-}
-
-func (o GetWeb3BrowseResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["categories"] = o.Categories
-	}
-	if true {
-		toSerialize["chains"] = o.Chains
-	}
-	if true {
-		toSerialize["total"] = o.Total
-	}
-	if true {
-		toSerialize["top"] = o.Top
-	}
-	if true {
-		toSerialize["letters"] = o.Letters
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWeb3BrowseResponse struct {
-	value *GetWeb3BrowseResponse
-	isSet bool
-}
-
-func (v NullableGetWeb3BrowseResponse) Get() *GetWeb3BrowseResponse {
-	return v.value
-}
-
-func (v *NullableGetWeb3BrowseResponse) Set(val *GetWeb3BrowseResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWeb3BrowseResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWeb3BrowseResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWeb3BrowseResponse(val *GetWeb3BrowseResponse) *NullableGetWeb3BrowseResponse {
-	return &NullableGetWeb3BrowseResponse{value: val, isSet: true}
-}
-
-func (v NullableGetWeb3BrowseResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWeb3BrowseResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWeb3BrowseResponseCategories struct for GetWeb3BrowseResponseCategories
-type GetWeb3BrowseResponseCategories struct {
-	Key string `json:"key"`
-	Label string `json:"label"`
-	Count float32 `json:"count"`
-}
-
-// NewGetWeb3BrowseResponseCategories instantiates a new GetWeb3BrowseResponseCategories object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWeb3BrowseResponseCategories(key string, label string, count float32) *GetWeb3BrowseResponseCategories {
-	this := GetWeb3BrowseResponseCategories{}
-	this.Key = key
-	this.Label = label
-	this.Count = count
-	return &this
-}
-
-// NewGetWeb3BrowseResponseCategoriesWithDefaults instantiates a new GetWeb3BrowseResponseCategories object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWeb3BrowseResponseCategoriesWithDefaults() *GetWeb3BrowseResponseCategories {
-	this := GetWeb3BrowseResponseCategories{}
-	return &this
-}
-
-// GetKey returns the Key field value
-func (o *GetWeb3BrowseResponseCategories) GetKey() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Key
-}
-
-// GetKeyOk returns a tuple with the Key field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BrowseResponseCategories) GetKeyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Key, true
-}
-
-// SetKey sets field value
-func (o *GetWeb3BrowseResponseCategories) SetKey(v string) {
-	o.Key = v
-}
-
-// GetLabel returns the Label field value
-func (o *GetWeb3BrowseResponseCategories) GetLabel() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Label
-}
-
-// GetLabelOk returns a tuple with the Label field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BrowseResponseCategories) GetLabelOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Label, true
-}
-
-// SetLabel sets field value
-func (o *GetWeb3BrowseResponseCategories) SetLabel(v string) {
-	o.Label = v
-}
-
-// GetCount returns the Count field value
-func (o *GetWeb3BrowseResponseCategories) GetCount() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Count
-}
-
-// GetCountOk returns a tuple with the Count field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BrowseResponseCategories) GetCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Count, true
-}
-
-// SetCount sets field value
-func (o *GetWeb3BrowseResponseCategories) SetCount(v float32) {
-	o.Count = v
-}
-
-func (o GetWeb3BrowseResponseCategories) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["key"] = o.Key
-	}
-	if true {
-		toSerialize["label"] = o.Label
-	}
-	if true {
-		toSerialize["count"] = o.Count
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWeb3BrowseResponseCategories struct {
-	value *GetWeb3BrowseResponseCategories
-	isSet bool
-}
-
-func (v NullableGetWeb3BrowseResponseCategories) Get() *GetWeb3BrowseResponseCategories {
-	return v.value
-}
-
-func (v *NullableGetWeb3BrowseResponseCategories) Set(val *GetWeb3BrowseResponseCategories) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWeb3BrowseResponseCategories) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWeb3BrowseResponseCategories) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWeb3BrowseResponseCategories(val *GetWeb3BrowseResponseCategories) *NullableGetWeb3BrowseResponseCategories {
-	return &NullableGetWeb3BrowseResponseCategories{value: val, isSet: true}
-}
-
-func (v NullableGetWeb3BrowseResponseCategories) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWeb3BrowseResponseCategories) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWeb3BrowseResponseChains struct for GetWeb3BrowseResponseChains
-type GetWeb3BrowseResponseChains struct {
-	Key string `json:"key"`
-	Label string `json:"label"`
-	Count float32 `json:"count"`
-}
-
-// NewGetWeb3BrowseResponseChains instantiates a new GetWeb3BrowseResponseChains object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWeb3BrowseResponseChains(key string, label string, count float32) *GetWeb3BrowseResponseChains {
-	this := GetWeb3BrowseResponseChains{}
-	this.Key = key
-	this.Label = label
-	this.Count = count
-	return &this
-}
-
-// NewGetWeb3BrowseResponseChainsWithDefaults instantiates a new GetWeb3BrowseResponseChains object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWeb3BrowseResponseChainsWithDefaults() *GetWeb3BrowseResponseChains {
-	this := GetWeb3BrowseResponseChains{}
-	return &this
-}
-
-// GetKey returns the Key field value
-func (o *GetWeb3BrowseResponseChains) GetKey() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Key
-}
-
-// GetKeyOk returns a tuple with the Key field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BrowseResponseChains) GetKeyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Key, true
-}
-
-// SetKey sets field value
-func (o *GetWeb3BrowseResponseChains) SetKey(v string) {
-	o.Key = v
-}
-
-// GetLabel returns the Label field value
-func (o *GetWeb3BrowseResponseChains) GetLabel() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Label
-}
-
-// GetLabelOk returns a tuple with the Label field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BrowseResponseChains) GetLabelOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Label, true
-}
-
-// SetLabel sets field value
-func (o *GetWeb3BrowseResponseChains) SetLabel(v string) {
-	o.Label = v
-}
-
-// GetCount returns the Count field value
-func (o *GetWeb3BrowseResponseChains) GetCount() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Count
-}
-
-// GetCountOk returns a tuple with the Count field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BrowseResponseChains) GetCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Count, true
-}
-
-// SetCount sets field value
-func (o *GetWeb3BrowseResponseChains) SetCount(v float32) {
-	o.Count = v
-}
-
-func (o GetWeb3BrowseResponseChains) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["key"] = o.Key
-	}
-	if true {
-		toSerialize["label"] = o.Label
-	}
-	if true {
-		toSerialize["count"] = o.Count
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWeb3BrowseResponseChains struct {
-	value *GetWeb3BrowseResponseChains
-	isSet bool
-}
-
-func (v NullableGetWeb3BrowseResponseChains) Get() *GetWeb3BrowseResponseChains {
-	return v.value
-}
-
-func (v *NullableGetWeb3BrowseResponseChains) Set(val *GetWeb3BrowseResponseChains) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWeb3BrowseResponseChains) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWeb3BrowseResponseChains) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWeb3BrowseResponseChains(val *GetWeb3BrowseResponseChains) *NullableGetWeb3BrowseResponseChains {
-	return &NullableGetWeb3BrowseResponseChains{value: val, isSet: true}
-}
-
-func (v NullableGetWeb3BrowseResponseChains) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWeb3BrowseResponseChains) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWeb3BrowseResponseTop The browse bar's hover panels: the top collections of each category and chain.
-type GetWeb3BrowseResponseTop struct {
-	Categories map[string]interface{} `json:"categories"`
-	Chains map[string]interface{} `json:"chains"`
-}
-
-// NewGetWeb3BrowseResponseTop instantiates a new GetWeb3BrowseResponseTop object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWeb3BrowseResponseTop(categories map[string]interface{}, chains map[string]interface{}) *GetWeb3BrowseResponseTop {
-	this := GetWeb3BrowseResponseTop{}
-	this.Categories = categories
-	this.Chains = chains
-	return &this
-}
-
-// NewGetWeb3BrowseResponseTopWithDefaults instantiates a new GetWeb3BrowseResponseTop object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWeb3BrowseResponseTopWithDefaults() *GetWeb3BrowseResponseTop {
-	this := GetWeb3BrowseResponseTop{}
-	return &this
-}
-
-// GetCategories returns the Categories field value
-func (o *GetWeb3BrowseResponseTop) GetCategories() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
-		return ret
-	}
-
-	return o.Categories
-}
-
-// GetCategoriesOk returns a tuple with the Categories field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BrowseResponseTop) GetCategoriesOk() (map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Categories, true
-}
-
-// SetCategories sets field value
-func (o *GetWeb3BrowseResponseTop) SetCategories(v map[string]interface{}) {
-	o.Categories = v
-}
-
-// GetChains returns the Chains field value
-func (o *GetWeb3BrowseResponseTop) GetChains() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
-		return ret
-	}
-
-	return o.Chains
-}
-
-// GetChainsOk returns a tuple with the Chains field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3BrowseResponseTop) GetChainsOk() (map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Chains, true
-}
-
-// SetChains sets field value
-func (o *GetWeb3BrowseResponseTop) SetChains(v map[string]interface{}) {
-	o.Chains = v
-}
-
-func (o GetWeb3BrowseResponseTop) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["categories"] = o.Categories
-	}
-	if true {
-		toSerialize["chains"] = o.Chains
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWeb3BrowseResponseTop struct {
-	value *GetWeb3BrowseResponseTop
-	isSet bool
-}
-
-func (v NullableGetWeb3BrowseResponseTop) Get() *GetWeb3BrowseResponseTop {
-	return v.value
-}
-
-func (v *NullableGetWeb3BrowseResponseTop) Set(val *GetWeb3BrowseResponseTop) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWeb3BrowseResponseTop) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWeb3BrowseResponseTop) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWeb3BrowseResponseTop(val *GetWeb3BrowseResponseTop) *NullableGetWeb3BrowseResponseTop {
-	return &NullableGetWeb3BrowseResponseTop{value: val, isSet: true}
-}
-
-func (v NullableGetWeb3BrowseResponseTop) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWeb3BrowseResponseTop) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWeb3CollectionDepthResponse struct for GetWeb3CollectionDepthResponse
-type GetWeb3CollectionDepthResponse struct {
-	Asks []GetWeb3CollectionDepthResponseAsks `json:"asks"`
-	Bids []GetWeb3CollectionDepthResponseAsks `json:"bids"`
-	TraitFloors []GetWeb3CollectionDepthResponseTraitFloors `json:"traitFloors"`
-}
-
-// NewGetWeb3CollectionDepthResponse instantiates a new GetWeb3CollectionDepthResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWeb3CollectionDepthResponse(asks []GetWeb3CollectionDepthResponseAsks, bids []GetWeb3CollectionDepthResponseAsks, traitFloors []GetWeb3CollectionDepthResponseTraitFloors) *GetWeb3CollectionDepthResponse {
-	this := GetWeb3CollectionDepthResponse{}
-	this.Asks = asks
-	this.Bids = bids
-	this.TraitFloors = traitFloors
-	return &this
-}
-
-// NewGetWeb3CollectionDepthResponseWithDefaults instantiates a new GetWeb3CollectionDepthResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWeb3CollectionDepthResponseWithDefaults() *GetWeb3CollectionDepthResponse {
-	this := GetWeb3CollectionDepthResponse{}
-	return &this
-}
-
-// GetAsks returns the Asks field value
-func (o *GetWeb3CollectionDepthResponse) GetAsks() []GetWeb3CollectionDepthResponseAsks {
-	if o == nil {
-		var ret []GetWeb3CollectionDepthResponseAsks
-		return ret
-	}
-
-	return o.Asks
-}
-
-// GetAsksOk returns a tuple with the Asks field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionDepthResponse) GetAsksOk() ([]GetWeb3CollectionDepthResponseAsks, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Asks, true
-}
-
-// SetAsks sets field value
-func (o *GetWeb3CollectionDepthResponse) SetAsks(v []GetWeb3CollectionDepthResponseAsks) {
-	o.Asks = v
-}
-
-// GetBids returns the Bids field value
-func (o *GetWeb3CollectionDepthResponse) GetBids() []GetWeb3CollectionDepthResponseAsks {
-	if o == nil {
-		var ret []GetWeb3CollectionDepthResponseAsks
-		return ret
-	}
-
-	return o.Bids
-}
-
-// GetBidsOk returns a tuple with the Bids field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionDepthResponse) GetBidsOk() ([]GetWeb3CollectionDepthResponseAsks, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Bids, true
-}
-
-// SetBids sets field value
-func (o *GetWeb3CollectionDepthResponse) SetBids(v []GetWeb3CollectionDepthResponseAsks) {
-	o.Bids = v
-}
-
-// GetTraitFloors returns the TraitFloors field value
-func (o *GetWeb3CollectionDepthResponse) GetTraitFloors() []GetWeb3CollectionDepthResponseTraitFloors {
-	if o == nil {
-		var ret []GetWeb3CollectionDepthResponseTraitFloors
-		return ret
-	}
-
-	return o.TraitFloors
-}
-
-// GetTraitFloorsOk returns a tuple with the TraitFloors field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionDepthResponse) GetTraitFloorsOk() ([]GetWeb3CollectionDepthResponseTraitFloors, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.TraitFloors, true
-}
-
-// SetTraitFloors sets field value
-func (o *GetWeb3CollectionDepthResponse) SetTraitFloors(v []GetWeb3CollectionDepthResponseTraitFloors) {
-	o.TraitFloors = v
-}
-
-func (o GetWeb3CollectionDepthResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["asks"] = o.Asks
-	}
-	if true {
-		toSerialize["bids"] = o.Bids
-	}
-	if true {
-		toSerialize["traitFloors"] = o.TraitFloors
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWeb3CollectionDepthResponse struct {
-	value *GetWeb3CollectionDepthResponse
-	isSet bool
-}
-
-func (v NullableGetWeb3CollectionDepthResponse) Get() *GetWeb3CollectionDepthResponse {
-	return v.value
-}
-
-func (v *NullableGetWeb3CollectionDepthResponse) Set(val *GetWeb3CollectionDepthResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWeb3CollectionDepthResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWeb3CollectionDepthResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWeb3CollectionDepthResponse(val *GetWeb3CollectionDepthResponse) *NullableGetWeb3CollectionDepthResponse {
-	return &NullableGetWeb3CollectionDepthResponse{value: val, isSet: true}
-}
-
-func (v NullableGetWeb3CollectionDepthResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWeb3CollectionDepthResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWeb3CollectionDepthResponseAsks struct for GetWeb3CollectionDepthResponseAsks
-type GetWeb3CollectionDepthResponseAsks struct {
-	PriceWei string `json:"priceWei"`
-	Count float32 `json:"count"`
-	// Running total from the best price outwards.
-	Cumulative float32 `json:"cumulative"`
-}
-
-// NewGetWeb3CollectionDepthResponseAsks instantiates a new GetWeb3CollectionDepthResponseAsks object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWeb3CollectionDepthResponseAsks(priceWei string, count float32, cumulative float32) *GetWeb3CollectionDepthResponseAsks {
-	this := GetWeb3CollectionDepthResponseAsks{}
-	this.PriceWei = priceWei
-	this.Count = count
-	this.Cumulative = cumulative
-	return &this
-}
-
-// NewGetWeb3CollectionDepthResponseAsksWithDefaults instantiates a new GetWeb3CollectionDepthResponseAsks object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWeb3CollectionDepthResponseAsksWithDefaults() *GetWeb3CollectionDepthResponseAsks {
-	this := GetWeb3CollectionDepthResponseAsks{}
-	return &this
-}
-
-// GetPriceWei returns the PriceWei field value
-func (o *GetWeb3CollectionDepthResponseAsks) GetPriceWei() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.PriceWei
-}
-
-// GetPriceWeiOk returns a tuple with the PriceWei field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionDepthResponseAsks) GetPriceWeiOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PriceWei, true
-}
-
-// SetPriceWei sets field value
-func (o *GetWeb3CollectionDepthResponseAsks) SetPriceWei(v string) {
-	o.PriceWei = v
-}
-
-// GetCount returns the Count field value
-func (o *GetWeb3CollectionDepthResponseAsks) GetCount() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Count
-}
-
-// GetCountOk returns a tuple with the Count field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionDepthResponseAsks) GetCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Count, true
-}
-
-// SetCount sets field value
-func (o *GetWeb3CollectionDepthResponseAsks) SetCount(v float32) {
-	o.Count = v
-}
-
-// GetCumulative returns the Cumulative field value
-func (o *GetWeb3CollectionDepthResponseAsks) GetCumulative() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Cumulative
-}
-
-// GetCumulativeOk returns a tuple with the Cumulative field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionDepthResponseAsks) GetCumulativeOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Cumulative, true
-}
-
-// SetCumulative sets field value
-func (o *GetWeb3CollectionDepthResponseAsks) SetCumulative(v float32) {
-	o.Cumulative = v
-}
-
-func (o GetWeb3CollectionDepthResponseAsks) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["priceWei"] = o.PriceWei
-	}
-	if true {
-		toSerialize["count"] = o.Count
-	}
-	if true {
-		toSerialize["cumulative"] = o.Cumulative
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWeb3CollectionDepthResponseAsks struct {
-	value *GetWeb3CollectionDepthResponseAsks
-	isSet bool
-}
-
-func (v NullableGetWeb3CollectionDepthResponseAsks) Get() *GetWeb3CollectionDepthResponseAsks {
-	return v.value
-}
-
-func (v *NullableGetWeb3CollectionDepthResponseAsks) Set(val *GetWeb3CollectionDepthResponseAsks) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWeb3CollectionDepthResponseAsks) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWeb3CollectionDepthResponseAsks) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWeb3CollectionDepthResponseAsks(val *GetWeb3CollectionDepthResponseAsks) *NullableGetWeb3CollectionDepthResponseAsks {
-	return &NullableGetWeb3CollectionDepthResponseAsks{value: val, isSet: true}
-}
-
-func (v NullableGetWeb3CollectionDepthResponseAsks) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWeb3CollectionDepthResponseAsks) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWeb3CollectionDepthResponseTraitFloors struct for GetWeb3CollectionDepthResponseTraitFloors
-type GetWeb3CollectionDepthResponseTraitFloors struct {
-	TraitType string `json:"traitType"`
-	Value string `json:"value"`
-	FloorWei string `json:"floorWei"`
-	Listed float32 `json:"listed"`
-}
-
-// NewGetWeb3CollectionDepthResponseTraitFloors instantiates a new GetWeb3CollectionDepthResponseTraitFloors object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWeb3CollectionDepthResponseTraitFloors(traitType string, value string, floorWei string, listed float32) *GetWeb3CollectionDepthResponseTraitFloors {
-	this := GetWeb3CollectionDepthResponseTraitFloors{}
-	this.TraitType = traitType
-	this.Value = value
-	this.FloorWei = floorWei
-	this.Listed = listed
-	return &this
-}
-
-// NewGetWeb3CollectionDepthResponseTraitFloorsWithDefaults instantiates a new GetWeb3CollectionDepthResponseTraitFloors object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWeb3CollectionDepthResponseTraitFloorsWithDefaults() *GetWeb3CollectionDepthResponseTraitFloors {
-	this := GetWeb3CollectionDepthResponseTraitFloors{}
-	return &this
-}
-
-// GetTraitType returns the TraitType field value
-func (o *GetWeb3CollectionDepthResponseTraitFloors) GetTraitType() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.TraitType
-}
-
-// GetTraitTypeOk returns a tuple with the TraitType field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionDepthResponseTraitFloors) GetTraitTypeOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.TraitType, true
-}
-
-// SetTraitType sets field value
-func (o *GetWeb3CollectionDepthResponseTraitFloors) SetTraitType(v string) {
-	o.TraitType = v
-}
-
-// GetValue returns the Value field value
-func (o *GetWeb3CollectionDepthResponseTraitFloors) GetValue() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Value
-}
-
-// GetValueOk returns a tuple with the Value field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionDepthResponseTraitFloors) GetValueOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Value, true
-}
-
-// SetValue sets field value
-func (o *GetWeb3CollectionDepthResponseTraitFloors) SetValue(v string) {
-	o.Value = v
-}
-
-// GetFloorWei returns the FloorWei field value
-func (o *GetWeb3CollectionDepthResponseTraitFloors) GetFloorWei() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.FloorWei
-}
-
-// GetFloorWeiOk returns a tuple with the FloorWei field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionDepthResponseTraitFloors) GetFloorWeiOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.FloorWei, true
-}
-
-// SetFloorWei sets field value
-func (o *GetWeb3CollectionDepthResponseTraitFloors) SetFloorWei(v string) {
-	o.FloorWei = v
-}
-
-// GetListed returns the Listed field value
-func (o *GetWeb3CollectionDepthResponseTraitFloors) GetListed() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Listed
-}
-
-// GetListedOk returns a tuple with the Listed field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionDepthResponseTraitFloors) GetListedOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Listed, true
-}
-
-// SetListed sets field value
-func (o *GetWeb3CollectionDepthResponseTraitFloors) SetListed(v float32) {
-	o.Listed = v
-}
-
-func (o GetWeb3CollectionDepthResponseTraitFloors) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["traitType"] = o.TraitType
-	}
-	if true {
-		toSerialize["value"] = o.Value
-	}
-	if true {
-		toSerialize["floorWei"] = o.FloorWei
-	}
-	if true {
-		toSerialize["listed"] = o.Listed
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWeb3CollectionDepthResponseTraitFloors struct {
-	value *GetWeb3CollectionDepthResponseTraitFloors
-	isSet bool
-}
-
-func (v NullableGetWeb3CollectionDepthResponseTraitFloors) Get() *GetWeb3CollectionDepthResponseTraitFloors {
-	return v.value
-}
-
-func (v *NullableGetWeb3CollectionDepthResponseTraitFloors) Set(val *GetWeb3CollectionDepthResponseTraitFloors) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWeb3CollectionDepthResponseTraitFloors) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWeb3CollectionDepthResponseTraitFloors) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWeb3CollectionDepthResponseTraitFloors(val *GetWeb3CollectionDepthResponseTraitFloors) *NullableGetWeb3CollectionDepthResponseTraitFloors {
-	return &NullableGetWeb3CollectionDepthResponseTraitFloors{value: val, isSet: true}
-}
-
-func (v NullableGetWeb3CollectionDepthResponseTraitFloors) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWeb3CollectionDepthResponseTraitFloors) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWeb3CollectionInsightResponse struct for GetWeb3CollectionInsightResponse
-type GetWeb3CollectionInsightResponse struct {
-	Owners NullableFloat32 `json:"owners,omitempty"`
-	Holders NullableGetWeb3CollectionInsightResponseHolders `json:"holders,omitempty"`
-	TotalSupply NullableFloat32 `json:"totalSupply,omitempty"`
-	TraitCounts map[string]interface{} `json:"traitCounts,omitempty"`
-	// The activity feed: newest first, sales carry their price.
-	Transfers []GetWeb3CollectionInsightResponseTransfers `json:"transfers"`
-	Sales []GetWeb3CollectionInsightResponseTransfers `json:"sales"`
-	Stats GetWeb3CollectionInsightResponseStats `json:"stats"`
-	Daily []GetWeb3CollectionInsightResponseDaily `json:"daily"`
-	RefreshedAt string `json:"refreshedAt"`
-}
-
-// NewGetWeb3CollectionInsightResponse instantiates a new GetWeb3CollectionInsightResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWeb3CollectionInsightResponse(transfers []GetWeb3CollectionInsightResponseTransfers, sales []GetWeb3CollectionInsightResponseTransfers, stats GetWeb3CollectionInsightResponseStats, daily []GetWeb3CollectionInsightResponseDaily, refreshedAt string) *GetWeb3CollectionInsightResponse {
-	this := GetWeb3CollectionInsightResponse{}
-	this.Transfers = transfers
-	this.Sales = sales
-	this.Stats = stats
-	this.Daily = daily
-	this.RefreshedAt = refreshedAt
-	return &this
-}
-
-// NewGetWeb3CollectionInsightResponseWithDefaults instantiates a new GetWeb3CollectionInsightResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWeb3CollectionInsightResponseWithDefaults() *GetWeb3CollectionInsightResponse {
-	this := GetWeb3CollectionInsightResponse{}
-	return &this
-}
-
-// GetOwners returns the Owners field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWeb3CollectionInsightResponse) GetOwners() float32 {
-	if o == nil || o.Owners.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.Owners.Get()
-}
-
-// GetOwnersOk returns a tuple with the Owners field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWeb3CollectionInsightResponse) GetOwnersOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Owners.Get(), o.Owners.IsSet()
-}
-
-// HasOwners returns a boolean if a field has been set.
-func (o *GetWeb3CollectionInsightResponse) HasOwners() bool {
-	if o != nil && o.Owners.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetOwners gets a reference to the given NullableFloat32 and assigns it to the Owners field.
-func (o *GetWeb3CollectionInsightResponse) SetOwners(v float32) {
-	o.Owners.Set(&v)
-}
-// SetOwnersNil sets the value for Owners to be an explicit nil
-func (o *GetWeb3CollectionInsightResponse) SetOwnersNil() {
-	o.Owners.Set(nil)
-}
-
-// UnsetOwners ensures that no value is present for Owners, not even an explicit nil
-func (o *GetWeb3CollectionInsightResponse) UnsetOwners() {
-	o.Owners.Unset()
-}
-
-// GetHolders returns the Holders field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWeb3CollectionInsightResponse) GetHolders() GetWeb3CollectionInsightResponseHolders {
-	if o == nil || o.Holders.Get() == nil {
-		var ret GetWeb3CollectionInsightResponseHolders
-		return ret
-	}
-	return *o.Holders.Get()
-}
-
-// GetHoldersOk returns a tuple with the Holders field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWeb3CollectionInsightResponse) GetHoldersOk() (*GetWeb3CollectionInsightResponseHolders, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Holders.Get(), o.Holders.IsSet()
-}
-
-// HasHolders returns a boolean if a field has been set.
-func (o *GetWeb3CollectionInsightResponse) HasHolders() bool {
-	if o != nil && o.Holders.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetHolders gets a reference to the given NullableGetWeb3CollectionInsightResponseHolders and assigns it to the Holders field.
-func (o *GetWeb3CollectionInsightResponse) SetHolders(v GetWeb3CollectionInsightResponseHolders) {
-	o.Holders.Set(&v)
-}
-// SetHoldersNil sets the value for Holders to be an explicit nil
-func (o *GetWeb3CollectionInsightResponse) SetHoldersNil() {
-	o.Holders.Set(nil)
-}
-
-// UnsetHolders ensures that no value is present for Holders, not even an explicit nil
-func (o *GetWeb3CollectionInsightResponse) UnsetHolders() {
-	o.Holders.Unset()
-}
-
-// GetTotalSupply returns the TotalSupply field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWeb3CollectionInsightResponse) GetTotalSupply() float32 {
-	if o == nil || o.TotalSupply.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.TotalSupply.Get()
-}
-
-// GetTotalSupplyOk returns a tuple with the TotalSupply field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWeb3CollectionInsightResponse) GetTotalSupplyOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.TotalSupply.Get(), o.TotalSupply.IsSet()
-}
-
-// HasTotalSupply returns a boolean if a field has been set.
-func (o *GetWeb3CollectionInsightResponse) HasTotalSupply() bool {
-	if o != nil && o.TotalSupply.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTotalSupply gets a reference to the given NullableFloat32 and assigns it to the TotalSupply field.
-func (o *GetWeb3CollectionInsightResponse) SetTotalSupply(v float32) {
-	o.TotalSupply.Set(&v)
-}
-// SetTotalSupplyNil sets the value for TotalSupply to be an explicit nil
-func (o *GetWeb3CollectionInsightResponse) SetTotalSupplyNil() {
-	o.TotalSupply.Set(nil)
-}
-
-// UnsetTotalSupply ensures that no value is present for TotalSupply, not even an explicit nil
-func (o *GetWeb3CollectionInsightResponse) UnsetTotalSupply() {
-	o.TotalSupply.Unset()
-}
-
-// GetTraitCounts returns the TraitCounts field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetWeb3CollectionInsightResponse) GetTraitCounts() map[string]interface{} {
-	if o == nil  {
-		var ret map[string]interface{}
-		return ret
-	}
-	return o.TraitCounts
-}
-
-// GetTraitCountsOk returns a tuple with the TraitCounts field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetWeb3CollectionInsightResponse) GetTraitCountsOk() (map[string]interface{}, bool) {
-	if o == nil || o.TraitCounts == nil {
-		return nil, false
-	}
-	return o.TraitCounts, true
-}
-
-// HasTraitCounts returns a boolean if a field has been set.
-func (o *GetWeb3CollectionInsightResponse) HasTraitCounts() bool {
-	if o != nil && o.TraitCounts != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetTraitCounts gets a reference to the given map[string]interface{} and assigns it to the TraitCounts field.
-func (o *GetWeb3CollectionInsightResponse) SetTraitCounts(v map[string]interface{}) {
-	o.TraitCounts = v
-}
-
-// GetTransfers returns the Transfers field value
-func (o *GetWeb3CollectionInsightResponse) GetTransfers() []GetWeb3CollectionInsightResponseTransfers {
-	if o == nil {
-		var ret []GetWeb3CollectionInsightResponseTransfers
-		return ret
-	}
-
-	return o.Transfers
-}
-
-// GetTransfersOk returns a tuple with the Transfers field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionInsightResponse) GetTransfersOk() ([]GetWeb3CollectionInsightResponseTransfers, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Transfers, true
-}
-
-// SetTransfers sets field value
-func (o *GetWeb3CollectionInsightResponse) SetTransfers(v []GetWeb3CollectionInsightResponseTransfers) {
-	o.Transfers = v
-}
-
-// GetSales returns the Sales field value
-func (o *GetWeb3CollectionInsightResponse) GetSales() []GetWeb3CollectionInsightResponseTransfers {
-	if o == nil {
-		var ret []GetWeb3CollectionInsightResponseTransfers
-		return ret
-	}
-
-	return o.Sales
-}
-
-// GetSalesOk returns a tuple with the Sales field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionInsightResponse) GetSalesOk() ([]GetWeb3CollectionInsightResponseTransfers, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Sales, true
-}
-
-// SetSales sets field value
-func (o *GetWeb3CollectionInsightResponse) SetSales(v []GetWeb3CollectionInsightResponseTransfers) {
-	o.Sales = v
-}
-
-// GetStats returns the Stats field value
-func (o *GetWeb3CollectionInsightResponse) GetStats() GetWeb3CollectionInsightResponseStats {
-	if o == nil {
-		var ret GetWeb3CollectionInsightResponseStats
-		return ret
-	}
-
-	return o.Stats
-}
-
-// GetStatsOk returns a tuple with the Stats field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionInsightResponse) GetStatsOk() (*GetWeb3CollectionInsightResponseStats, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Stats, true
-}
-
-// SetStats sets field value
-func (o *GetWeb3CollectionInsightResponse) SetStats(v GetWeb3CollectionInsightResponseStats) {
-	o.Stats = v
-}
-
-// GetDaily returns the Daily field value
-func (o *GetWeb3CollectionInsightResponse) GetDaily() []GetWeb3CollectionInsightResponseDaily {
-	if o == nil {
-		var ret []GetWeb3CollectionInsightResponseDaily
-		return ret
-	}
-
-	return o.Daily
-}
-
-// GetDailyOk returns a tuple with the Daily field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionInsightResponse) GetDailyOk() ([]GetWeb3CollectionInsightResponseDaily, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Daily, true
-}
-
-// SetDaily sets field value
-func (o *GetWeb3CollectionInsightResponse) SetDaily(v []GetWeb3CollectionInsightResponseDaily) {
-	o.Daily = v
-}
-
-// GetRefreshedAt returns the RefreshedAt field value
-func (o *GetWeb3CollectionInsightResponse) GetRefreshedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.RefreshedAt
-}
-
-// GetRefreshedAtOk returns a tuple with the RefreshedAt field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionInsightResponse) GetRefreshedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.RefreshedAt, true
-}
-
-// SetRefreshedAt sets field value
-func (o *GetWeb3CollectionInsightResponse) SetRefreshedAt(v string) {
-	o.RefreshedAt = v
-}
-
-func (o GetWeb3CollectionInsightResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if o.Owners.IsSet() {
-		toSerialize["owners"] = o.Owners.Get()
-	}
-	if o.Holders.IsSet() {
-		toSerialize["holders"] = o.Holders.Get()
-	}
-	if o.TotalSupply.IsSet() {
-		toSerialize["totalSupply"] = o.TotalSupply.Get()
-	}
-	if o.TraitCounts != nil {
-		toSerialize["traitCounts"] = o.TraitCounts
-	}
-	if true {
-		toSerialize["transfers"] = o.Transfers
-	}
-	if true {
-		toSerialize["sales"] = o.Sales
-	}
-	if true {
-		toSerialize["stats"] = o.Stats
-	}
-	if true {
-		toSerialize["daily"] = o.Daily
-	}
-	if true {
-		toSerialize["refreshedAt"] = o.RefreshedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWeb3CollectionInsightResponse struct {
-	value *GetWeb3CollectionInsightResponse
-	isSet bool
-}
-
-func (v NullableGetWeb3CollectionInsightResponse) Get() *GetWeb3CollectionInsightResponse {
-	return v.value
-}
-
-func (v *NullableGetWeb3CollectionInsightResponse) Set(val *GetWeb3CollectionInsightResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWeb3CollectionInsightResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWeb3CollectionInsightResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWeb3CollectionInsightResponse(val *GetWeb3CollectionInsightResponse) *NullableGetWeb3CollectionInsightResponse {
-	return &NullableGetWeb3CollectionInsightResponse{value: val, isSet: true}
-}
-
-func (v NullableGetWeb3CollectionInsightResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWeb3CollectionInsightResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetWeb3CollectionInsightResponseDaily struct for GetWeb3CollectionInsightResponseDaily
-type GetWeb3CollectionInsightResponseDaily struct {
-	Day string `json:"day"`
-	Transfers float32 `json:"transfers"`
-	Mints float32 `json:"mints"`
-	Sales float32 `json:"sales"`
-	VolumeWei string `json:"volumeWei"`
-}
-
-// NewGetWeb3CollectionInsightResponseDaily instantiates a new GetWeb3CollectionInsightResponseDaily object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetWeb3CollectionInsightResponseDaily(day string, transfers float32, mints float32, sales float32, volumeWei string) *GetWeb3CollectionInsightResponseDaily {
-	this := GetWeb3CollectionInsightResponseDaily{}
-	this.Day = day
-	this.Transfers = transfers
-	this.Mints = mints
-	this.Sales = sales
-	this.VolumeWei = volumeWei
-	return &this
-}
-
-// NewGetWeb3CollectionInsightResponseDailyWithDefaults instantiates a new GetWeb3CollectionInsightResponseDaily object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetWeb3CollectionInsightResponseDailyWithDefaults() *GetWeb3CollectionInsightResponseDaily {
-	this := GetWeb3CollectionInsightResponseDaily{}
-	return &this
-}
-
-// GetDay returns the Day field value
-func (o *GetWeb3CollectionInsightResponseDaily) GetDay() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Day
-}
-
-// GetDayOk returns a tuple with the Day field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionInsightResponseDaily) GetDayOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Day, true
-}
-
-// SetDay sets field value
-func (o *GetWeb3CollectionInsightResponseDaily) SetDay(v string) {
-	o.Day = v
-}
-
-// GetTransfers returns the Transfers field value
-func (o *GetWeb3CollectionInsightResponseDaily) GetTransfers() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Transfers
-}
-
-// GetTransfersOk returns a tuple with the Transfers field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionInsightResponseDaily) GetTransfersOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Transfers, true
-}
-
-// SetTransfers sets field value
-func (o *GetWeb3CollectionInsightResponseDaily) SetTransfers(v float32) {
-	o.Transfers = v
-}
-
-// GetMints returns the Mints field value
-func (o *GetWeb3CollectionInsightResponseDaily) GetMints() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Mints
-}
-
-// GetMintsOk returns a tuple with the Mints field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionInsightResponseDaily) GetMintsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Mints, true
-}
-
-// SetMints sets field value
-func (o *GetWeb3CollectionInsightResponseDaily) SetMints(v float32) {
-	o.Mints = v
-}
-
-// GetSales returns the Sales field value
-func (o *GetWeb3CollectionInsightResponseDaily) GetSales() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Sales
-}
-
-// GetSalesOk returns a tuple with the Sales field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionInsightResponseDaily) GetSalesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Sales, true
-}
-
-// SetSales sets field value
-func (o *GetWeb3CollectionInsightResponseDaily) SetSales(v float32) {
-	o.Sales = v
-}
-
-// GetVolumeWei returns the VolumeWei field value
-func (o *GetWeb3CollectionInsightResponseDaily) GetVolumeWei() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.VolumeWei
-}
-
-// GetVolumeWeiOk returns a tuple with the VolumeWei field value
-// and a boolean to check if the value has been set.
-func (o *GetWeb3CollectionInsightResponseDaily) GetVolumeWeiOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.VolumeWei, true
-}
-
-// SetVolumeWei sets field value
-func (o *GetWeb3CollectionInsightResponseDaily) SetVolumeWei(v string) {
-	o.VolumeWei = v
-}
-
-func (o GetWeb3CollectionInsightResponseDaily) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["day"] = o.Day
-	}
-	if true {
-		toSerialize["transfers"] = o.Transfers
-	}
-	if true {
-		toSerialize["mints"] = o.Mints
-	}
-	if true {
-		toSerialize["sales"] = o.Sales
-	}
-	if true {
-		toSerialize["volumeWei"] = o.VolumeWei
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetWeb3CollectionInsightResponseDaily struct {
-	value *GetWeb3CollectionInsightResponseDaily
-	isSet bool
-}
-
-func (v NullableGetWeb3CollectionInsightResponseDaily) Get() *GetWeb3CollectionInsightResponseDaily {
-	return v.value
-}
-
-func (v *NullableGetWeb3CollectionInsightResponseDaily) Set(val *GetWeb3CollectionInsightResponseDaily) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetWeb3CollectionInsightResponseDaily) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetWeb3CollectionInsightResponseDaily) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetWeb3CollectionInsightResponseDaily(val *GetWeb3CollectionInsightResponseDaily) *NullableGetWeb3CollectionInsightResponseDaily {
-	return &NullableGetWeb3CollectionInsightResponseDaily{value: val, isSet: true}
-}
-
-func (v NullableGetWeb3CollectionInsightResponseDaily) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetWeb3CollectionInsightResponseDaily) UnmarshalJSON(src []byte) error {
+func (v *NullableCreateWeb3SolanaOrderBuyTxRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

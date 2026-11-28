@@ -16,6 +16,1597 @@ import (
 	"time"
 )
 
+// GetSpatialEmployeeConfigResponseDataConfig struct for GetSpatialEmployeeConfigResponseDataConfig
+type GetSpatialEmployeeConfigResponseDataConfig struct {
+	BrainKind string `json:"brainKind"`
+	Rules []GetSpatialEmployeeConfigResponseDataConfigRules `json:"rules"`
+	AgentEndpointUrl NullableString `json:"agentEndpointUrl,omitempty"`
+	// Whether a secret exists, which is all a form needs to know.
+	HasAgentSecret bool `json:"hasAgentSecret"`
+	SuspendedAt NullableString `json:"suspendedAt,omitempty"`
+	SuspendedReason NullableString `json:"suspendedReason,omitempty"`
+	Enabled bool `json:"enabled"`
+	AvatarKey string `json:"avatarKey"`
+	DisplayName string `json:"displayName"`
+}
+
+// NewGetSpatialEmployeeConfigResponseDataConfig instantiates a new GetSpatialEmployeeConfigResponseDataConfig object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetSpatialEmployeeConfigResponseDataConfig(brainKind string, rules []GetSpatialEmployeeConfigResponseDataConfigRules, hasAgentSecret bool, enabled bool, avatarKey string, displayName string) *GetSpatialEmployeeConfigResponseDataConfig {
+	this := GetSpatialEmployeeConfigResponseDataConfig{}
+	this.BrainKind = brainKind
+	this.Rules = rules
+	this.HasAgentSecret = hasAgentSecret
+	this.Enabled = enabled
+	this.AvatarKey = avatarKey
+	this.DisplayName = displayName
+	return &this
+}
+
+// NewGetSpatialEmployeeConfigResponseDataConfigWithDefaults instantiates a new GetSpatialEmployeeConfigResponseDataConfig object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetSpatialEmployeeConfigResponseDataConfigWithDefaults() *GetSpatialEmployeeConfigResponseDataConfig {
+	this := GetSpatialEmployeeConfigResponseDataConfig{}
+	return &this
+}
+
+// GetBrainKind returns the BrainKind field value
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetBrainKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BrainKind
+}
+
+// GetBrainKindOk returns a tuple with the BrainKind field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetBrainKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BrainKind, true
+}
+
+// SetBrainKind sets field value
+func (o *GetSpatialEmployeeConfigResponseDataConfig) SetBrainKind(v string) {
+	o.BrainKind = v
+}
+
+// GetRules returns the Rules field value
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetRules() []GetSpatialEmployeeConfigResponseDataConfigRules {
+	if o == nil {
+		var ret []GetSpatialEmployeeConfigResponseDataConfigRules
+		return ret
+	}
+
+	return o.Rules
+}
+
+// GetRulesOk returns a tuple with the Rules field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetRulesOk() ([]GetSpatialEmployeeConfigResponseDataConfigRules, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Rules, true
+}
+
+// SetRules sets field value
+func (o *GetSpatialEmployeeConfigResponseDataConfig) SetRules(v []GetSpatialEmployeeConfigResponseDataConfigRules) {
+	o.Rules = v
+}
+
+// GetAgentEndpointUrl returns the AgentEndpointUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetAgentEndpointUrl() string {
+	if o == nil || o.AgentEndpointUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AgentEndpointUrl.Get()
+}
+
+// GetAgentEndpointUrlOk returns a tuple with the AgentEndpointUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetAgentEndpointUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AgentEndpointUrl.Get(), o.AgentEndpointUrl.IsSet()
+}
+
+// HasAgentEndpointUrl returns a boolean if a field has been set.
+func (o *GetSpatialEmployeeConfigResponseDataConfig) HasAgentEndpointUrl() bool {
+	if o != nil && o.AgentEndpointUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAgentEndpointUrl gets a reference to the given NullableString and assigns it to the AgentEndpointUrl field.
+func (o *GetSpatialEmployeeConfigResponseDataConfig) SetAgentEndpointUrl(v string) {
+	o.AgentEndpointUrl.Set(&v)
+}
+// SetAgentEndpointUrlNil sets the value for AgentEndpointUrl to be an explicit nil
+func (o *GetSpatialEmployeeConfigResponseDataConfig) SetAgentEndpointUrlNil() {
+	o.AgentEndpointUrl.Set(nil)
+}
+
+// UnsetAgentEndpointUrl ensures that no value is present for AgentEndpointUrl, not even an explicit nil
+func (o *GetSpatialEmployeeConfigResponseDataConfig) UnsetAgentEndpointUrl() {
+	o.AgentEndpointUrl.Unset()
+}
+
+// GetHasAgentSecret returns the HasAgentSecret field value
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetHasAgentSecret() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.HasAgentSecret
+}
+
+// GetHasAgentSecretOk returns a tuple with the HasAgentSecret field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetHasAgentSecretOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.HasAgentSecret, true
+}
+
+// SetHasAgentSecret sets field value
+func (o *GetSpatialEmployeeConfigResponseDataConfig) SetHasAgentSecret(v bool) {
+	o.HasAgentSecret = v
+}
+
+// GetSuspendedAt returns the SuspendedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetSuspendedAt() string {
+	if o == nil || o.SuspendedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SuspendedAt.Get()
+}
+
+// GetSuspendedAtOk returns a tuple with the SuspendedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetSuspendedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SuspendedAt.Get(), o.SuspendedAt.IsSet()
+}
+
+// HasSuspendedAt returns a boolean if a field has been set.
+func (o *GetSpatialEmployeeConfigResponseDataConfig) HasSuspendedAt() bool {
+	if o != nil && o.SuspendedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSuspendedAt gets a reference to the given NullableString and assigns it to the SuspendedAt field.
+func (o *GetSpatialEmployeeConfigResponseDataConfig) SetSuspendedAt(v string) {
+	o.SuspendedAt.Set(&v)
+}
+// SetSuspendedAtNil sets the value for SuspendedAt to be an explicit nil
+func (o *GetSpatialEmployeeConfigResponseDataConfig) SetSuspendedAtNil() {
+	o.SuspendedAt.Set(nil)
+}
+
+// UnsetSuspendedAt ensures that no value is present for SuspendedAt, not even an explicit nil
+func (o *GetSpatialEmployeeConfigResponseDataConfig) UnsetSuspendedAt() {
+	o.SuspendedAt.Unset()
+}
+
+// GetSuspendedReason returns the SuspendedReason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetSuspendedReason() string {
+	if o == nil || o.SuspendedReason.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SuspendedReason.Get()
+}
+
+// GetSuspendedReasonOk returns a tuple with the SuspendedReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetSuspendedReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SuspendedReason.Get(), o.SuspendedReason.IsSet()
+}
+
+// HasSuspendedReason returns a boolean if a field has been set.
+func (o *GetSpatialEmployeeConfigResponseDataConfig) HasSuspendedReason() bool {
+	if o != nil && o.SuspendedReason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSuspendedReason gets a reference to the given NullableString and assigns it to the SuspendedReason field.
+func (o *GetSpatialEmployeeConfigResponseDataConfig) SetSuspendedReason(v string) {
+	o.SuspendedReason.Set(&v)
+}
+// SetSuspendedReasonNil sets the value for SuspendedReason to be an explicit nil
+func (o *GetSpatialEmployeeConfigResponseDataConfig) SetSuspendedReasonNil() {
+	o.SuspendedReason.Set(nil)
+}
+
+// UnsetSuspendedReason ensures that no value is present for SuspendedReason, not even an explicit nil
+func (o *GetSpatialEmployeeConfigResponseDataConfig) UnsetSuspendedReason() {
+	o.SuspendedReason.Unset()
+}
+
+// GetEnabled returns the Enabled field value
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetEnabled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetEnabledOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Enabled, true
+}
+
+// SetEnabled sets field value
+func (o *GetSpatialEmployeeConfigResponseDataConfig) SetEnabled(v bool) {
+	o.Enabled = v
+}
+
+// GetAvatarKey returns the AvatarKey field value
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetAvatarKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AvatarKey
+}
+
+// GetAvatarKeyOk returns a tuple with the AvatarKey field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetAvatarKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AvatarKey, true
+}
+
+// SetAvatarKey sets field value
+func (o *GetSpatialEmployeeConfigResponseDataConfig) SetAvatarKey(v string) {
+	o.AvatarKey = v
+}
+
+// GetDisplayName returns the DisplayName field value
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetDisplayName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.DisplayName
+}
+
+// GetDisplayNameOk returns a tuple with the DisplayName field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialEmployeeConfigResponseDataConfig) GetDisplayNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DisplayName, true
+}
+
+// SetDisplayName sets field value
+func (o *GetSpatialEmployeeConfigResponseDataConfig) SetDisplayName(v string) {
+	o.DisplayName = v
+}
+
+func (o GetSpatialEmployeeConfigResponseDataConfig) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["brainKind"] = o.BrainKind
+	}
+	if true {
+		toSerialize["rules"] = o.Rules
+	}
+	if o.AgentEndpointUrl.IsSet() {
+		toSerialize["agentEndpointUrl"] = o.AgentEndpointUrl.Get()
+	}
+	if true {
+		toSerialize["hasAgentSecret"] = o.HasAgentSecret
+	}
+	if o.SuspendedAt.IsSet() {
+		toSerialize["suspendedAt"] = o.SuspendedAt.Get()
+	}
+	if o.SuspendedReason.IsSet() {
+		toSerialize["suspendedReason"] = o.SuspendedReason.Get()
+	}
+	if true {
+		toSerialize["enabled"] = o.Enabled
+	}
+	if true {
+		toSerialize["avatarKey"] = o.AvatarKey
+	}
+	if true {
+		toSerialize["displayName"] = o.DisplayName
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetSpatialEmployeeConfigResponseDataConfig struct {
+	value *GetSpatialEmployeeConfigResponseDataConfig
+	isSet bool
+}
+
+func (v NullableGetSpatialEmployeeConfigResponseDataConfig) Get() *GetSpatialEmployeeConfigResponseDataConfig {
+	return v.value
+}
+
+func (v *NullableGetSpatialEmployeeConfigResponseDataConfig) Set(val *GetSpatialEmployeeConfigResponseDataConfig) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetSpatialEmployeeConfigResponseDataConfig) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetSpatialEmployeeConfigResponseDataConfig) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetSpatialEmployeeConfigResponseDataConfig(val *GetSpatialEmployeeConfigResponseDataConfig) *NullableGetSpatialEmployeeConfigResponseDataConfig {
+	return &NullableGetSpatialEmployeeConfigResponseDataConfig{value: val, isSet: true}
+}
+
+func (v NullableGetSpatialEmployeeConfigResponseDataConfig) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetSpatialEmployeeConfigResponseDataConfig) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetSpatialEmployeeConfigResponseDataConfigRules struct for GetSpatialEmployeeConfigResponseDataConfigRules
+type GetSpatialEmployeeConfigResponseDataConfigRules struct {
+	When string `json:"when"`
+	// Seconds of dwell before `lingered` counts. Ignored for other triggers.
+	AfterSeconds NullableFloat32 `json:"afterSeconds,omitempty"`
+	Do map[string]interface{} `json:"do"`
+}
+
+// NewGetSpatialEmployeeConfigResponseDataConfigRules instantiates a new GetSpatialEmployeeConfigResponseDataConfigRules object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetSpatialEmployeeConfigResponseDataConfigRules(when string, do map[string]interface{}) *GetSpatialEmployeeConfigResponseDataConfigRules {
+	this := GetSpatialEmployeeConfigResponseDataConfigRules{}
+	this.When = when
+	this.Do = do
+	return &this
+}
+
+// NewGetSpatialEmployeeConfigResponseDataConfigRulesWithDefaults instantiates a new GetSpatialEmployeeConfigResponseDataConfigRules object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetSpatialEmployeeConfigResponseDataConfigRulesWithDefaults() *GetSpatialEmployeeConfigResponseDataConfigRules {
+	this := GetSpatialEmployeeConfigResponseDataConfigRules{}
+	return &this
+}
+
+// GetWhen returns the When field value
+func (o *GetSpatialEmployeeConfigResponseDataConfigRules) GetWhen() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.When
+}
+
+// GetWhenOk returns a tuple with the When field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialEmployeeConfigResponseDataConfigRules) GetWhenOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.When, true
+}
+
+// SetWhen sets field value
+func (o *GetSpatialEmployeeConfigResponseDataConfigRules) SetWhen(v string) {
+	o.When = v
+}
+
+// GetAfterSeconds returns the AfterSeconds field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetSpatialEmployeeConfigResponseDataConfigRules) GetAfterSeconds() float32 {
+	if o == nil || o.AfterSeconds.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AfterSeconds.Get()
+}
+
+// GetAfterSecondsOk returns a tuple with the AfterSeconds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetSpatialEmployeeConfigResponseDataConfigRules) GetAfterSecondsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AfterSeconds.Get(), o.AfterSeconds.IsSet()
+}
+
+// HasAfterSeconds returns a boolean if a field has been set.
+func (o *GetSpatialEmployeeConfigResponseDataConfigRules) HasAfterSeconds() bool {
+	if o != nil && o.AfterSeconds.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAfterSeconds gets a reference to the given NullableFloat32 and assigns it to the AfterSeconds field.
+func (o *GetSpatialEmployeeConfigResponseDataConfigRules) SetAfterSeconds(v float32) {
+	o.AfterSeconds.Set(&v)
+}
+// SetAfterSecondsNil sets the value for AfterSeconds to be an explicit nil
+func (o *GetSpatialEmployeeConfigResponseDataConfigRules) SetAfterSecondsNil() {
+	o.AfterSeconds.Set(nil)
+}
+
+// UnsetAfterSeconds ensures that no value is present for AfterSeconds, not even an explicit nil
+func (o *GetSpatialEmployeeConfigResponseDataConfigRules) UnsetAfterSeconds() {
+	o.AfterSeconds.Unset()
+}
+
+// GetDo returns the Do field value
+func (o *GetSpatialEmployeeConfigResponseDataConfigRules) GetDo() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Do
+}
+
+// GetDoOk returns a tuple with the Do field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialEmployeeConfigResponseDataConfigRules) GetDoOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Do, true
+}
+
+// SetDo sets field value
+func (o *GetSpatialEmployeeConfigResponseDataConfigRules) SetDo(v map[string]interface{}) {
+	o.Do = v
+}
+
+func (o GetSpatialEmployeeConfigResponseDataConfigRules) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["when"] = o.When
+	}
+	if o.AfterSeconds.IsSet() {
+		toSerialize["afterSeconds"] = o.AfterSeconds.Get()
+	}
+	if true {
+		toSerialize["do"] = o.Do
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetSpatialEmployeeConfigResponseDataConfigRules struct {
+	value *GetSpatialEmployeeConfigResponseDataConfigRules
+	isSet bool
+}
+
+func (v NullableGetSpatialEmployeeConfigResponseDataConfigRules) Get() *GetSpatialEmployeeConfigResponseDataConfigRules {
+	return v.value
+}
+
+func (v *NullableGetSpatialEmployeeConfigResponseDataConfigRules) Set(val *GetSpatialEmployeeConfigResponseDataConfigRules) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetSpatialEmployeeConfigResponseDataConfigRules) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetSpatialEmployeeConfigResponseDataConfigRules) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetSpatialEmployeeConfigResponseDataConfigRules(val *GetSpatialEmployeeConfigResponseDataConfigRules) *NullableGetSpatialEmployeeConfigResponseDataConfigRules {
+	return &NullableGetSpatialEmployeeConfigResponseDataConfigRules{value: val, isSet: true}
+}
+
+func (v NullableGetSpatialEmployeeConfigResponseDataConfigRules) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetSpatialEmployeeConfigResponseDataConfigRules) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetSpatialPartyResponse struct for GetSpatialPartyResponse
+type GetSpatialPartyResponse struct {
+	Party NullableGetSpatialPartyResponseParty `json:"party,omitempty"`
+	// Invites waiting for ME (to other parties, or before I have one).
+	Invites []GetSpatialPartyResponsePartyInvites `json:"invites"`
+}
+
+// NewGetSpatialPartyResponse instantiates a new GetSpatialPartyResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetSpatialPartyResponse(invites []GetSpatialPartyResponsePartyInvites) *GetSpatialPartyResponse {
+	this := GetSpatialPartyResponse{}
+	this.Invites = invites
+	return &this
+}
+
+// NewGetSpatialPartyResponseWithDefaults instantiates a new GetSpatialPartyResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetSpatialPartyResponseWithDefaults() *GetSpatialPartyResponse {
+	this := GetSpatialPartyResponse{}
+	return &this
+}
+
+// GetParty returns the Party field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetSpatialPartyResponse) GetParty() GetSpatialPartyResponseParty {
+	if o == nil || o.Party.Get() == nil {
+		var ret GetSpatialPartyResponseParty
+		return ret
+	}
+	return *o.Party.Get()
+}
+
+// GetPartyOk returns a tuple with the Party field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetSpatialPartyResponse) GetPartyOk() (*GetSpatialPartyResponseParty, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Party.Get(), o.Party.IsSet()
+}
+
+// HasParty returns a boolean if a field has been set.
+func (o *GetSpatialPartyResponse) HasParty() bool {
+	if o != nil && o.Party.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetParty gets a reference to the given NullableGetSpatialPartyResponseParty and assigns it to the Party field.
+func (o *GetSpatialPartyResponse) SetParty(v GetSpatialPartyResponseParty) {
+	o.Party.Set(&v)
+}
+// SetPartyNil sets the value for Party to be an explicit nil
+func (o *GetSpatialPartyResponse) SetPartyNil() {
+	o.Party.Set(nil)
+}
+
+// UnsetParty ensures that no value is present for Party, not even an explicit nil
+func (o *GetSpatialPartyResponse) UnsetParty() {
+	o.Party.Unset()
+}
+
+// GetInvites returns the Invites field value
+func (o *GetSpatialPartyResponse) GetInvites() []GetSpatialPartyResponsePartyInvites {
+	if o == nil {
+		var ret []GetSpatialPartyResponsePartyInvites
+		return ret
+	}
+
+	return o.Invites
+}
+
+// GetInvitesOk returns a tuple with the Invites field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponse) GetInvitesOk() ([]GetSpatialPartyResponsePartyInvites, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Invites, true
+}
+
+// SetInvites sets field value
+func (o *GetSpatialPartyResponse) SetInvites(v []GetSpatialPartyResponsePartyInvites) {
+	o.Invites = v
+}
+
+func (o GetSpatialPartyResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Party.IsSet() {
+		toSerialize["party"] = o.Party.Get()
+	}
+	if true {
+		toSerialize["invites"] = o.Invites
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetSpatialPartyResponse struct {
+	value *GetSpatialPartyResponse
+	isSet bool
+}
+
+func (v NullableGetSpatialPartyResponse) Get() *GetSpatialPartyResponse {
+	return v.value
+}
+
+func (v *NullableGetSpatialPartyResponse) Set(val *GetSpatialPartyResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetSpatialPartyResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetSpatialPartyResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetSpatialPartyResponse(val *GetSpatialPartyResponse) *NullableGetSpatialPartyResponse {
+	return &NullableGetSpatialPartyResponse{value: val, isSet: true}
+}
+
+func (v NullableGetSpatialPartyResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetSpatialPartyResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetSpatialPartyResponseParty struct for GetSpatialPartyResponseParty
+type GetSpatialPartyResponseParty struct {
+	Id string `json:"id"`
+	LeaderUserId string `json:"leaderUserId"`
+	CreatedAt string `json:"createdAt"`
+	Members []GetSpatialPartyResponsePartyMembers `json:"members"`
+	// Pending, unexpired invites this party has out.
+	Invites []GetSpatialPartyResponsePartyInvites `json:"invites"`
+}
+
+// NewGetSpatialPartyResponseParty instantiates a new GetSpatialPartyResponseParty object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetSpatialPartyResponseParty(id string, leaderUserId string, createdAt string, members []GetSpatialPartyResponsePartyMembers, invites []GetSpatialPartyResponsePartyInvites) *GetSpatialPartyResponseParty {
+	this := GetSpatialPartyResponseParty{}
+	this.Id = id
+	this.LeaderUserId = leaderUserId
+	this.CreatedAt = createdAt
+	this.Members = members
+	this.Invites = invites
+	return &this
+}
+
+// NewGetSpatialPartyResponsePartyWithDefaults instantiates a new GetSpatialPartyResponseParty object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetSpatialPartyResponsePartyWithDefaults() *GetSpatialPartyResponseParty {
+	this := GetSpatialPartyResponseParty{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetSpatialPartyResponseParty) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponseParty) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetSpatialPartyResponseParty) SetId(v string) {
+	o.Id = v
+}
+
+// GetLeaderUserId returns the LeaderUserId field value
+func (o *GetSpatialPartyResponseParty) GetLeaderUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.LeaderUserId
+}
+
+// GetLeaderUserIdOk returns a tuple with the LeaderUserId field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponseParty) GetLeaderUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LeaderUserId, true
+}
+
+// SetLeaderUserId sets field value
+func (o *GetSpatialPartyResponseParty) SetLeaderUserId(v string) {
+	o.LeaderUserId = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *GetSpatialPartyResponseParty) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponseParty) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *GetSpatialPartyResponseParty) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+// GetMembers returns the Members field value
+func (o *GetSpatialPartyResponseParty) GetMembers() []GetSpatialPartyResponsePartyMembers {
+	if o == nil {
+		var ret []GetSpatialPartyResponsePartyMembers
+		return ret
+	}
+
+	return o.Members
+}
+
+// GetMembersOk returns a tuple with the Members field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponseParty) GetMembersOk() ([]GetSpatialPartyResponsePartyMembers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Members, true
+}
+
+// SetMembers sets field value
+func (o *GetSpatialPartyResponseParty) SetMembers(v []GetSpatialPartyResponsePartyMembers) {
+	o.Members = v
+}
+
+// GetInvites returns the Invites field value
+func (o *GetSpatialPartyResponseParty) GetInvites() []GetSpatialPartyResponsePartyInvites {
+	if o == nil {
+		var ret []GetSpatialPartyResponsePartyInvites
+		return ret
+	}
+
+	return o.Invites
+}
+
+// GetInvitesOk returns a tuple with the Invites field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponseParty) GetInvitesOk() ([]GetSpatialPartyResponsePartyInvites, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Invites, true
+}
+
+// SetInvites sets field value
+func (o *GetSpatialPartyResponseParty) SetInvites(v []GetSpatialPartyResponsePartyInvites) {
+	o.Invites = v
+}
+
+func (o GetSpatialPartyResponseParty) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["leaderUserId"] = o.LeaderUserId
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if true {
+		toSerialize["members"] = o.Members
+	}
+	if true {
+		toSerialize["invites"] = o.Invites
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetSpatialPartyResponseParty struct {
+	value *GetSpatialPartyResponseParty
+	isSet bool
+}
+
+func (v NullableGetSpatialPartyResponseParty) Get() *GetSpatialPartyResponseParty {
+	return v.value
+}
+
+func (v *NullableGetSpatialPartyResponseParty) Set(val *GetSpatialPartyResponseParty) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetSpatialPartyResponseParty) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetSpatialPartyResponseParty) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetSpatialPartyResponseParty(val *GetSpatialPartyResponseParty) *NullableGetSpatialPartyResponseParty {
+	return &NullableGetSpatialPartyResponseParty{value: val, isSet: true}
+}
+
+func (v NullableGetSpatialPartyResponseParty) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetSpatialPartyResponseParty) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetSpatialPartyResponsePartyInvites struct for GetSpatialPartyResponsePartyInvites
+type GetSpatialPartyResponsePartyInvites struct {
+	Id string `json:"id"`
+	PartyId string `json:"partyId"`
+	InviteeUserId string `json:"inviteeUserId"`
+	InviteeName string `json:"inviteeName"`
+	InviterUserId string `json:"inviterUserId"`
+	InviterName string `json:"inviterName"`
+	Status string `json:"status"`
+	ExpiresAt string `json:"expiresAt"`
+}
+
+// NewGetSpatialPartyResponsePartyInvites instantiates a new GetSpatialPartyResponsePartyInvites object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetSpatialPartyResponsePartyInvites(id string, partyId string, inviteeUserId string, inviteeName string, inviterUserId string, inviterName string, status string, expiresAt string) *GetSpatialPartyResponsePartyInvites {
+	this := GetSpatialPartyResponsePartyInvites{}
+	this.Id = id
+	this.PartyId = partyId
+	this.InviteeUserId = inviteeUserId
+	this.InviteeName = inviteeName
+	this.InviterUserId = inviterUserId
+	this.InviterName = inviterName
+	this.Status = status
+	this.ExpiresAt = expiresAt
+	return &this
+}
+
+// NewGetSpatialPartyResponsePartyInvitesWithDefaults instantiates a new GetSpatialPartyResponsePartyInvites object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetSpatialPartyResponsePartyInvitesWithDefaults() *GetSpatialPartyResponsePartyInvites {
+	this := GetSpatialPartyResponsePartyInvites{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetSpatialPartyResponsePartyInvites) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponsePartyInvites) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetSpatialPartyResponsePartyInvites) SetId(v string) {
+	o.Id = v
+}
+
+// GetPartyId returns the PartyId field value
+func (o *GetSpatialPartyResponsePartyInvites) GetPartyId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PartyId
+}
+
+// GetPartyIdOk returns a tuple with the PartyId field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponsePartyInvites) GetPartyIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PartyId, true
+}
+
+// SetPartyId sets field value
+func (o *GetSpatialPartyResponsePartyInvites) SetPartyId(v string) {
+	o.PartyId = v
+}
+
+// GetInviteeUserId returns the InviteeUserId field value
+func (o *GetSpatialPartyResponsePartyInvites) GetInviteeUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.InviteeUserId
+}
+
+// GetInviteeUserIdOk returns a tuple with the InviteeUserId field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponsePartyInvites) GetInviteeUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.InviteeUserId, true
+}
+
+// SetInviteeUserId sets field value
+func (o *GetSpatialPartyResponsePartyInvites) SetInviteeUserId(v string) {
+	o.InviteeUserId = v
+}
+
+// GetInviteeName returns the InviteeName field value
+func (o *GetSpatialPartyResponsePartyInvites) GetInviteeName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.InviteeName
+}
+
+// GetInviteeNameOk returns a tuple with the InviteeName field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponsePartyInvites) GetInviteeNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.InviteeName, true
+}
+
+// SetInviteeName sets field value
+func (o *GetSpatialPartyResponsePartyInvites) SetInviteeName(v string) {
+	o.InviteeName = v
+}
+
+// GetInviterUserId returns the InviterUserId field value
+func (o *GetSpatialPartyResponsePartyInvites) GetInviterUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.InviterUserId
+}
+
+// GetInviterUserIdOk returns a tuple with the InviterUserId field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponsePartyInvites) GetInviterUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.InviterUserId, true
+}
+
+// SetInviterUserId sets field value
+func (o *GetSpatialPartyResponsePartyInvites) SetInviterUserId(v string) {
+	o.InviterUserId = v
+}
+
+// GetInviterName returns the InviterName field value
+func (o *GetSpatialPartyResponsePartyInvites) GetInviterName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.InviterName
+}
+
+// GetInviterNameOk returns a tuple with the InviterName field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponsePartyInvites) GetInviterNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.InviterName, true
+}
+
+// SetInviterName sets field value
+func (o *GetSpatialPartyResponsePartyInvites) SetInviterName(v string) {
+	o.InviterName = v
+}
+
+// GetStatus returns the Status field value
+func (o *GetSpatialPartyResponsePartyInvites) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponsePartyInvites) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *GetSpatialPartyResponsePartyInvites) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetExpiresAt returns the ExpiresAt field value
+func (o *GetSpatialPartyResponsePartyInvites) GetExpiresAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ExpiresAt
+}
+
+// GetExpiresAtOk returns a tuple with the ExpiresAt field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponsePartyInvites) GetExpiresAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ExpiresAt, true
+}
+
+// SetExpiresAt sets field value
+func (o *GetSpatialPartyResponsePartyInvites) SetExpiresAt(v string) {
+	o.ExpiresAt = v
+}
+
+func (o GetSpatialPartyResponsePartyInvites) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["partyId"] = o.PartyId
+	}
+	if true {
+		toSerialize["inviteeUserId"] = o.InviteeUserId
+	}
+	if true {
+		toSerialize["inviteeName"] = o.InviteeName
+	}
+	if true {
+		toSerialize["inviterUserId"] = o.InviterUserId
+	}
+	if true {
+		toSerialize["inviterName"] = o.InviterName
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if true {
+		toSerialize["expiresAt"] = o.ExpiresAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetSpatialPartyResponsePartyInvites struct {
+	value *GetSpatialPartyResponsePartyInvites
+	isSet bool
+}
+
+func (v NullableGetSpatialPartyResponsePartyInvites) Get() *GetSpatialPartyResponsePartyInvites {
+	return v.value
+}
+
+func (v *NullableGetSpatialPartyResponsePartyInvites) Set(val *GetSpatialPartyResponsePartyInvites) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetSpatialPartyResponsePartyInvites) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetSpatialPartyResponsePartyInvites) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetSpatialPartyResponsePartyInvites(val *GetSpatialPartyResponsePartyInvites) *NullableGetSpatialPartyResponsePartyInvites {
+	return &NullableGetSpatialPartyResponsePartyInvites{value: val, isSet: true}
+}
+
+func (v NullableGetSpatialPartyResponsePartyInvites) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetSpatialPartyResponsePartyInvites) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetSpatialPartyResponsePartyMembers struct for GetSpatialPartyResponsePartyMembers
+type GetSpatialPartyResponsePartyMembers struct {
+	UserId string `json:"userId"`
+	Name string `json:"name"`
+	Role string `json:"role"`
+	JoinedAt string `json:"joinedAt"`
+	// The PLACE they are in right now (base slug), or null when not in the world. Party-only.
+	Place NullableString `json:"place,omitempty"`
+	PlaceName NullableString `json:"placeName,omitempty"`
+	// Which copy of that place (1 = the place itself).
+	Copy NullableFloat32 `json:"copy,omitempty"`
+}
+
+// NewGetSpatialPartyResponsePartyMembers instantiates a new GetSpatialPartyResponsePartyMembers object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetSpatialPartyResponsePartyMembers(userId string, name string, role string, joinedAt string) *GetSpatialPartyResponsePartyMembers {
+	this := GetSpatialPartyResponsePartyMembers{}
+	this.UserId = userId
+	this.Name = name
+	this.Role = role
+	this.JoinedAt = joinedAt
+	return &this
+}
+
+// NewGetSpatialPartyResponsePartyMembersWithDefaults instantiates a new GetSpatialPartyResponsePartyMembers object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetSpatialPartyResponsePartyMembersWithDefaults() *GetSpatialPartyResponsePartyMembers {
+	this := GetSpatialPartyResponsePartyMembers{}
+	return &this
+}
+
+// GetUserId returns the UserId field value
+func (o *GetSpatialPartyResponsePartyMembers) GetUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UserId
+}
+
+// GetUserIdOk returns a tuple with the UserId field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponsePartyMembers) GetUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UserId, true
+}
+
+// SetUserId sets field value
+func (o *GetSpatialPartyResponsePartyMembers) SetUserId(v string) {
+	o.UserId = v
+}
+
+// GetName returns the Name field value
+func (o *GetSpatialPartyResponsePartyMembers) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponsePartyMembers) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *GetSpatialPartyResponsePartyMembers) SetName(v string) {
+	o.Name = v
+}
+
+// GetRole returns the Role field value
+func (o *GetSpatialPartyResponsePartyMembers) GetRole() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Role
+}
+
+// GetRoleOk returns a tuple with the Role field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponsePartyMembers) GetRoleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Role, true
+}
+
+// SetRole sets field value
+func (o *GetSpatialPartyResponsePartyMembers) SetRole(v string) {
+	o.Role = v
+}
+
+// GetJoinedAt returns the JoinedAt field value
+func (o *GetSpatialPartyResponsePartyMembers) GetJoinedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.JoinedAt
+}
+
+// GetJoinedAtOk returns a tuple with the JoinedAt field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPartyResponsePartyMembers) GetJoinedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.JoinedAt, true
+}
+
+// SetJoinedAt sets field value
+func (o *GetSpatialPartyResponsePartyMembers) SetJoinedAt(v string) {
+	o.JoinedAt = v
+}
+
+// GetPlace returns the Place field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetSpatialPartyResponsePartyMembers) GetPlace() string {
+	if o == nil || o.Place.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Place.Get()
+}
+
+// GetPlaceOk returns a tuple with the Place field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetSpatialPartyResponsePartyMembers) GetPlaceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Place.Get(), o.Place.IsSet()
+}
+
+// HasPlace returns a boolean if a field has been set.
+func (o *GetSpatialPartyResponsePartyMembers) HasPlace() bool {
+	if o != nil && o.Place.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPlace gets a reference to the given NullableString and assigns it to the Place field.
+func (o *GetSpatialPartyResponsePartyMembers) SetPlace(v string) {
+	o.Place.Set(&v)
+}
+// SetPlaceNil sets the value for Place to be an explicit nil
+func (o *GetSpatialPartyResponsePartyMembers) SetPlaceNil() {
+	o.Place.Set(nil)
+}
+
+// UnsetPlace ensures that no value is present for Place, not even an explicit nil
+func (o *GetSpatialPartyResponsePartyMembers) UnsetPlace() {
+	o.Place.Unset()
+}
+
+// GetPlaceName returns the PlaceName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetSpatialPartyResponsePartyMembers) GetPlaceName() string {
+	if o == nil || o.PlaceName.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PlaceName.Get()
+}
+
+// GetPlaceNameOk returns a tuple with the PlaceName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetSpatialPartyResponsePartyMembers) GetPlaceNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PlaceName.Get(), o.PlaceName.IsSet()
+}
+
+// HasPlaceName returns a boolean if a field has been set.
+func (o *GetSpatialPartyResponsePartyMembers) HasPlaceName() bool {
+	if o != nil && o.PlaceName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPlaceName gets a reference to the given NullableString and assigns it to the PlaceName field.
+func (o *GetSpatialPartyResponsePartyMembers) SetPlaceName(v string) {
+	o.PlaceName.Set(&v)
+}
+// SetPlaceNameNil sets the value for PlaceName to be an explicit nil
+func (o *GetSpatialPartyResponsePartyMembers) SetPlaceNameNil() {
+	o.PlaceName.Set(nil)
+}
+
+// UnsetPlaceName ensures that no value is present for PlaceName, not even an explicit nil
+func (o *GetSpatialPartyResponsePartyMembers) UnsetPlaceName() {
+	o.PlaceName.Unset()
+}
+
+// GetCopy returns the Copy field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetSpatialPartyResponsePartyMembers) GetCopy() float32 {
+	if o == nil || o.Copy.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Copy.Get()
+}
+
+// GetCopyOk returns a tuple with the Copy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetSpatialPartyResponsePartyMembers) GetCopyOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Copy.Get(), o.Copy.IsSet()
+}
+
+// HasCopy returns a boolean if a field has been set.
+func (o *GetSpatialPartyResponsePartyMembers) HasCopy() bool {
+	if o != nil && o.Copy.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCopy gets a reference to the given NullableFloat32 and assigns it to the Copy field.
+func (o *GetSpatialPartyResponsePartyMembers) SetCopy(v float32) {
+	o.Copy.Set(&v)
+}
+// SetCopyNil sets the value for Copy to be an explicit nil
+func (o *GetSpatialPartyResponsePartyMembers) SetCopyNil() {
+	o.Copy.Set(nil)
+}
+
+// UnsetCopy ensures that no value is present for Copy, not even an explicit nil
+func (o *GetSpatialPartyResponsePartyMembers) UnsetCopy() {
+	o.Copy.Unset()
+}
+
+func (o GetSpatialPartyResponsePartyMembers) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["userId"] = o.UserId
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["role"] = o.Role
+	}
+	if true {
+		toSerialize["joinedAt"] = o.JoinedAt
+	}
+	if o.Place.IsSet() {
+		toSerialize["place"] = o.Place.Get()
+	}
+	if o.PlaceName.IsSet() {
+		toSerialize["placeName"] = o.PlaceName.Get()
+	}
+	if o.Copy.IsSet() {
+		toSerialize["copy"] = o.Copy.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetSpatialPartyResponsePartyMembers struct {
+	value *GetSpatialPartyResponsePartyMembers
+	isSet bool
+}
+
+func (v NullableGetSpatialPartyResponsePartyMembers) Get() *GetSpatialPartyResponsePartyMembers {
+	return v.value
+}
+
+func (v *NullableGetSpatialPartyResponsePartyMembers) Set(val *GetSpatialPartyResponsePartyMembers) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetSpatialPartyResponsePartyMembers) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetSpatialPartyResponsePartyMembers) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetSpatialPartyResponsePartyMembers(val *GetSpatialPartyResponsePartyMembers) *NullableGetSpatialPartyResponsePartyMembers {
+	return &NullableGetSpatialPartyResponsePartyMembers{value: val, isSet: true}
+}
+
+func (v NullableGetSpatialPartyResponsePartyMembers) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetSpatialPartyResponsePartyMembers) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetSpatialPropertyResponse struct for GetSpatialPropertyResponse
+type GetSpatialPropertyResponse struct {
+	Data GetSpatialPropertyResponseData `json:"data"`
+}
+
+// NewGetSpatialPropertyResponse instantiates a new GetSpatialPropertyResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetSpatialPropertyResponse(data GetSpatialPropertyResponseData) *GetSpatialPropertyResponse {
+	this := GetSpatialPropertyResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetSpatialPropertyResponseWithDefaults instantiates a new GetSpatialPropertyResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetSpatialPropertyResponseWithDefaults() *GetSpatialPropertyResponse {
+	this := GetSpatialPropertyResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetSpatialPropertyResponse) GetData() GetSpatialPropertyResponseData {
+	if o == nil {
+		var ret GetSpatialPropertyResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetSpatialPropertyResponse) GetDataOk() (*GetSpatialPropertyResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetSpatialPropertyResponse) SetData(v GetSpatialPropertyResponseData) {
+	o.Data = v
+}
+
+func (o GetSpatialPropertyResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetSpatialPropertyResponse struct {
+	value *GetSpatialPropertyResponse
+	isSet bool
+}
+
+func (v NullableGetSpatialPropertyResponse) Get() *GetSpatialPropertyResponse {
+	return v.value
+}
+
+func (v *NullableGetSpatialPropertyResponse) Set(val *GetSpatialPropertyResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetSpatialPropertyResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetSpatialPropertyResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetSpatialPropertyResponse(val *GetSpatialPropertyResponse) *NullableGetSpatialPropertyResponse {
+	return &NullableGetSpatialPropertyResponse{value: val, isSet: true}
+}
+
+func (v NullableGetSpatialPropertyResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetSpatialPropertyResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // GetSpatialPropertyResponseData struct for GetSpatialPropertyResponseData
 type GetSpatialPropertyResponseData struct {
 	Enabled bool `json:"enabled"`
@@ -10550,1550 +12141,6 @@ func (v NullableGetSpatialSceneWarehouseResponseDataZones) MarshalJSON() ([]byte
 }
 
 func (v *NullableGetSpatialSceneWarehouseResponseDataZones) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetSpatialSceneWarehouseResponseDataZonesSize struct for GetSpatialSceneWarehouseResponseDataZonesSize
-type GetSpatialSceneWarehouseResponseDataZonesSize struct {
-	X float32 `json:"x"`
-	Z float32 `json:"z"`
-}
-
-// NewGetSpatialSceneWarehouseResponseDataZonesSize instantiates a new GetSpatialSceneWarehouseResponseDataZonesSize object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetSpatialSceneWarehouseResponseDataZonesSize(x float32, z float32) *GetSpatialSceneWarehouseResponseDataZonesSize {
-	this := GetSpatialSceneWarehouseResponseDataZonesSize{}
-	this.X = x
-	this.Z = z
-	return &this
-}
-
-// NewGetSpatialSceneWarehouseResponseDataZonesSizeWithDefaults instantiates a new GetSpatialSceneWarehouseResponseDataZonesSize object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetSpatialSceneWarehouseResponseDataZonesSizeWithDefaults() *GetSpatialSceneWarehouseResponseDataZonesSize {
-	this := GetSpatialSceneWarehouseResponseDataZonesSize{}
-	return &this
-}
-
-// GetX returns the X field value
-func (o *GetSpatialSceneWarehouseResponseDataZonesSize) GetX() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.X
-}
-
-// GetXOk returns a tuple with the X field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialSceneWarehouseResponseDataZonesSize) GetXOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.X, true
-}
-
-// SetX sets field value
-func (o *GetSpatialSceneWarehouseResponseDataZonesSize) SetX(v float32) {
-	o.X = v
-}
-
-// GetZ returns the Z field value
-func (o *GetSpatialSceneWarehouseResponseDataZonesSize) GetZ() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Z
-}
-
-// GetZOk returns a tuple with the Z field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialSceneWarehouseResponseDataZonesSize) GetZOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Z, true
-}
-
-// SetZ sets field value
-func (o *GetSpatialSceneWarehouseResponseDataZonesSize) SetZ(v float32) {
-	o.Z = v
-}
-
-func (o GetSpatialSceneWarehouseResponseDataZonesSize) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["x"] = o.X
-	}
-	if true {
-		toSerialize["z"] = o.Z
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetSpatialSceneWarehouseResponseDataZonesSize struct {
-	value *GetSpatialSceneWarehouseResponseDataZonesSize
-	isSet bool
-}
-
-func (v NullableGetSpatialSceneWarehouseResponseDataZonesSize) Get() *GetSpatialSceneWarehouseResponseDataZonesSize {
-	return v.value
-}
-
-func (v *NullableGetSpatialSceneWarehouseResponseDataZonesSize) Set(val *GetSpatialSceneWarehouseResponseDataZonesSize) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetSpatialSceneWarehouseResponseDataZonesSize) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetSpatialSceneWarehouseResponseDataZonesSize) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetSpatialSceneWarehouseResponseDataZonesSize(val *GetSpatialSceneWarehouseResponseDataZonesSize) *NullableGetSpatialSceneWarehouseResponseDataZonesSize {
-	return &NullableGetSpatialSceneWarehouseResponseDataZonesSize{value: val, isSet: true}
-}
-
-func (v NullableGetSpatialSceneWarehouseResponseDataZonesSize) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetSpatialSceneWarehouseResponseDataZonesSize) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetSpatialSceneWindowResponse struct for GetSpatialSceneWindowResponse
-type GetSpatialSceneWindowResponse struct {
-	Data GetSpatialSceneWindowResponseData `json:"data"`
-}
-
-// NewGetSpatialSceneWindowResponse instantiates a new GetSpatialSceneWindowResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetSpatialSceneWindowResponse(data GetSpatialSceneWindowResponseData) *GetSpatialSceneWindowResponse {
-	this := GetSpatialSceneWindowResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewGetSpatialSceneWindowResponseWithDefaults instantiates a new GetSpatialSceneWindowResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetSpatialSceneWindowResponseWithDefaults() *GetSpatialSceneWindowResponse {
-	this := GetSpatialSceneWindowResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *GetSpatialSceneWindowResponse) GetData() GetSpatialSceneWindowResponseData {
-	if o == nil {
-		var ret GetSpatialSceneWindowResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialSceneWindowResponse) GetDataOk() (*GetSpatialSceneWindowResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *GetSpatialSceneWindowResponse) SetData(v GetSpatialSceneWindowResponseData) {
-	o.Data = v
-}
-
-func (o GetSpatialSceneWindowResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetSpatialSceneWindowResponse struct {
-	value *GetSpatialSceneWindowResponse
-	isSet bool
-}
-
-func (v NullableGetSpatialSceneWindowResponse) Get() *GetSpatialSceneWindowResponse {
-	return v.value
-}
-
-func (v *NullableGetSpatialSceneWindowResponse) Set(val *GetSpatialSceneWindowResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetSpatialSceneWindowResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetSpatialSceneWindowResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetSpatialSceneWindowResponse(val *GetSpatialSceneWindowResponse) *NullableGetSpatialSceneWindowResponse {
-	return &NullableGetSpatialSceneWindowResponse{value: val, isSet: true}
-}
-
-func (v NullableGetSpatialSceneWindowResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetSpatialSceneWindowResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetSpatialSceneWindowResponseData struct for GetSpatialSceneWindowResponseData
-type GetSpatialSceneWindowResponseData struct {
-	Picks []string `json:"picks"`
-	Choices []GetSpatialSceneWindowResponseDataChoices `json:"choices"`
-}
-
-// NewGetSpatialSceneWindowResponseData instantiates a new GetSpatialSceneWindowResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetSpatialSceneWindowResponseData(picks []string, choices []GetSpatialSceneWindowResponseDataChoices) *GetSpatialSceneWindowResponseData {
-	this := GetSpatialSceneWindowResponseData{}
-	this.Picks = picks
-	this.Choices = choices
-	return &this
-}
-
-// NewGetSpatialSceneWindowResponseDataWithDefaults instantiates a new GetSpatialSceneWindowResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetSpatialSceneWindowResponseDataWithDefaults() *GetSpatialSceneWindowResponseData {
-	this := GetSpatialSceneWindowResponseData{}
-	return &this
-}
-
-// GetPicks returns the Picks field value
-func (o *GetSpatialSceneWindowResponseData) GetPicks() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Picks
-}
-
-// GetPicksOk returns a tuple with the Picks field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialSceneWindowResponseData) GetPicksOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Picks, true
-}
-
-// SetPicks sets field value
-func (o *GetSpatialSceneWindowResponseData) SetPicks(v []string) {
-	o.Picks = v
-}
-
-// GetChoices returns the Choices field value
-func (o *GetSpatialSceneWindowResponseData) GetChoices() []GetSpatialSceneWindowResponseDataChoices {
-	if o == nil {
-		var ret []GetSpatialSceneWindowResponseDataChoices
-		return ret
-	}
-
-	return o.Choices
-}
-
-// GetChoicesOk returns a tuple with the Choices field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialSceneWindowResponseData) GetChoicesOk() ([]GetSpatialSceneWindowResponseDataChoices, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Choices, true
-}
-
-// SetChoices sets field value
-func (o *GetSpatialSceneWindowResponseData) SetChoices(v []GetSpatialSceneWindowResponseDataChoices) {
-	o.Choices = v
-}
-
-func (o GetSpatialSceneWindowResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["picks"] = o.Picks
-	}
-	if true {
-		toSerialize["choices"] = o.Choices
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetSpatialSceneWindowResponseData struct {
-	value *GetSpatialSceneWindowResponseData
-	isSet bool
-}
-
-func (v NullableGetSpatialSceneWindowResponseData) Get() *GetSpatialSceneWindowResponseData {
-	return v.value
-}
-
-func (v *NullableGetSpatialSceneWindowResponseData) Set(val *GetSpatialSceneWindowResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetSpatialSceneWindowResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetSpatialSceneWindowResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetSpatialSceneWindowResponseData(val *GetSpatialSceneWindowResponseData) *NullableGetSpatialSceneWindowResponseData {
-	return &NullableGetSpatialSceneWindowResponseData{value: val, isSet: true}
-}
-
-func (v NullableGetSpatialSceneWindowResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetSpatialSceneWindowResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetSpatialSceneWindowResponseDataChoices struct for GetSpatialSceneWindowResponseDataChoices
-type GetSpatialSceneWindowResponseDataChoices struct {
-	ListingId string `json:"listingId"`
-	Slug string `json:"slug"`
-	Title string `json:"title"`
-	PriceCents float32 `json:"priceCents"`
-	ImageUrl NullableString `json:"imageUrl,omitempty"`
-	Model NullableString `json:"model,omitempty"`
-	// A catalogue piece in one of Crossly's storefronts (api catalogue-room.ts): its market page's path (`/shop/market/...`, shared marketSkuPath). Such a piece is not a listing -- no price of its own (`priceCents` 0), nothing to cart or offer on; the card says \"See prices\" and opens the market page with its asks, bids and sales.
-	Market NullableString `json:"market,omitempty"`
-}
-
-// NewGetSpatialSceneWindowResponseDataChoices instantiates a new GetSpatialSceneWindowResponseDataChoices object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetSpatialSceneWindowResponseDataChoices(listingId string, slug string, title string, priceCents float32) *GetSpatialSceneWindowResponseDataChoices {
-	this := GetSpatialSceneWindowResponseDataChoices{}
-	this.ListingId = listingId
-	this.Slug = slug
-	this.Title = title
-	this.PriceCents = priceCents
-	return &this
-}
-
-// NewGetSpatialSceneWindowResponseDataChoicesWithDefaults instantiates a new GetSpatialSceneWindowResponseDataChoices object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetSpatialSceneWindowResponseDataChoicesWithDefaults() *GetSpatialSceneWindowResponseDataChoices {
-	this := GetSpatialSceneWindowResponseDataChoices{}
-	return &this
-}
-
-// GetListingId returns the ListingId field value
-func (o *GetSpatialSceneWindowResponseDataChoices) GetListingId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ListingId
-}
-
-// GetListingIdOk returns a tuple with the ListingId field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialSceneWindowResponseDataChoices) GetListingIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ListingId, true
-}
-
-// SetListingId sets field value
-func (o *GetSpatialSceneWindowResponseDataChoices) SetListingId(v string) {
-	o.ListingId = v
-}
-
-// GetSlug returns the Slug field value
-func (o *GetSpatialSceneWindowResponseDataChoices) GetSlug() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Slug
-}
-
-// GetSlugOk returns a tuple with the Slug field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialSceneWindowResponseDataChoices) GetSlugOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Slug, true
-}
-
-// SetSlug sets field value
-func (o *GetSpatialSceneWindowResponseDataChoices) SetSlug(v string) {
-	o.Slug = v
-}
-
-// GetTitle returns the Title field value
-func (o *GetSpatialSceneWindowResponseDataChoices) GetTitle() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Title
-}
-
-// GetTitleOk returns a tuple with the Title field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialSceneWindowResponseDataChoices) GetTitleOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Title, true
-}
-
-// SetTitle sets field value
-func (o *GetSpatialSceneWindowResponseDataChoices) SetTitle(v string) {
-	o.Title = v
-}
-
-// GetPriceCents returns the PriceCents field value
-func (o *GetSpatialSceneWindowResponseDataChoices) GetPriceCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.PriceCents
-}
-
-// GetPriceCentsOk returns a tuple with the PriceCents field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialSceneWindowResponseDataChoices) GetPriceCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PriceCents, true
-}
-
-// SetPriceCents sets field value
-func (o *GetSpatialSceneWindowResponseDataChoices) SetPriceCents(v float32) {
-	o.PriceCents = v
-}
-
-// GetImageUrl returns the ImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetSpatialSceneWindowResponseDataChoices) GetImageUrl() string {
-	if o == nil || o.ImageUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ImageUrl.Get()
-}
-
-// GetImageUrlOk returns a tuple with the ImageUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetSpatialSceneWindowResponseDataChoices) GetImageUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ImageUrl.Get(), o.ImageUrl.IsSet()
-}
-
-// HasImageUrl returns a boolean if a field has been set.
-func (o *GetSpatialSceneWindowResponseDataChoices) HasImageUrl() bool {
-	if o != nil && o.ImageUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetImageUrl gets a reference to the given NullableString and assigns it to the ImageUrl field.
-func (o *GetSpatialSceneWindowResponseDataChoices) SetImageUrl(v string) {
-	o.ImageUrl.Set(&v)
-}
-// SetImageUrlNil sets the value for ImageUrl to be an explicit nil
-func (o *GetSpatialSceneWindowResponseDataChoices) SetImageUrlNil() {
-	o.ImageUrl.Set(nil)
-}
-
-// UnsetImageUrl ensures that no value is present for ImageUrl, not even an explicit nil
-func (o *GetSpatialSceneWindowResponseDataChoices) UnsetImageUrl() {
-	o.ImageUrl.Unset()
-}
-
-// GetModel returns the Model field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetSpatialSceneWindowResponseDataChoices) GetModel() string {
-	if o == nil || o.Model.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Model.Get()
-}
-
-// GetModelOk returns a tuple with the Model field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetSpatialSceneWindowResponseDataChoices) GetModelOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Model.Get(), o.Model.IsSet()
-}
-
-// HasModel returns a boolean if a field has been set.
-func (o *GetSpatialSceneWindowResponseDataChoices) HasModel() bool {
-	if o != nil && o.Model.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetModel gets a reference to the given NullableString and assigns it to the Model field.
-func (o *GetSpatialSceneWindowResponseDataChoices) SetModel(v string) {
-	o.Model.Set(&v)
-}
-// SetModelNil sets the value for Model to be an explicit nil
-func (o *GetSpatialSceneWindowResponseDataChoices) SetModelNil() {
-	o.Model.Set(nil)
-}
-
-// UnsetModel ensures that no value is present for Model, not even an explicit nil
-func (o *GetSpatialSceneWindowResponseDataChoices) UnsetModel() {
-	o.Model.Unset()
-}
-
-// GetMarket returns the Market field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetSpatialSceneWindowResponseDataChoices) GetMarket() string {
-	if o == nil || o.Market.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Market.Get()
-}
-
-// GetMarketOk returns a tuple with the Market field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetSpatialSceneWindowResponseDataChoices) GetMarketOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Market.Get(), o.Market.IsSet()
-}
-
-// HasMarket returns a boolean if a field has been set.
-func (o *GetSpatialSceneWindowResponseDataChoices) HasMarket() bool {
-	if o != nil && o.Market.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMarket gets a reference to the given NullableString and assigns it to the Market field.
-func (o *GetSpatialSceneWindowResponseDataChoices) SetMarket(v string) {
-	o.Market.Set(&v)
-}
-// SetMarketNil sets the value for Market to be an explicit nil
-func (o *GetSpatialSceneWindowResponseDataChoices) SetMarketNil() {
-	o.Market.Set(nil)
-}
-
-// UnsetMarket ensures that no value is present for Market, not even an explicit nil
-func (o *GetSpatialSceneWindowResponseDataChoices) UnsetMarket() {
-	o.Market.Unset()
-}
-
-func (o GetSpatialSceneWindowResponseDataChoices) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["listingId"] = o.ListingId
-	}
-	if true {
-		toSerialize["slug"] = o.Slug
-	}
-	if true {
-		toSerialize["title"] = o.Title
-	}
-	if true {
-		toSerialize["priceCents"] = o.PriceCents
-	}
-	if o.ImageUrl.IsSet() {
-		toSerialize["imageUrl"] = o.ImageUrl.Get()
-	}
-	if o.Model.IsSet() {
-		toSerialize["model"] = o.Model.Get()
-	}
-	if o.Market.IsSet() {
-		toSerialize["market"] = o.Market.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetSpatialSceneWindowResponseDataChoices struct {
-	value *GetSpatialSceneWindowResponseDataChoices
-	isSet bool
-}
-
-func (v NullableGetSpatialSceneWindowResponseDataChoices) Get() *GetSpatialSceneWindowResponseDataChoices {
-	return v.value
-}
-
-func (v *NullableGetSpatialSceneWindowResponseDataChoices) Set(val *GetSpatialSceneWindowResponseDataChoices) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetSpatialSceneWindowResponseDataChoices) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetSpatialSceneWindowResponseDataChoices) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetSpatialSceneWindowResponseDataChoices(val *GetSpatialSceneWindowResponseDataChoices) *NullableGetSpatialSceneWindowResponseDataChoices {
-	return &NullableGetSpatialSceneWindowResponseDataChoices{value: val, isSet: true}
-}
-
-func (v NullableGetSpatialSceneWindowResponseDataChoices) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetSpatialSceneWindowResponseDataChoices) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetSpatialShopNeighbourhoodResponse struct for GetSpatialShopNeighbourhoodResponse
-type GetSpatialShopNeighbourhoodResponse struct {
-	Data GetSpatialShopNeighbourhoodResponseData `json:"data"`
-}
-
-// NewGetSpatialShopNeighbourhoodResponse instantiates a new GetSpatialShopNeighbourhoodResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetSpatialShopNeighbourhoodResponse(data GetSpatialShopNeighbourhoodResponseData) *GetSpatialShopNeighbourhoodResponse {
-	this := GetSpatialShopNeighbourhoodResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewGetSpatialShopNeighbourhoodResponseWithDefaults instantiates a new GetSpatialShopNeighbourhoodResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetSpatialShopNeighbourhoodResponseWithDefaults() *GetSpatialShopNeighbourhoodResponse {
-	this := GetSpatialShopNeighbourhoodResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *GetSpatialShopNeighbourhoodResponse) GetData() GetSpatialShopNeighbourhoodResponseData {
-	if o == nil {
-		var ret GetSpatialShopNeighbourhoodResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialShopNeighbourhoodResponse) GetDataOk() (*GetSpatialShopNeighbourhoodResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *GetSpatialShopNeighbourhoodResponse) SetData(v GetSpatialShopNeighbourhoodResponseData) {
-	o.Data = v
-}
-
-func (o GetSpatialShopNeighbourhoodResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetSpatialShopNeighbourhoodResponse struct {
-	value *GetSpatialShopNeighbourhoodResponse
-	isSet bool
-}
-
-func (v NullableGetSpatialShopNeighbourhoodResponse) Get() *GetSpatialShopNeighbourhoodResponse {
-	return v.value
-}
-
-func (v *NullableGetSpatialShopNeighbourhoodResponse) Set(val *GetSpatialShopNeighbourhoodResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetSpatialShopNeighbourhoodResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetSpatialShopNeighbourhoodResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetSpatialShopNeighbourhoodResponse(val *GetSpatialShopNeighbourhoodResponse) *NullableGetSpatialShopNeighbourhoodResponse {
-	return &NullableGetSpatialShopNeighbourhoodResponse{value: val, isSet: true}
-}
-
-func (v NullableGetSpatialShopNeighbourhoodResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetSpatialShopNeighbourhoodResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetSpatialShopNeighbourhoodResponseData struct for GetSpatialShopNeighbourhoodResponseData
-type GetSpatialShopNeighbourhoodResponseData struct {
-	Shop interface{} `json:"shop"`
-	Home interface{} `json:"home,omitempty"`
-	Suggested NullableString `json:"suggested,omitempty"`
-	Options []ListNeighbourhoodsItem `json:"options"`
-}
-
-// NewGetSpatialShopNeighbourhoodResponseData instantiates a new GetSpatialShopNeighbourhoodResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetSpatialShopNeighbourhoodResponseData(shop interface{}, options []ListNeighbourhoodsItem) *GetSpatialShopNeighbourhoodResponseData {
-	this := GetSpatialShopNeighbourhoodResponseData{}
-	this.Shop = shop
-	this.Options = options
-	return &this
-}
-
-// NewGetSpatialShopNeighbourhoodResponseDataWithDefaults instantiates a new GetSpatialShopNeighbourhoodResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetSpatialShopNeighbourhoodResponseDataWithDefaults() *GetSpatialShopNeighbourhoodResponseData {
-	this := GetSpatialShopNeighbourhoodResponseData{}
-	return &this
-}
-
-// GetShop returns the Shop field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *GetSpatialShopNeighbourhoodResponseData) GetShop() interface{} {
-	if o == nil {
-		var ret interface{}
-		return ret
-	}
-
-	return o.Shop
-}
-
-// GetShopOk returns a tuple with the Shop field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetSpatialShopNeighbourhoodResponseData) GetShopOk() (*interface{}, bool) {
-	if o == nil || o.Shop == nil {
-		return nil, false
-	}
-	return &o.Shop, true
-}
-
-// SetShop sets field value
-func (o *GetSpatialShopNeighbourhoodResponseData) SetShop(v interface{}) {
-	o.Shop = v
-}
-
-// GetHome returns the Home field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetSpatialShopNeighbourhoodResponseData) GetHome() interface{} {
-	if o == nil  {
-		var ret interface{}
-		return ret
-	}
-	return o.Home
-}
-
-// GetHomeOk returns a tuple with the Home field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetSpatialShopNeighbourhoodResponseData) GetHomeOk() (*interface{}, bool) {
-	if o == nil || o.Home == nil {
-		return nil, false
-	}
-	return &o.Home, true
-}
-
-// HasHome returns a boolean if a field has been set.
-func (o *GetSpatialShopNeighbourhoodResponseData) HasHome() bool {
-	if o != nil && o.Home != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetHome gets a reference to the given interface{} and assigns it to the Home field.
-func (o *GetSpatialShopNeighbourhoodResponseData) SetHome(v interface{}) {
-	o.Home = v
-}
-
-// GetSuggested returns the Suggested field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetSpatialShopNeighbourhoodResponseData) GetSuggested() string {
-	if o == nil || o.Suggested.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Suggested.Get()
-}
-
-// GetSuggestedOk returns a tuple with the Suggested field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetSpatialShopNeighbourhoodResponseData) GetSuggestedOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Suggested.Get(), o.Suggested.IsSet()
-}
-
-// HasSuggested returns a boolean if a field has been set.
-func (o *GetSpatialShopNeighbourhoodResponseData) HasSuggested() bool {
-	if o != nil && o.Suggested.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSuggested gets a reference to the given NullableString and assigns it to the Suggested field.
-func (o *GetSpatialShopNeighbourhoodResponseData) SetSuggested(v string) {
-	o.Suggested.Set(&v)
-}
-// SetSuggestedNil sets the value for Suggested to be an explicit nil
-func (o *GetSpatialShopNeighbourhoodResponseData) SetSuggestedNil() {
-	o.Suggested.Set(nil)
-}
-
-// UnsetSuggested ensures that no value is present for Suggested, not even an explicit nil
-func (o *GetSpatialShopNeighbourhoodResponseData) UnsetSuggested() {
-	o.Suggested.Unset()
-}
-
-// GetOptions returns the Options field value
-func (o *GetSpatialShopNeighbourhoodResponseData) GetOptions() []ListNeighbourhoodsItem {
-	if o == nil {
-		var ret []ListNeighbourhoodsItem
-		return ret
-	}
-
-	return o.Options
-}
-
-// GetOptionsOk returns a tuple with the Options field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialShopNeighbourhoodResponseData) GetOptionsOk() ([]ListNeighbourhoodsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Options, true
-}
-
-// SetOptions sets field value
-func (o *GetSpatialShopNeighbourhoodResponseData) SetOptions(v []ListNeighbourhoodsItem) {
-	o.Options = v
-}
-
-func (o GetSpatialShopNeighbourhoodResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if o.Shop != nil {
-		toSerialize["shop"] = o.Shop
-	}
-	if o.Home != nil {
-		toSerialize["home"] = o.Home
-	}
-	if o.Suggested.IsSet() {
-		toSerialize["suggested"] = o.Suggested.Get()
-	}
-	if true {
-		toSerialize["options"] = o.Options
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetSpatialShopNeighbourhoodResponseData struct {
-	value *GetSpatialShopNeighbourhoodResponseData
-	isSet bool
-}
-
-func (v NullableGetSpatialShopNeighbourhoodResponseData) Get() *GetSpatialShopNeighbourhoodResponseData {
-	return v.value
-}
-
-func (v *NullableGetSpatialShopNeighbourhoodResponseData) Set(val *GetSpatialShopNeighbourhoodResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetSpatialShopNeighbourhoodResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetSpatialShopNeighbourhoodResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetSpatialShopNeighbourhoodResponseData(val *GetSpatialShopNeighbourhoodResponseData) *NullableGetSpatialShopNeighbourhoodResponseData {
-	return &NullableGetSpatialShopNeighbourhoodResponseData{value: val, isSet: true}
-}
-
-func (v NullableGetSpatialShopNeighbourhoodResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetSpatialShopNeighbourhoodResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetSpatialShopNeighbourhoodResponseDataOneOf1Home struct for GetSpatialShopNeighbourhoodResponseDataOneOf1Home
-type GetSpatialShopNeighbourhoodResponseDataOneOf1Home struct {
-	Street string `json:"street"`
-	Name string `json:"name"`
-	Index float32 `json:"index"`
-	Address string `json:"address"`
-	Label string `json:"label"`
-}
-
-// NewGetSpatialShopNeighbourhoodResponseDataOneOf1Home instantiates a new GetSpatialShopNeighbourhoodResponseDataOneOf1Home object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetSpatialShopNeighbourhoodResponseDataOneOf1Home(street string, name string, index float32, address string, label string) *GetSpatialShopNeighbourhoodResponseDataOneOf1Home {
-	this := GetSpatialShopNeighbourhoodResponseDataOneOf1Home{}
-	this.Street = street
-	this.Name = name
-	this.Index = index
-	this.Address = address
-	this.Label = label
-	return &this
-}
-
-// NewGetSpatialShopNeighbourhoodResponseDataOneOf1HomeWithDefaults instantiates a new GetSpatialShopNeighbourhoodResponseDataOneOf1Home object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetSpatialShopNeighbourhoodResponseDataOneOf1HomeWithDefaults() *GetSpatialShopNeighbourhoodResponseDataOneOf1Home {
-	this := GetSpatialShopNeighbourhoodResponseDataOneOf1Home{}
-	return &this
-}
-
-// GetStreet returns the Street field value
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Home) GetStreet() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Street
-}
-
-// GetStreetOk returns a tuple with the Street field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Home) GetStreetOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Street, true
-}
-
-// SetStreet sets field value
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Home) SetStreet(v string) {
-	o.Street = v
-}
-
-// GetName returns the Name field value
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Home) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Home) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Home) SetName(v string) {
-	o.Name = v
-}
-
-// GetIndex returns the Index field value
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Home) GetIndex() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Index
-}
-
-// GetIndexOk returns a tuple with the Index field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Home) GetIndexOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Index, true
-}
-
-// SetIndex sets field value
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Home) SetIndex(v float32) {
-	o.Index = v
-}
-
-// GetAddress returns the Address field value
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Home) GetAddress() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Address
-}
-
-// GetAddressOk returns a tuple with the Address field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Home) GetAddressOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Address, true
-}
-
-// SetAddress sets field value
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Home) SetAddress(v string) {
-	o.Address = v
-}
-
-// GetLabel returns the Label field value
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Home) GetLabel() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Label
-}
-
-// GetLabelOk returns a tuple with the Label field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Home) GetLabelOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Label, true
-}
-
-// SetLabel sets field value
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Home) SetLabel(v string) {
-	o.Label = v
-}
-
-func (o GetSpatialShopNeighbourhoodResponseDataOneOf1Home) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["street"] = o.Street
-	}
-	if true {
-		toSerialize["name"] = o.Name
-	}
-	if true {
-		toSerialize["index"] = o.Index
-	}
-	if true {
-		toSerialize["address"] = o.Address
-	}
-	if true {
-		toSerialize["label"] = o.Label
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Home struct {
-	value *GetSpatialShopNeighbourhoodResponseDataOneOf1Home
-	isSet bool
-}
-
-func (v NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Home) Get() *GetSpatialShopNeighbourhoodResponseDataOneOf1Home {
-	return v.value
-}
-
-func (v *NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Home) Set(val *GetSpatialShopNeighbourhoodResponseDataOneOf1Home) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Home) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Home) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetSpatialShopNeighbourhoodResponseDataOneOf1Home(val *GetSpatialShopNeighbourhoodResponseDataOneOf1Home) *NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Home {
-	return &NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Home{value: val, isSet: true}
-}
-
-func (v NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Home) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Home) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetSpatialShopNeighbourhoodResponseDataOneOf1Shop struct for GetSpatialShopNeighbourhoodResponseDataOneOf1Shop
-type GetSpatialShopNeighbourhoodResponseDataOneOf1Shop struct {
-	Id string `json:"id"`
-	Name string `json:"name"`
-	Visibility string `json:"visibility"`
-}
-
-// NewGetSpatialShopNeighbourhoodResponseDataOneOf1Shop instantiates a new GetSpatialShopNeighbourhoodResponseDataOneOf1Shop object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetSpatialShopNeighbourhoodResponseDataOneOf1Shop(id string, name string, visibility string) *GetSpatialShopNeighbourhoodResponseDataOneOf1Shop {
-	this := GetSpatialShopNeighbourhoodResponseDataOneOf1Shop{}
-	this.Id = id
-	this.Name = name
-	this.Visibility = visibility
-	return &this
-}
-
-// NewGetSpatialShopNeighbourhoodResponseDataOneOf1ShopWithDefaults instantiates a new GetSpatialShopNeighbourhoodResponseDataOneOf1Shop object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetSpatialShopNeighbourhoodResponseDataOneOf1ShopWithDefaults() *GetSpatialShopNeighbourhoodResponseDataOneOf1Shop {
-	this := GetSpatialShopNeighbourhoodResponseDataOneOf1Shop{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Shop) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Shop) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Shop) SetId(v string) {
-	o.Id = v
-}
-
-// GetName returns the Name field value
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Shop) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Shop) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Shop) SetName(v string) {
-	o.Name = v
-}
-
-// GetVisibility returns the Visibility field value
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Shop) GetVisibility() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Visibility
-}
-
-// GetVisibilityOk returns a tuple with the Visibility field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Shop) GetVisibilityOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Visibility, true
-}
-
-// SetVisibility sets field value
-func (o *GetSpatialShopNeighbourhoodResponseDataOneOf1Shop) SetVisibility(v string) {
-	o.Visibility = v
-}
-
-func (o GetSpatialShopNeighbourhoodResponseDataOneOf1Shop) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["name"] = o.Name
-	}
-	if true {
-		toSerialize["visibility"] = o.Visibility
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Shop struct {
-	value *GetSpatialShopNeighbourhoodResponseDataOneOf1Shop
-	isSet bool
-}
-
-func (v NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Shop) Get() *GetSpatialShopNeighbourhoodResponseDataOneOf1Shop {
-	return v.value
-}
-
-func (v *NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Shop) Set(val *GetSpatialShopNeighbourhoodResponseDataOneOf1Shop) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Shop) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Shop) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetSpatialShopNeighbourhoodResponseDataOneOf1Shop(val *GetSpatialShopNeighbourhoodResponseDataOneOf1Shop) *NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Shop {
-	return &NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Shop{value: val, isSet: true}
-}
-
-func (v NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Shop) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetSpatialShopNeighbourhoodResponseDataOneOf1Shop) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetSpatialShopStaffResponse struct for GetSpatialShopStaffResponse
-type GetSpatialShopStaffResponse struct {
-	Data GetSpatialShopStaffResponseData `json:"data"`
-}
-
-// NewGetSpatialShopStaffResponse instantiates a new GetSpatialShopStaffResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetSpatialShopStaffResponse(data GetSpatialShopStaffResponseData) *GetSpatialShopStaffResponse {
-	this := GetSpatialShopStaffResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewGetSpatialShopStaffResponseWithDefaults instantiates a new GetSpatialShopStaffResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetSpatialShopStaffResponseWithDefaults() *GetSpatialShopStaffResponse {
-	this := GetSpatialShopStaffResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *GetSpatialShopStaffResponse) GetData() GetSpatialShopStaffResponseData {
-	if o == nil {
-		var ret GetSpatialShopStaffResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialShopStaffResponse) GetDataOk() (*GetSpatialShopStaffResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *GetSpatialShopStaffResponse) SetData(v GetSpatialShopStaffResponseData) {
-	o.Data = v
-}
-
-func (o GetSpatialShopStaffResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetSpatialShopStaffResponse struct {
-	value *GetSpatialShopStaffResponse
-	isSet bool
-}
-
-func (v NullableGetSpatialShopStaffResponse) Get() *GetSpatialShopStaffResponse {
-	return v.value
-}
-
-func (v *NullableGetSpatialShopStaffResponse) Set(val *GetSpatialShopStaffResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetSpatialShopStaffResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetSpatialShopStaffResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetSpatialShopStaffResponse(val *GetSpatialShopStaffResponse) *NullableGetSpatialShopStaffResponse {
-	return &NullableGetSpatialShopStaffResponse{value: val, isSet: true}
-}
-
-func (v NullableGetSpatialShopStaffResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetSpatialShopStaffResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// GetSpatialShopStaffResponseData struct for GetSpatialShopStaffResponseData
-type GetSpatialShopStaffResponseData struct {
-	Enabled bool `json:"enabled"`
-	ShopId interface{} `json:"shopId"`
-	Staff interface{} `json:"staff"`
-}
-
-// NewGetSpatialShopStaffResponseData instantiates a new GetSpatialShopStaffResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewGetSpatialShopStaffResponseData(enabled bool, shopId interface{}, staff interface{}) *GetSpatialShopStaffResponseData {
-	this := GetSpatialShopStaffResponseData{}
-	this.Enabled = enabled
-	this.ShopId = shopId
-	this.Staff = staff
-	return &this
-}
-
-// NewGetSpatialShopStaffResponseDataWithDefaults instantiates a new GetSpatialShopStaffResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewGetSpatialShopStaffResponseDataWithDefaults() *GetSpatialShopStaffResponseData {
-	this := GetSpatialShopStaffResponseData{}
-	return &this
-}
-
-// GetEnabled returns the Enabled field value
-func (o *GetSpatialShopStaffResponseData) GetEnabled() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Enabled
-}
-
-// GetEnabledOk returns a tuple with the Enabled field value
-// and a boolean to check if the value has been set.
-func (o *GetSpatialShopStaffResponseData) GetEnabledOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Enabled, true
-}
-
-// SetEnabled sets field value
-func (o *GetSpatialShopStaffResponseData) SetEnabled(v bool) {
-	o.Enabled = v
-}
-
-// GetShopId returns the ShopId field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *GetSpatialShopStaffResponseData) GetShopId() interface{} {
-	if o == nil {
-		var ret interface{}
-		return ret
-	}
-
-	return o.ShopId
-}
-
-// GetShopIdOk returns a tuple with the ShopId field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetSpatialShopStaffResponseData) GetShopIdOk() (*interface{}, bool) {
-	if o == nil || o.ShopId == nil {
-		return nil, false
-	}
-	return &o.ShopId, true
-}
-
-// SetShopId sets field value
-func (o *GetSpatialShopStaffResponseData) SetShopId(v interface{}) {
-	o.ShopId = v
-}
-
-// GetStaff returns the Staff field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *GetSpatialShopStaffResponseData) GetStaff() interface{} {
-	if o == nil {
-		var ret interface{}
-		return ret
-	}
-
-	return o.Staff
-}
-
-// GetStaffOk returns a tuple with the Staff field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetSpatialShopStaffResponseData) GetStaffOk() (*interface{}, bool) {
-	if o == nil || o.Staff == nil {
-		return nil, false
-	}
-	return &o.Staff, true
-}
-
-// SetStaff sets field value
-func (o *GetSpatialShopStaffResponseData) SetStaff(v interface{}) {
-	o.Staff = v
-}
-
-func (o GetSpatialShopStaffResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["enabled"] = o.Enabled
-	}
-	if o.ShopId != nil {
-		toSerialize["shopId"] = o.ShopId
-	}
-	if o.Staff != nil {
-		toSerialize["staff"] = o.Staff
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableGetSpatialShopStaffResponseData struct {
-	value *GetSpatialShopStaffResponseData
-	isSet bool
-}
-
-func (v NullableGetSpatialShopStaffResponseData) Get() *GetSpatialShopStaffResponseData {
-	return v.value
-}
-
-func (v *NullableGetSpatialShopStaffResponseData) Set(val *GetSpatialShopStaffResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableGetSpatialShopStaffResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableGetSpatialShopStaffResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableGetSpatialShopStaffResponseData(val *GetSpatialShopStaffResponseData) *NullableGetSpatialShopStaffResponseData {
-	return &NullableGetSpatialShopStaffResponseData{value: val, isSet: true}
-}
-
-func (v NullableGetSpatialShopStaffResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableGetSpatialShopStaffResponseData) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

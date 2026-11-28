@@ -30,8 +30,13 @@ type SavedViewsApiService service
 type ApiCreateSavedViewRequest struct {
 	ctx context.Context
 	ApiService *SavedViewsApiService
+	createSavedViewRequest *CreateSavedViewRequest
 }
 
+func (r ApiCreateSavedViewRequest) CreateSavedViewRequest(createSavedViewRequest CreateSavedViewRequest) ApiCreateSavedViewRequest {
+	r.createSavedViewRequest = &createSavedViewRequest
+	return r
+}
 
 func (r ApiCreateSavedViewRequest) Execute() (*ListSavedViewsItem, *http.Response, error) {
 	return r.ApiService.CreateSavedViewExecute(r)
@@ -70,9 +75,12 @@ func (a *SavedViewsApiService) CreateSavedViewExecute(r ApiCreateSavedViewReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createSavedViewRequest == nil {
+		return localVarReturnValue, nil, reportError("createSavedViewRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +96,8 @@ func (a *SavedViewsApiService) CreateSavedViewExecute(r ApiCreateSavedViewReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createSavedViewRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -514,8 +524,13 @@ type ApiUpdateSavedViewRequest struct {
 	ctx context.Context
 	ApiService *SavedViewsApiService
 	id string
+	updateSavedViewRequest *UpdateSavedViewRequest
 }
 
+func (r ApiUpdateSavedViewRequest) UpdateSavedViewRequest(updateSavedViewRequest UpdateSavedViewRequest) ApiUpdateSavedViewRequest {
+	r.updateSavedViewRequest = &updateSavedViewRequest
+	return r
+}
 
 func (r ApiUpdateSavedViewRequest) Execute() (*ListSavedViewsItem, *http.Response, error) {
 	return r.ApiService.UpdateSavedViewExecute(r)
@@ -557,9 +572,12 @@ func (a *SavedViewsApiService) UpdateSavedViewExecute(r ApiUpdateSavedViewReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateSavedViewRequest == nil {
+		return localVarReturnValue, nil, reportError("updateSavedViewRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -575,6 +593,8 @@ func (a *SavedViewsApiService) UpdateSavedViewExecute(r ApiUpdateSavedViewReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateSavedViewRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

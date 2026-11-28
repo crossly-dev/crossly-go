@@ -12,39 +12,1086 @@ package crossly
 
 import (
 	"encoding/json"
+	"time"
 )
 
-// ListVaultMarketShareDropsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListVaultMarketShareDropsResponse struct {
+// ListVaultMarketPriceWidgetsItem struct for ListVaultMarketPriceWidgetsItem
+type ListVaultMarketPriceWidgetsItem struct {
+	Id string `json:"id"`
+	Name string `json:"name"`
+	Kind string `json:"kind"`
+	BookKey NullableString `json:"bookKey,omitempty"`
+	IndexSlug NullableString `json:"indexSlug,omitempty"`
+	Range string `json:"range"`
+	Layout string `json:"layout"`
+	Theme string `json:"theme"`
+	AffiliateCode NullableListVaultMarketPriceWidgetsItemAffiliateCode `json:"affiliateCode,omitempty"`
+	AllowedOrigins []string `json:"allowedOrigins"`
+	FrameUrl string `json:"frameUrl"`
+	ScriptUrl string `json:"scriptUrl"`
+	DataUrl string `json:"dataUrl"`
+	Snippets ListVaultMarketPriceWidgetsItemSnippets `json:"snippets"`
+	Frame ListVaultMarketPriceWidgetsItemFrame `json:"frame"`
+	CreatedAt NullableString `json:"createdAt,omitempty"`
+	UpdatedAt NullableString `json:"updatedAt,omitempty"`
+}
+
+// NewListVaultMarketPriceWidgetsItem instantiates a new ListVaultMarketPriceWidgetsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketPriceWidgetsItem(id string, name string, kind string, range_ string, layout string, theme string, allowedOrigins []string, frameUrl string, scriptUrl string, dataUrl string, snippets ListVaultMarketPriceWidgetsItemSnippets, frame ListVaultMarketPriceWidgetsItemFrame) *ListVaultMarketPriceWidgetsItem {
+	this := ListVaultMarketPriceWidgetsItem{}
+	this.Id = id
+	this.Name = name
+	this.Kind = kind
+	this.Range = range_
+	this.Layout = layout
+	this.Theme = theme
+	this.AllowedOrigins = allowedOrigins
+	this.FrameUrl = frameUrl
+	this.ScriptUrl = scriptUrl
+	this.DataUrl = dataUrl
+	this.Snippets = snippets
+	this.Frame = frame
+	return &this
+}
+
+// NewListVaultMarketPriceWidgetsItemWithDefaults instantiates a new ListVaultMarketPriceWidgetsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketPriceWidgetsItemWithDefaults() *ListVaultMarketPriceWidgetsItem {
+	this := ListVaultMarketPriceWidgetsItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListVaultMarketPriceWidgetsItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListVaultMarketPriceWidgetsItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetName returns the Name field value
+func (o *ListVaultMarketPriceWidgetsItem) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItem) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *ListVaultMarketPriceWidgetsItem) SetName(v string) {
+	o.Name = v
+}
+
+// GetKind returns the Kind field value
+func (o *ListVaultMarketPriceWidgetsItem) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItem) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *ListVaultMarketPriceWidgetsItem) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetBookKey returns the BookKey field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketPriceWidgetsItem) GetBookKey() string {
+	if o == nil || o.BookKey.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BookKey.Get()
+}
+
+// GetBookKeyOk returns a tuple with the BookKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketPriceWidgetsItem) GetBookKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BookKey.Get(), o.BookKey.IsSet()
+}
+
+// HasBookKey returns a boolean if a field has been set.
+func (o *ListVaultMarketPriceWidgetsItem) HasBookKey() bool {
+	if o != nil && o.BookKey.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBookKey gets a reference to the given NullableString and assigns it to the BookKey field.
+func (o *ListVaultMarketPriceWidgetsItem) SetBookKey(v string) {
+	o.BookKey.Set(&v)
+}
+// SetBookKeyNil sets the value for BookKey to be an explicit nil
+func (o *ListVaultMarketPriceWidgetsItem) SetBookKeyNil() {
+	o.BookKey.Set(nil)
+}
+
+// UnsetBookKey ensures that no value is present for BookKey, not even an explicit nil
+func (o *ListVaultMarketPriceWidgetsItem) UnsetBookKey() {
+	o.BookKey.Unset()
+}
+
+// GetIndexSlug returns the IndexSlug field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketPriceWidgetsItem) GetIndexSlug() string {
+	if o == nil || o.IndexSlug.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.IndexSlug.Get()
+}
+
+// GetIndexSlugOk returns a tuple with the IndexSlug field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketPriceWidgetsItem) GetIndexSlugOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.IndexSlug.Get(), o.IndexSlug.IsSet()
+}
+
+// HasIndexSlug returns a boolean if a field has been set.
+func (o *ListVaultMarketPriceWidgetsItem) HasIndexSlug() bool {
+	if o != nil && o.IndexSlug.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIndexSlug gets a reference to the given NullableString and assigns it to the IndexSlug field.
+func (o *ListVaultMarketPriceWidgetsItem) SetIndexSlug(v string) {
+	o.IndexSlug.Set(&v)
+}
+// SetIndexSlugNil sets the value for IndexSlug to be an explicit nil
+func (o *ListVaultMarketPriceWidgetsItem) SetIndexSlugNil() {
+	o.IndexSlug.Set(nil)
+}
+
+// UnsetIndexSlug ensures that no value is present for IndexSlug, not even an explicit nil
+func (o *ListVaultMarketPriceWidgetsItem) UnsetIndexSlug() {
+	o.IndexSlug.Unset()
+}
+
+// GetRange returns the Range field value
+func (o *ListVaultMarketPriceWidgetsItem) GetRange() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Range
+}
+
+// GetRangeOk returns a tuple with the Range field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItem) GetRangeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Range, true
+}
+
+// SetRange sets field value
+func (o *ListVaultMarketPriceWidgetsItem) SetRange(v string) {
+	o.Range = v
+}
+
+// GetLayout returns the Layout field value
+func (o *ListVaultMarketPriceWidgetsItem) GetLayout() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Layout
+}
+
+// GetLayoutOk returns a tuple with the Layout field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItem) GetLayoutOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Layout, true
+}
+
+// SetLayout sets field value
+func (o *ListVaultMarketPriceWidgetsItem) SetLayout(v string) {
+	o.Layout = v
+}
+
+// GetTheme returns the Theme field value
+func (o *ListVaultMarketPriceWidgetsItem) GetTheme() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Theme
+}
+
+// GetThemeOk returns a tuple with the Theme field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItem) GetThemeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Theme, true
+}
+
+// SetTheme sets field value
+func (o *ListVaultMarketPriceWidgetsItem) SetTheme(v string) {
+	o.Theme = v
+}
+
+// GetAffiliateCode returns the AffiliateCode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketPriceWidgetsItem) GetAffiliateCode() ListVaultMarketPriceWidgetsItemAffiliateCode {
+	if o == nil || o.AffiliateCode.Get() == nil {
+		var ret ListVaultMarketPriceWidgetsItemAffiliateCode
+		return ret
+	}
+	return *o.AffiliateCode.Get()
+}
+
+// GetAffiliateCodeOk returns a tuple with the AffiliateCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketPriceWidgetsItem) GetAffiliateCodeOk() (*ListVaultMarketPriceWidgetsItemAffiliateCode, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AffiliateCode.Get(), o.AffiliateCode.IsSet()
+}
+
+// HasAffiliateCode returns a boolean if a field has been set.
+func (o *ListVaultMarketPriceWidgetsItem) HasAffiliateCode() bool {
+	if o != nil && o.AffiliateCode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAffiliateCode gets a reference to the given NullableListVaultMarketPriceWidgetsItemAffiliateCode and assigns it to the AffiliateCode field.
+func (o *ListVaultMarketPriceWidgetsItem) SetAffiliateCode(v ListVaultMarketPriceWidgetsItemAffiliateCode) {
+	o.AffiliateCode.Set(&v)
+}
+// SetAffiliateCodeNil sets the value for AffiliateCode to be an explicit nil
+func (o *ListVaultMarketPriceWidgetsItem) SetAffiliateCodeNil() {
+	o.AffiliateCode.Set(nil)
+}
+
+// UnsetAffiliateCode ensures that no value is present for AffiliateCode, not even an explicit nil
+func (o *ListVaultMarketPriceWidgetsItem) UnsetAffiliateCode() {
+	o.AffiliateCode.Unset()
+}
+
+// GetAllowedOrigins returns the AllowedOrigins field value
+func (o *ListVaultMarketPriceWidgetsItem) GetAllowedOrigins() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.AllowedOrigins
+}
+
+// GetAllowedOriginsOk returns a tuple with the AllowedOrigins field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItem) GetAllowedOriginsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AllowedOrigins, true
+}
+
+// SetAllowedOrigins sets field value
+func (o *ListVaultMarketPriceWidgetsItem) SetAllowedOrigins(v []string) {
+	o.AllowedOrigins = v
+}
+
+// GetFrameUrl returns the FrameUrl field value
+func (o *ListVaultMarketPriceWidgetsItem) GetFrameUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.FrameUrl
+}
+
+// GetFrameUrlOk returns a tuple with the FrameUrl field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItem) GetFrameUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FrameUrl, true
+}
+
+// SetFrameUrl sets field value
+func (o *ListVaultMarketPriceWidgetsItem) SetFrameUrl(v string) {
+	o.FrameUrl = v
+}
+
+// GetScriptUrl returns the ScriptUrl field value
+func (o *ListVaultMarketPriceWidgetsItem) GetScriptUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ScriptUrl
+}
+
+// GetScriptUrlOk returns a tuple with the ScriptUrl field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItem) GetScriptUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ScriptUrl, true
+}
+
+// SetScriptUrl sets field value
+func (o *ListVaultMarketPriceWidgetsItem) SetScriptUrl(v string) {
+	o.ScriptUrl = v
+}
+
+// GetDataUrl returns the DataUrl field value
+func (o *ListVaultMarketPriceWidgetsItem) GetDataUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.DataUrl
+}
+
+// GetDataUrlOk returns a tuple with the DataUrl field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItem) GetDataUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DataUrl, true
+}
+
+// SetDataUrl sets field value
+func (o *ListVaultMarketPriceWidgetsItem) SetDataUrl(v string) {
+	o.DataUrl = v
+}
+
+// GetSnippets returns the Snippets field value
+func (o *ListVaultMarketPriceWidgetsItem) GetSnippets() ListVaultMarketPriceWidgetsItemSnippets {
+	if o == nil {
+		var ret ListVaultMarketPriceWidgetsItemSnippets
+		return ret
+	}
+
+	return o.Snippets
+}
+
+// GetSnippetsOk returns a tuple with the Snippets field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItem) GetSnippetsOk() (*ListVaultMarketPriceWidgetsItemSnippets, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Snippets, true
+}
+
+// SetSnippets sets field value
+func (o *ListVaultMarketPriceWidgetsItem) SetSnippets(v ListVaultMarketPriceWidgetsItemSnippets) {
+	o.Snippets = v
+}
+
+// GetFrame returns the Frame field value
+func (o *ListVaultMarketPriceWidgetsItem) GetFrame() ListVaultMarketPriceWidgetsItemFrame {
+	if o == nil {
+		var ret ListVaultMarketPriceWidgetsItemFrame
+		return ret
+	}
+
+	return o.Frame
+}
+
+// GetFrameOk returns a tuple with the Frame field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItem) GetFrameOk() (*ListVaultMarketPriceWidgetsItemFrame, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Frame, true
+}
+
+// SetFrame sets field value
+func (o *ListVaultMarketPriceWidgetsItem) SetFrame(v ListVaultMarketPriceWidgetsItemFrame) {
+	o.Frame = v
+}
+
+// GetCreatedAt returns the CreatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketPriceWidgetsItem) GetCreatedAt() string {
+	if o == nil || o.CreatedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CreatedAt.Get()
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketPriceWidgetsItem) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CreatedAt.Get(), o.CreatedAt.IsSet()
+}
+
+// HasCreatedAt returns a boolean if a field has been set.
+func (o *ListVaultMarketPriceWidgetsItem) HasCreatedAt() bool {
+	if o != nil && o.CreatedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCreatedAt gets a reference to the given NullableString and assigns it to the CreatedAt field.
+func (o *ListVaultMarketPriceWidgetsItem) SetCreatedAt(v string) {
+	o.CreatedAt.Set(&v)
+}
+// SetCreatedAtNil sets the value for CreatedAt to be an explicit nil
+func (o *ListVaultMarketPriceWidgetsItem) SetCreatedAtNil() {
+	o.CreatedAt.Set(nil)
+}
+
+// UnsetCreatedAt ensures that no value is present for CreatedAt, not even an explicit nil
+func (o *ListVaultMarketPriceWidgetsItem) UnsetCreatedAt() {
+	o.CreatedAt.Unset()
+}
+
+// GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketPriceWidgetsItem) GetUpdatedAt() string {
+	if o == nil || o.UpdatedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.UpdatedAt.Get()
+}
+
+// GetUpdatedAtOk returns a tuple with the UpdatedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketPriceWidgetsItem) GetUpdatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UpdatedAt.Get(), o.UpdatedAt.IsSet()
+}
+
+// HasUpdatedAt returns a boolean if a field has been set.
+func (o *ListVaultMarketPriceWidgetsItem) HasUpdatedAt() bool {
+	if o != nil && o.UpdatedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUpdatedAt gets a reference to the given NullableString and assigns it to the UpdatedAt field.
+func (o *ListVaultMarketPriceWidgetsItem) SetUpdatedAt(v string) {
+	o.UpdatedAt.Set(&v)
+}
+// SetUpdatedAtNil sets the value for UpdatedAt to be an explicit nil
+func (o *ListVaultMarketPriceWidgetsItem) SetUpdatedAtNil() {
+	o.UpdatedAt.Set(nil)
+}
+
+// UnsetUpdatedAt ensures that no value is present for UpdatedAt, not even an explicit nil
+func (o *ListVaultMarketPriceWidgetsItem) UnsetUpdatedAt() {
+	o.UpdatedAt.Unset()
+}
+
+func (o ListVaultMarketPriceWidgetsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if o.BookKey.IsSet() {
+		toSerialize["bookKey"] = o.BookKey.Get()
+	}
+	if o.IndexSlug.IsSet() {
+		toSerialize["indexSlug"] = o.IndexSlug.Get()
+	}
+	if true {
+		toSerialize["range"] = o.Range
+	}
+	if true {
+		toSerialize["layout"] = o.Layout
+	}
+	if true {
+		toSerialize["theme"] = o.Theme
+	}
+	if o.AffiliateCode.IsSet() {
+		toSerialize["affiliateCode"] = o.AffiliateCode.Get()
+	}
+	if true {
+		toSerialize["allowedOrigins"] = o.AllowedOrigins
+	}
+	if true {
+		toSerialize["frameUrl"] = o.FrameUrl
+	}
+	if true {
+		toSerialize["scriptUrl"] = o.ScriptUrl
+	}
+	if true {
+		toSerialize["dataUrl"] = o.DataUrl
+	}
+	if true {
+		toSerialize["snippets"] = o.Snippets
+	}
+	if true {
+		toSerialize["frame"] = o.Frame
+	}
+	if o.CreatedAt.IsSet() {
+		toSerialize["createdAt"] = o.CreatedAt.Get()
+	}
+	if o.UpdatedAt.IsSet() {
+		toSerialize["updatedAt"] = o.UpdatedAt.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketPriceWidgetsItem struct {
+	value *ListVaultMarketPriceWidgetsItem
+	isSet bool
+}
+
+func (v NullableListVaultMarketPriceWidgetsItem) Get() *ListVaultMarketPriceWidgetsItem {
+	return v.value
+}
+
+func (v *NullableListVaultMarketPriceWidgetsItem) Set(val *ListVaultMarketPriceWidgetsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketPriceWidgetsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketPriceWidgetsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketPriceWidgetsItem(val *ListVaultMarketPriceWidgetsItem) *NullableListVaultMarketPriceWidgetsItem {
+	return &NullableListVaultMarketPriceWidgetsItem{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketPriceWidgetsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketPriceWidgetsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketPriceWidgetsItemAffiliateCode The code on the row, and whether the widget links through it now.
+type ListVaultMarketPriceWidgetsItemAffiliateCode struct {
+	Id string `json:"id"`
+	Code NullableString `json:"code,omitempty"`
+	Linked bool `json:"linked"`
+}
+
+// NewListVaultMarketPriceWidgetsItemAffiliateCode instantiates a new ListVaultMarketPriceWidgetsItemAffiliateCode object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketPriceWidgetsItemAffiliateCode(id string, linked bool) *ListVaultMarketPriceWidgetsItemAffiliateCode {
+	this := ListVaultMarketPriceWidgetsItemAffiliateCode{}
+	this.Id = id
+	this.Linked = linked
+	return &this
+}
+
+// NewListVaultMarketPriceWidgetsItemAffiliateCodeWithDefaults instantiates a new ListVaultMarketPriceWidgetsItemAffiliateCode object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketPriceWidgetsItemAffiliateCodeWithDefaults() *ListVaultMarketPriceWidgetsItemAffiliateCode {
+	this := ListVaultMarketPriceWidgetsItemAffiliateCode{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListVaultMarketPriceWidgetsItemAffiliateCode) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItemAffiliateCode) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListVaultMarketPriceWidgetsItemAffiliateCode) SetId(v string) {
+	o.Id = v
+}
+
+// GetCode returns the Code field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketPriceWidgetsItemAffiliateCode) GetCode() string {
+	if o == nil || o.Code.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Code.Get()
+}
+
+// GetCodeOk returns a tuple with the Code field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketPriceWidgetsItemAffiliateCode) GetCodeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Code.Get(), o.Code.IsSet()
+}
+
+// HasCode returns a boolean if a field has been set.
+func (o *ListVaultMarketPriceWidgetsItemAffiliateCode) HasCode() bool {
+	if o != nil && o.Code.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCode gets a reference to the given NullableString and assigns it to the Code field.
+func (o *ListVaultMarketPriceWidgetsItemAffiliateCode) SetCode(v string) {
+	o.Code.Set(&v)
+}
+// SetCodeNil sets the value for Code to be an explicit nil
+func (o *ListVaultMarketPriceWidgetsItemAffiliateCode) SetCodeNil() {
+	o.Code.Set(nil)
+}
+
+// UnsetCode ensures that no value is present for Code, not even an explicit nil
+func (o *ListVaultMarketPriceWidgetsItemAffiliateCode) UnsetCode() {
+	o.Code.Unset()
+}
+
+// GetLinked returns the Linked field value
+func (o *ListVaultMarketPriceWidgetsItemAffiliateCode) GetLinked() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Linked
+}
+
+// GetLinkedOk returns a tuple with the Linked field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItemAffiliateCode) GetLinkedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Linked, true
+}
+
+// SetLinked sets field value
+func (o *ListVaultMarketPriceWidgetsItemAffiliateCode) SetLinked(v bool) {
+	o.Linked = v
+}
+
+func (o ListVaultMarketPriceWidgetsItemAffiliateCode) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if o.Code.IsSet() {
+		toSerialize["code"] = o.Code.Get()
+	}
+	if true {
+		toSerialize["linked"] = o.Linked
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketPriceWidgetsItemAffiliateCode struct {
+	value *ListVaultMarketPriceWidgetsItemAffiliateCode
+	isSet bool
+}
+
+func (v NullableListVaultMarketPriceWidgetsItemAffiliateCode) Get() *ListVaultMarketPriceWidgetsItemAffiliateCode {
+	return v.value
+}
+
+func (v *NullableListVaultMarketPriceWidgetsItemAffiliateCode) Set(val *ListVaultMarketPriceWidgetsItemAffiliateCode) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketPriceWidgetsItemAffiliateCode) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketPriceWidgetsItemAffiliateCode) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketPriceWidgetsItemAffiliateCode(val *ListVaultMarketPriceWidgetsItemAffiliateCode) *NullableListVaultMarketPriceWidgetsItemAffiliateCode {
+	return &NullableListVaultMarketPriceWidgetsItemAffiliateCode{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketPriceWidgetsItemAffiliateCode) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketPriceWidgetsItemAffiliateCode) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketPriceWidgetsItemFrame struct for ListVaultMarketPriceWidgetsItemFrame
+type ListVaultMarketPriceWidgetsItemFrame struct {
+	Width float32 `json:"width"`
+	Height float32 `json:"height"`
+}
+
+// NewListVaultMarketPriceWidgetsItemFrame instantiates a new ListVaultMarketPriceWidgetsItemFrame object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketPriceWidgetsItemFrame(width float32, height float32) *ListVaultMarketPriceWidgetsItemFrame {
+	this := ListVaultMarketPriceWidgetsItemFrame{}
+	this.Width = width
+	this.Height = height
+	return &this
+}
+
+// NewListVaultMarketPriceWidgetsItemFrameWithDefaults instantiates a new ListVaultMarketPriceWidgetsItemFrame object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketPriceWidgetsItemFrameWithDefaults() *ListVaultMarketPriceWidgetsItemFrame {
+	this := ListVaultMarketPriceWidgetsItemFrame{}
+	return &this
+}
+
+// GetWidth returns the Width field value
+func (o *ListVaultMarketPriceWidgetsItemFrame) GetWidth() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Width
+}
+
+// GetWidthOk returns a tuple with the Width field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItemFrame) GetWidthOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Width, true
+}
+
+// SetWidth sets field value
+func (o *ListVaultMarketPriceWidgetsItemFrame) SetWidth(v float32) {
+	o.Width = v
+}
+
+// GetHeight returns the Height field value
+func (o *ListVaultMarketPriceWidgetsItemFrame) GetHeight() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Height
+}
+
+// GetHeightOk returns a tuple with the Height field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItemFrame) GetHeightOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Height, true
+}
+
+// SetHeight sets field value
+func (o *ListVaultMarketPriceWidgetsItemFrame) SetHeight(v float32) {
+	o.Height = v
+}
+
+func (o ListVaultMarketPriceWidgetsItemFrame) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["width"] = o.Width
+	}
+	if true {
+		toSerialize["height"] = o.Height
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketPriceWidgetsItemFrame struct {
+	value *ListVaultMarketPriceWidgetsItemFrame
+	isSet bool
+}
+
+func (v NullableListVaultMarketPriceWidgetsItemFrame) Get() *ListVaultMarketPriceWidgetsItemFrame {
+	return v.value
+}
+
+func (v *NullableListVaultMarketPriceWidgetsItemFrame) Set(val *ListVaultMarketPriceWidgetsItemFrame) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketPriceWidgetsItemFrame) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketPriceWidgetsItemFrame) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketPriceWidgetsItemFrame(val *ListVaultMarketPriceWidgetsItemFrame) *NullableListVaultMarketPriceWidgetsItemFrame {
+	return &NullableListVaultMarketPriceWidgetsItemFrame{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketPriceWidgetsItemFrame) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketPriceWidgetsItemFrame) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketPriceWidgetsItemSnippets struct for ListVaultMarketPriceWidgetsItemSnippets
+type ListVaultMarketPriceWidgetsItemSnippets struct {
+	Iframe string `json:"iframe"`
+	Script string `json:"script"`
+}
+
+// NewListVaultMarketPriceWidgetsItemSnippets instantiates a new ListVaultMarketPriceWidgetsItemSnippets object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketPriceWidgetsItemSnippets(iframe string, script string) *ListVaultMarketPriceWidgetsItemSnippets {
+	this := ListVaultMarketPriceWidgetsItemSnippets{}
+	this.Iframe = iframe
+	this.Script = script
+	return &this
+}
+
+// NewListVaultMarketPriceWidgetsItemSnippetsWithDefaults instantiates a new ListVaultMarketPriceWidgetsItemSnippets object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketPriceWidgetsItemSnippetsWithDefaults() *ListVaultMarketPriceWidgetsItemSnippets {
+	this := ListVaultMarketPriceWidgetsItemSnippets{}
+	return &this
+}
+
+// GetIframe returns the Iframe field value
+func (o *ListVaultMarketPriceWidgetsItemSnippets) GetIframe() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Iframe
+}
+
+// GetIframeOk returns a tuple with the Iframe field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItemSnippets) GetIframeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Iframe, true
+}
+
+// SetIframe sets field value
+func (o *ListVaultMarketPriceWidgetsItemSnippets) SetIframe(v string) {
+	o.Iframe = v
+}
+
+// GetScript returns the Script field value
+func (o *ListVaultMarketPriceWidgetsItemSnippets) GetScript() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Script
+}
+
+// GetScriptOk returns a tuple with the Script field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketPriceWidgetsItemSnippets) GetScriptOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Script, true
+}
+
+// SetScript sets field value
+func (o *ListVaultMarketPriceWidgetsItemSnippets) SetScript(v string) {
+	o.Script = v
+}
+
+func (o ListVaultMarketPriceWidgetsItemSnippets) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["iframe"] = o.Iframe
+	}
+	if true {
+		toSerialize["script"] = o.Script
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketPriceWidgetsItemSnippets struct {
+	value *ListVaultMarketPriceWidgetsItemSnippets
+	isSet bool
+}
+
+func (v NullableListVaultMarketPriceWidgetsItemSnippets) Get() *ListVaultMarketPriceWidgetsItemSnippets {
+	return v.value
+}
+
+func (v *NullableListVaultMarketPriceWidgetsItemSnippets) Set(val *ListVaultMarketPriceWidgetsItemSnippets) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketPriceWidgetsItemSnippets) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketPriceWidgetsItemSnippets) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketPriceWidgetsItemSnippets(val *ListVaultMarketPriceWidgetsItemSnippets) *NullableListVaultMarketPriceWidgetsItemSnippets {
+	return &NullableListVaultMarketPriceWidgetsItemSnippets{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketPriceWidgetsItemSnippets) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketPriceWidgetsItemSnippets) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketPriceWidgetsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketPriceWidgetsResponse struct {
 	// The rows.
-	Data []ListVaultMarketShareDropsItem `json:"data"`
+	Data []ListVaultMarketPriceWidgetsItem `json:"data"`
 	Pagination *Pagination `json:"pagination,omitempty"`
 	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
 	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
 }
 
-// NewListVaultMarketShareDropsResponse instantiates a new ListVaultMarketShareDropsResponse object
+// NewListVaultMarketPriceWidgetsResponse instantiates a new ListVaultMarketPriceWidgetsResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListVaultMarketShareDropsResponse(data []ListVaultMarketShareDropsItem) *ListVaultMarketShareDropsResponse {
-	this := ListVaultMarketShareDropsResponse{}
+func NewListVaultMarketPriceWidgetsResponse(data []ListVaultMarketPriceWidgetsItem) *ListVaultMarketPriceWidgetsResponse {
+	this := ListVaultMarketPriceWidgetsResponse{}
 	this.Data = data
 	return &this
 }
 
-// NewListVaultMarketShareDropsResponseWithDefaults instantiates a new ListVaultMarketShareDropsResponse object
+// NewListVaultMarketPriceWidgetsResponseWithDefaults instantiates a new ListVaultMarketPriceWidgetsResponse object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareDropsResponseWithDefaults() *ListVaultMarketShareDropsResponse {
-	this := ListVaultMarketShareDropsResponse{}
+func NewListVaultMarketPriceWidgetsResponseWithDefaults() *ListVaultMarketPriceWidgetsResponse {
+	this := ListVaultMarketPriceWidgetsResponse{}
 	return &this
 }
 
 // GetData returns the Data field value
-func (o *ListVaultMarketShareDropsResponse) GetData() []ListVaultMarketShareDropsItem {
+func (o *ListVaultMarketPriceWidgetsResponse) GetData() []ListVaultMarketPriceWidgetsItem {
 	if o == nil {
-		var ret []ListVaultMarketShareDropsItem
+		var ret []ListVaultMarketPriceWidgetsItem
 		return ret
 	}
 
@@ -53,7 +1100,7 @@ func (o *ListVaultMarketShareDropsResponse) GetData() []ListVaultMarketShareDrop
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareDropsResponse) GetDataOk() ([]ListVaultMarketShareDropsItem, bool) {
+func (o *ListVaultMarketPriceWidgetsResponse) GetDataOk() ([]ListVaultMarketPriceWidgetsItem, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -61,12 +1108,12 @@ func (o *ListVaultMarketShareDropsResponse) GetDataOk() ([]ListVaultMarketShareD
 }
 
 // SetData sets field value
-func (o *ListVaultMarketShareDropsResponse) SetData(v []ListVaultMarketShareDropsItem) {
+func (o *ListVaultMarketPriceWidgetsResponse) SetData(v []ListVaultMarketPriceWidgetsItem) {
 	o.Data = v
 }
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListVaultMarketShareDropsResponse) GetPagination() Pagination {
+func (o *ListVaultMarketPriceWidgetsResponse) GetPagination() Pagination {
 	if o == nil || o.Pagination == nil {
 		var ret Pagination
 		return ret
@@ -76,7 +1123,7 @@ func (o *ListVaultMarketShareDropsResponse) GetPagination() Pagination {
 
 // GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareDropsResponse) GetPaginationOk() (*Pagination, bool) {
+func (o *ListVaultMarketPriceWidgetsResponse) GetPaginationOk() (*Pagination, bool) {
 	if o == nil || o.Pagination == nil {
 		return nil, false
 	}
@@ -84,7 +1131,7 @@ func (o *ListVaultMarketShareDropsResponse) GetPaginationOk() (*Pagination, bool
 }
 
 // HasPagination returns a boolean if a field has been set.
-func (o *ListVaultMarketShareDropsResponse) HasPagination() bool {
+func (o *ListVaultMarketPriceWidgetsResponse) HasPagination() bool {
 	if o != nil && o.Pagination != nil {
 		return true
 	}
@@ -93,12 +1140,12 @@ func (o *ListVaultMarketShareDropsResponse) HasPagination() bool {
 }
 
 // SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListVaultMarketShareDropsResponse) SetPagination(v Pagination) {
+func (o *ListVaultMarketPriceWidgetsResponse) SetPagination(v Pagination) {
 	o.Pagination = &v
 }
 
 // GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListVaultMarketShareDropsResponse) GetMeta() map[string]map[string]interface{} {
+func (o *ListVaultMarketPriceWidgetsResponse) GetMeta() map[string]map[string]interface{} {
 	if o == nil || o.Meta == nil {
 		var ret map[string]map[string]interface{}
 		return ret
@@ -108,7 +1155,7 @@ func (o *ListVaultMarketShareDropsResponse) GetMeta() map[string]map[string]inte
 
 // GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareDropsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+func (o *ListVaultMarketPriceWidgetsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
 	if o == nil || o.Meta == nil {
 		return nil, false
 	}
@@ -116,7 +1163,7 @@ func (o *ListVaultMarketShareDropsResponse) GetMetaOk() (map[string]map[string]i
 }
 
 // HasMeta returns a boolean if a field has been set.
-func (o *ListVaultMarketShareDropsResponse) HasMeta() bool {
+func (o *ListVaultMarketPriceWidgetsResponse) HasMeta() bool {
 	if o != nil && o.Meta != nil {
 		return true
 	}
@@ -125,11 +1172,11 @@ func (o *ListVaultMarketShareDropsResponse) HasMeta() bool {
 }
 
 // SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListVaultMarketShareDropsResponse) SetMeta(v map[string]map[string]interface{}) {
+func (o *ListVaultMarketPriceWidgetsResponse) SetMeta(v map[string]map[string]interface{}) {
 	o.Meta = v
 }
 
-func (o ListVaultMarketShareDropsResponse) MarshalJSON() ([]byte, error) {
+func (o ListVaultMarketPriceWidgetsResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["data"] = o.Data
@@ -143,85 +1190,1036 @@ func (o ListVaultMarketShareDropsResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-type NullableListVaultMarketShareDropsResponse struct {
-	value *ListVaultMarketShareDropsResponse
+type NullableListVaultMarketPriceWidgetsResponse struct {
+	value *ListVaultMarketPriceWidgetsResponse
 	isSet bool
 }
 
-func (v NullableListVaultMarketShareDropsResponse) Get() *ListVaultMarketShareDropsResponse {
+func (v NullableListVaultMarketPriceWidgetsResponse) Get() *ListVaultMarketPriceWidgetsResponse {
 	return v.value
 }
 
-func (v *NullableListVaultMarketShareDropsResponse) Set(val *ListVaultMarketShareDropsResponse) {
+func (v *NullableListVaultMarketPriceWidgetsResponse) Set(val *ListVaultMarketPriceWidgetsResponse) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListVaultMarketShareDropsResponse) IsSet() bool {
+func (v NullableListVaultMarketPriceWidgetsResponse) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListVaultMarketShareDropsResponse) Unset() {
+func (v *NullableListVaultMarketPriceWidgetsResponse) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListVaultMarketShareDropsResponse(val *ListVaultMarketShareDropsResponse) *NullableListVaultMarketShareDropsResponse {
-	return &NullableListVaultMarketShareDropsResponse{value: val, isSet: true}
+func NewNullableListVaultMarketPriceWidgetsResponse(val *ListVaultMarketPriceWidgetsResponse) *NullableListVaultMarketPriceWidgetsResponse {
+	return &NullableListVaultMarketPriceWidgetsResponse{value: val, isSet: true}
 }
 
-func (v NullableListVaultMarketShareDropsResponse) MarshalJSON() ([]byte, error) {
+func (v NullableListVaultMarketPriceWidgetsResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListVaultMarketShareDropsResponse) UnmarshalJSON(src []byte) error {
+func (v *NullableListVaultMarketPriceWidgetsResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListVaultMarketShareGiftsItem struct for ListVaultMarketShareGiftsItem
-type ListVaultMarketShareGiftsItem struct {
-	Id string `json:"id"`
-	SeriesId string `json:"seriesId"`
-	Shares float32 `json:"shares"`
-	Status string `json:"status"`
-	Message NullableString `json:"message,omitempty"`
-	Venue string `json:"venue"`
-	Direction NullableString `json:"direction,omitempty"`
-	CostBasisCents NullableFloat32 `json:"costBasisCents,omitempty"`
-	ExpiresAt string `json:"expiresAt"`
-	AcceptedAt NullableString `json:"acceptedAt,omitempty"`
-	SettledAt NullableString `json:"settledAt,omitempty"`
-	Note NullableString `json:"note,omitempty"`
-	CreatedAt string `json:"createdAt"`
+// ListVaultMarketProCandlesItem struct for ListVaultMarketProCandlesItem
+type ListVaultMarketProCandlesItem struct {
+	T float32 `json:"t"`
+	O float32 `json:"o"`
+	H float32 `json:"h"`
+	L float32 `json:"l"`
+	C float32 `json:"c"`
+	V float32 `json:"v"`
 }
 
-// NewListVaultMarketShareGiftsItem instantiates a new ListVaultMarketShareGiftsItem object
+// NewListVaultMarketProCandlesItem instantiates a new ListVaultMarketProCandlesItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListVaultMarketShareGiftsItem(id string, seriesId string, shares float32, status string, venue string, expiresAt string, createdAt string) *ListVaultMarketShareGiftsItem {
-	this := ListVaultMarketShareGiftsItem{}
+func NewListVaultMarketProCandlesItem(t float32, o float32, h float32, l float32, c float32, v float32) *ListVaultMarketProCandlesItem {
+	this := ListVaultMarketProCandlesItem{}
+	this.T = t
+	this.O = o
+	this.H = h
+	this.L = l
+	this.C = c
+	this.V = v
+	return &this
+}
+
+// NewListVaultMarketProCandlesItemWithDefaults instantiates a new ListVaultMarketProCandlesItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketProCandlesItemWithDefaults() *ListVaultMarketProCandlesItem {
+	this := ListVaultMarketProCandlesItem{}
+	return &this
+}
+
+// GetT returns the T field value
+func (o *ListVaultMarketProCandlesItem) GetT() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.T
+}
+
+// GetTOk returns a tuple with the T field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProCandlesItem) GetTOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.T, true
+}
+
+// SetT sets field value
+func (o *ListVaultMarketProCandlesItem) SetT(v float32) {
+	o.T = v
+}
+
+// GetO returns the O field value
+func (o *ListVaultMarketProCandlesItem) GetO() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.O
+}
+
+// GetOOk returns a tuple with the O field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProCandlesItem) GetOOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.O, true
+}
+
+// SetO sets field value
+func (o *ListVaultMarketProCandlesItem) SetO(v float32) {
+	o.O = v
+}
+
+// GetH returns the H field value
+func (o *ListVaultMarketProCandlesItem) GetH() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.H
+}
+
+// GetHOk returns a tuple with the H field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProCandlesItem) GetHOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.H, true
+}
+
+// SetH sets field value
+func (o *ListVaultMarketProCandlesItem) SetH(v float32) {
+	o.H = v
+}
+
+// GetL returns the L field value
+func (o *ListVaultMarketProCandlesItem) GetL() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.L
+}
+
+// GetLOk returns a tuple with the L field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProCandlesItem) GetLOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.L, true
+}
+
+// SetL sets field value
+func (o *ListVaultMarketProCandlesItem) SetL(v float32) {
+	o.L = v
+}
+
+// GetC returns the C field value
+func (o *ListVaultMarketProCandlesItem) GetC() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.C
+}
+
+// GetCOk returns a tuple with the C field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProCandlesItem) GetCOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.C, true
+}
+
+// SetC sets field value
+func (o *ListVaultMarketProCandlesItem) SetC(v float32) {
+	o.C = v
+}
+
+// GetV returns the V field value
+func (o *ListVaultMarketProCandlesItem) GetV() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.V
+}
+
+// GetVOk returns a tuple with the V field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProCandlesItem) GetVOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.V, true
+}
+
+// SetV sets field value
+func (o *ListVaultMarketProCandlesItem) SetV(v float32) {
+	o.V = v
+}
+
+func (o ListVaultMarketProCandlesItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["t"] = o.T
+	}
+	if true {
+		toSerialize["o"] = o.O
+	}
+	if true {
+		toSerialize["h"] = o.H
+	}
+	if true {
+		toSerialize["l"] = o.L
+	}
+	if true {
+		toSerialize["c"] = o.C
+	}
+	if true {
+		toSerialize["v"] = o.V
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketProCandlesItem struct {
+	value *ListVaultMarketProCandlesItem
+	isSet bool
+}
+
+func (v NullableListVaultMarketProCandlesItem) Get() *ListVaultMarketProCandlesItem {
+	return v.value
+}
+
+func (v *NullableListVaultMarketProCandlesItem) Set(val *ListVaultMarketProCandlesItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketProCandlesItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketProCandlesItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketProCandlesItem(val *ListVaultMarketProCandlesItem) *NullableListVaultMarketProCandlesItem {
+	return &NullableListVaultMarketProCandlesItem{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketProCandlesItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketProCandlesItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketProCandlesResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketProCandlesResponse struct {
+	// The rows.
+	Data []ListVaultMarketProCandlesItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListVaultMarketProCandlesResponse instantiates a new ListVaultMarketProCandlesResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketProCandlesResponse(data []ListVaultMarketProCandlesItem) *ListVaultMarketProCandlesResponse {
+	this := ListVaultMarketProCandlesResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListVaultMarketProCandlesResponseWithDefaults instantiates a new ListVaultMarketProCandlesResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketProCandlesResponseWithDefaults() *ListVaultMarketProCandlesResponse {
+	this := ListVaultMarketProCandlesResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListVaultMarketProCandlesResponse) GetData() []ListVaultMarketProCandlesItem {
+	if o == nil {
+		var ret []ListVaultMarketProCandlesItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProCandlesResponse) GetDataOk() ([]ListVaultMarketProCandlesItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListVaultMarketProCandlesResponse) SetData(v []ListVaultMarketProCandlesItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListVaultMarketProCandlesResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProCandlesResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListVaultMarketProCandlesResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListVaultMarketProCandlesResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListVaultMarketProCandlesResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProCandlesResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListVaultMarketProCandlesResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListVaultMarketProCandlesResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListVaultMarketProCandlesResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketProCandlesResponse struct {
+	value *ListVaultMarketProCandlesResponse
+	isSet bool
+}
+
+func (v NullableListVaultMarketProCandlesResponse) Get() *ListVaultMarketProCandlesResponse {
+	return v.value
+}
+
+func (v *NullableListVaultMarketProCandlesResponse) Set(val *ListVaultMarketProCandlesResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketProCandlesResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketProCandlesResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketProCandlesResponse(val *ListVaultMarketProCandlesResponse) *NullableListVaultMarketProCandlesResponse {
+	return &NullableListVaultMarketProCandlesResponse{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketProCandlesResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketProCandlesResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketProEventsItem struct for ListVaultMarketProEventsItem
+type ListVaultMarketProEventsItem struct {
+	CreatedAt time.Time `json:"createdAt"`
+	UserId string `json:"userId"`
+	Kind string `json:"kind"`
+	Quantity NullableFloat32 `json:"quantity,omitempty"`
+	OrderId string `json:"orderId"`
+	PriceCents NullableFloat32 `json:"priceCents,omitempty"`
+	TradeId NullableString `json:"tradeId,omitempty"`
+	Detail map[string]interface{} `json:"detail,omitempty"`
+	Seq float32 `json:"seq"`
+}
+
+// NewListVaultMarketProEventsItem instantiates a new ListVaultMarketProEventsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketProEventsItem(createdAt time.Time, userId string, kind string, orderId string, seq float32) *ListVaultMarketProEventsItem {
+	this := ListVaultMarketProEventsItem{}
+	this.CreatedAt = createdAt
+	this.UserId = userId
+	this.Kind = kind
+	this.OrderId = orderId
+	this.Seq = seq
+	return &this
+}
+
+// NewListVaultMarketProEventsItemWithDefaults instantiates a new ListVaultMarketProEventsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketProEventsItemWithDefaults() *ListVaultMarketProEventsItem {
+	this := ListVaultMarketProEventsItem{}
+	return &this
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListVaultMarketProEventsItem) GetCreatedAt() time.Time {
+	if o == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProEventsItem) GetCreatedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListVaultMarketProEventsItem) SetCreatedAt(v time.Time) {
+	o.CreatedAt = v
+}
+
+// GetUserId returns the UserId field value
+func (o *ListVaultMarketProEventsItem) GetUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UserId
+}
+
+// GetUserIdOk returns a tuple with the UserId field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProEventsItem) GetUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UserId, true
+}
+
+// SetUserId sets field value
+func (o *ListVaultMarketProEventsItem) SetUserId(v string) {
+	o.UserId = v
+}
+
+// GetKind returns the Kind field value
+func (o *ListVaultMarketProEventsItem) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProEventsItem) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *ListVaultMarketProEventsItem) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetQuantity returns the Quantity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProEventsItem) GetQuantity() float32 {
+	if o == nil || o.Quantity.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Quantity.Get()
+}
+
+// GetQuantityOk returns a tuple with the Quantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProEventsItem) GetQuantityOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Quantity.Get(), o.Quantity.IsSet()
+}
+
+// HasQuantity returns a boolean if a field has been set.
+func (o *ListVaultMarketProEventsItem) HasQuantity() bool {
+	if o != nil && o.Quantity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetQuantity gets a reference to the given NullableFloat32 and assigns it to the Quantity field.
+func (o *ListVaultMarketProEventsItem) SetQuantity(v float32) {
+	o.Quantity.Set(&v)
+}
+// SetQuantityNil sets the value for Quantity to be an explicit nil
+func (o *ListVaultMarketProEventsItem) SetQuantityNil() {
+	o.Quantity.Set(nil)
+}
+
+// UnsetQuantity ensures that no value is present for Quantity, not even an explicit nil
+func (o *ListVaultMarketProEventsItem) UnsetQuantity() {
+	o.Quantity.Unset()
+}
+
+// GetOrderId returns the OrderId field value
+func (o *ListVaultMarketProEventsItem) GetOrderId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.OrderId
+}
+
+// GetOrderIdOk returns a tuple with the OrderId field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProEventsItem) GetOrderIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OrderId, true
+}
+
+// SetOrderId sets field value
+func (o *ListVaultMarketProEventsItem) SetOrderId(v string) {
+	o.OrderId = v
+}
+
+// GetPriceCents returns the PriceCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProEventsItem) GetPriceCents() float32 {
+	if o == nil || o.PriceCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PriceCents.Get()
+}
+
+// GetPriceCentsOk returns a tuple with the PriceCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProEventsItem) GetPriceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PriceCents.Get(), o.PriceCents.IsSet()
+}
+
+// HasPriceCents returns a boolean if a field has been set.
+func (o *ListVaultMarketProEventsItem) HasPriceCents() bool {
+	if o != nil && o.PriceCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPriceCents gets a reference to the given NullableFloat32 and assigns it to the PriceCents field.
+func (o *ListVaultMarketProEventsItem) SetPriceCents(v float32) {
+	o.PriceCents.Set(&v)
+}
+// SetPriceCentsNil sets the value for PriceCents to be an explicit nil
+func (o *ListVaultMarketProEventsItem) SetPriceCentsNil() {
+	o.PriceCents.Set(nil)
+}
+
+// UnsetPriceCents ensures that no value is present for PriceCents, not even an explicit nil
+func (o *ListVaultMarketProEventsItem) UnsetPriceCents() {
+	o.PriceCents.Unset()
+}
+
+// GetTradeId returns the TradeId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProEventsItem) GetTradeId() string {
+	if o == nil || o.TradeId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.TradeId.Get()
+}
+
+// GetTradeIdOk returns a tuple with the TradeId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProEventsItem) GetTradeIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TradeId.Get(), o.TradeId.IsSet()
+}
+
+// HasTradeId returns a boolean if a field has been set.
+func (o *ListVaultMarketProEventsItem) HasTradeId() bool {
+	if o != nil && o.TradeId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTradeId gets a reference to the given NullableString and assigns it to the TradeId field.
+func (o *ListVaultMarketProEventsItem) SetTradeId(v string) {
+	o.TradeId.Set(&v)
+}
+// SetTradeIdNil sets the value for TradeId to be an explicit nil
+func (o *ListVaultMarketProEventsItem) SetTradeIdNil() {
+	o.TradeId.Set(nil)
+}
+
+// UnsetTradeId ensures that no value is present for TradeId, not even an explicit nil
+func (o *ListVaultMarketProEventsItem) UnsetTradeId() {
+	o.TradeId.Unset()
+}
+
+// GetDetail returns the Detail field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProEventsItem) GetDetail() map[string]interface{} {
+	if o == nil  {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Detail
+}
+
+// GetDetailOk returns a tuple with the Detail field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProEventsItem) GetDetailOk() (map[string]interface{}, bool) {
+	if o == nil || o.Detail == nil {
+		return nil, false
+	}
+	return o.Detail, true
+}
+
+// HasDetail returns a boolean if a field has been set.
+func (o *ListVaultMarketProEventsItem) HasDetail() bool {
+	if o != nil && o.Detail != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDetail gets a reference to the given map[string]interface{} and assigns it to the Detail field.
+func (o *ListVaultMarketProEventsItem) SetDetail(v map[string]interface{}) {
+	o.Detail = v
+}
+
+// GetSeq returns the Seq field value
+func (o *ListVaultMarketProEventsItem) GetSeq() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Seq
+}
+
+// GetSeqOk returns a tuple with the Seq field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProEventsItem) GetSeqOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Seq, true
+}
+
+// SetSeq sets field value
+func (o *ListVaultMarketProEventsItem) SetSeq(v float32) {
+	o.Seq = v
+}
+
+func (o ListVaultMarketProEventsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if true {
+		toSerialize["userId"] = o.UserId
+	}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if o.Quantity.IsSet() {
+		toSerialize["quantity"] = o.Quantity.Get()
+	}
+	if true {
+		toSerialize["orderId"] = o.OrderId
+	}
+	if o.PriceCents.IsSet() {
+		toSerialize["priceCents"] = o.PriceCents.Get()
+	}
+	if o.TradeId.IsSet() {
+		toSerialize["tradeId"] = o.TradeId.Get()
+	}
+	if o.Detail != nil {
+		toSerialize["detail"] = o.Detail
+	}
+	if true {
+		toSerialize["seq"] = o.Seq
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketProEventsItem struct {
+	value *ListVaultMarketProEventsItem
+	isSet bool
+}
+
+func (v NullableListVaultMarketProEventsItem) Get() *ListVaultMarketProEventsItem {
+	return v.value
+}
+
+func (v *NullableListVaultMarketProEventsItem) Set(val *ListVaultMarketProEventsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketProEventsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketProEventsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketProEventsItem(val *ListVaultMarketProEventsItem) *NullableListVaultMarketProEventsItem {
+	return &NullableListVaultMarketProEventsItem{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketProEventsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketProEventsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketProEventsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketProEventsResponse struct {
+	// The rows.
+	Data []ListVaultMarketProEventsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListVaultMarketProEventsResponse instantiates a new ListVaultMarketProEventsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketProEventsResponse(data []ListVaultMarketProEventsItem) *ListVaultMarketProEventsResponse {
+	this := ListVaultMarketProEventsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListVaultMarketProEventsResponseWithDefaults instantiates a new ListVaultMarketProEventsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketProEventsResponseWithDefaults() *ListVaultMarketProEventsResponse {
+	this := ListVaultMarketProEventsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListVaultMarketProEventsResponse) GetData() []ListVaultMarketProEventsItem {
+	if o == nil {
+		var ret []ListVaultMarketProEventsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProEventsResponse) GetDataOk() ([]ListVaultMarketProEventsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListVaultMarketProEventsResponse) SetData(v []ListVaultMarketProEventsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListVaultMarketProEventsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProEventsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListVaultMarketProEventsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListVaultMarketProEventsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListVaultMarketProEventsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProEventsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListVaultMarketProEventsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListVaultMarketProEventsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListVaultMarketProEventsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketProEventsResponse struct {
+	value *ListVaultMarketProEventsResponse
+	isSet bool
+}
+
+func (v NullableListVaultMarketProEventsResponse) Get() *ListVaultMarketProEventsResponse {
+	return v.value
+}
+
+func (v *NullableListVaultMarketProEventsResponse) Set(val *ListVaultMarketProEventsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketProEventsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketProEventsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketProEventsResponse(val *ListVaultMarketProEventsResponse) *NullableListVaultMarketProEventsResponse {
+	return &NullableListVaultMarketProEventsResponse{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketProEventsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketProEventsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketProLinksItem struct for ListVaultMarketProLinksItem
+type ListVaultMarketProLinksItem struct {
+	Id string `json:"id"`
+	Kind string `json:"kind"`
+	Status string `json:"status"`
+	BookKey string `json:"bookKey"`
+	EntryOrderId NullableString `json:"entryOrderId,omitempty"`
+	OrderAId NullableString `json:"orderAId,omitempty"`
+	OrderBId NullableString `json:"orderBId,omitempty"`
+	PositionId NullableString `json:"positionId,omitempty"`
+	TakeProfitCents NullableFloat32 `json:"takeProfitCents,omitempty"`
+	StopLossCents NullableFloat32 `json:"stopLossCents,omitempty"`
+	TrailBps NullableFloat32 `json:"trailBps,omitempty"`
+	TrailCents NullableFloat32 `json:"trailCents,omitempty"`
+	WatermarkCents NullableFloat32 `json:"watermarkCents,omitempty"`
+	Fired NullableString `json:"fired,omitempty"`
+	Reason NullableString `json:"reason,omitempty"`
+	ArmedAt NullableString `json:"armedAt,omitempty"`
+	DoneAt NullableString `json:"doneAt,omitempty"`
+	CreatedAt string `json:"createdAt"`
+}
+
+// NewListVaultMarketProLinksItem instantiates a new ListVaultMarketProLinksItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketProLinksItem(id string, kind string, status string, bookKey string, createdAt string) *ListVaultMarketProLinksItem {
+	this := ListVaultMarketProLinksItem{}
 	this.Id = id
-	this.SeriesId = seriesId
-	this.Shares = shares
+	this.Kind = kind
 	this.Status = status
-	this.Venue = venue
-	this.ExpiresAt = expiresAt
+	this.BookKey = bookKey
 	this.CreatedAt = createdAt
 	return &this
 }
 
-// NewListVaultMarketShareGiftsItemWithDefaults instantiates a new ListVaultMarketShareGiftsItem object
+// NewListVaultMarketProLinksItemWithDefaults instantiates a new ListVaultMarketProLinksItem object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareGiftsItemWithDefaults() *ListVaultMarketShareGiftsItem {
-	this := ListVaultMarketShareGiftsItem{}
+func NewListVaultMarketProLinksItemWithDefaults() *ListVaultMarketProLinksItem {
+	this := ListVaultMarketProLinksItem{}
 	return &this
 }
 
 // GetId returns the Id field value
-func (o *ListVaultMarketShareGiftsItem) GetId() string {
+func (o *ListVaultMarketProLinksItem) GetId() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -232,7 +2230,7 @@ func (o *ListVaultMarketShareGiftsItem) GetId() string {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareGiftsItem) GetIdOk() (*string, bool) {
+func (o *ListVaultMarketProLinksItem) GetIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -240,60 +2238,36 @@ func (o *ListVaultMarketShareGiftsItem) GetIdOk() (*string, bool) {
 }
 
 // SetId sets field value
-func (o *ListVaultMarketShareGiftsItem) SetId(v string) {
+func (o *ListVaultMarketProLinksItem) SetId(v string) {
 	o.Id = v
 }
 
-// GetSeriesId returns the SeriesId field value
-func (o *ListVaultMarketShareGiftsItem) GetSeriesId() string {
+// GetKind returns the Kind field value
+func (o *ListVaultMarketProLinksItem) GetKind() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.SeriesId
+	return o.Kind
 }
 
-// GetSeriesIdOk returns a tuple with the SeriesId field value
+// GetKindOk returns a tuple with the Kind field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareGiftsItem) GetSeriesIdOk() (*string, bool) {
+func (o *ListVaultMarketProLinksItem) GetKindOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.SeriesId, true
+	return &o.Kind, true
 }
 
-// SetSeriesId sets field value
-func (o *ListVaultMarketShareGiftsItem) SetSeriesId(v string) {
-	o.SeriesId = v
-}
-
-// GetShares returns the Shares field value
-func (o *ListVaultMarketShareGiftsItem) GetShares() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Shares
-}
-
-// GetSharesOk returns a tuple with the Shares field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareGiftsItem) GetSharesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Shares, true
-}
-
-// SetShares sets field value
-func (o *ListVaultMarketShareGiftsItem) SetShares(v float32) {
-	o.Shares = v
+// SetKind sets field value
+func (o *ListVaultMarketProLinksItem) SetKind(v string) {
+	o.Kind = v
 }
 
 // GetStatus returns the Status field value
-func (o *ListVaultMarketShareGiftsItem) GetStatus() string {
+func (o *ListVaultMarketProLinksItem) GetStatus() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -304,7 +2278,7 @@ func (o *ListVaultMarketShareGiftsItem) GetStatus() string {
 
 // GetStatusOk returns a tuple with the Status field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareGiftsItem) GetStatusOk() (*string, bool) {
+func (o *ListVaultMarketProLinksItem) GetStatusOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -312,312 +2286,582 @@ func (o *ListVaultMarketShareGiftsItem) GetStatusOk() (*string, bool) {
 }
 
 // SetStatus sets field value
-func (o *ListVaultMarketShareGiftsItem) SetStatus(v string) {
+func (o *ListVaultMarketProLinksItem) SetStatus(v string) {
 	o.Status = v
 }
 
-// GetMessage returns the Message field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareGiftsItem) GetMessage() string {
-	if o == nil || o.Message.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Message.Get()
-}
-
-// GetMessageOk returns a tuple with the Message field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareGiftsItem) GetMessageOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Message.Get(), o.Message.IsSet()
-}
-
-// HasMessage returns a boolean if a field has been set.
-func (o *ListVaultMarketShareGiftsItem) HasMessage() bool {
-	if o != nil && o.Message.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMessage gets a reference to the given NullableString and assigns it to the Message field.
-func (o *ListVaultMarketShareGiftsItem) SetMessage(v string) {
-	o.Message.Set(&v)
-}
-// SetMessageNil sets the value for Message to be an explicit nil
-func (o *ListVaultMarketShareGiftsItem) SetMessageNil() {
-	o.Message.Set(nil)
-}
-
-// UnsetMessage ensures that no value is present for Message, not even an explicit nil
-func (o *ListVaultMarketShareGiftsItem) UnsetMessage() {
-	o.Message.Unset()
-}
-
-// GetVenue returns the Venue field value
-func (o *ListVaultMarketShareGiftsItem) GetVenue() string {
+// GetBookKey returns the BookKey field value
+func (o *ListVaultMarketProLinksItem) GetBookKey() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Venue
+	return o.BookKey
 }
 
-// GetVenueOk returns a tuple with the Venue field value
+// GetBookKeyOk returns a tuple with the BookKey field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareGiftsItem) GetVenueOk() (*string, bool) {
+func (o *ListVaultMarketProLinksItem) GetBookKeyOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Venue, true
+	return &o.BookKey, true
 }
 
-// SetVenue sets field value
-func (o *ListVaultMarketShareGiftsItem) SetVenue(v string) {
-	o.Venue = v
+// SetBookKey sets field value
+func (o *ListVaultMarketProLinksItem) SetBookKey(v string) {
+	o.BookKey = v
 }
 
-// GetDirection returns the Direction field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareGiftsItem) GetDirection() string {
-	if o == nil || o.Direction.Get() == nil {
+// GetEntryOrderId returns the EntryOrderId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProLinksItem) GetEntryOrderId() string {
+	if o == nil || o.EntryOrderId.Get() == nil {
 		var ret string
 		return ret
 	}
-	return *o.Direction.Get()
+	return *o.EntryOrderId.Get()
 }
 
-// GetDirectionOk returns a tuple with the Direction field value if set, nil otherwise
+// GetEntryOrderIdOk returns a tuple with the EntryOrderId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareGiftsItem) GetDirectionOk() (*string, bool) {
+func (o *ListVaultMarketProLinksItem) GetEntryOrderIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.Direction.Get(), o.Direction.IsSet()
+	return o.EntryOrderId.Get(), o.EntryOrderId.IsSet()
 }
 
-// HasDirection returns a boolean if a field has been set.
-func (o *ListVaultMarketShareGiftsItem) HasDirection() bool {
-	if o != nil && o.Direction.IsSet() {
+// HasEntryOrderId returns a boolean if a field has been set.
+func (o *ListVaultMarketProLinksItem) HasEntryOrderId() bool {
+	if o != nil && o.EntryOrderId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDirection gets a reference to the given NullableString and assigns it to the Direction field.
-func (o *ListVaultMarketShareGiftsItem) SetDirection(v string) {
-	o.Direction.Set(&v)
+// SetEntryOrderId gets a reference to the given NullableString and assigns it to the EntryOrderId field.
+func (o *ListVaultMarketProLinksItem) SetEntryOrderId(v string) {
+	o.EntryOrderId.Set(&v)
 }
-// SetDirectionNil sets the value for Direction to be an explicit nil
-func (o *ListVaultMarketShareGiftsItem) SetDirectionNil() {
-	o.Direction.Set(nil)
-}
-
-// UnsetDirection ensures that no value is present for Direction, not even an explicit nil
-func (o *ListVaultMarketShareGiftsItem) UnsetDirection() {
-	o.Direction.Unset()
+// SetEntryOrderIdNil sets the value for EntryOrderId to be an explicit nil
+func (o *ListVaultMarketProLinksItem) SetEntryOrderIdNil() {
+	o.EntryOrderId.Set(nil)
 }
 
-// GetCostBasisCents returns the CostBasisCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareGiftsItem) GetCostBasisCents() float32 {
-	if o == nil || o.CostBasisCents.Get() == nil {
+// UnsetEntryOrderId ensures that no value is present for EntryOrderId, not even an explicit nil
+func (o *ListVaultMarketProLinksItem) UnsetEntryOrderId() {
+	o.EntryOrderId.Unset()
+}
+
+// GetOrderAId returns the OrderAId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProLinksItem) GetOrderAId() string {
+	if o == nil || o.OrderAId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OrderAId.Get()
+}
+
+// GetOrderAIdOk returns a tuple with the OrderAId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProLinksItem) GetOrderAIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OrderAId.Get(), o.OrderAId.IsSet()
+}
+
+// HasOrderAId returns a boolean if a field has been set.
+func (o *ListVaultMarketProLinksItem) HasOrderAId() bool {
+	if o != nil && o.OrderAId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOrderAId gets a reference to the given NullableString and assigns it to the OrderAId field.
+func (o *ListVaultMarketProLinksItem) SetOrderAId(v string) {
+	o.OrderAId.Set(&v)
+}
+// SetOrderAIdNil sets the value for OrderAId to be an explicit nil
+func (o *ListVaultMarketProLinksItem) SetOrderAIdNil() {
+	o.OrderAId.Set(nil)
+}
+
+// UnsetOrderAId ensures that no value is present for OrderAId, not even an explicit nil
+func (o *ListVaultMarketProLinksItem) UnsetOrderAId() {
+	o.OrderAId.Unset()
+}
+
+// GetOrderBId returns the OrderBId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProLinksItem) GetOrderBId() string {
+	if o == nil || o.OrderBId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OrderBId.Get()
+}
+
+// GetOrderBIdOk returns a tuple with the OrderBId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProLinksItem) GetOrderBIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OrderBId.Get(), o.OrderBId.IsSet()
+}
+
+// HasOrderBId returns a boolean if a field has been set.
+func (o *ListVaultMarketProLinksItem) HasOrderBId() bool {
+	if o != nil && o.OrderBId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOrderBId gets a reference to the given NullableString and assigns it to the OrderBId field.
+func (o *ListVaultMarketProLinksItem) SetOrderBId(v string) {
+	o.OrderBId.Set(&v)
+}
+// SetOrderBIdNil sets the value for OrderBId to be an explicit nil
+func (o *ListVaultMarketProLinksItem) SetOrderBIdNil() {
+	o.OrderBId.Set(nil)
+}
+
+// UnsetOrderBId ensures that no value is present for OrderBId, not even an explicit nil
+func (o *ListVaultMarketProLinksItem) UnsetOrderBId() {
+	o.OrderBId.Unset()
+}
+
+// GetPositionId returns the PositionId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProLinksItem) GetPositionId() string {
+	if o == nil || o.PositionId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PositionId.Get()
+}
+
+// GetPositionIdOk returns a tuple with the PositionId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProLinksItem) GetPositionIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PositionId.Get(), o.PositionId.IsSet()
+}
+
+// HasPositionId returns a boolean if a field has been set.
+func (o *ListVaultMarketProLinksItem) HasPositionId() bool {
+	if o != nil && o.PositionId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPositionId gets a reference to the given NullableString and assigns it to the PositionId field.
+func (o *ListVaultMarketProLinksItem) SetPositionId(v string) {
+	o.PositionId.Set(&v)
+}
+// SetPositionIdNil sets the value for PositionId to be an explicit nil
+func (o *ListVaultMarketProLinksItem) SetPositionIdNil() {
+	o.PositionId.Set(nil)
+}
+
+// UnsetPositionId ensures that no value is present for PositionId, not even an explicit nil
+func (o *ListVaultMarketProLinksItem) UnsetPositionId() {
+	o.PositionId.Unset()
+}
+
+// GetTakeProfitCents returns the TakeProfitCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProLinksItem) GetTakeProfitCents() float32 {
+	if o == nil || o.TakeProfitCents.Get() == nil {
 		var ret float32
 		return ret
 	}
-	return *o.CostBasisCents.Get()
+	return *o.TakeProfitCents.Get()
 }
 
-// GetCostBasisCentsOk returns a tuple with the CostBasisCents field value if set, nil otherwise
+// GetTakeProfitCentsOk returns a tuple with the TakeProfitCents field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareGiftsItem) GetCostBasisCentsOk() (*float32, bool) {
+func (o *ListVaultMarketProLinksItem) GetTakeProfitCentsOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.CostBasisCents.Get(), o.CostBasisCents.IsSet()
+	return o.TakeProfitCents.Get(), o.TakeProfitCents.IsSet()
 }
 
-// HasCostBasisCents returns a boolean if a field has been set.
-func (o *ListVaultMarketShareGiftsItem) HasCostBasisCents() bool {
-	if o != nil && o.CostBasisCents.IsSet() {
+// HasTakeProfitCents returns a boolean if a field has been set.
+func (o *ListVaultMarketProLinksItem) HasTakeProfitCents() bool {
+	if o != nil && o.TakeProfitCents.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCostBasisCents gets a reference to the given NullableFloat32 and assigns it to the CostBasisCents field.
-func (o *ListVaultMarketShareGiftsItem) SetCostBasisCents(v float32) {
-	o.CostBasisCents.Set(&v)
+// SetTakeProfitCents gets a reference to the given NullableFloat32 and assigns it to the TakeProfitCents field.
+func (o *ListVaultMarketProLinksItem) SetTakeProfitCents(v float32) {
+	o.TakeProfitCents.Set(&v)
 }
-// SetCostBasisCentsNil sets the value for CostBasisCents to be an explicit nil
-func (o *ListVaultMarketShareGiftsItem) SetCostBasisCentsNil() {
-	o.CostBasisCents.Set(nil)
-}
-
-// UnsetCostBasisCents ensures that no value is present for CostBasisCents, not even an explicit nil
-func (o *ListVaultMarketShareGiftsItem) UnsetCostBasisCents() {
-	o.CostBasisCents.Unset()
+// SetTakeProfitCentsNil sets the value for TakeProfitCents to be an explicit nil
+func (o *ListVaultMarketProLinksItem) SetTakeProfitCentsNil() {
+	o.TakeProfitCents.Set(nil)
 }
 
-// GetExpiresAt returns the ExpiresAt field value
-func (o *ListVaultMarketShareGiftsItem) GetExpiresAt() string {
-	if o == nil {
-		var ret string
+// UnsetTakeProfitCents ensures that no value is present for TakeProfitCents, not even an explicit nil
+func (o *ListVaultMarketProLinksItem) UnsetTakeProfitCents() {
+	o.TakeProfitCents.Unset()
+}
+
+// GetStopLossCents returns the StopLossCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProLinksItem) GetStopLossCents() float32 {
+	if o == nil || o.StopLossCents.Get() == nil {
+		var ret float32
 		return ret
 	}
-
-	return o.ExpiresAt
+	return *o.StopLossCents.Get()
 }
 
-// GetExpiresAtOk returns a tuple with the ExpiresAt field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareGiftsItem) GetExpiresAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ExpiresAt, true
-}
-
-// SetExpiresAt sets field value
-func (o *ListVaultMarketShareGiftsItem) SetExpiresAt(v string) {
-	o.ExpiresAt = v
-}
-
-// GetAcceptedAt returns the AcceptedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareGiftsItem) GetAcceptedAt() string {
-	if o == nil || o.AcceptedAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.AcceptedAt.Get()
-}
-
-// GetAcceptedAtOk returns a tuple with the AcceptedAt field value if set, nil otherwise
+// GetStopLossCentsOk returns a tuple with the StopLossCents field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareGiftsItem) GetAcceptedAtOk() (*string, bool) {
+func (o *ListVaultMarketProLinksItem) GetStopLossCentsOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.AcceptedAt.Get(), o.AcceptedAt.IsSet()
+	return o.StopLossCents.Get(), o.StopLossCents.IsSet()
 }
 
-// HasAcceptedAt returns a boolean if a field has been set.
-func (o *ListVaultMarketShareGiftsItem) HasAcceptedAt() bool {
-	if o != nil && o.AcceptedAt.IsSet() {
+// HasStopLossCents returns a boolean if a field has been set.
+func (o *ListVaultMarketProLinksItem) HasStopLossCents() bool {
+	if o != nil && o.StopLossCents.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetAcceptedAt gets a reference to the given NullableString and assigns it to the AcceptedAt field.
-func (o *ListVaultMarketShareGiftsItem) SetAcceptedAt(v string) {
-	o.AcceptedAt.Set(&v)
+// SetStopLossCents gets a reference to the given NullableFloat32 and assigns it to the StopLossCents field.
+func (o *ListVaultMarketProLinksItem) SetStopLossCents(v float32) {
+	o.StopLossCents.Set(&v)
 }
-// SetAcceptedAtNil sets the value for AcceptedAt to be an explicit nil
-func (o *ListVaultMarketShareGiftsItem) SetAcceptedAtNil() {
-	o.AcceptedAt.Set(nil)
-}
-
-// UnsetAcceptedAt ensures that no value is present for AcceptedAt, not even an explicit nil
-func (o *ListVaultMarketShareGiftsItem) UnsetAcceptedAt() {
-	o.AcceptedAt.Unset()
+// SetStopLossCentsNil sets the value for StopLossCents to be an explicit nil
+func (o *ListVaultMarketProLinksItem) SetStopLossCentsNil() {
+	o.StopLossCents.Set(nil)
 }
 
-// GetSettledAt returns the SettledAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareGiftsItem) GetSettledAt() string {
-	if o == nil || o.SettledAt.Get() == nil {
-		var ret string
+// UnsetStopLossCents ensures that no value is present for StopLossCents, not even an explicit nil
+func (o *ListVaultMarketProLinksItem) UnsetStopLossCents() {
+	o.StopLossCents.Unset()
+}
+
+// GetTrailBps returns the TrailBps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProLinksItem) GetTrailBps() float32 {
+	if o == nil || o.TrailBps.Get() == nil {
+		var ret float32
 		return ret
 	}
-	return *o.SettledAt.Get()
+	return *o.TrailBps.Get()
 }
 
-// GetSettledAtOk returns a tuple with the SettledAt field value if set, nil otherwise
+// GetTrailBpsOk returns a tuple with the TrailBps field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareGiftsItem) GetSettledAtOk() (*string, bool) {
+func (o *ListVaultMarketProLinksItem) GetTrailBpsOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.SettledAt.Get(), o.SettledAt.IsSet()
+	return o.TrailBps.Get(), o.TrailBps.IsSet()
 }
 
-// HasSettledAt returns a boolean if a field has been set.
-func (o *ListVaultMarketShareGiftsItem) HasSettledAt() bool {
-	if o != nil && o.SettledAt.IsSet() {
+// HasTrailBps returns a boolean if a field has been set.
+func (o *ListVaultMarketProLinksItem) HasTrailBps() bool {
+	if o != nil && o.TrailBps.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSettledAt gets a reference to the given NullableString and assigns it to the SettledAt field.
-func (o *ListVaultMarketShareGiftsItem) SetSettledAt(v string) {
-	o.SettledAt.Set(&v)
+// SetTrailBps gets a reference to the given NullableFloat32 and assigns it to the TrailBps field.
+func (o *ListVaultMarketProLinksItem) SetTrailBps(v float32) {
+	o.TrailBps.Set(&v)
 }
-// SetSettledAtNil sets the value for SettledAt to be an explicit nil
-func (o *ListVaultMarketShareGiftsItem) SetSettledAtNil() {
-	o.SettledAt.Set(nil)
-}
-
-// UnsetSettledAt ensures that no value is present for SettledAt, not even an explicit nil
-func (o *ListVaultMarketShareGiftsItem) UnsetSettledAt() {
-	o.SettledAt.Unset()
+// SetTrailBpsNil sets the value for TrailBps to be an explicit nil
+func (o *ListVaultMarketProLinksItem) SetTrailBpsNil() {
+	o.TrailBps.Set(nil)
 }
 
-// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareGiftsItem) GetNote() string {
-	if o == nil || o.Note.Get() == nil {
-		var ret string
+// UnsetTrailBps ensures that no value is present for TrailBps, not even an explicit nil
+func (o *ListVaultMarketProLinksItem) UnsetTrailBps() {
+	o.TrailBps.Unset()
+}
+
+// GetTrailCents returns the TrailCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProLinksItem) GetTrailCents() float32 {
+	if o == nil || o.TrailCents.Get() == nil {
+		var ret float32
 		return ret
 	}
-	return *o.Note.Get()
+	return *o.TrailCents.Get()
 }
 
-// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// GetTrailCentsOk returns a tuple with the TrailCents field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareGiftsItem) GetNoteOk() (*string, bool) {
+func (o *ListVaultMarketProLinksItem) GetTrailCentsOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.Note.Get(), o.Note.IsSet()
+	return o.TrailCents.Get(), o.TrailCents.IsSet()
 }
 
-// HasNote returns a boolean if a field has been set.
-func (o *ListVaultMarketShareGiftsItem) HasNote() bool {
-	if o != nil && o.Note.IsSet() {
+// HasTrailCents returns a boolean if a field has been set.
+func (o *ListVaultMarketProLinksItem) HasTrailCents() bool {
+	if o != nil && o.TrailCents.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetNote gets a reference to the given NullableString and assigns it to the Note field.
-func (o *ListVaultMarketShareGiftsItem) SetNote(v string) {
-	o.Note.Set(&v)
+// SetTrailCents gets a reference to the given NullableFloat32 and assigns it to the TrailCents field.
+func (o *ListVaultMarketProLinksItem) SetTrailCents(v float32) {
+	o.TrailCents.Set(&v)
 }
-// SetNoteNil sets the value for Note to be an explicit nil
-func (o *ListVaultMarketShareGiftsItem) SetNoteNil() {
-	o.Note.Set(nil)
+// SetTrailCentsNil sets the value for TrailCents to be an explicit nil
+func (o *ListVaultMarketProLinksItem) SetTrailCentsNil() {
+	o.TrailCents.Set(nil)
 }
 
-// UnsetNote ensures that no value is present for Note, not even an explicit nil
-func (o *ListVaultMarketShareGiftsItem) UnsetNote() {
-	o.Note.Unset()
+// UnsetTrailCents ensures that no value is present for TrailCents, not even an explicit nil
+func (o *ListVaultMarketProLinksItem) UnsetTrailCents() {
+	o.TrailCents.Unset()
+}
+
+// GetWatermarkCents returns the WatermarkCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProLinksItem) GetWatermarkCents() float32 {
+	if o == nil || o.WatermarkCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.WatermarkCents.Get()
+}
+
+// GetWatermarkCentsOk returns a tuple with the WatermarkCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProLinksItem) GetWatermarkCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.WatermarkCents.Get(), o.WatermarkCents.IsSet()
+}
+
+// HasWatermarkCents returns a boolean if a field has been set.
+func (o *ListVaultMarketProLinksItem) HasWatermarkCents() bool {
+	if o != nil && o.WatermarkCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWatermarkCents gets a reference to the given NullableFloat32 and assigns it to the WatermarkCents field.
+func (o *ListVaultMarketProLinksItem) SetWatermarkCents(v float32) {
+	o.WatermarkCents.Set(&v)
+}
+// SetWatermarkCentsNil sets the value for WatermarkCents to be an explicit nil
+func (o *ListVaultMarketProLinksItem) SetWatermarkCentsNil() {
+	o.WatermarkCents.Set(nil)
+}
+
+// UnsetWatermarkCents ensures that no value is present for WatermarkCents, not even an explicit nil
+func (o *ListVaultMarketProLinksItem) UnsetWatermarkCents() {
+	o.WatermarkCents.Unset()
+}
+
+// GetFired returns the Fired field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProLinksItem) GetFired() string {
+	if o == nil || o.Fired.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Fired.Get()
+}
+
+// GetFiredOk returns a tuple with the Fired field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProLinksItem) GetFiredOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Fired.Get(), o.Fired.IsSet()
+}
+
+// HasFired returns a boolean if a field has been set.
+func (o *ListVaultMarketProLinksItem) HasFired() bool {
+	if o != nil && o.Fired.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFired gets a reference to the given NullableString and assigns it to the Fired field.
+func (o *ListVaultMarketProLinksItem) SetFired(v string) {
+	o.Fired.Set(&v)
+}
+// SetFiredNil sets the value for Fired to be an explicit nil
+func (o *ListVaultMarketProLinksItem) SetFiredNil() {
+	o.Fired.Set(nil)
+}
+
+// UnsetFired ensures that no value is present for Fired, not even an explicit nil
+func (o *ListVaultMarketProLinksItem) UnsetFired() {
+	o.Fired.Unset()
+}
+
+// GetReason returns the Reason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProLinksItem) GetReason() string {
+	if o == nil || o.Reason.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Reason.Get()
+}
+
+// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProLinksItem) GetReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Reason.Get(), o.Reason.IsSet()
+}
+
+// HasReason returns a boolean if a field has been set.
+func (o *ListVaultMarketProLinksItem) HasReason() bool {
+	if o != nil && o.Reason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReason gets a reference to the given NullableString and assigns it to the Reason field.
+func (o *ListVaultMarketProLinksItem) SetReason(v string) {
+	o.Reason.Set(&v)
+}
+// SetReasonNil sets the value for Reason to be an explicit nil
+func (o *ListVaultMarketProLinksItem) SetReasonNil() {
+	o.Reason.Set(nil)
+}
+
+// UnsetReason ensures that no value is present for Reason, not even an explicit nil
+func (o *ListVaultMarketProLinksItem) UnsetReason() {
+	o.Reason.Unset()
+}
+
+// GetArmedAt returns the ArmedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProLinksItem) GetArmedAt() string {
+	if o == nil || o.ArmedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ArmedAt.Get()
+}
+
+// GetArmedAtOk returns a tuple with the ArmedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProLinksItem) GetArmedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ArmedAt.Get(), o.ArmedAt.IsSet()
+}
+
+// HasArmedAt returns a boolean if a field has been set.
+func (o *ListVaultMarketProLinksItem) HasArmedAt() bool {
+	if o != nil && o.ArmedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetArmedAt gets a reference to the given NullableString and assigns it to the ArmedAt field.
+func (o *ListVaultMarketProLinksItem) SetArmedAt(v string) {
+	o.ArmedAt.Set(&v)
+}
+// SetArmedAtNil sets the value for ArmedAt to be an explicit nil
+func (o *ListVaultMarketProLinksItem) SetArmedAtNil() {
+	o.ArmedAt.Set(nil)
+}
+
+// UnsetArmedAt ensures that no value is present for ArmedAt, not even an explicit nil
+func (o *ListVaultMarketProLinksItem) UnsetArmedAt() {
+	o.ArmedAt.Unset()
+}
+
+// GetDoneAt returns the DoneAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProLinksItem) GetDoneAt() string {
+	if o == nil || o.DoneAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DoneAt.Get()
+}
+
+// GetDoneAtOk returns a tuple with the DoneAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProLinksItem) GetDoneAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DoneAt.Get(), o.DoneAt.IsSet()
+}
+
+// HasDoneAt returns a boolean if a field has been set.
+func (o *ListVaultMarketProLinksItem) HasDoneAt() bool {
+	if o != nil && o.DoneAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDoneAt gets a reference to the given NullableString and assigns it to the DoneAt field.
+func (o *ListVaultMarketProLinksItem) SetDoneAt(v string) {
+	o.DoneAt.Set(&v)
+}
+// SetDoneAtNil sets the value for DoneAt to be an explicit nil
+func (o *ListVaultMarketProLinksItem) SetDoneAtNil() {
+	o.DoneAt.Set(nil)
+}
+
+// UnsetDoneAt ensures that no value is present for DoneAt, not even an explicit nil
+func (o *ListVaultMarketProLinksItem) UnsetDoneAt() {
+	o.DoneAt.Unset()
 }
 
 // GetCreatedAt returns the CreatedAt field value
-func (o *ListVaultMarketShareGiftsItem) GetCreatedAt() string {
+func (o *ListVaultMarketProLinksItem) GetCreatedAt() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -628,7 +2872,7 @@ func (o *ListVaultMarketShareGiftsItem) GetCreatedAt() string {
 
 // GetCreatedAtOk returns a tuple with the CreatedAt field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareGiftsItem) GetCreatedAtOk() (*string, bool) {
+func (o *ListVaultMarketProLinksItem) GetCreatedAtOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -636,47 +2880,62 @@ func (o *ListVaultMarketShareGiftsItem) GetCreatedAtOk() (*string, bool) {
 }
 
 // SetCreatedAt sets field value
-func (o *ListVaultMarketShareGiftsItem) SetCreatedAt(v string) {
+func (o *ListVaultMarketProLinksItem) SetCreatedAt(v string) {
 	o.CreatedAt = v
 }
 
-func (o ListVaultMarketShareGiftsItem) MarshalJSON() ([]byte, error) {
+func (o ListVaultMarketProLinksItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["id"] = o.Id
 	}
 	if true {
-		toSerialize["seriesId"] = o.SeriesId
-	}
-	if true {
-		toSerialize["shares"] = o.Shares
+		toSerialize["kind"] = o.Kind
 	}
 	if true {
 		toSerialize["status"] = o.Status
 	}
-	if o.Message.IsSet() {
-		toSerialize["message"] = o.Message.Get()
-	}
 	if true {
-		toSerialize["venue"] = o.Venue
+		toSerialize["bookKey"] = o.BookKey
 	}
-	if o.Direction.IsSet() {
-		toSerialize["direction"] = o.Direction.Get()
+	if o.EntryOrderId.IsSet() {
+		toSerialize["entryOrderId"] = o.EntryOrderId.Get()
 	}
-	if o.CostBasisCents.IsSet() {
-		toSerialize["costBasisCents"] = o.CostBasisCents.Get()
+	if o.OrderAId.IsSet() {
+		toSerialize["orderAId"] = o.OrderAId.Get()
 	}
-	if true {
-		toSerialize["expiresAt"] = o.ExpiresAt
+	if o.OrderBId.IsSet() {
+		toSerialize["orderBId"] = o.OrderBId.Get()
 	}
-	if o.AcceptedAt.IsSet() {
-		toSerialize["acceptedAt"] = o.AcceptedAt.Get()
+	if o.PositionId.IsSet() {
+		toSerialize["positionId"] = o.PositionId.Get()
 	}
-	if o.SettledAt.IsSet() {
-		toSerialize["settledAt"] = o.SettledAt.Get()
+	if o.TakeProfitCents.IsSet() {
+		toSerialize["takeProfitCents"] = o.TakeProfitCents.Get()
 	}
-	if o.Note.IsSet() {
-		toSerialize["note"] = o.Note.Get()
+	if o.StopLossCents.IsSet() {
+		toSerialize["stopLossCents"] = o.StopLossCents.Get()
+	}
+	if o.TrailBps.IsSet() {
+		toSerialize["trailBps"] = o.TrailBps.Get()
+	}
+	if o.TrailCents.IsSet() {
+		toSerialize["trailCents"] = o.TrailCents.Get()
+	}
+	if o.WatermarkCents.IsSet() {
+		toSerialize["watermarkCents"] = o.WatermarkCents.Get()
+	}
+	if o.Fired.IsSet() {
+		toSerialize["fired"] = o.Fired.Get()
+	}
+	if o.Reason.IsSet() {
+		toSerialize["reason"] = o.Reason.Get()
+	}
+	if o.ArmedAt.IsSet() {
+		toSerialize["armedAt"] = o.ArmedAt.Get()
+	}
+	if o.DoneAt.IsSet() {
+		toSerialize["doneAt"] = o.DoneAt.Get()
 	}
 	if true {
 		toSerialize["createdAt"] = o.CreatedAt
@@ -684,73 +2943,73 @@ func (o ListVaultMarketShareGiftsItem) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-type NullableListVaultMarketShareGiftsItem struct {
-	value *ListVaultMarketShareGiftsItem
+type NullableListVaultMarketProLinksItem struct {
+	value *ListVaultMarketProLinksItem
 	isSet bool
 }
 
-func (v NullableListVaultMarketShareGiftsItem) Get() *ListVaultMarketShareGiftsItem {
+func (v NullableListVaultMarketProLinksItem) Get() *ListVaultMarketProLinksItem {
 	return v.value
 }
 
-func (v *NullableListVaultMarketShareGiftsItem) Set(val *ListVaultMarketShareGiftsItem) {
+func (v *NullableListVaultMarketProLinksItem) Set(val *ListVaultMarketProLinksItem) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListVaultMarketShareGiftsItem) IsSet() bool {
+func (v NullableListVaultMarketProLinksItem) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListVaultMarketShareGiftsItem) Unset() {
+func (v *NullableListVaultMarketProLinksItem) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListVaultMarketShareGiftsItem(val *ListVaultMarketShareGiftsItem) *NullableListVaultMarketShareGiftsItem {
-	return &NullableListVaultMarketShareGiftsItem{value: val, isSet: true}
+func NewNullableListVaultMarketProLinksItem(val *ListVaultMarketProLinksItem) *NullableListVaultMarketProLinksItem {
+	return &NullableListVaultMarketProLinksItem{value: val, isSet: true}
 }
 
-func (v NullableListVaultMarketShareGiftsItem) MarshalJSON() ([]byte, error) {
+func (v NullableListVaultMarketProLinksItem) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListVaultMarketShareGiftsItem) UnmarshalJSON(src []byte) error {
+func (v *NullableListVaultMarketProLinksItem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListVaultMarketShareGiftsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListVaultMarketShareGiftsResponse struct {
+// ListVaultMarketProLinksResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketProLinksResponse struct {
 	// The rows.
-	Data []ListVaultMarketShareGiftsItem `json:"data"`
+	Data []ListVaultMarketProLinksItem `json:"data"`
 	Pagination *Pagination `json:"pagination,omitempty"`
 	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
 	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
 }
 
-// NewListVaultMarketShareGiftsResponse instantiates a new ListVaultMarketShareGiftsResponse object
+// NewListVaultMarketProLinksResponse instantiates a new ListVaultMarketProLinksResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListVaultMarketShareGiftsResponse(data []ListVaultMarketShareGiftsItem) *ListVaultMarketShareGiftsResponse {
-	this := ListVaultMarketShareGiftsResponse{}
+func NewListVaultMarketProLinksResponse(data []ListVaultMarketProLinksItem) *ListVaultMarketProLinksResponse {
+	this := ListVaultMarketProLinksResponse{}
 	this.Data = data
 	return &this
 }
 
-// NewListVaultMarketShareGiftsResponseWithDefaults instantiates a new ListVaultMarketShareGiftsResponse object
+// NewListVaultMarketProLinksResponseWithDefaults instantiates a new ListVaultMarketProLinksResponse object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareGiftsResponseWithDefaults() *ListVaultMarketShareGiftsResponse {
-	this := ListVaultMarketShareGiftsResponse{}
+func NewListVaultMarketProLinksResponseWithDefaults() *ListVaultMarketProLinksResponse {
+	this := ListVaultMarketProLinksResponse{}
 	return &this
 }
 
 // GetData returns the Data field value
-func (o *ListVaultMarketShareGiftsResponse) GetData() []ListVaultMarketShareGiftsItem {
+func (o *ListVaultMarketProLinksResponse) GetData() []ListVaultMarketProLinksItem {
 	if o == nil {
-		var ret []ListVaultMarketShareGiftsItem
+		var ret []ListVaultMarketProLinksItem
 		return ret
 	}
 
@@ -759,7 +3018,7 @@ func (o *ListVaultMarketShareGiftsResponse) GetData() []ListVaultMarketShareGift
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareGiftsResponse) GetDataOk() ([]ListVaultMarketShareGiftsItem, bool) {
+func (o *ListVaultMarketProLinksResponse) GetDataOk() ([]ListVaultMarketProLinksItem, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -767,12 +3026,12 @@ func (o *ListVaultMarketShareGiftsResponse) GetDataOk() ([]ListVaultMarketShareG
 }
 
 // SetData sets field value
-func (o *ListVaultMarketShareGiftsResponse) SetData(v []ListVaultMarketShareGiftsItem) {
+func (o *ListVaultMarketProLinksResponse) SetData(v []ListVaultMarketProLinksItem) {
 	o.Data = v
 }
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListVaultMarketShareGiftsResponse) GetPagination() Pagination {
+func (o *ListVaultMarketProLinksResponse) GetPagination() Pagination {
 	if o == nil || o.Pagination == nil {
 		var ret Pagination
 		return ret
@@ -782,7 +3041,7 @@ func (o *ListVaultMarketShareGiftsResponse) GetPagination() Pagination {
 
 // GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareGiftsResponse) GetPaginationOk() (*Pagination, bool) {
+func (o *ListVaultMarketProLinksResponse) GetPaginationOk() (*Pagination, bool) {
 	if o == nil || o.Pagination == nil {
 		return nil, false
 	}
@@ -790,7 +3049,7 @@ func (o *ListVaultMarketShareGiftsResponse) GetPaginationOk() (*Pagination, bool
 }
 
 // HasPagination returns a boolean if a field has been set.
-func (o *ListVaultMarketShareGiftsResponse) HasPagination() bool {
+func (o *ListVaultMarketProLinksResponse) HasPagination() bool {
 	if o != nil && o.Pagination != nil {
 		return true
 	}
@@ -799,12 +3058,12 @@ func (o *ListVaultMarketShareGiftsResponse) HasPagination() bool {
 }
 
 // SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListVaultMarketShareGiftsResponse) SetPagination(v Pagination) {
+func (o *ListVaultMarketProLinksResponse) SetPagination(v Pagination) {
 	o.Pagination = &v
 }
 
 // GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListVaultMarketShareGiftsResponse) GetMeta() map[string]map[string]interface{} {
+func (o *ListVaultMarketProLinksResponse) GetMeta() map[string]map[string]interface{} {
 	if o == nil || o.Meta == nil {
 		var ret map[string]map[string]interface{}
 		return ret
@@ -814,7 +3073,7 @@ func (o *ListVaultMarketShareGiftsResponse) GetMeta() map[string]map[string]inte
 
 // GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareGiftsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+func (o *ListVaultMarketProLinksResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
 	if o == nil || o.Meta == nil {
 		return nil, false
 	}
@@ -822,7 +3081,7 @@ func (o *ListVaultMarketShareGiftsResponse) GetMetaOk() (map[string]map[string]i
 }
 
 // HasMeta returns a boolean if a field has been set.
-func (o *ListVaultMarketShareGiftsResponse) HasMeta() bool {
+func (o *ListVaultMarketProLinksResponse) HasMeta() bool {
 	if o != nil && o.Meta != nil {
 		return true
 	}
@@ -831,11 +3090,11 @@ func (o *ListVaultMarketShareGiftsResponse) HasMeta() bool {
 }
 
 // SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListVaultMarketShareGiftsResponse) SetMeta(v map[string]map[string]interface{}) {
+func (o *ListVaultMarketProLinksResponse) SetMeta(v map[string]map[string]interface{}) {
 	o.Meta = v
 }
 
-func (o ListVaultMarketShareGiftsResponse) MarshalJSON() ([]byte, error) {
+func (o ListVaultMarketProLinksResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["data"] = o.Data
@@ -849,94 +3108,145 @@ func (o ListVaultMarketShareGiftsResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-type NullableListVaultMarketShareGiftsResponse struct {
-	value *ListVaultMarketShareGiftsResponse
+type NullableListVaultMarketProLinksResponse struct {
+	value *ListVaultMarketProLinksResponse
 	isSet bool
 }
 
-func (v NullableListVaultMarketShareGiftsResponse) Get() *ListVaultMarketShareGiftsResponse {
+func (v NullableListVaultMarketProLinksResponse) Get() *ListVaultMarketProLinksResponse {
 	return v.value
 }
 
-func (v *NullableListVaultMarketShareGiftsResponse) Set(val *ListVaultMarketShareGiftsResponse) {
+func (v *NullableListVaultMarketProLinksResponse) Set(val *ListVaultMarketProLinksResponse) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListVaultMarketShareGiftsResponse) IsSet() bool {
+func (v NullableListVaultMarketProLinksResponse) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListVaultMarketShareGiftsResponse) Unset() {
+func (v *NullableListVaultMarketProLinksResponse) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListVaultMarketShareGiftsResponse(val *ListVaultMarketShareGiftsResponse) *NullableListVaultMarketShareGiftsResponse {
-	return &NullableListVaultMarketShareGiftsResponse{value: val, isSet: true}
+func NewNullableListVaultMarketProLinksResponse(val *ListVaultMarketProLinksResponse) *NullableListVaultMarketProLinksResponse {
+	return &NullableListVaultMarketProLinksResponse{value: val, isSet: true}
 }
 
-func (v NullableListVaultMarketShareGiftsResponse) MarshalJSON() ([]byte, error) {
+func (v NullableListVaultMarketProLinksResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListVaultMarketShareGiftsResponse) UnmarshalJSON(src []byte) error {
+func (v *NullableListVaultMarketProLinksResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListVaultMarketShareOrdersItem struct for ListVaultMarketShareOrdersItem
-type ListVaultMarketShareOrdersItem struct {
+// ListVaultMarketProOrdersItem struct for ListVaultMarketProOrdersItem
+type ListVaultMarketProOrdersItem struct {
+	WaitsForCall NullableCreateVaultMarketLongResponseWaitsForCall `json:"waitsForCall,omitempty"`
 	Id string `json:"id"`
-	SeriesId string `json:"seriesId"`
+	ClientOrderId NullableString `json:"clientOrderId,omitempty"`
+	Source string `json:"source"`
+	BookKey string `json:"bookKey"`
 	Side string `json:"side"`
 	Type string `json:"type"`
 	Tif string `json:"tif"`
 	PostOnly bool `json:"postOnly"`
-	Shares float32 `json:"shares"`
-	FilledShares float32 `json:"filledShares"`
-	RemainingShares float32 `json:"remainingShares"`
-	LimitCents float32 `json:"limitCents"`
-	AmountCents NullableFloat32 `json:"amountCents,omitempty"`
+	Quantity float32 `json:"quantity"`
+	FilledQuantity float32 `json:"filledQuantity"`
 	AvgFillCents NullableFloat32 `json:"avgFillCents,omitempty"`
+	LimitCents NullableFloat32 `json:"limitCents,omitempty"`
+	StopCents NullableFloat32 `json:"stopCents,omitempty"`
+	DisplayQuantity NullableFloat32 `json:"displayQuantity,omitempty"`
+	Algo NullableString `json:"algo,omitempty"`
+	AlgoEndsAt NullableString `json:"algoEndsAt,omitempty"`
+	Funding string `json:"funding"`
 	Status string `json:"status"`
 	RejectReason NullableString `json:"rejectReason,omitempty"`
 	ExpiresAt NullableString `json:"expiresAt,omitempty"`
-	JointVaultId NullableString `json:"jointVaultId,omitempty"`
 	CreatedAt string `json:"createdAt"`
+	UpdatedAt string `json:"updatedAt"`
+	// The firm sub-account's holder account it is booked to (null = your own account).
+	HolderAccountId NullableString `json:"holderAccountId,omitempty"`
 }
 
-// NewListVaultMarketShareOrdersItem instantiates a new ListVaultMarketShareOrdersItem object
+// NewListVaultMarketProOrdersItem instantiates a new ListVaultMarketProOrdersItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListVaultMarketShareOrdersItem(id string, seriesId string, side string, type_ string, tif string, postOnly bool, shares float32, filledShares float32, remainingShares float32, limitCents float32, status string, createdAt string) *ListVaultMarketShareOrdersItem {
-	this := ListVaultMarketShareOrdersItem{}
+func NewListVaultMarketProOrdersItem(id string, source string, bookKey string, side string, type_ string, tif string, postOnly bool, quantity float32, filledQuantity float32, funding string, status string, createdAt string, updatedAt string) *ListVaultMarketProOrdersItem {
+	this := ListVaultMarketProOrdersItem{}
 	this.Id = id
-	this.SeriesId = seriesId
+	this.Source = source
+	this.BookKey = bookKey
 	this.Side = side
 	this.Type = type_
 	this.Tif = tif
 	this.PostOnly = postOnly
-	this.Shares = shares
-	this.FilledShares = filledShares
-	this.RemainingShares = remainingShares
-	this.LimitCents = limitCents
+	this.Quantity = quantity
+	this.FilledQuantity = filledQuantity
+	this.Funding = funding
 	this.Status = status
 	this.CreatedAt = createdAt
+	this.UpdatedAt = updatedAt
 	return &this
 }
 
-// NewListVaultMarketShareOrdersItemWithDefaults instantiates a new ListVaultMarketShareOrdersItem object
+// NewListVaultMarketProOrdersItemWithDefaults instantiates a new ListVaultMarketProOrdersItem object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareOrdersItemWithDefaults() *ListVaultMarketShareOrdersItem {
-	this := ListVaultMarketShareOrdersItem{}
+func NewListVaultMarketProOrdersItemWithDefaults() *ListVaultMarketProOrdersItem {
+	this := ListVaultMarketProOrdersItem{}
 	return &this
+}
+
+// GetWaitsForCall returns the WaitsForCall field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProOrdersItem) GetWaitsForCall() CreateVaultMarketLongResponseWaitsForCall {
+	if o == nil || o.WaitsForCall.Get() == nil {
+		var ret CreateVaultMarketLongResponseWaitsForCall
+		return ret
+	}
+	return *o.WaitsForCall.Get()
+}
+
+// GetWaitsForCallOk returns a tuple with the WaitsForCall field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProOrdersItem) GetWaitsForCallOk() (*CreateVaultMarketLongResponseWaitsForCall, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.WaitsForCall.Get(), o.WaitsForCall.IsSet()
+}
+
+// HasWaitsForCall returns a boolean if a field has been set.
+func (o *ListVaultMarketProOrdersItem) HasWaitsForCall() bool {
+	if o != nil && o.WaitsForCall.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWaitsForCall gets a reference to the given NullableCreateVaultMarketLongResponseWaitsForCall and assigns it to the WaitsForCall field.
+func (o *ListVaultMarketProOrdersItem) SetWaitsForCall(v CreateVaultMarketLongResponseWaitsForCall) {
+	o.WaitsForCall.Set(&v)
+}
+// SetWaitsForCallNil sets the value for WaitsForCall to be an explicit nil
+func (o *ListVaultMarketProOrdersItem) SetWaitsForCallNil() {
+	o.WaitsForCall.Set(nil)
+}
+
+// UnsetWaitsForCall ensures that no value is present for WaitsForCall, not even an explicit nil
+func (o *ListVaultMarketProOrdersItem) UnsetWaitsForCall() {
+	o.WaitsForCall.Unset()
 }
 
 // GetId returns the Id field value
-func (o *ListVaultMarketShareOrdersItem) GetId() string {
+func (o *ListVaultMarketProOrdersItem) GetId() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -947,7 +3257,7 @@ func (o *ListVaultMarketShareOrdersItem) GetId() string {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareOrdersItem) GetIdOk() (*string, bool) {
+func (o *ListVaultMarketProOrdersItem) GetIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -955,36 +3265,102 @@ func (o *ListVaultMarketShareOrdersItem) GetIdOk() (*string, bool) {
 }
 
 // SetId sets field value
-func (o *ListVaultMarketShareOrdersItem) SetId(v string) {
+func (o *ListVaultMarketProOrdersItem) SetId(v string) {
 	o.Id = v
 }
 
-// GetSeriesId returns the SeriesId field value
-func (o *ListVaultMarketShareOrdersItem) GetSeriesId() string {
+// GetClientOrderId returns the ClientOrderId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProOrdersItem) GetClientOrderId() string {
+	if o == nil || o.ClientOrderId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ClientOrderId.Get()
+}
+
+// GetClientOrderIdOk returns a tuple with the ClientOrderId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProOrdersItem) GetClientOrderIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ClientOrderId.Get(), o.ClientOrderId.IsSet()
+}
+
+// HasClientOrderId returns a boolean if a field has been set.
+func (o *ListVaultMarketProOrdersItem) HasClientOrderId() bool {
+	if o != nil && o.ClientOrderId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetClientOrderId gets a reference to the given NullableString and assigns it to the ClientOrderId field.
+func (o *ListVaultMarketProOrdersItem) SetClientOrderId(v string) {
+	o.ClientOrderId.Set(&v)
+}
+// SetClientOrderIdNil sets the value for ClientOrderId to be an explicit nil
+func (o *ListVaultMarketProOrdersItem) SetClientOrderIdNil() {
+	o.ClientOrderId.Set(nil)
+}
+
+// UnsetClientOrderId ensures that no value is present for ClientOrderId, not even an explicit nil
+func (o *ListVaultMarketProOrdersItem) UnsetClientOrderId() {
+	o.ClientOrderId.Unset()
+}
+
+// GetSource returns the Source field value
+func (o *ListVaultMarketProOrdersItem) GetSource() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.SeriesId
+	return o.Source
 }
 
-// GetSeriesIdOk returns a tuple with the SeriesId field value
+// GetSourceOk returns a tuple with the Source field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareOrdersItem) GetSeriesIdOk() (*string, bool) {
+func (o *ListVaultMarketProOrdersItem) GetSourceOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.SeriesId, true
+	return &o.Source, true
 }
 
-// SetSeriesId sets field value
-func (o *ListVaultMarketShareOrdersItem) SetSeriesId(v string) {
-	o.SeriesId = v
+// SetSource sets field value
+func (o *ListVaultMarketProOrdersItem) SetSource(v string) {
+	o.Source = v
+}
+
+// GetBookKey returns the BookKey field value
+func (o *ListVaultMarketProOrdersItem) GetBookKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BookKey
+}
+
+// GetBookKeyOk returns a tuple with the BookKey field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProOrdersItem) GetBookKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BookKey, true
+}
+
+// SetBookKey sets field value
+func (o *ListVaultMarketProOrdersItem) SetBookKey(v string) {
+	o.BookKey = v
 }
 
 // GetSide returns the Side field value
-func (o *ListVaultMarketShareOrdersItem) GetSide() string {
+func (o *ListVaultMarketProOrdersItem) GetSide() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -995,7 +3371,7 @@ func (o *ListVaultMarketShareOrdersItem) GetSide() string {
 
 // GetSideOk returns a tuple with the Side field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareOrdersItem) GetSideOk() (*string, bool) {
+func (o *ListVaultMarketProOrdersItem) GetSideOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1003,12 +3379,12 @@ func (o *ListVaultMarketShareOrdersItem) GetSideOk() (*string, bool) {
 }
 
 // SetSide sets field value
-func (o *ListVaultMarketShareOrdersItem) SetSide(v string) {
+func (o *ListVaultMarketProOrdersItem) SetSide(v string) {
 	o.Side = v
 }
 
 // GetType returns the Type field value
-func (o *ListVaultMarketShareOrdersItem) GetType() string {
+func (o *ListVaultMarketProOrdersItem) GetType() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -1019,7 +3395,7 @@ func (o *ListVaultMarketShareOrdersItem) GetType() string {
 
 // GetTypeOk returns a tuple with the Type field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareOrdersItem) GetTypeOk() (*string, bool) {
+func (o *ListVaultMarketProOrdersItem) GetTypeOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1027,12 +3403,12 @@ func (o *ListVaultMarketShareOrdersItem) GetTypeOk() (*string, bool) {
 }
 
 // SetType sets field value
-func (o *ListVaultMarketShareOrdersItem) SetType(v string) {
+func (o *ListVaultMarketProOrdersItem) SetType(v string) {
 	o.Type = v
 }
 
 // GetTif returns the Tif field value
-func (o *ListVaultMarketShareOrdersItem) GetTif() string {
+func (o *ListVaultMarketProOrdersItem) GetTif() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -1043,7 +3419,7 @@ func (o *ListVaultMarketShareOrdersItem) GetTif() string {
 
 // GetTifOk returns a tuple with the Tif field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareOrdersItem) GetTifOk() (*string, bool) {
+func (o *ListVaultMarketProOrdersItem) GetTifOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1051,12 +3427,12 @@ func (o *ListVaultMarketShareOrdersItem) GetTifOk() (*string, bool) {
 }
 
 // SetTif sets field value
-func (o *ListVaultMarketShareOrdersItem) SetTif(v string) {
+func (o *ListVaultMarketProOrdersItem) SetTif(v string) {
 	o.Tif = v
 }
 
 // GetPostOnly returns the PostOnly field value
-func (o *ListVaultMarketShareOrdersItem) GetPostOnly() bool {
+func (o *ListVaultMarketProOrdersItem) GetPostOnly() bool {
 	if o == nil {
 		var ret bool
 		return ret
@@ -1067,7 +3443,7 @@ func (o *ListVaultMarketShareOrdersItem) GetPostOnly() bool {
 
 // GetPostOnlyOk returns a tuple with the PostOnly field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareOrdersItem) GetPostOnlyOk() (*bool, bool) {
+func (o *ListVaultMarketProOrdersItem) GetPostOnlyOk() (*bool, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1075,150 +3451,60 @@ func (o *ListVaultMarketShareOrdersItem) GetPostOnlyOk() (*bool, bool) {
 }
 
 // SetPostOnly sets field value
-func (o *ListVaultMarketShareOrdersItem) SetPostOnly(v bool) {
+func (o *ListVaultMarketProOrdersItem) SetPostOnly(v bool) {
 	o.PostOnly = v
 }
 
-// GetShares returns the Shares field value
-func (o *ListVaultMarketShareOrdersItem) GetShares() float32 {
+// GetQuantity returns the Quantity field value
+func (o *ListVaultMarketProOrdersItem) GetQuantity() float32 {
 	if o == nil {
 		var ret float32
 		return ret
 	}
 
-	return o.Shares
+	return o.Quantity
 }
 
-// GetSharesOk returns a tuple with the Shares field value
+// GetQuantityOk returns a tuple with the Quantity field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareOrdersItem) GetSharesOk() (*float32, bool) {
+func (o *ListVaultMarketProOrdersItem) GetQuantityOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Shares, true
+	return &o.Quantity, true
 }
 
-// SetShares sets field value
-func (o *ListVaultMarketShareOrdersItem) SetShares(v float32) {
-	o.Shares = v
+// SetQuantity sets field value
+func (o *ListVaultMarketProOrdersItem) SetQuantity(v float32) {
+	o.Quantity = v
 }
 
-// GetFilledShares returns the FilledShares field value
-func (o *ListVaultMarketShareOrdersItem) GetFilledShares() float32 {
+// GetFilledQuantity returns the FilledQuantity field value
+func (o *ListVaultMarketProOrdersItem) GetFilledQuantity() float32 {
 	if o == nil {
 		var ret float32
 		return ret
 	}
 
-	return o.FilledShares
+	return o.FilledQuantity
 }
 
-// GetFilledSharesOk returns a tuple with the FilledShares field value
+// GetFilledQuantityOk returns a tuple with the FilledQuantity field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareOrdersItem) GetFilledSharesOk() (*float32, bool) {
+func (o *ListVaultMarketProOrdersItem) GetFilledQuantityOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.FilledShares, true
+	return &o.FilledQuantity, true
 }
 
-// SetFilledShares sets field value
-func (o *ListVaultMarketShareOrdersItem) SetFilledShares(v float32) {
-	o.FilledShares = v
-}
-
-// GetRemainingShares returns the RemainingShares field value
-func (o *ListVaultMarketShareOrdersItem) GetRemainingShares() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.RemainingShares
-}
-
-// GetRemainingSharesOk returns a tuple with the RemainingShares field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareOrdersItem) GetRemainingSharesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.RemainingShares, true
-}
-
-// SetRemainingShares sets field value
-func (o *ListVaultMarketShareOrdersItem) SetRemainingShares(v float32) {
-	o.RemainingShares = v
-}
-
-// GetLimitCents returns the LimitCents field value
-func (o *ListVaultMarketShareOrdersItem) GetLimitCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.LimitCents
-}
-
-// GetLimitCentsOk returns a tuple with the LimitCents field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareOrdersItem) GetLimitCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.LimitCents, true
-}
-
-// SetLimitCents sets field value
-func (o *ListVaultMarketShareOrdersItem) SetLimitCents(v float32) {
-	o.LimitCents = v
-}
-
-// GetAmountCents returns the AmountCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareOrdersItem) GetAmountCents() float32 {
-	if o == nil || o.AmountCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.AmountCents.Get()
-}
-
-// GetAmountCentsOk returns a tuple with the AmountCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareOrdersItem) GetAmountCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AmountCents.Get(), o.AmountCents.IsSet()
-}
-
-// HasAmountCents returns a boolean if a field has been set.
-func (o *ListVaultMarketShareOrdersItem) HasAmountCents() bool {
-	if o != nil && o.AmountCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAmountCents gets a reference to the given NullableFloat32 and assigns it to the AmountCents field.
-func (o *ListVaultMarketShareOrdersItem) SetAmountCents(v float32) {
-	o.AmountCents.Set(&v)
-}
-// SetAmountCentsNil sets the value for AmountCents to be an explicit nil
-func (o *ListVaultMarketShareOrdersItem) SetAmountCentsNil() {
-	o.AmountCents.Set(nil)
-}
-
-// UnsetAmountCents ensures that no value is present for AmountCents, not even an explicit nil
-func (o *ListVaultMarketShareOrdersItem) UnsetAmountCents() {
-	o.AmountCents.Unset()
+// SetFilledQuantity sets field value
+func (o *ListVaultMarketProOrdersItem) SetFilledQuantity(v float32) {
+	o.FilledQuantity = v
 }
 
 // GetAvgFillCents returns the AvgFillCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareOrdersItem) GetAvgFillCents() float32 {
+func (o *ListVaultMarketProOrdersItem) GetAvgFillCents() float32 {
 	if o == nil || o.AvgFillCents.Get() == nil {
 		var ret float32
 		return ret
@@ -1229,7 +3515,7 @@ func (o *ListVaultMarketShareOrdersItem) GetAvgFillCents() float32 {
 // GetAvgFillCentsOk returns a tuple with the AvgFillCents field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareOrdersItem) GetAvgFillCentsOk() (*float32, bool) {
+func (o *ListVaultMarketProOrdersItem) GetAvgFillCentsOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1237,7 +3523,7 @@ func (o *ListVaultMarketShareOrdersItem) GetAvgFillCentsOk() (*float32, bool) {
 }
 
 // HasAvgFillCents returns a boolean if a field has been set.
-func (o *ListVaultMarketShareOrdersItem) HasAvgFillCents() bool {
+func (o *ListVaultMarketProOrdersItem) HasAvgFillCents() bool {
 	if o != nil && o.AvgFillCents.IsSet() {
 		return true
 	}
@@ -1246,21 +3532,255 @@ func (o *ListVaultMarketShareOrdersItem) HasAvgFillCents() bool {
 }
 
 // SetAvgFillCents gets a reference to the given NullableFloat32 and assigns it to the AvgFillCents field.
-func (o *ListVaultMarketShareOrdersItem) SetAvgFillCents(v float32) {
+func (o *ListVaultMarketProOrdersItem) SetAvgFillCents(v float32) {
 	o.AvgFillCents.Set(&v)
 }
 // SetAvgFillCentsNil sets the value for AvgFillCents to be an explicit nil
-func (o *ListVaultMarketShareOrdersItem) SetAvgFillCentsNil() {
+func (o *ListVaultMarketProOrdersItem) SetAvgFillCentsNil() {
 	o.AvgFillCents.Set(nil)
 }
 
 // UnsetAvgFillCents ensures that no value is present for AvgFillCents, not even an explicit nil
-func (o *ListVaultMarketShareOrdersItem) UnsetAvgFillCents() {
+func (o *ListVaultMarketProOrdersItem) UnsetAvgFillCents() {
 	o.AvgFillCents.Unset()
 }
 
+// GetLimitCents returns the LimitCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProOrdersItem) GetLimitCents() float32 {
+	if o == nil || o.LimitCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.LimitCents.Get()
+}
+
+// GetLimitCentsOk returns a tuple with the LimitCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProOrdersItem) GetLimitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LimitCents.Get(), o.LimitCents.IsSet()
+}
+
+// HasLimitCents returns a boolean if a field has been set.
+func (o *ListVaultMarketProOrdersItem) HasLimitCents() bool {
+	if o != nil && o.LimitCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLimitCents gets a reference to the given NullableFloat32 and assigns it to the LimitCents field.
+func (o *ListVaultMarketProOrdersItem) SetLimitCents(v float32) {
+	o.LimitCents.Set(&v)
+}
+// SetLimitCentsNil sets the value for LimitCents to be an explicit nil
+func (o *ListVaultMarketProOrdersItem) SetLimitCentsNil() {
+	o.LimitCents.Set(nil)
+}
+
+// UnsetLimitCents ensures that no value is present for LimitCents, not even an explicit nil
+func (o *ListVaultMarketProOrdersItem) UnsetLimitCents() {
+	o.LimitCents.Unset()
+}
+
+// GetStopCents returns the StopCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProOrdersItem) GetStopCents() float32 {
+	if o == nil || o.StopCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.StopCents.Get()
+}
+
+// GetStopCentsOk returns a tuple with the StopCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProOrdersItem) GetStopCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StopCents.Get(), o.StopCents.IsSet()
+}
+
+// HasStopCents returns a boolean if a field has been set.
+func (o *ListVaultMarketProOrdersItem) HasStopCents() bool {
+	if o != nil && o.StopCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStopCents gets a reference to the given NullableFloat32 and assigns it to the StopCents field.
+func (o *ListVaultMarketProOrdersItem) SetStopCents(v float32) {
+	o.StopCents.Set(&v)
+}
+// SetStopCentsNil sets the value for StopCents to be an explicit nil
+func (o *ListVaultMarketProOrdersItem) SetStopCentsNil() {
+	o.StopCents.Set(nil)
+}
+
+// UnsetStopCents ensures that no value is present for StopCents, not even an explicit nil
+func (o *ListVaultMarketProOrdersItem) UnsetStopCents() {
+	o.StopCents.Unset()
+}
+
+// GetDisplayQuantity returns the DisplayQuantity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProOrdersItem) GetDisplayQuantity() float32 {
+	if o == nil || o.DisplayQuantity.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.DisplayQuantity.Get()
+}
+
+// GetDisplayQuantityOk returns a tuple with the DisplayQuantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProOrdersItem) GetDisplayQuantityOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DisplayQuantity.Get(), o.DisplayQuantity.IsSet()
+}
+
+// HasDisplayQuantity returns a boolean if a field has been set.
+func (o *ListVaultMarketProOrdersItem) HasDisplayQuantity() bool {
+	if o != nil && o.DisplayQuantity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDisplayQuantity gets a reference to the given NullableFloat32 and assigns it to the DisplayQuantity field.
+func (o *ListVaultMarketProOrdersItem) SetDisplayQuantity(v float32) {
+	o.DisplayQuantity.Set(&v)
+}
+// SetDisplayQuantityNil sets the value for DisplayQuantity to be an explicit nil
+func (o *ListVaultMarketProOrdersItem) SetDisplayQuantityNil() {
+	o.DisplayQuantity.Set(nil)
+}
+
+// UnsetDisplayQuantity ensures that no value is present for DisplayQuantity, not even an explicit nil
+func (o *ListVaultMarketProOrdersItem) UnsetDisplayQuantity() {
+	o.DisplayQuantity.Unset()
+}
+
+// GetAlgo returns the Algo field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProOrdersItem) GetAlgo() string {
+	if o == nil || o.Algo.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Algo.Get()
+}
+
+// GetAlgoOk returns a tuple with the Algo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProOrdersItem) GetAlgoOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Algo.Get(), o.Algo.IsSet()
+}
+
+// HasAlgo returns a boolean if a field has been set.
+func (o *ListVaultMarketProOrdersItem) HasAlgo() bool {
+	if o != nil && o.Algo.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAlgo gets a reference to the given NullableString and assigns it to the Algo field.
+func (o *ListVaultMarketProOrdersItem) SetAlgo(v string) {
+	o.Algo.Set(&v)
+}
+// SetAlgoNil sets the value for Algo to be an explicit nil
+func (o *ListVaultMarketProOrdersItem) SetAlgoNil() {
+	o.Algo.Set(nil)
+}
+
+// UnsetAlgo ensures that no value is present for Algo, not even an explicit nil
+func (o *ListVaultMarketProOrdersItem) UnsetAlgo() {
+	o.Algo.Unset()
+}
+
+// GetAlgoEndsAt returns the AlgoEndsAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProOrdersItem) GetAlgoEndsAt() string {
+	if o == nil || o.AlgoEndsAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AlgoEndsAt.Get()
+}
+
+// GetAlgoEndsAtOk returns a tuple with the AlgoEndsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProOrdersItem) GetAlgoEndsAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AlgoEndsAt.Get(), o.AlgoEndsAt.IsSet()
+}
+
+// HasAlgoEndsAt returns a boolean if a field has been set.
+func (o *ListVaultMarketProOrdersItem) HasAlgoEndsAt() bool {
+	if o != nil && o.AlgoEndsAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAlgoEndsAt gets a reference to the given NullableString and assigns it to the AlgoEndsAt field.
+func (o *ListVaultMarketProOrdersItem) SetAlgoEndsAt(v string) {
+	o.AlgoEndsAt.Set(&v)
+}
+// SetAlgoEndsAtNil sets the value for AlgoEndsAt to be an explicit nil
+func (o *ListVaultMarketProOrdersItem) SetAlgoEndsAtNil() {
+	o.AlgoEndsAt.Set(nil)
+}
+
+// UnsetAlgoEndsAt ensures that no value is present for AlgoEndsAt, not even an explicit nil
+func (o *ListVaultMarketProOrdersItem) UnsetAlgoEndsAt() {
+	o.AlgoEndsAt.Unset()
+}
+
+// GetFunding returns the Funding field value
+func (o *ListVaultMarketProOrdersItem) GetFunding() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Funding
+}
+
+// GetFundingOk returns a tuple with the Funding field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProOrdersItem) GetFundingOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Funding, true
+}
+
+// SetFunding sets field value
+func (o *ListVaultMarketProOrdersItem) SetFunding(v string) {
+	o.Funding = v
+}
+
 // GetStatus returns the Status field value
-func (o *ListVaultMarketShareOrdersItem) GetStatus() string {
+func (o *ListVaultMarketProOrdersItem) GetStatus() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -1271,7 +3791,7 @@ func (o *ListVaultMarketShareOrdersItem) GetStatus() string {
 
 // GetStatusOk returns a tuple with the Status field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareOrdersItem) GetStatusOk() (*string, bool) {
+func (o *ListVaultMarketProOrdersItem) GetStatusOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1279,12 +3799,12 @@ func (o *ListVaultMarketShareOrdersItem) GetStatusOk() (*string, bool) {
 }
 
 // SetStatus sets field value
-func (o *ListVaultMarketShareOrdersItem) SetStatus(v string) {
+func (o *ListVaultMarketProOrdersItem) SetStatus(v string) {
 	o.Status = v
 }
 
 // GetRejectReason returns the RejectReason field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareOrdersItem) GetRejectReason() string {
+func (o *ListVaultMarketProOrdersItem) GetRejectReason() string {
 	if o == nil || o.RejectReason.Get() == nil {
 		var ret string
 		return ret
@@ -1295,7 +3815,7 @@ func (o *ListVaultMarketShareOrdersItem) GetRejectReason() string {
 // GetRejectReasonOk returns a tuple with the RejectReason field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareOrdersItem) GetRejectReasonOk() (*string, bool) {
+func (o *ListVaultMarketProOrdersItem) GetRejectReasonOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1303,7 +3823,7 @@ func (o *ListVaultMarketShareOrdersItem) GetRejectReasonOk() (*string, bool) {
 }
 
 // HasRejectReason returns a boolean if a field has been set.
-func (o *ListVaultMarketShareOrdersItem) HasRejectReason() bool {
+func (o *ListVaultMarketProOrdersItem) HasRejectReason() bool {
 	if o != nil && o.RejectReason.IsSet() {
 		return true
 	}
@@ -1312,21 +3832,21 @@ func (o *ListVaultMarketShareOrdersItem) HasRejectReason() bool {
 }
 
 // SetRejectReason gets a reference to the given NullableString and assigns it to the RejectReason field.
-func (o *ListVaultMarketShareOrdersItem) SetRejectReason(v string) {
+func (o *ListVaultMarketProOrdersItem) SetRejectReason(v string) {
 	o.RejectReason.Set(&v)
 }
 // SetRejectReasonNil sets the value for RejectReason to be an explicit nil
-func (o *ListVaultMarketShareOrdersItem) SetRejectReasonNil() {
+func (o *ListVaultMarketProOrdersItem) SetRejectReasonNil() {
 	o.RejectReason.Set(nil)
 }
 
 // UnsetRejectReason ensures that no value is present for RejectReason, not even an explicit nil
-func (o *ListVaultMarketShareOrdersItem) UnsetRejectReason() {
+func (o *ListVaultMarketProOrdersItem) UnsetRejectReason() {
 	o.RejectReason.Unset()
 }
 
 // GetExpiresAt returns the ExpiresAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareOrdersItem) GetExpiresAt() string {
+func (o *ListVaultMarketProOrdersItem) GetExpiresAt() string {
 	if o == nil || o.ExpiresAt.Get() == nil {
 		var ret string
 		return ret
@@ -1337,7 +3857,7 @@ func (o *ListVaultMarketShareOrdersItem) GetExpiresAt() string {
 // GetExpiresAtOk returns a tuple with the ExpiresAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareOrdersItem) GetExpiresAtOk() (*string, bool) {
+func (o *ListVaultMarketProOrdersItem) GetExpiresAtOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1345,7 +3865,7 @@ func (o *ListVaultMarketShareOrdersItem) GetExpiresAtOk() (*string, bool) {
 }
 
 // HasExpiresAt returns a boolean if a field has been set.
-func (o *ListVaultMarketShareOrdersItem) HasExpiresAt() bool {
+func (o *ListVaultMarketProOrdersItem) HasExpiresAt() bool {
 	if o != nil && o.ExpiresAt.IsSet() {
 		return true
 	}
@@ -1354,63 +3874,21 @@ func (o *ListVaultMarketShareOrdersItem) HasExpiresAt() bool {
 }
 
 // SetExpiresAt gets a reference to the given NullableString and assigns it to the ExpiresAt field.
-func (o *ListVaultMarketShareOrdersItem) SetExpiresAt(v string) {
+func (o *ListVaultMarketProOrdersItem) SetExpiresAt(v string) {
 	o.ExpiresAt.Set(&v)
 }
 // SetExpiresAtNil sets the value for ExpiresAt to be an explicit nil
-func (o *ListVaultMarketShareOrdersItem) SetExpiresAtNil() {
+func (o *ListVaultMarketProOrdersItem) SetExpiresAtNil() {
 	o.ExpiresAt.Set(nil)
 }
 
 // UnsetExpiresAt ensures that no value is present for ExpiresAt, not even an explicit nil
-func (o *ListVaultMarketShareOrdersItem) UnsetExpiresAt() {
+func (o *ListVaultMarketProOrdersItem) UnsetExpiresAt() {
 	o.ExpiresAt.Unset()
 }
 
-// GetJointVaultId returns the JointVaultId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareOrdersItem) GetJointVaultId() string {
-	if o == nil || o.JointVaultId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.JointVaultId.Get()
-}
-
-// GetJointVaultIdOk returns a tuple with the JointVaultId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareOrdersItem) GetJointVaultIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.JointVaultId.Get(), o.JointVaultId.IsSet()
-}
-
-// HasJointVaultId returns a boolean if a field has been set.
-func (o *ListVaultMarketShareOrdersItem) HasJointVaultId() bool {
-	if o != nil && o.JointVaultId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetJointVaultId gets a reference to the given NullableString and assigns it to the JointVaultId field.
-func (o *ListVaultMarketShareOrdersItem) SetJointVaultId(v string) {
-	o.JointVaultId.Set(&v)
-}
-// SetJointVaultIdNil sets the value for JointVaultId to be an explicit nil
-func (o *ListVaultMarketShareOrdersItem) SetJointVaultIdNil() {
-	o.JointVaultId.Set(nil)
-}
-
-// UnsetJointVaultId ensures that no value is present for JointVaultId, not even an explicit nil
-func (o *ListVaultMarketShareOrdersItem) UnsetJointVaultId() {
-	o.JointVaultId.Unset()
-}
-
 // GetCreatedAt returns the CreatedAt field value
-func (o *ListVaultMarketShareOrdersItem) GetCreatedAt() string {
+func (o *ListVaultMarketProOrdersItem) GetCreatedAt() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -1421,7 +3899,7 @@ func (o *ListVaultMarketShareOrdersItem) GetCreatedAt() string {
 
 // GetCreatedAtOk returns a tuple with the CreatedAt field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareOrdersItem) GetCreatedAtOk() (*string, bool) {
+func (o *ListVaultMarketProOrdersItem) GetCreatedAtOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1429,17 +3907,92 @@ func (o *ListVaultMarketShareOrdersItem) GetCreatedAtOk() (*string, bool) {
 }
 
 // SetCreatedAt sets field value
-func (o *ListVaultMarketShareOrdersItem) SetCreatedAt(v string) {
+func (o *ListVaultMarketProOrdersItem) SetCreatedAt(v string) {
 	o.CreatedAt = v
 }
 
-func (o ListVaultMarketShareOrdersItem) MarshalJSON() ([]byte, error) {
+// GetUpdatedAt returns the UpdatedAt field value
+func (o *ListVaultMarketProOrdersItem) GetUpdatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UpdatedAt
+}
+
+// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProOrdersItem) GetUpdatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UpdatedAt, true
+}
+
+// SetUpdatedAt sets field value
+func (o *ListVaultMarketProOrdersItem) SetUpdatedAt(v string) {
+	o.UpdatedAt = v
+}
+
+// GetHolderAccountId returns the HolderAccountId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProOrdersItem) GetHolderAccountId() string {
+	if o == nil || o.HolderAccountId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.HolderAccountId.Get()
+}
+
+// GetHolderAccountIdOk returns a tuple with the HolderAccountId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProOrdersItem) GetHolderAccountIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.HolderAccountId.Get(), o.HolderAccountId.IsSet()
+}
+
+// HasHolderAccountId returns a boolean if a field has been set.
+func (o *ListVaultMarketProOrdersItem) HasHolderAccountId() bool {
+	if o != nil && o.HolderAccountId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHolderAccountId gets a reference to the given NullableString and assigns it to the HolderAccountId field.
+func (o *ListVaultMarketProOrdersItem) SetHolderAccountId(v string) {
+	o.HolderAccountId.Set(&v)
+}
+// SetHolderAccountIdNil sets the value for HolderAccountId to be an explicit nil
+func (o *ListVaultMarketProOrdersItem) SetHolderAccountIdNil() {
+	o.HolderAccountId.Set(nil)
+}
+
+// UnsetHolderAccountId ensures that no value is present for HolderAccountId, not even an explicit nil
+func (o *ListVaultMarketProOrdersItem) UnsetHolderAccountId() {
+	o.HolderAccountId.Unset()
+}
+
+func (o ListVaultMarketProOrdersItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
+	if o.WaitsForCall.IsSet() {
+		toSerialize["waitsForCall"] = o.WaitsForCall.Get()
+	}
 	if true {
 		toSerialize["id"] = o.Id
 	}
+	if o.ClientOrderId.IsSet() {
+		toSerialize["clientOrderId"] = o.ClientOrderId.Get()
+	}
 	if true {
-		toSerialize["seriesId"] = o.SeriesId
+		toSerialize["source"] = o.Source
+	}
+	if true {
+		toSerialize["bookKey"] = o.BookKey
 	}
 	if true {
 		toSerialize["side"] = o.Side
@@ -1454,22 +4007,31 @@ func (o ListVaultMarketShareOrdersItem) MarshalJSON() ([]byte, error) {
 		toSerialize["postOnly"] = o.PostOnly
 	}
 	if true {
-		toSerialize["shares"] = o.Shares
+		toSerialize["quantity"] = o.Quantity
 	}
 	if true {
-		toSerialize["filledShares"] = o.FilledShares
-	}
-	if true {
-		toSerialize["remainingShares"] = o.RemainingShares
-	}
-	if true {
-		toSerialize["limitCents"] = o.LimitCents
-	}
-	if o.AmountCents.IsSet() {
-		toSerialize["amountCents"] = o.AmountCents.Get()
+		toSerialize["filledQuantity"] = o.FilledQuantity
 	}
 	if o.AvgFillCents.IsSet() {
 		toSerialize["avgFillCents"] = o.AvgFillCents.Get()
+	}
+	if o.LimitCents.IsSet() {
+		toSerialize["limitCents"] = o.LimitCents.Get()
+	}
+	if o.StopCents.IsSet() {
+		toSerialize["stopCents"] = o.StopCents.Get()
+	}
+	if o.DisplayQuantity.IsSet() {
+		toSerialize["displayQuantity"] = o.DisplayQuantity.Get()
+	}
+	if o.Algo.IsSet() {
+		toSerialize["algo"] = o.Algo.Get()
+	}
+	if o.AlgoEndsAt.IsSet() {
+		toSerialize["algoEndsAt"] = o.AlgoEndsAt.Get()
+	}
+	if true {
+		toSerialize["funding"] = o.Funding
 	}
 	if true {
 		toSerialize["status"] = o.Status
@@ -1480,82 +4042,85 @@ func (o ListVaultMarketShareOrdersItem) MarshalJSON() ([]byte, error) {
 	if o.ExpiresAt.IsSet() {
 		toSerialize["expiresAt"] = o.ExpiresAt.Get()
 	}
-	if o.JointVaultId.IsSet() {
-		toSerialize["jointVaultId"] = o.JointVaultId.Get()
-	}
 	if true {
 		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if true {
+		toSerialize["updatedAt"] = o.UpdatedAt
+	}
+	if o.HolderAccountId.IsSet() {
+		toSerialize["holderAccountId"] = o.HolderAccountId.Get()
 	}
 	return json.Marshal(toSerialize)
 }
 
-type NullableListVaultMarketShareOrdersItem struct {
-	value *ListVaultMarketShareOrdersItem
+type NullableListVaultMarketProOrdersItem struct {
+	value *ListVaultMarketProOrdersItem
 	isSet bool
 }
 
-func (v NullableListVaultMarketShareOrdersItem) Get() *ListVaultMarketShareOrdersItem {
+func (v NullableListVaultMarketProOrdersItem) Get() *ListVaultMarketProOrdersItem {
 	return v.value
 }
 
-func (v *NullableListVaultMarketShareOrdersItem) Set(val *ListVaultMarketShareOrdersItem) {
+func (v *NullableListVaultMarketProOrdersItem) Set(val *ListVaultMarketProOrdersItem) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListVaultMarketShareOrdersItem) IsSet() bool {
+func (v NullableListVaultMarketProOrdersItem) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListVaultMarketShareOrdersItem) Unset() {
+func (v *NullableListVaultMarketProOrdersItem) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListVaultMarketShareOrdersItem(val *ListVaultMarketShareOrdersItem) *NullableListVaultMarketShareOrdersItem {
-	return &NullableListVaultMarketShareOrdersItem{value: val, isSet: true}
+func NewNullableListVaultMarketProOrdersItem(val *ListVaultMarketProOrdersItem) *NullableListVaultMarketProOrdersItem {
+	return &NullableListVaultMarketProOrdersItem{value: val, isSet: true}
 }
 
-func (v NullableListVaultMarketShareOrdersItem) MarshalJSON() ([]byte, error) {
+func (v NullableListVaultMarketProOrdersItem) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListVaultMarketShareOrdersItem) UnmarshalJSON(src []byte) error {
+func (v *NullableListVaultMarketProOrdersItem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListVaultMarketShareOrdersResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListVaultMarketShareOrdersResponse struct {
+// ListVaultMarketProOrdersResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketProOrdersResponse struct {
 	// The rows.
-	Data []ListVaultMarketShareOrdersItem `json:"data"`
+	Data []ListVaultMarketProOrdersItem `json:"data"`
 	Pagination *Pagination `json:"pagination,omitempty"`
 	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
 	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
 }
 
-// NewListVaultMarketShareOrdersResponse instantiates a new ListVaultMarketShareOrdersResponse object
+// NewListVaultMarketProOrdersResponse instantiates a new ListVaultMarketProOrdersResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListVaultMarketShareOrdersResponse(data []ListVaultMarketShareOrdersItem) *ListVaultMarketShareOrdersResponse {
-	this := ListVaultMarketShareOrdersResponse{}
+func NewListVaultMarketProOrdersResponse(data []ListVaultMarketProOrdersItem) *ListVaultMarketProOrdersResponse {
+	this := ListVaultMarketProOrdersResponse{}
 	this.Data = data
 	return &this
 }
 
-// NewListVaultMarketShareOrdersResponseWithDefaults instantiates a new ListVaultMarketShareOrdersResponse object
+// NewListVaultMarketProOrdersResponseWithDefaults instantiates a new ListVaultMarketProOrdersResponse object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareOrdersResponseWithDefaults() *ListVaultMarketShareOrdersResponse {
-	this := ListVaultMarketShareOrdersResponse{}
+func NewListVaultMarketProOrdersResponseWithDefaults() *ListVaultMarketProOrdersResponse {
+	this := ListVaultMarketProOrdersResponse{}
 	return &this
 }
 
 // GetData returns the Data field value
-func (o *ListVaultMarketShareOrdersResponse) GetData() []ListVaultMarketShareOrdersItem {
+func (o *ListVaultMarketProOrdersResponse) GetData() []ListVaultMarketProOrdersItem {
 	if o == nil {
-		var ret []ListVaultMarketShareOrdersItem
+		var ret []ListVaultMarketProOrdersItem
 		return ret
 	}
 
@@ -1564,7 +4129,7 @@ func (o *ListVaultMarketShareOrdersResponse) GetData() []ListVaultMarketShareOrd
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareOrdersResponse) GetDataOk() ([]ListVaultMarketShareOrdersItem, bool) {
+func (o *ListVaultMarketProOrdersResponse) GetDataOk() ([]ListVaultMarketProOrdersItem, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1572,12 +4137,12 @@ func (o *ListVaultMarketShareOrdersResponse) GetDataOk() ([]ListVaultMarketShare
 }
 
 // SetData sets field value
-func (o *ListVaultMarketShareOrdersResponse) SetData(v []ListVaultMarketShareOrdersItem) {
+func (o *ListVaultMarketProOrdersResponse) SetData(v []ListVaultMarketProOrdersItem) {
 	o.Data = v
 }
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListVaultMarketShareOrdersResponse) GetPagination() Pagination {
+func (o *ListVaultMarketProOrdersResponse) GetPagination() Pagination {
 	if o == nil || o.Pagination == nil {
 		var ret Pagination
 		return ret
@@ -1587,7 +4152,7 @@ func (o *ListVaultMarketShareOrdersResponse) GetPagination() Pagination {
 
 // GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareOrdersResponse) GetPaginationOk() (*Pagination, bool) {
+func (o *ListVaultMarketProOrdersResponse) GetPaginationOk() (*Pagination, bool) {
 	if o == nil || o.Pagination == nil {
 		return nil, false
 	}
@@ -1595,7 +4160,7 @@ func (o *ListVaultMarketShareOrdersResponse) GetPaginationOk() (*Pagination, boo
 }
 
 // HasPagination returns a boolean if a field has been set.
-func (o *ListVaultMarketShareOrdersResponse) HasPagination() bool {
+func (o *ListVaultMarketProOrdersResponse) HasPagination() bool {
 	if o != nil && o.Pagination != nil {
 		return true
 	}
@@ -1604,12 +4169,12 @@ func (o *ListVaultMarketShareOrdersResponse) HasPagination() bool {
 }
 
 // SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListVaultMarketShareOrdersResponse) SetPagination(v Pagination) {
+func (o *ListVaultMarketProOrdersResponse) SetPagination(v Pagination) {
 	o.Pagination = &v
 }
 
 // GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListVaultMarketShareOrdersResponse) GetMeta() map[string]map[string]interface{} {
+func (o *ListVaultMarketProOrdersResponse) GetMeta() map[string]map[string]interface{} {
 	if o == nil || o.Meta == nil {
 		var ret map[string]map[string]interface{}
 		return ret
@@ -1619,7 +4184,7 @@ func (o *ListVaultMarketShareOrdersResponse) GetMeta() map[string]map[string]int
 
 // GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareOrdersResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+func (o *ListVaultMarketProOrdersResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
 	if o == nil || o.Meta == nil {
 		return nil, false
 	}
@@ -1627,7 +4192,7 @@ func (o *ListVaultMarketShareOrdersResponse) GetMetaOk() (map[string]map[string]
 }
 
 // HasMeta returns a boolean if a field has been set.
-func (o *ListVaultMarketShareOrdersResponse) HasMeta() bool {
+func (o *ListVaultMarketProOrdersResponse) HasMeta() bool {
 	if o != nil && o.Meta != nil {
 		return true
 	}
@@ -1636,11 +4201,11 @@ func (o *ListVaultMarketShareOrdersResponse) HasMeta() bool {
 }
 
 // SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListVaultMarketShareOrdersResponse) SetMeta(v map[string]map[string]interface{}) {
+func (o *ListVaultMarketProOrdersResponse) SetMeta(v map[string]map[string]interface{}) {
 	o.Meta = v
 }
 
-func (o ListVaultMarketShareOrdersResponse) MarshalJSON() ([]byte, error) {
+func (o ListVaultMarketProOrdersResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["data"] = o.Data
@@ -1654,291 +4219,125 @@ func (o ListVaultMarketShareOrdersResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-type NullableListVaultMarketShareOrdersResponse struct {
-	value *ListVaultMarketShareOrdersResponse
+type NullableListVaultMarketProOrdersResponse struct {
+	value *ListVaultMarketProOrdersResponse
 	isSet bool
 }
 
-func (v NullableListVaultMarketShareOrdersResponse) Get() *ListVaultMarketShareOrdersResponse {
+func (v NullableListVaultMarketProOrdersResponse) Get() *ListVaultMarketProOrdersResponse {
 	return v.value
 }
 
-func (v *NullableListVaultMarketShareOrdersResponse) Set(val *ListVaultMarketShareOrdersResponse) {
+func (v *NullableListVaultMarketProOrdersResponse) Set(val *ListVaultMarketProOrdersResponse) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListVaultMarketShareOrdersResponse) IsSet() bool {
+func (v NullableListVaultMarketProOrdersResponse) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListVaultMarketShareOrdersResponse) Unset() {
+func (v *NullableListVaultMarketProOrdersResponse) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListVaultMarketShareOrdersResponse(val *ListVaultMarketShareOrdersResponse) *NullableListVaultMarketShareOrdersResponse {
-	return &NullableListVaultMarketShareOrdersResponse{value: val, isSet: true}
+func NewNullableListVaultMarketProOrdersResponse(val *ListVaultMarketProOrdersResponse) *NullableListVaultMarketProOrdersResponse {
+	return &NullableListVaultMarketProOrdersResponse{value: val, isSet: true}
 }
 
-func (v NullableListVaultMarketShareOrdersResponse) MarshalJSON() ([]byte, error) {
+func (v NullableListVaultMarketProOrdersResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListVaultMarketShareOrdersResponse) UnmarshalJSON(src []byte) error {
+func (v *NullableListVaultMarketProOrdersResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListVaultMarketShareSeriesItem struct for ListVaultMarketShareSeriesItem
-type ListVaultMarketShareSeriesItem struct {
-	Id string `json:"id"`
-	Code string `json:"code"`
-	Status string `json:"status"`
-	StatusText string `json:"statusText"`
-	Venue string `json:"venue"`
-	Practice bool `json:"practice"`
+// ListVaultMarketProQuotesItem struct for ListVaultMarketProQuotesItem
+type ListVaultMarketProQuotesItem struct {
+	UpdatedAt time.Time `json:"updatedAt"`
+	UserId string `json:"userId"`
 	BookKey string `json:"bookKey"`
-	VaultItemId NullableString `json:"vaultItemId,omitempty"`
-	Title NullableString `json:"title,omitempty"`
-	Label NullableString `json:"label,omitempty"`
-	ImageUrl NullableString `json:"imageUrl,omitempty"`
-	Issuer NullableString `json:"issuer,omitempty"`
-	OfferingRef NullableString `json:"offeringRef,omitempty"`
-	TotalShares float32 `json:"totalShares"`
-	PriceCents float32 `json:"priceCents"`
-	RetainedShares float32 `json:"retainedShares"`
-	OfferedShares float32 `json:"offeredShares"`
-	MinRaiseShares float32 `json:"minRaiseShares"`
-	SoldShares float32 `json:"soldShares"`
-	ReserveCents float32 `json:"reserveCents"`
-	MarkAtOfferingCents float32 `json:"markAtOfferingCents"`
-	MarkQuality NullableString `json:"markQuality,omitempty"`
-	Tier NullableString `json:"tier,omitempty"`
-	ValuationStatementId NullableString `json:"valuationStatementId,omitempty"`
-	ValuationHash NullableString `json:"valuationHash,omitempty"`
-	OfferingOpensAt NullableString `json:"offeringOpensAt,omitempty"`
-	OfferingDeadline NullableString `json:"offeringDeadline,omitempty"`
-	ClosedAt NullableString `json:"closedAt,omitempty"`
-	LockupEndsAt NullableString `json:"lockupEndsAt,omitempty"`
-	TradingSince NullableString `json:"tradingSince,omitempty"`
-	LastPriceCents NullableFloat32 `json:"lastPriceCents,omitempty"`
-	LastTradeAt NullableString `json:"lastTradeAt,omitempty"`
-	ImpliedItemValueCents NullableFloat32 `json:"impliedItemValueCents,omitempty"`
-	Quality string `json:"quality"`
-	UsableForRisk bool `json:"usableForRisk"`
-	ImpliedLabel string `json:"impliedLabel"`
-	Halted bool `json:"halted"`
-	StorageAccruedCents float32 `json:"storageAccruedCents"`
-	InsuranceAccruedCents float32 `json:"insuranceAccruedCents"`
-	ExitKind NullableString `json:"exitKind,omitempty"`
-	ExitCents NullableFloat32 `json:"exitCents,omitempty"`
-	WoundUpAt NullableString `json:"woundUpAt,omitempty"`
-	FailedReason NullableString `json:"failedReason,omitempty"`
-	Mine NullableListVaultMarketShareSeriesItemMine `json:"mine,omitempty"`
-	Rights ListVaultMarketShareSeriesItemRights `json:"rights"`
-	Href string `json:"href"`
-	DropAt NullableString `json:"dropAt,omitempty"`
-	AllocationMode string `json:"allocationMode"`
-	PerPersonCapShares NullableFloat32 `json:"perPersonCapShares,omitempty"`
-	AllocationWindowEndsAt NullableString `json:"allocationWindowEndsAt,omitempty"`
-	AllocatedAt NullableString `json:"allocatedAt,omitempty"`
-	TradingMode string `json:"tradingMode"`
-	HolderCount NullableFloat32 `json:"holderCount,omitempty"`
-	IsOriginator bool `json:"isOriginator"`
-	CanPostUpdates bool `json:"canPostUpdates"`
+	BidOrderId NullableString `json:"bidOrderId,omitempty"`
+	AskOrderId NullableString `json:"askOrderId,omitempty"`
+	CancelOnDisconnect bool `json:"cancelOnDisconnect"`
+	HeartbeatAt time.Time `json:"heartbeatAt"`
 }
 
-// NewListVaultMarketShareSeriesItem instantiates a new ListVaultMarketShareSeriesItem object
+// NewListVaultMarketProQuotesItem instantiates a new ListVaultMarketProQuotesItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListVaultMarketShareSeriesItem(id string, code string, status string, statusText string, venue string, practice bool, bookKey string, totalShares float32, priceCents float32, retainedShares float32, offeredShares float32, minRaiseShares float32, soldShares float32, reserveCents float32, markAtOfferingCents float32, quality string, usableForRisk bool, impliedLabel string, halted bool, storageAccruedCents float32, insuranceAccruedCents float32, rights ListVaultMarketShareSeriesItemRights, href string, allocationMode string, tradingMode string, isOriginator bool, canPostUpdates bool) *ListVaultMarketShareSeriesItem {
-	this := ListVaultMarketShareSeriesItem{}
-	this.Id = id
-	this.Code = code
-	this.Status = status
-	this.StatusText = statusText
-	this.Venue = venue
-	this.Practice = practice
+func NewListVaultMarketProQuotesItem(updatedAt time.Time, userId string, bookKey string, cancelOnDisconnect bool, heartbeatAt time.Time) *ListVaultMarketProQuotesItem {
+	this := ListVaultMarketProQuotesItem{}
+	this.UpdatedAt = updatedAt
+	this.UserId = userId
 	this.BookKey = bookKey
-	this.TotalShares = totalShares
-	this.PriceCents = priceCents
-	this.RetainedShares = retainedShares
-	this.OfferedShares = offeredShares
-	this.MinRaiseShares = minRaiseShares
-	this.SoldShares = soldShares
-	this.ReserveCents = reserveCents
-	this.MarkAtOfferingCents = markAtOfferingCents
-	this.Quality = quality
-	this.UsableForRisk = usableForRisk
-	this.ImpliedLabel = impliedLabel
-	this.Halted = halted
-	this.StorageAccruedCents = storageAccruedCents
-	this.InsuranceAccruedCents = insuranceAccruedCents
-	this.Rights = rights
-	this.Href = href
-	this.AllocationMode = allocationMode
-	this.TradingMode = tradingMode
-	this.IsOriginator = isOriginator
-	this.CanPostUpdates = canPostUpdates
+	this.CancelOnDisconnect = cancelOnDisconnect
+	this.HeartbeatAt = heartbeatAt
 	return &this
 }
 
-// NewListVaultMarketShareSeriesItemWithDefaults instantiates a new ListVaultMarketShareSeriesItem object
+// NewListVaultMarketProQuotesItemWithDefaults instantiates a new ListVaultMarketProQuotesItem object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareSeriesItemWithDefaults() *ListVaultMarketShareSeriesItem {
-	this := ListVaultMarketShareSeriesItem{}
+func NewListVaultMarketProQuotesItemWithDefaults() *ListVaultMarketProQuotesItem {
+	this := ListVaultMarketProQuotesItem{}
 	return &this
 }
 
-// GetId returns the Id field value
-func (o *ListVaultMarketShareSeriesItem) GetId() string {
+// GetUpdatedAt returns the UpdatedAt field value
+func (o *ListVaultMarketProQuotesItem) GetUpdatedAt() time.Time {
+	if o == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return o.UpdatedAt
+}
+
+// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProQuotesItem) GetUpdatedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UpdatedAt, true
+}
+
+// SetUpdatedAt sets field value
+func (o *ListVaultMarketProQuotesItem) SetUpdatedAt(v time.Time) {
+	o.UpdatedAt = v
+}
+
+// GetUserId returns the UserId field value
+func (o *ListVaultMarketProQuotesItem) GetUserId() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Id
+	return o.UserId
 }
 
-// GetIdOk returns a tuple with the Id field value
+// GetUserIdOk returns a tuple with the UserId field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetIdOk() (*string, bool) {
+func (o *ListVaultMarketProQuotesItem) GetUserIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Id, true
+	return &o.UserId, true
 }
 
-// SetId sets field value
-func (o *ListVaultMarketShareSeriesItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetCode returns the Code field value
-func (o *ListVaultMarketShareSeriesItem) GetCode() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Code
-}
-
-// GetCodeOk returns a tuple with the Code field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetCodeOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Code, true
-}
-
-// SetCode sets field value
-func (o *ListVaultMarketShareSeriesItem) SetCode(v string) {
-	o.Code = v
-}
-
-// GetStatus returns the Status field value
-func (o *ListVaultMarketShareSeriesItem) GetStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Status
-}
-
-// GetStatusOk returns a tuple with the Status field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Status, true
-}
-
-// SetStatus sets field value
-func (o *ListVaultMarketShareSeriesItem) SetStatus(v string) {
-	o.Status = v
-}
-
-// GetStatusText returns the StatusText field value
-func (o *ListVaultMarketShareSeriesItem) GetStatusText() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.StatusText
-}
-
-// GetStatusTextOk returns a tuple with the StatusText field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetStatusTextOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.StatusText, true
-}
-
-// SetStatusText sets field value
-func (o *ListVaultMarketShareSeriesItem) SetStatusText(v string) {
-	o.StatusText = v
-}
-
-// GetVenue returns the Venue field value
-func (o *ListVaultMarketShareSeriesItem) GetVenue() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Venue
-}
-
-// GetVenueOk returns a tuple with the Venue field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetVenueOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Venue, true
-}
-
-// SetVenue sets field value
-func (o *ListVaultMarketShareSeriesItem) SetVenue(v string) {
-	o.Venue = v
-}
-
-// GetPractice returns the Practice field value
-func (o *ListVaultMarketShareSeriesItem) GetPractice() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Practice
-}
-
-// GetPracticeOk returns a tuple with the Practice field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetPracticeOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Practice, true
-}
-
-// SetPractice sets field value
-func (o *ListVaultMarketShareSeriesItem) SetPractice(v bool) {
-	o.Practice = v
+// SetUserId sets field value
+func (o *ListVaultMarketProQuotesItem) SetUserId(v string) {
+	o.UserId = v
 }
 
 // GetBookKey returns the BookKey field value
-func (o *ListVaultMarketShareSeriesItem) GetBookKey() string {
+func (o *ListVaultMarketProQuotesItem) GetBookKey() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -1949,7 +4348,7 @@ func (o *ListVaultMarketShareSeriesItem) GetBookKey() string {
 
 // GetBookKeyOk returns a tuple with the BookKey field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetBookKeyOk() (*string, bool) {
+func (o *ListVaultMarketProQuotesItem) GetBookKeyOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1957,2201 +4356,235 @@ func (o *ListVaultMarketShareSeriesItem) GetBookKeyOk() (*string, bool) {
 }
 
 // SetBookKey sets field value
-func (o *ListVaultMarketShareSeriesItem) SetBookKey(v string) {
+func (o *ListVaultMarketProQuotesItem) SetBookKey(v string) {
 	o.BookKey = v
 }
 
-// GetVaultItemId returns the VaultItemId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetVaultItemId() string {
-	if o == nil || o.VaultItemId.Get() == nil {
+// GetBidOrderId returns the BidOrderId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProQuotesItem) GetBidOrderId() string {
+	if o == nil || o.BidOrderId.Get() == nil {
 		var ret string
 		return ret
 	}
-	return *o.VaultItemId.Get()
+	return *o.BidOrderId.Get()
 }
 
-// GetVaultItemIdOk returns a tuple with the VaultItemId field value if set, nil otherwise
+// GetBidOrderIdOk returns a tuple with the BidOrderId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetVaultItemIdOk() (*string, bool) {
+func (o *ListVaultMarketProQuotesItem) GetBidOrderIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.VaultItemId.Get(), o.VaultItemId.IsSet()
+	return o.BidOrderId.Get(), o.BidOrderId.IsSet()
 }
 
-// HasVaultItemId returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasVaultItemId() bool {
-	if o != nil && o.VaultItemId.IsSet() {
+// HasBidOrderId returns a boolean if a field has been set.
+func (o *ListVaultMarketProQuotesItem) HasBidOrderId() bool {
+	if o != nil && o.BidOrderId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetVaultItemId gets a reference to the given NullableString and assigns it to the VaultItemId field.
-func (o *ListVaultMarketShareSeriesItem) SetVaultItemId(v string) {
-	o.VaultItemId.Set(&v)
+// SetBidOrderId gets a reference to the given NullableString and assigns it to the BidOrderId field.
+func (o *ListVaultMarketProQuotesItem) SetBidOrderId(v string) {
+	o.BidOrderId.Set(&v)
 }
-// SetVaultItemIdNil sets the value for VaultItemId to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetVaultItemIdNil() {
-	o.VaultItemId.Set(nil)
-}
-
-// UnsetVaultItemId ensures that no value is present for VaultItemId, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetVaultItemId() {
-	o.VaultItemId.Unset()
+// SetBidOrderIdNil sets the value for BidOrderId to be an explicit nil
+func (o *ListVaultMarketProQuotesItem) SetBidOrderIdNil() {
+	o.BidOrderId.Set(nil)
 }
 
-// GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetTitle() string {
-	if o == nil || o.Title.Get() == nil {
+// UnsetBidOrderId ensures that no value is present for BidOrderId, not even an explicit nil
+func (o *ListVaultMarketProQuotesItem) UnsetBidOrderId() {
+	o.BidOrderId.Unset()
+}
+
+// GetAskOrderId returns the AskOrderId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProQuotesItem) GetAskOrderId() string {
+	if o == nil || o.AskOrderId.Get() == nil {
 		var ret string
 		return ret
 	}
-	return *o.Title.Get()
+	return *o.AskOrderId.Get()
 }
 
-// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// GetAskOrderIdOk returns a tuple with the AskOrderId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetTitleOk() (*string, bool) {
+func (o *ListVaultMarketProQuotesItem) GetAskOrderIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.Title.Get(), o.Title.IsSet()
+	return o.AskOrderId.Get(), o.AskOrderId.IsSet()
 }
 
-// HasTitle returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasTitle() bool {
-	if o != nil && o.Title.IsSet() {
+// HasAskOrderId returns a boolean if a field has been set.
+func (o *ListVaultMarketProQuotesItem) HasAskOrderId() bool {
+	if o != nil && o.AskOrderId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetTitle gets a reference to the given NullableString and assigns it to the Title field.
-func (o *ListVaultMarketShareSeriesItem) SetTitle(v string) {
-	o.Title.Set(&v)
+// SetAskOrderId gets a reference to the given NullableString and assigns it to the AskOrderId field.
+func (o *ListVaultMarketProQuotesItem) SetAskOrderId(v string) {
+	o.AskOrderId.Set(&v)
 }
-// SetTitleNil sets the value for Title to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetTitleNil() {
-	o.Title.Set(nil)
+// SetAskOrderIdNil sets the value for AskOrderId to be an explicit nil
+func (o *ListVaultMarketProQuotesItem) SetAskOrderIdNil() {
+	o.AskOrderId.Set(nil)
 }
 
-// UnsetTitle ensures that no value is present for Title, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetTitle() {
-	o.Title.Unset()
+// UnsetAskOrderId ensures that no value is present for AskOrderId, not even an explicit nil
+func (o *ListVaultMarketProQuotesItem) UnsetAskOrderId() {
+	o.AskOrderId.Unset()
 }
 
-// GetLabel returns the Label field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetLabel() string {
-	if o == nil || o.Label.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Label.Get()
-}
-
-// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetLabelOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Label.Get(), o.Label.IsSet()
-}
-
-// HasLabel returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasLabel() bool {
-	if o != nil && o.Label.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLabel gets a reference to the given NullableString and assigns it to the Label field.
-func (o *ListVaultMarketShareSeriesItem) SetLabel(v string) {
-	o.Label.Set(&v)
-}
-// SetLabelNil sets the value for Label to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetLabelNil() {
-	o.Label.Set(nil)
-}
-
-// UnsetLabel ensures that no value is present for Label, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetLabel() {
-	o.Label.Unset()
-}
-
-// GetImageUrl returns the ImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetImageUrl() string {
-	if o == nil || o.ImageUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ImageUrl.Get()
-}
-
-// GetImageUrlOk returns a tuple with the ImageUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetImageUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ImageUrl.Get(), o.ImageUrl.IsSet()
-}
-
-// HasImageUrl returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasImageUrl() bool {
-	if o != nil && o.ImageUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetImageUrl gets a reference to the given NullableString and assigns it to the ImageUrl field.
-func (o *ListVaultMarketShareSeriesItem) SetImageUrl(v string) {
-	o.ImageUrl.Set(&v)
-}
-// SetImageUrlNil sets the value for ImageUrl to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetImageUrlNil() {
-	o.ImageUrl.Set(nil)
-}
-
-// UnsetImageUrl ensures that no value is present for ImageUrl, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetImageUrl() {
-	o.ImageUrl.Unset()
-}
-
-// GetIssuer returns the Issuer field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetIssuer() string {
-	if o == nil || o.Issuer.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Issuer.Get()
-}
-
-// GetIssuerOk returns a tuple with the Issuer field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetIssuerOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Issuer.Get(), o.Issuer.IsSet()
-}
-
-// HasIssuer returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasIssuer() bool {
-	if o != nil && o.Issuer.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetIssuer gets a reference to the given NullableString and assigns it to the Issuer field.
-func (o *ListVaultMarketShareSeriesItem) SetIssuer(v string) {
-	o.Issuer.Set(&v)
-}
-// SetIssuerNil sets the value for Issuer to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetIssuerNil() {
-	o.Issuer.Set(nil)
-}
-
-// UnsetIssuer ensures that no value is present for Issuer, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetIssuer() {
-	o.Issuer.Unset()
-}
-
-// GetOfferingRef returns the OfferingRef field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetOfferingRef() string {
-	if o == nil || o.OfferingRef.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.OfferingRef.Get()
-}
-
-// GetOfferingRefOk returns a tuple with the OfferingRef field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetOfferingRefOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.OfferingRef.Get(), o.OfferingRef.IsSet()
-}
-
-// HasOfferingRef returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasOfferingRef() bool {
-	if o != nil && o.OfferingRef.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetOfferingRef gets a reference to the given NullableString and assigns it to the OfferingRef field.
-func (o *ListVaultMarketShareSeriesItem) SetOfferingRef(v string) {
-	o.OfferingRef.Set(&v)
-}
-// SetOfferingRefNil sets the value for OfferingRef to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetOfferingRefNil() {
-	o.OfferingRef.Set(nil)
-}
-
-// UnsetOfferingRef ensures that no value is present for OfferingRef, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetOfferingRef() {
-	o.OfferingRef.Unset()
-}
-
-// GetTotalShares returns the TotalShares field value
-func (o *ListVaultMarketShareSeriesItem) GetTotalShares() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.TotalShares
-}
-
-// GetTotalSharesOk returns a tuple with the TotalShares field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetTotalSharesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.TotalShares, true
-}
-
-// SetTotalShares sets field value
-func (o *ListVaultMarketShareSeriesItem) SetTotalShares(v float32) {
-	o.TotalShares = v
-}
-
-// GetPriceCents returns the PriceCents field value
-func (o *ListVaultMarketShareSeriesItem) GetPriceCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.PriceCents
-}
-
-// GetPriceCentsOk returns a tuple with the PriceCents field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetPriceCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PriceCents, true
-}
-
-// SetPriceCents sets field value
-func (o *ListVaultMarketShareSeriesItem) SetPriceCents(v float32) {
-	o.PriceCents = v
-}
-
-// GetRetainedShares returns the RetainedShares field value
-func (o *ListVaultMarketShareSeriesItem) GetRetainedShares() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.RetainedShares
-}
-
-// GetRetainedSharesOk returns a tuple with the RetainedShares field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetRetainedSharesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.RetainedShares, true
-}
-
-// SetRetainedShares sets field value
-func (o *ListVaultMarketShareSeriesItem) SetRetainedShares(v float32) {
-	o.RetainedShares = v
-}
-
-// GetOfferedShares returns the OfferedShares field value
-func (o *ListVaultMarketShareSeriesItem) GetOfferedShares() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.OfferedShares
-}
-
-// GetOfferedSharesOk returns a tuple with the OfferedShares field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetOfferedSharesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.OfferedShares, true
-}
-
-// SetOfferedShares sets field value
-func (o *ListVaultMarketShareSeriesItem) SetOfferedShares(v float32) {
-	o.OfferedShares = v
-}
-
-// GetMinRaiseShares returns the MinRaiseShares field value
-func (o *ListVaultMarketShareSeriesItem) GetMinRaiseShares() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.MinRaiseShares
-}
-
-// GetMinRaiseSharesOk returns a tuple with the MinRaiseShares field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetMinRaiseSharesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MinRaiseShares, true
-}
-
-// SetMinRaiseShares sets field value
-func (o *ListVaultMarketShareSeriesItem) SetMinRaiseShares(v float32) {
-	o.MinRaiseShares = v
-}
-
-// GetSoldShares returns the SoldShares field value
-func (o *ListVaultMarketShareSeriesItem) GetSoldShares() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.SoldShares
-}
-
-// GetSoldSharesOk returns a tuple with the SoldShares field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetSoldSharesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SoldShares, true
-}
-
-// SetSoldShares sets field value
-func (o *ListVaultMarketShareSeriesItem) SetSoldShares(v float32) {
-	o.SoldShares = v
-}
-
-// GetReserveCents returns the ReserveCents field value
-func (o *ListVaultMarketShareSeriesItem) GetReserveCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.ReserveCents
-}
-
-// GetReserveCentsOk returns a tuple with the ReserveCents field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetReserveCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ReserveCents, true
-}
-
-// SetReserveCents sets field value
-func (o *ListVaultMarketShareSeriesItem) SetReserveCents(v float32) {
-	o.ReserveCents = v
-}
-
-// GetMarkAtOfferingCents returns the MarkAtOfferingCents field value
-func (o *ListVaultMarketShareSeriesItem) GetMarkAtOfferingCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.MarkAtOfferingCents
-}
-
-// GetMarkAtOfferingCentsOk returns a tuple with the MarkAtOfferingCents field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetMarkAtOfferingCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MarkAtOfferingCents, true
-}
-
-// SetMarkAtOfferingCents sets field value
-func (o *ListVaultMarketShareSeriesItem) SetMarkAtOfferingCents(v float32) {
-	o.MarkAtOfferingCents = v
-}
-
-// GetMarkQuality returns the MarkQuality field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetMarkQuality() string {
-	if o == nil || o.MarkQuality.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.MarkQuality.Get()
-}
-
-// GetMarkQualityOk returns a tuple with the MarkQuality field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetMarkQualityOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.MarkQuality.Get(), o.MarkQuality.IsSet()
-}
-
-// HasMarkQuality returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasMarkQuality() bool {
-	if o != nil && o.MarkQuality.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMarkQuality gets a reference to the given NullableString and assigns it to the MarkQuality field.
-func (o *ListVaultMarketShareSeriesItem) SetMarkQuality(v string) {
-	o.MarkQuality.Set(&v)
-}
-// SetMarkQualityNil sets the value for MarkQuality to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetMarkQualityNil() {
-	o.MarkQuality.Set(nil)
-}
-
-// UnsetMarkQuality ensures that no value is present for MarkQuality, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetMarkQuality() {
-	o.MarkQuality.Unset()
-}
-
-// GetTier returns the Tier field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetTier() string {
-	if o == nil || o.Tier.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Tier.Get()
-}
-
-// GetTierOk returns a tuple with the Tier field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetTierOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Tier.Get(), o.Tier.IsSet()
-}
-
-// HasTier returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasTier() bool {
-	if o != nil && o.Tier.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTier gets a reference to the given NullableString and assigns it to the Tier field.
-func (o *ListVaultMarketShareSeriesItem) SetTier(v string) {
-	o.Tier.Set(&v)
-}
-// SetTierNil sets the value for Tier to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetTierNil() {
-	o.Tier.Set(nil)
-}
-
-// UnsetTier ensures that no value is present for Tier, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetTier() {
-	o.Tier.Unset()
-}
-
-// GetValuationStatementId returns the ValuationStatementId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetValuationStatementId() string {
-	if o == nil || o.ValuationStatementId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ValuationStatementId.Get()
-}
-
-// GetValuationStatementIdOk returns a tuple with the ValuationStatementId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetValuationStatementIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ValuationStatementId.Get(), o.ValuationStatementId.IsSet()
-}
-
-// HasValuationStatementId returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasValuationStatementId() bool {
-	if o != nil && o.ValuationStatementId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetValuationStatementId gets a reference to the given NullableString and assigns it to the ValuationStatementId field.
-func (o *ListVaultMarketShareSeriesItem) SetValuationStatementId(v string) {
-	o.ValuationStatementId.Set(&v)
-}
-// SetValuationStatementIdNil sets the value for ValuationStatementId to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetValuationStatementIdNil() {
-	o.ValuationStatementId.Set(nil)
-}
-
-// UnsetValuationStatementId ensures that no value is present for ValuationStatementId, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetValuationStatementId() {
-	o.ValuationStatementId.Unset()
-}
-
-// GetValuationHash returns the ValuationHash field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetValuationHash() string {
-	if o == nil || o.ValuationHash.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ValuationHash.Get()
-}
-
-// GetValuationHashOk returns a tuple with the ValuationHash field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetValuationHashOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ValuationHash.Get(), o.ValuationHash.IsSet()
-}
-
-// HasValuationHash returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasValuationHash() bool {
-	if o != nil && o.ValuationHash.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetValuationHash gets a reference to the given NullableString and assigns it to the ValuationHash field.
-func (o *ListVaultMarketShareSeriesItem) SetValuationHash(v string) {
-	o.ValuationHash.Set(&v)
-}
-// SetValuationHashNil sets the value for ValuationHash to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetValuationHashNil() {
-	o.ValuationHash.Set(nil)
-}
-
-// UnsetValuationHash ensures that no value is present for ValuationHash, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetValuationHash() {
-	o.ValuationHash.Unset()
-}
-
-// GetOfferingOpensAt returns the OfferingOpensAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetOfferingOpensAt() string {
-	if o == nil || o.OfferingOpensAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.OfferingOpensAt.Get()
-}
-
-// GetOfferingOpensAtOk returns a tuple with the OfferingOpensAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetOfferingOpensAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.OfferingOpensAt.Get(), o.OfferingOpensAt.IsSet()
-}
-
-// HasOfferingOpensAt returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasOfferingOpensAt() bool {
-	if o != nil && o.OfferingOpensAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetOfferingOpensAt gets a reference to the given NullableString and assigns it to the OfferingOpensAt field.
-func (o *ListVaultMarketShareSeriesItem) SetOfferingOpensAt(v string) {
-	o.OfferingOpensAt.Set(&v)
-}
-// SetOfferingOpensAtNil sets the value for OfferingOpensAt to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetOfferingOpensAtNil() {
-	o.OfferingOpensAt.Set(nil)
-}
-
-// UnsetOfferingOpensAt ensures that no value is present for OfferingOpensAt, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetOfferingOpensAt() {
-	o.OfferingOpensAt.Unset()
-}
-
-// GetOfferingDeadline returns the OfferingDeadline field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetOfferingDeadline() string {
-	if o == nil || o.OfferingDeadline.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.OfferingDeadline.Get()
-}
-
-// GetOfferingDeadlineOk returns a tuple with the OfferingDeadline field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetOfferingDeadlineOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.OfferingDeadline.Get(), o.OfferingDeadline.IsSet()
-}
-
-// HasOfferingDeadline returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasOfferingDeadline() bool {
-	if o != nil && o.OfferingDeadline.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetOfferingDeadline gets a reference to the given NullableString and assigns it to the OfferingDeadline field.
-func (o *ListVaultMarketShareSeriesItem) SetOfferingDeadline(v string) {
-	o.OfferingDeadline.Set(&v)
-}
-// SetOfferingDeadlineNil sets the value for OfferingDeadline to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetOfferingDeadlineNil() {
-	o.OfferingDeadline.Set(nil)
-}
-
-// UnsetOfferingDeadline ensures that no value is present for OfferingDeadline, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetOfferingDeadline() {
-	o.OfferingDeadline.Unset()
-}
-
-// GetClosedAt returns the ClosedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetClosedAt() string {
-	if o == nil || o.ClosedAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ClosedAt.Get()
-}
-
-// GetClosedAtOk returns a tuple with the ClosedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetClosedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ClosedAt.Get(), o.ClosedAt.IsSet()
-}
-
-// HasClosedAt returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasClosedAt() bool {
-	if o != nil && o.ClosedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetClosedAt gets a reference to the given NullableString and assigns it to the ClosedAt field.
-func (o *ListVaultMarketShareSeriesItem) SetClosedAt(v string) {
-	o.ClosedAt.Set(&v)
-}
-// SetClosedAtNil sets the value for ClosedAt to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetClosedAtNil() {
-	o.ClosedAt.Set(nil)
-}
-
-// UnsetClosedAt ensures that no value is present for ClosedAt, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetClosedAt() {
-	o.ClosedAt.Unset()
-}
-
-// GetLockupEndsAt returns the LockupEndsAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetLockupEndsAt() string {
-	if o == nil || o.LockupEndsAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.LockupEndsAt.Get()
-}
-
-// GetLockupEndsAtOk returns a tuple with the LockupEndsAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetLockupEndsAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LockupEndsAt.Get(), o.LockupEndsAt.IsSet()
-}
-
-// HasLockupEndsAt returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasLockupEndsAt() bool {
-	if o != nil && o.LockupEndsAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLockupEndsAt gets a reference to the given NullableString and assigns it to the LockupEndsAt field.
-func (o *ListVaultMarketShareSeriesItem) SetLockupEndsAt(v string) {
-	o.LockupEndsAt.Set(&v)
-}
-// SetLockupEndsAtNil sets the value for LockupEndsAt to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetLockupEndsAtNil() {
-	o.LockupEndsAt.Set(nil)
-}
-
-// UnsetLockupEndsAt ensures that no value is present for LockupEndsAt, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetLockupEndsAt() {
-	o.LockupEndsAt.Unset()
-}
-
-// GetTradingSince returns the TradingSince field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetTradingSince() string {
-	if o == nil || o.TradingSince.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.TradingSince.Get()
-}
-
-// GetTradingSinceOk returns a tuple with the TradingSince field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetTradingSinceOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.TradingSince.Get(), o.TradingSince.IsSet()
-}
-
-// HasTradingSince returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasTradingSince() bool {
-	if o != nil && o.TradingSince.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTradingSince gets a reference to the given NullableString and assigns it to the TradingSince field.
-func (o *ListVaultMarketShareSeriesItem) SetTradingSince(v string) {
-	o.TradingSince.Set(&v)
-}
-// SetTradingSinceNil sets the value for TradingSince to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetTradingSinceNil() {
-	o.TradingSince.Set(nil)
-}
-
-// UnsetTradingSince ensures that no value is present for TradingSince, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetTradingSince() {
-	o.TradingSince.Unset()
-}
-
-// GetLastPriceCents returns the LastPriceCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetLastPriceCents() float32 {
-	if o == nil || o.LastPriceCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.LastPriceCents.Get()
-}
-
-// GetLastPriceCentsOk returns a tuple with the LastPriceCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetLastPriceCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LastPriceCents.Get(), o.LastPriceCents.IsSet()
-}
-
-// HasLastPriceCents returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasLastPriceCents() bool {
-	if o != nil && o.LastPriceCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastPriceCents gets a reference to the given NullableFloat32 and assigns it to the LastPriceCents field.
-func (o *ListVaultMarketShareSeriesItem) SetLastPriceCents(v float32) {
-	o.LastPriceCents.Set(&v)
-}
-// SetLastPriceCentsNil sets the value for LastPriceCents to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetLastPriceCentsNil() {
-	o.LastPriceCents.Set(nil)
-}
-
-// UnsetLastPriceCents ensures that no value is present for LastPriceCents, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetLastPriceCents() {
-	o.LastPriceCents.Unset()
-}
-
-// GetLastTradeAt returns the LastTradeAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetLastTradeAt() string {
-	if o == nil || o.LastTradeAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.LastTradeAt.Get()
-}
-
-// GetLastTradeAtOk returns a tuple with the LastTradeAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetLastTradeAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LastTradeAt.Get(), o.LastTradeAt.IsSet()
-}
-
-// HasLastTradeAt returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasLastTradeAt() bool {
-	if o != nil && o.LastTradeAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastTradeAt gets a reference to the given NullableString and assigns it to the LastTradeAt field.
-func (o *ListVaultMarketShareSeriesItem) SetLastTradeAt(v string) {
-	o.LastTradeAt.Set(&v)
-}
-// SetLastTradeAtNil sets the value for LastTradeAt to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetLastTradeAtNil() {
-	o.LastTradeAt.Set(nil)
-}
-
-// UnsetLastTradeAt ensures that no value is present for LastTradeAt, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetLastTradeAt() {
-	o.LastTradeAt.Unset()
-}
-
-// GetImpliedItemValueCents returns the ImpliedItemValueCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetImpliedItemValueCents() float32 {
-	if o == nil || o.ImpliedItemValueCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.ImpliedItemValueCents.Get()
-}
-
-// GetImpliedItemValueCentsOk returns a tuple with the ImpliedItemValueCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetImpliedItemValueCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ImpliedItemValueCents.Get(), o.ImpliedItemValueCents.IsSet()
-}
-
-// HasImpliedItemValueCents returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasImpliedItemValueCents() bool {
-	if o != nil && o.ImpliedItemValueCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetImpliedItemValueCents gets a reference to the given NullableFloat32 and assigns it to the ImpliedItemValueCents field.
-func (o *ListVaultMarketShareSeriesItem) SetImpliedItemValueCents(v float32) {
-	o.ImpliedItemValueCents.Set(&v)
-}
-// SetImpliedItemValueCentsNil sets the value for ImpliedItemValueCents to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetImpliedItemValueCentsNil() {
-	o.ImpliedItemValueCents.Set(nil)
-}
-
-// UnsetImpliedItemValueCents ensures that no value is present for ImpliedItemValueCents, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetImpliedItemValueCents() {
-	o.ImpliedItemValueCents.Unset()
-}
-
-// GetQuality returns the Quality field value
-func (o *ListVaultMarketShareSeriesItem) GetQuality() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Quality
-}
-
-// GetQualityOk returns a tuple with the Quality field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetQualityOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Quality, true
-}
-
-// SetQuality sets field value
-func (o *ListVaultMarketShareSeriesItem) SetQuality(v string) {
-	o.Quality = v
-}
-
-// GetUsableForRisk returns the UsableForRisk field value
-func (o *ListVaultMarketShareSeriesItem) GetUsableForRisk() bool {
+// GetCancelOnDisconnect returns the CancelOnDisconnect field value
+func (o *ListVaultMarketProQuotesItem) GetCancelOnDisconnect() bool {
 	if o == nil {
 		var ret bool
 		return ret
 	}
 
-	return o.UsableForRisk
+	return o.CancelOnDisconnect
 }
 
-// GetUsableForRiskOk returns a tuple with the UsableForRisk field value
+// GetCancelOnDisconnectOk returns a tuple with the CancelOnDisconnect field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetUsableForRiskOk() (*bool, bool) {
+func (o *ListVaultMarketProQuotesItem) GetCancelOnDisconnectOk() (*bool, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.UsableForRisk, true
+	return &o.CancelOnDisconnect, true
 }
 
-// SetUsableForRisk sets field value
-func (o *ListVaultMarketShareSeriesItem) SetUsableForRisk(v bool) {
-	o.UsableForRisk = v
+// SetCancelOnDisconnect sets field value
+func (o *ListVaultMarketProQuotesItem) SetCancelOnDisconnect(v bool) {
+	o.CancelOnDisconnect = v
 }
 
-// GetImpliedLabel returns the ImpliedLabel field value
-func (o *ListVaultMarketShareSeriesItem) GetImpliedLabel() string {
+// GetHeartbeatAt returns the HeartbeatAt field value
+func (o *ListVaultMarketProQuotesItem) GetHeartbeatAt() time.Time {
 	if o == nil {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 
-	return o.ImpliedLabel
+	return o.HeartbeatAt
 }
 
-// GetImpliedLabelOk returns a tuple with the ImpliedLabel field value
+// GetHeartbeatAtOk returns a tuple with the HeartbeatAt field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetImpliedLabelOk() (*string, bool) {
+func (o *ListVaultMarketProQuotesItem) GetHeartbeatAtOk() (*time.Time, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.ImpliedLabel, true
+	return &o.HeartbeatAt, true
 }
 
-// SetImpliedLabel sets field value
-func (o *ListVaultMarketShareSeriesItem) SetImpliedLabel(v string) {
-	o.ImpliedLabel = v
+// SetHeartbeatAt sets field value
+func (o *ListVaultMarketProQuotesItem) SetHeartbeatAt(v time.Time) {
+	o.HeartbeatAt = v
 }
 
-// GetHalted returns the Halted field value
-func (o *ListVaultMarketShareSeriesItem) GetHalted() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Halted
-}
-
-// GetHaltedOk returns a tuple with the Halted field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetHaltedOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Halted, true
-}
-
-// SetHalted sets field value
-func (o *ListVaultMarketShareSeriesItem) SetHalted(v bool) {
-	o.Halted = v
-}
-
-// GetStorageAccruedCents returns the StorageAccruedCents field value
-func (o *ListVaultMarketShareSeriesItem) GetStorageAccruedCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.StorageAccruedCents
-}
-
-// GetStorageAccruedCentsOk returns a tuple with the StorageAccruedCents field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetStorageAccruedCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.StorageAccruedCents, true
-}
-
-// SetStorageAccruedCents sets field value
-func (o *ListVaultMarketShareSeriesItem) SetStorageAccruedCents(v float32) {
-	o.StorageAccruedCents = v
-}
-
-// GetInsuranceAccruedCents returns the InsuranceAccruedCents field value
-func (o *ListVaultMarketShareSeriesItem) GetInsuranceAccruedCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.InsuranceAccruedCents
-}
-
-// GetInsuranceAccruedCentsOk returns a tuple with the InsuranceAccruedCents field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetInsuranceAccruedCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.InsuranceAccruedCents, true
-}
-
-// SetInsuranceAccruedCents sets field value
-func (o *ListVaultMarketShareSeriesItem) SetInsuranceAccruedCents(v float32) {
-	o.InsuranceAccruedCents = v
-}
-
-// GetExitKind returns the ExitKind field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetExitKind() string {
-	if o == nil || o.ExitKind.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ExitKind.Get()
-}
-
-// GetExitKindOk returns a tuple with the ExitKind field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetExitKindOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ExitKind.Get(), o.ExitKind.IsSet()
-}
-
-// HasExitKind returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasExitKind() bool {
-	if o != nil && o.ExitKind.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetExitKind gets a reference to the given NullableString and assigns it to the ExitKind field.
-func (o *ListVaultMarketShareSeriesItem) SetExitKind(v string) {
-	o.ExitKind.Set(&v)
-}
-// SetExitKindNil sets the value for ExitKind to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetExitKindNil() {
-	o.ExitKind.Set(nil)
-}
-
-// UnsetExitKind ensures that no value is present for ExitKind, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetExitKind() {
-	o.ExitKind.Unset()
-}
-
-// GetExitCents returns the ExitCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetExitCents() float32 {
-	if o == nil || o.ExitCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.ExitCents.Get()
-}
-
-// GetExitCentsOk returns a tuple with the ExitCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetExitCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ExitCents.Get(), o.ExitCents.IsSet()
-}
-
-// HasExitCents returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasExitCents() bool {
-	if o != nil && o.ExitCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetExitCents gets a reference to the given NullableFloat32 and assigns it to the ExitCents field.
-func (o *ListVaultMarketShareSeriesItem) SetExitCents(v float32) {
-	o.ExitCents.Set(&v)
-}
-// SetExitCentsNil sets the value for ExitCents to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetExitCentsNil() {
-	o.ExitCents.Set(nil)
-}
-
-// UnsetExitCents ensures that no value is present for ExitCents, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetExitCents() {
-	o.ExitCents.Unset()
-}
-
-// GetWoundUpAt returns the WoundUpAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetWoundUpAt() string {
-	if o == nil || o.WoundUpAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.WoundUpAt.Get()
-}
-
-// GetWoundUpAtOk returns a tuple with the WoundUpAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetWoundUpAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.WoundUpAt.Get(), o.WoundUpAt.IsSet()
-}
-
-// HasWoundUpAt returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasWoundUpAt() bool {
-	if o != nil && o.WoundUpAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetWoundUpAt gets a reference to the given NullableString and assigns it to the WoundUpAt field.
-func (o *ListVaultMarketShareSeriesItem) SetWoundUpAt(v string) {
-	o.WoundUpAt.Set(&v)
-}
-// SetWoundUpAtNil sets the value for WoundUpAt to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetWoundUpAtNil() {
-	o.WoundUpAt.Set(nil)
-}
-
-// UnsetWoundUpAt ensures that no value is present for WoundUpAt, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetWoundUpAt() {
-	o.WoundUpAt.Unset()
-}
-
-// GetFailedReason returns the FailedReason field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetFailedReason() string {
-	if o == nil || o.FailedReason.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.FailedReason.Get()
-}
-
-// GetFailedReasonOk returns a tuple with the FailedReason field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetFailedReasonOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.FailedReason.Get(), o.FailedReason.IsSet()
-}
-
-// HasFailedReason returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasFailedReason() bool {
-	if o != nil && o.FailedReason.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetFailedReason gets a reference to the given NullableString and assigns it to the FailedReason field.
-func (o *ListVaultMarketShareSeriesItem) SetFailedReason(v string) {
-	o.FailedReason.Set(&v)
-}
-// SetFailedReasonNil sets the value for FailedReason to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetFailedReasonNil() {
-	o.FailedReason.Set(nil)
-}
-
-// UnsetFailedReason ensures that no value is present for FailedReason, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetFailedReason() {
-	o.FailedReason.Unset()
-}
-
-// GetMine returns the Mine field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetMine() ListVaultMarketShareSeriesItemMine {
-	if o == nil || o.Mine.Get() == nil {
-		var ret ListVaultMarketShareSeriesItemMine
-		return ret
-	}
-	return *o.Mine.Get()
-}
-
-// GetMineOk returns a tuple with the Mine field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetMineOk() (*ListVaultMarketShareSeriesItemMine, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Mine.Get(), o.Mine.IsSet()
-}
-
-// HasMine returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasMine() bool {
-	if o != nil && o.Mine.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMine gets a reference to the given NullableListVaultMarketShareSeriesItemMine and assigns it to the Mine field.
-func (o *ListVaultMarketShareSeriesItem) SetMine(v ListVaultMarketShareSeriesItemMine) {
-	o.Mine.Set(&v)
-}
-// SetMineNil sets the value for Mine to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetMineNil() {
-	o.Mine.Set(nil)
-}
-
-// UnsetMine ensures that no value is present for Mine, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetMine() {
-	o.Mine.Unset()
-}
-
-// GetRights returns the Rights field value
-func (o *ListVaultMarketShareSeriesItem) GetRights() ListVaultMarketShareSeriesItemRights {
-	if o == nil {
-		var ret ListVaultMarketShareSeriesItemRights
-		return ret
-	}
-
-	return o.Rights
-}
-
-// GetRightsOk returns a tuple with the Rights field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetRightsOk() (*ListVaultMarketShareSeriesItemRights, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Rights, true
-}
-
-// SetRights sets field value
-func (o *ListVaultMarketShareSeriesItem) SetRights(v ListVaultMarketShareSeriesItemRights) {
-	o.Rights = v
-}
-
-// GetHref returns the Href field value
-func (o *ListVaultMarketShareSeriesItem) GetHref() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Href
-}
-
-// GetHrefOk returns a tuple with the Href field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetHrefOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Href, true
-}
-
-// SetHref sets field value
-func (o *ListVaultMarketShareSeriesItem) SetHref(v string) {
-	o.Href = v
-}
-
-// GetDropAt returns the DropAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetDropAt() string {
-	if o == nil || o.DropAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.DropAt.Get()
-}
-
-// GetDropAtOk returns a tuple with the DropAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetDropAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DropAt.Get(), o.DropAt.IsSet()
-}
-
-// HasDropAt returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasDropAt() bool {
-	if o != nil && o.DropAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDropAt gets a reference to the given NullableString and assigns it to the DropAt field.
-func (o *ListVaultMarketShareSeriesItem) SetDropAt(v string) {
-	o.DropAt.Set(&v)
-}
-// SetDropAtNil sets the value for DropAt to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetDropAtNil() {
-	o.DropAt.Set(nil)
-}
-
-// UnsetDropAt ensures that no value is present for DropAt, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetDropAt() {
-	o.DropAt.Unset()
-}
-
-// GetAllocationMode returns the AllocationMode field value
-func (o *ListVaultMarketShareSeriesItem) GetAllocationMode() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.AllocationMode
-}
-
-// GetAllocationModeOk returns a tuple with the AllocationMode field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetAllocationModeOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.AllocationMode, true
-}
-
-// SetAllocationMode sets field value
-func (o *ListVaultMarketShareSeriesItem) SetAllocationMode(v string) {
-	o.AllocationMode = v
-}
-
-// GetPerPersonCapShares returns the PerPersonCapShares field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetPerPersonCapShares() float32 {
-	if o == nil || o.PerPersonCapShares.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.PerPersonCapShares.Get()
-}
-
-// GetPerPersonCapSharesOk returns a tuple with the PerPersonCapShares field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetPerPersonCapSharesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PerPersonCapShares.Get(), o.PerPersonCapShares.IsSet()
-}
-
-// HasPerPersonCapShares returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasPerPersonCapShares() bool {
-	if o != nil && o.PerPersonCapShares.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPerPersonCapShares gets a reference to the given NullableFloat32 and assigns it to the PerPersonCapShares field.
-func (o *ListVaultMarketShareSeriesItem) SetPerPersonCapShares(v float32) {
-	o.PerPersonCapShares.Set(&v)
-}
-// SetPerPersonCapSharesNil sets the value for PerPersonCapShares to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetPerPersonCapSharesNil() {
-	o.PerPersonCapShares.Set(nil)
-}
-
-// UnsetPerPersonCapShares ensures that no value is present for PerPersonCapShares, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetPerPersonCapShares() {
-	o.PerPersonCapShares.Unset()
-}
-
-// GetAllocationWindowEndsAt returns the AllocationWindowEndsAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetAllocationWindowEndsAt() string {
-	if o == nil || o.AllocationWindowEndsAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.AllocationWindowEndsAt.Get()
-}
-
-// GetAllocationWindowEndsAtOk returns a tuple with the AllocationWindowEndsAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetAllocationWindowEndsAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AllocationWindowEndsAt.Get(), o.AllocationWindowEndsAt.IsSet()
-}
-
-// HasAllocationWindowEndsAt returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasAllocationWindowEndsAt() bool {
-	if o != nil && o.AllocationWindowEndsAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAllocationWindowEndsAt gets a reference to the given NullableString and assigns it to the AllocationWindowEndsAt field.
-func (o *ListVaultMarketShareSeriesItem) SetAllocationWindowEndsAt(v string) {
-	o.AllocationWindowEndsAt.Set(&v)
-}
-// SetAllocationWindowEndsAtNil sets the value for AllocationWindowEndsAt to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetAllocationWindowEndsAtNil() {
-	o.AllocationWindowEndsAt.Set(nil)
-}
-
-// UnsetAllocationWindowEndsAt ensures that no value is present for AllocationWindowEndsAt, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetAllocationWindowEndsAt() {
-	o.AllocationWindowEndsAt.Unset()
-}
-
-// GetAllocatedAt returns the AllocatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetAllocatedAt() string {
-	if o == nil || o.AllocatedAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.AllocatedAt.Get()
-}
-
-// GetAllocatedAtOk returns a tuple with the AllocatedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetAllocatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AllocatedAt.Get(), o.AllocatedAt.IsSet()
-}
-
-// HasAllocatedAt returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasAllocatedAt() bool {
-	if o != nil && o.AllocatedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAllocatedAt gets a reference to the given NullableString and assigns it to the AllocatedAt field.
-func (o *ListVaultMarketShareSeriesItem) SetAllocatedAt(v string) {
-	o.AllocatedAt.Set(&v)
-}
-// SetAllocatedAtNil sets the value for AllocatedAt to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetAllocatedAtNil() {
-	o.AllocatedAt.Set(nil)
-}
-
-// UnsetAllocatedAt ensures that no value is present for AllocatedAt, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetAllocatedAt() {
-	o.AllocatedAt.Unset()
-}
-
-// GetTradingMode returns the TradingMode field value
-func (o *ListVaultMarketShareSeriesItem) GetTradingMode() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.TradingMode
-}
-
-// GetTradingModeOk returns a tuple with the TradingMode field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetTradingModeOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.TradingMode, true
-}
-
-// SetTradingMode sets field value
-func (o *ListVaultMarketShareSeriesItem) SetTradingMode(v string) {
-	o.TradingMode = v
-}
-
-// GetHolderCount returns the HolderCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeriesItem) GetHolderCount() float32 {
-	if o == nil || o.HolderCount.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.HolderCount.Get()
-}
-
-// GetHolderCountOk returns a tuple with the HolderCount field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeriesItem) GetHolderCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.HolderCount.Get(), o.HolderCount.IsSet()
-}
-
-// HasHolderCount returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesItem) HasHolderCount() bool {
-	if o != nil && o.HolderCount.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetHolderCount gets a reference to the given NullableFloat32 and assigns it to the HolderCount field.
-func (o *ListVaultMarketShareSeriesItem) SetHolderCount(v float32) {
-	o.HolderCount.Set(&v)
-}
-// SetHolderCountNil sets the value for HolderCount to be an explicit nil
-func (o *ListVaultMarketShareSeriesItem) SetHolderCountNil() {
-	o.HolderCount.Set(nil)
-}
-
-// UnsetHolderCount ensures that no value is present for HolderCount, not even an explicit nil
-func (o *ListVaultMarketShareSeriesItem) UnsetHolderCount() {
-	o.HolderCount.Unset()
-}
-
-// GetIsOriginator returns the IsOriginator field value
-func (o *ListVaultMarketShareSeriesItem) GetIsOriginator() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.IsOriginator
-}
-
-// GetIsOriginatorOk returns a tuple with the IsOriginator field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetIsOriginatorOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.IsOriginator, true
-}
-
-// SetIsOriginator sets field value
-func (o *ListVaultMarketShareSeriesItem) SetIsOriginator(v bool) {
-	o.IsOriginator = v
-}
-
-// GetCanPostUpdates returns the CanPostUpdates field value
-func (o *ListVaultMarketShareSeriesItem) GetCanPostUpdates() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.CanPostUpdates
-}
-
-// GetCanPostUpdatesOk returns a tuple with the CanPostUpdates field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItem) GetCanPostUpdatesOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CanPostUpdates, true
-}
-
-// SetCanPostUpdates sets field value
-func (o *ListVaultMarketShareSeriesItem) SetCanPostUpdates(v bool) {
-	o.CanPostUpdates = v
-}
-
-func (o ListVaultMarketShareSeriesItem) MarshalJSON() ([]byte, error) {
+func (o ListVaultMarketProQuotesItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
-		toSerialize["id"] = o.Id
+		toSerialize["updatedAt"] = o.UpdatedAt
 	}
 	if true {
-		toSerialize["code"] = o.Code
-	}
-	if true {
-		toSerialize["status"] = o.Status
-	}
-	if true {
-		toSerialize["statusText"] = o.StatusText
-	}
-	if true {
-		toSerialize["venue"] = o.Venue
-	}
-	if true {
-		toSerialize["practice"] = o.Practice
+		toSerialize["userId"] = o.UserId
 	}
 	if true {
 		toSerialize["bookKey"] = o.BookKey
 	}
-	if o.VaultItemId.IsSet() {
-		toSerialize["vaultItemId"] = o.VaultItemId.Get()
+	if o.BidOrderId.IsSet() {
+		toSerialize["bidOrderId"] = o.BidOrderId.Get()
 	}
-	if o.Title.IsSet() {
-		toSerialize["title"] = o.Title.Get()
-	}
-	if o.Label.IsSet() {
-		toSerialize["label"] = o.Label.Get()
-	}
-	if o.ImageUrl.IsSet() {
-		toSerialize["imageUrl"] = o.ImageUrl.Get()
-	}
-	if o.Issuer.IsSet() {
-		toSerialize["issuer"] = o.Issuer.Get()
-	}
-	if o.OfferingRef.IsSet() {
-		toSerialize["offeringRef"] = o.OfferingRef.Get()
+	if o.AskOrderId.IsSet() {
+		toSerialize["askOrderId"] = o.AskOrderId.Get()
 	}
 	if true {
-		toSerialize["totalShares"] = o.TotalShares
+		toSerialize["cancelOnDisconnect"] = o.CancelOnDisconnect
 	}
 	if true {
-		toSerialize["priceCents"] = o.PriceCents
-	}
-	if true {
-		toSerialize["retainedShares"] = o.RetainedShares
-	}
-	if true {
-		toSerialize["offeredShares"] = o.OfferedShares
-	}
-	if true {
-		toSerialize["minRaiseShares"] = o.MinRaiseShares
-	}
-	if true {
-		toSerialize["soldShares"] = o.SoldShares
-	}
-	if true {
-		toSerialize["reserveCents"] = o.ReserveCents
-	}
-	if true {
-		toSerialize["markAtOfferingCents"] = o.MarkAtOfferingCents
-	}
-	if o.MarkQuality.IsSet() {
-		toSerialize["markQuality"] = o.MarkQuality.Get()
-	}
-	if o.Tier.IsSet() {
-		toSerialize["tier"] = o.Tier.Get()
-	}
-	if o.ValuationStatementId.IsSet() {
-		toSerialize["valuationStatementId"] = o.ValuationStatementId.Get()
-	}
-	if o.ValuationHash.IsSet() {
-		toSerialize["valuationHash"] = o.ValuationHash.Get()
-	}
-	if o.OfferingOpensAt.IsSet() {
-		toSerialize["offeringOpensAt"] = o.OfferingOpensAt.Get()
-	}
-	if o.OfferingDeadline.IsSet() {
-		toSerialize["offeringDeadline"] = o.OfferingDeadline.Get()
-	}
-	if o.ClosedAt.IsSet() {
-		toSerialize["closedAt"] = o.ClosedAt.Get()
-	}
-	if o.LockupEndsAt.IsSet() {
-		toSerialize["lockupEndsAt"] = o.LockupEndsAt.Get()
-	}
-	if o.TradingSince.IsSet() {
-		toSerialize["tradingSince"] = o.TradingSince.Get()
-	}
-	if o.LastPriceCents.IsSet() {
-		toSerialize["lastPriceCents"] = o.LastPriceCents.Get()
-	}
-	if o.LastTradeAt.IsSet() {
-		toSerialize["lastTradeAt"] = o.LastTradeAt.Get()
-	}
-	if o.ImpliedItemValueCents.IsSet() {
-		toSerialize["impliedItemValueCents"] = o.ImpliedItemValueCents.Get()
-	}
-	if true {
-		toSerialize["quality"] = o.Quality
-	}
-	if true {
-		toSerialize["usableForRisk"] = o.UsableForRisk
-	}
-	if true {
-		toSerialize["impliedLabel"] = o.ImpliedLabel
-	}
-	if true {
-		toSerialize["halted"] = o.Halted
-	}
-	if true {
-		toSerialize["storageAccruedCents"] = o.StorageAccruedCents
-	}
-	if true {
-		toSerialize["insuranceAccruedCents"] = o.InsuranceAccruedCents
-	}
-	if o.ExitKind.IsSet() {
-		toSerialize["exitKind"] = o.ExitKind.Get()
-	}
-	if o.ExitCents.IsSet() {
-		toSerialize["exitCents"] = o.ExitCents.Get()
-	}
-	if o.WoundUpAt.IsSet() {
-		toSerialize["woundUpAt"] = o.WoundUpAt.Get()
-	}
-	if o.FailedReason.IsSet() {
-		toSerialize["failedReason"] = o.FailedReason.Get()
-	}
-	if o.Mine.IsSet() {
-		toSerialize["mine"] = o.Mine.Get()
-	}
-	if true {
-		toSerialize["rights"] = o.Rights
-	}
-	if true {
-		toSerialize["href"] = o.Href
-	}
-	if o.DropAt.IsSet() {
-		toSerialize["dropAt"] = o.DropAt.Get()
-	}
-	if true {
-		toSerialize["allocationMode"] = o.AllocationMode
-	}
-	if o.PerPersonCapShares.IsSet() {
-		toSerialize["perPersonCapShares"] = o.PerPersonCapShares.Get()
-	}
-	if o.AllocationWindowEndsAt.IsSet() {
-		toSerialize["allocationWindowEndsAt"] = o.AllocationWindowEndsAt.Get()
-	}
-	if o.AllocatedAt.IsSet() {
-		toSerialize["allocatedAt"] = o.AllocatedAt.Get()
-	}
-	if true {
-		toSerialize["tradingMode"] = o.TradingMode
-	}
-	if o.HolderCount.IsSet() {
-		toSerialize["holderCount"] = o.HolderCount.Get()
-	}
-	if true {
-		toSerialize["isOriginator"] = o.IsOriginator
-	}
-	if true {
-		toSerialize["canPostUpdates"] = o.CanPostUpdates
+		toSerialize["heartbeatAt"] = o.HeartbeatAt
 	}
 	return json.Marshal(toSerialize)
 }
 
-type NullableListVaultMarketShareSeriesItem struct {
-	value *ListVaultMarketShareSeriesItem
+type NullableListVaultMarketProQuotesItem struct {
+	value *ListVaultMarketProQuotesItem
 	isSet bool
 }
 
-func (v NullableListVaultMarketShareSeriesItem) Get() *ListVaultMarketShareSeriesItem {
+func (v NullableListVaultMarketProQuotesItem) Get() *ListVaultMarketProQuotesItem {
 	return v.value
 }
 
-func (v *NullableListVaultMarketShareSeriesItem) Set(val *ListVaultMarketShareSeriesItem) {
+func (v *NullableListVaultMarketProQuotesItem) Set(val *ListVaultMarketProQuotesItem) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListVaultMarketShareSeriesItem) IsSet() bool {
+func (v NullableListVaultMarketProQuotesItem) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListVaultMarketShareSeriesItem) Unset() {
+func (v *NullableListVaultMarketProQuotesItem) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListVaultMarketShareSeriesItem(val *ListVaultMarketShareSeriesItem) *NullableListVaultMarketShareSeriesItem {
-	return &NullableListVaultMarketShareSeriesItem{value: val, isSet: true}
+func NewNullableListVaultMarketProQuotesItem(val *ListVaultMarketProQuotesItem) *NullableListVaultMarketProQuotesItem {
+	return &NullableListVaultMarketProQuotesItem{value: val, isSet: true}
 }
 
-func (v NullableListVaultMarketShareSeriesItem) MarshalJSON() ([]byte, error) {
+func (v NullableListVaultMarketProQuotesItem) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListVaultMarketShareSeriesItem) UnmarshalJSON(src []byte) error {
+func (v *NullableListVaultMarketProQuotesItem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListVaultMarketShareSeriesItemMine struct for ListVaultMarketShareSeriesItemMine
-type ListVaultMarketShareSeriesItemMine struct {
-	Shares float32 `json:"shares"`
-	Bps float32 `json:"bps"`
-	PctText string `json:"pctText"`
-}
-
-// NewListVaultMarketShareSeriesItemMine instantiates a new ListVaultMarketShareSeriesItemMine object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketShareSeriesItemMine(shares float32, bps float32, pctText string) *ListVaultMarketShareSeriesItemMine {
-	this := ListVaultMarketShareSeriesItemMine{}
-	this.Shares = shares
-	this.Bps = bps
-	this.PctText = pctText
-	return &this
-}
-
-// NewListVaultMarketShareSeriesItemMineWithDefaults instantiates a new ListVaultMarketShareSeriesItemMine object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareSeriesItemMineWithDefaults() *ListVaultMarketShareSeriesItemMine {
-	this := ListVaultMarketShareSeriesItemMine{}
-	return &this
-}
-
-// GetShares returns the Shares field value
-func (o *ListVaultMarketShareSeriesItemMine) GetShares() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Shares
-}
-
-// GetSharesOk returns a tuple with the Shares field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItemMine) GetSharesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Shares, true
-}
-
-// SetShares sets field value
-func (o *ListVaultMarketShareSeriesItemMine) SetShares(v float32) {
-	o.Shares = v
-}
-
-// GetBps returns the Bps field value
-func (o *ListVaultMarketShareSeriesItemMine) GetBps() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Bps
-}
-
-// GetBpsOk returns a tuple with the Bps field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItemMine) GetBpsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Bps, true
-}
-
-// SetBps sets field value
-func (o *ListVaultMarketShareSeriesItemMine) SetBps(v float32) {
-	o.Bps = v
-}
-
-// GetPctText returns the PctText field value
-func (o *ListVaultMarketShareSeriesItemMine) GetPctText() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.PctText
-}
-
-// GetPctTextOk returns a tuple with the PctText field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItemMine) GetPctTextOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PctText, true
-}
-
-// SetPctText sets field value
-func (o *ListVaultMarketShareSeriesItemMine) SetPctText(v string) {
-	o.PctText = v
-}
-
-func (o ListVaultMarketShareSeriesItemMine) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["shares"] = o.Shares
-	}
-	if true {
-		toSerialize["bps"] = o.Bps
-	}
-	if true {
-		toSerialize["pctText"] = o.PctText
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketShareSeriesItemMine struct {
-	value *ListVaultMarketShareSeriesItemMine
-	isSet bool
-}
-
-func (v NullableListVaultMarketShareSeriesItemMine) Get() *ListVaultMarketShareSeriesItemMine {
-	return v.value
-}
-
-func (v *NullableListVaultMarketShareSeriesItemMine) Set(val *ListVaultMarketShareSeriesItemMine) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketShareSeriesItemMine) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketShareSeriesItemMine) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketShareSeriesItemMine(val *ListVaultMarketShareSeriesItemMine) *NullableListVaultMarketShareSeriesItemMine {
-	return &NullableListVaultMarketShareSeriesItemMine{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketShareSeriesItemMine) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketShareSeriesItemMine) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketShareSeriesItemRights struct for ListVaultMarketShareSeriesItemRights
-type ListVaultMarketShareSeriesItemRights struct {
-	Collateral bool `json:"collateral"`
-	Lendable bool `json:"lendable"`
-	Shortable bool `json:"shortable"`
-}
-
-// NewListVaultMarketShareSeriesItemRights instantiates a new ListVaultMarketShareSeriesItemRights object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketShareSeriesItemRights(collateral bool, lendable bool, shortable bool) *ListVaultMarketShareSeriesItemRights {
-	this := ListVaultMarketShareSeriesItemRights{}
-	this.Collateral = collateral
-	this.Lendable = lendable
-	this.Shortable = shortable
-	return &this
-}
-
-// NewListVaultMarketShareSeriesItemRightsWithDefaults instantiates a new ListVaultMarketShareSeriesItemRights object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareSeriesItemRightsWithDefaults() *ListVaultMarketShareSeriesItemRights {
-	this := ListVaultMarketShareSeriesItemRights{}
-	return &this
-}
-
-// GetCollateral returns the Collateral field value
-func (o *ListVaultMarketShareSeriesItemRights) GetCollateral() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Collateral
-}
-
-// GetCollateralOk returns a tuple with the Collateral field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItemRights) GetCollateralOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Collateral, true
-}
-
-// SetCollateral sets field value
-func (o *ListVaultMarketShareSeriesItemRights) SetCollateral(v bool) {
-	o.Collateral = v
-}
-
-// GetLendable returns the Lendable field value
-func (o *ListVaultMarketShareSeriesItemRights) GetLendable() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Lendable
-}
-
-// GetLendableOk returns a tuple with the Lendable field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItemRights) GetLendableOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Lendable, true
-}
-
-// SetLendable sets field value
-func (o *ListVaultMarketShareSeriesItemRights) SetLendable(v bool) {
-	o.Lendable = v
-}
-
-// GetShortable returns the Shortable field value
-func (o *ListVaultMarketShareSeriesItemRights) GetShortable() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Shortable
-}
-
-// GetShortableOk returns a tuple with the Shortable field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesItemRights) GetShortableOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Shortable, true
-}
-
-// SetShortable sets field value
-func (o *ListVaultMarketShareSeriesItemRights) SetShortable(v bool) {
-	o.Shortable = v
-}
-
-func (o ListVaultMarketShareSeriesItemRights) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["collateral"] = o.Collateral
-	}
-	if true {
-		toSerialize["lendable"] = o.Lendable
-	}
-	if true {
-		toSerialize["shortable"] = o.Shortable
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketShareSeriesItemRights struct {
-	value *ListVaultMarketShareSeriesItemRights
-	isSet bool
-}
-
-func (v NullableListVaultMarketShareSeriesItemRights) Get() *ListVaultMarketShareSeriesItemRights {
-	return v.value
-}
-
-func (v *NullableListVaultMarketShareSeriesItemRights) Set(val *ListVaultMarketShareSeriesItemRights) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketShareSeriesItemRights) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketShareSeriesItemRights) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketShareSeriesItemRights(val *ListVaultMarketShareSeriesItemRights) *NullableListVaultMarketShareSeriesItemRights {
-	return &NullableListVaultMarketShareSeriesItemRights{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketShareSeriesItemRights) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketShareSeriesItemRights) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketShareSeriesResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListVaultMarketShareSeriesResponse struct {
+// ListVaultMarketProQuotesResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketProQuotesResponse struct {
 	// The rows.
-	Data []ListVaultMarketShareSeriesItem `json:"data"`
+	Data []ListVaultMarketProQuotesItem `json:"data"`
 	Pagination *Pagination `json:"pagination,omitempty"`
 	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
 	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
 }
 
-// NewListVaultMarketShareSeriesResponse instantiates a new ListVaultMarketShareSeriesResponse object
+// NewListVaultMarketProQuotesResponse instantiates a new ListVaultMarketProQuotesResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListVaultMarketShareSeriesResponse(data []ListVaultMarketShareSeriesItem) *ListVaultMarketShareSeriesResponse {
-	this := ListVaultMarketShareSeriesResponse{}
+func NewListVaultMarketProQuotesResponse(data []ListVaultMarketProQuotesItem) *ListVaultMarketProQuotesResponse {
+	this := ListVaultMarketProQuotesResponse{}
 	this.Data = data
 	return &this
 }
 
-// NewListVaultMarketShareSeriesResponseWithDefaults instantiates a new ListVaultMarketShareSeriesResponse object
+// NewListVaultMarketProQuotesResponseWithDefaults instantiates a new ListVaultMarketProQuotesResponse object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareSeriesResponseWithDefaults() *ListVaultMarketShareSeriesResponse {
-	this := ListVaultMarketShareSeriesResponse{}
+func NewListVaultMarketProQuotesResponseWithDefaults() *ListVaultMarketProQuotesResponse {
+	this := ListVaultMarketProQuotesResponse{}
 	return &this
 }
 
 // GetData returns the Data field value
-func (o *ListVaultMarketShareSeriesResponse) GetData() []ListVaultMarketShareSeriesItem {
+func (o *ListVaultMarketProQuotesResponse) GetData() []ListVaultMarketProQuotesItem {
 	if o == nil {
-		var ret []ListVaultMarketShareSeriesItem
+		var ret []ListVaultMarketProQuotesItem
 		return ret
 	}
 
@@ -4160,7 +4593,7 @@ func (o *ListVaultMarketShareSeriesResponse) GetData() []ListVaultMarketShareSer
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesResponse) GetDataOk() ([]ListVaultMarketShareSeriesItem, bool) {
+func (o *ListVaultMarketProQuotesResponse) GetDataOk() ([]ListVaultMarketProQuotesItem, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -4168,12 +4601,12 @@ func (o *ListVaultMarketShareSeriesResponse) GetDataOk() ([]ListVaultMarketShare
 }
 
 // SetData sets field value
-func (o *ListVaultMarketShareSeriesResponse) SetData(v []ListVaultMarketShareSeriesItem) {
+func (o *ListVaultMarketProQuotesResponse) SetData(v []ListVaultMarketProQuotesItem) {
 	o.Data = v
 }
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListVaultMarketShareSeriesResponse) GetPagination() Pagination {
+func (o *ListVaultMarketProQuotesResponse) GetPagination() Pagination {
 	if o == nil || o.Pagination == nil {
 		var ret Pagination
 		return ret
@@ -4183,7 +4616,7 @@ func (o *ListVaultMarketShareSeriesResponse) GetPagination() Pagination {
 
 // GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesResponse) GetPaginationOk() (*Pagination, bool) {
+func (o *ListVaultMarketProQuotesResponse) GetPaginationOk() (*Pagination, bool) {
 	if o == nil || o.Pagination == nil {
 		return nil, false
 	}
@@ -4191,7 +4624,7 @@ func (o *ListVaultMarketShareSeriesResponse) GetPaginationOk() (*Pagination, boo
 }
 
 // HasPagination returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesResponse) HasPagination() bool {
+func (o *ListVaultMarketProQuotesResponse) HasPagination() bool {
 	if o != nil && o.Pagination != nil {
 		return true
 	}
@@ -4200,12 +4633,12 @@ func (o *ListVaultMarketShareSeriesResponse) HasPagination() bool {
 }
 
 // SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListVaultMarketShareSeriesResponse) SetPagination(v Pagination) {
+func (o *ListVaultMarketProQuotesResponse) SetPagination(v Pagination) {
 	o.Pagination = &v
 }
 
 // GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListVaultMarketShareSeriesResponse) GetMeta() map[string]map[string]interface{} {
+func (o *ListVaultMarketProQuotesResponse) GetMeta() map[string]map[string]interface{} {
 	if o == nil || o.Meta == nil {
 		var ret map[string]map[string]interface{}
 		return ret
@@ -4215,7 +4648,7 @@ func (o *ListVaultMarketShareSeriesResponse) GetMeta() map[string]map[string]int
 
 // GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeriesResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+func (o *ListVaultMarketProQuotesResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
 	if o == nil || o.Meta == nil {
 		return nil, false
 	}
@@ -4223,7 +4656,7 @@ func (o *ListVaultMarketShareSeriesResponse) GetMetaOk() (map[string]map[string]
 }
 
 // HasMeta returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeriesResponse) HasMeta() bool {
+func (o *ListVaultMarketProQuotesResponse) HasMeta() bool {
 	if o != nil && o.Meta != nil {
 		return true
 	}
@@ -4232,11 +4665,11 @@ func (o *ListVaultMarketShareSeriesResponse) HasMeta() bool {
 }
 
 // SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListVaultMarketShareSeriesResponse) SetMeta(v map[string]map[string]interface{}) {
+func (o *ListVaultMarketProQuotesResponse) SetMeta(v map[string]map[string]interface{}) {
 	o.Meta = v
 }
 
-func (o ListVaultMarketShareSeriesResponse) MarshalJSON() ([]byte, error) {
+func (o ListVaultMarketProQuotesResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["data"] = o.Data
@@ -4250,8167 +4683,150 @@ func (o ListVaultMarketShareSeriesResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-type NullableListVaultMarketShareSeriesResponse struct {
-	value *ListVaultMarketShareSeriesResponse
+type NullableListVaultMarketProQuotesResponse struct {
+	value *ListVaultMarketProQuotesResponse
 	isSet bool
 }
 
-func (v NullableListVaultMarketShareSeriesResponse) Get() *ListVaultMarketShareSeriesResponse {
+func (v NullableListVaultMarketProQuotesResponse) Get() *ListVaultMarketProQuotesResponse {
 	return v.value
 }
 
-func (v *NullableListVaultMarketShareSeriesResponse) Set(val *ListVaultMarketShareSeriesResponse) {
+func (v *NullableListVaultMarketProQuotesResponse) Set(val *ListVaultMarketProQuotesResponse) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListVaultMarketShareSeriesResponse) IsSet() bool {
+func (v NullableListVaultMarketProQuotesResponse) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListVaultMarketShareSeriesResponse) Unset() {
+func (v *NullableListVaultMarketProQuotesResponse) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListVaultMarketShareSeriesResponse(val *ListVaultMarketShareSeriesResponse) *NullableListVaultMarketShareSeriesResponse {
-	return &NullableListVaultMarketShareSeriesResponse{value: val, isSet: true}
+func NewNullableListVaultMarketProQuotesResponse(val *ListVaultMarketProQuotesResponse) *NullableListVaultMarketProQuotesResponse {
+	return &NullableListVaultMarketProQuotesResponse{value: val, isSet: true}
 }
 
-func (v NullableListVaultMarketShareSeriesResponse) MarshalJSON() ([]byte, error) {
+func (v NullableListVaultMarketProQuotesResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListVaultMarketShareSeriesResponse) UnmarshalJSON(src []byte) error {
+func (v *NullableListVaultMarketProQuotesResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListVaultMarketShareSeryAppraisalsItem struct for ListVaultMarketShareSeryAppraisalsItem
-type ListVaultMarketShareSeryAppraisalsItem struct {
+// ListVaultMarketProRewardsItem struct for ListVaultMarketProRewardsItem
+type ListVaultMarketProRewardsItem struct {
 	Id string `json:"id"`
-	Cents float32 `json:"cents"`
-	Source string `json:"source"`
-	Appraiser NullableString `json:"appraiser,omitempty"`
-	StatementId NullableString `json:"statementId,omitempty"`
-	Hash NullableString `json:"hash,omitempty"`
-	Note NullableString `json:"note,omitempty"`
-	AppraisedAt string `json:"appraisedAt"`
-}
-
-// NewListVaultMarketShareSeryAppraisalsItem instantiates a new ListVaultMarketShareSeryAppraisalsItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketShareSeryAppraisalsItem(id string, cents float32, source string, appraisedAt string) *ListVaultMarketShareSeryAppraisalsItem {
-	this := ListVaultMarketShareSeryAppraisalsItem{}
-	this.Id = id
-	this.Cents = cents
-	this.Source = source
-	this.AppraisedAt = appraisedAt
-	return &this
-}
-
-// NewListVaultMarketShareSeryAppraisalsItemWithDefaults instantiates a new ListVaultMarketShareSeryAppraisalsItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareSeryAppraisalsItemWithDefaults() *ListVaultMarketShareSeryAppraisalsItem {
-	this := ListVaultMarketShareSeryAppraisalsItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListVaultMarketShareSeryAppraisalsItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryAppraisalsItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListVaultMarketShareSeryAppraisalsItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetCents returns the Cents field value
-func (o *ListVaultMarketShareSeryAppraisalsItem) GetCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Cents
-}
-
-// GetCentsOk returns a tuple with the Cents field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryAppraisalsItem) GetCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Cents, true
-}
-
-// SetCents sets field value
-func (o *ListVaultMarketShareSeryAppraisalsItem) SetCents(v float32) {
-	o.Cents = v
-}
-
-// GetSource returns the Source field value
-func (o *ListVaultMarketShareSeryAppraisalsItem) GetSource() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Source
-}
-
-// GetSourceOk returns a tuple with the Source field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryAppraisalsItem) GetSourceOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Source, true
-}
-
-// SetSource sets field value
-func (o *ListVaultMarketShareSeryAppraisalsItem) SetSource(v string) {
-	o.Source = v
-}
-
-// GetAppraiser returns the Appraiser field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeryAppraisalsItem) GetAppraiser() string {
-	if o == nil || o.Appraiser.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Appraiser.Get()
-}
-
-// GetAppraiserOk returns a tuple with the Appraiser field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeryAppraisalsItem) GetAppraiserOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Appraiser.Get(), o.Appraiser.IsSet()
-}
-
-// HasAppraiser returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeryAppraisalsItem) HasAppraiser() bool {
-	if o != nil && o.Appraiser.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAppraiser gets a reference to the given NullableString and assigns it to the Appraiser field.
-func (o *ListVaultMarketShareSeryAppraisalsItem) SetAppraiser(v string) {
-	o.Appraiser.Set(&v)
-}
-// SetAppraiserNil sets the value for Appraiser to be an explicit nil
-func (o *ListVaultMarketShareSeryAppraisalsItem) SetAppraiserNil() {
-	o.Appraiser.Set(nil)
-}
-
-// UnsetAppraiser ensures that no value is present for Appraiser, not even an explicit nil
-func (o *ListVaultMarketShareSeryAppraisalsItem) UnsetAppraiser() {
-	o.Appraiser.Unset()
-}
-
-// GetStatementId returns the StatementId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeryAppraisalsItem) GetStatementId() string {
-	if o == nil || o.StatementId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.StatementId.Get()
-}
-
-// GetStatementIdOk returns a tuple with the StatementId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeryAppraisalsItem) GetStatementIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.StatementId.Get(), o.StatementId.IsSet()
-}
-
-// HasStatementId returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeryAppraisalsItem) HasStatementId() bool {
-	if o != nil && o.StatementId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetStatementId gets a reference to the given NullableString and assigns it to the StatementId field.
-func (o *ListVaultMarketShareSeryAppraisalsItem) SetStatementId(v string) {
-	o.StatementId.Set(&v)
-}
-// SetStatementIdNil sets the value for StatementId to be an explicit nil
-func (o *ListVaultMarketShareSeryAppraisalsItem) SetStatementIdNil() {
-	o.StatementId.Set(nil)
-}
-
-// UnsetStatementId ensures that no value is present for StatementId, not even an explicit nil
-func (o *ListVaultMarketShareSeryAppraisalsItem) UnsetStatementId() {
-	o.StatementId.Unset()
-}
-
-// GetHash returns the Hash field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeryAppraisalsItem) GetHash() string {
-	if o == nil || o.Hash.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Hash.Get()
-}
-
-// GetHashOk returns a tuple with the Hash field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeryAppraisalsItem) GetHashOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Hash.Get(), o.Hash.IsSet()
-}
-
-// HasHash returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeryAppraisalsItem) HasHash() bool {
-	if o != nil && o.Hash.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetHash gets a reference to the given NullableString and assigns it to the Hash field.
-func (o *ListVaultMarketShareSeryAppraisalsItem) SetHash(v string) {
-	o.Hash.Set(&v)
-}
-// SetHashNil sets the value for Hash to be an explicit nil
-func (o *ListVaultMarketShareSeryAppraisalsItem) SetHashNil() {
-	o.Hash.Set(nil)
-}
-
-// UnsetHash ensures that no value is present for Hash, not even an explicit nil
-func (o *ListVaultMarketShareSeryAppraisalsItem) UnsetHash() {
-	o.Hash.Unset()
-}
-
-// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeryAppraisalsItem) GetNote() string {
-	if o == nil || o.Note.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Note.Get()
-}
-
-// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeryAppraisalsItem) GetNoteOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Note.Get(), o.Note.IsSet()
-}
-
-// HasNote returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeryAppraisalsItem) HasNote() bool {
-	if o != nil && o.Note.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetNote gets a reference to the given NullableString and assigns it to the Note field.
-func (o *ListVaultMarketShareSeryAppraisalsItem) SetNote(v string) {
-	o.Note.Set(&v)
-}
-// SetNoteNil sets the value for Note to be an explicit nil
-func (o *ListVaultMarketShareSeryAppraisalsItem) SetNoteNil() {
-	o.Note.Set(nil)
-}
-
-// UnsetNote ensures that no value is present for Note, not even an explicit nil
-func (o *ListVaultMarketShareSeryAppraisalsItem) UnsetNote() {
-	o.Note.Unset()
-}
-
-// GetAppraisedAt returns the AppraisedAt field value
-func (o *ListVaultMarketShareSeryAppraisalsItem) GetAppraisedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.AppraisedAt
-}
-
-// GetAppraisedAtOk returns a tuple with the AppraisedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryAppraisalsItem) GetAppraisedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.AppraisedAt, true
-}
-
-// SetAppraisedAt sets field value
-func (o *ListVaultMarketShareSeryAppraisalsItem) SetAppraisedAt(v string) {
-	o.AppraisedAt = v
-}
-
-func (o ListVaultMarketShareSeryAppraisalsItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["cents"] = o.Cents
-	}
-	if true {
-		toSerialize["source"] = o.Source
-	}
-	if o.Appraiser.IsSet() {
-		toSerialize["appraiser"] = o.Appraiser.Get()
-	}
-	if o.StatementId.IsSet() {
-		toSerialize["statementId"] = o.StatementId.Get()
-	}
-	if o.Hash.IsSet() {
-		toSerialize["hash"] = o.Hash.Get()
-	}
-	if o.Note.IsSet() {
-		toSerialize["note"] = o.Note.Get()
-	}
-	if true {
-		toSerialize["appraisedAt"] = o.AppraisedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketShareSeryAppraisalsItem struct {
-	value *ListVaultMarketShareSeryAppraisalsItem
-	isSet bool
-}
-
-func (v NullableListVaultMarketShareSeryAppraisalsItem) Get() *ListVaultMarketShareSeryAppraisalsItem {
-	return v.value
-}
-
-func (v *NullableListVaultMarketShareSeryAppraisalsItem) Set(val *ListVaultMarketShareSeryAppraisalsItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketShareSeryAppraisalsItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketShareSeryAppraisalsItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketShareSeryAppraisalsItem(val *ListVaultMarketShareSeryAppraisalsItem) *NullableListVaultMarketShareSeryAppraisalsItem {
-	return &NullableListVaultMarketShareSeryAppraisalsItem{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketShareSeryAppraisalsItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketShareSeryAppraisalsItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketShareSeryAppraisalsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListVaultMarketShareSeryAppraisalsResponse struct {
-	// The rows.
-	Data []ListVaultMarketShareSeryAppraisalsItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListVaultMarketShareSeryAppraisalsResponse instantiates a new ListVaultMarketShareSeryAppraisalsResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketShareSeryAppraisalsResponse(data []ListVaultMarketShareSeryAppraisalsItem) *ListVaultMarketShareSeryAppraisalsResponse {
-	this := ListVaultMarketShareSeryAppraisalsResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListVaultMarketShareSeryAppraisalsResponseWithDefaults instantiates a new ListVaultMarketShareSeryAppraisalsResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareSeryAppraisalsResponseWithDefaults() *ListVaultMarketShareSeryAppraisalsResponse {
-	this := ListVaultMarketShareSeryAppraisalsResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListVaultMarketShareSeryAppraisalsResponse) GetData() []ListVaultMarketShareSeryAppraisalsItem {
-	if o == nil {
-		var ret []ListVaultMarketShareSeryAppraisalsItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryAppraisalsResponse) GetDataOk() ([]ListVaultMarketShareSeryAppraisalsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListVaultMarketShareSeryAppraisalsResponse) SetData(v []ListVaultMarketShareSeryAppraisalsItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListVaultMarketShareSeryAppraisalsResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryAppraisalsResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeryAppraisalsResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListVaultMarketShareSeryAppraisalsResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListVaultMarketShareSeryAppraisalsResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryAppraisalsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeryAppraisalsResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListVaultMarketShareSeryAppraisalsResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListVaultMarketShareSeryAppraisalsResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketShareSeryAppraisalsResponse struct {
-	value *ListVaultMarketShareSeryAppraisalsResponse
-	isSet bool
-}
-
-func (v NullableListVaultMarketShareSeryAppraisalsResponse) Get() *ListVaultMarketShareSeryAppraisalsResponse {
-	return v.value
-}
-
-func (v *NullableListVaultMarketShareSeryAppraisalsResponse) Set(val *ListVaultMarketShareSeryAppraisalsResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketShareSeryAppraisalsResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketShareSeryAppraisalsResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketShareSeryAppraisalsResponse(val *ListVaultMarketShareSeryAppraisalsResponse) *NullableListVaultMarketShareSeryAppraisalsResponse {
-	return &NullableListVaultMarketShareSeryAppraisalsResponse{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketShareSeryAppraisalsResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketShareSeryAppraisalsResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketShareSeryTapeItem struct for ListVaultMarketShareSeryTapeItem
-type ListVaultMarketShareSeryTapeItem struct {
-	Id string `json:"id"`
-	Shares float32 `json:"shares"`
-	PriceCents float32 `json:"priceCents"`
-	MakerSide string `json:"makerSide"`
-	TakerSide string `json:"takerSide"`
-	At string `json:"at"`
-	Settled bool `json:"settled"`
-}
-
-// NewListVaultMarketShareSeryTapeItem instantiates a new ListVaultMarketShareSeryTapeItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketShareSeryTapeItem(id string, shares float32, priceCents float32, makerSide string, takerSide string, at string, settled bool) *ListVaultMarketShareSeryTapeItem {
-	this := ListVaultMarketShareSeryTapeItem{}
-	this.Id = id
-	this.Shares = shares
-	this.PriceCents = priceCents
-	this.MakerSide = makerSide
-	this.TakerSide = takerSide
-	this.At = at
-	this.Settled = settled
-	return &this
-}
-
-// NewListVaultMarketShareSeryTapeItemWithDefaults instantiates a new ListVaultMarketShareSeryTapeItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareSeryTapeItemWithDefaults() *ListVaultMarketShareSeryTapeItem {
-	this := ListVaultMarketShareSeryTapeItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListVaultMarketShareSeryTapeItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryTapeItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListVaultMarketShareSeryTapeItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetShares returns the Shares field value
-func (o *ListVaultMarketShareSeryTapeItem) GetShares() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Shares
-}
-
-// GetSharesOk returns a tuple with the Shares field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryTapeItem) GetSharesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Shares, true
-}
-
-// SetShares sets field value
-func (o *ListVaultMarketShareSeryTapeItem) SetShares(v float32) {
-	o.Shares = v
-}
-
-// GetPriceCents returns the PriceCents field value
-func (o *ListVaultMarketShareSeryTapeItem) GetPriceCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.PriceCents
-}
-
-// GetPriceCentsOk returns a tuple with the PriceCents field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryTapeItem) GetPriceCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PriceCents, true
-}
-
-// SetPriceCents sets field value
-func (o *ListVaultMarketShareSeryTapeItem) SetPriceCents(v float32) {
-	o.PriceCents = v
-}
-
-// GetMakerSide returns the MakerSide field value
-func (o *ListVaultMarketShareSeryTapeItem) GetMakerSide() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.MakerSide
-}
-
-// GetMakerSideOk returns a tuple with the MakerSide field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryTapeItem) GetMakerSideOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MakerSide, true
-}
-
-// SetMakerSide sets field value
-func (o *ListVaultMarketShareSeryTapeItem) SetMakerSide(v string) {
-	o.MakerSide = v
-}
-
-// GetTakerSide returns the TakerSide field value
-func (o *ListVaultMarketShareSeryTapeItem) GetTakerSide() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.TakerSide
-}
-
-// GetTakerSideOk returns a tuple with the TakerSide field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryTapeItem) GetTakerSideOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.TakerSide, true
-}
-
-// SetTakerSide sets field value
-func (o *ListVaultMarketShareSeryTapeItem) SetTakerSide(v string) {
-	o.TakerSide = v
-}
-
-// GetAt returns the At field value
-func (o *ListVaultMarketShareSeryTapeItem) GetAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.At
-}
-
-// GetAtOk returns a tuple with the At field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryTapeItem) GetAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.At, true
-}
-
-// SetAt sets field value
-func (o *ListVaultMarketShareSeryTapeItem) SetAt(v string) {
-	o.At = v
-}
-
-// GetSettled returns the Settled field value
-func (o *ListVaultMarketShareSeryTapeItem) GetSettled() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Settled
-}
-
-// GetSettledOk returns a tuple with the Settled field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryTapeItem) GetSettledOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Settled, true
-}
-
-// SetSettled sets field value
-func (o *ListVaultMarketShareSeryTapeItem) SetSettled(v bool) {
-	o.Settled = v
-}
-
-func (o ListVaultMarketShareSeryTapeItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["shares"] = o.Shares
-	}
-	if true {
-		toSerialize["priceCents"] = o.PriceCents
-	}
-	if true {
-		toSerialize["makerSide"] = o.MakerSide
-	}
-	if true {
-		toSerialize["takerSide"] = o.TakerSide
-	}
-	if true {
-		toSerialize["at"] = o.At
-	}
-	if true {
-		toSerialize["settled"] = o.Settled
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketShareSeryTapeItem struct {
-	value *ListVaultMarketShareSeryTapeItem
-	isSet bool
-}
-
-func (v NullableListVaultMarketShareSeryTapeItem) Get() *ListVaultMarketShareSeryTapeItem {
-	return v.value
-}
-
-func (v *NullableListVaultMarketShareSeryTapeItem) Set(val *ListVaultMarketShareSeryTapeItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketShareSeryTapeItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketShareSeryTapeItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketShareSeryTapeItem(val *ListVaultMarketShareSeryTapeItem) *NullableListVaultMarketShareSeryTapeItem {
-	return &NullableListVaultMarketShareSeryTapeItem{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketShareSeryTapeItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketShareSeryTapeItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketShareSeryTapeResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListVaultMarketShareSeryTapeResponse struct {
-	// The rows.
-	Data []ListVaultMarketShareSeryTapeItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListVaultMarketShareSeryTapeResponse instantiates a new ListVaultMarketShareSeryTapeResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketShareSeryTapeResponse(data []ListVaultMarketShareSeryTapeItem) *ListVaultMarketShareSeryTapeResponse {
-	this := ListVaultMarketShareSeryTapeResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListVaultMarketShareSeryTapeResponseWithDefaults instantiates a new ListVaultMarketShareSeryTapeResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareSeryTapeResponseWithDefaults() *ListVaultMarketShareSeryTapeResponse {
-	this := ListVaultMarketShareSeryTapeResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListVaultMarketShareSeryTapeResponse) GetData() []ListVaultMarketShareSeryTapeItem {
-	if o == nil {
-		var ret []ListVaultMarketShareSeryTapeItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryTapeResponse) GetDataOk() ([]ListVaultMarketShareSeryTapeItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListVaultMarketShareSeryTapeResponse) SetData(v []ListVaultMarketShareSeryTapeItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListVaultMarketShareSeryTapeResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryTapeResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeryTapeResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListVaultMarketShareSeryTapeResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListVaultMarketShareSeryTapeResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryTapeResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeryTapeResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListVaultMarketShareSeryTapeResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListVaultMarketShareSeryTapeResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketShareSeryTapeResponse struct {
-	value *ListVaultMarketShareSeryTapeResponse
-	isSet bool
-}
-
-func (v NullableListVaultMarketShareSeryTapeResponse) Get() *ListVaultMarketShareSeryTapeResponse {
-	return v.value
-}
-
-func (v *NullableListVaultMarketShareSeryTapeResponse) Set(val *ListVaultMarketShareSeryTapeResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketShareSeryTapeResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketShareSeryTapeResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketShareSeryTapeResponse(val *ListVaultMarketShareSeryTapeResponse) *NullableListVaultMarketShareSeryTapeResponse {
-	return &NullableListVaultMarketShareSeryTapeResponse{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketShareSeryTapeResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketShareSeryTapeResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketShareSeryUpdatesItem struct for ListVaultMarketShareSeryUpdatesItem
-type ListVaultMarketShareSeryUpdatesItem struct {
-	Id string `json:"id"`
-	Kind string `json:"kind"`
-	KindText string `json:"kindText"`
-	Title string `json:"title"`
-	Body string `json:"body"`
-	MediaUrl NullableString `json:"mediaUrl,omitempty"`
-	HoldersOnly bool `json:"holdersOnly"`
-	PublishedAt string `json:"publishedAt"`
-}
-
-// NewListVaultMarketShareSeryUpdatesItem instantiates a new ListVaultMarketShareSeryUpdatesItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketShareSeryUpdatesItem(id string, kind string, kindText string, title string, body string, holdersOnly bool, publishedAt string) *ListVaultMarketShareSeryUpdatesItem {
-	this := ListVaultMarketShareSeryUpdatesItem{}
-	this.Id = id
-	this.Kind = kind
-	this.KindText = kindText
-	this.Title = title
-	this.Body = body
-	this.HoldersOnly = holdersOnly
-	this.PublishedAt = publishedAt
-	return &this
-}
-
-// NewListVaultMarketShareSeryUpdatesItemWithDefaults instantiates a new ListVaultMarketShareSeryUpdatesItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareSeryUpdatesItemWithDefaults() *ListVaultMarketShareSeryUpdatesItem {
-	this := ListVaultMarketShareSeryUpdatesItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListVaultMarketShareSeryUpdatesItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryUpdatesItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListVaultMarketShareSeryUpdatesItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetKind returns the Kind field value
-func (o *ListVaultMarketShareSeryUpdatesItem) GetKind() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Kind
-}
-
-// GetKindOk returns a tuple with the Kind field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryUpdatesItem) GetKindOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Kind, true
-}
-
-// SetKind sets field value
-func (o *ListVaultMarketShareSeryUpdatesItem) SetKind(v string) {
-	o.Kind = v
-}
-
-// GetKindText returns the KindText field value
-func (o *ListVaultMarketShareSeryUpdatesItem) GetKindText() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.KindText
-}
-
-// GetKindTextOk returns a tuple with the KindText field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryUpdatesItem) GetKindTextOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.KindText, true
-}
-
-// SetKindText sets field value
-func (o *ListVaultMarketShareSeryUpdatesItem) SetKindText(v string) {
-	o.KindText = v
-}
-
-// GetTitle returns the Title field value
-func (o *ListVaultMarketShareSeryUpdatesItem) GetTitle() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Title
-}
-
-// GetTitleOk returns a tuple with the Title field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryUpdatesItem) GetTitleOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Title, true
-}
-
-// SetTitle sets field value
-func (o *ListVaultMarketShareSeryUpdatesItem) SetTitle(v string) {
-	o.Title = v
-}
-
-// GetBody returns the Body field value
-func (o *ListVaultMarketShareSeryUpdatesItem) GetBody() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Body
-}
-
-// GetBodyOk returns a tuple with the Body field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryUpdatesItem) GetBodyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Body, true
-}
-
-// SetBody sets field value
-func (o *ListVaultMarketShareSeryUpdatesItem) SetBody(v string) {
-	o.Body = v
-}
-
-// GetMediaUrl returns the MediaUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSeryUpdatesItem) GetMediaUrl() string {
-	if o == nil || o.MediaUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.MediaUrl.Get()
-}
-
-// GetMediaUrlOk returns a tuple with the MediaUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSeryUpdatesItem) GetMediaUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.MediaUrl.Get(), o.MediaUrl.IsSet()
-}
-
-// HasMediaUrl returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeryUpdatesItem) HasMediaUrl() bool {
-	if o != nil && o.MediaUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMediaUrl gets a reference to the given NullableString and assigns it to the MediaUrl field.
-func (o *ListVaultMarketShareSeryUpdatesItem) SetMediaUrl(v string) {
-	o.MediaUrl.Set(&v)
-}
-// SetMediaUrlNil sets the value for MediaUrl to be an explicit nil
-func (o *ListVaultMarketShareSeryUpdatesItem) SetMediaUrlNil() {
-	o.MediaUrl.Set(nil)
-}
-
-// UnsetMediaUrl ensures that no value is present for MediaUrl, not even an explicit nil
-func (o *ListVaultMarketShareSeryUpdatesItem) UnsetMediaUrl() {
-	o.MediaUrl.Unset()
-}
-
-// GetHoldersOnly returns the HoldersOnly field value
-func (o *ListVaultMarketShareSeryUpdatesItem) GetHoldersOnly() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.HoldersOnly
-}
-
-// GetHoldersOnlyOk returns a tuple with the HoldersOnly field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryUpdatesItem) GetHoldersOnlyOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.HoldersOnly, true
-}
-
-// SetHoldersOnly sets field value
-func (o *ListVaultMarketShareSeryUpdatesItem) SetHoldersOnly(v bool) {
-	o.HoldersOnly = v
-}
-
-// GetPublishedAt returns the PublishedAt field value
-func (o *ListVaultMarketShareSeryUpdatesItem) GetPublishedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.PublishedAt
-}
-
-// GetPublishedAtOk returns a tuple with the PublishedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryUpdatesItem) GetPublishedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PublishedAt, true
-}
-
-// SetPublishedAt sets field value
-func (o *ListVaultMarketShareSeryUpdatesItem) SetPublishedAt(v string) {
-	o.PublishedAt = v
-}
-
-func (o ListVaultMarketShareSeryUpdatesItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["kind"] = o.Kind
-	}
-	if true {
-		toSerialize["kindText"] = o.KindText
-	}
-	if true {
-		toSerialize["title"] = o.Title
-	}
-	if true {
-		toSerialize["body"] = o.Body
-	}
-	if o.MediaUrl.IsSet() {
-		toSerialize["mediaUrl"] = o.MediaUrl.Get()
-	}
-	if true {
-		toSerialize["holdersOnly"] = o.HoldersOnly
-	}
-	if true {
-		toSerialize["publishedAt"] = o.PublishedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketShareSeryUpdatesItem struct {
-	value *ListVaultMarketShareSeryUpdatesItem
-	isSet bool
-}
-
-func (v NullableListVaultMarketShareSeryUpdatesItem) Get() *ListVaultMarketShareSeryUpdatesItem {
-	return v.value
-}
-
-func (v *NullableListVaultMarketShareSeryUpdatesItem) Set(val *ListVaultMarketShareSeryUpdatesItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketShareSeryUpdatesItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketShareSeryUpdatesItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketShareSeryUpdatesItem(val *ListVaultMarketShareSeryUpdatesItem) *NullableListVaultMarketShareSeryUpdatesItem {
-	return &NullableListVaultMarketShareSeryUpdatesItem{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketShareSeryUpdatesItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketShareSeryUpdatesItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketShareSeryUpdatesResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListVaultMarketShareSeryUpdatesResponse struct {
-	// The rows.
-	Data []ListVaultMarketShareSeryUpdatesItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListVaultMarketShareSeryUpdatesResponse instantiates a new ListVaultMarketShareSeryUpdatesResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketShareSeryUpdatesResponse(data []ListVaultMarketShareSeryUpdatesItem) *ListVaultMarketShareSeryUpdatesResponse {
-	this := ListVaultMarketShareSeryUpdatesResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListVaultMarketShareSeryUpdatesResponseWithDefaults instantiates a new ListVaultMarketShareSeryUpdatesResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareSeryUpdatesResponseWithDefaults() *ListVaultMarketShareSeryUpdatesResponse {
-	this := ListVaultMarketShareSeryUpdatesResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListVaultMarketShareSeryUpdatesResponse) GetData() []ListVaultMarketShareSeryUpdatesItem {
-	if o == nil {
-		var ret []ListVaultMarketShareSeryUpdatesItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryUpdatesResponse) GetDataOk() ([]ListVaultMarketShareSeryUpdatesItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListVaultMarketShareSeryUpdatesResponse) SetData(v []ListVaultMarketShareSeryUpdatesItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListVaultMarketShareSeryUpdatesResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryUpdatesResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeryUpdatesResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListVaultMarketShareSeryUpdatesResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListVaultMarketShareSeryUpdatesResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSeryUpdatesResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSeryUpdatesResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListVaultMarketShareSeryUpdatesResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListVaultMarketShareSeryUpdatesResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketShareSeryUpdatesResponse struct {
-	value *ListVaultMarketShareSeryUpdatesResponse
-	isSet bool
-}
-
-func (v NullableListVaultMarketShareSeryUpdatesResponse) Get() *ListVaultMarketShareSeryUpdatesResponse {
-	return v.value
-}
-
-func (v *NullableListVaultMarketShareSeryUpdatesResponse) Set(val *ListVaultMarketShareSeryUpdatesResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketShareSeryUpdatesResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketShareSeryUpdatesResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketShareSeryUpdatesResponse(val *ListVaultMarketShareSeryUpdatesResponse) *NullableListVaultMarketShareSeryUpdatesResponse {
-	return &NullableListVaultMarketShareSeryUpdatesResponse{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketShareSeryUpdatesResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketShareSeryUpdatesResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketShareSubscriptionsItem struct for ListVaultMarketShareSubscriptionsItem
-type ListVaultMarketShareSubscriptionsItem struct {
-	Id string `json:"id"`
-	SeriesId string `json:"seriesId"`
-	Shares float32 `json:"shares"`
-	PriceCents float32 `json:"priceCents"`
-	AmountCents float32 `json:"amountCents"`
-	Status string `json:"status"`
-	Venue string `json:"venue"`
-	AllocatedShares NullableFloat32 `json:"allocatedShares,omitempty"`
-	EarlyAccess bool `json:"earlyAccess"`
-	DrawRank NullableFloat32 `json:"drawRank,omitempty"`
-	JointVaultId NullableString `json:"jointVaultId,omitempty"`
-	Note NullableString `json:"note,omitempty"`
-	CreatedAt string `json:"createdAt"`
-	AllocatedAt NullableString `json:"allocatedAt,omitempty"`
-	RefundedAt NullableString `json:"refundedAt,omitempty"`
-}
-
-// NewListVaultMarketShareSubscriptionsItem instantiates a new ListVaultMarketShareSubscriptionsItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketShareSubscriptionsItem(id string, seriesId string, shares float32, priceCents float32, amountCents float32, status string, venue string, earlyAccess bool, createdAt string) *ListVaultMarketShareSubscriptionsItem {
-	this := ListVaultMarketShareSubscriptionsItem{}
-	this.Id = id
-	this.SeriesId = seriesId
-	this.Shares = shares
-	this.PriceCents = priceCents
-	this.AmountCents = amountCents
-	this.Status = status
-	this.Venue = venue
-	this.EarlyAccess = earlyAccess
-	this.CreatedAt = createdAt
-	return &this
-}
-
-// NewListVaultMarketShareSubscriptionsItemWithDefaults instantiates a new ListVaultMarketShareSubscriptionsItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareSubscriptionsItemWithDefaults() *ListVaultMarketShareSubscriptionsItem {
-	this := ListVaultMarketShareSubscriptionsItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListVaultMarketShareSubscriptionsItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSubscriptionsItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListVaultMarketShareSubscriptionsItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetSeriesId returns the SeriesId field value
-func (o *ListVaultMarketShareSubscriptionsItem) GetSeriesId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.SeriesId
-}
-
-// GetSeriesIdOk returns a tuple with the SeriesId field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSubscriptionsItem) GetSeriesIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SeriesId, true
-}
-
-// SetSeriesId sets field value
-func (o *ListVaultMarketShareSubscriptionsItem) SetSeriesId(v string) {
-	o.SeriesId = v
-}
-
-// GetShares returns the Shares field value
-func (o *ListVaultMarketShareSubscriptionsItem) GetShares() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Shares
-}
-
-// GetSharesOk returns a tuple with the Shares field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSubscriptionsItem) GetSharesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Shares, true
-}
-
-// SetShares sets field value
-func (o *ListVaultMarketShareSubscriptionsItem) SetShares(v float32) {
-	o.Shares = v
-}
-
-// GetPriceCents returns the PriceCents field value
-func (o *ListVaultMarketShareSubscriptionsItem) GetPriceCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.PriceCents
-}
-
-// GetPriceCentsOk returns a tuple with the PriceCents field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSubscriptionsItem) GetPriceCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PriceCents, true
-}
-
-// SetPriceCents sets field value
-func (o *ListVaultMarketShareSubscriptionsItem) SetPriceCents(v float32) {
-	o.PriceCents = v
-}
-
-// GetAmountCents returns the AmountCents field value
-func (o *ListVaultMarketShareSubscriptionsItem) GetAmountCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.AmountCents
-}
-
-// GetAmountCentsOk returns a tuple with the AmountCents field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSubscriptionsItem) GetAmountCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.AmountCents, true
-}
-
-// SetAmountCents sets field value
-func (o *ListVaultMarketShareSubscriptionsItem) SetAmountCents(v float32) {
-	o.AmountCents = v
-}
-
-// GetStatus returns the Status field value
-func (o *ListVaultMarketShareSubscriptionsItem) GetStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Status
-}
-
-// GetStatusOk returns a tuple with the Status field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSubscriptionsItem) GetStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Status, true
-}
-
-// SetStatus sets field value
-func (o *ListVaultMarketShareSubscriptionsItem) SetStatus(v string) {
-	o.Status = v
-}
-
-// GetVenue returns the Venue field value
-func (o *ListVaultMarketShareSubscriptionsItem) GetVenue() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Venue
-}
-
-// GetVenueOk returns a tuple with the Venue field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSubscriptionsItem) GetVenueOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Venue, true
-}
-
-// SetVenue sets field value
-func (o *ListVaultMarketShareSubscriptionsItem) SetVenue(v string) {
-	o.Venue = v
-}
-
-// GetAllocatedShares returns the AllocatedShares field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSubscriptionsItem) GetAllocatedShares() float32 {
-	if o == nil || o.AllocatedShares.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.AllocatedShares.Get()
-}
-
-// GetAllocatedSharesOk returns a tuple with the AllocatedShares field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSubscriptionsItem) GetAllocatedSharesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AllocatedShares.Get(), o.AllocatedShares.IsSet()
-}
-
-// HasAllocatedShares returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSubscriptionsItem) HasAllocatedShares() bool {
-	if o != nil && o.AllocatedShares.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAllocatedShares gets a reference to the given NullableFloat32 and assigns it to the AllocatedShares field.
-func (o *ListVaultMarketShareSubscriptionsItem) SetAllocatedShares(v float32) {
-	o.AllocatedShares.Set(&v)
-}
-// SetAllocatedSharesNil sets the value for AllocatedShares to be an explicit nil
-func (o *ListVaultMarketShareSubscriptionsItem) SetAllocatedSharesNil() {
-	o.AllocatedShares.Set(nil)
-}
-
-// UnsetAllocatedShares ensures that no value is present for AllocatedShares, not even an explicit nil
-func (o *ListVaultMarketShareSubscriptionsItem) UnsetAllocatedShares() {
-	o.AllocatedShares.Unset()
-}
-
-// GetEarlyAccess returns the EarlyAccess field value
-func (o *ListVaultMarketShareSubscriptionsItem) GetEarlyAccess() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.EarlyAccess
-}
-
-// GetEarlyAccessOk returns a tuple with the EarlyAccess field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSubscriptionsItem) GetEarlyAccessOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.EarlyAccess, true
-}
-
-// SetEarlyAccess sets field value
-func (o *ListVaultMarketShareSubscriptionsItem) SetEarlyAccess(v bool) {
-	o.EarlyAccess = v
-}
-
-// GetDrawRank returns the DrawRank field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSubscriptionsItem) GetDrawRank() float32 {
-	if o == nil || o.DrawRank.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.DrawRank.Get()
-}
-
-// GetDrawRankOk returns a tuple with the DrawRank field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSubscriptionsItem) GetDrawRankOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DrawRank.Get(), o.DrawRank.IsSet()
-}
-
-// HasDrawRank returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSubscriptionsItem) HasDrawRank() bool {
-	if o != nil && o.DrawRank.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDrawRank gets a reference to the given NullableFloat32 and assigns it to the DrawRank field.
-func (o *ListVaultMarketShareSubscriptionsItem) SetDrawRank(v float32) {
-	o.DrawRank.Set(&v)
-}
-// SetDrawRankNil sets the value for DrawRank to be an explicit nil
-func (o *ListVaultMarketShareSubscriptionsItem) SetDrawRankNil() {
-	o.DrawRank.Set(nil)
-}
-
-// UnsetDrawRank ensures that no value is present for DrawRank, not even an explicit nil
-func (o *ListVaultMarketShareSubscriptionsItem) UnsetDrawRank() {
-	o.DrawRank.Unset()
-}
-
-// GetJointVaultId returns the JointVaultId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSubscriptionsItem) GetJointVaultId() string {
-	if o == nil || o.JointVaultId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.JointVaultId.Get()
-}
-
-// GetJointVaultIdOk returns a tuple with the JointVaultId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSubscriptionsItem) GetJointVaultIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.JointVaultId.Get(), o.JointVaultId.IsSet()
-}
-
-// HasJointVaultId returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSubscriptionsItem) HasJointVaultId() bool {
-	if o != nil && o.JointVaultId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetJointVaultId gets a reference to the given NullableString and assigns it to the JointVaultId field.
-func (o *ListVaultMarketShareSubscriptionsItem) SetJointVaultId(v string) {
-	o.JointVaultId.Set(&v)
-}
-// SetJointVaultIdNil sets the value for JointVaultId to be an explicit nil
-func (o *ListVaultMarketShareSubscriptionsItem) SetJointVaultIdNil() {
-	o.JointVaultId.Set(nil)
-}
-
-// UnsetJointVaultId ensures that no value is present for JointVaultId, not even an explicit nil
-func (o *ListVaultMarketShareSubscriptionsItem) UnsetJointVaultId() {
-	o.JointVaultId.Unset()
-}
-
-// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSubscriptionsItem) GetNote() string {
-	if o == nil || o.Note.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Note.Get()
-}
-
-// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSubscriptionsItem) GetNoteOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Note.Get(), o.Note.IsSet()
-}
-
-// HasNote returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSubscriptionsItem) HasNote() bool {
-	if o != nil && o.Note.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetNote gets a reference to the given NullableString and assigns it to the Note field.
-func (o *ListVaultMarketShareSubscriptionsItem) SetNote(v string) {
-	o.Note.Set(&v)
-}
-// SetNoteNil sets the value for Note to be an explicit nil
-func (o *ListVaultMarketShareSubscriptionsItem) SetNoteNil() {
-	o.Note.Set(nil)
-}
-
-// UnsetNote ensures that no value is present for Note, not even an explicit nil
-func (o *ListVaultMarketShareSubscriptionsItem) UnsetNote() {
-	o.Note.Unset()
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *ListVaultMarketShareSubscriptionsItem) GetCreatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSubscriptionsItem) GetCreatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *ListVaultMarketShareSubscriptionsItem) SetCreatedAt(v string) {
-	o.CreatedAt = v
-}
-
-// GetAllocatedAt returns the AllocatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSubscriptionsItem) GetAllocatedAt() string {
-	if o == nil || o.AllocatedAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.AllocatedAt.Get()
-}
-
-// GetAllocatedAtOk returns a tuple with the AllocatedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSubscriptionsItem) GetAllocatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AllocatedAt.Get(), o.AllocatedAt.IsSet()
-}
-
-// HasAllocatedAt returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSubscriptionsItem) HasAllocatedAt() bool {
-	if o != nil && o.AllocatedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAllocatedAt gets a reference to the given NullableString and assigns it to the AllocatedAt field.
-func (o *ListVaultMarketShareSubscriptionsItem) SetAllocatedAt(v string) {
-	o.AllocatedAt.Set(&v)
-}
-// SetAllocatedAtNil sets the value for AllocatedAt to be an explicit nil
-func (o *ListVaultMarketShareSubscriptionsItem) SetAllocatedAtNil() {
-	o.AllocatedAt.Set(nil)
-}
-
-// UnsetAllocatedAt ensures that no value is present for AllocatedAt, not even an explicit nil
-func (o *ListVaultMarketShareSubscriptionsItem) UnsetAllocatedAt() {
-	o.AllocatedAt.Unset()
-}
-
-// GetRefundedAt returns the RefundedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareSubscriptionsItem) GetRefundedAt() string {
-	if o == nil || o.RefundedAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.RefundedAt.Get()
-}
-
-// GetRefundedAtOk returns a tuple with the RefundedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareSubscriptionsItem) GetRefundedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RefundedAt.Get(), o.RefundedAt.IsSet()
-}
-
-// HasRefundedAt returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSubscriptionsItem) HasRefundedAt() bool {
-	if o != nil && o.RefundedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRefundedAt gets a reference to the given NullableString and assigns it to the RefundedAt field.
-func (o *ListVaultMarketShareSubscriptionsItem) SetRefundedAt(v string) {
-	o.RefundedAt.Set(&v)
-}
-// SetRefundedAtNil sets the value for RefundedAt to be an explicit nil
-func (o *ListVaultMarketShareSubscriptionsItem) SetRefundedAtNil() {
-	o.RefundedAt.Set(nil)
-}
-
-// UnsetRefundedAt ensures that no value is present for RefundedAt, not even an explicit nil
-func (o *ListVaultMarketShareSubscriptionsItem) UnsetRefundedAt() {
-	o.RefundedAt.Unset()
-}
-
-func (o ListVaultMarketShareSubscriptionsItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["seriesId"] = o.SeriesId
-	}
-	if true {
-		toSerialize["shares"] = o.Shares
-	}
-	if true {
-		toSerialize["priceCents"] = o.PriceCents
-	}
-	if true {
-		toSerialize["amountCents"] = o.AmountCents
-	}
-	if true {
-		toSerialize["status"] = o.Status
-	}
-	if true {
-		toSerialize["venue"] = o.Venue
-	}
-	if o.AllocatedShares.IsSet() {
-		toSerialize["allocatedShares"] = o.AllocatedShares.Get()
-	}
-	if true {
-		toSerialize["earlyAccess"] = o.EarlyAccess
-	}
-	if o.DrawRank.IsSet() {
-		toSerialize["drawRank"] = o.DrawRank.Get()
-	}
-	if o.JointVaultId.IsSet() {
-		toSerialize["jointVaultId"] = o.JointVaultId.Get()
-	}
-	if o.Note.IsSet() {
-		toSerialize["note"] = o.Note.Get()
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	if o.AllocatedAt.IsSet() {
-		toSerialize["allocatedAt"] = o.AllocatedAt.Get()
-	}
-	if o.RefundedAt.IsSet() {
-		toSerialize["refundedAt"] = o.RefundedAt.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketShareSubscriptionsItem struct {
-	value *ListVaultMarketShareSubscriptionsItem
-	isSet bool
-}
-
-func (v NullableListVaultMarketShareSubscriptionsItem) Get() *ListVaultMarketShareSubscriptionsItem {
-	return v.value
-}
-
-func (v *NullableListVaultMarketShareSubscriptionsItem) Set(val *ListVaultMarketShareSubscriptionsItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketShareSubscriptionsItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketShareSubscriptionsItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketShareSubscriptionsItem(val *ListVaultMarketShareSubscriptionsItem) *NullableListVaultMarketShareSubscriptionsItem {
-	return &NullableListVaultMarketShareSubscriptionsItem{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketShareSubscriptionsItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketShareSubscriptionsItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketShareSubscriptionsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListVaultMarketShareSubscriptionsResponse struct {
-	// The rows.
-	Data []ListVaultMarketShareSubscriptionsItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListVaultMarketShareSubscriptionsResponse instantiates a new ListVaultMarketShareSubscriptionsResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketShareSubscriptionsResponse(data []ListVaultMarketShareSubscriptionsItem) *ListVaultMarketShareSubscriptionsResponse {
-	this := ListVaultMarketShareSubscriptionsResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListVaultMarketShareSubscriptionsResponseWithDefaults instantiates a new ListVaultMarketShareSubscriptionsResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareSubscriptionsResponseWithDefaults() *ListVaultMarketShareSubscriptionsResponse {
-	this := ListVaultMarketShareSubscriptionsResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListVaultMarketShareSubscriptionsResponse) GetData() []ListVaultMarketShareSubscriptionsItem {
-	if o == nil {
-		var ret []ListVaultMarketShareSubscriptionsItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSubscriptionsResponse) GetDataOk() ([]ListVaultMarketShareSubscriptionsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListVaultMarketShareSubscriptionsResponse) SetData(v []ListVaultMarketShareSubscriptionsItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListVaultMarketShareSubscriptionsResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSubscriptionsResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSubscriptionsResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListVaultMarketShareSubscriptionsResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListVaultMarketShareSubscriptionsResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareSubscriptionsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListVaultMarketShareSubscriptionsResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListVaultMarketShareSubscriptionsResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListVaultMarketShareSubscriptionsResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketShareSubscriptionsResponse struct {
-	value *ListVaultMarketShareSubscriptionsResponse
-	isSet bool
-}
-
-func (v NullableListVaultMarketShareSubscriptionsResponse) Get() *ListVaultMarketShareSubscriptionsResponse {
-	return v.value
-}
-
-func (v *NullableListVaultMarketShareSubscriptionsResponse) Set(val *ListVaultMarketShareSubscriptionsResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketShareSubscriptionsResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketShareSubscriptionsResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketShareSubscriptionsResponse(val *ListVaultMarketShareSubscriptionsResponse) *NullableListVaultMarketShareSubscriptionsResponse {
-	return &NullableListVaultMarketShareSubscriptionsResponse{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketShareSubscriptionsResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketShareSubscriptionsResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketShareWorldItem struct for ListVaultMarketShareWorldItem
-type ListVaultMarketShareWorldItem struct {
-	SeriesId string `json:"seriesId"`
-	Code string `json:"code"`
-	Title NullableString `json:"title,omitempty"`
-	ImageUrl NullableString `json:"imageUrl,omitempty"`
-	Shares float32 `json:"shares"`
-	TotalShares float32 `json:"totalShares"`
-	Bps float32 `json:"bps"`
-	Caption string `json:"caption"`
-	Href string `json:"href"`
-	ArPath NullableString `json:"arPath,omitempty"`
-}
-
-// NewListVaultMarketShareWorldItem instantiates a new ListVaultMarketShareWorldItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketShareWorldItem(seriesId string, code string, shares float32, totalShares float32, bps float32, caption string, href string) *ListVaultMarketShareWorldItem {
-	this := ListVaultMarketShareWorldItem{}
-	this.SeriesId = seriesId
-	this.Code = code
-	this.Shares = shares
-	this.TotalShares = totalShares
-	this.Bps = bps
-	this.Caption = caption
-	this.Href = href
-	return &this
-}
-
-// NewListVaultMarketShareWorldItemWithDefaults instantiates a new ListVaultMarketShareWorldItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareWorldItemWithDefaults() *ListVaultMarketShareWorldItem {
-	this := ListVaultMarketShareWorldItem{}
-	return &this
-}
-
-// GetSeriesId returns the SeriesId field value
-func (o *ListVaultMarketShareWorldItem) GetSeriesId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.SeriesId
-}
-
-// GetSeriesIdOk returns a tuple with the SeriesId field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareWorldItem) GetSeriesIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.SeriesId, true
-}
-
-// SetSeriesId sets field value
-func (o *ListVaultMarketShareWorldItem) SetSeriesId(v string) {
-	o.SeriesId = v
-}
-
-// GetCode returns the Code field value
-func (o *ListVaultMarketShareWorldItem) GetCode() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Code
-}
-
-// GetCodeOk returns a tuple with the Code field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareWorldItem) GetCodeOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Code, true
-}
-
-// SetCode sets field value
-func (o *ListVaultMarketShareWorldItem) SetCode(v string) {
-	o.Code = v
-}
-
-// GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareWorldItem) GetTitle() string {
-	if o == nil || o.Title.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Title.Get()
-}
-
-// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareWorldItem) GetTitleOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Title.Get(), o.Title.IsSet()
-}
-
-// HasTitle returns a boolean if a field has been set.
-func (o *ListVaultMarketShareWorldItem) HasTitle() bool {
-	if o != nil && o.Title.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTitle gets a reference to the given NullableString and assigns it to the Title field.
-func (o *ListVaultMarketShareWorldItem) SetTitle(v string) {
-	o.Title.Set(&v)
-}
-// SetTitleNil sets the value for Title to be an explicit nil
-func (o *ListVaultMarketShareWorldItem) SetTitleNil() {
-	o.Title.Set(nil)
-}
-
-// UnsetTitle ensures that no value is present for Title, not even an explicit nil
-func (o *ListVaultMarketShareWorldItem) UnsetTitle() {
-	o.Title.Unset()
-}
-
-// GetImageUrl returns the ImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareWorldItem) GetImageUrl() string {
-	if o == nil || o.ImageUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ImageUrl.Get()
-}
-
-// GetImageUrlOk returns a tuple with the ImageUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareWorldItem) GetImageUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ImageUrl.Get(), o.ImageUrl.IsSet()
-}
-
-// HasImageUrl returns a boolean if a field has been set.
-func (o *ListVaultMarketShareWorldItem) HasImageUrl() bool {
-	if o != nil && o.ImageUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetImageUrl gets a reference to the given NullableString and assigns it to the ImageUrl field.
-func (o *ListVaultMarketShareWorldItem) SetImageUrl(v string) {
-	o.ImageUrl.Set(&v)
-}
-// SetImageUrlNil sets the value for ImageUrl to be an explicit nil
-func (o *ListVaultMarketShareWorldItem) SetImageUrlNil() {
-	o.ImageUrl.Set(nil)
-}
-
-// UnsetImageUrl ensures that no value is present for ImageUrl, not even an explicit nil
-func (o *ListVaultMarketShareWorldItem) UnsetImageUrl() {
-	o.ImageUrl.Unset()
-}
-
-// GetShares returns the Shares field value
-func (o *ListVaultMarketShareWorldItem) GetShares() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Shares
-}
-
-// GetSharesOk returns a tuple with the Shares field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareWorldItem) GetSharesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Shares, true
-}
-
-// SetShares sets field value
-func (o *ListVaultMarketShareWorldItem) SetShares(v float32) {
-	o.Shares = v
-}
-
-// GetTotalShares returns the TotalShares field value
-func (o *ListVaultMarketShareWorldItem) GetTotalShares() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.TotalShares
-}
-
-// GetTotalSharesOk returns a tuple with the TotalShares field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareWorldItem) GetTotalSharesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.TotalShares, true
-}
-
-// SetTotalShares sets field value
-func (o *ListVaultMarketShareWorldItem) SetTotalShares(v float32) {
-	o.TotalShares = v
-}
-
-// GetBps returns the Bps field value
-func (o *ListVaultMarketShareWorldItem) GetBps() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Bps
-}
-
-// GetBpsOk returns a tuple with the Bps field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareWorldItem) GetBpsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Bps, true
-}
-
-// SetBps sets field value
-func (o *ListVaultMarketShareWorldItem) SetBps(v float32) {
-	o.Bps = v
-}
-
-// GetCaption returns the Caption field value
-func (o *ListVaultMarketShareWorldItem) GetCaption() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Caption
-}
-
-// GetCaptionOk returns a tuple with the Caption field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareWorldItem) GetCaptionOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Caption, true
-}
-
-// SetCaption sets field value
-func (o *ListVaultMarketShareWorldItem) SetCaption(v string) {
-	o.Caption = v
-}
-
-// GetHref returns the Href field value
-func (o *ListVaultMarketShareWorldItem) GetHref() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Href
-}
-
-// GetHrefOk returns a tuple with the Href field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareWorldItem) GetHrefOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Href, true
-}
-
-// SetHref sets field value
-func (o *ListVaultMarketShareWorldItem) SetHref(v string) {
-	o.Href = v
-}
-
-// GetArPath returns the ArPath field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketShareWorldItem) GetArPath() string {
-	if o == nil || o.ArPath.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ArPath.Get()
-}
-
-// GetArPathOk returns a tuple with the ArPath field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketShareWorldItem) GetArPathOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ArPath.Get(), o.ArPath.IsSet()
-}
-
-// HasArPath returns a boolean if a field has been set.
-func (o *ListVaultMarketShareWorldItem) HasArPath() bool {
-	if o != nil && o.ArPath.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetArPath gets a reference to the given NullableString and assigns it to the ArPath field.
-func (o *ListVaultMarketShareWorldItem) SetArPath(v string) {
-	o.ArPath.Set(&v)
-}
-// SetArPathNil sets the value for ArPath to be an explicit nil
-func (o *ListVaultMarketShareWorldItem) SetArPathNil() {
-	o.ArPath.Set(nil)
-}
-
-// UnsetArPath ensures that no value is present for ArPath, not even an explicit nil
-func (o *ListVaultMarketShareWorldItem) UnsetArPath() {
-	o.ArPath.Unset()
-}
-
-func (o ListVaultMarketShareWorldItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["seriesId"] = o.SeriesId
-	}
-	if true {
-		toSerialize["code"] = o.Code
-	}
-	if o.Title.IsSet() {
-		toSerialize["title"] = o.Title.Get()
-	}
-	if o.ImageUrl.IsSet() {
-		toSerialize["imageUrl"] = o.ImageUrl.Get()
-	}
-	if true {
-		toSerialize["shares"] = o.Shares
-	}
-	if true {
-		toSerialize["totalShares"] = o.TotalShares
-	}
-	if true {
-		toSerialize["bps"] = o.Bps
-	}
-	if true {
-		toSerialize["caption"] = o.Caption
-	}
-	if true {
-		toSerialize["href"] = o.Href
-	}
-	if o.ArPath.IsSet() {
-		toSerialize["arPath"] = o.ArPath.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketShareWorldItem struct {
-	value *ListVaultMarketShareWorldItem
-	isSet bool
-}
-
-func (v NullableListVaultMarketShareWorldItem) Get() *ListVaultMarketShareWorldItem {
-	return v.value
-}
-
-func (v *NullableListVaultMarketShareWorldItem) Set(val *ListVaultMarketShareWorldItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketShareWorldItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketShareWorldItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketShareWorldItem(val *ListVaultMarketShareWorldItem) *NullableListVaultMarketShareWorldItem {
-	return &NullableListVaultMarketShareWorldItem{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketShareWorldItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketShareWorldItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketShareWorldResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListVaultMarketShareWorldResponse struct {
-	// The rows.
-	Data []ListVaultMarketShareWorldItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListVaultMarketShareWorldResponse instantiates a new ListVaultMarketShareWorldResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketShareWorldResponse(data []ListVaultMarketShareWorldItem) *ListVaultMarketShareWorldResponse {
-	this := ListVaultMarketShareWorldResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListVaultMarketShareWorldResponseWithDefaults instantiates a new ListVaultMarketShareWorldResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketShareWorldResponseWithDefaults() *ListVaultMarketShareWorldResponse {
-	this := ListVaultMarketShareWorldResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListVaultMarketShareWorldResponse) GetData() []ListVaultMarketShareWorldItem {
-	if o == nil {
-		var ret []ListVaultMarketShareWorldItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareWorldResponse) GetDataOk() ([]ListVaultMarketShareWorldItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListVaultMarketShareWorldResponse) SetData(v []ListVaultMarketShareWorldItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListVaultMarketShareWorldResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareWorldResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListVaultMarketShareWorldResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListVaultMarketShareWorldResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListVaultMarketShareWorldResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketShareWorldResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListVaultMarketShareWorldResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListVaultMarketShareWorldResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListVaultMarketShareWorldResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketShareWorldResponse struct {
-	value *ListVaultMarketShareWorldResponse
-	isSet bool
-}
-
-func (v NullableListVaultMarketShareWorldResponse) Get() *ListVaultMarketShareWorldResponse {
-	return v.value
-}
-
-func (v *NullableListVaultMarketShareWorldResponse) Set(val *ListVaultMarketShareWorldResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketShareWorldResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketShareWorldResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketShareWorldResponse(val *ListVaultMarketShareWorldResponse) *NullableListVaultMarketShareWorldResponse {
-	return &NullableListVaultMarketShareWorldResponse{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketShareWorldResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketShareWorldResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketSupplyDeclaredValuesItem struct for ListVaultMarketSupplyDeclaredValuesItem
-type ListVaultMarketSupplyDeclaredValuesItem struct {
-	InventoryItemId string `json:"inventoryItemId"`
-}
-
-// NewListVaultMarketSupplyDeclaredValuesItem instantiates a new ListVaultMarketSupplyDeclaredValuesItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketSupplyDeclaredValuesItem(inventoryItemId string) *ListVaultMarketSupplyDeclaredValuesItem {
-	this := ListVaultMarketSupplyDeclaredValuesItem{}
-	this.InventoryItemId = inventoryItemId
-	return &this
-}
-
-// NewListVaultMarketSupplyDeclaredValuesItemWithDefaults instantiates a new ListVaultMarketSupplyDeclaredValuesItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketSupplyDeclaredValuesItemWithDefaults() *ListVaultMarketSupplyDeclaredValuesItem {
-	this := ListVaultMarketSupplyDeclaredValuesItem{}
-	return &this
-}
-
-// GetInventoryItemId returns the InventoryItemId field value
-func (o *ListVaultMarketSupplyDeclaredValuesItem) GetInventoryItemId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.InventoryItemId
-}
-
-// GetInventoryItemIdOk returns a tuple with the InventoryItemId field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDeclaredValuesItem) GetInventoryItemIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.InventoryItemId, true
-}
-
-// SetInventoryItemId sets field value
-func (o *ListVaultMarketSupplyDeclaredValuesItem) SetInventoryItemId(v string) {
-	o.InventoryItemId = v
-}
-
-func (o ListVaultMarketSupplyDeclaredValuesItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["inventoryItemId"] = o.InventoryItemId
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketSupplyDeclaredValuesItem struct {
-	value *ListVaultMarketSupplyDeclaredValuesItem
-	isSet bool
-}
-
-func (v NullableListVaultMarketSupplyDeclaredValuesItem) Get() *ListVaultMarketSupplyDeclaredValuesItem {
-	return v.value
-}
-
-func (v *NullableListVaultMarketSupplyDeclaredValuesItem) Set(val *ListVaultMarketSupplyDeclaredValuesItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketSupplyDeclaredValuesItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketSupplyDeclaredValuesItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketSupplyDeclaredValuesItem(val *ListVaultMarketSupplyDeclaredValuesItem) *NullableListVaultMarketSupplyDeclaredValuesItem {
-	return &NullableListVaultMarketSupplyDeclaredValuesItem{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketSupplyDeclaredValuesItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketSupplyDeclaredValuesItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketSupplyDeclaredValuesResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListVaultMarketSupplyDeclaredValuesResponse struct {
-	// The rows.
-	Data []ListVaultMarketSupplyDeclaredValuesItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListVaultMarketSupplyDeclaredValuesResponse instantiates a new ListVaultMarketSupplyDeclaredValuesResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketSupplyDeclaredValuesResponse(data []ListVaultMarketSupplyDeclaredValuesItem) *ListVaultMarketSupplyDeclaredValuesResponse {
-	this := ListVaultMarketSupplyDeclaredValuesResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListVaultMarketSupplyDeclaredValuesResponseWithDefaults instantiates a new ListVaultMarketSupplyDeclaredValuesResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketSupplyDeclaredValuesResponseWithDefaults() *ListVaultMarketSupplyDeclaredValuesResponse {
-	this := ListVaultMarketSupplyDeclaredValuesResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListVaultMarketSupplyDeclaredValuesResponse) GetData() []ListVaultMarketSupplyDeclaredValuesItem {
-	if o == nil {
-		var ret []ListVaultMarketSupplyDeclaredValuesItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDeclaredValuesResponse) GetDataOk() ([]ListVaultMarketSupplyDeclaredValuesItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListVaultMarketSupplyDeclaredValuesResponse) SetData(v []ListVaultMarketSupplyDeclaredValuesItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListVaultMarketSupplyDeclaredValuesResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDeclaredValuesResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDeclaredValuesResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListVaultMarketSupplyDeclaredValuesResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListVaultMarketSupplyDeclaredValuesResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDeclaredValuesResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDeclaredValuesResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListVaultMarketSupplyDeclaredValuesResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListVaultMarketSupplyDeclaredValuesResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketSupplyDeclaredValuesResponse struct {
-	value *ListVaultMarketSupplyDeclaredValuesResponse
-	isSet bool
-}
-
-func (v NullableListVaultMarketSupplyDeclaredValuesResponse) Get() *ListVaultMarketSupplyDeclaredValuesResponse {
-	return v.value
-}
-
-func (v *NullableListVaultMarketSupplyDeclaredValuesResponse) Set(val *ListVaultMarketSupplyDeclaredValuesResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketSupplyDeclaredValuesResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketSupplyDeclaredValuesResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketSupplyDeclaredValuesResponse(val *ListVaultMarketSupplyDeclaredValuesResponse) *NullableListVaultMarketSupplyDeclaredValuesResponse {
-	return &NullableListVaultMarketSupplyDeclaredValuesResponse{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketSupplyDeclaredValuesResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketSupplyDeclaredValuesResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketSupplyDepositsItem struct for ListVaultMarketSupplyDepositsItem
-type ListVaultMarketSupplyDepositsItem struct {
-	Id string `json:"id"`
-	StorefrontId NullableString `json:"storefrontId,omitempty"`
-	VaultItemId string `json:"vaultItemId"`
-	InventoryItemId NullableString `json:"inventoryItemId,omitempty"`
-	BatchId NullableString `json:"batchId,omitempty"`
-	PartnerId NullableString `json:"partnerId,omitempty"`
-	BookKey string `json:"bookKey"`
-	Status string `json:"status"`
-	UnitStatus string `json:"unitStatus"`
-	LendEnabled bool `json:"lendEnabled"`
-	Name NullableString `json:"name,omitempty"`
-	ImageUrl NullableString `json:"imageUrl,omitempty"`
-	VariantLabel NullableString `json:"variantLabel,omitempty"`
-	AutoListBps NullableFloat32 `json:"autoListBps,omitempty"`
-	LendWhenIdle bool `json:"lendWhenIdle"`
-	SetupNote NullableString `json:"setupNote,omitempty"`
-	SetUpAt NullableString `json:"setUpAt,omitempty"`
-	ChannelPlatform NullableString `json:"channelPlatform,omitempty"`
-	ChannelSoldAt NullableString `json:"channelSoldAt,omitempty"`
-	OutboundTracking NullableString `json:"outboundTracking,omitempty"`
-	Exit NullableListVaultMarketSupplyDepositsItemExit `json:"exit,omitempty"`
-	CreatedAt string `json:"createdAt"`
-}
-
-// NewListVaultMarketSupplyDepositsItem instantiates a new ListVaultMarketSupplyDepositsItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketSupplyDepositsItem(id string, vaultItemId string, bookKey string, status string, unitStatus string, lendEnabled bool, lendWhenIdle bool, createdAt string) *ListVaultMarketSupplyDepositsItem {
-	this := ListVaultMarketSupplyDepositsItem{}
-	this.Id = id
-	this.VaultItemId = vaultItemId
-	this.BookKey = bookKey
-	this.Status = status
-	this.UnitStatus = unitStatus
-	this.LendEnabled = lendEnabled
-	this.LendWhenIdle = lendWhenIdle
-	this.CreatedAt = createdAt
-	return &this
-}
-
-// NewListVaultMarketSupplyDepositsItemWithDefaults instantiates a new ListVaultMarketSupplyDepositsItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketSupplyDepositsItemWithDefaults() *ListVaultMarketSupplyDepositsItem {
-	this := ListVaultMarketSupplyDepositsItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListVaultMarketSupplyDepositsItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDepositsItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListVaultMarketSupplyDepositsItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItem) GetStorefrontId() string {
-	if o == nil || o.StorefrontId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.StorefrontId.Get()
-}
-
-// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItem) GetStorefrontIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
-}
-
-// HasStorefrontId returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItem) HasStorefrontId() bool {
-	if o != nil && o.StorefrontId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
-func (o *ListVaultMarketSupplyDepositsItem) SetStorefrontId(v string) {
-	o.StorefrontId.Set(&v)
-}
-// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) SetStorefrontIdNil() {
-	o.StorefrontId.Set(nil)
-}
-
-// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) UnsetStorefrontId() {
-	o.StorefrontId.Unset()
-}
-
-// GetVaultItemId returns the VaultItemId field value
-func (o *ListVaultMarketSupplyDepositsItem) GetVaultItemId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.VaultItemId
-}
-
-// GetVaultItemIdOk returns a tuple with the VaultItemId field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDepositsItem) GetVaultItemIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.VaultItemId, true
-}
-
-// SetVaultItemId sets field value
-func (o *ListVaultMarketSupplyDepositsItem) SetVaultItemId(v string) {
-	o.VaultItemId = v
-}
-
-// GetInventoryItemId returns the InventoryItemId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItem) GetInventoryItemId() string {
-	if o == nil || o.InventoryItemId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.InventoryItemId.Get()
-}
-
-// GetInventoryItemIdOk returns a tuple with the InventoryItemId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItem) GetInventoryItemIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.InventoryItemId.Get(), o.InventoryItemId.IsSet()
-}
-
-// HasInventoryItemId returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItem) HasInventoryItemId() bool {
-	if o != nil && o.InventoryItemId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetInventoryItemId gets a reference to the given NullableString and assigns it to the InventoryItemId field.
-func (o *ListVaultMarketSupplyDepositsItem) SetInventoryItemId(v string) {
-	o.InventoryItemId.Set(&v)
-}
-// SetInventoryItemIdNil sets the value for InventoryItemId to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) SetInventoryItemIdNil() {
-	o.InventoryItemId.Set(nil)
-}
-
-// UnsetInventoryItemId ensures that no value is present for InventoryItemId, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) UnsetInventoryItemId() {
-	o.InventoryItemId.Unset()
-}
-
-// GetBatchId returns the BatchId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItem) GetBatchId() string {
-	if o == nil || o.BatchId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.BatchId.Get()
-}
-
-// GetBatchIdOk returns a tuple with the BatchId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItem) GetBatchIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.BatchId.Get(), o.BatchId.IsSet()
-}
-
-// HasBatchId returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItem) HasBatchId() bool {
-	if o != nil && o.BatchId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetBatchId gets a reference to the given NullableString and assigns it to the BatchId field.
-func (o *ListVaultMarketSupplyDepositsItem) SetBatchId(v string) {
-	o.BatchId.Set(&v)
-}
-// SetBatchIdNil sets the value for BatchId to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) SetBatchIdNil() {
-	o.BatchId.Set(nil)
-}
-
-// UnsetBatchId ensures that no value is present for BatchId, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) UnsetBatchId() {
-	o.BatchId.Unset()
-}
-
-// GetPartnerId returns the PartnerId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItem) GetPartnerId() string {
-	if o == nil || o.PartnerId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.PartnerId.Get()
-}
-
-// GetPartnerIdOk returns a tuple with the PartnerId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItem) GetPartnerIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PartnerId.Get(), o.PartnerId.IsSet()
-}
-
-// HasPartnerId returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItem) HasPartnerId() bool {
-	if o != nil && o.PartnerId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPartnerId gets a reference to the given NullableString and assigns it to the PartnerId field.
-func (o *ListVaultMarketSupplyDepositsItem) SetPartnerId(v string) {
-	o.PartnerId.Set(&v)
-}
-// SetPartnerIdNil sets the value for PartnerId to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) SetPartnerIdNil() {
-	o.PartnerId.Set(nil)
-}
-
-// UnsetPartnerId ensures that no value is present for PartnerId, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) UnsetPartnerId() {
-	o.PartnerId.Unset()
-}
-
-// GetBookKey returns the BookKey field value
-func (o *ListVaultMarketSupplyDepositsItem) GetBookKey() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.BookKey
-}
-
-// GetBookKeyOk returns a tuple with the BookKey field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDepositsItem) GetBookKeyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.BookKey, true
-}
-
-// SetBookKey sets field value
-func (o *ListVaultMarketSupplyDepositsItem) SetBookKey(v string) {
-	o.BookKey = v
-}
-
-// GetStatus returns the Status field value
-func (o *ListVaultMarketSupplyDepositsItem) GetStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Status
-}
-
-// GetStatusOk returns a tuple with the Status field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDepositsItem) GetStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Status, true
-}
-
-// SetStatus sets field value
-func (o *ListVaultMarketSupplyDepositsItem) SetStatus(v string) {
-	o.Status = v
-}
-
-// GetUnitStatus returns the UnitStatus field value
-func (o *ListVaultMarketSupplyDepositsItem) GetUnitStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.UnitStatus
-}
-
-// GetUnitStatusOk returns a tuple with the UnitStatus field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDepositsItem) GetUnitStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UnitStatus, true
-}
-
-// SetUnitStatus sets field value
-func (o *ListVaultMarketSupplyDepositsItem) SetUnitStatus(v string) {
-	o.UnitStatus = v
-}
-
-// GetLendEnabled returns the LendEnabled field value
-func (o *ListVaultMarketSupplyDepositsItem) GetLendEnabled() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.LendEnabled
-}
-
-// GetLendEnabledOk returns a tuple with the LendEnabled field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDepositsItem) GetLendEnabledOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.LendEnabled, true
-}
-
-// SetLendEnabled sets field value
-func (o *ListVaultMarketSupplyDepositsItem) SetLendEnabled(v bool) {
-	o.LendEnabled = v
-}
-
-// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItem) GetName() string {
-	if o == nil || o.Name.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Name.Get()
-}
-
-// GetNameOk returns a tuple with the Name field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItem) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Name.Get(), o.Name.IsSet()
-}
-
-// HasName returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItem) HasName() bool {
-	if o != nil && o.Name.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetName gets a reference to the given NullableString and assigns it to the Name field.
-func (o *ListVaultMarketSupplyDepositsItem) SetName(v string) {
-	o.Name.Set(&v)
-}
-// SetNameNil sets the value for Name to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) SetNameNil() {
-	o.Name.Set(nil)
-}
-
-// UnsetName ensures that no value is present for Name, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) UnsetName() {
-	o.Name.Unset()
-}
-
-// GetImageUrl returns the ImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItem) GetImageUrl() string {
-	if o == nil || o.ImageUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ImageUrl.Get()
-}
-
-// GetImageUrlOk returns a tuple with the ImageUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItem) GetImageUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ImageUrl.Get(), o.ImageUrl.IsSet()
-}
-
-// HasImageUrl returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItem) HasImageUrl() bool {
-	if o != nil && o.ImageUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetImageUrl gets a reference to the given NullableString and assigns it to the ImageUrl field.
-func (o *ListVaultMarketSupplyDepositsItem) SetImageUrl(v string) {
-	o.ImageUrl.Set(&v)
-}
-// SetImageUrlNil sets the value for ImageUrl to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) SetImageUrlNil() {
-	o.ImageUrl.Set(nil)
-}
-
-// UnsetImageUrl ensures that no value is present for ImageUrl, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) UnsetImageUrl() {
-	o.ImageUrl.Unset()
-}
-
-// GetVariantLabel returns the VariantLabel field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItem) GetVariantLabel() string {
-	if o == nil || o.VariantLabel.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.VariantLabel.Get()
-}
-
-// GetVariantLabelOk returns a tuple with the VariantLabel field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItem) GetVariantLabelOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.VariantLabel.Get(), o.VariantLabel.IsSet()
-}
-
-// HasVariantLabel returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItem) HasVariantLabel() bool {
-	if o != nil && o.VariantLabel.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetVariantLabel gets a reference to the given NullableString and assigns it to the VariantLabel field.
-func (o *ListVaultMarketSupplyDepositsItem) SetVariantLabel(v string) {
-	o.VariantLabel.Set(&v)
-}
-// SetVariantLabelNil sets the value for VariantLabel to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) SetVariantLabelNil() {
-	o.VariantLabel.Set(nil)
-}
-
-// UnsetVariantLabel ensures that no value is present for VariantLabel, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) UnsetVariantLabel() {
-	o.VariantLabel.Unset()
-}
-
-// GetAutoListBps returns the AutoListBps field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItem) GetAutoListBps() float32 {
-	if o == nil || o.AutoListBps.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.AutoListBps.Get()
-}
-
-// GetAutoListBpsOk returns a tuple with the AutoListBps field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItem) GetAutoListBpsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AutoListBps.Get(), o.AutoListBps.IsSet()
-}
-
-// HasAutoListBps returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItem) HasAutoListBps() bool {
-	if o != nil && o.AutoListBps.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAutoListBps gets a reference to the given NullableFloat32 and assigns it to the AutoListBps field.
-func (o *ListVaultMarketSupplyDepositsItem) SetAutoListBps(v float32) {
-	o.AutoListBps.Set(&v)
-}
-// SetAutoListBpsNil sets the value for AutoListBps to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) SetAutoListBpsNil() {
-	o.AutoListBps.Set(nil)
-}
-
-// UnsetAutoListBps ensures that no value is present for AutoListBps, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) UnsetAutoListBps() {
-	o.AutoListBps.Unset()
-}
-
-// GetLendWhenIdle returns the LendWhenIdle field value
-func (o *ListVaultMarketSupplyDepositsItem) GetLendWhenIdle() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.LendWhenIdle
-}
-
-// GetLendWhenIdleOk returns a tuple with the LendWhenIdle field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDepositsItem) GetLendWhenIdleOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.LendWhenIdle, true
-}
-
-// SetLendWhenIdle sets field value
-func (o *ListVaultMarketSupplyDepositsItem) SetLendWhenIdle(v bool) {
-	o.LendWhenIdle = v
-}
-
-// GetSetupNote returns the SetupNote field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItem) GetSetupNote() string {
-	if o == nil || o.SetupNote.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.SetupNote.Get()
-}
-
-// GetSetupNoteOk returns a tuple with the SetupNote field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItem) GetSetupNoteOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SetupNote.Get(), o.SetupNote.IsSet()
-}
-
-// HasSetupNote returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItem) HasSetupNote() bool {
-	if o != nil && o.SetupNote.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSetupNote gets a reference to the given NullableString and assigns it to the SetupNote field.
-func (o *ListVaultMarketSupplyDepositsItem) SetSetupNote(v string) {
-	o.SetupNote.Set(&v)
-}
-// SetSetupNoteNil sets the value for SetupNote to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) SetSetupNoteNil() {
-	o.SetupNote.Set(nil)
-}
-
-// UnsetSetupNote ensures that no value is present for SetupNote, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) UnsetSetupNote() {
-	o.SetupNote.Unset()
-}
-
-// GetSetUpAt returns the SetUpAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItem) GetSetUpAt() string {
-	if o == nil || o.SetUpAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.SetUpAt.Get()
-}
-
-// GetSetUpAtOk returns a tuple with the SetUpAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItem) GetSetUpAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.SetUpAt.Get(), o.SetUpAt.IsSet()
-}
-
-// HasSetUpAt returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItem) HasSetUpAt() bool {
-	if o != nil && o.SetUpAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSetUpAt gets a reference to the given NullableString and assigns it to the SetUpAt field.
-func (o *ListVaultMarketSupplyDepositsItem) SetSetUpAt(v string) {
-	o.SetUpAt.Set(&v)
-}
-// SetSetUpAtNil sets the value for SetUpAt to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) SetSetUpAtNil() {
-	o.SetUpAt.Set(nil)
-}
-
-// UnsetSetUpAt ensures that no value is present for SetUpAt, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) UnsetSetUpAt() {
-	o.SetUpAt.Unset()
-}
-
-// GetChannelPlatform returns the ChannelPlatform field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItem) GetChannelPlatform() string {
-	if o == nil || o.ChannelPlatform.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ChannelPlatform.Get()
-}
-
-// GetChannelPlatformOk returns a tuple with the ChannelPlatform field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItem) GetChannelPlatformOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ChannelPlatform.Get(), o.ChannelPlatform.IsSet()
-}
-
-// HasChannelPlatform returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItem) HasChannelPlatform() bool {
-	if o != nil && o.ChannelPlatform.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetChannelPlatform gets a reference to the given NullableString and assigns it to the ChannelPlatform field.
-func (o *ListVaultMarketSupplyDepositsItem) SetChannelPlatform(v string) {
-	o.ChannelPlatform.Set(&v)
-}
-// SetChannelPlatformNil sets the value for ChannelPlatform to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) SetChannelPlatformNil() {
-	o.ChannelPlatform.Set(nil)
-}
-
-// UnsetChannelPlatform ensures that no value is present for ChannelPlatform, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) UnsetChannelPlatform() {
-	o.ChannelPlatform.Unset()
-}
-
-// GetChannelSoldAt returns the ChannelSoldAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItem) GetChannelSoldAt() string {
-	if o == nil || o.ChannelSoldAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ChannelSoldAt.Get()
-}
-
-// GetChannelSoldAtOk returns a tuple with the ChannelSoldAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItem) GetChannelSoldAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ChannelSoldAt.Get(), o.ChannelSoldAt.IsSet()
-}
-
-// HasChannelSoldAt returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItem) HasChannelSoldAt() bool {
-	if o != nil && o.ChannelSoldAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetChannelSoldAt gets a reference to the given NullableString and assigns it to the ChannelSoldAt field.
-func (o *ListVaultMarketSupplyDepositsItem) SetChannelSoldAt(v string) {
-	o.ChannelSoldAt.Set(&v)
-}
-// SetChannelSoldAtNil sets the value for ChannelSoldAt to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) SetChannelSoldAtNil() {
-	o.ChannelSoldAt.Set(nil)
-}
-
-// UnsetChannelSoldAt ensures that no value is present for ChannelSoldAt, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) UnsetChannelSoldAt() {
-	o.ChannelSoldAt.Unset()
-}
-
-// GetOutboundTracking returns the OutboundTracking field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItem) GetOutboundTracking() string {
-	if o == nil || o.OutboundTracking.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.OutboundTracking.Get()
-}
-
-// GetOutboundTrackingOk returns a tuple with the OutboundTracking field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItem) GetOutboundTrackingOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.OutboundTracking.Get(), o.OutboundTracking.IsSet()
-}
-
-// HasOutboundTracking returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItem) HasOutboundTracking() bool {
-	if o != nil && o.OutboundTracking.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetOutboundTracking gets a reference to the given NullableString and assigns it to the OutboundTracking field.
-func (o *ListVaultMarketSupplyDepositsItem) SetOutboundTracking(v string) {
-	o.OutboundTracking.Set(&v)
-}
-// SetOutboundTrackingNil sets the value for OutboundTracking to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) SetOutboundTrackingNil() {
-	o.OutboundTracking.Set(nil)
-}
-
-// UnsetOutboundTracking ensures that no value is present for OutboundTracking, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) UnsetOutboundTracking() {
-	o.OutboundTracking.Unset()
-}
-
-// GetExit returns the Exit field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItem) GetExit() ListVaultMarketSupplyDepositsItemExit {
-	if o == nil || o.Exit.Get() == nil {
-		var ret ListVaultMarketSupplyDepositsItemExit
-		return ret
-	}
-	return *o.Exit.Get()
-}
-
-// GetExitOk returns a tuple with the Exit field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItem) GetExitOk() (*ListVaultMarketSupplyDepositsItemExit, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Exit.Get(), o.Exit.IsSet()
-}
-
-// HasExit returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItem) HasExit() bool {
-	if o != nil && o.Exit.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetExit gets a reference to the given NullableListVaultMarketSupplyDepositsItemExit and assigns it to the Exit field.
-func (o *ListVaultMarketSupplyDepositsItem) SetExit(v ListVaultMarketSupplyDepositsItemExit) {
-	o.Exit.Set(&v)
-}
-// SetExitNil sets the value for Exit to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) SetExitNil() {
-	o.Exit.Set(nil)
-}
-
-// UnsetExit ensures that no value is present for Exit, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItem) UnsetExit() {
-	o.Exit.Unset()
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *ListVaultMarketSupplyDepositsItem) GetCreatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDepositsItem) GetCreatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *ListVaultMarketSupplyDepositsItem) SetCreatedAt(v string) {
-	o.CreatedAt = v
-}
-
-func (o ListVaultMarketSupplyDepositsItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if o.StorefrontId.IsSet() {
-		toSerialize["storefrontId"] = o.StorefrontId.Get()
-	}
-	if true {
-		toSerialize["vaultItemId"] = o.VaultItemId
-	}
-	if o.InventoryItemId.IsSet() {
-		toSerialize["inventoryItemId"] = o.InventoryItemId.Get()
-	}
-	if o.BatchId.IsSet() {
-		toSerialize["batchId"] = o.BatchId.Get()
-	}
-	if o.PartnerId.IsSet() {
-		toSerialize["partnerId"] = o.PartnerId.Get()
-	}
-	if true {
-		toSerialize["bookKey"] = o.BookKey
-	}
-	if true {
-		toSerialize["status"] = o.Status
-	}
-	if true {
-		toSerialize["unitStatus"] = o.UnitStatus
-	}
-	if true {
-		toSerialize["lendEnabled"] = o.LendEnabled
-	}
-	if o.Name.IsSet() {
-		toSerialize["name"] = o.Name.Get()
-	}
-	if o.ImageUrl.IsSet() {
-		toSerialize["imageUrl"] = o.ImageUrl.Get()
-	}
-	if o.VariantLabel.IsSet() {
-		toSerialize["variantLabel"] = o.VariantLabel.Get()
-	}
-	if o.AutoListBps.IsSet() {
-		toSerialize["autoListBps"] = o.AutoListBps.Get()
-	}
-	if true {
-		toSerialize["lendWhenIdle"] = o.LendWhenIdle
-	}
-	if o.SetupNote.IsSet() {
-		toSerialize["setupNote"] = o.SetupNote.Get()
-	}
-	if o.SetUpAt.IsSet() {
-		toSerialize["setUpAt"] = o.SetUpAt.Get()
-	}
-	if o.ChannelPlatform.IsSet() {
-		toSerialize["channelPlatform"] = o.ChannelPlatform.Get()
-	}
-	if o.ChannelSoldAt.IsSet() {
-		toSerialize["channelSoldAt"] = o.ChannelSoldAt.Get()
-	}
-	if o.OutboundTracking.IsSet() {
-		toSerialize["outboundTracking"] = o.OutboundTracking.Get()
-	}
-	if o.Exit.IsSet() {
-		toSerialize["exit"] = o.Exit.Get()
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketSupplyDepositsItem struct {
-	value *ListVaultMarketSupplyDepositsItem
-	isSet bool
-}
-
-func (v NullableListVaultMarketSupplyDepositsItem) Get() *ListVaultMarketSupplyDepositsItem {
-	return v.value
-}
-
-func (v *NullableListVaultMarketSupplyDepositsItem) Set(val *ListVaultMarketSupplyDepositsItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketSupplyDepositsItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketSupplyDepositsItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketSupplyDepositsItem(val *ListVaultMarketSupplyDepositsItem) *NullableListVaultMarketSupplyDepositsItem {
-	return &NullableListVaultMarketSupplyDepositsItem{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketSupplyDepositsItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketSupplyDepositsItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketSupplyDepositsItemExit struct for ListVaultMarketSupplyDepositsItemExit
-type ListVaultMarketSupplyDepositsItemExit struct {
-	Quality string `json:"quality"`
-	AsOf NullableString `json:"asOf,omitempty"`
-	Line string `json:"line"`
-	MarkCents NullableFloat32 `json:"markCents,omitempty"`
-	BestBidCents NullableFloat32 `json:"bestBidCents,omitempty"`
-	// The best bid as a share of the mark (bps).
-	ShareOfMarkBps NullableFloat32 `json:"shareOfMarkBps,omitempty"`
-	Available bool `json:"available"`
-	Reason NullableString `json:"reason,omitempty"`
-}
-
-// NewListVaultMarketSupplyDepositsItemExit instantiates a new ListVaultMarketSupplyDepositsItemExit object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketSupplyDepositsItemExit(quality string, line string, available bool) *ListVaultMarketSupplyDepositsItemExit {
-	this := ListVaultMarketSupplyDepositsItemExit{}
-	this.Quality = quality
-	this.Line = line
-	this.Available = available
-	return &this
-}
-
-// NewListVaultMarketSupplyDepositsItemExitWithDefaults instantiates a new ListVaultMarketSupplyDepositsItemExit object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketSupplyDepositsItemExitWithDefaults() *ListVaultMarketSupplyDepositsItemExit {
-	this := ListVaultMarketSupplyDepositsItemExit{}
-	return &this
-}
-
-// GetQuality returns the Quality field value
-func (o *ListVaultMarketSupplyDepositsItemExit) GetQuality() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Quality
-}
-
-// GetQualityOk returns a tuple with the Quality field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDepositsItemExit) GetQualityOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Quality, true
-}
-
-// SetQuality sets field value
-func (o *ListVaultMarketSupplyDepositsItemExit) SetQuality(v string) {
-	o.Quality = v
-}
-
-// GetAsOf returns the AsOf field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItemExit) GetAsOf() string {
-	if o == nil || o.AsOf.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.AsOf.Get()
-}
-
-// GetAsOfOk returns a tuple with the AsOf field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItemExit) GetAsOfOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AsOf.Get(), o.AsOf.IsSet()
-}
-
-// HasAsOf returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItemExit) HasAsOf() bool {
-	if o != nil && o.AsOf.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAsOf gets a reference to the given NullableString and assigns it to the AsOf field.
-func (o *ListVaultMarketSupplyDepositsItemExit) SetAsOf(v string) {
-	o.AsOf.Set(&v)
-}
-// SetAsOfNil sets the value for AsOf to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItemExit) SetAsOfNil() {
-	o.AsOf.Set(nil)
-}
-
-// UnsetAsOf ensures that no value is present for AsOf, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItemExit) UnsetAsOf() {
-	o.AsOf.Unset()
-}
-
-// GetLine returns the Line field value
-func (o *ListVaultMarketSupplyDepositsItemExit) GetLine() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Line
-}
-
-// GetLineOk returns a tuple with the Line field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDepositsItemExit) GetLineOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Line, true
-}
-
-// SetLine sets field value
-func (o *ListVaultMarketSupplyDepositsItemExit) SetLine(v string) {
-	o.Line = v
-}
-
-// GetMarkCents returns the MarkCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItemExit) GetMarkCents() float32 {
-	if o == nil || o.MarkCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.MarkCents.Get()
-}
-
-// GetMarkCentsOk returns a tuple with the MarkCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItemExit) GetMarkCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.MarkCents.Get(), o.MarkCents.IsSet()
-}
-
-// HasMarkCents returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItemExit) HasMarkCents() bool {
-	if o != nil && o.MarkCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMarkCents gets a reference to the given NullableFloat32 and assigns it to the MarkCents field.
-func (o *ListVaultMarketSupplyDepositsItemExit) SetMarkCents(v float32) {
-	o.MarkCents.Set(&v)
-}
-// SetMarkCentsNil sets the value for MarkCents to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItemExit) SetMarkCentsNil() {
-	o.MarkCents.Set(nil)
-}
-
-// UnsetMarkCents ensures that no value is present for MarkCents, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItemExit) UnsetMarkCents() {
-	o.MarkCents.Unset()
-}
-
-// GetBestBidCents returns the BestBidCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItemExit) GetBestBidCents() float32 {
-	if o == nil || o.BestBidCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.BestBidCents.Get()
-}
-
-// GetBestBidCentsOk returns a tuple with the BestBidCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItemExit) GetBestBidCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.BestBidCents.Get(), o.BestBidCents.IsSet()
-}
-
-// HasBestBidCents returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItemExit) HasBestBidCents() bool {
-	if o != nil && o.BestBidCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetBestBidCents gets a reference to the given NullableFloat32 and assigns it to the BestBidCents field.
-func (o *ListVaultMarketSupplyDepositsItemExit) SetBestBidCents(v float32) {
-	o.BestBidCents.Set(&v)
-}
-// SetBestBidCentsNil sets the value for BestBidCents to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItemExit) SetBestBidCentsNil() {
-	o.BestBidCents.Set(nil)
-}
-
-// UnsetBestBidCents ensures that no value is present for BestBidCents, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItemExit) UnsetBestBidCents() {
-	o.BestBidCents.Unset()
-}
-
-// GetShareOfMarkBps returns the ShareOfMarkBps field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItemExit) GetShareOfMarkBps() float32 {
-	if o == nil || o.ShareOfMarkBps.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.ShareOfMarkBps.Get()
-}
-
-// GetShareOfMarkBpsOk returns a tuple with the ShareOfMarkBps field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItemExit) GetShareOfMarkBpsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ShareOfMarkBps.Get(), o.ShareOfMarkBps.IsSet()
-}
-
-// HasShareOfMarkBps returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItemExit) HasShareOfMarkBps() bool {
-	if o != nil && o.ShareOfMarkBps.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetShareOfMarkBps gets a reference to the given NullableFloat32 and assigns it to the ShareOfMarkBps field.
-func (o *ListVaultMarketSupplyDepositsItemExit) SetShareOfMarkBps(v float32) {
-	o.ShareOfMarkBps.Set(&v)
-}
-// SetShareOfMarkBpsNil sets the value for ShareOfMarkBps to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItemExit) SetShareOfMarkBpsNil() {
-	o.ShareOfMarkBps.Set(nil)
-}
-
-// UnsetShareOfMarkBps ensures that no value is present for ShareOfMarkBps, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItemExit) UnsetShareOfMarkBps() {
-	o.ShareOfMarkBps.Unset()
-}
-
-// GetAvailable returns the Available field value
-func (o *ListVaultMarketSupplyDepositsItemExit) GetAvailable() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Available
-}
-
-// GetAvailableOk returns a tuple with the Available field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDepositsItemExit) GetAvailableOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Available, true
-}
-
-// SetAvailable sets field value
-func (o *ListVaultMarketSupplyDepositsItemExit) SetAvailable(v bool) {
-	o.Available = v
-}
-
-// GetReason returns the Reason field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyDepositsItemExit) GetReason() string {
-	if o == nil || o.Reason.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Reason.Get()
-}
-
-// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyDepositsItemExit) GetReasonOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Reason.Get(), o.Reason.IsSet()
-}
-
-// HasReason returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsItemExit) HasReason() bool {
-	if o != nil && o.Reason.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetReason gets a reference to the given NullableString and assigns it to the Reason field.
-func (o *ListVaultMarketSupplyDepositsItemExit) SetReason(v string) {
-	o.Reason.Set(&v)
-}
-// SetReasonNil sets the value for Reason to be an explicit nil
-func (o *ListVaultMarketSupplyDepositsItemExit) SetReasonNil() {
-	o.Reason.Set(nil)
-}
-
-// UnsetReason ensures that no value is present for Reason, not even an explicit nil
-func (o *ListVaultMarketSupplyDepositsItemExit) UnsetReason() {
-	o.Reason.Unset()
-}
-
-func (o ListVaultMarketSupplyDepositsItemExit) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["quality"] = o.Quality
-	}
-	if o.AsOf.IsSet() {
-		toSerialize["asOf"] = o.AsOf.Get()
-	}
-	if true {
-		toSerialize["line"] = o.Line
-	}
-	if o.MarkCents.IsSet() {
-		toSerialize["markCents"] = o.MarkCents.Get()
-	}
-	if o.BestBidCents.IsSet() {
-		toSerialize["bestBidCents"] = o.BestBidCents.Get()
-	}
-	if o.ShareOfMarkBps.IsSet() {
-		toSerialize["shareOfMarkBps"] = o.ShareOfMarkBps.Get()
-	}
-	if true {
-		toSerialize["available"] = o.Available
-	}
-	if o.Reason.IsSet() {
-		toSerialize["reason"] = o.Reason.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketSupplyDepositsItemExit struct {
-	value *ListVaultMarketSupplyDepositsItemExit
-	isSet bool
-}
-
-func (v NullableListVaultMarketSupplyDepositsItemExit) Get() *ListVaultMarketSupplyDepositsItemExit {
-	return v.value
-}
-
-func (v *NullableListVaultMarketSupplyDepositsItemExit) Set(val *ListVaultMarketSupplyDepositsItemExit) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketSupplyDepositsItemExit) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketSupplyDepositsItemExit) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketSupplyDepositsItemExit(val *ListVaultMarketSupplyDepositsItemExit) *NullableListVaultMarketSupplyDepositsItemExit {
-	return &NullableListVaultMarketSupplyDepositsItemExit{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketSupplyDepositsItemExit) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketSupplyDepositsItemExit) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketSupplyDepositsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListVaultMarketSupplyDepositsResponse struct {
-	// The rows.
-	Data []ListVaultMarketSupplyDepositsItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListVaultMarketSupplyDepositsResponse instantiates a new ListVaultMarketSupplyDepositsResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketSupplyDepositsResponse(data []ListVaultMarketSupplyDepositsItem) *ListVaultMarketSupplyDepositsResponse {
-	this := ListVaultMarketSupplyDepositsResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListVaultMarketSupplyDepositsResponseWithDefaults instantiates a new ListVaultMarketSupplyDepositsResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketSupplyDepositsResponseWithDefaults() *ListVaultMarketSupplyDepositsResponse {
-	this := ListVaultMarketSupplyDepositsResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListVaultMarketSupplyDepositsResponse) GetData() []ListVaultMarketSupplyDepositsItem {
-	if o == nil {
-		var ret []ListVaultMarketSupplyDepositsItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDepositsResponse) GetDataOk() ([]ListVaultMarketSupplyDepositsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListVaultMarketSupplyDepositsResponse) SetData(v []ListVaultMarketSupplyDepositsItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListVaultMarketSupplyDepositsResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDepositsResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListVaultMarketSupplyDepositsResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListVaultMarketSupplyDepositsResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyDepositsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyDepositsResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListVaultMarketSupplyDepositsResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListVaultMarketSupplyDepositsResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketSupplyDepositsResponse struct {
-	value *ListVaultMarketSupplyDepositsResponse
-	isSet bool
-}
-
-func (v NullableListVaultMarketSupplyDepositsResponse) Get() *ListVaultMarketSupplyDepositsResponse {
-	return v.value
-}
-
-func (v *NullableListVaultMarketSupplyDepositsResponse) Set(val *ListVaultMarketSupplyDepositsResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketSupplyDepositsResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketSupplyDepositsResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketSupplyDepositsResponse(val *ListVaultMarketSupplyDepositsResponse) *NullableListVaultMarketSupplyDepositsResponse {
-	return &NullableListVaultMarketSupplyDepositsResponse{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketSupplyDepositsResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketSupplyDepositsResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketSupplyEligibilityItem struct for ListVaultMarketSupplyEligibilityItem
-type ListVaultMarketSupplyEligibilityItem struct {
-	InventoryItemId string `json:"inventoryItemId"`
-	Title NullableString `json:"title,omitempty"`
-	Eligible bool `json:"eligible"`
-	Reason interface{} `json:"reason"`
-	Code *string `json:"code,omitempty"`
-}
-
-// NewListVaultMarketSupplyEligibilityItem instantiates a new ListVaultMarketSupplyEligibilityItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketSupplyEligibilityItem(inventoryItemId string, eligible bool, reason interface{}) *ListVaultMarketSupplyEligibilityItem {
-	this := ListVaultMarketSupplyEligibilityItem{}
-	this.InventoryItemId = inventoryItemId
-	this.Eligible = eligible
-	this.Reason = reason
-	return &this
-}
-
-// NewListVaultMarketSupplyEligibilityItemWithDefaults instantiates a new ListVaultMarketSupplyEligibilityItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketSupplyEligibilityItemWithDefaults() *ListVaultMarketSupplyEligibilityItem {
-	this := ListVaultMarketSupplyEligibilityItem{}
-	return &this
-}
-
-// GetInventoryItemId returns the InventoryItemId field value
-func (o *ListVaultMarketSupplyEligibilityItem) GetInventoryItemId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.InventoryItemId
-}
-
-// GetInventoryItemIdOk returns a tuple with the InventoryItemId field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyEligibilityItem) GetInventoryItemIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.InventoryItemId, true
-}
-
-// SetInventoryItemId sets field value
-func (o *ListVaultMarketSupplyEligibilityItem) SetInventoryItemId(v string) {
-	o.InventoryItemId = v
-}
-
-// GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyEligibilityItem) GetTitle() string {
-	if o == nil || o.Title.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Title.Get()
-}
-
-// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyEligibilityItem) GetTitleOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Title.Get(), o.Title.IsSet()
-}
-
-// HasTitle returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyEligibilityItem) HasTitle() bool {
-	if o != nil && o.Title.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTitle gets a reference to the given NullableString and assigns it to the Title field.
-func (o *ListVaultMarketSupplyEligibilityItem) SetTitle(v string) {
-	o.Title.Set(&v)
-}
-// SetTitleNil sets the value for Title to be an explicit nil
-func (o *ListVaultMarketSupplyEligibilityItem) SetTitleNil() {
-	o.Title.Set(nil)
-}
-
-// UnsetTitle ensures that no value is present for Title, not even an explicit nil
-func (o *ListVaultMarketSupplyEligibilityItem) UnsetTitle() {
-	o.Title.Unset()
-}
-
-// GetEligible returns the Eligible field value
-func (o *ListVaultMarketSupplyEligibilityItem) GetEligible() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Eligible
-}
-
-// GetEligibleOk returns a tuple with the Eligible field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyEligibilityItem) GetEligibleOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Eligible, true
-}
-
-// SetEligible sets field value
-func (o *ListVaultMarketSupplyEligibilityItem) SetEligible(v bool) {
-	o.Eligible = v
-}
-
-// GetReason returns the Reason field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *ListVaultMarketSupplyEligibilityItem) GetReason() interface{} {
-	if o == nil {
-		var ret interface{}
-		return ret
-	}
-
-	return o.Reason
-}
-
-// GetReasonOk returns a tuple with the Reason field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyEligibilityItem) GetReasonOk() (*interface{}, bool) {
-	if o == nil || o.Reason == nil {
-		return nil, false
-	}
-	return &o.Reason, true
-}
-
-// SetReason sets field value
-func (o *ListVaultMarketSupplyEligibilityItem) SetReason(v interface{}) {
-	o.Reason = v
-}
-
-// GetCode returns the Code field value if set, zero value otherwise.
-func (o *ListVaultMarketSupplyEligibilityItem) GetCode() string {
-	if o == nil || o.Code == nil {
-		var ret string
-		return ret
-	}
-	return *o.Code
-}
-
-// GetCodeOk returns a tuple with the Code field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyEligibilityItem) GetCodeOk() (*string, bool) {
-	if o == nil || o.Code == nil {
-		return nil, false
-	}
-	return o.Code, true
-}
-
-// HasCode returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyEligibilityItem) HasCode() bool {
-	if o != nil && o.Code != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetCode gets a reference to the given string and assigns it to the Code field.
-func (o *ListVaultMarketSupplyEligibilityItem) SetCode(v string) {
-	o.Code = &v
-}
-
-func (o ListVaultMarketSupplyEligibilityItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["inventoryItemId"] = o.InventoryItemId
-	}
-	if o.Title.IsSet() {
-		toSerialize["title"] = o.Title.Get()
-	}
-	if true {
-		toSerialize["eligible"] = o.Eligible
-	}
-	if o.Reason != nil {
-		toSerialize["reason"] = o.Reason
-	}
-	if o.Code != nil {
-		toSerialize["code"] = o.Code
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketSupplyEligibilityItem struct {
-	value *ListVaultMarketSupplyEligibilityItem
-	isSet bool
-}
-
-func (v NullableListVaultMarketSupplyEligibilityItem) Get() *ListVaultMarketSupplyEligibilityItem {
-	return v.value
-}
-
-func (v *NullableListVaultMarketSupplyEligibilityItem) Set(val *ListVaultMarketSupplyEligibilityItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketSupplyEligibilityItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketSupplyEligibilityItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketSupplyEligibilityItem(val *ListVaultMarketSupplyEligibilityItem) *NullableListVaultMarketSupplyEligibilityItem {
-	return &NullableListVaultMarketSupplyEligibilityItem{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketSupplyEligibilityItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketSupplyEligibilityItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketSupplyEligibilityResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListVaultMarketSupplyEligibilityResponse struct {
-	// The rows.
-	Data []ListVaultMarketSupplyEligibilityItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListVaultMarketSupplyEligibilityResponse instantiates a new ListVaultMarketSupplyEligibilityResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketSupplyEligibilityResponse(data []ListVaultMarketSupplyEligibilityItem) *ListVaultMarketSupplyEligibilityResponse {
-	this := ListVaultMarketSupplyEligibilityResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListVaultMarketSupplyEligibilityResponseWithDefaults instantiates a new ListVaultMarketSupplyEligibilityResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketSupplyEligibilityResponseWithDefaults() *ListVaultMarketSupplyEligibilityResponse {
-	this := ListVaultMarketSupplyEligibilityResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListVaultMarketSupplyEligibilityResponse) GetData() []ListVaultMarketSupplyEligibilityItem {
-	if o == nil {
-		var ret []ListVaultMarketSupplyEligibilityItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyEligibilityResponse) GetDataOk() ([]ListVaultMarketSupplyEligibilityItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListVaultMarketSupplyEligibilityResponse) SetData(v []ListVaultMarketSupplyEligibilityItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListVaultMarketSupplyEligibilityResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyEligibilityResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyEligibilityResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListVaultMarketSupplyEligibilityResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListVaultMarketSupplyEligibilityResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyEligibilityResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyEligibilityResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListVaultMarketSupplyEligibilityResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListVaultMarketSupplyEligibilityResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketSupplyEligibilityResponse struct {
-	value *ListVaultMarketSupplyEligibilityResponse
-	isSet bool
-}
-
-func (v NullableListVaultMarketSupplyEligibilityResponse) Get() *ListVaultMarketSupplyEligibilityResponse {
-	return v.value
-}
-
-func (v *NullableListVaultMarketSupplyEligibilityResponse) Set(val *ListVaultMarketSupplyEligibilityResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketSupplyEligibilityResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketSupplyEligibilityResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketSupplyEligibilityResponse(val *ListVaultMarketSupplyEligibilityResponse) *NullableListVaultMarketSupplyEligibilityResponse {
-	return &NullableListVaultMarketSupplyEligibilityResponse{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketSupplyEligibilityResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketSupplyEligibilityResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketSupplyInvitesItem struct for ListVaultMarketSupplyInvitesItem
-type ListVaultMarketSupplyInvitesItem struct {
-	Id string `json:"id"`
-	Status string `json:"status"`
-	Note NullableString `json:"note,omitempty"`
-	InvitedAt string `json:"invitedAt"`
-	Key ListVaultMarketSupplyInvitesItemKey `json:"key"`
-	MarketHref string `json:"marketHref"`
-}
-
-// NewListVaultMarketSupplyInvitesItem instantiates a new ListVaultMarketSupplyInvitesItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketSupplyInvitesItem(id string, status string, invitedAt string, key ListVaultMarketSupplyInvitesItemKey, marketHref string) *ListVaultMarketSupplyInvitesItem {
-	this := ListVaultMarketSupplyInvitesItem{}
-	this.Id = id
-	this.Status = status
-	this.InvitedAt = invitedAt
-	this.Key = key
-	this.MarketHref = marketHref
-	return &this
-}
-
-// NewListVaultMarketSupplyInvitesItemWithDefaults instantiates a new ListVaultMarketSupplyInvitesItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketSupplyInvitesItemWithDefaults() *ListVaultMarketSupplyInvitesItem {
-	this := ListVaultMarketSupplyInvitesItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListVaultMarketSupplyInvitesItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyInvitesItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListVaultMarketSupplyInvitesItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetStatus returns the Status field value
-func (o *ListVaultMarketSupplyInvitesItem) GetStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Status
-}
-
-// GetStatusOk returns a tuple with the Status field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyInvitesItem) GetStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Status, true
-}
-
-// SetStatus sets field value
-func (o *ListVaultMarketSupplyInvitesItem) SetStatus(v string) {
-	o.Status = v
-}
-
-// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyInvitesItem) GetNote() string {
-	if o == nil || o.Note.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Note.Get()
-}
-
-// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyInvitesItem) GetNoteOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Note.Get(), o.Note.IsSet()
-}
-
-// HasNote returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyInvitesItem) HasNote() bool {
-	if o != nil && o.Note.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetNote gets a reference to the given NullableString and assigns it to the Note field.
-func (o *ListVaultMarketSupplyInvitesItem) SetNote(v string) {
-	o.Note.Set(&v)
-}
-// SetNoteNil sets the value for Note to be an explicit nil
-func (o *ListVaultMarketSupplyInvitesItem) SetNoteNil() {
-	o.Note.Set(nil)
-}
-
-// UnsetNote ensures that no value is present for Note, not even an explicit nil
-func (o *ListVaultMarketSupplyInvitesItem) UnsetNote() {
-	o.Note.Unset()
-}
-
-// GetInvitedAt returns the InvitedAt field value
-func (o *ListVaultMarketSupplyInvitesItem) GetInvitedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.InvitedAt
-}
-
-// GetInvitedAtOk returns a tuple with the InvitedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyInvitesItem) GetInvitedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.InvitedAt, true
-}
-
-// SetInvitedAt sets field value
-func (o *ListVaultMarketSupplyInvitesItem) SetInvitedAt(v string) {
-	o.InvitedAt = v
-}
-
-// GetKey returns the Key field value
-func (o *ListVaultMarketSupplyInvitesItem) GetKey() ListVaultMarketSupplyInvitesItemKey {
-	if o == nil {
-		var ret ListVaultMarketSupplyInvitesItemKey
-		return ret
-	}
-
-	return o.Key
-}
-
-// GetKeyOk returns a tuple with the Key field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyInvitesItem) GetKeyOk() (*ListVaultMarketSupplyInvitesItemKey, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Key, true
-}
-
-// SetKey sets field value
-func (o *ListVaultMarketSupplyInvitesItem) SetKey(v ListVaultMarketSupplyInvitesItemKey) {
-	o.Key = v
-}
-
-// GetMarketHref returns the MarketHref field value
-func (o *ListVaultMarketSupplyInvitesItem) GetMarketHref() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.MarketHref
-}
-
-// GetMarketHrefOk returns a tuple with the MarketHref field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyInvitesItem) GetMarketHrefOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MarketHref, true
-}
-
-// SetMarketHref sets field value
-func (o *ListVaultMarketSupplyInvitesItem) SetMarketHref(v string) {
-	o.MarketHref = v
-}
-
-func (o ListVaultMarketSupplyInvitesItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["status"] = o.Status
-	}
-	if o.Note.IsSet() {
-		toSerialize["note"] = o.Note.Get()
-	}
-	if true {
-		toSerialize["invitedAt"] = o.InvitedAt
-	}
-	if true {
-		toSerialize["key"] = o.Key
-	}
-	if true {
-		toSerialize["marketHref"] = o.MarketHref
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketSupplyInvitesItem struct {
-	value *ListVaultMarketSupplyInvitesItem
-	isSet bool
-}
-
-func (v NullableListVaultMarketSupplyInvitesItem) Get() *ListVaultMarketSupplyInvitesItem {
-	return v.value
-}
-
-func (v *NullableListVaultMarketSupplyInvitesItem) Set(val *ListVaultMarketSupplyInvitesItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketSupplyInvitesItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketSupplyInvitesItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketSupplyInvitesItem(val *ListVaultMarketSupplyInvitesItem) *NullableListVaultMarketSupplyInvitesItem {
-	return &NullableListVaultMarketSupplyInvitesItem{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketSupplyInvitesItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketSupplyInvitesItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketSupplyInvitesItemKey struct for ListVaultMarketSupplyInvitesItemKey
-type ListVaultMarketSupplyInvitesItemKey struct {
-	Id string `json:"id"`
-	Slug string `json:"slug"`
-	BookKey string `json:"bookKey"`
-	Key ListVaultMarketOpeningItemKey `json:"key"`
-	Title string `json:"title"`
-	Blurb NullableString `json:"blurb,omitempty"`
-	Status string `json:"status"`
-	TargetUnits float32 `json:"targetUnits"`
-	TargetDealers float32 `json:"targetDealers"`
-	OpensAt NullableString `json:"opensAt,omitempty"`
-	LiveStreamId NullableString `json:"liveStreamId,omitempty"`
-	CreatedAt string `json:"createdAt"`
-}
-
-// NewListVaultMarketSupplyInvitesItemKey instantiates a new ListVaultMarketSupplyInvitesItemKey object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketSupplyInvitesItemKey(id string, slug string, bookKey string, key ListVaultMarketOpeningItemKey, title string, status string, targetUnits float32, targetDealers float32, createdAt string) *ListVaultMarketSupplyInvitesItemKey {
-	this := ListVaultMarketSupplyInvitesItemKey{}
-	this.Id = id
-	this.Slug = slug
-	this.BookKey = bookKey
-	this.Key = key
-	this.Title = title
-	this.Status = status
-	this.TargetUnits = targetUnits
-	this.TargetDealers = targetDealers
-	this.CreatedAt = createdAt
-	return &this
-}
-
-// NewListVaultMarketSupplyInvitesItemKeyWithDefaults instantiates a new ListVaultMarketSupplyInvitesItemKey object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketSupplyInvitesItemKeyWithDefaults() *ListVaultMarketSupplyInvitesItemKey {
-	this := ListVaultMarketSupplyInvitesItemKey{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListVaultMarketSupplyInvitesItemKey) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyInvitesItemKey) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListVaultMarketSupplyInvitesItemKey) SetId(v string) {
-	o.Id = v
-}
-
-// GetSlug returns the Slug field value
-func (o *ListVaultMarketSupplyInvitesItemKey) GetSlug() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Slug
-}
-
-// GetSlugOk returns a tuple with the Slug field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyInvitesItemKey) GetSlugOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Slug, true
-}
-
-// SetSlug sets field value
-func (o *ListVaultMarketSupplyInvitesItemKey) SetSlug(v string) {
-	o.Slug = v
-}
-
-// GetBookKey returns the BookKey field value
-func (o *ListVaultMarketSupplyInvitesItemKey) GetBookKey() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.BookKey
-}
-
-// GetBookKeyOk returns a tuple with the BookKey field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyInvitesItemKey) GetBookKeyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.BookKey, true
-}
-
-// SetBookKey sets field value
-func (o *ListVaultMarketSupplyInvitesItemKey) SetBookKey(v string) {
-	o.BookKey = v
-}
-
-// GetKey returns the Key field value
-func (o *ListVaultMarketSupplyInvitesItemKey) GetKey() ListVaultMarketOpeningItemKey {
-	if o == nil {
-		var ret ListVaultMarketOpeningItemKey
-		return ret
-	}
-
-	return o.Key
-}
-
-// GetKeyOk returns a tuple with the Key field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyInvitesItemKey) GetKeyOk() (*ListVaultMarketOpeningItemKey, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Key, true
-}
-
-// SetKey sets field value
-func (o *ListVaultMarketSupplyInvitesItemKey) SetKey(v ListVaultMarketOpeningItemKey) {
-	o.Key = v
-}
-
-// GetTitle returns the Title field value
-func (o *ListVaultMarketSupplyInvitesItemKey) GetTitle() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Title
-}
-
-// GetTitleOk returns a tuple with the Title field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyInvitesItemKey) GetTitleOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Title, true
-}
-
-// SetTitle sets field value
-func (o *ListVaultMarketSupplyInvitesItemKey) SetTitle(v string) {
-	o.Title = v
-}
-
-// GetBlurb returns the Blurb field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyInvitesItemKey) GetBlurb() string {
-	if o == nil || o.Blurb.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Blurb.Get()
-}
-
-// GetBlurbOk returns a tuple with the Blurb field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyInvitesItemKey) GetBlurbOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Blurb.Get(), o.Blurb.IsSet()
-}
-
-// HasBlurb returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyInvitesItemKey) HasBlurb() bool {
-	if o != nil && o.Blurb.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetBlurb gets a reference to the given NullableString and assigns it to the Blurb field.
-func (o *ListVaultMarketSupplyInvitesItemKey) SetBlurb(v string) {
-	o.Blurb.Set(&v)
-}
-// SetBlurbNil sets the value for Blurb to be an explicit nil
-func (o *ListVaultMarketSupplyInvitesItemKey) SetBlurbNil() {
-	o.Blurb.Set(nil)
-}
-
-// UnsetBlurb ensures that no value is present for Blurb, not even an explicit nil
-func (o *ListVaultMarketSupplyInvitesItemKey) UnsetBlurb() {
-	o.Blurb.Unset()
-}
-
-// GetStatus returns the Status field value
-func (o *ListVaultMarketSupplyInvitesItemKey) GetStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Status
-}
-
-// GetStatusOk returns a tuple with the Status field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyInvitesItemKey) GetStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Status, true
-}
-
-// SetStatus sets field value
-func (o *ListVaultMarketSupplyInvitesItemKey) SetStatus(v string) {
-	o.Status = v
-}
-
-// GetTargetUnits returns the TargetUnits field value
-func (o *ListVaultMarketSupplyInvitesItemKey) GetTargetUnits() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.TargetUnits
-}
-
-// GetTargetUnitsOk returns a tuple with the TargetUnits field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyInvitesItemKey) GetTargetUnitsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.TargetUnits, true
-}
-
-// SetTargetUnits sets field value
-func (o *ListVaultMarketSupplyInvitesItemKey) SetTargetUnits(v float32) {
-	o.TargetUnits = v
-}
-
-// GetTargetDealers returns the TargetDealers field value
-func (o *ListVaultMarketSupplyInvitesItemKey) GetTargetDealers() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.TargetDealers
-}
-
-// GetTargetDealersOk returns a tuple with the TargetDealers field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyInvitesItemKey) GetTargetDealersOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.TargetDealers, true
-}
-
-// SetTargetDealers sets field value
-func (o *ListVaultMarketSupplyInvitesItemKey) SetTargetDealers(v float32) {
-	o.TargetDealers = v
-}
-
-// GetOpensAt returns the OpensAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyInvitesItemKey) GetOpensAt() string {
-	if o == nil || o.OpensAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.OpensAt.Get()
-}
-
-// GetOpensAtOk returns a tuple with the OpensAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyInvitesItemKey) GetOpensAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.OpensAt.Get(), o.OpensAt.IsSet()
-}
-
-// HasOpensAt returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyInvitesItemKey) HasOpensAt() bool {
-	if o != nil && o.OpensAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetOpensAt gets a reference to the given NullableString and assigns it to the OpensAt field.
-func (o *ListVaultMarketSupplyInvitesItemKey) SetOpensAt(v string) {
-	o.OpensAt.Set(&v)
-}
-// SetOpensAtNil sets the value for OpensAt to be an explicit nil
-func (o *ListVaultMarketSupplyInvitesItemKey) SetOpensAtNil() {
-	o.OpensAt.Set(nil)
-}
-
-// UnsetOpensAt ensures that no value is present for OpensAt, not even an explicit nil
-func (o *ListVaultMarketSupplyInvitesItemKey) UnsetOpensAt() {
-	o.OpensAt.Unset()
-}
-
-// GetLiveStreamId returns the LiveStreamId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyInvitesItemKey) GetLiveStreamId() string {
-	if o == nil || o.LiveStreamId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.LiveStreamId.Get()
-}
-
-// GetLiveStreamIdOk returns a tuple with the LiveStreamId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyInvitesItemKey) GetLiveStreamIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LiveStreamId.Get(), o.LiveStreamId.IsSet()
-}
-
-// HasLiveStreamId returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyInvitesItemKey) HasLiveStreamId() bool {
-	if o != nil && o.LiveStreamId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLiveStreamId gets a reference to the given NullableString and assigns it to the LiveStreamId field.
-func (o *ListVaultMarketSupplyInvitesItemKey) SetLiveStreamId(v string) {
-	o.LiveStreamId.Set(&v)
-}
-// SetLiveStreamIdNil sets the value for LiveStreamId to be an explicit nil
-func (o *ListVaultMarketSupplyInvitesItemKey) SetLiveStreamIdNil() {
-	o.LiveStreamId.Set(nil)
-}
-
-// UnsetLiveStreamId ensures that no value is present for LiveStreamId, not even an explicit nil
-func (o *ListVaultMarketSupplyInvitesItemKey) UnsetLiveStreamId() {
-	o.LiveStreamId.Unset()
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *ListVaultMarketSupplyInvitesItemKey) GetCreatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyInvitesItemKey) GetCreatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *ListVaultMarketSupplyInvitesItemKey) SetCreatedAt(v string) {
-	o.CreatedAt = v
-}
-
-func (o ListVaultMarketSupplyInvitesItemKey) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["slug"] = o.Slug
-	}
-	if true {
-		toSerialize["bookKey"] = o.BookKey
-	}
-	if true {
-		toSerialize["key"] = o.Key
-	}
-	if true {
-		toSerialize["title"] = o.Title
-	}
-	if o.Blurb.IsSet() {
-		toSerialize["blurb"] = o.Blurb.Get()
-	}
-	if true {
-		toSerialize["status"] = o.Status
-	}
-	if true {
-		toSerialize["targetUnits"] = o.TargetUnits
-	}
-	if true {
-		toSerialize["targetDealers"] = o.TargetDealers
-	}
-	if o.OpensAt.IsSet() {
-		toSerialize["opensAt"] = o.OpensAt.Get()
-	}
-	if o.LiveStreamId.IsSet() {
-		toSerialize["liveStreamId"] = o.LiveStreamId.Get()
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketSupplyInvitesItemKey struct {
-	value *ListVaultMarketSupplyInvitesItemKey
-	isSet bool
-}
-
-func (v NullableListVaultMarketSupplyInvitesItemKey) Get() *ListVaultMarketSupplyInvitesItemKey {
-	return v.value
-}
-
-func (v *NullableListVaultMarketSupplyInvitesItemKey) Set(val *ListVaultMarketSupplyInvitesItemKey) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketSupplyInvitesItemKey) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketSupplyInvitesItemKey) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketSupplyInvitesItemKey(val *ListVaultMarketSupplyInvitesItemKey) *NullableListVaultMarketSupplyInvitesItemKey {
-	return &NullableListVaultMarketSupplyInvitesItemKey{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketSupplyInvitesItemKey) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketSupplyInvitesItemKey) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketSupplyInvitesResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListVaultMarketSupplyInvitesResponse struct {
-	// The rows.
-	Data []ListVaultMarketSupplyInvitesItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListVaultMarketSupplyInvitesResponse instantiates a new ListVaultMarketSupplyInvitesResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketSupplyInvitesResponse(data []ListVaultMarketSupplyInvitesItem) *ListVaultMarketSupplyInvitesResponse {
-	this := ListVaultMarketSupplyInvitesResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListVaultMarketSupplyInvitesResponseWithDefaults instantiates a new ListVaultMarketSupplyInvitesResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketSupplyInvitesResponseWithDefaults() *ListVaultMarketSupplyInvitesResponse {
-	this := ListVaultMarketSupplyInvitesResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListVaultMarketSupplyInvitesResponse) GetData() []ListVaultMarketSupplyInvitesItem {
-	if o == nil {
-		var ret []ListVaultMarketSupplyInvitesItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyInvitesResponse) GetDataOk() ([]ListVaultMarketSupplyInvitesItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListVaultMarketSupplyInvitesResponse) SetData(v []ListVaultMarketSupplyInvitesItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListVaultMarketSupplyInvitesResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyInvitesResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyInvitesResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListVaultMarketSupplyInvitesResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListVaultMarketSupplyInvitesResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyInvitesResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyInvitesResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListVaultMarketSupplyInvitesResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListVaultMarketSupplyInvitesResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketSupplyInvitesResponse struct {
-	value *ListVaultMarketSupplyInvitesResponse
-	isSet bool
-}
-
-func (v NullableListVaultMarketSupplyInvitesResponse) Get() *ListVaultMarketSupplyInvitesResponse {
-	return v.value
-}
-
-func (v *NullableListVaultMarketSupplyInvitesResponse) Set(val *ListVaultMarketSupplyInvitesResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketSupplyInvitesResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketSupplyInvitesResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketSupplyInvitesResponse(val *ListVaultMarketSupplyInvitesResponse) *NullableListVaultMarketSupplyInvitesResponse {
-	return &NullableListVaultMarketSupplyInvitesResponse{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketSupplyInvitesResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketSupplyInvitesResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketSupplyShipmentsItem struct for ListVaultMarketSupplyShipmentsItem
-type ListVaultMarketSupplyShipmentsItem struct {
-	ReceivedUnits float32 `json:"receivedUnits"`
-	Id string `json:"id"`
-	Method string `json:"method"`
-	Units float32 `json:"units"`
-	LabelUrl NullableString `json:"labelUrl,omitempty"`
-	TrackingCode NullableString `json:"trackingCode,omitempty"`
-	Carrier NullableString `json:"carrier,omitempty"`
-	LabelError NullableString `json:"labelError,omitempty"`
-	DropoffCode NullableString `json:"dropoffCode,omitempty"`
-	DropoffPartner NullableGetVaultMarketSupplyShipmentResponseDropoffPartner `json:"dropoffPartner,omitempty"`
-	Insured bool `json:"insured"`
-	DeclaredValueCents NullableFloat32 `json:"declaredValueCents,omitempty"`
-	CreatedAt string `json:"createdAt"`
-}
-
-// NewListVaultMarketSupplyShipmentsItem instantiates a new ListVaultMarketSupplyShipmentsItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketSupplyShipmentsItem(receivedUnits float32, id string, method string, units float32, insured bool, createdAt string) *ListVaultMarketSupplyShipmentsItem {
-	this := ListVaultMarketSupplyShipmentsItem{}
-	this.ReceivedUnits = receivedUnits
-	this.Id = id
-	this.Method = method
-	this.Units = units
-	this.Insured = insured
-	this.CreatedAt = createdAt
-	return &this
-}
-
-// NewListVaultMarketSupplyShipmentsItemWithDefaults instantiates a new ListVaultMarketSupplyShipmentsItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketSupplyShipmentsItemWithDefaults() *ListVaultMarketSupplyShipmentsItem {
-	this := ListVaultMarketSupplyShipmentsItem{}
-	return &this
-}
-
-// GetReceivedUnits returns the ReceivedUnits field value
-func (o *ListVaultMarketSupplyShipmentsItem) GetReceivedUnits() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.ReceivedUnits
-}
-
-// GetReceivedUnitsOk returns a tuple with the ReceivedUnits field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyShipmentsItem) GetReceivedUnitsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ReceivedUnits, true
-}
-
-// SetReceivedUnits sets field value
-func (o *ListVaultMarketSupplyShipmentsItem) SetReceivedUnits(v float32) {
-	o.ReceivedUnits = v
-}
-
-// GetId returns the Id field value
-func (o *ListVaultMarketSupplyShipmentsItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyShipmentsItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListVaultMarketSupplyShipmentsItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetMethod returns the Method field value
-func (o *ListVaultMarketSupplyShipmentsItem) GetMethod() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Method
-}
-
-// GetMethodOk returns a tuple with the Method field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyShipmentsItem) GetMethodOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Method, true
-}
-
-// SetMethod sets field value
-func (o *ListVaultMarketSupplyShipmentsItem) SetMethod(v string) {
-	o.Method = v
-}
-
-// GetUnits returns the Units field value
-func (o *ListVaultMarketSupplyShipmentsItem) GetUnits() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Units
-}
-
-// GetUnitsOk returns a tuple with the Units field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyShipmentsItem) GetUnitsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Units, true
-}
-
-// SetUnits sets field value
-func (o *ListVaultMarketSupplyShipmentsItem) SetUnits(v float32) {
-	o.Units = v
-}
-
-// GetLabelUrl returns the LabelUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyShipmentsItem) GetLabelUrl() string {
-	if o == nil || o.LabelUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.LabelUrl.Get()
-}
-
-// GetLabelUrlOk returns a tuple with the LabelUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyShipmentsItem) GetLabelUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LabelUrl.Get(), o.LabelUrl.IsSet()
-}
-
-// HasLabelUrl returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyShipmentsItem) HasLabelUrl() bool {
-	if o != nil && o.LabelUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLabelUrl gets a reference to the given NullableString and assigns it to the LabelUrl field.
-func (o *ListVaultMarketSupplyShipmentsItem) SetLabelUrl(v string) {
-	o.LabelUrl.Set(&v)
-}
-// SetLabelUrlNil sets the value for LabelUrl to be an explicit nil
-func (o *ListVaultMarketSupplyShipmentsItem) SetLabelUrlNil() {
-	o.LabelUrl.Set(nil)
-}
-
-// UnsetLabelUrl ensures that no value is present for LabelUrl, not even an explicit nil
-func (o *ListVaultMarketSupplyShipmentsItem) UnsetLabelUrl() {
-	o.LabelUrl.Unset()
-}
-
-// GetTrackingCode returns the TrackingCode field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyShipmentsItem) GetTrackingCode() string {
-	if o == nil || o.TrackingCode.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.TrackingCode.Get()
-}
-
-// GetTrackingCodeOk returns a tuple with the TrackingCode field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyShipmentsItem) GetTrackingCodeOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.TrackingCode.Get(), o.TrackingCode.IsSet()
-}
-
-// HasTrackingCode returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyShipmentsItem) HasTrackingCode() bool {
-	if o != nil && o.TrackingCode.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTrackingCode gets a reference to the given NullableString and assigns it to the TrackingCode field.
-func (o *ListVaultMarketSupplyShipmentsItem) SetTrackingCode(v string) {
-	o.TrackingCode.Set(&v)
-}
-// SetTrackingCodeNil sets the value for TrackingCode to be an explicit nil
-func (o *ListVaultMarketSupplyShipmentsItem) SetTrackingCodeNil() {
-	o.TrackingCode.Set(nil)
-}
-
-// UnsetTrackingCode ensures that no value is present for TrackingCode, not even an explicit nil
-func (o *ListVaultMarketSupplyShipmentsItem) UnsetTrackingCode() {
-	o.TrackingCode.Unset()
-}
-
-// GetCarrier returns the Carrier field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyShipmentsItem) GetCarrier() string {
-	if o == nil || o.Carrier.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Carrier.Get()
-}
-
-// GetCarrierOk returns a tuple with the Carrier field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyShipmentsItem) GetCarrierOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Carrier.Get(), o.Carrier.IsSet()
-}
-
-// HasCarrier returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyShipmentsItem) HasCarrier() bool {
-	if o != nil && o.Carrier.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCarrier gets a reference to the given NullableString and assigns it to the Carrier field.
-func (o *ListVaultMarketSupplyShipmentsItem) SetCarrier(v string) {
-	o.Carrier.Set(&v)
-}
-// SetCarrierNil sets the value for Carrier to be an explicit nil
-func (o *ListVaultMarketSupplyShipmentsItem) SetCarrierNil() {
-	o.Carrier.Set(nil)
-}
-
-// UnsetCarrier ensures that no value is present for Carrier, not even an explicit nil
-func (o *ListVaultMarketSupplyShipmentsItem) UnsetCarrier() {
-	o.Carrier.Unset()
-}
-
-// GetLabelError returns the LabelError field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyShipmentsItem) GetLabelError() string {
-	if o == nil || o.LabelError.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.LabelError.Get()
-}
-
-// GetLabelErrorOk returns a tuple with the LabelError field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyShipmentsItem) GetLabelErrorOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LabelError.Get(), o.LabelError.IsSet()
-}
-
-// HasLabelError returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyShipmentsItem) HasLabelError() bool {
-	if o != nil && o.LabelError.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLabelError gets a reference to the given NullableString and assigns it to the LabelError field.
-func (o *ListVaultMarketSupplyShipmentsItem) SetLabelError(v string) {
-	o.LabelError.Set(&v)
-}
-// SetLabelErrorNil sets the value for LabelError to be an explicit nil
-func (o *ListVaultMarketSupplyShipmentsItem) SetLabelErrorNil() {
-	o.LabelError.Set(nil)
-}
-
-// UnsetLabelError ensures that no value is present for LabelError, not even an explicit nil
-func (o *ListVaultMarketSupplyShipmentsItem) UnsetLabelError() {
-	o.LabelError.Unset()
-}
-
-// GetDropoffCode returns the DropoffCode field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyShipmentsItem) GetDropoffCode() string {
-	if o == nil || o.DropoffCode.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.DropoffCode.Get()
-}
-
-// GetDropoffCodeOk returns a tuple with the DropoffCode field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyShipmentsItem) GetDropoffCodeOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DropoffCode.Get(), o.DropoffCode.IsSet()
-}
-
-// HasDropoffCode returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyShipmentsItem) HasDropoffCode() bool {
-	if o != nil && o.DropoffCode.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDropoffCode gets a reference to the given NullableString and assigns it to the DropoffCode field.
-func (o *ListVaultMarketSupplyShipmentsItem) SetDropoffCode(v string) {
-	o.DropoffCode.Set(&v)
-}
-// SetDropoffCodeNil sets the value for DropoffCode to be an explicit nil
-func (o *ListVaultMarketSupplyShipmentsItem) SetDropoffCodeNil() {
-	o.DropoffCode.Set(nil)
-}
-
-// UnsetDropoffCode ensures that no value is present for DropoffCode, not even an explicit nil
-func (o *ListVaultMarketSupplyShipmentsItem) UnsetDropoffCode() {
-	o.DropoffCode.Unset()
-}
-
-// GetDropoffPartner returns the DropoffPartner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyShipmentsItem) GetDropoffPartner() GetVaultMarketSupplyShipmentResponseDropoffPartner {
-	if o == nil || o.DropoffPartner.Get() == nil {
-		var ret GetVaultMarketSupplyShipmentResponseDropoffPartner
-		return ret
-	}
-	return *o.DropoffPartner.Get()
-}
-
-// GetDropoffPartnerOk returns a tuple with the DropoffPartner field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyShipmentsItem) GetDropoffPartnerOk() (*GetVaultMarketSupplyShipmentResponseDropoffPartner, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DropoffPartner.Get(), o.DropoffPartner.IsSet()
-}
-
-// HasDropoffPartner returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyShipmentsItem) HasDropoffPartner() bool {
-	if o != nil && o.DropoffPartner.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDropoffPartner gets a reference to the given NullableGetVaultMarketSupplyShipmentResponseDropoffPartner and assigns it to the DropoffPartner field.
-func (o *ListVaultMarketSupplyShipmentsItem) SetDropoffPartner(v GetVaultMarketSupplyShipmentResponseDropoffPartner) {
-	o.DropoffPartner.Set(&v)
-}
-// SetDropoffPartnerNil sets the value for DropoffPartner to be an explicit nil
-func (o *ListVaultMarketSupplyShipmentsItem) SetDropoffPartnerNil() {
-	o.DropoffPartner.Set(nil)
-}
-
-// UnsetDropoffPartner ensures that no value is present for DropoffPartner, not even an explicit nil
-func (o *ListVaultMarketSupplyShipmentsItem) UnsetDropoffPartner() {
-	o.DropoffPartner.Unset()
-}
-
-// GetInsured returns the Insured field value
-func (o *ListVaultMarketSupplyShipmentsItem) GetInsured() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Insured
-}
-
-// GetInsuredOk returns a tuple with the Insured field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyShipmentsItem) GetInsuredOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Insured, true
-}
-
-// SetInsured sets field value
-func (o *ListVaultMarketSupplyShipmentsItem) SetInsured(v bool) {
-	o.Insured = v
-}
-
-// GetDeclaredValueCents returns the DeclaredValueCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketSupplyShipmentsItem) GetDeclaredValueCents() float32 {
-	if o == nil || o.DeclaredValueCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.DeclaredValueCents.Get()
-}
-
-// GetDeclaredValueCentsOk returns a tuple with the DeclaredValueCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketSupplyShipmentsItem) GetDeclaredValueCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DeclaredValueCents.Get(), o.DeclaredValueCents.IsSet()
-}
-
-// HasDeclaredValueCents returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyShipmentsItem) HasDeclaredValueCents() bool {
-	if o != nil && o.DeclaredValueCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDeclaredValueCents gets a reference to the given NullableFloat32 and assigns it to the DeclaredValueCents field.
-func (o *ListVaultMarketSupplyShipmentsItem) SetDeclaredValueCents(v float32) {
-	o.DeclaredValueCents.Set(&v)
-}
-// SetDeclaredValueCentsNil sets the value for DeclaredValueCents to be an explicit nil
-func (o *ListVaultMarketSupplyShipmentsItem) SetDeclaredValueCentsNil() {
-	o.DeclaredValueCents.Set(nil)
-}
-
-// UnsetDeclaredValueCents ensures that no value is present for DeclaredValueCents, not even an explicit nil
-func (o *ListVaultMarketSupplyShipmentsItem) UnsetDeclaredValueCents() {
-	o.DeclaredValueCents.Unset()
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *ListVaultMarketSupplyShipmentsItem) GetCreatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyShipmentsItem) GetCreatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *ListVaultMarketSupplyShipmentsItem) SetCreatedAt(v string) {
-	o.CreatedAt = v
-}
-
-func (o ListVaultMarketSupplyShipmentsItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["receivedUnits"] = o.ReceivedUnits
-	}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["method"] = o.Method
-	}
-	if true {
-		toSerialize["units"] = o.Units
-	}
-	if o.LabelUrl.IsSet() {
-		toSerialize["labelUrl"] = o.LabelUrl.Get()
-	}
-	if o.TrackingCode.IsSet() {
-		toSerialize["trackingCode"] = o.TrackingCode.Get()
-	}
-	if o.Carrier.IsSet() {
-		toSerialize["carrier"] = o.Carrier.Get()
-	}
-	if o.LabelError.IsSet() {
-		toSerialize["labelError"] = o.LabelError.Get()
-	}
-	if o.DropoffCode.IsSet() {
-		toSerialize["dropoffCode"] = o.DropoffCode.Get()
-	}
-	if o.DropoffPartner.IsSet() {
-		toSerialize["dropoffPartner"] = o.DropoffPartner.Get()
-	}
-	if true {
-		toSerialize["insured"] = o.Insured
-	}
-	if o.DeclaredValueCents.IsSet() {
-		toSerialize["declaredValueCents"] = o.DeclaredValueCents.Get()
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketSupplyShipmentsItem struct {
-	value *ListVaultMarketSupplyShipmentsItem
-	isSet bool
-}
-
-func (v NullableListVaultMarketSupplyShipmentsItem) Get() *ListVaultMarketSupplyShipmentsItem {
-	return v.value
-}
-
-func (v *NullableListVaultMarketSupplyShipmentsItem) Set(val *ListVaultMarketSupplyShipmentsItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketSupplyShipmentsItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketSupplyShipmentsItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketSupplyShipmentsItem(val *ListVaultMarketSupplyShipmentsItem) *NullableListVaultMarketSupplyShipmentsItem {
-	return &NullableListVaultMarketSupplyShipmentsItem{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketSupplyShipmentsItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketSupplyShipmentsItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketSupplyShipmentsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListVaultMarketSupplyShipmentsResponse struct {
-	// The rows.
-	Data []ListVaultMarketSupplyShipmentsItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListVaultMarketSupplyShipmentsResponse instantiates a new ListVaultMarketSupplyShipmentsResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketSupplyShipmentsResponse(data []ListVaultMarketSupplyShipmentsItem) *ListVaultMarketSupplyShipmentsResponse {
-	this := ListVaultMarketSupplyShipmentsResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListVaultMarketSupplyShipmentsResponseWithDefaults instantiates a new ListVaultMarketSupplyShipmentsResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketSupplyShipmentsResponseWithDefaults() *ListVaultMarketSupplyShipmentsResponse {
-	this := ListVaultMarketSupplyShipmentsResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListVaultMarketSupplyShipmentsResponse) GetData() []ListVaultMarketSupplyShipmentsItem {
-	if o == nil {
-		var ret []ListVaultMarketSupplyShipmentsItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyShipmentsResponse) GetDataOk() ([]ListVaultMarketSupplyShipmentsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListVaultMarketSupplyShipmentsResponse) SetData(v []ListVaultMarketSupplyShipmentsItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListVaultMarketSupplyShipmentsResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyShipmentsResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyShipmentsResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListVaultMarketSupplyShipmentsResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListVaultMarketSupplyShipmentsResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketSupplyShipmentsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListVaultMarketSupplyShipmentsResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListVaultMarketSupplyShipmentsResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListVaultMarketSupplyShipmentsResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketSupplyShipmentsResponse struct {
-	value *ListVaultMarketSupplyShipmentsResponse
-	isSet bool
-}
-
-func (v NullableListVaultMarketSupplyShipmentsResponse) Get() *ListVaultMarketSupplyShipmentsResponse {
-	return v.value
-}
-
-func (v *NullableListVaultMarketSupplyShipmentsResponse) Set(val *ListVaultMarketSupplyShipmentsResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketSupplyShipmentsResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketSupplyShipmentsResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketSupplyShipmentsResponse(val *ListVaultMarketSupplyShipmentsResponse) *NullableListVaultMarketSupplyShipmentsResponse {
-	return &NullableListVaultMarketSupplyShipmentsResponse{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketSupplyShipmentsResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketSupplyShipmentsResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketValuationStatementsItem struct for ListVaultMarketValuationStatementsItem
-type ListVaultMarketValuationStatementsItem struct {
-	Id string `json:"id"`
-	Purpose string `json:"purpose"`
-	Title string `json:"title"`
-	AsOf string `json:"asOf"`
-	IssuedAt string `json:"issuedAt"`
-	Hash string `json:"hash"`
-	Units float32 `json:"units"`
-	MarkedUnits float32 `json:"markedUnits"`
-	TotalCents float32 `json:"totalCents"`
-	VerifyUrl string `json:"verifyUrl"`
-}
-
-// NewListVaultMarketValuationStatementsItem instantiates a new ListVaultMarketValuationStatementsItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketValuationStatementsItem(id string, purpose string, title string, asOf string, issuedAt string, hash string, units float32, markedUnits float32, totalCents float32, verifyUrl string) *ListVaultMarketValuationStatementsItem {
-	this := ListVaultMarketValuationStatementsItem{}
-	this.Id = id
-	this.Purpose = purpose
-	this.Title = title
-	this.AsOf = asOf
-	this.IssuedAt = issuedAt
-	this.Hash = hash
-	this.Units = units
-	this.MarkedUnits = markedUnits
-	this.TotalCents = totalCents
-	this.VerifyUrl = verifyUrl
-	return &this
-}
-
-// NewListVaultMarketValuationStatementsItemWithDefaults instantiates a new ListVaultMarketValuationStatementsItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketValuationStatementsItemWithDefaults() *ListVaultMarketValuationStatementsItem {
-	this := ListVaultMarketValuationStatementsItem{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *ListVaultMarketValuationStatementsItem) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketValuationStatementsItem) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListVaultMarketValuationStatementsItem) SetId(v string) {
-	o.Id = v
-}
-
-// GetPurpose returns the Purpose field value
-func (o *ListVaultMarketValuationStatementsItem) GetPurpose() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Purpose
-}
-
-// GetPurposeOk returns a tuple with the Purpose field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketValuationStatementsItem) GetPurposeOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Purpose, true
-}
-
-// SetPurpose sets field value
-func (o *ListVaultMarketValuationStatementsItem) SetPurpose(v string) {
-	o.Purpose = v
-}
-
-// GetTitle returns the Title field value
-func (o *ListVaultMarketValuationStatementsItem) GetTitle() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Title
-}
-
-// GetTitleOk returns a tuple with the Title field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketValuationStatementsItem) GetTitleOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Title, true
-}
-
-// SetTitle sets field value
-func (o *ListVaultMarketValuationStatementsItem) SetTitle(v string) {
-	o.Title = v
-}
-
-// GetAsOf returns the AsOf field value
-func (o *ListVaultMarketValuationStatementsItem) GetAsOf() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.AsOf
-}
-
-// GetAsOfOk returns a tuple with the AsOf field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketValuationStatementsItem) GetAsOfOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.AsOf, true
-}
-
-// SetAsOf sets field value
-func (o *ListVaultMarketValuationStatementsItem) SetAsOf(v string) {
-	o.AsOf = v
-}
-
-// GetIssuedAt returns the IssuedAt field value
-func (o *ListVaultMarketValuationStatementsItem) GetIssuedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.IssuedAt
-}
-
-// GetIssuedAtOk returns a tuple with the IssuedAt field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketValuationStatementsItem) GetIssuedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.IssuedAt, true
-}
-
-// SetIssuedAt sets field value
-func (o *ListVaultMarketValuationStatementsItem) SetIssuedAt(v string) {
-	o.IssuedAt = v
-}
-
-// GetHash returns the Hash field value
-func (o *ListVaultMarketValuationStatementsItem) GetHash() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Hash
-}
-
-// GetHashOk returns a tuple with the Hash field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketValuationStatementsItem) GetHashOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Hash, true
-}
-
-// SetHash sets field value
-func (o *ListVaultMarketValuationStatementsItem) SetHash(v string) {
-	o.Hash = v
-}
-
-// GetUnits returns the Units field value
-func (o *ListVaultMarketValuationStatementsItem) GetUnits() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Units
-}
-
-// GetUnitsOk returns a tuple with the Units field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketValuationStatementsItem) GetUnitsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Units, true
-}
-
-// SetUnits sets field value
-func (o *ListVaultMarketValuationStatementsItem) SetUnits(v float32) {
-	o.Units = v
-}
-
-// GetMarkedUnits returns the MarkedUnits field value
-func (o *ListVaultMarketValuationStatementsItem) GetMarkedUnits() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.MarkedUnits
-}
-
-// GetMarkedUnitsOk returns a tuple with the MarkedUnits field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketValuationStatementsItem) GetMarkedUnitsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MarkedUnits, true
-}
-
-// SetMarkedUnits sets field value
-func (o *ListVaultMarketValuationStatementsItem) SetMarkedUnits(v float32) {
-	o.MarkedUnits = v
-}
-
-// GetTotalCents returns the TotalCents field value
-func (o *ListVaultMarketValuationStatementsItem) GetTotalCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.TotalCents
-}
-
-// GetTotalCentsOk returns a tuple with the TotalCents field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketValuationStatementsItem) GetTotalCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.TotalCents, true
-}
-
-// SetTotalCents sets field value
-func (o *ListVaultMarketValuationStatementsItem) SetTotalCents(v float32) {
-	o.TotalCents = v
-}
-
-// GetVerifyUrl returns the VerifyUrl field value
-func (o *ListVaultMarketValuationStatementsItem) GetVerifyUrl() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.VerifyUrl
-}
-
-// GetVerifyUrlOk returns a tuple with the VerifyUrl field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketValuationStatementsItem) GetVerifyUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.VerifyUrl, true
-}
-
-// SetVerifyUrl sets field value
-func (o *ListVaultMarketValuationStatementsItem) SetVerifyUrl(v string) {
-	o.VerifyUrl = v
-}
-
-func (o ListVaultMarketValuationStatementsItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["purpose"] = o.Purpose
-	}
-	if true {
-		toSerialize["title"] = o.Title
-	}
-	if true {
-		toSerialize["asOf"] = o.AsOf
-	}
-	if true {
-		toSerialize["issuedAt"] = o.IssuedAt
-	}
-	if true {
-		toSerialize["hash"] = o.Hash
-	}
-	if true {
-		toSerialize["units"] = o.Units
-	}
-	if true {
-		toSerialize["markedUnits"] = o.MarkedUnits
-	}
-	if true {
-		toSerialize["totalCents"] = o.TotalCents
-	}
-	if true {
-		toSerialize["verifyUrl"] = o.VerifyUrl
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketValuationStatementsItem struct {
-	value *ListVaultMarketValuationStatementsItem
-	isSet bool
-}
-
-func (v NullableListVaultMarketValuationStatementsItem) Get() *ListVaultMarketValuationStatementsItem {
-	return v.value
-}
-
-func (v *NullableListVaultMarketValuationStatementsItem) Set(val *ListVaultMarketValuationStatementsItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketValuationStatementsItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketValuationStatementsItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketValuationStatementsItem(val *ListVaultMarketValuationStatementsItem) *NullableListVaultMarketValuationStatementsItem {
-	return &NullableListVaultMarketValuationStatementsItem{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketValuationStatementsItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketValuationStatementsItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketValuationStatementsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListVaultMarketValuationStatementsResponse struct {
-	// The rows.
-	Data []ListVaultMarketValuationStatementsItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListVaultMarketValuationStatementsResponse instantiates a new ListVaultMarketValuationStatementsResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketValuationStatementsResponse(data []ListVaultMarketValuationStatementsItem) *ListVaultMarketValuationStatementsResponse {
-	this := ListVaultMarketValuationStatementsResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListVaultMarketValuationStatementsResponseWithDefaults instantiates a new ListVaultMarketValuationStatementsResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketValuationStatementsResponseWithDefaults() *ListVaultMarketValuationStatementsResponse {
-	this := ListVaultMarketValuationStatementsResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListVaultMarketValuationStatementsResponse) GetData() []ListVaultMarketValuationStatementsItem {
-	if o == nil {
-		var ret []ListVaultMarketValuationStatementsItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketValuationStatementsResponse) GetDataOk() ([]ListVaultMarketValuationStatementsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListVaultMarketValuationStatementsResponse) SetData(v []ListVaultMarketValuationStatementsItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListVaultMarketValuationStatementsResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketValuationStatementsResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListVaultMarketValuationStatementsResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListVaultMarketValuationStatementsResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListVaultMarketValuationStatementsResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketValuationStatementsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListVaultMarketValuationStatementsResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListVaultMarketValuationStatementsResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListVaultMarketValuationStatementsResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketValuationStatementsResponse struct {
-	value *ListVaultMarketValuationStatementsResponse
-	isSet bool
-}
-
-func (v NullableListVaultMarketValuationStatementsResponse) Get() *ListVaultMarketValuationStatementsResponse {
-	return v.value
-}
-
-func (v *NullableListVaultMarketValuationStatementsResponse) Set(val *ListVaultMarketValuationStatementsResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketValuationStatementsResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketValuationStatementsResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketValuationStatementsResponse(val *ListVaultMarketValuationStatementsResponse) *NullableListVaultMarketValuationStatementsResponse {
-	return &NullableListVaultMarketValuationStatementsResponse{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketValuationStatementsResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketValuationStatementsResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketVaultSuggestionsItem struct for ListVaultMarketVaultSuggestionsItem
-type ListVaultMarketVaultSuggestionsItem struct {
-	InventoryItemId string `json:"inventoryItemId"`
-	Title NullableString `json:"title,omitempty"`
-	ImageUrl NullableString `json:"imageUrl,omitempty"`
-	// Units of the item not yet in the vault.
-	UnitsToSend float32 `json:"unitsToSend"`
-	BookKey string `json:"bookKey"`
-	VariantId string `json:"variantId"`
-	// The condition it would go into the vault as (the seller can change it when sending).
-	Condition string `json:"condition"`
-	GradeKey NullableString `json:"gradeKey,omitempty"`
-	Market GetVaultMarketVaultSuggestionItemResponseSuggestionMarket `json:"market"`
-	InstantExit GetVaultMarketVaultSuggestionItemResponseSuggestionInstantExit `json:"instantExit"`
-	ListPriceCents NullableFloat32 `json:"listPriceCents,omitempty"`
-	ExitVsListBps NullableFloat32 `json:"exitVsListBps,omitempty"`
-	ExitBasis NullableString `json:"exitBasis,omitempty"`
-	DaysListed NullableFloat32 `json:"daysListed,omitempty"`
-	VaultFee GetVaultMarketVaultSuggestionItemResponseSuggestionVaultFee `json:"vaultFee"`
-	Score float32 `json:"score"`
-	Strength string `json:"strength"`
-	Parts GetVaultMarketVaultSuggestionItemResponseSuggestionParts `json:"parts"`
-	Reasons []string `json:"reasons"`
-	// Where the market lives on the web (the buyer-side market page).
-	MarketPath string `json:"marketPath"`
-	Fractionalize NullableGetVaultMarketVaultSuggestionItemResponseSuggestionFractionalize `json:"fractionalize,omitempty"`
-}
-
-// NewListVaultMarketVaultSuggestionsItem instantiates a new ListVaultMarketVaultSuggestionsItem object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketVaultSuggestionsItem(inventoryItemId string, unitsToSend float32, bookKey string, variantId string, condition string, market GetVaultMarketVaultSuggestionItemResponseSuggestionMarket, instantExit GetVaultMarketVaultSuggestionItemResponseSuggestionInstantExit, vaultFee GetVaultMarketVaultSuggestionItemResponseSuggestionVaultFee, score float32, strength string, parts GetVaultMarketVaultSuggestionItemResponseSuggestionParts, reasons []string, marketPath string) *ListVaultMarketVaultSuggestionsItem {
-	this := ListVaultMarketVaultSuggestionsItem{}
-	this.InventoryItemId = inventoryItemId
-	this.UnitsToSend = unitsToSend
-	this.BookKey = bookKey
-	this.VariantId = variantId
-	this.Condition = condition
-	this.Market = market
-	this.InstantExit = instantExit
-	this.VaultFee = vaultFee
-	this.Score = score
-	this.Strength = strength
-	this.Parts = parts
-	this.Reasons = reasons
-	this.MarketPath = marketPath
-	return &this
-}
-
-// NewListVaultMarketVaultSuggestionsItemWithDefaults instantiates a new ListVaultMarketVaultSuggestionsItem object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketVaultSuggestionsItemWithDefaults() *ListVaultMarketVaultSuggestionsItem {
-	this := ListVaultMarketVaultSuggestionsItem{}
-	return &this
-}
-
-// GetInventoryItemId returns the InventoryItemId field value
-func (o *ListVaultMarketVaultSuggestionsItem) GetInventoryItemId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.InventoryItemId
-}
-
-// GetInventoryItemIdOk returns a tuple with the InventoryItemId field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) GetInventoryItemIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.InventoryItemId, true
-}
-
-// SetInventoryItemId sets field value
-func (o *ListVaultMarketVaultSuggestionsItem) SetInventoryItemId(v string) {
-	o.InventoryItemId = v
-}
-
-// GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketVaultSuggestionsItem) GetTitle() string {
-	if o == nil || o.Title.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Title.Get()
-}
-
-// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketVaultSuggestionsItem) GetTitleOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Title.Get(), o.Title.IsSet()
-}
-
-// HasTitle returns a boolean if a field has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) HasTitle() bool {
-	if o != nil && o.Title.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetTitle gets a reference to the given NullableString and assigns it to the Title field.
-func (o *ListVaultMarketVaultSuggestionsItem) SetTitle(v string) {
-	o.Title.Set(&v)
-}
-// SetTitleNil sets the value for Title to be an explicit nil
-func (o *ListVaultMarketVaultSuggestionsItem) SetTitleNil() {
-	o.Title.Set(nil)
-}
-
-// UnsetTitle ensures that no value is present for Title, not even an explicit nil
-func (o *ListVaultMarketVaultSuggestionsItem) UnsetTitle() {
-	o.Title.Unset()
-}
-
-// GetImageUrl returns the ImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketVaultSuggestionsItem) GetImageUrl() string {
-	if o == nil || o.ImageUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ImageUrl.Get()
-}
-
-// GetImageUrlOk returns a tuple with the ImageUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketVaultSuggestionsItem) GetImageUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ImageUrl.Get(), o.ImageUrl.IsSet()
-}
-
-// HasImageUrl returns a boolean if a field has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) HasImageUrl() bool {
-	if o != nil && o.ImageUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetImageUrl gets a reference to the given NullableString and assigns it to the ImageUrl field.
-func (o *ListVaultMarketVaultSuggestionsItem) SetImageUrl(v string) {
-	o.ImageUrl.Set(&v)
-}
-// SetImageUrlNil sets the value for ImageUrl to be an explicit nil
-func (o *ListVaultMarketVaultSuggestionsItem) SetImageUrlNil() {
-	o.ImageUrl.Set(nil)
-}
-
-// UnsetImageUrl ensures that no value is present for ImageUrl, not even an explicit nil
-func (o *ListVaultMarketVaultSuggestionsItem) UnsetImageUrl() {
-	o.ImageUrl.Unset()
-}
-
-// GetUnitsToSend returns the UnitsToSend field value
-func (o *ListVaultMarketVaultSuggestionsItem) GetUnitsToSend() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.UnitsToSend
-}
-
-// GetUnitsToSendOk returns a tuple with the UnitsToSend field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) GetUnitsToSendOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UnitsToSend, true
-}
-
-// SetUnitsToSend sets field value
-func (o *ListVaultMarketVaultSuggestionsItem) SetUnitsToSend(v float32) {
-	o.UnitsToSend = v
-}
-
-// GetBookKey returns the BookKey field value
-func (o *ListVaultMarketVaultSuggestionsItem) GetBookKey() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.BookKey
-}
-
-// GetBookKeyOk returns a tuple with the BookKey field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) GetBookKeyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.BookKey, true
-}
-
-// SetBookKey sets field value
-func (o *ListVaultMarketVaultSuggestionsItem) SetBookKey(v string) {
-	o.BookKey = v
-}
-
-// GetVariantId returns the VariantId field value
-func (o *ListVaultMarketVaultSuggestionsItem) GetVariantId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.VariantId
-}
-
-// GetVariantIdOk returns a tuple with the VariantId field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) GetVariantIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.VariantId, true
-}
-
-// SetVariantId sets field value
-func (o *ListVaultMarketVaultSuggestionsItem) SetVariantId(v string) {
-	o.VariantId = v
-}
-
-// GetCondition returns the Condition field value
-func (o *ListVaultMarketVaultSuggestionsItem) GetCondition() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Condition
-}
-
-// GetConditionOk returns a tuple with the Condition field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) GetConditionOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Condition, true
-}
-
-// SetCondition sets field value
-func (o *ListVaultMarketVaultSuggestionsItem) SetCondition(v string) {
-	o.Condition = v
-}
-
-// GetGradeKey returns the GradeKey field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketVaultSuggestionsItem) GetGradeKey() string {
-	if o == nil || o.GradeKey.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.GradeKey.Get()
-}
-
-// GetGradeKeyOk returns a tuple with the GradeKey field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketVaultSuggestionsItem) GetGradeKeyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.GradeKey.Get(), o.GradeKey.IsSet()
-}
-
-// HasGradeKey returns a boolean if a field has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) HasGradeKey() bool {
-	if o != nil && o.GradeKey.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetGradeKey gets a reference to the given NullableString and assigns it to the GradeKey field.
-func (o *ListVaultMarketVaultSuggestionsItem) SetGradeKey(v string) {
-	o.GradeKey.Set(&v)
-}
-// SetGradeKeyNil sets the value for GradeKey to be an explicit nil
-func (o *ListVaultMarketVaultSuggestionsItem) SetGradeKeyNil() {
-	o.GradeKey.Set(nil)
-}
-
-// UnsetGradeKey ensures that no value is present for GradeKey, not even an explicit nil
-func (o *ListVaultMarketVaultSuggestionsItem) UnsetGradeKey() {
-	o.GradeKey.Unset()
-}
-
-// GetMarket returns the Market field value
-func (o *ListVaultMarketVaultSuggestionsItem) GetMarket() GetVaultMarketVaultSuggestionItemResponseSuggestionMarket {
-	if o == nil {
-		var ret GetVaultMarketVaultSuggestionItemResponseSuggestionMarket
-		return ret
-	}
-
-	return o.Market
-}
-
-// GetMarketOk returns a tuple with the Market field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) GetMarketOk() (*GetVaultMarketVaultSuggestionItemResponseSuggestionMarket, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Market, true
-}
-
-// SetMarket sets field value
-func (o *ListVaultMarketVaultSuggestionsItem) SetMarket(v GetVaultMarketVaultSuggestionItemResponseSuggestionMarket) {
-	o.Market = v
-}
-
-// GetInstantExit returns the InstantExit field value
-func (o *ListVaultMarketVaultSuggestionsItem) GetInstantExit() GetVaultMarketVaultSuggestionItemResponseSuggestionInstantExit {
-	if o == nil {
-		var ret GetVaultMarketVaultSuggestionItemResponseSuggestionInstantExit
-		return ret
-	}
-
-	return o.InstantExit
-}
-
-// GetInstantExitOk returns a tuple with the InstantExit field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) GetInstantExitOk() (*GetVaultMarketVaultSuggestionItemResponseSuggestionInstantExit, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.InstantExit, true
-}
-
-// SetInstantExit sets field value
-func (o *ListVaultMarketVaultSuggestionsItem) SetInstantExit(v GetVaultMarketVaultSuggestionItemResponseSuggestionInstantExit) {
-	o.InstantExit = v
-}
-
-// GetListPriceCents returns the ListPriceCents field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketVaultSuggestionsItem) GetListPriceCents() float32 {
-	if o == nil || o.ListPriceCents.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.ListPriceCents.Get()
-}
-
-// GetListPriceCentsOk returns a tuple with the ListPriceCents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketVaultSuggestionsItem) GetListPriceCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ListPriceCents.Get(), o.ListPriceCents.IsSet()
-}
-
-// HasListPriceCents returns a boolean if a field has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) HasListPriceCents() bool {
-	if o != nil && o.ListPriceCents.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetListPriceCents gets a reference to the given NullableFloat32 and assigns it to the ListPriceCents field.
-func (o *ListVaultMarketVaultSuggestionsItem) SetListPriceCents(v float32) {
-	o.ListPriceCents.Set(&v)
-}
-// SetListPriceCentsNil sets the value for ListPriceCents to be an explicit nil
-func (o *ListVaultMarketVaultSuggestionsItem) SetListPriceCentsNil() {
-	o.ListPriceCents.Set(nil)
-}
-
-// UnsetListPriceCents ensures that no value is present for ListPriceCents, not even an explicit nil
-func (o *ListVaultMarketVaultSuggestionsItem) UnsetListPriceCents() {
-	o.ListPriceCents.Unset()
-}
-
-// GetExitVsListBps returns the ExitVsListBps field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketVaultSuggestionsItem) GetExitVsListBps() float32 {
-	if o == nil || o.ExitVsListBps.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.ExitVsListBps.Get()
-}
-
-// GetExitVsListBpsOk returns a tuple with the ExitVsListBps field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketVaultSuggestionsItem) GetExitVsListBpsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ExitVsListBps.Get(), o.ExitVsListBps.IsSet()
-}
-
-// HasExitVsListBps returns a boolean if a field has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) HasExitVsListBps() bool {
-	if o != nil && o.ExitVsListBps.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetExitVsListBps gets a reference to the given NullableFloat32 and assigns it to the ExitVsListBps field.
-func (o *ListVaultMarketVaultSuggestionsItem) SetExitVsListBps(v float32) {
-	o.ExitVsListBps.Set(&v)
-}
-// SetExitVsListBpsNil sets the value for ExitVsListBps to be an explicit nil
-func (o *ListVaultMarketVaultSuggestionsItem) SetExitVsListBpsNil() {
-	o.ExitVsListBps.Set(nil)
-}
-
-// UnsetExitVsListBps ensures that no value is present for ExitVsListBps, not even an explicit nil
-func (o *ListVaultMarketVaultSuggestionsItem) UnsetExitVsListBps() {
-	o.ExitVsListBps.Unset()
-}
-
-// GetExitBasis returns the ExitBasis field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketVaultSuggestionsItem) GetExitBasis() string {
-	if o == nil || o.ExitBasis.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ExitBasis.Get()
-}
-
-// GetExitBasisOk returns a tuple with the ExitBasis field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketVaultSuggestionsItem) GetExitBasisOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ExitBasis.Get(), o.ExitBasis.IsSet()
-}
-
-// HasExitBasis returns a boolean if a field has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) HasExitBasis() bool {
-	if o != nil && o.ExitBasis.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetExitBasis gets a reference to the given NullableString and assigns it to the ExitBasis field.
-func (o *ListVaultMarketVaultSuggestionsItem) SetExitBasis(v string) {
-	o.ExitBasis.Set(&v)
-}
-// SetExitBasisNil sets the value for ExitBasis to be an explicit nil
-func (o *ListVaultMarketVaultSuggestionsItem) SetExitBasisNil() {
-	o.ExitBasis.Set(nil)
-}
-
-// UnsetExitBasis ensures that no value is present for ExitBasis, not even an explicit nil
-func (o *ListVaultMarketVaultSuggestionsItem) UnsetExitBasis() {
-	o.ExitBasis.Unset()
-}
-
-// GetDaysListed returns the DaysListed field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketVaultSuggestionsItem) GetDaysListed() float32 {
-	if o == nil || o.DaysListed.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.DaysListed.Get()
-}
-
-// GetDaysListedOk returns a tuple with the DaysListed field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketVaultSuggestionsItem) GetDaysListedOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DaysListed.Get(), o.DaysListed.IsSet()
-}
-
-// HasDaysListed returns a boolean if a field has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) HasDaysListed() bool {
-	if o != nil && o.DaysListed.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDaysListed gets a reference to the given NullableFloat32 and assigns it to the DaysListed field.
-func (o *ListVaultMarketVaultSuggestionsItem) SetDaysListed(v float32) {
-	o.DaysListed.Set(&v)
-}
-// SetDaysListedNil sets the value for DaysListed to be an explicit nil
-func (o *ListVaultMarketVaultSuggestionsItem) SetDaysListedNil() {
-	o.DaysListed.Set(nil)
-}
-
-// UnsetDaysListed ensures that no value is present for DaysListed, not even an explicit nil
-func (o *ListVaultMarketVaultSuggestionsItem) UnsetDaysListed() {
-	o.DaysListed.Unset()
-}
-
-// GetVaultFee returns the VaultFee field value
-func (o *ListVaultMarketVaultSuggestionsItem) GetVaultFee() GetVaultMarketVaultSuggestionItemResponseSuggestionVaultFee {
-	if o == nil {
-		var ret GetVaultMarketVaultSuggestionItemResponseSuggestionVaultFee
-		return ret
-	}
-
-	return o.VaultFee
-}
-
-// GetVaultFeeOk returns a tuple with the VaultFee field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) GetVaultFeeOk() (*GetVaultMarketVaultSuggestionItemResponseSuggestionVaultFee, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.VaultFee, true
-}
-
-// SetVaultFee sets field value
-func (o *ListVaultMarketVaultSuggestionsItem) SetVaultFee(v GetVaultMarketVaultSuggestionItemResponseSuggestionVaultFee) {
-	o.VaultFee = v
-}
-
-// GetScore returns the Score field value
-func (o *ListVaultMarketVaultSuggestionsItem) GetScore() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Score
-}
-
-// GetScoreOk returns a tuple with the Score field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) GetScoreOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Score, true
-}
-
-// SetScore sets field value
-func (o *ListVaultMarketVaultSuggestionsItem) SetScore(v float32) {
-	o.Score = v
-}
-
-// GetStrength returns the Strength field value
-func (o *ListVaultMarketVaultSuggestionsItem) GetStrength() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Strength
-}
-
-// GetStrengthOk returns a tuple with the Strength field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) GetStrengthOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Strength, true
-}
-
-// SetStrength sets field value
-func (o *ListVaultMarketVaultSuggestionsItem) SetStrength(v string) {
-	o.Strength = v
-}
-
-// GetParts returns the Parts field value
-func (o *ListVaultMarketVaultSuggestionsItem) GetParts() GetVaultMarketVaultSuggestionItemResponseSuggestionParts {
-	if o == nil {
-		var ret GetVaultMarketVaultSuggestionItemResponseSuggestionParts
-		return ret
-	}
-
-	return o.Parts
-}
-
-// GetPartsOk returns a tuple with the Parts field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) GetPartsOk() (*GetVaultMarketVaultSuggestionItemResponseSuggestionParts, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Parts, true
-}
-
-// SetParts sets field value
-func (o *ListVaultMarketVaultSuggestionsItem) SetParts(v GetVaultMarketVaultSuggestionItemResponseSuggestionParts) {
-	o.Parts = v
-}
-
-// GetReasons returns the Reasons field value
-func (o *ListVaultMarketVaultSuggestionsItem) GetReasons() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Reasons
-}
-
-// GetReasonsOk returns a tuple with the Reasons field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) GetReasonsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Reasons, true
-}
-
-// SetReasons sets field value
-func (o *ListVaultMarketVaultSuggestionsItem) SetReasons(v []string) {
-	o.Reasons = v
-}
-
-// GetMarketPath returns the MarketPath field value
-func (o *ListVaultMarketVaultSuggestionsItem) GetMarketPath() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.MarketPath
-}
-
-// GetMarketPathOk returns a tuple with the MarketPath field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) GetMarketPathOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MarketPath, true
-}
-
-// SetMarketPath sets field value
-func (o *ListVaultMarketVaultSuggestionsItem) SetMarketPath(v string) {
-	o.MarketPath = v
-}
-
-// GetFractionalize returns the Fractionalize field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketVaultSuggestionsItem) GetFractionalize() GetVaultMarketVaultSuggestionItemResponseSuggestionFractionalize {
-	if o == nil || o.Fractionalize.Get() == nil {
-		var ret GetVaultMarketVaultSuggestionItemResponseSuggestionFractionalize
-		return ret
-	}
-	return *o.Fractionalize.Get()
-}
-
-// GetFractionalizeOk returns a tuple with the Fractionalize field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketVaultSuggestionsItem) GetFractionalizeOk() (*GetVaultMarketVaultSuggestionItemResponseSuggestionFractionalize, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Fractionalize.Get(), o.Fractionalize.IsSet()
-}
-
-// HasFractionalize returns a boolean if a field has been set.
-func (o *ListVaultMarketVaultSuggestionsItem) HasFractionalize() bool {
-	if o != nil && o.Fractionalize.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetFractionalize gets a reference to the given NullableGetVaultMarketVaultSuggestionItemResponseSuggestionFractionalize and assigns it to the Fractionalize field.
-func (o *ListVaultMarketVaultSuggestionsItem) SetFractionalize(v GetVaultMarketVaultSuggestionItemResponseSuggestionFractionalize) {
-	o.Fractionalize.Set(&v)
-}
-// SetFractionalizeNil sets the value for Fractionalize to be an explicit nil
-func (o *ListVaultMarketVaultSuggestionsItem) SetFractionalizeNil() {
-	o.Fractionalize.Set(nil)
-}
-
-// UnsetFractionalize ensures that no value is present for Fractionalize, not even an explicit nil
-func (o *ListVaultMarketVaultSuggestionsItem) UnsetFractionalize() {
-	o.Fractionalize.Unset()
-}
-
-func (o ListVaultMarketVaultSuggestionsItem) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["inventoryItemId"] = o.InventoryItemId
-	}
-	if o.Title.IsSet() {
-		toSerialize["title"] = o.Title.Get()
-	}
-	if o.ImageUrl.IsSet() {
-		toSerialize["imageUrl"] = o.ImageUrl.Get()
-	}
-	if true {
-		toSerialize["unitsToSend"] = o.UnitsToSend
-	}
-	if true {
-		toSerialize["bookKey"] = o.BookKey
-	}
-	if true {
-		toSerialize["variantId"] = o.VariantId
-	}
-	if true {
-		toSerialize["condition"] = o.Condition
-	}
-	if o.GradeKey.IsSet() {
-		toSerialize["gradeKey"] = o.GradeKey.Get()
-	}
-	if true {
-		toSerialize["market"] = o.Market
-	}
-	if true {
-		toSerialize["instantExit"] = o.InstantExit
-	}
-	if o.ListPriceCents.IsSet() {
-		toSerialize["listPriceCents"] = o.ListPriceCents.Get()
-	}
-	if o.ExitVsListBps.IsSet() {
-		toSerialize["exitVsListBps"] = o.ExitVsListBps.Get()
-	}
-	if o.ExitBasis.IsSet() {
-		toSerialize["exitBasis"] = o.ExitBasis.Get()
-	}
-	if o.DaysListed.IsSet() {
-		toSerialize["daysListed"] = o.DaysListed.Get()
-	}
-	if true {
-		toSerialize["vaultFee"] = o.VaultFee
-	}
-	if true {
-		toSerialize["score"] = o.Score
-	}
-	if true {
-		toSerialize["strength"] = o.Strength
-	}
-	if true {
-		toSerialize["parts"] = o.Parts
-	}
-	if true {
-		toSerialize["reasons"] = o.Reasons
-	}
-	if true {
-		toSerialize["marketPath"] = o.MarketPath
-	}
-	if o.Fractionalize.IsSet() {
-		toSerialize["fractionalize"] = o.Fractionalize.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketVaultSuggestionsItem struct {
-	value *ListVaultMarketVaultSuggestionsItem
-	isSet bool
-}
-
-func (v NullableListVaultMarketVaultSuggestionsItem) Get() *ListVaultMarketVaultSuggestionsItem {
-	return v.value
-}
-
-func (v *NullableListVaultMarketVaultSuggestionsItem) Set(val *ListVaultMarketVaultSuggestionsItem) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketVaultSuggestionsItem) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketVaultSuggestionsItem) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketVaultSuggestionsItem(val *ListVaultMarketVaultSuggestionsItem) *NullableListVaultMarketVaultSuggestionsItem {
-	return &NullableListVaultMarketVaultSuggestionsItem{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketVaultSuggestionsItem) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketVaultSuggestionsItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketVaultSuggestionsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListVaultMarketVaultSuggestionsResponse struct {
-	// The rows.
-	Data []ListVaultMarketVaultSuggestionsItem `json:"data"`
-	Pagination *Pagination `json:"pagination,omitempty"`
-	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
-}
-
-// NewListVaultMarketVaultSuggestionsResponse instantiates a new ListVaultMarketVaultSuggestionsResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListVaultMarketVaultSuggestionsResponse(data []ListVaultMarketVaultSuggestionsItem) *ListVaultMarketVaultSuggestionsResponse {
-	this := ListVaultMarketVaultSuggestionsResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewListVaultMarketVaultSuggestionsResponseWithDefaults instantiates a new ListVaultMarketVaultSuggestionsResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketVaultSuggestionsResponseWithDefaults() *ListVaultMarketVaultSuggestionsResponse {
-	this := ListVaultMarketVaultSuggestionsResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *ListVaultMarketVaultSuggestionsResponse) GetData() []ListVaultMarketVaultSuggestionsItem {
-	if o == nil {
-		var ret []ListVaultMarketVaultSuggestionsItem
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketVaultSuggestionsResponse) GetDataOk() ([]ListVaultMarketVaultSuggestionsItem, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Data, true
-}
-
-// SetData sets field value
-func (o *ListVaultMarketVaultSuggestionsResponse) SetData(v []ListVaultMarketVaultSuggestionsItem) {
-	o.Data = v
-}
-
-// GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListVaultMarketVaultSuggestionsResponse) GetPagination() Pagination {
-	if o == nil || o.Pagination == nil {
-		var ret Pagination
-		return ret
-	}
-	return *o.Pagination
-}
-
-// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketVaultSuggestionsResponse) GetPaginationOk() (*Pagination, bool) {
-	if o == nil || o.Pagination == nil {
-		return nil, false
-	}
-	return o.Pagination, true
-}
-
-// HasPagination returns a boolean if a field has been set.
-func (o *ListVaultMarketVaultSuggestionsResponse) HasPagination() bool {
-	if o != nil && o.Pagination != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListVaultMarketVaultSuggestionsResponse) SetPagination(v Pagination) {
-	o.Pagination = &v
-}
-
-// GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListVaultMarketVaultSuggestionsResponse) GetMeta() map[string]map[string]interface{} {
-	if o == nil || o.Meta == nil {
-		var ret map[string]map[string]interface{}
-		return ret
-	}
-	return o.Meta
-}
-
-// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketVaultSuggestionsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || o.Meta == nil {
-		return nil, false
-	}
-	return o.Meta, true
-}
-
-// HasMeta returns a boolean if a field has been set.
-func (o *ListVaultMarketVaultSuggestionsResponse) HasMeta() bool {
-	if o != nil && o.Meta != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListVaultMarketVaultSuggestionsResponse) SetMeta(v map[string]map[string]interface{}) {
-	o.Meta = v
-}
-
-func (o ListVaultMarketVaultSuggestionsResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	if o.Pagination != nil {
-		toSerialize["pagination"] = o.Pagination
-	}
-	if o.Meta != nil {
-		toSerialize["meta"] = o.Meta
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListVaultMarketVaultSuggestionsResponse struct {
-	value *ListVaultMarketVaultSuggestionsResponse
-	isSet bool
-}
-
-func (v NullableListVaultMarketVaultSuggestionsResponse) Get() *ListVaultMarketVaultSuggestionsResponse {
-	return v.value
-}
-
-func (v *NullableListVaultMarketVaultSuggestionsResponse) Set(val *ListVaultMarketVaultSuggestionsResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListVaultMarketVaultSuggestionsResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListVaultMarketVaultSuggestionsResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListVaultMarketVaultSuggestionsResponse(val *ListVaultMarketVaultSuggestionsResponse) *NullableListVaultMarketVaultSuggestionsResponse {
-	return &NullableListVaultMarketVaultSuggestionsResponse{value: val, isSet: true}
-}
-
-func (v NullableListVaultMarketVaultSuggestionsResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListVaultMarketVaultSuggestionsResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListVaultMarketWatchlistItem struct for ListVaultMarketWatchlistItem
-type ListVaultMarketWatchlistItem struct {
-	AddedAt string `json:"addedAt"`
-	MarkQuality NullableString `json:"markQuality,omitempty"`
-	MarkCents float32 `json:"markCents"`
+	CreatedAt time.Time `json:"createdAt"`
+	UserId string `json:"userId"`
 	Day string `json:"day"`
-	Change24hBps NullableFloat32 `json:"change24hBps,omitempty"`
-	Change7dBps NullableFloat32 `json:"change7dBps,omitempty"`
-	Sparkline []GetVaultMarketWidgetMarkResponsePoints `json:"sparkline"`
-	Name NullableString `json:"name,omitempty"`
-	Label NullableString `json:"label,omitempty"`
-	ImageUrl NullableString `json:"imageUrl,omitempty"`
+	Cents float32 `json:"cents"`
 	BookKey string `json:"bookKey"`
+	InstructionId NullableString `json:"instructionId,omitempty"`
 }
 
-// NewListVaultMarketWatchlistItem instantiates a new ListVaultMarketWatchlistItem object
+// NewListVaultMarketProRewardsItem instantiates a new ListVaultMarketProRewardsItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListVaultMarketWatchlistItem(addedAt string, markCents float32, day string, sparkline []GetVaultMarketWidgetMarkResponsePoints, bookKey string) *ListVaultMarketWatchlistItem {
-	this := ListVaultMarketWatchlistItem{}
-	this.AddedAt = addedAt
-	this.MarkCents = markCents
+func NewListVaultMarketProRewardsItem(id string, createdAt time.Time, userId string, day string, cents float32, bookKey string) *ListVaultMarketProRewardsItem {
+	this := ListVaultMarketProRewardsItem{}
+	this.Id = id
+	this.CreatedAt = createdAt
+	this.UserId = userId
 	this.Day = day
-	this.Sparkline = sparkline
+	this.Cents = cents
 	this.BookKey = bookKey
 	return &this
 }
 
-// NewListVaultMarketWatchlistItemWithDefaults instantiates a new ListVaultMarketWatchlistItem object
+// NewListVaultMarketProRewardsItemWithDefaults instantiates a new ListVaultMarketProRewardsItem object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketWatchlistItemWithDefaults() *ListVaultMarketWatchlistItem {
-	this := ListVaultMarketWatchlistItem{}
+func NewListVaultMarketProRewardsItemWithDefaults() *ListVaultMarketProRewardsItem {
+	this := ListVaultMarketProRewardsItem{}
 	return &this
 }
 
-// GetAddedAt returns the AddedAt field value
-func (o *ListVaultMarketWatchlistItem) GetAddedAt() string {
+// GetId returns the Id field value
+func (o *ListVaultMarketProRewardsItem) GetId() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.AddedAt
+	return o.Id
 }
 
-// GetAddedAtOk returns a tuple with the AddedAt field value
+// GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketWatchlistItem) GetAddedAtOk() (*string, bool) {
+func (o *ListVaultMarketProRewardsItem) GetIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.AddedAt, true
+	return &o.Id, true
 }
 
-// SetAddedAt sets field value
-func (o *ListVaultMarketWatchlistItem) SetAddedAt(v string) {
-	o.AddedAt = v
+// SetId sets field value
+func (o *ListVaultMarketProRewardsItem) SetId(v string) {
+	o.Id = v
 }
 
-// GetMarkQuality returns the MarkQuality field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketWatchlistItem) GetMarkQuality() string {
-	if o == nil || o.MarkQuality.Get() == nil {
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListVaultMarketProRewardsItem) GetCreatedAt() time.Time {
+	if o == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProRewardsItem) GetCreatedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListVaultMarketProRewardsItem) SetCreatedAt(v time.Time) {
+	o.CreatedAt = v
+}
+
+// GetUserId returns the UserId field value
+func (o *ListVaultMarketProRewardsItem) GetUserId() string {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.MarkQuality.Get()
+
+	return o.UserId
 }
 
-// GetMarkQualityOk returns a tuple with the MarkQuality field value if set, nil otherwise
+// GetUserIdOk returns a tuple with the UserId field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketWatchlistItem) GetMarkQualityOk() (*string, bool) {
+func (o *ListVaultMarketProRewardsItem) GetUserIdOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.MarkQuality.Get(), o.MarkQuality.IsSet()
+	return &o.UserId, true
 }
 
-// HasMarkQuality returns a boolean if a field has been set.
-func (o *ListVaultMarketWatchlistItem) HasMarkQuality() bool {
-	if o != nil && o.MarkQuality.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMarkQuality gets a reference to the given NullableString and assigns it to the MarkQuality field.
-func (o *ListVaultMarketWatchlistItem) SetMarkQuality(v string) {
-	o.MarkQuality.Set(&v)
-}
-// SetMarkQualityNil sets the value for MarkQuality to be an explicit nil
-func (o *ListVaultMarketWatchlistItem) SetMarkQualityNil() {
-	o.MarkQuality.Set(nil)
-}
-
-// UnsetMarkQuality ensures that no value is present for MarkQuality, not even an explicit nil
-func (o *ListVaultMarketWatchlistItem) UnsetMarkQuality() {
-	o.MarkQuality.Unset()
-}
-
-// GetMarkCents returns the MarkCents field value
-func (o *ListVaultMarketWatchlistItem) GetMarkCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.MarkCents
-}
-
-// GetMarkCentsOk returns a tuple with the MarkCents field value
-// and a boolean to check if the value has been set.
-func (o *ListVaultMarketWatchlistItem) GetMarkCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MarkCents, true
-}
-
-// SetMarkCents sets field value
-func (o *ListVaultMarketWatchlistItem) SetMarkCents(v float32) {
-	o.MarkCents = v
+// SetUserId sets field value
+func (o *ListVaultMarketProRewardsItem) SetUserId(v string) {
+	o.UserId = v
 }
 
 // GetDay returns the Day field value
-func (o *ListVaultMarketWatchlistItem) GetDay() string {
+func (o *ListVaultMarketProRewardsItem) GetDay() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -12421,7 +4837,7 @@ func (o *ListVaultMarketWatchlistItem) GetDay() string {
 
 // GetDayOk returns a tuple with the Day field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketWatchlistItem) GetDayOk() (*string, bool) {
+func (o *ListVaultMarketProRewardsItem) GetDayOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -12429,246 +4845,36 @@ func (o *ListVaultMarketWatchlistItem) GetDayOk() (*string, bool) {
 }
 
 // SetDay sets field value
-func (o *ListVaultMarketWatchlistItem) SetDay(v string) {
+func (o *ListVaultMarketProRewardsItem) SetDay(v string) {
 	o.Day = v
 }
 
-// GetChange24hBps returns the Change24hBps field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketWatchlistItem) GetChange24hBps() float32 {
-	if o == nil || o.Change24hBps.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.Change24hBps.Get()
-}
-
-// GetChange24hBpsOk returns a tuple with the Change24hBps field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketWatchlistItem) GetChange24hBpsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Change24hBps.Get(), o.Change24hBps.IsSet()
-}
-
-// HasChange24hBps returns a boolean if a field has been set.
-func (o *ListVaultMarketWatchlistItem) HasChange24hBps() bool {
-	if o != nil && o.Change24hBps.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetChange24hBps gets a reference to the given NullableFloat32 and assigns it to the Change24hBps field.
-func (o *ListVaultMarketWatchlistItem) SetChange24hBps(v float32) {
-	o.Change24hBps.Set(&v)
-}
-// SetChange24hBpsNil sets the value for Change24hBps to be an explicit nil
-func (o *ListVaultMarketWatchlistItem) SetChange24hBpsNil() {
-	o.Change24hBps.Set(nil)
-}
-
-// UnsetChange24hBps ensures that no value is present for Change24hBps, not even an explicit nil
-func (o *ListVaultMarketWatchlistItem) UnsetChange24hBps() {
-	o.Change24hBps.Unset()
-}
-
-// GetChange7dBps returns the Change7dBps field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketWatchlistItem) GetChange7dBps() float32 {
-	if o == nil || o.Change7dBps.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.Change7dBps.Get()
-}
-
-// GetChange7dBpsOk returns a tuple with the Change7dBps field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketWatchlistItem) GetChange7dBpsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Change7dBps.Get(), o.Change7dBps.IsSet()
-}
-
-// HasChange7dBps returns a boolean if a field has been set.
-func (o *ListVaultMarketWatchlistItem) HasChange7dBps() bool {
-	if o != nil && o.Change7dBps.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetChange7dBps gets a reference to the given NullableFloat32 and assigns it to the Change7dBps field.
-func (o *ListVaultMarketWatchlistItem) SetChange7dBps(v float32) {
-	o.Change7dBps.Set(&v)
-}
-// SetChange7dBpsNil sets the value for Change7dBps to be an explicit nil
-func (o *ListVaultMarketWatchlistItem) SetChange7dBpsNil() {
-	o.Change7dBps.Set(nil)
-}
-
-// UnsetChange7dBps ensures that no value is present for Change7dBps, not even an explicit nil
-func (o *ListVaultMarketWatchlistItem) UnsetChange7dBps() {
-	o.Change7dBps.Unset()
-}
-
-// GetSparkline returns the Sparkline field value
-func (o *ListVaultMarketWatchlistItem) GetSparkline() []GetVaultMarketWidgetMarkResponsePoints {
+// GetCents returns the Cents field value
+func (o *ListVaultMarketProRewardsItem) GetCents() float32 {
 	if o == nil {
-		var ret []GetVaultMarketWidgetMarkResponsePoints
+		var ret float32
 		return ret
 	}
 
-	return o.Sparkline
+	return o.Cents
 }
 
-// GetSparklineOk returns a tuple with the Sparkline field value
+// GetCentsOk returns a tuple with the Cents field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketWatchlistItem) GetSparklineOk() ([]GetVaultMarketWidgetMarkResponsePoints, bool) {
+func (o *ListVaultMarketProRewardsItem) GetCentsOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.Sparkline, true
+	return &o.Cents, true
 }
 
-// SetSparkline sets field value
-func (o *ListVaultMarketWatchlistItem) SetSparkline(v []GetVaultMarketWidgetMarkResponsePoints) {
-	o.Sparkline = v
-}
-
-// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketWatchlistItem) GetName() string {
-	if o == nil || o.Name.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Name.Get()
-}
-
-// GetNameOk returns a tuple with the Name field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketWatchlistItem) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Name.Get(), o.Name.IsSet()
-}
-
-// HasName returns a boolean if a field has been set.
-func (o *ListVaultMarketWatchlistItem) HasName() bool {
-	if o != nil && o.Name.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetName gets a reference to the given NullableString and assigns it to the Name field.
-func (o *ListVaultMarketWatchlistItem) SetName(v string) {
-	o.Name.Set(&v)
-}
-// SetNameNil sets the value for Name to be an explicit nil
-func (o *ListVaultMarketWatchlistItem) SetNameNil() {
-	o.Name.Set(nil)
-}
-
-// UnsetName ensures that no value is present for Name, not even an explicit nil
-func (o *ListVaultMarketWatchlistItem) UnsetName() {
-	o.Name.Unset()
-}
-
-// GetLabel returns the Label field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketWatchlistItem) GetLabel() string {
-	if o == nil || o.Label.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Label.Get()
-}
-
-// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketWatchlistItem) GetLabelOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Label.Get(), o.Label.IsSet()
-}
-
-// HasLabel returns a boolean if a field has been set.
-func (o *ListVaultMarketWatchlistItem) HasLabel() bool {
-	if o != nil && o.Label.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLabel gets a reference to the given NullableString and assigns it to the Label field.
-func (o *ListVaultMarketWatchlistItem) SetLabel(v string) {
-	o.Label.Set(&v)
-}
-// SetLabelNil sets the value for Label to be an explicit nil
-func (o *ListVaultMarketWatchlistItem) SetLabelNil() {
-	o.Label.Set(nil)
-}
-
-// UnsetLabel ensures that no value is present for Label, not even an explicit nil
-func (o *ListVaultMarketWatchlistItem) UnsetLabel() {
-	o.Label.Unset()
-}
-
-// GetImageUrl returns the ImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListVaultMarketWatchlistItem) GetImageUrl() string {
-	if o == nil || o.ImageUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ImageUrl.Get()
-}
-
-// GetImageUrlOk returns a tuple with the ImageUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListVaultMarketWatchlistItem) GetImageUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ImageUrl.Get(), o.ImageUrl.IsSet()
-}
-
-// HasImageUrl returns a boolean if a field has been set.
-func (o *ListVaultMarketWatchlistItem) HasImageUrl() bool {
-	if o != nil && o.ImageUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetImageUrl gets a reference to the given NullableString and assigns it to the ImageUrl field.
-func (o *ListVaultMarketWatchlistItem) SetImageUrl(v string) {
-	o.ImageUrl.Set(&v)
-}
-// SetImageUrlNil sets the value for ImageUrl to be an explicit nil
-func (o *ListVaultMarketWatchlistItem) SetImageUrlNil() {
-	o.ImageUrl.Set(nil)
-}
-
-// UnsetImageUrl ensures that no value is present for ImageUrl, not even an explicit nil
-func (o *ListVaultMarketWatchlistItem) UnsetImageUrl() {
-	o.ImageUrl.Unset()
+// SetCents sets field value
+func (o *ListVaultMarketProRewardsItem) SetCents(v float32) {
+	o.Cents = v
 }
 
 // GetBookKey returns the BookKey field value
-func (o *ListVaultMarketWatchlistItem) GetBookKey() string {
+func (o *ListVaultMarketProRewardsItem) GetBookKey() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -12679,7 +4885,7 @@ func (o *ListVaultMarketWatchlistItem) GetBookKey() string {
 
 // GetBookKeyOk returns a tuple with the BookKey field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketWatchlistItem) GetBookKeyOk() (*string, bool) {
+func (o *ListVaultMarketProRewardsItem) GetBookKeyOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -12687,115 +4893,145 @@ func (o *ListVaultMarketWatchlistItem) GetBookKeyOk() (*string, bool) {
 }
 
 // SetBookKey sets field value
-func (o *ListVaultMarketWatchlistItem) SetBookKey(v string) {
+func (o *ListVaultMarketProRewardsItem) SetBookKey(v string) {
 	o.BookKey = v
 }
 
-func (o ListVaultMarketWatchlistItem) MarshalJSON() ([]byte, error) {
+// GetInstructionId returns the InstructionId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProRewardsItem) GetInstructionId() string {
+	if o == nil || o.InstructionId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.InstructionId.Get()
+}
+
+// GetInstructionIdOk returns a tuple with the InstructionId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProRewardsItem) GetInstructionIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.InstructionId.Get(), o.InstructionId.IsSet()
+}
+
+// HasInstructionId returns a boolean if a field has been set.
+func (o *ListVaultMarketProRewardsItem) HasInstructionId() bool {
+	if o != nil && o.InstructionId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInstructionId gets a reference to the given NullableString and assigns it to the InstructionId field.
+func (o *ListVaultMarketProRewardsItem) SetInstructionId(v string) {
+	o.InstructionId.Set(&v)
+}
+// SetInstructionIdNil sets the value for InstructionId to be an explicit nil
+func (o *ListVaultMarketProRewardsItem) SetInstructionIdNil() {
+	o.InstructionId.Set(nil)
+}
+
+// UnsetInstructionId ensures that no value is present for InstructionId, not even an explicit nil
+func (o *ListVaultMarketProRewardsItem) UnsetInstructionId() {
+	o.InstructionId.Unset()
+}
+
+func (o ListVaultMarketProRewardsItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
-		toSerialize["addedAt"] = o.AddedAt
-	}
-	if o.MarkQuality.IsSet() {
-		toSerialize["markQuality"] = o.MarkQuality.Get()
+		toSerialize["id"] = o.Id
 	}
 	if true {
-		toSerialize["markCents"] = o.MarkCents
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if true {
+		toSerialize["userId"] = o.UserId
 	}
 	if true {
 		toSerialize["day"] = o.Day
 	}
-	if o.Change24hBps.IsSet() {
-		toSerialize["change24hBps"] = o.Change24hBps.Get()
-	}
-	if o.Change7dBps.IsSet() {
-		toSerialize["change7dBps"] = o.Change7dBps.Get()
-	}
 	if true {
-		toSerialize["sparkline"] = o.Sparkline
-	}
-	if o.Name.IsSet() {
-		toSerialize["name"] = o.Name.Get()
-	}
-	if o.Label.IsSet() {
-		toSerialize["label"] = o.Label.Get()
-	}
-	if o.ImageUrl.IsSet() {
-		toSerialize["imageUrl"] = o.ImageUrl.Get()
+		toSerialize["cents"] = o.Cents
 	}
 	if true {
 		toSerialize["bookKey"] = o.BookKey
 	}
+	if o.InstructionId.IsSet() {
+		toSerialize["instructionId"] = o.InstructionId.Get()
+	}
 	return json.Marshal(toSerialize)
 }
 
-type NullableListVaultMarketWatchlistItem struct {
-	value *ListVaultMarketWatchlistItem
+type NullableListVaultMarketProRewardsItem struct {
+	value *ListVaultMarketProRewardsItem
 	isSet bool
 }
 
-func (v NullableListVaultMarketWatchlistItem) Get() *ListVaultMarketWatchlistItem {
+func (v NullableListVaultMarketProRewardsItem) Get() *ListVaultMarketProRewardsItem {
 	return v.value
 }
 
-func (v *NullableListVaultMarketWatchlistItem) Set(val *ListVaultMarketWatchlistItem) {
+func (v *NullableListVaultMarketProRewardsItem) Set(val *ListVaultMarketProRewardsItem) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListVaultMarketWatchlistItem) IsSet() bool {
+func (v NullableListVaultMarketProRewardsItem) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListVaultMarketWatchlistItem) Unset() {
+func (v *NullableListVaultMarketProRewardsItem) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListVaultMarketWatchlistItem(val *ListVaultMarketWatchlistItem) *NullableListVaultMarketWatchlistItem {
-	return &NullableListVaultMarketWatchlistItem{value: val, isSet: true}
+func NewNullableListVaultMarketProRewardsItem(val *ListVaultMarketProRewardsItem) *NullableListVaultMarketProRewardsItem {
+	return &NullableListVaultMarketProRewardsItem{value: val, isSet: true}
 }
 
-func (v NullableListVaultMarketWatchlistItem) MarshalJSON() ([]byte, error) {
+func (v NullableListVaultMarketProRewardsItem) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListVaultMarketWatchlistItem) UnmarshalJSON(src []byte) error {
+func (v *NullableListVaultMarketProRewardsItem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListVaultMarketWatchlistResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListVaultMarketWatchlistResponse struct {
+// ListVaultMarketProRewardsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketProRewardsResponse struct {
 	// The rows.
-	Data []ListVaultMarketWatchlistItem `json:"data"`
+	Data []ListVaultMarketProRewardsItem `json:"data"`
 	Pagination *Pagination `json:"pagination,omitempty"`
 	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
 	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
 }
 
-// NewListVaultMarketWatchlistResponse instantiates a new ListVaultMarketWatchlistResponse object
+// NewListVaultMarketProRewardsResponse instantiates a new ListVaultMarketProRewardsResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListVaultMarketWatchlistResponse(data []ListVaultMarketWatchlistItem) *ListVaultMarketWatchlistResponse {
-	this := ListVaultMarketWatchlistResponse{}
+func NewListVaultMarketProRewardsResponse(data []ListVaultMarketProRewardsItem) *ListVaultMarketProRewardsResponse {
+	this := ListVaultMarketProRewardsResponse{}
 	this.Data = data
 	return &this
 }
 
-// NewListVaultMarketWatchlistResponseWithDefaults instantiates a new ListVaultMarketWatchlistResponse object
+// NewListVaultMarketProRewardsResponseWithDefaults instantiates a new ListVaultMarketProRewardsResponse object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListVaultMarketWatchlistResponseWithDefaults() *ListVaultMarketWatchlistResponse {
-	this := ListVaultMarketWatchlistResponse{}
+func NewListVaultMarketProRewardsResponseWithDefaults() *ListVaultMarketProRewardsResponse {
+	this := ListVaultMarketProRewardsResponse{}
 	return &this
 }
 
 // GetData returns the Data field value
-func (o *ListVaultMarketWatchlistResponse) GetData() []ListVaultMarketWatchlistItem {
+func (o *ListVaultMarketProRewardsResponse) GetData() []ListVaultMarketProRewardsItem {
 	if o == nil {
-		var ret []ListVaultMarketWatchlistItem
+		var ret []ListVaultMarketProRewardsItem
 		return ret
 	}
 
@@ -12804,7 +5040,7 @@ func (o *ListVaultMarketWatchlistResponse) GetData() []ListVaultMarketWatchlistI
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketWatchlistResponse) GetDataOk() ([]ListVaultMarketWatchlistItem, bool) {
+func (o *ListVaultMarketProRewardsResponse) GetDataOk() ([]ListVaultMarketProRewardsItem, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -12812,12 +5048,12 @@ func (o *ListVaultMarketWatchlistResponse) GetDataOk() ([]ListVaultMarketWatchli
 }
 
 // SetData sets field value
-func (o *ListVaultMarketWatchlistResponse) SetData(v []ListVaultMarketWatchlistItem) {
+func (o *ListVaultMarketProRewardsResponse) SetData(v []ListVaultMarketProRewardsItem) {
 	o.Data = v
 }
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListVaultMarketWatchlistResponse) GetPagination() Pagination {
+func (o *ListVaultMarketProRewardsResponse) GetPagination() Pagination {
 	if o == nil || o.Pagination == nil {
 		var ret Pagination
 		return ret
@@ -12827,7 +5063,7 @@ func (o *ListVaultMarketWatchlistResponse) GetPagination() Pagination {
 
 // GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketWatchlistResponse) GetPaginationOk() (*Pagination, bool) {
+func (o *ListVaultMarketProRewardsResponse) GetPaginationOk() (*Pagination, bool) {
 	if o == nil || o.Pagination == nil {
 		return nil, false
 	}
@@ -12835,7 +5071,7 @@ func (o *ListVaultMarketWatchlistResponse) GetPaginationOk() (*Pagination, bool)
 }
 
 // HasPagination returns a boolean if a field has been set.
-func (o *ListVaultMarketWatchlistResponse) HasPagination() bool {
+func (o *ListVaultMarketProRewardsResponse) HasPagination() bool {
 	if o != nil && o.Pagination != nil {
 		return true
 	}
@@ -12844,12 +5080,12 @@ func (o *ListVaultMarketWatchlistResponse) HasPagination() bool {
 }
 
 // SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListVaultMarketWatchlistResponse) SetPagination(v Pagination) {
+func (o *ListVaultMarketProRewardsResponse) SetPagination(v Pagination) {
 	o.Pagination = &v
 }
 
 // GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListVaultMarketWatchlistResponse) GetMeta() map[string]map[string]interface{} {
+func (o *ListVaultMarketProRewardsResponse) GetMeta() map[string]map[string]interface{} {
 	if o == nil || o.Meta == nil {
 		var ret map[string]map[string]interface{}
 		return ret
@@ -12859,7 +5095,7 @@ func (o *ListVaultMarketWatchlistResponse) GetMeta() map[string]map[string]inter
 
 // GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListVaultMarketWatchlistResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+func (o *ListVaultMarketProRewardsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
 	if o == nil || o.Meta == nil {
 		return nil, false
 	}
@@ -12867,7 +5103,7 @@ func (o *ListVaultMarketWatchlistResponse) GetMetaOk() (map[string]map[string]in
 }
 
 // HasMeta returns a boolean if a field has been set.
-func (o *ListVaultMarketWatchlistResponse) HasMeta() bool {
+func (o *ListVaultMarketProRewardsResponse) HasMeta() bool {
 	if o != nil && o.Meta != nil {
 		return true
 	}
@@ -12876,11 +5112,11 @@ func (o *ListVaultMarketWatchlistResponse) HasMeta() bool {
 }
 
 // SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListVaultMarketWatchlistResponse) SetMeta(v map[string]map[string]interface{}) {
+func (o *ListVaultMarketProRewardsResponse) SetMeta(v map[string]map[string]interface{}) {
 	o.Meta = v
 }
 
-func (o ListVaultMarketWatchlistResponse) MarshalJSON() ([]byte, error) {
+func (o ListVaultMarketProRewardsResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["data"] = o.Data
@@ -12894,38 +5130,8035 @@ func (o ListVaultMarketWatchlistResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-type NullableListVaultMarketWatchlistResponse struct {
-	value *ListVaultMarketWatchlistResponse
+type NullableListVaultMarketProRewardsResponse struct {
+	value *ListVaultMarketProRewardsResponse
 	isSet bool
 }
 
-func (v NullableListVaultMarketWatchlistResponse) Get() *ListVaultMarketWatchlistResponse {
+func (v NullableListVaultMarketProRewardsResponse) Get() *ListVaultMarketProRewardsResponse {
 	return v.value
 }
 
-func (v *NullableListVaultMarketWatchlistResponse) Set(val *ListVaultMarketWatchlistResponse) {
+func (v *NullableListVaultMarketProRewardsResponse) Set(val *ListVaultMarketProRewardsResponse) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListVaultMarketWatchlistResponse) IsSet() bool {
+func (v NullableListVaultMarketProRewardsResponse) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListVaultMarketWatchlistResponse) Unset() {
+func (v *NullableListVaultMarketProRewardsResponse) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListVaultMarketWatchlistResponse(val *ListVaultMarketWatchlistResponse) *NullableListVaultMarketWatchlistResponse {
-	return &NullableListVaultMarketWatchlistResponse{value: val, isSet: true}
+func NewNullableListVaultMarketProRewardsResponse(val *ListVaultMarketProRewardsResponse) *NullableListVaultMarketProRewardsResponse {
+	return &NullableListVaultMarketProRewardsResponse{value: val, isSet: true}
 }
 
-func (v NullableListVaultMarketWatchlistResponse) MarshalJSON() ([]byte, error) {
+func (v NullableListVaultMarketProRewardsResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListVaultMarketWatchlistResponse) UnmarshalJSON(src []byte) error {
+func (v *NullableListVaultMarketProRewardsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketProTapeItem struct for ListVaultMarketProTapeItem
+type ListVaultMarketProTapeItem struct {
+	Id string `json:"id"`
+	PriceCents float32 `json:"priceCents"`
+	MakerSide NullableString `json:"makerSide,omitempty"`
+	TakerSide NullableString `json:"takerSide,omitempty"`
+	At string `json:"at"`
+}
+
+// NewListVaultMarketProTapeItem instantiates a new ListVaultMarketProTapeItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketProTapeItem(id string, priceCents float32, at string) *ListVaultMarketProTapeItem {
+	this := ListVaultMarketProTapeItem{}
+	this.Id = id
+	this.PriceCents = priceCents
+	this.At = at
+	return &this
+}
+
+// NewListVaultMarketProTapeItemWithDefaults instantiates a new ListVaultMarketProTapeItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketProTapeItemWithDefaults() *ListVaultMarketProTapeItem {
+	this := ListVaultMarketProTapeItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListVaultMarketProTapeItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProTapeItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListVaultMarketProTapeItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetPriceCents returns the PriceCents field value
+func (o *ListVaultMarketProTapeItem) GetPriceCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PriceCents
+}
+
+// GetPriceCentsOk returns a tuple with the PriceCents field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProTapeItem) GetPriceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PriceCents, true
+}
+
+// SetPriceCents sets field value
+func (o *ListVaultMarketProTapeItem) SetPriceCents(v float32) {
+	o.PriceCents = v
+}
+
+// GetMakerSide returns the MakerSide field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProTapeItem) GetMakerSide() string {
+	if o == nil || o.MakerSide.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.MakerSide.Get()
+}
+
+// GetMakerSideOk returns a tuple with the MakerSide field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProTapeItem) GetMakerSideOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MakerSide.Get(), o.MakerSide.IsSet()
+}
+
+// HasMakerSide returns a boolean if a field has been set.
+func (o *ListVaultMarketProTapeItem) HasMakerSide() bool {
+	if o != nil && o.MakerSide.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMakerSide gets a reference to the given NullableString and assigns it to the MakerSide field.
+func (o *ListVaultMarketProTapeItem) SetMakerSide(v string) {
+	o.MakerSide.Set(&v)
+}
+// SetMakerSideNil sets the value for MakerSide to be an explicit nil
+func (o *ListVaultMarketProTapeItem) SetMakerSideNil() {
+	o.MakerSide.Set(nil)
+}
+
+// UnsetMakerSide ensures that no value is present for MakerSide, not even an explicit nil
+func (o *ListVaultMarketProTapeItem) UnsetMakerSide() {
+	o.MakerSide.Unset()
+}
+
+// GetTakerSide returns the TakerSide field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketProTapeItem) GetTakerSide() string {
+	if o == nil || o.TakerSide.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.TakerSide.Get()
+}
+
+// GetTakerSideOk returns a tuple with the TakerSide field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketProTapeItem) GetTakerSideOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TakerSide.Get(), o.TakerSide.IsSet()
+}
+
+// HasTakerSide returns a boolean if a field has been set.
+func (o *ListVaultMarketProTapeItem) HasTakerSide() bool {
+	if o != nil && o.TakerSide.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTakerSide gets a reference to the given NullableString and assigns it to the TakerSide field.
+func (o *ListVaultMarketProTapeItem) SetTakerSide(v string) {
+	o.TakerSide.Set(&v)
+}
+// SetTakerSideNil sets the value for TakerSide to be an explicit nil
+func (o *ListVaultMarketProTapeItem) SetTakerSideNil() {
+	o.TakerSide.Set(nil)
+}
+
+// UnsetTakerSide ensures that no value is present for TakerSide, not even an explicit nil
+func (o *ListVaultMarketProTapeItem) UnsetTakerSide() {
+	o.TakerSide.Unset()
+}
+
+// GetAt returns the At field value
+func (o *ListVaultMarketProTapeItem) GetAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.At
+}
+
+// GetAtOk returns a tuple with the At field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProTapeItem) GetAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.At, true
+}
+
+// SetAt sets field value
+func (o *ListVaultMarketProTapeItem) SetAt(v string) {
+	o.At = v
+}
+
+func (o ListVaultMarketProTapeItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["priceCents"] = o.PriceCents
+	}
+	if o.MakerSide.IsSet() {
+		toSerialize["makerSide"] = o.MakerSide.Get()
+	}
+	if o.TakerSide.IsSet() {
+		toSerialize["takerSide"] = o.TakerSide.Get()
+	}
+	if true {
+		toSerialize["at"] = o.At
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketProTapeItem struct {
+	value *ListVaultMarketProTapeItem
+	isSet bool
+}
+
+func (v NullableListVaultMarketProTapeItem) Get() *ListVaultMarketProTapeItem {
+	return v.value
+}
+
+func (v *NullableListVaultMarketProTapeItem) Set(val *ListVaultMarketProTapeItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketProTapeItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketProTapeItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketProTapeItem(val *ListVaultMarketProTapeItem) *NullableListVaultMarketProTapeItem {
+	return &NullableListVaultMarketProTapeItem{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketProTapeItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketProTapeItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketProTapeResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketProTapeResponse struct {
+	// The rows.
+	Data []ListVaultMarketProTapeItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListVaultMarketProTapeResponse instantiates a new ListVaultMarketProTapeResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketProTapeResponse(data []ListVaultMarketProTapeItem) *ListVaultMarketProTapeResponse {
+	this := ListVaultMarketProTapeResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListVaultMarketProTapeResponseWithDefaults instantiates a new ListVaultMarketProTapeResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketProTapeResponseWithDefaults() *ListVaultMarketProTapeResponse {
+	this := ListVaultMarketProTapeResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListVaultMarketProTapeResponse) GetData() []ListVaultMarketProTapeItem {
+	if o == nil {
+		var ret []ListVaultMarketProTapeItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProTapeResponse) GetDataOk() ([]ListVaultMarketProTapeItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListVaultMarketProTapeResponse) SetData(v []ListVaultMarketProTapeItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListVaultMarketProTapeResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProTapeResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListVaultMarketProTapeResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListVaultMarketProTapeResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListVaultMarketProTapeResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProTapeResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListVaultMarketProTapeResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListVaultMarketProTapeResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListVaultMarketProTapeResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketProTapeResponse struct {
+	value *ListVaultMarketProTapeResponse
+	isSet bool
+}
+
+func (v NullableListVaultMarketProTapeResponse) Get() *ListVaultMarketProTapeResponse {
+	return v.value
+}
+
+func (v *NullableListVaultMarketProTapeResponse) Set(val *ListVaultMarketProTapeResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketProTapeResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketProTapeResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketProTapeResponse(val *ListVaultMarketProTapeResponse) *NullableListVaultMarketProTapeResponse {
+	return &NullableListVaultMarketProTapeResponse{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketProTapeResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketProTapeResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketProofOfReserveLeavesItem struct for ListVaultMarketProofOfReserveLeavesItem
+type ListVaultMarketProofOfReserveLeavesItem struct {
+	Idx float32 `json:"idx"`
+	LeafHash string `json:"leafHash"`
+}
+
+// NewListVaultMarketProofOfReserveLeavesItem instantiates a new ListVaultMarketProofOfReserveLeavesItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketProofOfReserveLeavesItem(idx float32, leafHash string) *ListVaultMarketProofOfReserveLeavesItem {
+	this := ListVaultMarketProofOfReserveLeavesItem{}
+	this.Idx = idx
+	this.LeafHash = leafHash
+	return &this
+}
+
+// NewListVaultMarketProofOfReserveLeavesItemWithDefaults instantiates a new ListVaultMarketProofOfReserveLeavesItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketProofOfReserveLeavesItemWithDefaults() *ListVaultMarketProofOfReserveLeavesItem {
+	this := ListVaultMarketProofOfReserveLeavesItem{}
+	return &this
+}
+
+// GetIdx returns the Idx field value
+func (o *ListVaultMarketProofOfReserveLeavesItem) GetIdx() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Idx
+}
+
+// GetIdxOk returns a tuple with the Idx field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProofOfReserveLeavesItem) GetIdxOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Idx, true
+}
+
+// SetIdx sets field value
+func (o *ListVaultMarketProofOfReserveLeavesItem) SetIdx(v float32) {
+	o.Idx = v
+}
+
+// GetLeafHash returns the LeafHash field value
+func (o *ListVaultMarketProofOfReserveLeavesItem) GetLeafHash() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.LeafHash
+}
+
+// GetLeafHashOk returns a tuple with the LeafHash field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProofOfReserveLeavesItem) GetLeafHashOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LeafHash, true
+}
+
+// SetLeafHash sets field value
+func (o *ListVaultMarketProofOfReserveLeavesItem) SetLeafHash(v string) {
+	o.LeafHash = v
+}
+
+func (o ListVaultMarketProofOfReserveLeavesItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["idx"] = o.Idx
+	}
+	if true {
+		toSerialize["leafHash"] = o.LeafHash
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketProofOfReserveLeavesItem struct {
+	value *ListVaultMarketProofOfReserveLeavesItem
+	isSet bool
+}
+
+func (v NullableListVaultMarketProofOfReserveLeavesItem) Get() *ListVaultMarketProofOfReserveLeavesItem {
+	return v.value
+}
+
+func (v *NullableListVaultMarketProofOfReserveLeavesItem) Set(val *ListVaultMarketProofOfReserveLeavesItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketProofOfReserveLeavesItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketProofOfReserveLeavesItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketProofOfReserveLeavesItem(val *ListVaultMarketProofOfReserveLeavesItem) *NullableListVaultMarketProofOfReserveLeavesItem {
+	return &NullableListVaultMarketProofOfReserveLeavesItem{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketProofOfReserveLeavesItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketProofOfReserveLeavesItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketProofOfReserveLeavesResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketProofOfReserveLeavesResponse struct {
+	// The rows.
+	Data []ListVaultMarketProofOfReserveLeavesItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListVaultMarketProofOfReserveLeavesResponse instantiates a new ListVaultMarketProofOfReserveLeavesResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketProofOfReserveLeavesResponse(data []ListVaultMarketProofOfReserveLeavesItem) *ListVaultMarketProofOfReserveLeavesResponse {
+	this := ListVaultMarketProofOfReserveLeavesResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListVaultMarketProofOfReserveLeavesResponseWithDefaults instantiates a new ListVaultMarketProofOfReserveLeavesResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketProofOfReserveLeavesResponseWithDefaults() *ListVaultMarketProofOfReserveLeavesResponse {
+	this := ListVaultMarketProofOfReserveLeavesResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListVaultMarketProofOfReserveLeavesResponse) GetData() []ListVaultMarketProofOfReserveLeavesItem {
+	if o == nil {
+		var ret []ListVaultMarketProofOfReserveLeavesItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProofOfReserveLeavesResponse) GetDataOk() ([]ListVaultMarketProofOfReserveLeavesItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListVaultMarketProofOfReserveLeavesResponse) SetData(v []ListVaultMarketProofOfReserveLeavesItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListVaultMarketProofOfReserveLeavesResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProofOfReserveLeavesResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListVaultMarketProofOfReserveLeavesResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListVaultMarketProofOfReserveLeavesResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListVaultMarketProofOfReserveLeavesResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketProofOfReserveLeavesResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListVaultMarketProofOfReserveLeavesResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListVaultMarketProofOfReserveLeavesResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListVaultMarketProofOfReserveLeavesResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketProofOfReserveLeavesResponse struct {
+	value *ListVaultMarketProofOfReserveLeavesResponse
+	isSet bool
+}
+
+func (v NullableListVaultMarketProofOfReserveLeavesResponse) Get() *ListVaultMarketProofOfReserveLeavesResponse {
+	return v.value
+}
+
+func (v *NullableListVaultMarketProofOfReserveLeavesResponse) Set(val *ListVaultMarketProofOfReserveLeavesResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketProofOfReserveLeavesResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketProofOfReserveLeavesResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketProofOfReserveLeavesResponse(val *ListVaultMarketProofOfReserveLeavesResponse) *NullableListVaultMarketProofOfReserveLeavesResponse {
+	return &NullableListVaultMarketProofOfReserveLeavesResponse{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketProofOfReserveLeavesResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketProofOfReserveLeavesResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketRecurringItem struct for ListVaultMarketRecurringItem
+type ListVaultMarketRecurringItem struct {
+	Id string `json:"id"`
+	BookKey string `json:"bookKey"`
+	Key NullableCreateVaultMarketMmLpResponseKey `json:"key,omitempty"`
+	Every string `json:"every"`
+	MaxPriceCents NullableFloat32 `json:"maxPriceCents,omitempty"`
+	CapBpsOverMark NullableFloat32 `json:"capBpsOverMark,omitempty"`
+	Funding string `json:"funding"`
+	HasCard bool `json:"hasCard"`
+	HasBackupCard bool `json:"hasBackupCard"`
+	AutoLend bool `json:"autoLend"`
+	Active bool `json:"active"`
+	NextRunAt string `json:"nextRunAt"`
+	LastRunAt NullableString `json:"lastRunAt,omitempty"`
+	CreatedAt string `json:"createdAt"`
+}
+
+// NewListVaultMarketRecurringItem instantiates a new ListVaultMarketRecurringItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketRecurringItem(id string, bookKey string, every string, funding string, hasCard bool, hasBackupCard bool, autoLend bool, active bool, nextRunAt string, createdAt string) *ListVaultMarketRecurringItem {
+	this := ListVaultMarketRecurringItem{}
+	this.Id = id
+	this.BookKey = bookKey
+	this.Every = every
+	this.Funding = funding
+	this.HasCard = hasCard
+	this.HasBackupCard = hasBackupCard
+	this.AutoLend = autoLend
+	this.Active = active
+	this.NextRunAt = nextRunAt
+	this.CreatedAt = createdAt
+	return &this
+}
+
+// NewListVaultMarketRecurringItemWithDefaults instantiates a new ListVaultMarketRecurringItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketRecurringItemWithDefaults() *ListVaultMarketRecurringItem {
+	this := ListVaultMarketRecurringItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListVaultMarketRecurringItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListVaultMarketRecurringItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetBookKey returns the BookKey field value
+func (o *ListVaultMarketRecurringItem) GetBookKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BookKey
+}
+
+// GetBookKeyOk returns a tuple with the BookKey field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringItem) GetBookKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BookKey, true
+}
+
+// SetBookKey sets field value
+func (o *ListVaultMarketRecurringItem) SetBookKey(v string) {
+	o.BookKey = v
+}
+
+// GetKey returns the Key field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRecurringItem) GetKey() CreateVaultMarketMmLpResponseKey {
+	if o == nil || o.Key.Get() == nil {
+		var ret CreateVaultMarketMmLpResponseKey
+		return ret
+	}
+	return *o.Key.Get()
+}
+
+// GetKeyOk returns a tuple with the Key field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRecurringItem) GetKeyOk() (*CreateVaultMarketMmLpResponseKey, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Key.Get(), o.Key.IsSet()
+}
+
+// HasKey returns a boolean if a field has been set.
+func (o *ListVaultMarketRecurringItem) HasKey() bool {
+	if o != nil && o.Key.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetKey gets a reference to the given NullableCreateVaultMarketMmLpResponseKey and assigns it to the Key field.
+func (o *ListVaultMarketRecurringItem) SetKey(v CreateVaultMarketMmLpResponseKey) {
+	o.Key.Set(&v)
+}
+// SetKeyNil sets the value for Key to be an explicit nil
+func (o *ListVaultMarketRecurringItem) SetKeyNil() {
+	o.Key.Set(nil)
+}
+
+// UnsetKey ensures that no value is present for Key, not even an explicit nil
+func (o *ListVaultMarketRecurringItem) UnsetKey() {
+	o.Key.Unset()
+}
+
+// GetEvery returns the Every field value
+func (o *ListVaultMarketRecurringItem) GetEvery() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Every
+}
+
+// GetEveryOk returns a tuple with the Every field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringItem) GetEveryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Every, true
+}
+
+// SetEvery sets field value
+func (o *ListVaultMarketRecurringItem) SetEvery(v string) {
+	o.Every = v
+}
+
+// GetMaxPriceCents returns the MaxPriceCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRecurringItem) GetMaxPriceCents() float32 {
+	if o == nil || o.MaxPriceCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MaxPriceCents.Get()
+}
+
+// GetMaxPriceCentsOk returns a tuple with the MaxPriceCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRecurringItem) GetMaxPriceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MaxPriceCents.Get(), o.MaxPriceCents.IsSet()
+}
+
+// HasMaxPriceCents returns a boolean if a field has been set.
+func (o *ListVaultMarketRecurringItem) HasMaxPriceCents() bool {
+	if o != nil && o.MaxPriceCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxPriceCents gets a reference to the given NullableFloat32 and assigns it to the MaxPriceCents field.
+func (o *ListVaultMarketRecurringItem) SetMaxPriceCents(v float32) {
+	o.MaxPriceCents.Set(&v)
+}
+// SetMaxPriceCentsNil sets the value for MaxPriceCents to be an explicit nil
+func (o *ListVaultMarketRecurringItem) SetMaxPriceCentsNil() {
+	o.MaxPriceCents.Set(nil)
+}
+
+// UnsetMaxPriceCents ensures that no value is present for MaxPriceCents, not even an explicit nil
+func (o *ListVaultMarketRecurringItem) UnsetMaxPriceCents() {
+	o.MaxPriceCents.Unset()
+}
+
+// GetCapBpsOverMark returns the CapBpsOverMark field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRecurringItem) GetCapBpsOverMark() float32 {
+	if o == nil || o.CapBpsOverMark.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.CapBpsOverMark.Get()
+}
+
+// GetCapBpsOverMarkOk returns a tuple with the CapBpsOverMark field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRecurringItem) GetCapBpsOverMarkOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CapBpsOverMark.Get(), o.CapBpsOverMark.IsSet()
+}
+
+// HasCapBpsOverMark returns a boolean if a field has been set.
+func (o *ListVaultMarketRecurringItem) HasCapBpsOverMark() bool {
+	if o != nil && o.CapBpsOverMark.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCapBpsOverMark gets a reference to the given NullableFloat32 and assigns it to the CapBpsOverMark field.
+func (o *ListVaultMarketRecurringItem) SetCapBpsOverMark(v float32) {
+	o.CapBpsOverMark.Set(&v)
+}
+// SetCapBpsOverMarkNil sets the value for CapBpsOverMark to be an explicit nil
+func (o *ListVaultMarketRecurringItem) SetCapBpsOverMarkNil() {
+	o.CapBpsOverMark.Set(nil)
+}
+
+// UnsetCapBpsOverMark ensures that no value is present for CapBpsOverMark, not even an explicit nil
+func (o *ListVaultMarketRecurringItem) UnsetCapBpsOverMark() {
+	o.CapBpsOverMark.Unset()
+}
+
+// GetFunding returns the Funding field value
+func (o *ListVaultMarketRecurringItem) GetFunding() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Funding
+}
+
+// GetFundingOk returns a tuple with the Funding field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringItem) GetFundingOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Funding, true
+}
+
+// SetFunding sets field value
+func (o *ListVaultMarketRecurringItem) SetFunding(v string) {
+	o.Funding = v
+}
+
+// GetHasCard returns the HasCard field value
+func (o *ListVaultMarketRecurringItem) GetHasCard() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.HasCard
+}
+
+// GetHasCardOk returns a tuple with the HasCard field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringItem) GetHasCardOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.HasCard, true
+}
+
+// SetHasCard sets field value
+func (o *ListVaultMarketRecurringItem) SetHasCard(v bool) {
+	o.HasCard = v
+}
+
+// GetHasBackupCard returns the HasBackupCard field value
+func (o *ListVaultMarketRecurringItem) GetHasBackupCard() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.HasBackupCard
+}
+
+// GetHasBackupCardOk returns a tuple with the HasBackupCard field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringItem) GetHasBackupCardOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.HasBackupCard, true
+}
+
+// SetHasBackupCard sets field value
+func (o *ListVaultMarketRecurringItem) SetHasBackupCard(v bool) {
+	o.HasBackupCard = v
+}
+
+// GetAutoLend returns the AutoLend field value
+func (o *ListVaultMarketRecurringItem) GetAutoLend() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.AutoLend
+}
+
+// GetAutoLendOk returns a tuple with the AutoLend field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringItem) GetAutoLendOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AutoLend, true
+}
+
+// SetAutoLend sets field value
+func (o *ListVaultMarketRecurringItem) SetAutoLend(v bool) {
+	o.AutoLend = v
+}
+
+// GetActive returns the Active field value
+func (o *ListVaultMarketRecurringItem) GetActive() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Active
+}
+
+// GetActiveOk returns a tuple with the Active field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringItem) GetActiveOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Active, true
+}
+
+// SetActive sets field value
+func (o *ListVaultMarketRecurringItem) SetActive(v bool) {
+	o.Active = v
+}
+
+// GetNextRunAt returns the NextRunAt field value
+func (o *ListVaultMarketRecurringItem) GetNextRunAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.NextRunAt
+}
+
+// GetNextRunAtOk returns a tuple with the NextRunAt field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringItem) GetNextRunAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NextRunAt, true
+}
+
+// SetNextRunAt sets field value
+func (o *ListVaultMarketRecurringItem) SetNextRunAt(v string) {
+	o.NextRunAt = v
+}
+
+// GetLastRunAt returns the LastRunAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRecurringItem) GetLastRunAt() string {
+	if o == nil || o.LastRunAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LastRunAt.Get()
+}
+
+// GetLastRunAtOk returns a tuple with the LastRunAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRecurringItem) GetLastRunAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastRunAt.Get(), o.LastRunAt.IsSet()
+}
+
+// HasLastRunAt returns a boolean if a field has been set.
+func (o *ListVaultMarketRecurringItem) HasLastRunAt() bool {
+	if o != nil && o.LastRunAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastRunAt gets a reference to the given NullableString and assigns it to the LastRunAt field.
+func (o *ListVaultMarketRecurringItem) SetLastRunAt(v string) {
+	o.LastRunAt.Set(&v)
+}
+// SetLastRunAtNil sets the value for LastRunAt to be an explicit nil
+func (o *ListVaultMarketRecurringItem) SetLastRunAtNil() {
+	o.LastRunAt.Set(nil)
+}
+
+// UnsetLastRunAt ensures that no value is present for LastRunAt, not even an explicit nil
+func (o *ListVaultMarketRecurringItem) UnsetLastRunAt() {
+	o.LastRunAt.Unset()
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListVaultMarketRecurringItem) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringItem) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListVaultMarketRecurringItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+func (o ListVaultMarketRecurringItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["bookKey"] = o.BookKey
+	}
+	if o.Key.IsSet() {
+		toSerialize["key"] = o.Key.Get()
+	}
+	if true {
+		toSerialize["every"] = o.Every
+	}
+	if o.MaxPriceCents.IsSet() {
+		toSerialize["maxPriceCents"] = o.MaxPriceCents.Get()
+	}
+	if o.CapBpsOverMark.IsSet() {
+		toSerialize["capBpsOverMark"] = o.CapBpsOverMark.Get()
+	}
+	if true {
+		toSerialize["funding"] = o.Funding
+	}
+	if true {
+		toSerialize["hasCard"] = o.HasCard
+	}
+	if true {
+		toSerialize["hasBackupCard"] = o.HasBackupCard
+	}
+	if true {
+		toSerialize["autoLend"] = o.AutoLend
+	}
+	if true {
+		toSerialize["active"] = o.Active
+	}
+	if true {
+		toSerialize["nextRunAt"] = o.NextRunAt
+	}
+	if o.LastRunAt.IsSet() {
+		toSerialize["lastRunAt"] = o.LastRunAt.Get()
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketRecurringItem struct {
+	value *ListVaultMarketRecurringItem
+	isSet bool
+}
+
+func (v NullableListVaultMarketRecurringItem) Get() *ListVaultMarketRecurringItem {
+	return v.value
+}
+
+func (v *NullableListVaultMarketRecurringItem) Set(val *ListVaultMarketRecurringItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketRecurringItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketRecurringItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketRecurringItem(val *ListVaultMarketRecurringItem) *NullableListVaultMarketRecurringItem {
+	return &NullableListVaultMarketRecurringItem{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketRecurringItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketRecurringItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketRecurringResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketRecurringResponse struct {
+	// The rows.
+	Data []ListVaultMarketRecurringItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListVaultMarketRecurringResponse instantiates a new ListVaultMarketRecurringResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketRecurringResponse(data []ListVaultMarketRecurringItem) *ListVaultMarketRecurringResponse {
+	this := ListVaultMarketRecurringResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListVaultMarketRecurringResponseWithDefaults instantiates a new ListVaultMarketRecurringResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketRecurringResponseWithDefaults() *ListVaultMarketRecurringResponse {
+	this := ListVaultMarketRecurringResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListVaultMarketRecurringResponse) GetData() []ListVaultMarketRecurringItem {
+	if o == nil {
+		var ret []ListVaultMarketRecurringItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringResponse) GetDataOk() ([]ListVaultMarketRecurringItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListVaultMarketRecurringResponse) SetData(v []ListVaultMarketRecurringItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListVaultMarketRecurringResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListVaultMarketRecurringResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListVaultMarketRecurringResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListVaultMarketRecurringResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListVaultMarketRecurringResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListVaultMarketRecurringResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListVaultMarketRecurringResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketRecurringResponse struct {
+	value *ListVaultMarketRecurringResponse
+	isSet bool
+}
+
+func (v NullableListVaultMarketRecurringResponse) Get() *ListVaultMarketRecurringResponse {
+	return v.value
+}
+
+func (v *NullableListVaultMarketRecurringResponse) Set(val *ListVaultMarketRecurringResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketRecurringResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketRecurringResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketRecurringResponse(val *ListVaultMarketRecurringResponse) *NullableListVaultMarketRecurringResponse {
+	return &NullableListVaultMarketRecurringResponse{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketRecurringResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketRecurringResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketRecurringRunsItem struct for ListVaultMarketRecurringRunsItem
+type ListVaultMarketRecurringRunsItem struct {
+	DueAt string `json:"dueAt"`
+	CreatedAt string `json:"createdAt"`
+	Id string `json:"id"`
+	UserId string `json:"userId"`
+	Status string `json:"status"`
+	OrderId NullableString `json:"orderId,omitempty"`
+	Reason NullableString `json:"reason,omitempty"`
+	MarkCents NullableFloat32 `json:"markCents,omitempty"`
+	LimitCents NullableFloat32 `json:"limitCents,omitempty"`
+	FilledCents NullableFloat32 `json:"filledCents,omitempty"`
+	ScheduleId string `json:"scheduleId"`
+	UsedBackup bool `json:"usedBackup"`
+}
+
+// NewListVaultMarketRecurringRunsItem instantiates a new ListVaultMarketRecurringRunsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketRecurringRunsItem(dueAt string, createdAt string, id string, userId string, status string, scheduleId string, usedBackup bool) *ListVaultMarketRecurringRunsItem {
+	this := ListVaultMarketRecurringRunsItem{}
+	this.DueAt = dueAt
+	this.CreatedAt = createdAt
+	this.Id = id
+	this.UserId = userId
+	this.Status = status
+	this.ScheduleId = scheduleId
+	this.UsedBackup = usedBackup
+	return &this
+}
+
+// NewListVaultMarketRecurringRunsItemWithDefaults instantiates a new ListVaultMarketRecurringRunsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketRecurringRunsItemWithDefaults() *ListVaultMarketRecurringRunsItem {
+	this := ListVaultMarketRecurringRunsItem{}
+	return &this
+}
+
+// GetDueAt returns the DueAt field value
+func (o *ListVaultMarketRecurringRunsItem) GetDueAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.DueAt
+}
+
+// GetDueAtOk returns a tuple with the DueAt field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringRunsItem) GetDueAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DueAt, true
+}
+
+// SetDueAt sets field value
+func (o *ListVaultMarketRecurringRunsItem) SetDueAt(v string) {
+	o.DueAt = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListVaultMarketRecurringRunsItem) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringRunsItem) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListVaultMarketRecurringRunsItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+// GetId returns the Id field value
+func (o *ListVaultMarketRecurringRunsItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringRunsItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListVaultMarketRecurringRunsItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetUserId returns the UserId field value
+func (o *ListVaultMarketRecurringRunsItem) GetUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UserId
+}
+
+// GetUserIdOk returns a tuple with the UserId field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringRunsItem) GetUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UserId, true
+}
+
+// SetUserId sets field value
+func (o *ListVaultMarketRecurringRunsItem) SetUserId(v string) {
+	o.UserId = v
+}
+
+// GetStatus returns the Status field value
+func (o *ListVaultMarketRecurringRunsItem) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringRunsItem) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *ListVaultMarketRecurringRunsItem) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetOrderId returns the OrderId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRecurringRunsItem) GetOrderId() string {
+	if o == nil || o.OrderId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OrderId.Get()
+}
+
+// GetOrderIdOk returns a tuple with the OrderId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRecurringRunsItem) GetOrderIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OrderId.Get(), o.OrderId.IsSet()
+}
+
+// HasOrderId returns a boolean if a field has been set.
+func (o *ListVaultMarketRecurringRunsItem) HasOrderId() bool {
+	if o != nil && o.OrderId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOrderId gets a reference to the given NullableString and assigns it to the OrderId field.
+func (o *ListVaultMarketRecurringRunsItem) SetOrderId(v string) {
+	o.OrderId.Set(&v)
+}
+// SetOrderIdNil sets the value for OrderId to be an explicit nil
+func (o *ListVaultMarketRecurringRunsItem) SetOrderIdNil() {
+	o.OrderId.Set(nil)
+}
+
+// UnsetOrderId ensures that no value is present for OrderId, not even an explicit nil
+func (o *ListVaultMarketRecurringRunsItem) UnsetOrderId() {
+	o.OrderId.Unset()
+}
+
+// GetReason returns the Reason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRecurringRunsItem) GetReason() string {
+	if o == nil || o.Reason.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Reason.Get()
+}
+
+// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRecurringRunsItem) GetReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Reason.Get(), o.Reason.IsSet()
+}
+
+// HasReason returns a boolean if a field has been set.
+func (o *ListVaultMarketRecurringRunsItem) HasReason() bool {
+	if o != nil && o.Reason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReason gets a reference to the given NullableString and assigns it to the Reason field.
+func (o *ListVaultMarketRecurringRunsItem) SetReason(v string) {
+	o.Reason.Set(&v)
+}
+// SetReasonNil sets the value for Reason to be an explicit nil
+func (o *ListVaultMarketRecurringRunsItem) SetReasonNil() {
+	o.Reason.Set(nil)
+}
+
+// UnsetReason ensures that no value is present for Reason, not even an explicit nil
+func (o *ListVaultMarketRecurringRunsItem) UnsetReason() {
+	o.Reason.Unset()
+}
+
+// GetMarkCents returns the MarkCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRecurringRunsItem) GetMarkCents() float32 {
+	if o == nil || o.MarkCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MarkCents.Get()
+}
+
+// GetMarkCentsOk returns a tuple with the MarkCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRecurringRunsItem) GetMarkCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MarkCents.Get(), o.MarkCents.IsSet()
+}
+
+// HasMarkCents returns a boolean if a field has been set.
+func (o *ListVaultMarketRecurringRunsItem) HasMarkCents() bool {
+	if o != nil && o.MarkCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMarkCents gets a reference to the given NullableFloat32 and assigns it to the MarkCents field.
+func (o *ListVaultMarketRecurringRunsItem) SetMarkCents(v float32) {
+	o.MarkCents.Set(&v)
+}
+// SetMarkCentsNil sets the value for MarkCents to be an explicit nil
+func (o *ListVaultMarketRecurringRunsItem) SetMarkCentsNil() {
+	o.MarkCents.Set(nil)
+}
+
+// UnsetMarkCents ensures that no value is present for MarkCents, not even an explicit nil
+func (o *ListVaultMarketRecurringRunsItem) UnsetMarkCents() {
+	o.MarkCents.Unset()
+}
+
+// GetLimitCents returns the LimitCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRecurringRunsItem) GetLimitCents() float32 {
+	if o == nil || o.LimitCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.LimitCents.Get()
+}
+
+// GetLimitCentsOk returns a tuple with the LimitCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRecurringRunsItem) GetLimitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LimitCents.Get(), o.LimitCents.IsSet()
+}
+
+// HasLimitCents returns a boolean if a field has been set.
+func (o *ListVaultMarketRecurringRunsItem) HasLimitCents() bool {
+	if o != nil && o.LimitCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLimitCents gets a reference to the given NullableFloat32 and assigns it to the LimitCents field.
+func (o *ListVaultMarketRecurringRunsItem) SetLimitCents(v float32) {
+	o.LimitCents.Set(&v)
+}
+// SetLimitCentsNil sets the value for LimitCents to be an explicit nil
+func (o *ListVaultMarketRecurringRunsItem) SetLimitCentsNil() {
+	o.LimitCents.Set(nil)
+}
+
+// UnsetLimitCents ensures that no value is present for LimitCents, not even an explicit nil
+func (o *ListVaultMarketRecurringRunsItem) UnsetLimitCents() {
+	o.LimitCents.Unset()
+}
+
+// GetFilledCents returns the FilledCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRecurringRunsItem) GetFilledCents() float32 {
+	if o == nil || o.FilledCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.FilledCents.Get()
+}
+
+// GetFilledCentsOk returns a tuple with the FilledCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRecurringRunsItem) GetFilledCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FilledCents.Get(), o.FilledCents.IsSet()
+}
+
+// HasFilledCents returns a boolean if a field has been set.
+func (o *ListVaultMarketRecurringRunsItem) HasFilledCents() bool {
+	if o != nil && o.FilledCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFilledCents gets a reference to the given NullableFloat32 and assigns it to the FilledCents field.
+func (o *ListVaultMarketRecurringRunsItem) SetFilledCents(v float32) {
+	o.FilledCents.Set(&v)
+}
+// SetFilledCentsNil sets the value for FilledCents to be an explicit nil
+func (o *ListVaultMarketRecurringRunsItem) SetFilledCentsNil() {
+	o.FilledCents.Set(nil)
+}
+
+// UnsetFilledCents ensures that no value is present for FilledCents, not even an explicit nil
+func (o *ListVaultMarketRecurringRunsItem) UnsetFilledCents() {
+	o.FilledCents.Unset()
+}
+
+// GetScheduleId returns the ScheduleId field value
+func (o *ListVaultMarketRecurringRunsItem) GetScheduleId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ScheduleId
+}
+
+// GetScheduleIdOk returns a tuple with the ScheduleId field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringRunsItem) GetScheduleIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ScheduleId, true
+}
+
+// SetScheduleId sets field value
+func (o *ListVaultMarketRecurringRunsItem) SetScheduleId(v string) {
+	o.ScheduleId = v
+}
+
+// GetUsedBackup returns the UsedBackup field value
+func (o *ListVaultMarketRecurringRunsItem) GetUsedBackup() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.UsedBackup
+}
+
+// GetUsedBackupOk returns a tuple with the UsedBackup field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringRunsItem) GetUsedBackupOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UsedBackup, true
+}
+
+// SetUsedBackup sets field value
+func (o *ListVaultMarketRecurringRunsItem) SetUsedBackup(v bool) {
+	o.UsedBackup = v
+}
+
+func (o ListVaultMarketRecurringRunsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["dueAt"] = o.DueAt
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["userId"] = o.UserId
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if o.OrderId.IsSet() {
+		toSerialize["orderId"] = o.OrderId.Get()
+	}
+	if o.Reason.IsSet() {
+		toSerialize["reason"] = o.Reason.Get()
+	}
+	if o.MarkCents.IsSet() {
+		toSerialize["markCents"] = o.MarkCents.Get()
+	}
+	if o.LimitCents.IsSet() {
+		toSerialize["limitCents"] = o.LimitCents.Get()
+	}
+	if o.FilledCents.IsSet() {
+		toSerialize["filledCents"] = o.FilledCents.Get()
+	}
+	if true {
+		toSerialize["scheduleId"] = o.ScheduleId
+	}
+	if true {
+		toSerialize["usedBackup"] = o.UsedBackup
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketRecurringRunsItem struct {
+	value *ListVaultMarketRecurringRunsItem
+	isSet bool
+}
+
+func (v NullableListVaultMarketRecurringRunsItem) Get() *ListVaultMarketRecurringRunsItem {
+	return v.value
+}
+
+func (v *NullableListVaultMarketRecurringRunsItem) Set(val *ListVaultMarketRecurringRunsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketRecurringRunsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketRecurringRunsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketRecurringRunsItem(val *ListVaultMarketRecurringRunsItem) *NullableListVaultMarketRecurringRunsItem {
+	return &NullableListVaultMarketRecurringRunsItem{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketRecurringRunsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketRecurringRunsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketRecurringRunsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketRecurringRunsResponse struct {
+	// The rows.
+	Data []ListVaultMarketRecurringRunsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListVaultMarketRecurringRunsResponse instantiates a new ListVaultMarketRecurringRunsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketRecurringRunsResponse(data []ListVaultMarketRecurringRunsItem) *ListVaultMarketRecurringRunsResponse {
+	this := ListVaultMarketRecurringRunsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListVaultMarketRecurringRunsResponseWithDefaults instantiates a new ListVaultMarketRecurringRunsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketRecurringRunsResponseWithDefaults() *ListVaultMarketRecurringRunsResponse {
+	this := ListVaultMarketRecurringRunsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListVaultMarketRecurringRunsResponse) GetData() []ListVaultMarketRecurringRunsItem {
+	if o == nil {
+		var ret []ListVaultMarketRecurringRunsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringRunsResponse) GetDataOk() ([]ListVaultMarketRecurringRunsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListVaultMarketRecurringRunsResponse) SetData(v []ListVaultMarketRecurringRunsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListVaultMarketRecurringRunsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringRunsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListVaultMarketRecurringRunsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListVaultMarketRecurringRunsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListVaultMarketRecurringRunsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRecurringRunsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListVaultMarketRecurringRunsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListVaultMarketRecurringRunsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListVaultMarketRecurringRunsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketRecurringRunsResponse struct {
+	value *ListVaultMarketRecurringRunsResponse
+	isSet bool
+}
+
+func (v NullableListVaultMarketRecurringRunsResponse) Get() *ListVaultMarketRecurringRunsResponse {
+	return v.value
+}
+
+func (v *NullableListVaultMarketRecurringRunsResponse) Set(val *ListVaultMarketRecurringRunsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketRecurringRunsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketRecurringRunsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketRecurringRunsResponse(val *ListVaultMarketRecurringRunsResponse) *NullableListVaultMarketRecurringRunsResponse {
+	return &NullableListVaultMarketRecurringRunsResponse{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketRecurringRunsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketRecurringRunsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketRfqInboxItem struct for ListVaultMarketRfqInboxItem
+type ListVaultMarketRfqInboxItem struct {
+	InvitedAs string `json:"invitedAs"`
+	MyAnswer NullableListVaultMarketRfqInboxItemMyAnswer `json:"myAnswer,omitempty"`
+	LimitCents NullableFloat32 `json:"limitCents,omitempty"`
+	Funding NullableString `json:"funding,omitempty"`
+	BlockId NullableString `json:"blockId,omitempty"`
+	FailReason NullableString `json:"failReason,omitempty"`
+	Id string `json:"id"`
+	BookKey string `json:"bookKey"`
+	Key NullableCreateVaultMarketMmLpResponseKey `json:"key,omitempty"`
+	Side string `json:"side"`
+	Quantity float32 `json:"quantity"`
+	Status string `json:"status"`
+	ExpiresAt string `json:"expiresAt"`
+	CreatedAt string `json:"createdAt"`
+	ClosedAt NullableString `json:"closedAt,omitempty"`
+}
+
+// NewListVaultMarketRfqInboxItem instantiates a new ListVaultMarketRfqInboxItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketRfqInboxItem(invitedAs string, id string, bookKey string, side string, quantity float32, status string, expiresAt string, createdAt string) *ListVaultMarketRfqInboxItem {
+	this := ListVaultMarketRfqInboxItem{}
+	this.InvitedAs = invitedAs
+	this.Id = id
+	this.BookKey = bookKey
+	this.Side = side
+	this.Quantity = quantity
+	this.Status = status
+	this.ExpiresAt = expiresAt
+	this.CreatedAt = createdAt
+	return &this
+}
+
+// NewListVaultMarketRfqInboxItemWithDefaults instantiates a new ListVaultMarketRfqInboxItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketRfqInboxItemWithDefaults() *ListVaultMarketRfqInboxItem {
+	this := ListVaultMarketRfqInboxItem{}
+	return &this
+}
+
+// GetInvitedAs returns the InvitedAs field value
+func (o *ListVaultMarketRfqInboxItem) GetInvitedAs() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.InvitedAs
+}
+
+// GetInvitedAsOk returns a tuple with the InvitedAs field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqInboxItem) GetInvitedAsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.InvitedAs, true
+}
+
+// SetInvitedAs sets field value
+func (o *ListVaultMarketRfqInboxItem) SetInvitedAs(v string) {
+	o.InvitedAs = v
+}
+
+// GetMyAnswer returns the MyAnswer field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRfqInboxItem) GetMyAnswer() ListVaultMarketRfqInboxItemMyAnswer {
+	if o == nil || o.MyAnswer.Get() == nil {
+		var ret ListVaultMarketRfqInboxItemMyAnswer
+		return ret
+	}
+	return *o.MyAnswer.Get()
+}
+
+// GetMyAnswerOk returns a tuple with the MyAnswer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRfqInboxItem) GetMyAnswerOk() (*ListVaultMarketRfqInboxItemMyAnswer, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MyAnswer.Get(), o.MyAnswer.IsSet()
+}
+
+// HasMyAnswer returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqInboxItem) HasMyAnswer() bool {
+	if o != nil && o.MyAnswer.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMyAnswer gets a reference to the given NullableListVaultMarketRfqInboxItemMyAnswer and assigns it to the MyAnswer field.
+func (o *ListVaultMarketRfqInboxItem) SetMyAnswer(v ListVaultMarketRfqInboxItemMyAnswer) {
+	o.MyAnswer.Set(&v)
+}
+// SetMyAnswerNil sets the value for MyAnswer to be an explicit nil
+func (o *ListVaultMarketRfqInboxItem) SetMyAnswerNil() {
+	o.MyAnswer.Set(nil)
+}
+
+// UnsetMyAnswer ensures that no value is present for MyAnswer, not even an explicit nil
+func (o *ListVaultMarketRfqInboxItem) UnsetMyAnswer() {
+	o.MyAnswer.Unset()
+}
+
+// GetLimitCents returns the LimitCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRfqInboxItem) GetLimitCents() float32 {
+	if o == nil || o.LimitCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.LimitCents.Get()
+}
+
+// GetLimitCentsOk returns a tuple with the LimitCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRfqInboxItem) GetLimitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LimitCents.Get(), o.LimitCents.IsSet()
+}
+
+// HasLimitCents returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqInboxItem) HasLimitCents() bool {
+	if o != nil && o.LimitCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLimitCents gets a reference to the given NullableFloat32 and assigns it to the LimitCents field.
+func (o *ListVaultMarketRfqInboxItem) SetLimitCents(v float32) {
+	o.LimitCents.Set(&v)
+}
+// SetLimitCentsNil sets the value for LimitCents to be an explicit nil
+func (o *ListVaultMarketRfqInboxItem) SetLimitCentsNil() {
+	o.LimitCents.Set(nil)
+}
+
+// UnsetLimitCents ensures that no value is present for LimitCents, not even an explicit nil
+func (o *ListVaultMarketRfqInboxItem) UnsetLimitCents() {
+	o.LimitCents.Unset()
+}
+
+// GetFunding returns the Funding field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRfqInboxItem) GetFunding() string {
+	if o == nil || o.Funding.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Funding.Get()
+}
+
+// GetFundingOk returns a tuple with the Funding field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRfqInboxItem) GetFundingOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Funding.Get(), o.Funding.IsSet()
+}
+
+// HasFunding returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqInboxItem) HasFunding() bool {
+	if o != nil && o.Funding.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFunding gets a reference to the given NullableString and assigns it to the Funding field.
+func (o *ListVaultMarketRfqInboxItem) SetFunding(v string) {
+	o.Funding.Set(&v)
+}
+// SetFundingNil sets the value for Funding to be an explicit nil
+func (o *ListVaultMarketRfqInboxItem) SetFundingNil() {
+	o.Funding.Set(nil)
+}
+
+// UnsetFunding ensures that no value is present for Funding, not even an explicit nil
+func (o *ListVaultMarketRfqInboxItem) UnsetFunding() {
+	o.Funding.Unset()
+}
+
+// GetBlockId returns the BlockId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRfqInboxItem) GetBlockId() string {
+	if o == nil || o.BlockId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BlockId.Get()
+}
+
+// GetBlockIdOk returns a tuple with the BlockId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRfqInboxItem) GetBlockIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BlockId.Get(), o.BlockId.IsSet()
+}
+
+// HasBlockId returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqInboxItem) HasBlockId() bool {
+	if o != nil && o.BlockId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBlockId gets a reference to the given NullableString and assigns it to the BlockId field.
+func (o *ListVaultMarketRfqInboxItem) SetBlockId(v string) {
+	o.BlockId.Set(&v)
+}
+// SetBlockIdNil sets the value for BlockId to be an explicit nil
+func (o *ListVaultMarketRfqInboxItem) SetBlockIdNil() {
+	o.BlockId.Set(nil)
+}
+
+// UnsetBlockId ensures that no value is present for BlockId, not even an explicit nil
+func (o *ListVaultMarketRfqInboxItem) UnsetBlockId() {
+	o.BlockId.Unset()
+}
+
+// GetFailReason returns the FailReason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRfqInboxItem) GetFailReason() string {
+	if o == nil || o.FailReason.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FailReason.Get()
+}
+
+// GetFailReasonOk returns a tuple with the FailReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRfqInboxItem) GetFailReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FailReason.Get(), o.FailReason.IsSet()
+}
+
+// HasFailReason returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqInboxItem) HasFailReason() bool {
+	if o != nil && o.FailReason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFailReason gets a reference to the given NullableString and assigns it to the FailReason field.
+func (o *ListVaultMarketRfqInboxItem) SetFailReason(v string) {
+	o.FailReason.Set(&v)
+}
+// SetFailReasonNil sets the value for FailReason to be an explicit nil
+func (o *ListVaultMarketRfqInboxItem) SetFailReasonNil() {
+	o.FailReason.Set(nil)
+}
+
+// UnsetFailReason ensures that no value is present for FailReason, not even an explicit nil
+func (o *ListVaultMarketRfqInboxItem) UnsetFailReason() {
+	o.FailReason.Unset()
+}
+
+// GetId returns the Id field value
+func (o *ListVaultMarketRfqInboxItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqInboxItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListVaultMarketRfqInboxItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetBookKey returns the BookKey field value
+func (o *ListVaultMarketRfqInboxItem) GetBookKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BookKey
+}
+
+// GetBookKeyOk returns a tuple with the BookKey field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqInboxItem) GetBookKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BookKey, true
+}
+
+// SetBookKey sets field value
+func (o *ListVaultMarketRfqInboxItem) SetBookKey(v string) {
+	o.BookKey = v
+}
+
+// GetKey returns the Key field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRfqInboxItem) GetKey() CreateVaultMarketMmLpResponseKey {
+	if o == nil || o.Key.Get() == nil {
+		var ret CreateVaultMarketMmLpResponseKey
+		return ret
+	}
+	return *o.Key.Get()
+}
+
+// GetKeyOk returns a tuple with the Key field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRfqInboxItem) GetKeyOk() (*CreateVaultMarketMmLpResponseKey, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Key.Get(), o.Key.IsSet()
+}
+
+// HasKey returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqInboxItem) HasKey() bool {
+	if o != nil && o.Key.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetKey gets a reference to the given NullableCreateVaultMarketMmLpResponseKey and assigns it to the Key field.
+func (o *ListVaultMarketRfqInboxItem) SetKey(v CreateVaultMarketMmLpResponseKey) {
+	o.Key.Set(&v)
+}
+// SetKeyNil sets the value for Key to be an explicit nil
+func (o *ListVaultMarketRfqInboxItem) SetKeyNil() {
+	o.Key.Set(nil)
+}
+
+// UnsetKey ensures that no value is present for Key, not even an explicit nil
+func (o *ListVaultMarketRfqInboxItem) UnsetKey() {
+	o.Key.Unset()
+}
+
+// GetSide returns the Side field value
+func (o *ListVaultMarketRfqInboxItem) GetSide() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Side
+}
+
+// GetSideOk returns a tuple with the Side field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqInboxItem) GetSideOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Side, true
+}
+
+// SetSide sets field value
+func (o *ListVaultMarketRfqInboxItem) SetSide(v string) {
+	o.Side = v
+}
+
+// GetQuantity returns the Quantity field value
+func (o *ListVaultMarketRfqInboxItem) GetQuantity() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Quantity
+}
+
+// GetQuantityOk returns a tuple with the Quantity field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqInboxItem) GetQuantityOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Quantity, true
+}
+
+// SetQuantity sets field value
+func (o *ListVaultMarketRfqInboxItem) SetQuantity(v float32) {
+	o.Quantity = v
+}
+
+// GetStatus returns the Status field value
+func (o *ListVaultMarketRfqInboxItem) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqInboxItem) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *ListVaultMarketRfqInboxItem) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetExpiresAt returns the ExpiresAt field value
+func (o *ListVaultMarketRfqInboxItem) GetExpiresAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ExpiresAt
+}
+
+// GetExpiresAtOk returns a tuple with the ExpiresAt field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqInboxItem) GetExpiresAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ExpiresAt, true
+}
+
+// SetExpiresAt sets field value
+func (o *ListVaultMarketRfqInboxItem) SetExpiresAt(v string) {
+	o.ExpiresAt = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListVaultMarketRfqInboxItem) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqInboxItem) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListVaultMarketRfqInboxItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+// GetClosedAt returns the ClosedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRfqInboxItem) GetClosedAt() string {
+	if o == nil || o.ClosedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ClosedAt.Get()
+}
+
+// GetClosedAtOk returns a tuple with the ClosedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRfqInboxItem) GetClosedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ClosedAt.Get(), o.ClosedAt.IsSet()
+}
+
+// HasClosedAt returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqInboxItem) HasClosedAt() bool {
+	if o != nil && o.ClosedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetClosedAt gets a reference to the given NullableString and assigns it to the ClosedAt field.
+func (o *ListVaultMarketRfqInboxItem) SetClosedAt(v string) {
+	o.ClosedAt.Set(&v)
+}
+// SetClosedAtNil sets the value for ClosedAt to be an explicit nil
+func (o *ListVaultMarketRfqInboxItem) SetClosedAtNil() {
+	o.ClosedAt.Set(nil)
+}
+
+// UnsetClosedAt ensures that no value is present for ClosedAt, not even an explicit nil
+func (o *ListVaultMarketRfqInboxItem) UnsetClosedAt() {
+	o.ClosedAt.Unset()
+}
+
+func (o ListVaultMarketRfqInboxItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["invitedAs"] = o.InvitedAs
+	}
+	if o.MyAnswer.IsSet() {
+		toSerialize["myAnswer"] = o.MyAnswer.Get()
+	}
+	if o.LimitCents.IsSet() {
+		toSerialize["limitCents"] = o.LimitCents.Get()
+	}
+	if o.Funding.IsSet() {
+		toSerialize["funding"] = o.Funding.Get()
+	}
+	if o.BlockId.IsSet() {
+		toSerialize["blockId"] = o.BlockId.Get()
+	}
+	if o.FailReason.IsSet() {
+		toSerialize["failReason"] = o.FailReason.Get()
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["bookKey"] = o.BookKey
+	}
+	if o.Key.IsSet() {
+		toSerialize["key"] = o.Key.Get()
+	}
+	if true {
+		toSerialize["side"] = o.Side
+	}
+	if true {
+		toSerialize["quantity"] = o.Quantity
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if true {
+		toSerialize["expiresAt"] = o.ExpiresAt
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if o.ClosedAt.IsSet() {
+		toSerialize["closedAt"] = o.ClosedAt.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketRfqInboxItem struct {
+	value *ListVaultMarketRfqInboxItem
+	isSet bool
+}
+
+func (v NullableListVaultMarketRfqInboxItem) Get() *ListVaultMarketRfqInboxItem {
+	return v.value
+}
+
+func (v *NullableListVaultMarketRfqInboxItem) Set(val *ListVaultMarketRfqInboxItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketRfqInboxItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketRfqInboxItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketRfqInboxItem(val *ListVaultMarketRfqInboxItem) *NullableListVaultMarketRfqInboxItem {
+	return &NullableListVaultMarketRfqInboxItem{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketRfqInboxItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketRfqInboxItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketRfqInboxItemMyAnswer struct for ListVaultMarketRfqInboxItemMyAnswer
+type ListVaultMarketRfqInboxItemMyAnswer struct {
+	Mine NullableBool `json:"mine,omitempty"`
+	Id string `json:"id"`
+	PriceCents float32 `json:"priceCents"`
+	Quantity float32 `json:"quantity"`
+	Status string `json:"status"`
+	ExpiresAt string `json:"expiresAt"`
+	CreatedAt string `json:"createdAt"`
+}
+
+// NewListVaultMarketRfqInboxItemMyAnswer instantiates a new ListVaultMarketRfqInboxItemMyAnswer object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketRfqInboxItemMyAnswer(id string, priceCents float32, quantity float32, status string, expiresAt string, createdAt string) *ListVaultMarketRfqInboxItemMyAnswer {
+	this := ListVaultMarketRfqInboxItemMyAnswer{}
+	this.Id = id
+	this.PriceCents = priceCents
+	this.Quantity = quantity
+	this.Status = status
+	this.ExpiresAt = expiresAt
+	this.CreatedAt = createdAt
+	return &this
+}
+
+// NewListVaultMarketRfqInboxItemMyAnswerWithDefaults instantiates a new ListVaultMarketRfqInboxItemMyAnswer object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketRfqInboxItemMyAnswerWithDefaults() *ListVaultMarketRfqInboxItemMyAnswer {
+	this := ListVaultMarketRfqInboxItemMyAnswer{}
+	return &this
+}
+
+// GetMine returns the Mine field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRfqInboxItemMyAnswer) GetMine() bool {
+	if o == nil || o.Mine.Get() == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Mine.Get()
+}
+
+// GetMineOk returns a tuple with the Mine field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRfqInboxItemMyAnswer) GetMineOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Mine.Get(), o.Mine.IsSet()
+}
+
+// HasMine returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqInboxItemMyAnswer) HasMine() bool {
+	if o != nil && o.Mine.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMine gets a reference to the given NullableBool and assigns it to the Mine field.
+func (o *ListVaultMarketRfqInboxItemMyAnswer) SetMine(v bool) {
+	o.Mine.Set(&v)
+}
+// SetMineNil sets the value for Mine to be an explicit nil
+func (o *ListVaultMarketRfqInboxItemMyAnswer) SetMineNil() {
+	o.Mine.Set(nil)
+}
+
+// UnsetMine ensures that no value is present for Mine, not even an explicit nil
+func (o *ListVaultMarketRfqInboxItemMyAnswer) UnsetMine() {
+	o.Mine.Unset()
+}
+
+// GetId returns the Id field value
+func (o *ListVaultMarketRfqInboxItemMyAnswer) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqInboxItemMyAnswer) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListVaultMarketRfqInboxItemMyAnswer) SetId(v string) {
+	o.Id = v
+}
+
+// GetPriceCents returns the PriceCents field value
+func (o *ListVaultMarketRfqInboxItemMyAnswer) GetPriceCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PriceCents
+}
+
+// GetPriceCentsOk returns a tuple with the PriceCents field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqInboxItemMyAnswer) GetPriceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PriceCents, true
+}
+
+// SetPriceCents sets field value
+func (o *ListVaultMarketRfqInboxItemMyAnswer) SetPriceCents(v float32) {
+	o.PriceCents = v
+}
+
+// GetQuantity returns the Quantity field value
+func (o *ListVaultMarketRfqInboxItemMyAnswer) GetQuantity() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Quantity
+}
+
+// GetQuantityOk returns a tuple with the Quantity field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqInboxItemMyAnswer) GetQuantityOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Quantity, true
+}
+
+// SetQuantity sets field value
+func (o *ListVaultMarketRfqInboxItemMyAnswer) SetQuantity(v float32) {
+	o.Quantity = v
+}
+
+// GetStatus returns the Status field value
+func (o *ListVaultMarketRfqInboxItemMyAnswer) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqInboxItemMyAnswer) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *ListVaultMarketRfqInboxItemMyAnswer) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetExpiresAt returns the ExpiresAt field value
+func (o *ListVaultMarketRfqInboxItemMyAnswer) GetExpiresAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ExpiresAt
+}
+
+// GetExpiresAtOk returns a tuple with the ExpiresAt field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqInboxItemMyAnswer) GetExpiresAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ExpiresAt, true
+}
+
+// SetExpiresAt sets field value
+func (o *ListVaultMarketRfqInboxItemMyAnswer) SetExpiresAt(v string) {
+	o.ExpiresAt = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListVaultMarketRfqInboxItemMyAnswer) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqInboxItemMyAnswer) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListVaultMarketRfqInboxItemMyAnswer) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+func (o ListVaultMarketRfqInboxItemMyAnswer) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Mine.IsSet() {
+		toSerialize["mine"] = o.Mine.Get()
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["priceCents"] = o.PriceCents
+	}
+	if true {
+		toSerialize["quantity"] = o.Quantity
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if true {
+		toSerialize["expiresAt"] = o.ExpiresAt
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketRfqInboxItemMyAnswer struct {
+	value *ListVaultMarketRfqInboxItemMyAnswer
+	isSet bool
+}
+
+func (v NullableListVaultMarketRfqInboxItemMyAnswer) Get() *ListVaultMarketRfqInboxItemMyAnswer {
+	return v.value
+}
+
+func (v *NullableListVaultMarketRfqInboxItemMyAnswer) Set(val *ListVaultMarketRfqInboxItemMyAnswer) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketRfqInboxItemMyAnswer) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketRfqInboxItemMyAnswer) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketRfqInboxItemMyAnswer(val *ListVaultMarketRfqInboxItemMyAnswer) *NullableListVaultMarketRfqInboxItemMyAnswer {
+	return &NullableListVaultMarketRfqInboxItemMyAnswer{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketRfqInboxItemMyAnswer) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketRfqInboxItemMyAnswer) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketRfqInboxResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketRfqInboxResponse struct {
+	// The rows.
+	Data []ListVaultMarketRfqInboxItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListVaultMarketRfqInboxResponse instantiates a new ListVaultMarketRfqInboxResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketRfqInboxResponse(data []ListVaultMarketRfqInboxItem) *ListVaultMarketRfqInboxResponse {
+	this := ListVaultMarketRfqInboxResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListVaultMarketRfqInboxResponseWithDefaults instantiates a new ListVaultMarketRfqInboxResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketRfqInboxResponseWithDefaults() *ListVaultMarketRfqInboxResponse {
+	this := ListVaultMarketRfqInboxResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListVaultMarketRfqInboxResponse) GetData() []ListVaultMarketRfqInboxItem {
+	if o == nil {
+		var ret []ListVaultMarketRfqInboxItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqInboxResponse) GetDataOk() ([]ListVaultMarketRfqInboxItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListVaultMarketRfqInboxResponse) SetData(v []ListVaultMarketRfqInboxItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListVaultMarketRfqInboxResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqInboxResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqInboxResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListVaultMarketRfqInboxResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListVaultMarketRfqInboxResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqInboxResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqInboxResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListVaultMarketRfqInboxResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListVaultMarketRfqInboxResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketRfqInboxResponse struct {
+	value *ListVaultMarketRfqInboxResponse
+	isSet bool
+}
+
+func (v NullableListVaultMarketRfqInboxResponse) Get() *ListVaultMarketRfqInboxResponse {
+	return v.value
+}
+
+func (v *NullableListVaultMarketRfqInboxResponse) Set(val *ListVaultMarketRfqInboxResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketRfqInboxResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketRfqInboxResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketRfqInboxResponse(val *ListVaultMarketRfqInboxResponse) *NullableListVaultMarketRfqInboxResponse {
+	return &NullableListVaultMarketRfqInboxResponse{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketRfqInboxResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketRfqInboxResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketRfqItem struct for ListVaultMarketRfqItem
+type ListVaultMarketRfqItem struct {
+	LimitCents NullableFloat32 `json:"limitCents,omitempty"`
+	Funding NullableString `json:"funding,omitempty"`
+	BlockId NullableString `json:"blockId,omitempty"`
+	FailReason NullableString `json:"failReason,omitempty"`
+	Id string `json:"id"`
+	BookKey string `json:"bookKey"`
+	Key NullableCreateVaultMarketMmLpResponseKey `json:"key,omitempty"`
+	Side string `json:"side"`
+	Quantity float32 `json:"quantity"`
+	Status string `json:"status"`
+	ExpiresAt string `json:"expiresAt"`
+	CreatedAt string `json:"createdAt"`
+	ClosedAt NullableString `json:"closedAt,omitempty"`
+}
+
+// NewListVaultMarketRfqItem instantiates a new ListVaultMarketRfqItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketRfqItem(id string, bookKey string, side string, quantity float32, status string, expiresAt string, createdAt string) *ListVaultMarketRfqItem {
+	this := ListVaultMarketRfqItem{}
+	this.Id = id
+	this.BookKey = bookKey
+	this.Side = side
+	this.Quantity = quantity
+	this.Status = status
+	this.ExpiresAt = expiresAt
+	this.CreatedAt = createdAt
+	return &this
+}
+
+// NewListVaultMarketRfqItemWithDefaults instantiates a new ListVaultMarketRfqItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketRfqItemWithDefaults() *ListVaultMarketRfqItem {
+	this := ListVaultMarketRfqItem{}
+	return &this
+}
+
+// GetLimitCents returns the LimitCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRfqItem) GetLimitCents() float32 {
+	if o == nil || o.LimitCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.LimitCents.Get()
+}
+
+// GetLimitCentsOk returns a tuple with the LimitCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRfqItem) GetLimitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LimitCents.Get(), o.LimitCents.IsSet()
+}
+
+// HasLimitCents returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqItem) HasLimitCents() bool {
+	if o != nil && o.LimitCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLimitCents gets a reference to the given NullableFloat32 and assigns it to the LimitCents field.
+func (o *ListVaultMarketRfqItem) SetLimitCents(v float32) {
+	o.LimitCents.Set(&v)
+}
+// SetLimitCentsNil sets the value for LimitCents to be an explicit nil
+func (o *ListVaultMarketRfqItem) SetLimitCentsNil() {
+	o.LimitCents.Set(nil)
+}
+
+// UnsetLimitCents ensures that no value is present for LimitCents, not even an explicit nil
+func (o *ListVaultMarketRfqItem) UnsetLimitCents() {
+	o.LimitCents.Unset()
+}
+
+// GetFunding returns the Funding field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRfqItem) GetFunding() string {
+	if o == nil || o.Funding.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Funding.Get()
+}
+
+// GetFundingOk returns a tuple with the Funding field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRfqItem) GetFundingOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Funding.Get(), o.Funding.IsSet()
+}
+
+// HasFunding returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqItem) HasFunding() bool {
+	if o != nil && o.Funding.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFunding gets a reference to the given NullableString and assigns it to the Funding field.
+func (o *ListVaultMarketRfqItem) SetFunding(v string) {
+	o.Funding.Set(&v)
+}
+// SetFundingNil sets the value for Funding to be an explicit nil
+func (o *ListVaultMarketRfqItem) SetFundingNil() {
+	o.Funding.Set(nil)
+}
+
+// UnsetFunding ensures that no value is present for Funding, not even an explicit nil
+func (o *ListVaultMarketRfqItem) UnsetFunding() {
+	o.Funding.Unset()
+}
+
+// GetBlockId returns the BlockId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRfqItem) GetBlockId() string {
+	if o == nil || o.BlockId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BlockId.Get()
+}
+
+// GetBlockIdOk returns a tuple with the BlockId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRfqItem) GetBlockIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BlockId.Get(), o.BlockId.IsSet()
+}
+
+// HasBlockId returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqItem) HasBlockId() bool {
+	if o != nil && o.BlockId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBlockId gets a reference to the given NullableString and assigns it to the BlockId field.
+func (o *ListVaultMarketRfqItem) SetBlockId(v string) {
+	o.BlockId.Set(&v)
+}
+// SetBlockIdNil sets the value for BlockId to be an explicit nil
+func (o *ListVaultMarketRfqItem) SetBlockIdNil() {
+	o.BlockId.Set(nil)
+}
+
+// UnsetBlockId ensures that no value is present for BlockId, not even an explicit nil
+func (o *ListVaultMarketRfqItem) UnsetBlockId() {
+	o.BlockId.Unset()
+}
+
+// GetFailReason returns the FailReason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRfqItem) GetFailReason() string {
+	if o == nil || o.FailReason.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FailReason.Get()
+}
+
+// GetFailReasonOk returns a tuple with the FailReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRfqItem) GetFailReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FailReason.Get(), o.FailReason.IsSet()
+}
+
+// HasFailReason returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqItem) HasFailReason() bool {
+	if o != nil && o.FailReason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFailReason gets a reference to the given NullableString and assigns it to the FailReason field.
+func (o *ListVaultMarketRfqItem) SetFailReason(v string) {
+	o.FailReason.Set(&v)
+}
+// SetFailReasonNil sets the value for FailReason to be an explicit nil
+func (o *ListVaultMarketRfqItem) SetFailReasonNil() {
+	o.FailReason.Set(nil)
+}
+
+// UnsetFailReason ensures that no value is present for FailReason, not even an explicit nil
+func (o *ListVaultMarketRfqItem) UnsetFailReason() {
+	o.FailReason.Unset()
+}
+
+// GetId returns the Id field value
+func (o *ListVaultMarketRfqItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListVaultMarketRfqItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetBookKey returns the BookKey field value
+func (o *ListVaultMarketRfqItem) GetBookKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BookKey
+}
+
+// GetBookKeyOk returns a tuple with the BookKey field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqItem) GetBookKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BookKey, true
+}
+
+// SetBookKey sets field value
+func (o *ListVaultMarketRfqItem) SetBookKey(v string) {
+	o.BookKey = v
+}
+
+// GetKey returns the Key field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRfqItem) GetKey() CreateVaultMarketMmLpResponseKey {
+	if o == nil || o.Key.Get() == nil {
+		var ret CreateVaultMarketMmLpResponseKey
+		return ret
+	}
+	return *o.Key.Get()
+}
+
+// GetKeyOk returns a tuple with the Key field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRfqItem) GetKeyOk() (*CreateVaultMarketMmLpResponseKey, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Key.Get(), o.Key.IsSet()
+}
+
+// HasKey returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqItem) HasKey() bool {
+	if o != nil && o.Key.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetKey gets a reference to the given NullableCreateVaultMarketMmLpResponseKey and assigns it to the Key field.
+func (o *ListVaultMarketRfqItem) SetKey(v CreateVaultMarketMmLpResponseKey) {
+	o.Key.Set(&v)
+}
+// SetKeyNil sets the value for Key to be an explicit nil
+func (o *ListVaultMarketRfqItem) SetKeyNil() {
+	o.Key.Set(nil)
+}
+
+// UnsetKey ensures that no value is present for Key, not even an explicit nil
+func (o *ListVaultMarketRfqItem) UnsetKey() {
+	o.Key.Unset()
+}
+
+// GetSide returns the Side field value
+func (o *ListVaultMarketRfqItem) GetSide() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Side
+}
+
+// GetSideOk returns a tuple with the Side field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqItem) GetSideOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Side, true
+}
+
+// SetSide sets field value
+func (o *ListVaultMarketRfqItem) SetSide(v string) {
+	o.Side = v
+}
+
+// GetQuantity returns the Quantity field value
+func (o *ListVaultMarketRfqItem) GetQuantity() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Quantity
+}
+
+// GetQuantityOk returns a tuple with the Quantity field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqItem) GetQuantityOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Quantity, true
+}
+
+// SetQuantity sets field value
+func (o *ListVaultMarketRfqItem) SetQuantity(v float32) {
+	o.Quantity = v
+}
+
+// GetStatus returns the Status field value
+func (o *ListVaultMarketRfqItem) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqItem) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *ListVaultMarketRfqItem) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetExpiresAt returns the ExpiresAt field value
+func (o *ListVaultMarketRfqItem) GetExpiresAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ExpiresAt
+}
+
+// GetExpiresAtOk returns a tuple with the ExpiresAt field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqItem) GetExpiresAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ExpiresAt, true
+}
+
+// SetExpiresAt sets field value
+func (o *ListVaultMarketRfqItem) SetExpiresAt(v string) {
+	o.ExpiresAt = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListVaultMarketRfqItem) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqItem) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListVaultMarketRfqItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+// GetClosedAt returns the ClosedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketRfqItem) GetClosedAt() string {
+	if o == nil || o.ClosedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ClosedAt.Get()
+}
+
+// GetClosedAtOk returns a tuple with the ClosedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketRfqItem) GetClosedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ClosedAt.Get(), o.ClosedAt.IsSet()
+}
+
+// HasClosedAt returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqItem) HasClosedAt() bool {
+	if o != nil && o.ClosedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetClosedAt gets a reference to the given NullableString and assigns it to the ClosedAt field.
+func (o *ListVaultMarketRfqItem) SetClosedAt(v string) {
+	o.ClosedAt.Set(&v)
+}
+// SetClosedAtNil sets the value for ClosedAt to be an explicit nil
+func (o *ListVaultMarketRfqItem) SetClosedAtNil() {
+	o.ClosedAt.Set(nil)
+}
+
+// UnsetClosedAt ensures that no value is present for ClosedAt, not even an explicit nil
+func (o *ListVaultMarketRfqItem) UnsetClosedAt() {
+	o.ClosedAt.Unset()
+}
+
+func (o ListVaultMarketRfqItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.LimitCents.IsSet() {
+		toSerialize["limitCents"] = o.LimitCents.Get()
+	}
+	if o.Funding.IsSet() {
+		toSerialize["funding"] = o.Funding.Get()
+	}
+	if o.BlockId.IsSet() {
+		toSerialize["blockId"] = o.BlockId.Get()
+	}
+	if o.FailReason.IsSet() {
+		toSerialize["failReason"] = o.FailReason.Get()
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["bookKey"] = o.BookKey
+	}
+	if o.Key.IsSet() {
+		toSerialize["key"] = o.Key.Get()
+	}
+	if true {
+		toSerialize["side"] = o.Side
+	}
+	if true {
+		toSerialize["quantity"] = o.Quantity
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if true {
+		toSerialize["expiresAt"] = o.ExpiresAt
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if o.ClosedAt.IsSet() {
+		toSerialize["closedAt"] = o.ClosedAt.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketRfqItem struct {
+	value *ListVaultMarketRfqItem
+	isSet bool
+}
+
+func (v NullableListVaultMarketRfqItem) Get() *ListVaultMarketRfqItem {
+	return v.value
+}
+
+func (v *NullableListVaultMarketRfqItem) Set(val *ListVaultMarketRfqItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketRfqItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketRfqItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketRfqItem(val *ListVaultMarketRfqItem) *NullableListVaultMarketRfqItem {
+	return &NullableListVaultMarketRfqItem{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketRfqItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketRfqItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketRfqResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketRfqResponse struct {
+	// The rows.
+	Data []ListVaultMarketRfqItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListVaultMarketRfqResponse instantiates a new ListVaultMarketRfqResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketRfqResponse(data []ListVaultMarketRfqItem) *ListVaultMarketRfqResponse {
+	this := ListVaultMarketRfqResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListVaultMarketRfqResponseWithDefaults instantiates a new ListVaultMarketRfqResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketRfqResponseWithDefaults() *ListVaultMarketRfqResponse {
+	this := ListVaultMarketRfqResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListVaultMarketRfqResponse) GetData() []ListVaultMarketRfqItem {
+	if o == nil {
+		var ret []ListVaultMarketRfqItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqResponse) GetDataOk() ([]ListVaultMarketRfqItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListVaultMarketRfqResponse) SetData(v []ListVaultMarketRfqItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListVaultMarketRfqResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListVaultMarketRfqResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListVaultMarketRfqResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketRfqResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListVaultMarketRfqResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListVaultMarketRfqResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListVaultMarketRfqResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketRfqResponse struct {
+	value *ListVaultMarketRfqResponse
+	isSet bool
+}
+
+func (v NullableListVaultMarketRfqResponse) Get() *ListVaultMarketRfqResponse {
+	return v.value
+}
+
+func (v *NullableListVaultMarketRfqResponse) Set(val *ListVaultMarketRfqResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketRfqResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketRfqResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketRfqResponse(val *ListVaultMarketRfqResponse) *NullableListVaultMarketRfqResponse {
+	return &NullableListVaultMarketRfqResponse{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketRfqResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketRfqResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketSetGoalBasketsItem struct for ListVaultMarketSetGoalBasketsItem
+type ListVaultMarketSetGoalBasketsItem struct {
+	Id string `json:"id"`
+	GoalId string `json:"goalId"`
+	ClientBasketId string `json:"clientBasketId"`
+	Status string `json:"status"`
+	EndReason NullableString `json:"endReason,omitempty"`
+	BudgetCents float32 `json:"budgetCents"`
+	MaxBpsOverMark float32 `json:"maxBpsOverMark"`
+	FeeBoundBps float32 `json:"feeBoundBps"`
+	Funding string `json:"funding"`
+	Source string `json:"source"`
+	CommittedCents float32 `json:"committedCents"`
+	SpentCents float32 `json:"spentCents"`
+	LeftCents float32 `json:"leftCents"`
+	Counts ListVaultMarketSetGoalBasketsItemCounts `json:"counts"`
+	CreatedAt string `json:"createdAt"`
+	EndedAt NullableString `json:"endedAt,omitempty"`
+	Legs []ListVaultMarketSetGoalBasketsItemLegs `json:"legs"`
+}
+
+// NewListVaultMarketSetGoalBasketsItem instantiates a new ListVaultMarketSetGoalBasketsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketSetGoalBasketsItem(id string, goalId string, clientBasketId string, status string, budgetCents float32, maxBpsOverMark float32, feeBoundBps float32, funding string, source string, committedCents float32, spentCents float32, leftCents float32, counts ListVaultMarketSetGoalBasketsItemCounts, createdAt string, legs []ListVaultMarketSetGoalBasketsItemLegs) *ListVaultMarketSetGoalBasketsItem {
+	this := ListVaultMarketSetGoalBasketsItem{}
+	this.Id = id
+	this.GoalId = goalId
+	this.ClientBasketId = clientBasketId
+	this.Status = status
+	this.BudgetCents = budgetCents
+	this.MaxBpsOverMark = maxBpsOverMark
+	this.FeeBoundBps = feeBoundBps
+	this.Funding = funding
+	this.Source = source
+	this.CommittedCents = committedCents
+	this.SpentCents = spentCents
+	this.LeftCents = leftCents
+	this.Counts = counts
+	this.CreatedAt = createdAt
+	this.Legs = legs
+	return &this
+}
+
+// NewListVaultMarketSetGoalBasketsItemWithDefaults instantiates a new ListVaultMarketSetGoalBasketsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketSetGoalBasketsItemWithDefaults() *ListVaultMarketSetGoalBasketsItem {
+	this := ListVaultMarketSetGoalBasketsItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListVaultMarketSetGoalBasketsItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListVaultMarketSetGoalBasketsItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetGoalId returns the GoalId field value
+func (o *ListVaultMarketSetGoalBasketsItem) GetGoalId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.GoalId
+}
+
+// GetGoalIdOk returns a tuple with the GoalId field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItem) GetGoalIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.GoalId, true
+}
+
+// SetGoalId sets field value
+func (o *ListVaultMarketSetGoalBasketsItem) SetGoalId(v string) {
+	o.GoalId = v
+}
+
+// GetClientBasketId returns the ClientBasketId field value
+func (o *ListVaultMarketSetGoalBasketsItem) GetClientBasketId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ClientBasketId
+}
+
+// GetClientBasketIdOk returns a tuple with the ClientBasketId field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItem) GetClientBasketIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ClientBasketId, true
+}
+
+// SetClientBasketId sets field value
+func (o *ListVaultMarketSetGoalBasketsItem) SetClientBasketId(v string) {
+	o.ClientBasketId = v
+}
+
+// GetStatus returns the Status field value
+func (o *ListVaultMarketSetGoalBasketsItem) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItem) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *ListVaultMarketSetGoalBasketsItem) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetEndReason returns the EndReason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketSetGoalBasketsItem) GetEndReason() string {
+	if o == nil || o.EndReason.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.EndReason.Get()
+}
+
+// GetEndReasonOk returns a tuple with the EndReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketSetGoalBasketsItem) GetEndReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EndReason.Get(), o.EndReason.IsSet()
+}
+
+// HasEndReason returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalBasketsItem) HasEndReason() bool {
+	if o != nil && o.EndReason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndReason gets a reference to the given NullableString and assigns it to the EndReason field.
+func (o *ListVaultMarketSetGoalBasketsItem) SetEndReason(v string) {
+	o.EndReason.Set(&v)
+}
+// SetEndReasonNil sets the value for EndReason to be an explicit nil
+func (o *ListVaultMarketSetGoalBasketsItem) SetEndReasonNil() {
+	o.EndReason.Set(nil)
+}
+
+// UnsetEndReason ensures that no value is present for EndReason, not even an explicit nil
+func (o *ListVaultMarketSetGoalBasketsItem) UnsetEndReason() {
+	o.EndReason.Unset()
+}
+
+// GetBudgetCents returns the BudgetCents field value
+func (o *ListVaultMarketSetGoalBasketsItem) GetBudgetCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.BudgetCents
+}
+
+// GetBudgetCentsOk returns a tuple with the BudgetCents field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItem) GetBudgetCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BudgetCents, true
+}
+
+// SetBudgetCents sets field value
+func (o *ListVaultMarketSetGoalBasketsItem) SetBudgetCents(v float32) {
+	o.BudgetCents = v
+}
+
+// GetMaxBpsOverMark returns the MaxBpsOverMark field value
+func (o *ListVaultMarketSetGoalBasketsItem) GetMaxBpsOverMark() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.MaxBpsOverMark
+}
+
+// GetMaxBpsOverMarkOk returns a tuple with the MaxBpsOverMark field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItem) GetMaxBpsOverMarkOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MaxBpsOverMark, true
+}
+
+// SetMaxBpsOverMark sets field value
+func (o *ListVaultMarketSetGoalBasketsItem) SetMaxBpsOverMark(v float32) {
+	o.MaxBpsOverMark = v
+}
+
+// GetFeeBoundBps returns the FeeBoundBps field value
+func (o *ListVaultMarketSetGoalBasketsItem) GetFeeBoundBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.FeeBoundBps
+}
+
+// GetFeeBoundBpsOk returns a tuple with the FeeBoundBps field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItem) GetFeeBoundBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FeeBoundBps, true
+}
+
+// SetFeeBoundBps sets field value
+func (o *ListVaultMarketSetGoalBasketsItem) SetFeeBoundBps(v float32) {
+	o.FeeBoundBps = v
+}
+
+// GetFunding returns the Funding field value
+func (o *ListVaultMarketSetGoalBasketsItem) GetFunding() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Funding
+}
+
+// GetFundingOk returns a tuple with the Funding field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItem) GetFundingOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Funding, true
+}
+
+// SetFunding sets field value
+func (o *ListVaultMarketSetGoalBasketsItem) SetFunding(v string) {
+	o.Funding = v
+}
+
+// GetSource returns the Source field value
+func (o *ListVaultMarketSetGoalBasketsItem) GetSource() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItem) GetSourceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Source, true
+}
+
+// SetSource sets field value
+func (o *ListVaultMarketSetGoalBasketsItem) SetSource(v string) {
+	o.Source = v
+}
+
+// GetCommittedCents returns the CommittedCents field value
+func (o *ListVaultMarketSetGoalBasketsItem) GetCommittedCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.CommittedCents
+}
+
+// GetCommittedCentsOk returns a tuple with the CommittedCents field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItem) GetCommittedCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CommittedCents, true
+}
+
+// SetCommittedCents sets field value
+func (o *ListVaultMarketSetGoalBasketsItem) SetCommittedCents(v float32) {
+	o.CommittedCents = v
+}
+
+// GetSpentCents returns the SpentCents field value
+func (o *ListVaultMarketSetGoalBasketsItem) GetSpentCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.SpentCents
+}
+
+// GetSpentCentsOk returns a tuple with the SpentCents field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItem) GetSpentCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SpentCents, true
+}
+
+// SetSpentCents sets field value
+func (o *ListVaultMarketSetGoalBasketsItem) SetSpentCents(v float32) {
+	o.SpentCents = v
+}
+
+// GetLeftCents returns the LeftCents field value
+func (o *ListVaultMarketSetGoalBasketsItem) GetLeftCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.LeftCents
+}
+
+// GetLeftCentsOk returns a tuple with the LeftCents field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItem) GetLeftCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LeftCents, true
+}
+
+// SetLeftCents sets field value
+func (o *ListVaultMarketSetGoalBasketsItem) SetLeftCents(v float32) {
+	o.LeftCents = v
+}
+
+// GetCounts returns the Counts field value
+func (o *ListVaultMarketSetGoalBasketsItem) GetCounts() ListVaultMarketSetGoalBasketsItemCounts {
+	if o == nil {
+		var ret ListVaultMarketSetGoalBasketsItemCounts
+		return ret
+	}
+
+	return o.Counts
+}
+
+// GetCountsOk returns a tuple with the Counts field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItem) GetCountsOk() (*ListVaultMarketSetGoalBasketsItemCounts, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Counts, true
+}
+
+// SetCounts sets field value
+func (o *ListVaultMarketSetGoalBasketsItem) SetCounts(v ListVaultMarketSetGoalBasketsItemCounts) {
+	o.Counts = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListVaultMarketSetGoalBasketsItem) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItem) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListVaultMarketSetGoalBasketsItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+// GetEndedAt returns the EndedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketSetGoalBasketsItem) GetEndedAt() string {
+	if o == nil || o.EndedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.EndedAt.Get()
+}
+
+// GetEndedAtOk returns a tuple with the EndedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketSetGoalBasketsItem) GetEndedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EndedAt.Get(), o.EndedAt.IsSet()
+}
+
+// HasEndedAt returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalBasketsItem) HasEndedAt() bool {
+	if o != nil && o.EndedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndedAt gets a reference to the given NullableString and assigns it to the EndedAt field.
+func (o *ListVaultMarketSetGoalBasketsItem) SetEndedAt(v string) {
+	o.EndedAt.Set(&v)
+}
+// SetEndedAtNil sets the value for EndedAt to be an explicit nil
+func (o *ListVaultMarketSetGoalBasketsItem) SetEndedAtNil() {
+	o.EndedAt.Set(nil)
+}
+
+// UnsetEndedAt ensures that no value is present for EndedAt, not even an explicit nil
+func (o *ListVaultMarketSetGoalBasketsItem) UnsetEndedAt() {
+	o.EndedAt.Unset()
+}
+
+// GetLegs returns the Legs field value
+func (o *ListVaultMarketSetGoalBasketsItem) GetLegs() []ListVaultMarketSetGoalBasketsItemLegs {
+	if o == nil {
+		var ret []ListVaultMarketSetGoalBasketsItemLegs
+		return ret
+	}
+
+	return o.Legs
+}
+
+// GetLegsOk returns a tuple with the Legs field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItem) GetLegsOk() ([]ListVaultMarketSetGoalBasketsItemLegs, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Legs, true
+}
+
+// SetLegs sets field value
+func (o *ListVaultMarketSetGoalBasketsItem) SetLegs(v []ListVaultMarketSetGoalBasketsItemLegs) {
+	o.Legs = v
+}
+
+func (o ListVaultMarketSetGoalBasketsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["goalId"] = o.GoalId
+	}
+	if true {
+		toSerialize["clientBasketId"] = o.ClientBasketId
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if o.EndReason.IsSet() {
+		toSerialize["endReason"] = o.EndReason.Get()
+	}
+	if true {
+		toSerialize["budgetCents"] = o.BudgetCents
+	}
+	if true {
+		toSerialize["maxBpsOverMark"] = o.MaxBpsOverMark
+	}
+	if true {
+		toSerialize["feeBoundBps"] = o.FeeBoundBps
+	}
+	if true {
+		toSerialize["funding"] = o.Funding
+	}
+	if true {
+		toSerialize["source"] = o.Source
+	}
+	if true {
+		toSerialize["committedCents"] = o.CommittedCents
+	}
+	if true {
+		toSerialize["spentCents"] = o.SpentCents
+	}
+	if true {
+		toSerialize["leftCents"] = o.LeftCents
+	}
+	if true {
+		toSerialize["counts"] = o.Counts
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if o.EndedAt.IsSet() {
+		toSerialize["endedAt"] = o.EndedAt.Get()
+	}
+	if true {
+		toSerialize["legs"] = o.Legs
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketSetGoalBasketsItem struct {
+	value *ListVaultMarketSetGoalBasketsItem
+	isSet bool
+}
+
+func (v NullableListVaultMarketSetGoalBasketsItem) Get() *ListVaultMarketSetGoalBasketsItem {
+	return v.value
+}
+
+func (v *NullableListVaultMarketSetGoalBasketsItem) Set(val *ListVaultMarketSetGoalBasketsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketSetGoalBasketsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketSetGoalBasketsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketSetGoalBasketsItem(val *ListVaultMarketSetGoalBasketsItem) *NullableListVaultMarketSetGoalBasketsItem {
+	return &NullableListVaultMarketSetGoalBasketsItem{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketSetGoalBasketsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketSetGoalBasketsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketSetGoalBasketsItemCounts struct for ListVaultMarketSetGoalBasketsItemCounts
+type ListVaultMarketSetGoalBasketsItemCounts struct {
+	Working float32 `json:"working"`
+	Filled float32 `json:"filled"`
+	Cancelled float32 `json:"cancelled"`
+	Rejected float32 `json:"rejected"`
+}
+
+// NewListVaultMarketSetGoalBasketsItemCounts instantiates a new ListVaultMarketSetGoalBasketsItemCounts object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketSetGoalBasketsItemCounts(working float32, filled float32, cancelled float32, rejected float32) *ListVaultMarketSetGoalBasketsItemCounts {
+	this := ListVaultMarketSetGoalBasketsItemCounts{}
+	this.Working = working
+	this.Filled = filled
+	this.Cancelled = cancelled
+	this.Rejected = rejected
+	return &this
+}
+
+// NewListVaultMarketSetGoalBasketsItemCountsWithDefaults instantiates a new ListVaultMarketSetGoalBasketsItemCounts object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketSetGoalBasketsItemCountsWithDefaults() *ListVaultMarketSetGoalBasketsItemCounts {
+	this := ListVaultMarketSetGoalBasketsItemCounts{}
+	return &this
+}
+
+// GetWorking returns the Working field value
+func (o *ListVaultMarketSetGoalBasketsItemCounts) GetWorking() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Working
+}
+
+// GetWorkingOk returns a tuple with the Working field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItemCounts) GetWorkingOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Working, true
+}
+
+// SetWorking sets field value
+func (o *ListVaultMarketSetGoalBasketsItemCounts) SetWorking(v float32) {
+	o.Working = v
+}
+
+// GetFilled returns the Filled field value
+func (o *ListVaultMarketSetGoalBasketsItemCounts) GetFilled() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Filled
+}
+
+// GetFilledOk returns a tuple with the Filled field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItemCounts) GetFilledOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Filled, true
+}
+
+// SetFilled sets field value
+func (o *ListVaultMarketSetGoalBasketsItemCounts) SetFilled(v float32) {
+	o.Filled = v
+}
+
+// GetCancelled returns the Cancelled field value
+func (o *ListVaultMarketSetGoalBasketsItemCounts) GetCancelled() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Cancelled
+}
+
+// GetCancelledOk returns a tuple with the Cancelled field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItemCounts) GetCancelledOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Cancelled, true
+}
+
+// SetCancelled sets field value
+func (o *ListVaultMarketSetGoalBasketsItemCounts) SetCancelled(v float32) {
+	o.Cancelled = v
+}
+
+// GetRejected returns the Rejected field value
+func (o *ListVaultMarketSetGoalBasketsItemCounts) GetRejected() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Rejected
+}
+
+// GetRejectedOk returns a tuple with the Rejected field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItemCounts) GetRejectedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Rejected, true
+}
+
+// SetRejected sets field value
+func (o *ListVaultMarketSetGoalBasketsItemCounts) SetRejected(v float32) {
+	o.Rejected = v
+}
+
+func (o ListVaultMarketSetGoalBasketsItemCounts) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["working"] = o.Working
+	}
+	if true {
+		toSerialize["filled"] = o.Filled
+	}
+	if true {
+		toSerialize["cancelled"] = o.Cancelled
+	}
+	if true {
+		toSerialize["rejected"] = o.Rejected
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketSetGoalBasketsItemCounts struct {
+	value *ListVaultMarketSetGoalBasketsItemCounts
+	isSet bool
+}
+
+func (v NullableListVaultMarketSetGoalBasketsItemCounts) Get() *ListVaultMarketSetGoalBasketsItemCounts {
+	return v.value
+}
+
+func (v *NullableListVaultMarketSetGoalBasketsItemCounts) Set(val *ListVaultMarketSetGoalBasketsItemCounts) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketSetGoalBasketsItemCounts) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketSetGoalBasketsItemCounts) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketSetGoalBasketsItemCounts(val *ListVaultMarketSetGoalBasketsItemCounts) *NullableListVaultMarketSetGoalBasketsItemCounts {
+	return &NullableListVaultMarketSetGoalBasketsItemCounts{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketSetGoalBasketsItemCounts) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketSetGoalBasketsItemCounts) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketSetGoalBasketsItemLegs struct for ListVaultMarketSetGoalBasketsItemLegs
+type ListVaultMarketSetGoalBasketsItemLegs struct {
+	Id string `json:"id"`
+	SkuId string `json:"skuId"`
+	Title string `json:"title"`
+	BookKey string `json:"bookKey"`
+	MarkCents NullableFloat32 `json:"markCents,omitempty"`
+	LimitCents float32 `json:"limitCents"`
+	OrderId NullableString `json:"orderId,omitempty"`
+	Status string `json:"status"`
+	Error NullableString `json:"error,omitempty"`
+	FilledCents NullableFloat32 `json:"filledCents,omitempty"`
+}
+
+// NewListVaultMarketSetGoalBasketsItemLegs instantiates a new ListVaultMarketSetGoalBasketsItemLegs object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketSetGoalBasketsItemLegs(id string, skuId string, title string, bookKey string, limitCents float32, status string) *ListVaultMarketSetGoalBasketsItemLegs {
+	this := ListVaultMarketSetGoalBasketsItemLegs{}
+	this.Id = id
+	this.SkuId = skuId
+	this.Title = title
+	this.BookKey = bookKey
+	this.LimitCents = limitCents
+	this.Status = status
+	return &this
+}
+
+// NewListVaultMarketSetGoalBasketsItemLegsWithDefaults instantiates a new ListVaultMarketSetGoalBasketsItemLegs object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketSetGoalBasketsItemLegsWithDefaults() *ListVaultMarketSetGoalBasketsItemLegs {
+	this := ListVaultMarketSetGoalBasketsItemLegs{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListVaultMarketSetGoalBasketsItemLegs) SetId(v string) {
+	o.Id = v
+}
+
+// GetSkuId returns the SkuId field value
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetSkuId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SkuId
+}
+
+// GetSkuIdOk returns a tuple with the SkuId field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetSkuIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SkuId, true
+}
+
+// SetSkuId sets field value
+func (o *ListVaultMarketSetGoalBasketsItemLegs) SetSkuId(v string) {
+	o.SkuId = v
+}
+
+// GetTitle returns the Title field value
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *ListVaultMarketSetGoalBasketsItemLegs) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetBookKey returns the BookKey field value
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetBookKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BookKey
+}
+
+// GetBookKeyOk returns a tuple with the BookKey field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetBookKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BookKey, true
+}
+
+// SetBookKey sets field value
+func (o *ListVaultMarketSetGoalBasketsItemLegs) SetBookKey(v string) {
+	o.BookKey = v
+}
+
+// GetMarkCents returns the MarkCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetMarkCents() float32 {
+	if o == nil || o.MarkCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MarkCents.Get()
+}
+
+// GetMarkCentsOk returns a tuple with the MarkCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetMarkCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MarkCents.Get(), o.MarkCents.IsSet()
+}
+
+// HasMarkCents returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalBasketsItemLegs) HasMarkCents() bool {
+	if o != nil && o.MarkCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMarkCents gets a reference to the given NullableFloat32 and assigns it to the MarkCents field.
+func (o *ListVaultMarketSetGoalBasketsItemLegs) SetMarkCents(v float32) {
+	o.MarkCents.Set(&v)
+}
+// SetMarkCentsNil sets the value for MarkCents to be an explicit nil
+func (o *ListVaultMarketSetGoalBasketsItemLegs) SetMarkCentsNil() {
+	o.MarkCents.Set(nil)
+}
+
+// UnsetMarkCents ensures that no value is present for MarkCents, not even an explicit nil
+func (o *ListVaultMarketSetGoalBasketsItemLegs) UnsetMarkCents() {
+	o.MarkCents.Unset()
+}
+
+// GetLimitCents returns the LimitCents field value
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetLimitCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.LimitCents
+}
+
+// GetLimitCentsOk returns a tuple with the LimitCents field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetLimitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LimitCents, true
+}
+
+// SetLimitCents sets field value
+func (o *ListVaultMarketSetGoalBasketsItemLegs) SetLimitCents(v float32) {
+	o.LimitCents = v
+}
+
+// GetOrderId returns the OrderId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetOrderId() string {
+	if o == nil || o.OrderId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OrderId.Get()
+}
+
+// GetOrderIdOk returns a tuple with the OrderId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetOrderIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OrderId.Get(), o.OrderId.IsSet()
+}
+
+// HasOrderId returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalBasketsItemLegs) HasOrderId() bool {
+	if o != nil && o.OrderId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOrderId gets a reference to the given NullableString and assigns it to the OrderId field.
+func (o *ListVaultMarketSetGoalBasketsItemLegs) SetOrderId(v string) {
+	o.OrderId.Set(&v)
+}
+// SetOrderIdNil sets the value for OrderId to be an explicit nil
+func (o *ListVaultMarketSetGoalBasketsItemLegs) SetOrderIdNil() {
+	o.OrderId.Set(nil)
+}
+
+// UnsetOrderId ensures that no value is present for OrderId, not even an explicit nil
+func (o *ListVaultMarketSetGoalBasketsItemLegs) UnsetOrderId() {
+	o.OrderId.Unset()
+}
+
+// GetStatus returns the Status field value
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *ListVaultMarketSetGoalBasketsItemLegs) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetError returns the Error field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetError() string {
+	if o == nil || o.Error.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Error.Get()
+}
+
+// GetErrorOk returns a tuple with the Error field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetErrorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Error.Get(), o.Error.IsSet()
+}
+
+// HasError returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalBasketsItemLegs) HasError() bool {
+	if o != nil && o.Error.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetError gets a reference to the given NullableString and assigns it to the Error field.
+func (o *ListVaultMarketSetGoalBasketsItemLegs) SetError(v string) {
+	o.Error.Set(&v)
+}
+// SetErrorNil sets the value for Error to be an explicit nil
+func (o *ListVaultMarketSetGoalBasketsItemLegs) SetErrorNil() {
+	o.Error.Set(nil)
+}
+
+// UnsetError ensures that no value is present for Error, not even an explicit nil
+func (o *ListVaultMarketSetGoalBasketsItemLegs) UnsetError() {
+	o.Error.Unset()
+}
+
+// GetFilledCents returns the FilledCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetFilledCents() float32 {
+	if o == nil || o.FilledCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.FilledCents.Get()
+}
+
+// GetFilledCentsOk returns a tuple with the FilledCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketSetGoalBasketsItemLegs) GetFilledCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FilledCents.Get(), o.FilledCents.IsSet()
+}
+
+// HasFilledCents returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalBasketsItemLegs) HasFilledCents() bool {
+	if o != nil && o.FilledCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFilledCents gets a reference to the given NullableFloat32 and assigns it to the FilledCents field.
+func (o *ListVaultMarketSetGoalBasketsItemLegs) SetFilledCents(v float32) {
+	o.FilledCents.Set(&v)
+}
+// SetFilledCentsNil sets the value for FilledCents to be an explicit nil
+func (o *ListVaultMarketSetGoalBasketsItemLegs) SetFilledCentsNil() {
+	o.FilledCents.Set(nil)
+}
+
+// UnsetFilledCents ensures that no value is present for FilledCents, not even an explicit nil
+func (o *ListVaultMarketSetGoalBasketsItemLegs) UnsetFilledCents() {
+	o.FilledCents.Unset()
+}
+
+func (o ListVaultMarketSetGoalBasketsItemLegs) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["skuId"] = o.SkuId
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if true {
+		toSerialize["bookKey"] = o.BookKey
+	}
+	if o.MarkCents.IsSet() {
+		toSerialize["markCents"] = o.MarkCents.Get()
+	}
+	if true {
+		toSerialize["limitCents"] = o.LimitCents
+	}
+	if o.OrderId.IsSet() {
+		toSerialize["orderId"] = o.OrderId.Get()
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if o.Error.IsSet() {
+		toSerialize["error"] = o.Error.Get()
+	}
+	if o.FilledCents.IsSet() {
+		toSerialize["filledCents"] = o.FilledCents.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketSetGoalBasketsItemLegs struct {
+	value *ListVaultMarketSetGoalBasketsItemLegs
+	isSet bool
+}
+
+func (v NullableListVaultMarketSetGoalBasketsItemLegs) Get() *ListVaultMarketSetGoalBasketsItemLegs {
+	return v.value
+}
+
+func (v *NullableListVaultMarketSetGoalBasketsItemLegs) Set(val *ListVaultMarketSetGoalBasketsItemLegs) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketSetGoalBasketsItemLegs) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketSetGoalBasketsItemLegs) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketSetGoalBasketsItemLegs(val *ListVaultMarketSetGoalBasketsItemLegs) *NullableListVaultMarketSetGoalBasketsItemLegs {
+	return &NullableListVaultMarketSetGoalBasketsItemLegs{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketSetGoalBasketsItemLegs) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketSetGoalBasketsItemLegs) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketSetGoalBasketsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketSetGoalBasketsResponse struct {
+	// The rows.
+	Data []ListVaultMarketSetGoalBasketsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListVaultMarketSetGoalBasketsResponse instantiates a new ListVaultMarketSetGoalBasketsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketSetGoalBasketsResponse(data []ListVaultMarketSetGoalBasketsItem) *ListVaultMarketSetGoalBasketsResponse {
+	this := ListVaultMarketSetGoalBasketsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListVaultMarketSetGoalBasketsResponseWithDefaults instantiates a new ListVaultMarketSetGoalBasketsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketSetGoalBasketsResponseWithDefaults() *ListVaultMarketSetGoalBasketsResponse {
+	this := ListVaultMarketSetGoalBasketsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListVaultMarketSetGoalBasketsResponse) GetData() []ListVaultMarketSetGoalBasketsItem {
+	if o == nil {
+		var ret []ListVaultMarketSetGoalBasketsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsResponse) GetDataOk() ([]ListVaultMarketSetGoalBasketsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListVaultMarketSetGoalBasketsResponse) SetData(v []ListVaultMarketSetGoalBasketsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListVaultMarketSetGoalBasketsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalBasketsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListVaultMarketSetGoalBasketsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListVaultMarketSetGoalBasketsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalBasketsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalBasketsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListVaultMarketSetGoalBasketsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListVaultMarketSetGoalBasketsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketSetGoalBasketsResponse struct {
+	value *ListVaultMarketSetGoalBasketsResponse
+	isSet bool
+}
+
+func (v NullableListVaultMarketSetGoalBasketsResponse) Get() *ListVaultMarketSetGoalBasketsResponse {
+	return v.value
+}
+
+func (v *NullableListVaultMarketSetGoalBasketsResponse) Set(val *ListVaultMarketSetGoalBasketsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketSetGoalBasketsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketSetGoalBasketsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketSetGoalBasketsResponse(val *ListVaultMarketSetGoalBasketsResponse) *NullableListVaultMarketSetGoalBasketsResponse {
+	return &NullableListVaultMarketSetGoalBasketsResponse{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketSetGoalBasketsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketSetGoalBasketsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketSetGoalSetsItem struct for ListVaultMarketSetGoalSetsItem
+type ListVaultMarketSetGoalSetsItem struct {
+	GoalId NullableString `json:"goalId,omitempty"`
+	Title string `json:"title"`
+	CategoryName NullableString `json:"categoryName,omitempty"`
+	// Pieces in the set, when known (the directory count; the goal counts the catalogue itself).
+	Pieces NullableFloat32 `json:"pieces,omitempty"`
+	// Pieces of it you already hold in the vault, when known.
+	HeldInVault NullableFloat32 `json:"heldInVault,omitempty"`
+	Href string `json:"href"`
+	Category string `json:"category"`
+	BrandSlug string `json:"brandSlug"`
+	ModelSlug string `json:"modelSlug"`
+}
+
+// NewListVaultMarketSetGoalSetsItem instantiates a new ListVaultMarketSetGoalSetsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketSetGoalSetsItem(title string, href string, category string, brandSlug string, modelSlug string) *ListVaultMarketSetGoalSetsItem {
+	this := ListVaultMarketSetGoalSetsItem{}
+	this.Title = title
+	this.Href = href
+	this.Category = category
+	this.BrandSlug = brandSlug
+	this.ModelSlug = modelSlug
+	return &this
+}
+
+// NewListVaultMarketSetGoalSetsItemWithDefaults instantiates a new ListVaultMarketSetGoalSetsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketSetGoalSetsItemWithDefaults() *ListVaultMarketSetGoalSetsItem {
+	this := ListVaultMarketSetGoalSetsItem{}
+	return &this
+}
+
+// GetGoalId returns the GoalId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketSetGoalSetsItem) GetGoalId() string {
+	if o == nil || o.GoalId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.GoalId.Get()
+}
+
+// GetGoalIdOk returns a tuple with the GoalId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketSetGoalSetsItem) GetGoalIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.GoalId.Get(), o.GoalId.IsSet()
+}
+
+// HasGoalId returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalSetsItem) HasGoalId() bool {
+	if o != nil && o.GoalId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGoalId gets a reference to the given NullableString and assigns it to the GoalId field.
+func (o *ListVaultMarketSetGoalSetsItem) SetGoalId(v string) {
+	o.GoalId.Set(&v)
+}
+// SetGoalIdNil sets the value for GoalId to be an explicit nil
+func (o *ListVaultMarketSetGoalSetsItem) SetGoalIdNil() {
+	o.GoalId.Set(nil)
+}
+
+// UnsetGoalId ensures that no value is present for GoalId, not even an explicit nil
+func (o *ListVaultMarketSetGoalSetsItem) UnsetGoalId() {
+	o.GoalId.Unset()
+}
+
+// GetTitle returns the Title field value
+func (o *ListVaultMarketSetGoalSetsItem) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalSetsItem) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *ListVaultMarketSetGoalSetsItem) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetCategoryName returns the CategoryName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketSetGoalSetsItem) GetCategoryName() string {
+	if o == nil || o.CategoryName.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CategoryName.Get()
+}
+
+// GetCategoryNameOk returns a tuple with the CategoryName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketSetGoalSetsItem) GetCategoryNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CategoryName.Get(), o.CategoryName.IsSet()
+}
+
+// HasCategoryName returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalSetsItem) HasCategoryName() bool {
+	if o != nil && o.CategoryName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCategoryName gets a reference to the given NullableString and assigns it to the CategoryName field.
+func (o *ListVaultMarketSetGoalSetsItem) SetCategoryName(v string) {
+	o.CategoryName.Set(&v)
+}
+// SetCategoryNameNil sets the value for CategoryName to be an explicit nil
+func (o *ListVaultMarketSetGoalSetsItem) SetCategoryNameNil() {
+	o.CategoryName.Set(nil)
+}
+
+// UnsetCategoryName ensures that no value is present for CategoryName, not even an explicit nil
+func (o *ListVaultMarketSetGoalSetsItem) UnsetCategoryName() {
+	o.CategoryName.Unset()
+}
+
+// GetPieces returns the Pieces field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketSetGoalSetsItem) GetPieces() float32 {
+	if o == nil || o.Pieces.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Pieces.Get()
+}
+
+// GetPiecesOk returns a tuple with the Pieces field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketSetGoalSetsItem) GetPiecesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Pieces.Get(), o.Pieces.IsSet()
+}
+
+// HasPieces returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalSetsItem) HasPieces() bool {
+	if o != nil && o.Pieces.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPieces gets a reference to the given NullableFloat32 and assigns it to the Pieces field.
+func (o *ListVaultMarketSetGoalSetsItem) SetPieces(v float32) {
+	o.Pieces.Set(&v)
+}
+// SetPiecesNil sets the value for Pieces to be an explicit nil
+func (o *ListVaultMarketSetGoalSetsItem) SetPiecesNil() {
+	o.Pieces.Set(nil)
+}
+
+// UnsetPieces ensures that no value is present for Pieces, not even an explicit nil
+func (o *ListVaultMarketSetGoalSetsItem) UnsetPieces() {
+	o.Pieces.Unset()
+}
+
+// GetHeldInVault returns the HeldInVault field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketSetGoalSetsItem) GetHeldInVault() float32 {
+	if o == nil || o.HeldInVault.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.HeldInVault.Get()
+}
+
+// GetHeldInVaultOk returns a tuple with the HeldInVault field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketSetGoalSetsItem) GetHeldInVaultOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.HeldInVault.Get(), o.HeldInVault.IsSet()
+}
+
+// HasHeldInVault returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalSetsItem) HasHeldInVault() bool {
+	if o != nil && o.HeldInVault.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHeldInVault gets a reference to the given NullableFloat32 and assigns it to the HeldInVault field.
+func (o *ListVaultMarketSetGoalSetsItem) SetHeldInVault(v float32) {
+	o.HeldInVault.Set(&v)
+}
+// SetHeldInVaultNil sets the value for HeldInVault to be an explicit nil
+func (o *ListVaultMarketSetGoalSetsItem) SetHeldInVaultNil() {
+	o.HeldInVault.Set(nil)
+}
+
+// UnsetHeldInVault ensures that no value is present for HeldInVault, not even an explicit nil
+func (o *ListVaultMarketSetGoalSetsItem) UnsetHeldInVault() {
+	o.HeldInVault.Unset()
+}
+
+// GetHref returns the Href field value
+func (o *ListVaultMarketSetGoalSetsItem) GetHref() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Href
+}
+
+// GetHrefOk returns a tuple with the Href field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalSetsItem) GetHrefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Href, true
+}
+
+// SetHref sets field value
+func (o *ListVaultMarketSetGoalSetsItem) SetHref(v string) {
+	o.Href = v
+}
+
+// GetCategory returns the Category field value
+func (o *ListVaultMarketSetGoalSetsItem) GetCategory() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Category
+}
+
+// GetCategoryOk returns a tuple with the Category field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalSetsItem) GetCategoryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Category, true
+}
+
+// SetCategory sets field value
+func (o *ListVaultMarketSetGoalSetsItem) SetCategory(v string) {
+	o.Category = v
+}
+
+// GetBrandSlug returns the BrandSlug field value
+func (o *ListVaultMarketSetGoalSetsItem) GetBrandSlug() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BrandSlug
+}
+
+// GetBrandSlugOk returns a tuple with the BrandSlug field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalSetsItem) GetBrandSlugOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BrandSlug, true
+}
+
+// SetBrandSlug sets field value
+func (o *ListVaultMarketSetGoalSetsItem) SetBrandSlug(v string) {
+	o.BrandSlug = v
+}
+
+// GetModelSlug returns the ModelSlug field value
+func (o *ListVaultMarketSetGoalSetsItem) GetModelSlug() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ModelSlug
+}
+
+// GetModelSlugOk returns a tuple with the ModelSlug field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalSetsItem) GetModelSlugOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ModelSlug, true
+}
+
+// SetModelSlug sets field value
+func (o *ListVaultMarketSetGoalSetsItem) SetModelSlug(v string) {
+	o.ModelSlug = v
+}
+
+func (o ListVaultMarketSetGoalSetsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.GoalId.IsSet() {
+		toSerialize["goalId"] = o.GoalId.Get()
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if o.CategoryName.IsSet() {
+		toSerialize["categoryName"] = o.CategoryName.Get()
+	}
+	if o.Pieces.IsSet() {
+		toSerialize["pieces"] = o.Pieces.Get()
+	}
+	if o.HeldInVault.IsSet() {
+		toSerialize["heldInVault"] = o.HeldInVault.Get()
+	}
+	if true {
+		toSerialize["href"] = o.Href
+	}
+	if true {
+		toSerialize["category"] = o.Category
+	}
+	if true {
+		toSerialize["brandSlug"] = o.BrandSlug
+	}
+	if true {
+		toSerialize["modelSlug"] = o.ModelSlug
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketSetGoalSetsItem struct {
+	value *ListVaultMarketSetGoalSetsItem
+	isSet bool
+}
+
+func (v NullableListVaultMarketSetGoalSetsItem) Get() *ListVaultMarketSetGoalSetsItem {
+	return v.value
+}
+
+func (v *NullableListVaultMarketSetGoalSetsItem) Set(val *ListVaultMarketSetGoalSetsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketSetGoalSetsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketSetGoalSetsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketSetGoalSetsItem(val *ListVaultMarketSetGoalSetsItem) *NullableListVaultMarketSetGoalSetsItem {
+	return &NullableListVaultMarketSetGoalSetsItem{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketSetGoalSetsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketSetGoalSetsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketSetGoalSetsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketSetGoalSetsResponse struct {
+	// The rows.
+	Data []ListVaultMarketSetGoalSetsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListVaultMarketSetGoalSetsResponse instantiates a new ListVaultMarketSetGoalSetsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketSetGoalSetsResponse(data []ListVaultMarketSetGoalSetsItem) *ListVaultMarketSetGoalSetsResponse {
+	this := ListVaultMarketSetGoalSetsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListVaultMarketSetGoalSetsResponseWithDefaults instantiates a new ListVaultMarketSetGoalSetsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketSetGoalSetsResponseWithDefaults() *ListVaultMarketSetGoalSetsResponse {
+	this := ListVaultMarketSetGoalSetsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListVaultMarketSetGoalSetsResponse) GetData() []ListVaultMarketSetGoalSetsItem {
+	if o == nil {
+		var ret []ListVaultMarketSetGoalSetsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalSetsResponse) GetDataOk() ([]ListVaultMarketSetGoalSetsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListVaultMarketSetGoalSetsResponse) SetData(v []ListVaultMarketSetGoalSetsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListVaultMarketSetGoalSetsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalSetsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalSetsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListVaultMarketSetGoalSetsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListVaultMarketSetGoalSetsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalSetsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalSetsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListVaultMarketSetGoalSetsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListVaultMarketSetGoalSetsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketSetGoalSetsResponse struct {
+	value *ListVaultMarketSetGoalSetsResponse
+	isSet bool
+}
+
+func (v NullableListVaultMarketSetGoalSetsResponse) Get() *ListVaultMarketSetGoalSetsResponse {
+	return v.value
+}
+
+func (v *NullableListVaultMarketSetGoalSetsResponse) Set(val *ListVaultMarketSetGoalSetsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketSetGoalSetsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketSetGoalSetsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketSetGoalSetsResponse(val *ListVaultMarketSetGoalSetsResponse) *NullableListVaultMarketSetGoalSetsResponse {
+	return &NullableListVaultMarketSetGoalSetsResponse{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketSetGoalSetsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketSetGoalSetsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketSetGoalsItem struct for ListVaultMarketSetGoalsItem
+type ListVaultMarketSetGoalsItem struct {
+	Id string `json:"id"`
+	CreatedAt string `json:"createdAt"`
+	Status string `json:"status"`
+	Category string `json:"category"`
+	Title string `json:"title"`
+	CompletedAt NullableString `json:"completedAt,omitempty"`
+	Target GetVaultMarketSetGoalResponseTarget `json:"target"`
+	Total float32 `json:"total"`
+	Href string `json:"href"`
+	BrandSlug string `json:"brandSlug"`
+	Progress string `json:"progress"`
+	Held float32 `json:"held"`
+	ModelSlug string `json:"modelSlug"`
+	Basket NullableListVaultMarketSetGoalsItemBasket `json:"basket,omitempty"`
+	Complete bool `json:"complete"`
+	SetFound bool `json:"setFound"`
+	CardSetHref string `json:"cardSetHref"`
+}
+
+// NewListVaultMarketSetGoalsItem instantiates a new ListVaultMarketSetGoalsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketSetGoalsItem(id string, createdAt string, status string, category string, title string, target GetVaultMarketSetGoalResponseTarget, total float32, href string, brandSlug string, progress string, held float32, modelSlug string, complete bool, setFound bool, cardSetHref string) *ListVaultMarketSetGoalsItem {
+	this := ListVaultMarketSetGoalsItem{}
+	this.Id = id
+	this.CreatedAt = createdAt
+	this.Status = status
+	this.Category = category
+	this.Title = title
+	this.Target = target
+	this.Total = total
+	this.Href = href
+	this.BrandSlug = brandSlug
+	this.Progress = progress
+	this.Held = held
+	this.ModelSlug = modelSlug
+	this.Complete = complete
+	this.SetFound = setFound
+	this.CardSetHref = cardSetHref
+	return &this
+}
+
+// NewListVaultMarketSetGoalsItemWithDefaults instantiates a new ListVaultMarketSetGoalsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketSetGoalsItemWithDefaults() *ListVaultMarketSetGoalsItem {
+	this := ListVaultMarketSetGoalsItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListVaultMarketSetGoalsItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListVaultMarketSetGoalsItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListVaultMarketSetGoalsItem) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItem) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListVaultMarketSetGoalsItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+// GetStatus returns the Status field value
+func (o *ListVaultMarketSetGoalsItem) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItem) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *ListVaultMarketSetGoalsItem) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetCategory returns the Category field value
+func (o *ListVaultMarketSetGoalsItem) GetCategory() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Category
+}
+
+// GetCategoryOk returns a tuple with the Category field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItem) GetCategoryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Category, true
+}
+
+// SetCategory sets field value
+func (o *ListVaultMarketSetGoalsItem) SetCategory(v string) {
+	o.Category = v
+}
+
+// GetTitle returns the Title field value
+func (o *ListVaultMarketSetGoalsItem) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItem) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *ListVaultMarketSetGoalsItem) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetCompletedAt returns the CompletedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketSetGoalsItem) GetCompletedAt() string {
+	if o == nil || o.CompletedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CompletedAt.Get()
+}
+
+// GetCompletedAtOk returns a tuple with the CompletedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketSetGoalsItem) GetCompletedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CompletedAt.Get(), o.CompletedAt.IsSet()
+}
+
+// HasCompletedAt returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalsItem) HasCompletedAt() bool {
+	if o != nil && o.CompletedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCompletedAt gets a reference to the given NullableString and assigns it to the CompletedAt field.
+func (o *ListVaultMarketSetGoalsItem) SetCompletedAt(v string) {
+	o.CompletedAt.Set(&v)
+}
+// SetCompletedAtNil sets the value for CompletedAt to be an explicit nil
+func (o *ListVaultMarketSetGoalsItem) SetCompletedAtNil() {
+	o.CompletedAt.Set(nil)
+}
+
+// UnsetCompletedAt ensures that no value is present for CompletedAt, not even an explicit nil
+func (o *ListVaultMarketSetGoalsItem) UnsetCompletedAt() {
+	o.CompletedAt.Unset()
+}
+
+// GetTarget returns the Target field value
+func (o *ListVaultMarketSetGoalsItem) GetTarget() GetVaultMarketSetGoalResponseTarget {
+	if o == nil {
+		var ret GetVaultMarketSetGoalResponseTarget
+		return ret
+	}
+
+	return o.Target
+}
+
+// GetTargetOk returns a tuple with the Target field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItem) GetTargetOk() (*GetVaultMarketSetGoalResponseTarget, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Target, true
+}
+
+// SetTarget sets field value
+func (o *ListVaultMarketSetGoalsItem) SetTarget(v GetVaultMarketSetGoalResponseTarget) {
+	o.Target = v
+}
+
+// GetTotal returns the Total field value
+func (o *ListVaultMarketSetGoalsItem) GetTotal() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Total
+}
+
+// GetTotalOk returns a tuple with the Total field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItem) GetTotalOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Total, true
+}
+
+// SetTotal sets field value
+func (o *ListVaultMarketSetGoalsItem) SetTotal(v float32) {
+	o.Total = v
+}
+
+// GetHref returns the Href field value
+func (o *ListVaultMarketSetGoalsItem) GetHref() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Href
+}
+
+// GetHrefOk returns a tuple with the Href field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItem) GetHrefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Href, true
+}
+
+// SetHref sets field value
+func (o *ListVaultMarketSetGoalsItem) SetHref(v string) {
+	o.Href = v
+}
+
+// GetBrandSlug returns the BrandSlug field value
+func (o *ListVaultMarketSetGoalsItem) GetBrandSlug() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BrandSlug
+}
+
+// GetBrandSlugOk returns a tuple with the BrandSlug field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItem) GetBrandSlugOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BrandSlug, true
+}
+
+// SetBrandSlug sets field value
+func (o *ListVaultMarketSetGoalsItem) SetBrandSlug(v string) {
+	o.BrandSlug = v
+}
+
+// GetProgress returns the Progress field value
+func (o *ListVaultMarketSetGoalsItem) GetProgress() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Progress
+}
+
+// GetProgressOk returns a tuple with the Progress field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItem) GetProgressOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Progress, true
+}
+
+// SetProgress sets field value
+func (o *ListVaultMarketSetGoalsItem) SetProgress(v string) {
+	o.Progress = v
+}
+
+// GetHeld returns the Held field value
+func (o *ListVaultMarketSetGoalsItem) GetHeld() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Held
+}
+
+// GetHeldOk returns a tuple with the Held field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItem) GetHeldOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Held, true
+}
+
+// SetHeld sets field value
+func (o *ListVaultMarketSetGoalsItem) SetHeld(v float32) {
+	o.Held = v
+}
+
+// GetModelSlug returns the ModelSlug field value
+func (o *ListVaultMarketSetGoalsItem) GetModelSlug() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ModelSlug
+}
+
+// GetModelSlugOk returns a tuple with the ModelSlug field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItem) GetModelSlugOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ModelSlug, true
+}
+
+// SetModelSlug sets field value
+func (o *ListVaultMarketSetGoalsItem) SetModelSlug(v string) {
+	o.ModelSlug = v
+}
+
+// GetBasket returns the Basket field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketSetGoalsItem) GetBasket() ListVaultMarketSetGoalsItemBasket {
+	if o == nil || o.Basket.Get() == nil {
+		var ret ListVaultMarketSetGoalsItemBasket
+		return ret
+	}
+	return *o.Basket.Get()
+}
+
+// GetBasketOk returns a tuple with the Basket field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketSetGoalsItem) GetBasketOk() (*ListVaultMarketSetGoalsItemBasket, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Basket.Get(), o.Basket.IsSet()
+}
+
+// HasBasket returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalsItem) HasBasket() bool {
+	if o != nil && o.Basket.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBasket gets a reference to the given NullableListVaultMarketSetGoalsItemBasket and assigns it to the Basket field.
+func (o *ListVaultMarketSetGoalsItem) SetBasket(v ListVaultMarketSetGoalsItemBasket) {
+	o.Basket.Set(&v)
+}
+// SetBasketNil sets the value for Basket to be an explicit nil
+func (o *ListVaultMarketSetGoalsItem) SetBasketNil() {
+	o.Basket.Set(nil)
+}
+
+// UnsetBasket ensures that no value is present for Basket, not even an explicit nil
+func (o *ListVaultMarketSetGoalsItem) UnsetBasket() {
+	o.Basket.Unset()
+}
+
+// GetComplete returns the Complete field value
+func (o *ListVaultMarketSetGoalsItem) GetComplete() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Complete
+}
+
+// GetCompleteOk returns a tuple with the Complete field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItem) GetCompleteOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Complete, true
+}
+
+// SetComplete sets field value
+func (o *ListVaultMarketSetGoalsItem) SetComplete(v bool) {
+	o.Complete = v
+}
+
+// GetSetFound returns the SetFound field value
+func (o *ListVaultMarketSetGoalsItem) GetSetFound() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.SetFound
+}
+
+// GetSetFoundOk returns a tuple with the SetFound field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItem) GetSetFoundOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SetFound, true
+}
+
+// SetSetFound sets field value
+func (o *ListVaultMarketSetGoalsItem) SetSetFound(v bool) {
+	o.SetFound = v
+}
+
+// GetCardSetHref returns the CardSetHref field value
+func (o *ListVaultMarketSetGoalsItem) GetCardSetHref() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CardSetHref
+}
+
+// GetCardSetHrefOk returns a tuple with the CardSetHref field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItem) GetCardSetHrefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CardSetHref, true
+}
+
+// SetCardSetHref sets field value
+func (o *ListVaultMarketSetGoalsItem) SetCardSetHref(v string) {
+	o.CardSetHref = v
+}
+
+func (o ListVaultMarketSetGoalsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if true {
+		toSerialize["category"] = o.Category
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if o.CompletedAt.IsSet() {
+		toSerialize["completedAt"] = o.CompletedAt.Get()
+	}
+	if true {
+		toSerialize["target"] = o.Target
+	}
+	if true {
+		toSerialize["total"] = o.Total
+	}
+	if true {
+		toSerialize["href"] = o.Href
+	}
+	if true {
+		toSerialize["brandSlug"] = o.BrandSlug
+	}
+	if true {
+		toSerialize["progress"] = o.Progress
+	}
+	if true {
+		toSerialize["held"] = o.Held
+	}
+	if true {
+		toSerialize["modelSlug"] = o.ModelSlug
+	}
+	if o.Basket.IsSet() {
+		toSerialize["basket"] = o.Basket.Get()
+	}
+	if true {
+		toSerialize["complete"] = o.Complete
+	}
+	if true {
+		toSerialize["setFound"] = o.SetFound
+	}
+	if true {
+		toSerialize["cardSetHref"] = o.CardSetHref
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketSetGoalsItem struct {
+	value *ListVaultMarketSetGoalsItem
+	isSet bool
+}
+
+func (v NullableListVaultMarketSetGoalsItem) Get() *ListVaultMarketSetGoalsItem {
+	return v.value
+}
+
+func (v *NullableListVaultMarketSetGoalsItem) Set(val *ListVaultMarketSetGoalsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketSetGoalsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketSetGoalsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketSetGoalsItem(val *ListVaultMarketSetGoalsItem) *NullableListVaultMarketSetGoalsItem {
+	return &NullableListVaultMarketSetGoalsItem{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketSetGoalsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketSetGoalsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketSetGoalsItemBasket struct for ListVaultMarketSetGoalsItemBasket
+type ListVaultMarketSetGoalsItemBasket struct {
+	Id string `json:"id"`
+	Status string `json:"status"`
+	BudgetCents float32 `json:"budgetCents"`
+	CommittedCents float32 `json:"committedCents"`
+	SpentCents float32 `json:"spentCents"`
+	Working float32 `json:"working"`
+	Filled float32 `json:"filled"`
+}
+
+// NewListVaultMarketSetGoalsItemBasket instantiates a new ListVaultMarketSetGoalsItemBasket object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketSetGoalsItemBasket(id string, status string, budgetCents float32, committedCents float32, spentCents float32, working float32, filled float32) *ListVaultMarketSetGoalsItemBasket {
+	this := ListVaultMarketSetGoalsItemBasket{}
+	this.Id = id
+	this.Status = status
+	this.BudgetCents = budgetCents
+	this.CommittedCents = committedCents
+	this.SpentCents = spentCents
+	this.Working = working
+	this.Filled = filled
+	return &this
+}
+
+// NewListVaultMarketSetGoalsItemBasketWithDefaults instantiates a new ListVaultMarketSetGoalsItemBasket object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketSetGoalsItemBasketWithDefaults() *ListVaultMarketSetGoalsItemBasket {
+	this := ListVaultMarketSetGoalsItemBasket{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListVaultMarketSetGoalsItemBasket) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItemBasket) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListVaultMarketSetGoalsItemBasket) SetId(v string) {
+	o.Id = v
+}
+
+// GetStatus returns the Status field value
+func (o *ListVaultMarketSetGoalsItemBasket) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItemBasket) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *ListVaultMarketSetGoalsItemBasket) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetBudgetCents returns the BudgetCents field value
+func (o *ListVaultMarketSetGoalsItemBasket) GetBudgetCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.BudgetCents
+}
+
+// GetBudgetCentsOk returns a tuple with the BudgetCents field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItemBasket) GetBudgetCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BudgetCents, true
+}
+
+// SetBudgetCents sets field value
+func (o *ListVaultMarketSetGoalsItemBasket) SetBudgetCents(v float32) {
+	o.BudgetCents = v
+}
+
+// GetCommittedCents returns the CommittedCents field value
+func (o *ListVaultMarketSetGoalsItemBasket) GetCommittedCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.CommittedCents
+}
+
+// GetCommittedCentsOk returns a tuple with the CommittedCents field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItemBasket) GetCommittedCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CommittedCents, true
+}
+
+// SetCommittedCents sets field value
+func (o *ListVaultMarketSetGoalsItemBasket) SetCommittedCents(v float32) {
+	o.CommittedCents = v
+}
+
+// GetSpentCents returns the SpentCents field value
+func (o *ListVaultMarketSetGoalsItemBasket) GetSpentCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.SpentCents
+}
+
+// GetSpentCentsOk returns a tuple with the SpentCents field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItemBasket) GetSpentCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SpentCents, true
+}
+
+// SetSpentCents sets field value
+func (o *ListVaultMarketSetGoalsItemBasket) SetSpentCents(v float32) {
+	o.SpentCents = v
+}
+
+// GetWorking returns the Working field value
+func (o *ListVaultMarketSetGoalsItemBasket) GetWorking() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Working
+}
+
+// GetWorkingOk returns a tuple with the Working field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItemBasket) GetWorkingOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Working, true
+}
+
+// SetWorking sets field value
+func (o *ListVaultMarketSetGoalsItemBasket) SetWorking(v float32) {
+	o.Working = v
+}
+
+// GetFilled returns the Filled field value
+func (o *ListVaultMarketSetGoalsItemBasket) GetFilled() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Filled
+}
+
+// GetFilledOk returns a tuple with the Filled field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsItemBasket) GetFilledOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Filled, true
+}
+
+// SetFilled sets field value
+func (o *ListVaultMarketSetGoalsItemBasket) SetFilled(v float32) {
+	o.Filled = v
+}
+
+func (o ListVaultMarketSetGoalsItemBasket) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if true {
+		toSerialize["budgetCents"] = o.BudgetCents
+	}
+	if true {
+		toSerialize["committedCents"] = o.CommittedCents
+	}
+	if true {
+		toSerialize["spentCents"] = o.SpentCents
+	}
+	if true {
+		toSerialize["working"] = o.Working
+	}
+	if true {
+		toSerialize["filled"] = o.Filled
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketSetGoalsItemBasket struct {
+	value *ListVaultMarketSetGoalsItemBasket
+	isSet bool
+}
+
+func (v NullableListVaultMarketSetGoalsItemBasket) Get() *ListVaultMarketSetGoalsItemBasket {
+	return v.value
+}
+
+func (v *NullableListVaultMarketSetGoalsItemBasket) Set(val *ListVaultMarketSetGoalsItemBasket) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketSetGoalsItemBasket) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketSetGoalsItemBasket) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketSetGoalsItemBasket(val *ListVaultMarketSetGoalsItemBasket) *NullableListVaultMarketSetGoalsItemBasket {
+	return &NullableListVaultMarketSetGoalsItemBasket{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketSetGoalsItemBasket) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketSetGoalsItemBasket) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketSetGoalsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketSetGoalsResponse struct {
+	// The rows.
+	Data []ListVaultMarketSetGoalsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListVaultMarketSetGoalsResponse instantiates a new ListVaultMarketSetGoalsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketSetGoalsResponse(data []ListVaultMarketSetGoalsItem) *ListVaultMarketSetGoalsResponse {
+	this := ListVaultMarketSetGoalsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListVaultMarketSetGoalsResponseWithDefaults instantiates a new ListVaultMarketSetGoalsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketSetGoalsResponseWithDefaults() *ListVaultMarketSetGoalsResponse {
+	this := ListVaultMarketSetGoalsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListVaultMarketSetGoalsResponse) GetData() []ListVaultMarketSetGoalsItem {
+	if o == nil {
+		var ret []ListVaultMarketSetGoalsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsResponse) GetDataOk() ([]ListVaultMarketSetGoalsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListVaultMarketSetGoalsResponse) SetData(v []ListVaultMarketSetGoalsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListVaultMarketSetGoalsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListVaultMarketSetGoalsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListVaultMarketSetGoalsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketSetGoalsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListVaultMarketSetGoalsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListVaultMarketSetGoalsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListVaultMarketSetGoalsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketSetGoalsResponse struct {
+	value *ListVaultMarketSetGoalsResponse
+	isSet bool
+}
+
+func (v NullableListVaultMarketSetGoalsResponse) Get() *ListVaultMarketSetGoalsResponse {
+	return v.value
+}
+
+func (v *NullableListVaultMarketSetGoalsResponse) Set(val *ListVaultMarketSetGoalsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketSetGoalsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketSetGoalsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketSetGoalsResponse(val *ListVaultMarketSetGoalsResponse) *NullableListVaultMarketSetGoalsResponse {
+	return &NullableListVaultMarketSetGoalsResponse{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketSetGoalsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketSetGoalsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketShareAutoInvestItem struct for ListVaultMarketShareAutoInvestItem
+type ListVaultMarketShareAutoInvestItem struct {
+	Id string `json:"id"`
+	Venue string `json:"venue"`
+	Practice bool `json:"practice"`
+	TargetKind string `json:"targetKind"`
+	BasketId NullableString `json:"basketId,omitempty"`
+	Targets []SeriesIdWeightBps `json:"targets"`
+	AmountCents float32 `json:"amountCents"`
+	Every string `json:"every"`
+	CarryCents float32 `json:"carryCents"`
+	MaxPremiumBps float32 `json:"maxPremiumBps"`
+	Rebalance bool `json:"rebalance"`
+	Status string `json:"status"`
+	NextRunAt NullableString `json:"nextRunAt,omitempty"`
+	LastRunAt NullableString `json:"lastRunAt,omitempty"`
+	CreatedAt string `json:"createdAt"`
+	Note string `json:"note"`
+}
+
+// NewListVaultMarketShareAutoInvestItem instantiates a new ListVaultMarketShareAutoInvestItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketShareAutoInvestItem(id string, venue string, practice bool, targetKind string, targets []SeriesIdWeightBps, amountCents float32, every string, carryCents float32, maxPremiumBps float32, rebalance bool, status string, createdAt string, note string) *ListVaultMarketShareAutoInvestItem {
+	this := ListVaultMarketShareAutoInvestItem{}
+	this.Id = id
+	this.Venue = venue
+	this.Practice = practice
+	this.TargetKind = targetKind
+	this.Targets = targets
+	this.AmountCents = amountCents
+	this.Every = every
+	this.CarryCents = carryCents
+	this.MaxPremiumBps = maxPremiumBps
+	this.Rebalance = rebalance
+	this.Status = status
+	this.CreatedAt = createdAt
+	this.Note = note
+	return &this
+}
+
+// NewListVaultMarketShareAutoInvestItemWithDefaults instantiates a new ListVaultMarketShareAutoInvestItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketShareAutoInvestItemWithDefaults() *ListVaultMarketShareAutoInvestItem {
+	this := ListVaultMarketShareAutoInvestItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListVaultMarketShareAutoInvestItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListVaultMarketShareAutoInvestItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetVenue returns the Venue field value
+func (o *ListVaultMarketShareAutoInvestItem) GetVenue() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Venue
+}
+
+// GetVenueOk returns a tuple with the Venue field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestItem) GetVenueOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Venue, true
+}
+
+// SetVenue sets field value
+func (o *ListVaultMarketShareAutoInvestItem) SetVenue(v string) {
+	o.Venue = v
+}
+
+// GetPractice returns the Practice field value
+func (o *ListVaultMarketShareAutoInvestItem) GetPractice() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Practice
+}
+
+// GetPracticeOk returns a tuple with the Practice field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestItem) GetPracticeOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Practice, true
+}
+
+// SetPractice sets field value
+func (o *ListVaultMarketShareAutoInvestItem) SetPractice(v bool) {
+	o.Practice = v
+}
+
+// GetTargetKind returns the TargetKind field value
+func (o *ListVaultMarketShareAutoInvestItem) GetTargetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TargetKind
+}
+
+// GetTargetKindOk returns a tuple with the TargetKind field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestItem) GetTargetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TargetKind, true
+}
+
+// SetTargetKind sets field value
+func (o *ListVaultMarketShareAutoInvestItem) SetTargetKind(v string) {
+	o.TargetKind = v
+}
+
+// GetBasketId returns the BasketId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketShareAutoInvestItem) GetBasketId() string {
+	if o == nil || o.BasketId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BasketId.Get()
+}
+
+// GetBasketIdOk returns a tuple with the BasketId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketShareAutoInvestItem) GetBasketIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BasketId.Get(), o.BasketId.IsSet()
+}
+
+// HasBasketId returns a boolean if a field has been set.
+func (o *ListVaultMarketShareAutoInvestItem) HasBasketId() bool {
+	if o != nil && o.BasketId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBasketId gets a reference to the given NullableString and assigns it to the BasketId field.
+func (o *ListVaultMarketShareAutoInvestItem) SetBasketId(v string) {
+	o.BasketId.Set(&v)
+}
+// SetBasketIdNil sets the value for BasketId to be an explicit nil
+func (o *ListVaultMarketShareAutoInvestItem) SetBasketIdNil() {
+	o.BasketId.Set(nil)
+}
+
+// UnsetBasketId ensures that no value is present for BasketId, not even an explicit nil
+func (o *ListVaultMarketShareAutoInvestItem) UnsetBasketId() {
+	o.BasketId.Unset()
+}
+
+// GetTargets returns the Targets field value
+func (o *ListVaultMarketShareAutoInvestItem) GetTargets() []SeriesIdWeightBps {
+	if o == nil {
+		var ret []SeriesIdWeightBps
+		return ret
+	}
+
+	return o.Targets
+}
+
+// GetTargetsOk returns a tuple with the Targets field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestItem) GetTargetsOk() ([]SeriesIdWeightBps, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Targets, true
+}
+
+// SetTargets sets field value
+func (o *ListVaultMarketShareAutoInvestItem) SetTargets(v []SeriesIdWeightBps) {
+	o.Targets = v
+}
+
+// GetAmountCents returns the AmountCents field value
+func (o *ListVaultMarketShareAutoInvestItem) GetAmountCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AmountCents
+}
+
+// GetAmountCentsOk returns a tuple with the AmountCents field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestItem) GetAmountCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AmountCents, true
+}
+
+// SetAmountCents sets field value
+func (o *ListVaultMarketShareAutoInvestItem) SetAmountCents(v float32) {
+	o.AmountCents = v
+}
+
+// GetEvery returns the Every field value
+func (o *ListVaultMarketShareAutoInvestItem) GetEvery() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Every
+}
+
+// GetEveryOk returns a tuple with the Every field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestItem) GetEveryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Every, true
+}
+
+// SetEvery sets field value
+func (o *ListVaultMarketShareAutoInvestItem) SetEvery(v string) {
+	o.Every = v
+}
+
+// GetCarryCents returns the CarryCents field value
+func (o *ListVaultMarketShareAutoInvestItem) GetCarryCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.CarryCents
+}
+
+// GetCarryCentsOk returns a tuple with the CarryCents field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestItem) GetCarryCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CarryCents, true
+}
+
+// SetCarryCents sets field value
+func (o *ListVaultMarketShareAutoInvestItem) SetCarryCents(v float32) {
+	o.CarryCents = v
+}
+
+// GetMaxPremiumBps returns the MaxPremiumBps field value
+func (o *ListVaultMarketShareAutoInvestItem) GetMaxPremiumBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.MaxPremiumBps
+}
+
+// GetMaxPremiumBpsOk returns a tuple with the MaxPremiumBps field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestItem) GetMaxPremiumBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MaxPremiumBps, true
+}
+
+// SetMaxPremiumBps sets field value
+func (o *ListVaultMarketShareAutoInvestItem) SetMaxPremiumBps(v float32) {
+	o.MaxPremiumBps = v
+}
+
+// GetRebalance returns the Rebalance field value
+func (o *ListVaultMarketShareAutoInvestItem) GetRebalance() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Rebalance
+}
+
+// GetRebalanceOk returns a tuple with the Rebalance field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestItem) GetRebalanceOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Rebalance, true
+}
+
+// SetRebalance sets field value
+func (o *ListVaultMarketShareAutoInvestItem) SetRebalance(v bool) {
+	o.Rebalance = v
+}
+
+// GetStatus returns the Status field value
+func (o *ListVaultMarketShareAutoInvestItem) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestItem) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *ListVaultMarketShareAutoInvestItem) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetNextRunAt returns the NextRunAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketShareAutoInvestItem) GetNextRunAt() string {
+	if o == nil || o.NextRunAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.NextRunAt.Get()
+}
+
+// GetNextRunAtOk returns a tuple with the NextRunAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketShareAutoInvestItem) GetNextRunAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.NextRunAt.Get(), o.NextRunAt.IsSet()
+}
+
+// HasNextRunAt returns a boolean if a field has been set.
+func (o *ListVaultMarketShareAutoInvestItem) HasNextRunAt() bool {
+	if o != nil && o.NextRunAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNextRunAt gets a reference to the given NullableString and assigns it to the NextRunAt field.
+func (o *ListVaultMarketShareAutoInvestItem) SetNextRunAt(v string) {
+	o.NextRunAt.Set(&v)
+}
+// SetNextRunAtNil sets the value for NextRunAt to be an explicit nil
+func (o *ListVaultMarketShareAutoInvestItem) SetNextRunAtNil() {
+	o.NextRunAt.Set(nil)
+}
+
+// UnsetNextRunAt ensures that no value is present for NextRunAt, not even an explicit nil
+func (o *ListVaultMarketShareAutoInvestItem) UnsetNextRunAt() {
+	o.NextRunAt.Unset()
+}
+
+// GetLastRunAt returns the LastRunAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketShareAutoInvestItem) GetLastRunAt() string {
+	if o == nil || o.LastRunAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LastRunAt.Get()
+}
+
+// GetLastRunAtOk returns a tuple with the LastRunAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketShareAutoInvestItem) GetLastRunAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastRunAt.Get(), o.LastRunAt.IsSet()
+}
+
+// HasLastRunAt returns a boolean if a field has been set.
+func (o *ListVaultMarketShareAutoInvestItem) HasLastRunAt() bool {
+	if o != nil && o.LastRunAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastRunAt gets a reference to the given NullableString and assigns it to the LastRunAt field.
+func (o *ListVaultMarketShareAutoInvestItem) SetLastRunAt(v string) {
+	o.LastRunAt.Set(&v)
+}
+// SetLastRunAtNil sets the value for LastRunAt to be an explicit nil
+func (o *ListVaultMarketShareAutoInvestItem) SetLastRunAtNil() {
+	o.LastRunAt.Set(nil)
+}
+
+// UnsetLastRunAt ensures that no value is present for LastRunAt, not even an explicit nil
+func (o *ListVaultMarketShareAutoInvestItem) UnsetLastRunAt() {
+	o.LastRunAt.Unset()
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListVaultMarketShareAutoInvestItem) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestItem) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListVaultMarketShareAutoInvestItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+// GetNote returns the Note field value
+func (o *ListVaultMarketShareAutoInvestItem) GetNote() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Note
+}
+
+// GetNoteOk returns a tuple with the Note field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestItem) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Note, true
+}
+
+// SetNote sets field value
+func (o *ListVaultMarketShareAutoInvestItem) SetNote(v string) {
+	o.Note = v
+}
+
+func (o ListVaultMarketShareAutoInvestItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["venue"] = o.Venue
+	}
+	if true {
+		toSerialize["practice"] = o.Practice
+	}
+	if true {
+		toSerialize["targetKind"] = o.TargetKind
+	}
+	if o.BasketId.IsSet() {
+		toSerialize["basketId"] = o.BasketId.Get()
+	}
+	if true {
+		toSerialize["targets"] = o.Targets
+	}
+	if true {
+		toSerialize["amountCents"] = o.AmountCents
+	}
+	if true {
+		toSerialize["every"] = o.Every
+	}
+	if true {
+		toSerialize["carryCents"] = o.CarryCents
+	}
+	if true {
+		toSerialize["maxPremiumBps"] = o.MaxPremiumBps
+	}
+	if true {
+		toSerialize["rebalance"] = o.Rebalance
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if o.NextRunAt.IsSet() {
+		toSerialize["nextRunAt"] = o.NextRunAt.Get()
+	}
+	if o.LastRunAt.IsSet() {
+		toSerialize["lastRunAt"] = o.LastRunAt.Get()
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if true {
+		toSerialize["note"] = o.Note
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketShareAutoInvestItem struct {
+	value *ListVaultMarketShareAutoInvestItem
+	isSet bool
+}
+
+func (v NullableListVaultMarketShareAutoInvestItem) Get() *ListVaultMarketShareAutoInvestItem {
+	return v.value
+}
+
+func (v *NullableListVaultMarketShareAutoInvestItem) Set(val *ListVaultMarketShareAutoInvestItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketShareAutoInvestItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketShareAutoInvestItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketShareAutoInvestItem(val *ListVaultMarketShareAutoInvestItem) *NullableListVaultMarketShareAutoInvestItem {
+	return &NullableListVaultMarketShareAutoInvestItem{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketShareAutoInvestItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketShareAutoInvestItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketShareAutoInvestResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketShareAutoInvestResponse struct {
+	// The rows.
+	Data []ListVaultMarketShareAutoInvestItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListVaultMarketShareAutoInvestResponse instantiates a new ListVaultMarketShareAutoInvestResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketShareAutoInvestResponse(data []ListVaultMarketShareAutoInvestItem) *ListVaultMarketShareAutoInvestResponse {
+	this := ListVaultMarketShareAutoInvestResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListVaultMarketShareAutoInvestResponseWithDefaults instantiates a new ListVaultMarketShareAutoInvestResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketShareAutoInvestResponseWithDefaults() *ListVaultMarketShareAutoInvestResponse {
+	this := ListVaultMarketShareAutoInvestResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListVaultMarketShareAutoInvestResponse) GetData() []ListVaultMarketShareAutoInvestItem {
+	if o == nil {
+		var ret []ListVaultMarketShareAutoInvestItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestResponse) GetDataOk() ([]ListVaultMarketShareAutoInvestItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListVaultMarketShareAutoInvestResponse) SetData(v []ListVaultMarketShareAutoInvestItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListVaultMarketShareAutoInvestResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListVaultMarketShareAutoInvestResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListVaultMarketShareAutoInvestResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListVaultMarketShareAutoInvestResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListVaultMarketShareAutoInvestResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListVaultMarketShareAutoInvestResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListVaultMarketShareAutoInvestResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketShareAutoInvestResponse struct {
+	value *ListVaultMarketShareAutoInvestResponse
+	isSet bool
+}
+
+func (v NullableListVaultMarketShareAutoInvestResponse) Get() *ListVaultMarketShareAutoInvestResponse {
+	return v.value
+}
+
+func (v *NullableListVaultMarketShareAutoInvestResponse) Set(val *ListVaultMarketShareAutoInvestResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketShareAutoInvestResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketShareAutoInvestResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketShareAutoInvestResponse(val *ListVaultMarketShareAutoInvestResponse) *NullableListVaultMarketShareAutoInvestResponse {
+	return &NullableListVaultMarketShareAutoInvestResponse{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketShareAutoInvestResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketShareAutoInvestResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketShareAutoInvestRunsItem struct for ListVaultMarketShareAutoInvestRunsItem
+type ListVaultMarketShareAutoInvestRunsItem struct {
+	Id string `json:"id"`
+	Kind string `json:"kind"`
+	BudgetCents float32 `json:"budgetCents"`
+	SpentCents float32 `json:"spentCents"`
+	CarryOutCents float32 `json:"carryOutCents"`
+	Status string `json:"status"`
+	Lines []interface{} `json:"lines"`
+	Note NullableString `json:"note,omitempty"`
+	At string `json:"at"`
+}
+
+// NewListVaultMarketShareAutoInvestRunsItem instantiates a new ListVaultMarketShareAutoInvestRunsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketShareAutoInvestRunsItem(id string, kind string, budgetCents float32, spentCents float32, carryOutCents float32, status string, lines []interface{}, at string) *ListVaultMarketShareAutoInvestRunsItem {
+	this := ListVaultMarketShareAutoInvestRunsItem{}
+	this.Id = id
+	this.Kind = kind
+	this.BudgetCents = budgetCents
+	this.SpentCents = spentCents
+	this.CarryOutCents = carryOutCents
+	this.Status = status
+	this.Lines = lines
+	this.At = at
+	return &this
+}
+
+// NewListVaultMarketShareAutoInvestRunsItemWithDefaults instantiates a new ListVaultMarketShareAutoInvestRunsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketShareAutoInvestRunsItemWithDefaults() *ListVaultMarketShareAutoInvestRunsItem {
+	this := ListVaultMarketShareAutoInvestRunsItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListVaultMarketShareAutoInvestRunsItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetKind returns the Kind field value
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *ListVaultMarketShareAutoInvestRunsItem) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetBudgetCents returns the BudgetCents field value
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetBudgetCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.BudgetCents
+}
+
+// GetBudgetCentsOk returns a tuple with the BudgetCents field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetBudgetCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BudgetCents, true
+}
+
+// SetBudgetCents sets field value
+func (o *ListVaultMarketShareAutoInvestRunsItem) SetBudgetCents(v float32) {
+	o.BudgetCents = v
+}
+
+// GetSpentCents returns the SpentCents field value
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetSpentCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.SpentCents
+}
+
+// GetSpentCentsOk returns a tuple with the SpentCents field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetSpentCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SpentCents, true
+}
+
+// SetSpentCents sets field value
+func (o *ListVaultMarketShareAutoInvestRunsItem) SetSpentCents(v float32) {
+	o.SpentCents = v
+}
+
+// GetCarryOutCents returns the CarryOutCents field value
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetCarryOutCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.CarryOutCents
+}
+
+// GetCarryOutCentsOk returns a tuple with the CarryOutCents field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetCarryOutCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CarryOutCents, true
+}
+
+// SetCarryOutCents sets field value
+func (o *ListVaultMarketShareAutoInvestRunsItem) SetCarryOutCents(v float32) {
+	o.CarryOutCents = v
+}
+
+// GetStatus returns the Status field value
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *ListVaultMarketShareAutoInvestRunsItem) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetLines returns the Lines field value
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetLines() []interface{} {
+	if o == nil {
+		var ret []interface{}
+		return ret
+	}
+
+	return o.Lines
+}
+
+// GetLinesOk returns a tuple with the Lines field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetLinesOk() ([]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Lines, true
+}
+
+// SetLines sets field value
+func (o *ListVaultMarketShareAutoInvestRunsItem) SetLines(v []interface{}) {
+	o.Lines = v
+}
+
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *ListVaultMarketShareAutoInvestRunsItem) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *ListVaultMarketShareAutoInvestRunsItem) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *ListVaultMarketShareAutoInvestRunsItem) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *ListVaultMarketShareAutoInvestRunsItem) UnsetNote() {
+	o.Note.Unset()
+}
+
+// GetAt returns the At field value
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.At
+}
+
+// GetAtOk returns a tuple with the At field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestRunsItem) GetAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.At, true
+}
+
+// SetAt sets field value
+func (o *ListVaultMarketShareAutoInvestRunsItem) SetAt(v string) {
+	o.At = v
+}
+
+func (o ListVaultMarketShareAutoInvestRunsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["budgetCents"] = o.BudgetCents
+	}
+	if true {
+		toSerialize["spentCents"] = o.SpentCents
+	}
+	if true {
+		toSerialize["carryOutCents"] = o.CarryOutCents
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if true {
+		toSerialize["lines"] = o.Lines
+	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
+	if true {
+		toSerialize["at"] = o.At
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketShareAutoInvestRunsItem struct {
+	value *ListVaultMarketShareAutoInvestRunsItem
+	isSet bool
+}
+
+func (v NullableListVaultMarketShareAutoInvestRunsItem) Get() *ListVaultMarketShareAutoInvestRunsItem {
+	return v.value
+}
+
+func (v *NullableListVaultMarketShareAutoInvestRunsItem) Set(val *ListVaultMarketShareAutoInvestRunsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketShareAutoInvestRunsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketShareAutoInvestRunsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketShareAutoInvestRunsItem(val *ListVaultMarketShareAutoInvestRunsItem) *NullableListVaultMarketShareAutoInvestRunsItem {
+	return &NullableListVaultMarketShareAutoInvestRunsItem{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketShareAutoInvestRunsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketShareAutoInvestRunsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListVaultMarketShareAutoInvestRunsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListVaultMarketShareAutoInvestRunsResponse struct {
+	// The rows.
+	Data []ListVaultMarketShareAutoInvestRunsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListVaultMarketShareAutoInvestRunsResponse instantiates a new ListVaultMarketShareAutoInvestRunsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListVaultMarketShareAutoInvestRunsResponse(data []ListVaultMarketShareAutoInvestRunsItem) *ListVaultMarketShareAutoInvestRunsResponse {
+	this := ListVaultMarketShareAutoInvestRunsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListVaultMarketShareAutoInvestRunsResponseWithDefaults instantiates a new ListVaultMarketShareAutoInvestRunsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListVaultMarketShareAutoInvestRunsResponseWithDefaults() *ListVaultMarketShareAutoInvestRunsResponse {
+	this := ListVaultMarketShareAutoInvestRunsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListVaultMarketShareAutoInvestRunsResponse) GetData() []ListVaultMarketShareAutoInvestRunsItem {
+	if o == nil {
+		var ret []ListVaultMarketShareAutoInvestRunsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestRunsResponse) GetDataOk() ([]ListVaultMarketShareAutoInvestRunsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListVaultMarketShareAutoInvestRunsResponse) SetData(v []ListVaultMarketShareAutoInvestRunsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListVaultMarketShareAutoInvestRunsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestRunsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListVaultMarketShareAutoInvestRunsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListVaultMarketShareAutoInvestRunsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListVaultMarketShareAutoInvestRunsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListVaultMarketShareAutoInvestRunsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListVaultMarketShareAutoInvestRunsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListVaultMarketShareAutoInvestRunsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListVaultMarketShareAutoInvestRunsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListVaultMarketShareAutoInvestRunsResponse struct {
+	value *ListVaultMarketShareAutoInvestRunsResponse
+	isSet bool
+}
+
+func (v NullableListVaultMarketShareAutoInvestRunsResponse) Get() *ListVaultMarketShareAutoInvestRunsResponse {
+	return v.value
+}
+
+func (v *NullableListVaultMarketShareAutoInvestRunsResponse) Set(val *ListVaultMarketShareAutoInvestRunsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListVaultMarketShareAutoInvestRunsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListVaultMarketShareAutoInvestRunsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListVaultMarketShareAutoInvestRunsResponse(val *ListVaultMarketShareAutoInvestRunsResponse) *NullableListVaultMarketShareAutoInvestRunsResponse {
+	return &NullableListVaultMarketShareAutoInvestRunsResponse{value: val, isSet: true}
+}
+
+func (v NullableListVaultMarketShareAutoInvestRunsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListVaultMarketShareAutoInvestRunsResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

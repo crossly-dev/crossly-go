@@ -15,6 +15,143 @@ import (
 	"time"
 )
 
+// CreateVideoRequestAnswerRequest struct for CreateVideoRequestAnswerRequest
+type CreateVideoRequestAnswerRequest struct {
+	VideoUrl string `json:"videoUrl"`
+	Note NullableString `json:"note,omitempty"`
+}
+
+// NewCreateVideoRequestAnswerRequest instantiates a new CreateVideoRequestAnswerRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateVideoRequestAnswerRequest(videoUrl string) *CreateVideoRequestAnswerRequest {
+	this := CreateVideoRequestAnswerRequest{}
+	this.VideoUrl = videoUrl
+	return &this
+}
+
+// NewCreateVideoRequestAnswerRequestWithDefaults instantiates a new CreateVideoRequestAnswerRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateVideoRequestAnswerRequestWithDefaults() *CreateVideoRequestAnswerRequest {
+	this := CreateVideoRequestAnswerRequest{}
+	return &this
+}
+
+// GetVideoUrl returns the VideoUrl field value
+func (o *CreateVideoRequestAnswerRequest) GetVideoUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.VideoUrl
+}
+
+// GetVideoUrlOk returns a tuple with the VideoUrl field value
+// and a boolean to check if the value has been set.
+func (o *CreateVideoRequestAnswerRequest) GetVideoUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.VideoUrl, true
+}
+
+// SetVideoUrl sets field value
+func (o *CreateVideoRequestAnswerRequest) SetVideoUrl(v string) {
+	o.VideoUrl = v
+}
+
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateVideoRequestAnswerRequest) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateVideoRequestAnswerRequest) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *CreateVideoRequestAnswerRequest) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *CreateVideoRequestAnswerRequest) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *CreateVideoRequestAnswerRequest) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *CreateVideoRequestAnswerRequest) UnsetNote() {
+	o.Note.Unset()
+}
+
+func (o CreateVideoRequestAnswerRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["videoUrl"] = o.VideoUrl
+	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateVideoRequestAnswerRequest struct {
+	value *CreateVideoRequestAnswerRequest
+	isSet bool
+}
+
+func (v NullableCreateVideoRequestAnswerRequest) Get() *CreateVideoRequestAnswerRequest {
+	return v.value
+}
+
+func (v *NullableCreateVideoRequestAnswerRequest) Set(val *CreateVideoRequestAnswerRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateVideoRequestAnswerRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateVideoRequestAnswerRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateVideoRequestAnswerRequest(val *CreateVideoRequestAnswerRequest) *NullableCreateVideoRequestAnswerRequest {
+	return &NullableCreateVideoRequestAnswerRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateVideoRequestAnswerRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateVideoRequestAnswerRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateVideoRequestAnswerResponse struct for CreateVideoRequestAnswerResponse
 type CreateVideoRequestAnswerResponse struct {
 	Data CreateVideoRequestAnswerResponseData `json:"data"`
@@ -527,6 +664,114 @@ func (v *NullableCreateVideoRequestAnswerResponseData) UnmarshalJSON(src []byte)
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateVideoRequestDeclineRequest struct for CreateVideoRequestDeclineRequest
+type CreateVideoRequestDeclineRequest struct {
+	Note NullableString `json:"note,omitempty"`
+}
+
+// NewCreateVideoRequestDeclineRequest instantiates a new CreateVideoRequestDeclineRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateVideoRequestDeclineRequest() *CreateVideoRequestDeclineRequest {
+	this := CreateVideoRequestDeclineRequest{}
+	return &this
+}
+
+// NewCreateVideoRequestDeclineRequestWithDefaults instantiates a new CreateVideoRequestDeclineRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateVideoRequestDeclineRequestWithDefaults() *CreateVideoRequestDeclineRequest {
+	this := CreateVideoRequestDeclineRequest{}
+	return &this
+}
+
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateVideoRequestDeclineRequest) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateVideoRequestDeclineRequest) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *CreateVideoRequestDeclineRequest) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *CreateVideoRequestDeclineRequest) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *CreateVideoRequestDeclineRequest) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *CreateVideoRequestDeclineRequest) UnsetNote() {
+	o.Note.Unset()
+}
+
+func (o CreateVideoRequestDeclineRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateVideoRequestDeclineRequest struct {
+	value *CreateVideoRequestDeclineRequest
+	isSet bool
+}
+
+func (v NullableCreateVideoRequestDeclineRequest) Get() *CreateVideoRequestDeclineRequest {
+	return v.value
+}
+
+func (v *NullableCreateVideoRequestDeclineRequest) Set(val *CreateVideoRequestDeclineRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateVideoRequestDeclineRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateVideoRequestDeclineRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateVideoRequestDeclineRequest(val *CreateVideoRequestDeclineRequest) *NullableCreateVideoRequestDeclineRequest {
+	return &NullableCreateVideoRequestDeclineRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateVideoRequestDeclineRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateVideoRequestDeclineRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateVideoRequestUploadUrlResponse struct for CreateVideoRequestUploadUrlResponse
 type CreateVideoRequestUploadUrlResponse struct {
 	Data CreateVideoRequestUploadUrlResponseData `json:"data"`
@@ -734,6 +979,277 @@ func (v NullableCreateVideoRequestUploadUrlResponseData) MarshalJSON() ([]byte, 
 }
 
 func (v *NullableCreateVideoRequestUploadUrlResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateVideoStudioFinalizeRequest struct for CreateVideoStudioFinalizeRequest
+type CreateVideoStudioFinalizeRequest struct {
+	ObjectKey string `json:"objectKey"`
+	ListingId *string `json:"listingId,omitempty"`
+	Width *float32 `json:"width,omitempty"`
+	Height *float32 `json:"height,omitempty"`
+	JobId *string `json:"jobId,omitempty"`
+	Credits *float32 `json:"credits,omitempty"`
+}
+
+// NewCreateVideoStudioFinalizeRequest instantiates a new CreateVideoStudioFinalizeRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateVideoStudioFinalizeRequest(objectKey string) *CreateVideoStudioFinalizeRequest {
+	this := CreateVideoStudioFinalizeRequest{}
+	this.ObjectKey = objectKey
+	return &this
+}
+
+// NewCreateVideoStudioFinalizeRequestWithDefaults instantiates a new CreateVideoStudioFinalizeRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateVideoStudioFinalizeRequestWithDefaults() *CreateVideoStudioFinalizeRequest {
+	this := CreateVideoStudioFinalizeRequest{}
+	return &this
+}
+
+// GetObjectKey returns the ObjectKey field value
+func (o *CreateVideoStudioFinalizeRequest) GetObjectKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ObjectKey
+}
+
+// GetObjectKeyOk returns a tuple with the ObjectKey field value
+// and a boolean to check if the value has been set.
+func (o *CreateVideoStudioFinalizeRequest) GetObjectKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ObjectKey, true
+}
+
+// SetObjectKey sets field value
+func (o *CreateVideoStudioFinalizeRequest) SetObjectKey(v string) {
+	o.ObjectKey = v
+}
+
+// GetListingId returns the ListingId field value if set, zero value otherwise.
+func (o *CreateVideoStudioFinalizeRequest) GetListingId() string {
+	if o == nil || o.ListingId == nil {
+		var ret string
+		return ret
+	}
+	return *o.ListingId
+}
+
+// GetListingIdOk returns a tuple with the ListingId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVideoStudioFinalizeRequest) GetListingIdOk() (*string, bool) {
+	if o == nil || o.ListingId == nil {
+		return nil, false
+	}
+	return o.ListingId, true
+}
+
+// HasListingId returns a boolean if a field has been set.
+func (o *CreateVideoStudioFinalizeRequest) HasListingId() bool {
+	if o != nil && o.ListingId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetListingId gets a reference to the given string and assigns it to the ListingId field.
+func (o *CreateVideoStudioFinalizeRequest) SetListingId(v string) {
+	o.ListingId = &v
+}
+
+// GetWidth returns the Width field value if set, zero value otherwise.
+func (o *CreateVideoStudioFinalizeRequest) GetWidth() float32 {
+	if o == nil || o.Width == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Width
+}
+
+// GetWidthOk returns a tuple with the Width field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVideoStudioFinalizeRequest) GetWidthOk() (*float32, bool) {
+	if o == nil || o.Width == nil {
+		return nil, false
+	}
+	return o.Width, true
+}
+
+// HasWidth returns a boolean if a field has been set.
+func (o *CreateVideoStudioFinalizeRequest) HasWidth() bool {
+	if o != nil && o.Width != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetWidth gets a reference to the given float32 and assigns it to the Width field.
+func (o *CreateVideoStudioFinalizeRequest) SetWidth(v float32) {
+	o.Width = &v
+}
+
+// GetHeight returns the Height field value if set, zero value otherwise.
+func (o *CreateVideoStudioFinalizeRequest) GetHeight() float32 {
+	if o == nil || o.Height == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Height
+}
+
+// GetHeightOk returns a tuple with the Height field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVideoStudioFinalizeRequest) GetHeightOk() (*float32, bool) {
+	if o == nil || o.Height == nil {
+		return nil, false
+	}
+	return o.Height, true
+}
+
+// HasHeight returns a boolean if a field has been set.
+func (o *CreateVideoStudioFinalizeRequest) HasHeight() bool {
+	if o != nil && o.Height != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetHeight gets a reference to the given float32 and assigns it to the Height field.
+func (o *CreateVideoStudioFinalizeRequest) SetHeight(v float32) {
+	o.Height = &v
+}
+
+// GetJobId returns the JobId field value if set, zero value otherwise.
+func (o *CreateVideoStudioFinalizeRequest) GetJobId() string {
+	if o == nil || o.JobId == nil {
+		var ret string
+		return ret
+	}
+	return *o.JobId
+}
+
+// GetJobIdOk returns a tuple with the JobId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVideoStudioFinalizeRequest) GetJobIdOk() (*string, bool) {
+	if o == nil || o.JobId == nil {
+		return nil, false
+	}
+	return o.JobId, true
+}
+
+// HasJobId returns a boolean if a field has been set.
+func (o *CreateVideoStudioFinalizeRequest) HasJobId() bool {
+	if o != nil && o.JobId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetJobId gets a reference to the given string and assigns it to the JobId field.
+func (o *CreateVideoStudioFinalizeRequest) SetJobId(v string) {
+	o.JobId = &v
+}
+
+// GetCredits returns the Credits field value if set, zero value otherwise.
+func (o *CreateVideoStudioFinalizeRequest) GetCredits() float32 {
+	if o == nil || o.Credits == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Credits
+}
+
+// GetCreditsOk returns a tuple with the Credits field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVideoStudioFinalizeRequest) GetCreditsOk() (*float32, bool) {
+	if o == nil || o.Credits == nil {
+		return nil, false
+	}
+	return o.Credits, true
+}
+
+// HasCredits returns a boolean if a field has been set.
+func (o *CreateVideoStudioFinalizeRequest) HasCredits() bool {
+	if o != nil && o.Credits != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCredits gets a reference to the given float32 and assigns it to the Credits field.
+func (o *CreateVideoStudioFinalizeRequest) SetCredits(v float32) {
+	o.Credits = &v
+}
+
+func (o CreateVideoStudioFinalizeRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["objectKey"] = o.ObjectKey
+	}
+	if o.ListingId != nil {
+		toSerialize["listingId"] = o.ListingId
+	}
+	if o.Width != nil {
+		toSerialize["width"] = o.Width
+	}
+	if o.Height != nil {
+		toSerialize["height"] = o.Height
+	}
+	if o.JobId != nil {
+		toSerialize["jobId"] = o.JobId
+	}
+	if o.Credits != nil {
+		toSerialize["credits"] = o.Credits
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateVideoStudioFinalizeRequest struct {
+	value *CreateVideoStudioFinalizeRequest
+	isSet bool
+}
+
+func (v NullableCreateVideoStudioFinalizeRequest) Get() *CreateVideoStudioFinalizeRequest {
+	return v.value
+}
+
+func (v *NullableCreateVideoStudioFinalizeRequest) Set(val *CreateVideoStudioFinalizeRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateVideoStudioFinalizeRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateVideoStudioFinalizeRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateVideoStudioFinalizeRequest(val *CreateVideoStudioFinalizeRequest) *NullableCreateVideoStudioFinalizeRequest {
+	return &NullableCreateVideoStudioFinalizeRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateVideoStudioFinalizeRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateVideoStudioFinalizeRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

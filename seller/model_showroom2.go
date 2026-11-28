@@ -15,6 +15,774 @@ import (
 	"fmt"
 )
 
+// UpdateShowroom2Request struct for UpdateShowroom2Request
+type UpdateShowroom2Request struct {
+	Ops []UpdateShowroom2RequestOpsItem `json:"ops"`
+	ExpectedVersion *string `json:"expectedVersion,omitempty"`
+}
+
+// NewUpdateShowroom2Request instantiates a new UpdateShowroom2Request object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateShowroom2Request(ops []UpdateShowroom2RequestOpsItem) *UpdateShowroom2Request {
+	this := UpdateShowroom2Request{}
+	this.Ops = ops
+	return &this
+}
+
+// NewUpdateShowroom2RequestWithDefaults instantiates a new UpdateShowroom2Request object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateShowroom2RequestWithDefaults() *UpdateShowroom2Request {
+	this := UpdateShowroom2Request{}
+	return &this
+}
+
+// GetOps returns the Ops field value
+func (o *UpdateShowroom2Request) GetOps() []UpdateShowroom2RequestOpsItem {
+	if o == nil {
+		var ret []UpdateShowroom2RequestOpsItem
+		return ret
+	}
+
+	return o.Ops
+}
+
+// GetOpsOk returns a tuple with the Ops field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroom2Request) GetOpsOk() ([]UpdateShowroom2RequestOpsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Ops, true
+}
+
+// SetOps sets field value
+func (o *UpdateShowroom2Request) SetOps(v []UpdateShowroom2RequestOpsItem) {
+	o.Ops = v
+}
+
+// GetExpectedVersion returns the ExpectedVersion field value if set, zero value otherwise.
+func (o *UpdateShowroom2Request) GetExpectedVersion() string {
+	if o == nil || o.ExpectedVersion == nil {
+		var ret string
+		return ret
+	}
+	return *o.ExpectedVersion
+}
+
+// GetExpectedVersionOk returns a tuple with the ExpectedVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroom2Request) GetExpectedVersionOk() (*string, bool) {
+	if o == nil || o.ExpectedVersion == nil {
+		return nil, false
+	}
+	return o.ExpectedVersion, true
+}
+
+// HasExpectedVersion returns a boolean if a field has been set.
+func (o *UpdateShowroom2Request) HasExpectedVersion() bool {
+	if o != nil && o.ExpectedVersion != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExpectedVersion gets a reference to the given string and assigns it to the ExpectedVersion field.
+func (o *UpdateShowroom2Request) SetExpectedVersion(v string) {
+	o.ExpectedVersion = &v
+}
+
+func (o UpdateShowroom2Request) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["ops"] = o.Ops
+	}
+	if o.ExpectedVersion != nil {
+		toSerialize["expectedVersion"] = o.ExpectedVersion
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateShowroom2Request struct {
+	value *UpdateShowroom2Request
+	isSet bool
+}
+
+func (v NullableUpdateShowroom2Request) Get() *UpdateShowroom2Request {
+	return v.value
+}
+
+func (v *NullableUpdateShowroom2Request) Set(val *UpdateShowroom2Request) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateShowroom2Request) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateShowroom2Request) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateShowroom2Request(val *UpdateShowroom2Request) *NullableUpdateShowroom2Request {
+	return &NullableUpdateShowroom2Request{value: val, isSet: true}
+}
+
+func (v NullableUpdateShowroom2Request) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateShowroom2Request) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateShowroom2RequestOpsItem struct for UpdateShowroom2RequestOpsItem
+type UpdateShowroom2RequestOpsItem struct {
+	FixtureId *string `json:"fixtureId,omitempty"`
+	Unit *float32 `json:"unit,omitempty"`
+	Slot *float32 `json:"slot,omitempty"`
+	ItemId *string `json:"itemId,omitempty"`
+	Op string `json:"op"`
+	Replace *bool `json:"replace,omitempty"`
+	UnitId NullableString `json:"unitId,omitempty"`
+	Filter map[string]interface{} `json:"filter,omitempty"`
+	Sort map[string]interface{} `json:"sort,omitempty"`
+	Mode *string `json:"mode,omitempty"`
+	By *string `json:"by,omitempty"`
+	Dir *string `json:"dir,omitempty"`
+	Fixture map[string]interface{} `json:"fixture,omitempty"`
+	Patch map[string]interface{} `json:"patch,omitempty"`
+	Room map[string]interface{} `json:"room,omitempty"`
+	Settings map[string]interface{} `json:"settings,omitempty"`
+}
+
+// NewUpdateShowroom2RequestOpsItem instantiates a new UpdateShowroom2RequestOpsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateShowroom2RequestOpsItem(op string) *UpdateShowroom2RequestOpsItem {
+	this := UpdateShowroom2RequestOpsItem{}
+	this.Op = op
+	return &this
+}
+
+// NewUpdateShowroom2RequestOpsItemWithDefaults instantiates a new UpdateShowroom2RequestOpsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateShowroom2RequestOpsItemWithDefaults() *UpdateShowroom2RequestOpsItem {
+	this := UpdateShowroom2RequestOpsItem{}
+	return &this
+}
+
+// GetFixtureId returns the FixtureId field value if set, zero value otherwise.
+func (o *UpdateShowroom2RequestOpsItem) GetFixtureId() string {
+	if o == nil || o.FixtureId == nil {
+		var ret string
+		return ret
+	}
+	return *o.FixtureId
+}
+
+// GetFixtureIdOk returns a tuple with the FixtureId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroom2RequestOpsItem) GetFixtureIdOk() (*string, bool) {
+	if o == nil || o.FixtureId == nil {
+		return nil, false
+	}
+	return o.FixtureId, true
+}
+
+// HasFixtureId returns a boolean if a field has been set.
+func (o *UpdateShowroom2RequestOpsItem) HasFixtureId() bool {
+	if o != nil && o.FixtureId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFixtureId gets a reference to the given string and assigns it to the FixtureId field.
+func (o *UpdateShowroom2RequestOpsItem) SetFixtureId(v string) {
+	o.FixtureId = &v
+}
+
+// GetUnit returns the Unit field value if set, zero value otherwise.
+func (o *UpdateShowroom2RequestOpsItem) GetUnit() float32 {
+	if o == nil || o.Unit == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Unit
+}
+
+// GetUnitOk returns a tuple with the Unit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroom2RequestOpsItem) GetUnitOk() (*float32, bool) {
+	if o == nil || o.Unit == nil {
+		return nil, false
+	}
+	return o.Unit, true
+}
+
+// HasUnit returns a boolean if a field has been set.
+func (o *UpdateShowroom2RequestOpsItem) HasUnit() bool {
+	if o != nil && o.Unit != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetUnit gets a reference to the given float32 and assigns it to the Unit field.
+func (o *UpdateShowroom2RequestOpsItem) SetUnit(v float32) {
+	o.Unit = &v
+}
+
+// GetSlot returns the Slot field value if set, zero value otherwise.
+func (o *UpdateShowroom2RequestOpsItem) GetSlot() float32 {
+	if o == nil || o.Slot == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Slot
+}
+
+// GetSlotOk returns a tuple with the Slot field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroom2RequestOpsItem) GetSlotOk() (*float32, bool) {
+	if o == nil || o.Slot == nil {
+		return nil, false
+	}
+	return o.Slot, true
+}
+
+// HasSlot returns a boolean if a field has been set.
+func (o *UpdateShowroom2RequestOpsItem) HasSlot() bool {
+	if o != nil && o.Slot != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSlot gets a reference to the given float32 and assigns it to the Slot field.
+func (o *UpdateShowroom2RequestOpsItem) SetSlot(v float32) {
+	o.Slot = &v
+}
+
+// GetItemId returns the ItemId field value if set, zero value otherwise.
+func (o *UpdateShowroom2RequestOpsItem) GetItemId() string {
+	if o == nil || o.ItemId == nil {
+		var ret string
+		return ret
+	}
+	return *o.ItemId
+}
+
+// GetItemIdOk returns a tuple with the ItemId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroom2RequestOpsItem) GetItemIdOk() (*string, bool) {
+	if o == nil || o.ItemId == nil {
+		return nil, false
+	}
+	return o.ItemId, true
+}
+
+// HasItemId returns a boolean if a field has been set.
+func (o *UpdateShowroom2RequestOpsItem) HasItemId() bool {
+	if o != nil && o.ItemId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetItemId gets a reference to the given string and assigns it to the ItemId field.
+func (o *UpdateShowroom2RequestOpsItem) SetItemId(v string) {
+	o.ItemId = &v
+}
+
+// GetOp returns the Op field value
+func (o *UpdateShowroom2RequestOpsItem) GetOp() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Op
+}
+
+// GetOpOk returns a tuple with the Op field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroom2RequestOpsItem) GetOpOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Op, true
+}
+
+// SetOp sets field value
+func (o *UpdateShowroom2RequestOpsItem) SetOp(v string) {
+	o.Op = v
+}
+
+// GetReplace returns the Replace field value if set, zero value otherwise.
+func (o *UpdateShowroom2RequestOpsItem) GetReplace() bool {
+	if o == nil || o.Replace == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Replace
+}
+
+// GetReplaceOk returns a tuple with the Replace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroom2RequestOpsItem) GetReplaceOk() (*bool, bool) {
+	if o == nil || o.Replace == nil {
+		return nil, false
+	}
+	return o.Replace, true
+}
+
+// HasReplace returns a boolean if a field has been set.
+func (o *UpdateShowroom2RequestOpsItem) HasReplace() bool {
+	if o != nil && o.Replace != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReplace gets a reference to the given bool and assigns it to the Replace field.
+func (o *UpdateShowroom2RequestOpsItem) SetReplace(v bool) {
+	o.Replace = &v
+}
+
+// GetUnitId returns the UnitId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateShowroom2RequestOpsItem) GetUnitId() string {
+	if o == nil || o.UnitId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.UnitId.Get()
+}
+
+// GetUnitIdOk returns a tuple with the UnitId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroom2RequestOpsItem) GetUnitIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UnitId.Get(), o.UnitId.IsSet()
+}
+
+// HasUnitId returns a boolean if a field has been set.
+func (o *UpdateShowroom2RequestOpsItem) HasUnitId() bool {
+	if o != nil && o.UnitId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUnitId gets a reference to the given NullableString and assigns it to the UnitId field.
+func (o *UpdateShowroom2RequestOpsItem) SetUnitId(v string) {
+	o.UnitId.Set(&v)
+}
+// SetUnitIdNil sets the value for UnitId to be an explicit nil
+func (o *UpdateShowroom2RequestOpsItem) SetUnitIdNil() {
+	o.UnitId.Set(nil)
+}
+
+// UnsetUnitId ensures that no value is present for UnitId, not even an explicit nil
+func (o *UpdateShowroom2RequestOpsItem) UnsetUnitId() {
+	o.UnitId.Unset()
+}
+
+// GetFilter returns the Filter field value if set, zero value otherwise.
+func (o *UpdateShowroom2RequestOpsItem) GetFilter() map[string]interface{} {
+	if o == nil || o.Filter == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Filter
+}
+
+// GetFilterOk returns a tuple with the Filter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroom2RequestOpsItem) GetFilterOk() (map[string]interface{}, bool) {
+	if o == nil || o.Filter == nil {
+		return nil, false
+	}
+	return o.Filter, true
+}
+
+// HasFilter returns a boolean if a field has been set.
+func (o *UpdateShowroom2RequestOpsItem) HasFilter() bool {
+	if o != nil && o.Filter != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFilter gets a reference to the given map[string]interface{} and assigns it to the Filter field.
+func (o *UpdateShowroom2RequestOpsItem) SetFilter(v map[string]interface{}) {
+	o.Filter = v
+}
+
+// GetSort returns the Sort field value if set, zero value otherwise.
+func (o *UpdateShowroom2RequestOpsItem) GetSort() map[string]interface{} {
+	if o == nil || o.Sort == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Sort
+}
+
+// GetSortOk returns a tuple with the Sort field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroom2RequestOpsItem) GetSortOk() (map[string]interface{}, bool) {
+	if o == nil || o.Sort == nil {
+		return nil, false
+	}
+	return o.Sort, true
+}
+
+// HasSort returns a boolean if a field has been set.
+func (o *UpdateShowroom2RequestOpsItem) HasSort() bool {
+	if o != nil && o.Sort != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSort gets a reference to the given map[string]interface{} and assigns it to the Sort field.
+func (o *UpdateShowroom2RequestOpsItem) SetSort(v map[string]interface{}) {
+	o.Sort = v
+}
+
+// GetMode returns the Mode field value if set, zero value otherwise.
+func (o *UpdateShowroom2RequestOpsItem) GetMode() string {
+	if o == nil || o.Mode == nil {
+		var ret string
+		return ret
+	}
+	return *o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroom2RequestOpsItem) GetModeOk() (*string, bool) {
+	if o == nil || o.Mode == nil {
+		return nil, false
+	}
+	return o.Mode, true
+}
+
+// HasMode returns a boolean if a field has been set.
+func (o *UpdateShowroom2RequestOpsItem) HasMode() bool {
+	if o != nil && o.Mode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given string and assigns it to the Mode field.
+func (o *UpdateShowroom2RequestOpsItem) SetMode(v string) {
+	o.Mode = &v
+}
+
+// GetBy returns the By field value if set, zero value otherwise.
+func (o *UpdateShowroom2RequestOpsItem) GetBy() string {
+	if o == nil || o.By == nil {
+		var ret string
+		return ret
+	}
+	return *o.By
+}
+
+// GetByOk returns a tuple with the By field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroom2RequestOpsItem) GetByOk() (*string, bool) {
+	if o == nil || o.By == nil {
+		return nil, false
+	}
+	return o.By, true
+}
+
+// HasBy returns a boolean if a field has been set.
+func (o *UpdateShowroom2RequestOpsItem) HasBy() bool {
+	if o != nil && o.By != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBy gets a reference to the given string and assigns it to the By field.
+func (o *UpdateShowroom2RequestOpsItem) SetBy(v string) {
+	o.By = &v
+}
+
+// GetDir returns the Dir field value if set, zero value otherwise.
+func (o *UpdateShowroom2RequestOpsItem) GetDir() string {
+	if o == nil || o.Dir == nil {
+		var ret string
+		return ret
+	}
+	return *o.Dir
+}
+
+// GetDirOk returns a tuple with the Dir field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroom2RequestOpsItem) GetDirOk() (*string, bool) {
+	if o == nil || o.Dir == nil {
+		return nil, false
+	}
+	return o.Dir, true
+}
+
+// HasDir returns a boolean if a field has been set.
+func (o *UpdateShowroom2RequestOpsItem) HasDir() bool {
+	if o != nil && o.Dir != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDir gets a reference to the given string and assigns it to the Dir field.
+func (o *UpdateShowroom2RequestOpsItem) SetDir(v string) {
+	o.Dir = &v
+}
+
+// GetFixture returns the Fixture field value if set, zero value otherwise.
+func (o *UpdateShowroom2RequestOpsItem) GetFixture() map[string]interface{} {
+	if o == nil || o.Fixture == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Fixture
+}
+
+// GetFixtureOk returns a tuple with the Fixture field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroom2RequestOpsItem) GetFixtureOk() (map[string]interface{}, bool) {
+	if o == nil || o.Fixture == nil {
+		return nil, false
+	}
+	return o.Fixture, true
+}
+
+// HasFixture returns a boolean if a field has been set.
+func (o *UpdateShowroom2RequestOpsItem) HasFixture() bool {
+	if o != nil && o.Fixture != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFixture gets a reference to the given map[string]interface{} and assigns it to the Fixture field.
+func (o *UpdateShowroom2RequestOpsItem) SetFixture(v map[string]interface{}) {
+	o.Fixture = v
+}
+
+// GetPatch returns the Patch field value if set, zero value otherwise.
+func (o *UpdateShowroom2RequestOpsItem) GetPatch() map[string]interface{} {
+	if o == nil || o.Patch == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Patch
+}
+
+// GetPatchOk returns a tuple with the Patch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroom2RequestOpsItem) GetPatchOk() (map[string]interface{}, bool) {
+	if o == nil || o.Patch == nil {
+		return nil, false
+	}
+	return o.Patch, true
+}
+
+// HasPatch returns a boolean if a field has been set.
+func (o *UpdateShowroom2RequestOpsItem) HasPatch() bool {
+	if o != nil && o.Patch != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPatch gets a reference to the given map[string]interface{} and assigns it to the Patch field.
+func (o *UpdateShowroom2RequestOpsItem) SetPatch(v map[string]interface{}) {
+	o.Patch = v
+}
+
+// GetRoom returns the Room field value if set, zero value otherwise.
+func (o *UpdateShowroom2RequestOpsItem) GetRoom() map[string]interface{} {
+	if o == nil || o.Room == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Room
+}
+
+// GetRoomOk returns a tuple with the Room field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroom2RequestOpsItem) GetRoomOk() (map[string]interface{}, bool) {
+	if o == nil || o.Room == nil {
+		return nil, false
+	}
+	return o.Room, true
+}
+
+// HasRoom returns a boolean if a field has been set.
+func (o *UpdateShowroom2RequestOpsItem) HasRoom() bool {
+	if o != nil && o.Room != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRoom gets a reference to the given map[string]interface{} and assigns it to the Room field.
+func (o *UpdateShowroom2RequestOpsItem) SetRoom(v map[string]interface{}) {
+	o.Room = v
+}
+
+// GetSettings returns the Settings field value if set, zero value otherwise.
+func (o *UpdateShowroom2RequestOpsItem) GetSettings() map[string]interface{} {
+	if o == nil || o.Settings == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Settings
+}
+
+// GetSettingsOk returns a tuple with the Settings field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroom2RequestOpsItem) GetSettingsOk() (map[string]interface{}, bool) {
+	if o == nil || o.Settings == nil {
+		return nil, false
+	}
+	return o.Settings, true
+}
+
+// HasSettings returns a boolean if a field has been set.
+func (o *UpdateShowroom2RequestOpsItem) HasSettings() bool {
+	if o != nil && o.Settings != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSettings gets a reference to the given map[string]interface{} and assigns it to the Settings field.
+func (o *UpdateShowroom2RequestOpsItem) SetSettings(v map[string]interface{}) {
+	o.Settings = v
+}
+
+func (o UpdateShowroom2RequestOpsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.FixtureId != nil {
+		toSerialize["fixtureId"] = o.FixtureId
+	}
+	if o.Unit != nil {
+		toSerialize["unit"] = o.Unit
+	}
+	if o.Slot != nil {
+		toSerialize["slot"] = o.Slot
+	}
+	if o.ItemId != nil {
+		toSerialize["itemId"] = o.ItemId
+	}
+	if true {
+		toSerialize["op"] = o.Op
+	}
+	if o.Replace != nil {
+		toSerialize["replace"] = o.Replace
+	}
+	if o.UnitId.IsSet() {
+		toSerialize["unitId"] = o.UnitId.Get()
+	}
+	if o.Filter != nil {
+		toSerialize["filter"] = o.Filter
+	}
+	if o.Sort != nil {
+		toSerialize["sort"] = o.Sort
+	}
+	if o.Mode != nil {
+		toSerialize["mode"] = o.Mode
+	}
+	if o.By != nil {
+		toSerialize["by"] = o.By
+	}
+	if o.Dir != nil {
+		toSerialize["dir"] = o.Dir
+	}
+	if o.Fixture != nil {
+		toSerialize["fixture"] = o.Fixture
+	}
+	if o.Patch != nil {
+		toSerialize["patch"] = o.Patch
+	}
+	if o.Room != nil {
+		toSerialize["room"] = o.Room
+	}
+	if o.Settings != nil {
+		toSerialize["settings"] = o.Settings
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateShowroom2RequestOpsItem struct {
+	value *UpdateShowroom2RequestOpsItem
+	isSet bool
+}
+
+func (v NullableUpdateShowroom2RequestOpsItem) Get() *UpdateShowroom2RequestOpsItem {
+	return v.value
+}
+
+func (v *NullableUpdateShowroom2RequestOpsItem) Set(val *UpdateShowroom2RequestOpsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateShowroom2RequestOpsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateShowroom2RequestOpsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateShowroom2RequestOpsItem(val *UpdateShowroom2RequestOpsItem) *NullableUpdateShowroom2RequestOpsItem {
+	return &NullableUpdateShowroom2RequestOpsItem{value: val, isSet: true}
+}
+
+func (v NullableUpdateShowroom2RequestOpsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateShowroom2RequestOpsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // UpdateShowroom2Response struct for UpdateShowroom2Response
 type UpdateShowroom2Response struct {
 	Data UpdateShowroom2ResponseData `json:"data"`

@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 ## CreateBuyerCheckout
 
-> CreateBuyerCheckoutResponse CreateBuyerCheckout(ctx).Execute()
+> CreateBuyerCheckoutResponse CreateBuyerCheckout(ctx).CreateBuyerCheckoutRequest(createBuyerCheckoutRequest).Execute()
 
 Buy a listing without being present.
 
@@ -31,10 +31,11 @@ import (
 )
 
 func main() {
+    createBuyerCheckoutRequest := *openapiclient.NewCreateBuyerCheckoutRequest("ListingSlug_example", "PaymentMethodId_example") // CreateBuyerCheckoutRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerCheckoutApi.CreateBuyerCheckout(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerCheckoutApi.CreateBuyerCheckout(context.Background()).CreateBuyerCheckoutRequest(createBuyerCheckoutRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerCheckoutApi.CreateBuyerCheckout``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -46,12 +47,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateBuyerCheckoutRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerCheckoutRequest** | **CreateBuyerCheckoutRequest** |  | 
 
 ### Return type
 
@@ -63,7 +68,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerCheckoutRequest
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -132,7 +137,7 @@ Other parameters are passed through a pointer to a apiGetBuyerCheckoutControlReq
 
 ## UpdateBuyerCheckoutControl
 
-> GetBuyerCheckoutControlResponse UpdateBuyerCheckoutControl(ctx).Execute()
+> GetBuyerCheckoutControlResponse UpdateBuyerCheckoutControl(ctx).UpdateBuyerCheckoutControlRequest(updateBuyerCheckoutControlRequest).Execute()
 
 Switch this key on for spending, and set its limits.
 
@@ -151,10 +156,11 @@ import (
 )
 
 func main() {
+    updateBuyerCheckoutControlRequest := *openapiclient.NewUpdateBuyerCheckoutControlRequest(false, float32(123), float32(123), float32(123)) // UpdateBuyerCheckoutControlRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerCheckoutApi.UpdateBuyerCheckoutControl(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerCheckoutApi.UpdateBuyerCheckoutControl(context.Background()).UpdateBuyerCheckoutControlRequest(updateBuyerCheckoutControlRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerCheckoutApi.UpdateBuyerCheckoutControl``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -166,12 +172,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateBuyerCheckoutControlRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerCheckoutControlRequest** | **UpdateBuyerCheckoutControlRequest** |  | 
 
 ### Return type
 
@@ -183,7 +193,7 @@ Other parameters are passed through a pointer to a apiUpdateBuyerCheckoutControl
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

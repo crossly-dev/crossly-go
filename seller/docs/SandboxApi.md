@@ -77,7 +77,7 @@ Other parameters are passed through a pointer to a apiCreateSandboxResetRequest 
 
 ## CreateSandboxSimulateInventory
 
-> CreateInboxConversationBulkResponse CreateSandboxSimulateInventory(ctx).Execute()
+> CreateInboxConversationBulkResponse CreateSandboxSimulateInventory(ctx).CreateSandboxSimulateInventoryRequest(createSandboxSimulateInventoryRequest).Execute()
 
 Change stock (set, increase or decrease); the new quantity is pushed to every channel.
 
@@ -94,10 +94,11 @@ import (
 )
 
 func main() {
+    createSandboxSimulateInventoryRequest := *openapiclient.NewCreateSandboxSimulateInventoryRequest("Mode_example", float32(123)) // CreateSandboxSimulateInventoryRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateInventory(context.Background()).Execute()
+    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateInventory(context.Background()).CreateSandboxSimulateInventoryRequest(createSandboxSimulateInventoryRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `SandboxApi.CreateSandboxSimulateInventory``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -109,12 +110,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateSandboxSimulateInventoryRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateInventoryRequest** | **CreateSandboxSimulateInventoryRequest** |  | 
 
 ### Return type
 
@@ -126,7 +131,7 @@ Other parameters are passed through a pointer to a apiCreateSandboxSimulateInven
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -135,7 +140,7 @@ Other parameters are passed through a pointer to a apiCreateSandboxSimulateInven
 
 ## CreateSandboxSimulateListingSoldOut
 
-> CreateSandboxSimulateListingSoldOutResponse CreateSandboxSimulateListingSoldOut(ctx).Execute()
+> CreateSandboxSimulateListingSoldOutResponse CreateSandboxSimulateListingSoldOut(ctx).CreateSandboxSimulateListingSoldOutRequest(createSandboxSimulateListingSoldOutRequest).Execute()
 
 A listing sells out on a marketplace with no order (stock moves, other channels delist).
 
@@ -152,10 +157,11 @@ import (
 )
 
 func main() {
+    createSandboxSimulateListingSoldOutRequest := *openapiclient.NewCreateSandboxSimulateListingSoldOutRequest("ListingId_example", "Platform_example") // CreateSandboxSimulateListingSoldOutRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateListingSoldOut(context.Background()).Execute()
+    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateListingSoldOut(context.Background()).CreateSandboxSimulateListingSoldOutRequest(createSandboxSimulateListingSoldOutRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `SandboxApi.CreateSandboxSimulateListingSoldOut``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -167,12 +173,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateSandboxSimulateListingSoldOutRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateListingSoldOutRequest** | **CreateSandboxSimulateListingSoldOutRequest** |  | 
 
 ### Return type
 
@@ -184,7 +194,7 @@ Other parameters are passed through a pointer to a apiCreateSandboxSimulateListi
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -193,7 +203,7 @@ Other parameters are passed through a pointer to a apiCreateSandboxSimulateListi
 
 ## CreateSandboxSimulateOrder
 
-> CreateSandboxSimulateOrderResponse CreateSandboxSimulateOrder(ctx).Execute()
+> CreateSandboxSimulateOrderResponse CreateSandboxSimulateOrder(ctx).CreateSandboxSimulateOrderRequest(createSandboxSimulateOrderRequest).Execute()
 
 Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
 
@@ -210,10 +220,11 @@ import (
 )
 
 func main() {
+    createSandboxSimulateOrderRequest := *openapiclient.NewCreateSandboxSimulateOrderRequest([]openapiclient.CreateSandboxSimulateOrderRequestLines{*openapiclient.NewCreateSandboxSimulateOrderRequestLines()}) // CreateSandboxSimulateOrderRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateOrder(context.Background()).Execute()
+    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateOrder(context.Background()).CreateSandboxSimulateOrderRequest(createSandboxSimulateOrderRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `SandboxApi.CreateSandboxSimulateOrder``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -225,12 +236,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateSandboxSimulateOrderRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateOrderRequest** | **CreateSandboxSimulateOrderRequest** |  | 
 
 ### Return type
 
@@ -242,7 +257,7 @@ Other parameters are passed through a pointer to a apiCreateSandboxSimulateOrder
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -251,7 +266,7 @@ Other parameters are passed through a pointer to a apiCreateSandboxSimulateOrder
 
 ## CreateSandboxSimulateOrderAddress
 
-> CreateSandboxSimulateOrderAddressResponse CreateSandboxSimulateOrderAddress(ctx).Execute()
+> CreateSandboxSimulateOrderAddressResponse CreateSandboxSimulateOrderAddress(ctx).CreateSandboxSimulateOrderAddressRequest(createSandboxSimulateOrderAddressRequest).Execute()
 
 The buyer address of an order simulated with address \"delayed\" arrives now (order.address_available).
 
@@ -268,10 +283,11 @@ import (
 )
 
 func main() {
+    createSandboxSimulateOrderAddressRequest := *openapiclient.NewCreateSandboxSimulateOrderAddressRequest("OrderId_example") // CreateSandboxSimulateOrderAddressRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateOrderAddress(context.Background()).Execute()
+    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateOrderAddress(context.Background()).CreateSandboxSimulateOrderAddressRequest(createSandboxSimulateOrderAddressRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `SandboxApi.CreateSandboxSimulateOrderAddress``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -283,12 +299,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateSandboxSimulateOrderAddressRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateOrderAddressRequest** | **CreateSandboxSimulateOrderAddressRequest** |  | 
 
 ### Return type
 
@@ -300,7 +320,7 @@ Other parameters are passed through a pointer to a apiCreateSandboxSimulateOrder
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -309,7 +329,7 @@ Other parameters are passed through a pointer to a apiCreateSandboxSimulateOrder
 
 ## CreateSandboxSimulateOrderCancelled
 
-> CreateSandboxSimulateOrderCancelledResponse CreateSandboxSimulateOrderCancelled(ctx).Execute()
+> CreateSandboxSimulateOrderCancelledResponse CreateSandboxSimulateOrderCancelled(ctx).OrderIdReasonRequest(orderIdReasonRequest).Execute()
 
 The buyer or the marketplace cancels an order (order.cancelled).
 
@@ -326,10 +346,11 @@ import (
 )
 
 func main() {
+    orderIdReasonRequest := *openapiclient.NewOrderIdReasonRequest("OrderId_example") // OrderIdReasonRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateOrderCancelled(context.Background()).Execute()
+    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateOrderCancelled(context.Background()).OrderIdReasonRequest(orderIdReasonRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `SandboxApi.CreateSandboxSimulateOrderCancelled``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -341,12 +362,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateSandboxSimulateOrderCancelledRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orderIdReasonRequest** | **OrderIdReasonRequest** |  | 
 
 ### Return type
 
@@ -358,7 +383,7 @@ Other parameters are passed through a pointer to a apiCreateSandboxSimulateOrder
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -367,7 +392,7 @@ Other parameters are passed through a pointer to a apiCreateSandboxSimulateOrder
 
 ## CreateSandboxSimulateOrderDelivered
 
-> CreateSandboxSimulateOrderDeliveredResponse CreateSandboxSimulateOrderDelivered(ctx).Execute()
+> CreateSandboxSimulateOrderDeliveredResponse CreateSandboxSimulateOrderDelivered(ctx).OrderIdReasonRequest(orderIdReasonRequest).Execute()
 
 The carrier delivers a shipped order (order.delivered).
 
@@ -384,10 +409,11 @@ import (
 )
 
 func main() {
+    orderIdReasonRequest := *openapiclient.NewOrderIdReasonRequest("OrderId_example") // OrderIdReasonRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateOrderDelivered(context.Background()).Execute()
+    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateOrderDelivered(context.Background()).OrderIdReasonRequest(orderIdReasonRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `SandboxApi.CreateSandboxSimulateOrderDelivered``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -399,12 +425,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateSandboxSimulateOrderDeliveredRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orderIdReasonRequest** | **OrderIdReasonRequest** |  | 
 
 ### Return type
 
@@ -416,7 +446,7 @@ Other parameters are passed through a pointer to a apiCreateSandboxSimulateOrder
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -425,7 +455,7 @@ Other parameters are passed through a pointer to a apiCreateSandboxSimulateOrder
 
 ## CreateSandboxSimulateRefund
 
-> CreateSandboxSimulateRefundResponse CreateSandboxSimulateRefund(ctx).Execute()
+> CreateSandboxSimulateRefundResponse CreateSandboxSimulateRefund(ctx).CreateSandboxSimulateRefundRequest(createSandboxSimulateRefundRequest).Execute()
 
 Refund an order in full or in part (refund.issued).
 
@@ -442,10 +472,11 @@ import (
 )
 
 func main() {
+    createSandboxSimulateRefundRequest := *openapiclient.NewCreateSandboxSimulateRefundRequest("OrderId_example") // CreateSandboxSimulateRefundRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateRefund(context.Background()).Execute()
+    resp, r, err := apiClient.SandboxApi.CreateSandboxSimulateRefund(context.Background()).CreateSandboxSimulateRefundRequest(createSandboxSimulateRefundRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `SandboxApi.CreateSandboxSimulateRefund``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -457,12 +488,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateSandboxSimulateRefundRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateRefundRequest** | **CreateSandboxSimulateRefundRequest** |  | 
 
 ### Return type
 
@@ -474,7 +509,7 @@ Other parameters are passed through a pointer to a apiCreateSandboxSimulateRefun
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -541,7 +576,7 @@ Other parameters are passed through a pointer to a apiGetSandboxRequest struct v
 
 ## ListSandboxEvents
 
-> ListSandboxEventsResponse ListSandboxEvents(ctx).Execute()
+> ListSandboxEventsResponse ListSandboxEvents(ctx).Limit(limit).Execute()
 
 The simulated marketplaces' call log: verb, channel, outcome, latency.
 
@@ -558,10 +593,11 @@ import (
 )
 
 func main() {
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.SandboxApi.ListSandboxEvents(context.Background()).Execute()
+    resp, r, err := apiClient.SandboxApi.ListSandboxEvents(context.Background()).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `SandboxApi.ListSandboxEvents``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -573,12 +609,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListSandboxEventsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **float32** |  | 
 
 ### Return type
 

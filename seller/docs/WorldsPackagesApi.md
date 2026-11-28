@@ -21,7 +21,7 @@ Method | HTTP request | Description
 
 ## CreateWorldExperiencePlacePackage
 
-> CreateWorldExperiencePlacePackageResponse CreateWorldExperiencePlacePackage(ctx, experienceId, placeId).Execute()
+> CreateWorldExperiencePlacePackageResponse CreateWorldExperiencePlacePackage(ctx, experienceId, placeId).CreateWorldExperiencePlacePackageRequest(createWorldExperiencePlacePackageRequest).Execute()
 
 Insert a copy of a package (default: the newest version, auto-update on).
 
@@ -40,10 +40,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    createWorldExperiencePlacePackageRequest := *openapiclient.NewCreateWorldExperiencePlacePackageRequest("PackageId_example") // CreateWorldExperiencePlacePackageRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsPackagesApi.CreateWorldExperiencePlacePackage(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsPackagesApi.CreateWorldExperiencePlacePackage(context.Background(), experienceId, placeId).CreateWorldExperiencePlacePackageRequest(createWorldExperiencePlacePackageRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsPackagesApi.CreateWorldExperiencePlacePackage``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -71,6 +72,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldExperiencePlacePackageRequest** | **CreateWorldExperiencePlacePackageRequest** |  | 
 
 ### Return type
 
@@ -82,7 +84,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -91,7 +93,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperiencePlacePackageUpdate
 
-> CreateWorldExperiencePlacePackageUpdateResponse CreateWorldExperiencePlacePackageUpdate(ctx, experienceId, placeId, nodeId).Execute()
+> CreateWorldExperiencePlacePackageUpdateResponse CreateWorldExperiencePlacePackageUpdate(ctx, experienceId, placeId, nodeId).CreateWorldExperiencePlacePackageUpdateRequest(createWorldExperiencePlacePackageUpdateRequest).Execute()
 
 Update a copy to a version (default newest). A copy edited in the place needs force: true (its edits are replaced).
 
@@ -111,10 +113,11 @@ func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
     nodeId := "nodeId_example" // string | 
+    createWorldExperiencePlacePackageUpdateRequest := *openapiclient.NewCreateWorldExperiencePlacePackageUpdateRequest() // CreateWorldExperiencePlacePackageUpdateRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsPackagesApi.CreateWorldExperiencePlacePackageUpdate(context.Background(), experienceId, placeId, nodeId).Execute()
+    resp, r, err := apiClient.WorldsPackagesApi.CreateWorldExperiencePlacePackageUpdate(context.Background(), experienceId, placeId, nodeId).CreateWorldExperiencePlacePackageUpdateRequest(createWorldExperiencePlacePackageUpdateRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsPackagesApi.CreateWorldExperiencePlacePackageUpdate``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -144,6 +147,7 @@ Name | Type | Description  | Notes
 
 
 
+ **createWorldExperiencePlacePackageUpdateRequest** | **CreateWorldExperiencePlacePackageUpdateRequest** |  | 
 
 ### Return type
 
@@ -155,7 +159,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -164,7 +168,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldPackage
 
-> GetWorldPackageResponse CreateWorldPackage(ctx).Execute()
+> GetWorldPackageResponse CreateWorldPackage(ctx).CreateWorldPackageRequest(createWorldPackageRequest).Execute()
 
 Create a package (v1) from one node (place JSON) or from a node in a place — which then becomes copy v1, auto-updating.
 
@@ -181,10 +185,11 @@ import (
 )
 
 func main() {
+    createWorldPackageRequest := *openapiclient.NewCreateWorldPackageRequest("Name_example") // CreateWorldPackageRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsPackagesApi.CreateWorldPackage(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsPackagesApi.CreateWorldPackage(context.Background()).CreateWorldPackageRequest(createWorldPackageRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsPackagesApi.CreateWorldPackage``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -196,12 +201,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldPackageRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldPackageRequest** | **CreateWorldPackageRequest** |  | 
 
 ### Return type
 
@@ -213,7 +222,7 @@ Other parameters are passed through a pointer to a apiCreateWorldPackageRequest 
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -222,7 +231,7 @@ Other parameters are passed through a pointer to a apiCreateWorldPackageRequest 
 
 ## CreateWorldPackageToolbox
 
-> CreateWorldPackageToolboxResponse CreateWorldPackageToolbox(ctx, packageId).Execute()
+> CreateWorldPackageToolboxResponse CreateWorldPackageToolbox(ctx, packageId).CreateWorldPackageToolboxRequest(createWorldPackageToolboxRequest).Execute()
 
 List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply).
 
@@ -240,10 +249,11 @@ import (
 
 func main() {
     packageId := "packageId_example" // string | 
+    createWorldPackageToolboxRequest := *openapiclient.NewCreateWorldPackageToolboxRequest() // CreateWorldPackageToolboxRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsPackagesApi.CreateWorldPackageToolbox(context.Background(), packageId).Execute()
+    resp, r, err := apiClient.WorldsPackagesApi.CreateWorldPackageToolbox(context.Background(), packageId).CreateWorldPackageToolboxRequest(createWorldPackageToolboxRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsPackagesApi.CreateWorldPackageToolbox``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -269,6 +279,7 @@ Other parameters are passed through a pointer to a apiCreateWorldPackageToolboxR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldPackageToolboxRequest** | **CreateWorldPackageToolboxRequest** |  | 
 
 ### Return type
 
@@ -280,7 +291,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -289,7 +300,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldPackageVersion
 
-> CreateWorldPackageVersionResponse CreateWorldPackageVersion(ctx, packageId).Execute()
+> CreateWorldPackageVersionResponse CreateWorldPackageVersion(ctx, packageId).CreateWorldPackageVersionRequest(createWorldPackageVersionRequest).Execute()
 
 Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place.
 
@@ -307,10 +318,11 @@ import (
 
 func main() {
     packageId := "packageId_example" // string | 
+    createWorldPackageVersionRequest := *openapiclient.NewCreateWorldPackageVersionRequest() // CreateWorldPackageVersionRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsPackagesApi.CreateWorldPackageVersion(context.Background(), packageId).Execute()
+    resp, r, err := apiClient.WorldsPackagesApi.CreateWorldPackageVersion(context.Background(), packageId).CreateWorldPackageVersionRequest(createWorldPackageVersionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsPackagesApi.CreateWorldPackageVersion``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -336,6 +348,7 @@ Other parameters are passed through a pointer to a apiCreateWorldPackageVersionR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldPackageVersionRequest** | **CreateWorldPackageVersionRequest** |  | 
 
 ### Return type
 
@@ -347,7 +360,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -630,7 +643,7 @@ Name | Type | Description  | Notes
 
 ## ListWorldPackages
 
-> ListWorldPackagesResponse ListWorldPackages(ctx).Execute()
+> ListWorldPackagesResponse ListWorldPackages(ctx).Archived(archived).Execute()
 
 Your package library: reusable models and modules, newest first, with how many places hold copies.
 
@@ -647,10 +660,11 @@ import (
 )
 
 func main() {
+    archived := "archived_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsPackagesApi.ListWorldPackages(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsPackagesApi.ListWorldPackages(context.Background()).Archived(archived).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsPackagesApi.ListWorldPackages``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -662,12 +676,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWorldPackagesRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **archived** | **string** |  | 
 
 ### Return type
 
@@ -688,7 +706,7 @@ Other parameters are passed through a pointer to a apiListWorldPackagesRequest s
 
 ## UpdateWorldExperiencePlacePackage
 
-> UpdateWorldExperiencePlacePackageResponse UpdateWorldExperiencePlacePackage(ctx, experienceId, placeId, nodeId).Execute()
+> UpdateWorldExperiencePlacePackageResponse UpdateWorldExperiencePlacePackage(ctx, experienceId, placeId, nodeId).UpdateWorldExperiencePlacePackageRequest(updateWorldExperiencePlacePackageRequest).Execute()
 
 Turn auto-update on or off for one copy.
 
@@ -708,10 +726,11 @@ func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
     nodeId := "nodeId_example" // string | 
+    updateWorldExperiencePlacePackageRequest := *openapiclient.NewUpdateWorldExperiencePlacePackageRequest(false) // UpdateWorldExperiencePlacePackageRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsPackagesApi.UpdateWorldExperiencePlacePackage(context.Background(), experienceId, placeId, nodeId).Execute()
+    resp, r, err := apiClient.WorldsPackagesApi.UpdateWorldExperiencePlacePackage(context.Background(), experienceId, placeId, nodeId).UpdateWorldExperiencePlacePackageRequest(updateWorldExperiencePlacePackageRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsPackagesApi.UpdateWorldExperiencePlacePackage``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -741,6 +760,7 @@ Name | Type | Description  | Notes
 
 
 
+ **updateWorldExperiencePlacePackageRequest** | **UpdateWorldExperiencePlacePackageRequest** |  | 
 
 ### Return type
 
@@ -752,7 +772,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -761,7 +781,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldPackage
 
-> DeleteWorldPackageResponse UpdateWorldPackage(ctx, packageId).Execute()
+> DeleteWorldPackageResponse UpdateWorldPackage(ctx, packageId).UpdateWorldPackageRequest(updateWorldPackageRequest).Execute()
 
 Rename a package or change its description.
 
@@ -779,10 +799,11 @@ import (
 
 func main() {
     packageId := "packageId_example" // string | 
+    updateWorldPackageRequest := *openapiclient.NewUpdateWorldPackageRequest() // UpdateWorldPackageRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsPackagesApi.UpdateWorldPackage(context.Background(), packageId).Execute()
+    resp, r, err := apiClient.WorldsPackagesApi.UpdateWorldPackage(context.Background(), packageId).UpdateWorldPackageRequest(updateWorldPackageRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsPackagesApi.UpdateWorldPackage``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -808,6 +829,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldPackageRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldPackageRequest** | **UpdateWorldPackageRequest** |  | 
 
 ### Return type
 
@@ -819,7 +841,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

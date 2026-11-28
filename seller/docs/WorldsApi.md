@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**CreateWorldExperienceExperimentStart**](WorldsApi.md#CreateWorldExperienceExperimentStart) | **Post** /v1/worlds/experiences/{experienceId}/experiments/{experimentId}/start | Start: running servers begin assigning players by their per-experience id.
 [**CreateWorldExperienceExperimentStop**](WorldsApi.md#CreateWorldExperienceExperimentStop) | **Post** /v1/worlds/experiences/{experienceId}/experiments/{experimentId}/stop | Stop: every player sees the base config again.
 [**CreateWorldExperienceJoin**](WorldsApi.md#CreateWorldExperienceJoin) | **Post** /v1/worlds/experiences/{experienceId}/join | Join as the token&#39;s owner: a server and a 60-second single-use ticket for wss …/v1/realtime/worlds/{serverId}. 202 while a new server boots.
+[**CreateWorldExperienceLocalizationImport**](WorldsApi.md#CreateWorldExperienceLocalizationImport) | **Post** /v1/worlds/experiences/{experienceId}/localization/import | Import a sheet: { csv } with a \&quot;key\&quot; column then one column per language code; rows @name and @description carry the game listing. { dryRun: true } previews (issues with line and column) without saving; an error refuses the whole import.
 [**CreateWorldExperienceModerationAppeal**](WorldsApi.md#CreateWorldExperienceModerationAppeal) | **Post** /v1/worlds/experiences/{experienceId}/moderation/appeals | Appeal a moderation decision on your game within 6 months (183 days): { kind: action | game | version | asset, targetId (from GET …/moderation/appeals targets), reason (20-4000 characters), evidence?: up to 5 https links }. The older shape { actionId, statement } still appeals an action. One open appeal per decision; a different reviewer answers and you are notified.
 [**CreateWorldExperienceOpen**](WorldsApi.md#CreateWorldExperienceOpen) | **Post** /v1/worlds/experiences/{experienceId}/open | Open the experience to players (needs a published start place).
 [**CreateWorldExperiencePlace**](WorldsApi.md#CreateWorldExperiencePlace) | **Post** /v1/worlds/experiences/{experienceId}/places | Add a place (at most 10 per experience in P1).
@@ -50,6 +51,7 @@ Method | HTTP request | Description
 [**CreateWorldTransferRequestDecline**](WorldsApi.md#CreateWorldTransferRequestDecline) | **Post** /v1/worlds/transfer-requests/{requestId}/decline | Decline a transfer asked of you; nothing changes.
 [**DeleteWorldExperience**](WorldsApi.md#DeleteWorldExperience) | **Delete** /v1/worlds/experiences/{experienceId} | Delete a game (a tombstone, restorable for 30 days). Body { confirmName } &#x3D; the game&#39;s name.
 [**DeleteWorldExperienceBan**](WorldsApi.md#DeleteWorldExperienceBan) | **Delete** /v1/worlds/experiences/{experienceId}/bans/{sub} | Lift your experience&#39;s ban on a player. Bans placed by Crossly safety are lifted only by appeal.
+[**DeleteWorldExperienceLocalization**](WorldsApi.md#DeleteWorldExperienceLocalization) | **Delete** /v1/worlds/experiences/{experienceId}/localization/{locale} | Remove one language (its name, description and strings).
 [**DeleteWorldExperiencePlaytester**](WorldsApi.md#DeleteWorldExperiencePlaytester) | **Delete** /v1/worlds/experiences/{experienceId}/playtesters/{userId} | Remove a playtester.
 [**DeleteWorldParentalInvite**](WorldsApi.md#DeleteWorldParentalInvite) | **Delete** /v1/worlds/parental/invite | Withdraw a pending parent invite.
 [**GetWorldChart**](WorldsApi.md#GetWorldChart) | **Get** /v1/worlds/charts/{chart} | A chart: top-playing (players now), trending (this week vs last, retention-weighted), top-rated (Wilson lower bound of thumbs up, 10+ votes), new-rising, friends, most-favorited; ?genre&#x3D; cuts it to one genre. Organic only: nothing paid.
@@ -63,6 +65,8 @@ Method | HTTP request | Description
 [**GetWorldExperienceChatSetting**](WorldsApi.md#GetWorldExperienceChatSetting) | **Get** /v1/worlds/experiences/{experienceId}/chat-settings | The game&#39;s text chat setting and filter level.
 [**GetWorldExperienceConfig**](WorldsApi.md#GetWorldExperienceConfig) | **Get** /v1/worlds/experiences/{experienceId}/configs | The remote config document ({ values, rules }) and its version.
 [**GetWorldExperienceExperiment**](WorldsApi.md#GetWorldExperienceExperiment) | **Get** /v1/worlds/experiences/{experienceId}/experiments/{experimentId} | Results per variant: n, mean, lift, fixed and always-valid 95% intervals, the verdict and a sample-size estimate.
+[**GetWorldExperienceLocalization**](WorldsApi.md#GetWorldExperienceLocalization) | **Get** /v1/worlds/experiences/{experienceId}/localization | A game&#39;s translations: per language its name, description and in-game strings (key -&gt; text), the English source (the game&#39;s Details and string table) and what each language still misses.
+[**GetWorldExperienceLocalizationExport**](WorldsApi.md#GetWorldExperienceLocalizationExport) | **Get** /v1/worlds/experiences/{experienceId}/localization/export | The game&#39;s translations as one CSV sheet (key, en, then each language; ?locales&#x3D;es,fr picks the columns).
 [**GetWorldExperienceMaturity**](WorldsApi.md#GetWorldExperienceMaturity) | **Get** /v1/worlds/experiences/{experienceId}/maturity | The content maturity questionnaire: questions, answers, the published rating and any rating waiting for the next publish.
 [**GetWorldExperienceModeration**](WorldsApi.md#GetWorldExperienceModeration) | **Get** /v1/worlds/experiences/{experienceId}/moderation | Moderation status of your experience: holds (unlisted / taken down), the latest review, the automated scan, strikes, trusted-lane status, open reports and live bans.
 [**GetWorldExperienceModerationAppeal**](WorldsApi.md#GetWorldExperienceModerationAppeal) | **Get** /v1/worlds/experiences/{experienceId}/moderation/appeals | What you can appeal on your game and every appeal of it: data.targets (Crossly&#39;s actions, a moderation hold, rejected versions, blocked assets; each with appealableUntil and its latest appeal) and data.appeals (newest first: kind, status open | upheld | overturned, reason, evidence, the reviewer&#39;s note).
@@ -118,6 +122,7 @@ Method | HTTP request | Description
 [**UpdateWorldExperienceConfigValue**](WorldsApi.md#UpdateWorldExperienceConfigValue) | **Patch** /v1/worlds/experiences/{experienceId}/configs/values | Set and/or remove individual config keys.
 [**UpdateWorldExperienceEvent**](WorldsApi.md#UpdateWorldExperienceEvent) | **Patch** /v1/worlds/experiences/{experienceId}/events/{eventId} | Reschedule or change a scheduled event; a live event may only move its end.
 [**UpdateWorldExperienceExperiment**](WorldsApi.md#UpdateWorldExperienceExperiment) | **Patch** /v1/worlds/experiences/{experienceId}/experiments/{experimentId} | Edit a draft (a running experiment may only rename or reword).
+[**UpdateWorldExperienceLocalization**](WorldsApi.md#UpdateWorldExperienceLocalization) | **Put** /v1/worlds/experiences/{experienceId}/localization | Save languages: { locales: { es: { name, description, strings: { \&quot;shop.title\&quot;: \&quot;Tienda\&quot; } } } }. Each language sent replaces that language; the rest stay. English holds the source string table (its name and description are the Details).
 [**UpdateWorldExperienceMaturity**](WorldsApi.md#UpdateWorldExperienceMaturity) | **Put** /v1/worlds/experiences/{experienceId}/maturity | Answer the questionnaire: { answers }. A stricter rating applies now; a looser or first Mature rating waits for the next reviewed publish (takesEffect).
 [**UpdateWorldExperiencePlace**](WorldsApi.md#UpdateWorldExperiencePlace) | **Patch** /v1/worlds/experiences/{experienceId}/places/{placeId} | Place settings: name, max players (1-50), fill target, social slots, empty shutdown.
 [**UpdateWorldExperiencePlaceDraft**](WorldsApi.md#UpdateWorldExperiencePlaceDraft) | **Put** /v1/worlds/experiences/{experienceId}/places/{placeId}/draft | Save the draft. baseRevision is the revision you loaded (0 for none); a newer save elsewhere answers 409 draft_conflict.
@@ -134,7 +139,7 @@ Method | HTTP request | Description
 
 ## CreateWorldExperience
 
-> CreateWorldExperienceResponse CreateWorldExperience(ctx).Execute()
+> CreateWorldExperienceResponse CreateWorldExperience(ctx).CreateWorldExperienceRequest(createWorldExperienceRequest).Execute()
 
 Create an experience with a start place (no version yet). Counts against the plan's experience limit.
 
@@ -151,10 +156,11 @@ import (
 )
 
 func main() {
+    createWorldExperienceRequest := *openapiclient.NewCreateWorldExperienceRequest("Name_example") // CreateWorldExperienceRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperience(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperience(context.Background()).CreateWorldExperienceRequest(createWorldExperienceRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperience``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -166,12 +172,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldExperienceRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldExperienceRequest** | **CreateWorldExperienceRequest** |  | 
 
 ### Return type
 
@@ -183,7 +193,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -192,7 +202,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceReque
 
 ## CreateWorldExperienceAccess
 
-> WorldExperienceResponse CreateWorldExperienceAccess(ctx, experienceId).Execute()
+> WorldExperienceResponse CreateWorldExperienceAccess(ctx, experienceId).CreateWorldExperienceAccessRequest(createWorldExperienceAccessRequest).Execute()
 
 Who can play: private, friends, unlisted or public (public/unlisted need a reviewed publish).
 
@@ -210,10 +220,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceAccessRequest := *openapiclient.NewCreateWorldExperienceAccessRequest("Visibility_example") // CreateWorldExperienceAccessRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceAccess(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceAccess(context.Background(), experienceId).CreateWorldExperienceAccessRequest(createWorldExperienceAccessRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperienceAccess``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -239,6 +250,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceAcces
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceAccessRequest** | **CreateWorldExperienceAccessRequest** |  | 
 
 ### Return type
 
@@ -250,7 +262,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -329,7 +341,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperienceAnalyticQuery
 
-> CreateWorldExperienceAnalyticQueryResponse CreateWorldExperienceAnalyticQuery(ctx, experienceId).Execute()
+> CreateWorldExperienceAnalyticQueryResponse CreateWorldExperienceAnalyticQuery(ctx, experienceId).CreateWorldExperienceAnalyticQueryRequest(createWorldExperienceAnalyticQueryRequest).Execute()
 
 Query one custom event over ≤ 31 days: count, sum, avg or players, by day or hour, optionally grouped by a field. Groups under 50 players are suppressed.
 
@@ -347,10 +359,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceAnalyticQueryRequest := *openapiclient.NewCreateWorldExperienceAnalyticQueryRequest("Name_example") // CreateWorldExperienceAnalyticQueryRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceAnalyticQuery(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceAnalyticQuery(context.Background(), experienceId).CreateWorldExperienceAnalyticQueryRequest(createWorldExperienceAnalyticQueryRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperienceAnalyticQuery``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -376,6 +389,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceAnaly
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceAnalyticQueryRequest** | **CreateWorldExperienceAnalyticQueryRequest** |  | 
 
 ### Return type
 
@@ -387,7 +401,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -463,7 +477,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperienceBan
 
-> GetWorldExperienceBanResponse CreateWorldExperienceBan(ctx, experienceId).Execute()
+> GetWorldExperienceBanResponse CreateWorldExperienceBan(ctx, experienceId).CreateWorldExperienceBanRequest(createWorldExperienceBanRequest).Execute()
 
 Ban a player from your experience: { sub, duration (seconds, null = permanent), reason, displayReason?, applyToAlts? }. Enforced at join and on every running server.
 
@@ -481,10 +495,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceBanRequest := *openapiclient.NewCreateWorldExperienceBanRequest("Sub_example", "Reason_example") // CreateWorldExperienceBanRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceBan(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceBan(context.Background(), experienceId).CreateWorldExperienceBanRequest(createWorldExperienceBanRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperienceBan``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -510,6 +525,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceBanRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceBanRequest** | **CreateWorldExperienceBanRequest** |  | 
 
 ### Return type
 
@@ -521,7 +537,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -597,7 +613,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperienceConfigRollback
 
-> WorldExperienceConfigResponse CreateWorldExperienceConfigRollback(ctx, experienceId).Execute()
+> WorldExperienceConfigResponse CreateWorldExperienceConfigRollback(ctx, experienceId).CreateWorldExperienceConfigRollbackRequest(createWorldExperienceConfigRollbackRequest).Execute()
 
 Instant rollback: an earlier version becomes the newest one.
 
@@ -615,10 +631,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceConfigRollbackRequest := *openapiclient.NewCreateWorldExperienceConfigRollbackRequest(float32(123)) // CreateWorldExperienceConfigRollbackRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceConfigRollback(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceConfigRollback(context.Background(), experienceId).CreateWorldExperienceConfigRollbackRequest(createWorldExperienceConfigRollbackRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperienceConfigRollback``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -644,6 +661,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceConfi
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceConfigRollbackRequest** | **CreateWorldExperienceConfigRollbackRequest** |  | 
 
 ### Return type
 
@@ -655,7 +673,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -664,7 +682,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperienceEvent
 
-> WorldExperienceEventResponse CreateWorldExperienceEvent(ctx, experienceId).Execute()
+> WorldExperienceEventResponse CreateWorldExperienceEvent(ctx, experienceId).CreateWorldExperienceEventRequest(createWorldExperienceEventRequest).Execute()
 
 Schedule a live event: start and end, config values while live, an optional Messaging topic the platform publishes to at start and end.
 
@@ -682,10 +700,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceEventRequest := *openapiclient.NewCreateWorldExperienceEventRequest("Name_example", "StartsAt_example", "EndsAt_example") // CreateWorldExperienceEventRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceEvent(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceEvent(context.Background(), experienceId).CreateWorldExperienceEventRequest(createWorldExperienceEventRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperienceEvent``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -711,6 +730,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceEvent
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceEventRequest** | **CreateWorldExperienceEventRequest** |  | 
 
 ### Return type
 
@@ -722,7 +742,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -801,7 +821,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperienceExperiment
 
-> WorldExperienceExperimentResponse CreateWorldExperienceExperiment(ctx, experienceId).Execute()
+> WorldExperienceExperimentResponse CreateWorldExperienceExperiment(ctx, experienceId).CreateWorldExperienceExperimentRequest(createWorldExperienceExperimentRequest).Execute()
 
 Create a draft experiment: 2–5 variants of config values with traffic weights (+ holdout = 100), targeting, a primary metric and guardrails, minimum 7 days.
 
@@ -819,10 +839,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceExperimentRequest := *openapiclient.NewCreateWorldExperienceExperimentRequest("Key_example", []openapiclient.CreateWorldExperienceExperimentRequestVariants{*openapiclient.NewCreateWorldExperienceExperimentRequestVariants("Name_example", float32(123))}) // CreateWorldExperienceExperimentRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceExperiment(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceExperiment(context.Background(), experienceId).CreateWorldExperienceExperimentRequest(createWorldExperienceExperimentRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperienceExperiment``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -848,6 +869,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceExper
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceExperimentRequest** | **CreateWorldExperienceExperimentRequest** |  | 
 
 ### Return type
 
@@ -859,7 +881,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -868,7 +890,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperienceExperimentShip
 
-> WorldExperienceExperimentResponse CreateWorldExperienceExperimentShip(ctx, experienceId, experimentId).Execute()
+> WorldExperienceExperimentResponse CreateWorldExperienceExperimentShip(ctx, experienceId, experimentId).CreateWorldExperienceExperimentShipRequest(createWorldExperienceExperimentShipRequest).Execute()
 
 Ship a variant: its values become the base config for everyone and the experiment ends.
 
@@ -887,10 +909,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     experimentId := "experimentId_example" // string | 
+    createWorldExperienceExperimentShipRequest := *openapiclient.NewCreateWorldExperienceExperimentShipRequest("Variant_example") // CreateWorldExperienceExperimentShipRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceExperimentShip(context.Background(), experienceId, experimentId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceExperimentShip(context.Background(), experienceId, experimentId).CreateWorldExperienceExperimentShipRequest(createWorldExperienceExperimentShipRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperienceExperimentShip``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -918,6 +941,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldExperienceExperimentShipRequest** | **CreateWorldExperienceExperimentShipRequest** |  | 
 
 ### Return type
 
@@ -929,7 +953,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1008,7 +1032,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperienceExperimentStop
 
-> WorldExperienceExperimentResponse CreateWorldExperienceExperimentStop(ctx, experienceId, experimentId).Execute()
+> WorldExperienceExperimentResponse CreateWorldExperienceExperimentStop(ctx, experienceId, experimentId).ReasonRequest2(reasonRequest2).Execute()
 
 Stop: every player sees the base config again.
 
@@ -1027,10 +1051,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     experimentId := "experimentId_example" // string | 
+    reasonRequest2 := *openapiclient.NewReasonRequest2() // ReasonRequest2 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceExperimentStop(context.Background(), experienceId, experimentId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceExperimentStop(context.Background(), experienceId, experimentId).ReasonRequest2(reasonRequest2).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperienceExperimentStop``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1058,6 +1083,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **reasonRequest2** | **ReasonRequest2** |  | 
 
 ### Return type
 
@@ -1069,7 +1095,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1078,7 +1104,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperienceJoin
 
-> CreateWorldExperienceJoinResponse CreateWorldExperienceJoin(ctx, experienceId).Execute()
+> CreateWorldExperienceJoinResponse CreateWorldExperienceJoin(ctx, experienceId).CreateWorldExperienceJoinRequest(createWorldExperienceJoinRequest).Execute()
 
 Join as the token's owner: a server and a 60-second single-use ticket for wss …/v1/realtime/worlds/{serverId}. 202 while a new server boots.
 
@@ -1096,10 +1122,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceJoinRequest := *openapiclient.NewCreateWorldExperienceJoinRequest() // CreateWorldExperienceJoinRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceJoin(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceJoin(context.Background(), experienceId).CreateWorldExperienceJoinRequest(createWorldExperienceJoinRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperienceJoin``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1125,6 +1152,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceJoinR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceJoinRequest** | **CreateWorldExperienceJoinRequest** |  | 
 
 ### Return type
 
@@ -1136,7 +1164,76 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateWorldExperienceLocalizationImport
+
+> CreateWorldExperienceLocalizationImportResponse CreateWorldExperienceLocalizationImport(ctx, experienceId).CreateInventoryCsvImportRequest(createInventoryCsvImportRequest).Execute()
+
+Import a sheet: { csv } with a \"key\" column then one column per language code; rows @name and @description carry the game listing. { dryRun: true } previews (issues with line and column) without saving; an error refuses the whole import.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    experienceId := "experienceId_example" // string | 
+    createInventoryCsvImportRequest := *openapiclient.NewCreateInventoryCsvImportRequest("Csv_example") // CreateInventoryCsvImportRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceLocalizationImport(context.Background(), experienceId).CreateInventoryCsvImportRequest(createInventoryCsvImportRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperienceLocalizationImport``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateWorldExperienceLocalizationImport`: CreateWorldExperienceLocalizationImportResponse
+    fmt.Fprintf(os.Stdout, "Response from `WorldsApi.CreateWorldExperienceLocalizationImport`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**experienceId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateWorldExperienceLocalizationImportRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **createInventoryCsvImportRequest** | **CreateInventoryCsvImportRequest** |  | 
+
+### Return type
+
+**CreateWorldExperienceLocalizationImportResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1279,7 +1376,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperiencePlace
 
-> WorldExperiencePlaceResponse CreateWorldExperiencePlace(ctx, experienceId).Execute()
+> WorldExperiencePlaceResponse CreateWorldExperiencePlace(ctx, experienceId).CreateWorldExperiencePlaceRequest(createWorldExperiencePlaceRequest).Execute()
 
 Add a place (at most 10 per experience in P1).
 
@@ -1297,10 +1394,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperiencePlaceRequest := *openapiclient.NewCreateWorldExperiencePlaceRequest() // CreateWorldExperiencePlaceRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperiencePlace(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperiencePlace(context.Background(), experienceId).CreateWorldExperiencePlaceRequest(createWorldExperiencePlaceRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperiencePlace``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1326,6 +1424,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperiencePlace
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperiencePlaceRequest** | **CreateWorldExperiencePlaceRequest** |  | 
 
 ### Return type
 
@@ -1337,7 +1436,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1346,7 +1445,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperiencePlaceCheck
 
-> CreateWorldExperiencePlaceCheckResponse CreateWorldExperiencePlaceCheck(ctx, experienceId, placeId).Execute()
+> CreateWorldExperiencePlaceCheckResponse CreateWorldExperiencePlaceCheck(ctx, experienceId, placeId).CreateWorldExperiencePlaceCheckRequest(createWorldExperiencePlaceCheckRequest).Execute()
 
 Run the publish checks (script lint, budgets, shop-object listings) on a project. Writes nothing.
 
@@ -1365,10 +1464,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    createWorldExperiencePlaceCheckRequest := *openapiclient.NewCreateWorldExperiencePlaceCheckRequest(interface{}(123)) // CreateWorldExperiencePlaceCheckRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperiencePlaceCheck(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperiencePlaceCheck(context.Background(), experienceId, placeId).CreateWorldExperiencePlaceCheckRequest(createWorldExperiencePlaceCheckRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperiencePlaceCheck``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1396,6 +1496,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldExperiencePlaceCheckRequest** | **CreateWorldExperiencePlaceCheckRequest** |  | 
 
 ### Return type
 
@@ -1407,7 +1508,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1416,7 +1517,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperiencePlacePublish
 
-> WorldExperienceResponse2 CreateWorldExperiencePlacePublish(ctx, experienceId, placeId).Execute()
+> WorldExperienceResponse2 CreateWorldExperiencePlacePublish(ctx, experienceId, placeId).CreateWorldExperiencePlacePublishRequest(createWorldExperiencePlacePublishRequest).Execute()
 
 Step 1: run checks and freeze a version (the saved draft, or an uploaded versionId). Blocking problems answer 400 with the list.
 
@@ -1435,10 +1536,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    createWorldExperiencePlacePublishRequest := *openapiclient.NewCreateWorldExperiencePlacePublishRequest() // CreateWorldExperiencePlacePublishRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperiencePlacePublish(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperiencePlacePublish(context.Background(), experienceId, placeId).CreateWorldExperiencePlacePublishRequest(createWorldExperiencePlacePublishRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperiencePlacePublish``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1466,6 +1568,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldExperiencePlacePublishRequest** | **CreateWorldExperiencePlacePublishRequest** |  | 
 
 ### Return type
 
@@ -1477,7 +1580,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1626,7 +1729,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperiencePlaceVersion
 
-> WorldExperiencePlaceVersionResponse CreateWorldExperiencePlaceVersion(ctx, experienceId, placeId).Execute()
+> WorldExperiencePlaceVersionResponse CreateWorldExperiencePlaceVersion(ctx, experienceId, placeId).CreateWorldExperiencePlaceVersionRequest(createWorldExperiencePlaceVersionRequest).Execute()
 
 Upload a version bundle (crossly-worlds-project/1). Not live until published.
 
@@ -1645,10 +1748,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    createWorldExperiencePlaceVersionRequest := *openapiclient.NewCreateWorldExperiencePlaceVersionRequest(interface{}(123)) // CreateWorldExperiencePlaceVersionRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperiencePlaceVersion(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperiencePlaceVersion(context.Background(), experienceId, placeId).CreateWorldExperiencePlaceVersionRequest(createWorldExperiencePlaceVersionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperiencePlaceVersion``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1676,6 +1780,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldExperiencePlaceVersionRequest** | **CreateWorldExperiencePlaceVersionRequest** |  | 
 
 ### Return type
 
@@ -1687,7 +1792,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1842,7 +1947,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperiencePlaytester
 
-> CreateWorldExperiencePlaytesterResponse CreateWorldExperiencePlaytester(ctx, experienceId).Execute()
+> CreateWorldExperiencePlaytesterResponse CreateWorldExperiencePlaytester(ctx, experienceId).CreateWorldExperiencePlaytesterRequest(createWorldExperiencePlaytesterRequest).Execute()
 
 Add a playtester by Crossly handle (max 200 per game).
 
@@ -1860,10 +1965,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperiencePlaytesterRequest := *openapiclient.NewCreateWorldExperiencePlaytesterRequest("Handle_example") // CreateWorldExperiencePlaytesterRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperiencePlaytester(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperiencePlaytester(context.Background(), experienceId).CreateWorldExperiencePlaytesterRequest(createWorldExperiencePlaytesterRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperiencePlaytester``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1889,6 +1995,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperiencePlayt
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperiencePlaytesterRequest** | **CreateWorldExperiencePlaytesterRequest** |  | 
 
 ### Return type
 
@@ -1900,7 +2007,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1979,7 +2086,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperiencePublishHalt
 
-> WorldExperienceResponse2 CreateWorldExperiencePublishHalt(ctx, experienceId, requestId).Execute()
+> WorldExperienceResponse2 CreateWorldExperiencePublishHalt(ctx, experienceId, requestId).ReasonRequest2(reasonRequest2).Execute()
 
 Stop a rollout: new joins go back to the current version.
 
@@ -1998,10 +2105,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     requestId := "requestId_example" // string | 
+    reasonRequest2 := *openapiclient.NewReasonRequest2() // ReasonRequest2 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperiencePublishHalt(context.Background(), experienceId, requestId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperiencePublishHalt(context.Background(), experienceId, requestId).ReasonRequest2(reasonRequest2).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperiencePublishHalt``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2029,6 +2137,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **reasonRequest2** | **ReasonRequest2** |  | 
 
 ### Return type
 
@@ -2040,7 +2149,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2049,7 +2158,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperiencePublishRollout
 
-> WorldExperienceResponse2 CreateWorldExperiencePublishRollout(ctx, experienceId, requestId).Execute()
+> WorldExperienceResponse2 CreateWorldExperiencePublishRollout(ctx, experienceId, requestId).CreateWorldExperiencePublishRolloutRequest(createWorldExperiencePublishRolloutRequest).Execute()
 
 Step 7: serve the approved version to percent (1–100) of new joins; 100 makes it current. Crash-heavy rollouts halt automatically.
 
@@ -2068,10 +2177,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     requestId := "requestId_example" // string | 
+    createWorldExperiencePublishRolloutRequest := *openapiclient.NewCreateWorldExperiencePublishRolloutRequest(float32(123)) // CreateWorldExperiencePublishRolloutRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperiencePublishRollout(context.Background(), experienceId, requestId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperiencePublishRollout(context.Background(), experienceId, requestId).CreateWorldExperiencePublishRolloutRequest(createWorldExperiencePublishRolloutRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperiencePublishRollout``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2099,6 +2209,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldExperiencePublishRolloutRequest** | **CreateWorldExperiencePublishRolloutRequest** |  | 
 
 ### Return type
 
@@ -2110,7 +2221,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2189,7 +2300,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperienceReservedServer
 
-> CreateWorldExperienceReservedServerResponse CreateWorldExperienceReservedServer(ctx, experienceId).Execute()
+> CreateWorldExperienceReservedServerResponse CreateWorldExperienceReservedServer(ctx, experienceId).CreateWorldExperienceReservedServerRequest(createWorldExperienceReservedServerRequest).Execute()
 
 An access code for a reserved server of a place (teleports, matches, tournaments). The code is shown once.
 
@@ -2207,10 +2318,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceReservedServerRequest := *openapiclient.NewCreateWorldExperienceReservedServerRequest("PlaceId_example") // CreateWorldExperienceReservedServerRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceReservedServer(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceReservedServer(context.Background(), experienceId).CreateWorldExperienceReservedServerRequest(createWorldExperienceReservedServerRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperienceReservedServer``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2236,6 +2348,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceReser
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceReservedServerRequest** | **CreateWorldExperienceReservedServerRequest** |  | 
 
 ### Return type
 
@@ -2247,7 +2360,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2323,7 +2436,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperienceServerShutdown
 
-> CreateWorldExperienceServerShutdownResponse CreateWorldExperienceServerShutdown(ctx, experienceId).Execute()
+> CreateWorldExperienceServerShutdownResponse CreateWorldExperienceServerShutdown(ctx, experienceId).CreateWorldExperienceServerShutdownRequest(createWorldExperienceServerShutdownRequest).Execute()
 
 Shut down servers: mode soft (default) teleports players to fresh servers of the current version first; hard stops now. scope all | outdated (only servers not on a served version).
 
@@ -2341,10 +2454,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceServerShutdownRequest := *openapiclient.NewCreateWorldExperienceServerShutdownRequest() // CreateWorldExperienceServerShutdownRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceServerShutdown(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceServerShutdown(context.Background(), experienceId).CreateWorldExperienceServerShutdownRequest(createWorldExperienceServerShutdownRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperienceServerShutdown``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2370,6 +2484,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceServe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceServerShutdownRequest** | **CreateWorldExperienceServerShutdownRequest** |  | 
 
 ### Return type
 
@@ -2381,7 +2496,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2390,7 +2505,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperienceTransferRequest
 
-> WorldResponse2 CreateWorldExperienceTransferRequest(ctx, experienceId).Execute()
+> WorldResponse2 CreateWorldExperienceTransferRequest(ctx, experienceId).CreateWorldExperienceTransferRequestRequest(createWorldExperienceTransferRequestRequest).Execute()
 
 Ask another Crossly account (handle or email) to take over a 3D game you own. One waiting request per game; it expires after 14 days.
 
@@ -2408,10 +2523,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceTransferRequestRequest := *openapiclient.NewCreateWorldExperienceTransferRequestRequest("To_example") // CreateWorldExperienceTransferRequestRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceTransferRequest(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldExperienceTransferRequest(context.Background(), experienceId).CreateWorldExperienceTransferRequestRequest(createWorldExperienceTransferRequestRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldExperienceTransferRequest``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2437,6 +2553,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceTrans
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceTransferRequestRequest** | **CreateWorldExperienceTransferRequestRequest** |  | 
 
 ### Return type
 
@@ -2448,7 +2565,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2457,7 +2574,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldMatureVerify
 
-> CreateWorldMatureVerifyResponse CreateWorldMatureVerify(ctx).Execute()
+> CreateWorldMatureVerifyResponse CreateWorldMatureVerify(ctx).CreateWorldMatureVerifyRequest(createWorldMatureVerifyRequest).Execute()
 
 Start the ID check Mature needs (Stripe Identity: photo ID + selfie; the date of birth is read off the ID). Returns a hosted URL and client secret, or alreadyVerified.
 
@@ -2474,10 +2591,11 @@ import (
 )
 
 func main() {
+    createWorldMatureVerifyRequest := *openapiclient.NewCreateWorldMatureVerifyRequest() // CreateWorldMatureVerifyRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldMatureVerify(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldMatureVerify(context.Background()).CreateWorldMatureVerifyRequest(createWorldMatureVerifyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldMatureVerify``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2489,12 +2607,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldMatureVerifyRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldMatureVerifyRequest** | **CreateWorldMatureVerifyRequest** |  | 
 
 ### Return type
 
@@ -2506,7 +2628,7 @@ Other parameters are passed through a pointer to a apiCreateWorldMatureVerifyReq
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2515,7 +2637,7 @@ Other parameters are passed through a pointer to a apiCreateWorldMatureVerifyReq
 
 ## CreateWorldParentalAccept
 
-> WorldParentalResponse CreateWorldParentalAccept(ctx).Execute()
+> WorldParentalResponse CreateWorldParentalAccept(ctx).CreateWorldParentalAcceptRequest(createWorldParentalAcceptRequest).Execute()
 
 Accept a child's invite as the parent: { code, pin }. The parent must be an ID-verified adult (18+ by the date of birth on the ID). The PIN protects every later change.
 
@@ -2532,10 +2654,11 @@ import (
 )
 
 func main() {
+    createWorldParentalAcceptRequest := *openapiclient.NewCreateWorldParentalAcceptRequest("Code_example", "Pin_example") // CreateWorldParentalAcceptRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldParentalAccept(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldParentalAccept(context.Background()).CreateWorldParentalAcceptRequest(createWorldParentalAcceptRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldParentalAccept``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2547,12 +2670,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldParentalAcceptRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldParentalAcceptRequest** | **CreateWorldParentalAcceptRequest** |  | 
 
 ### Return type
 
@@ -2564,7 +2691,7 @@ Other parameters are passed through a pointer to a apiCreateWorldParentalAcceptR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2573,7 +2700,7 @@ Other parameters are passed through a pointer to a apiCreateWorldParentalAcceptR
 
 ## CreateWorldParentalChildrenPin
 
-> CreateWorldParentalChildrenPinResponse CreateWorldParentalChildrenPin(ctx, childId).Execute()
+> CreateWorldParentalChildrenPinResponse CreateWorldParentalChildrenPin(ctx, childId).CreateWorldParentalChildrenPinRequest(createWorldParentalChildrenPinRequest).Execute()
 
 Change the parent PIN: { pin, newPin } (4-8 digits). Five wrong PINs lock changes for 15 minutes.
 
@@ -2591,10 +2718,11 @@ import (
 
 func main() {
     childId := "childId_example" // string | 
+    createWorldParentalChildrenPinRequest := *openapiclient.NewCreateWorldParentalChildrenPinRequest("Pin_example", "NewPin_example") // CreateWorldParentalChildrenPinRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldParentalChildrenPin(context.Background(), childId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldParentalChildrenPin(context.Background(), childId).CreateWorldParentalChildrenPinRequest(createWorldParentalChildrenPinRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldParentalChildrenPin``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2620,6 +2748,7 @@ Other parameters are passed through a pointer to a apiCreateWorldParentalChildre
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldParentalChildrenPinRequest** | **CreateWorldParentalChildrenPinRequest** |  | 
 
 ### Return type
 
@@ -2631,7 +2760,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2640,7 +2769,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldParentalChildrenUnlink
 
-> CreateWorldParentalChildrenUnlinkResponse CreateWorldParentalChildrenUnlink(ctx, childId).Execute()
+> CreateWorldParentalChildrenUnlinkResponse CreateWorldParentalChildrenUnlink(ctx, childId).CreateWorldParentalChildrenUnlinkRequest(createWorldParentalChildrenUnlinkRequest).Execute()
 
 Remove the parent link (and its limits) with your PIN: { pin }.
 
@@ -2658,10 +2787,11 @@ import (
 
 func main() {
     childId := "childId_example" // string | 
+    createWorldParentalChildrenUnlinkRequest := *openapiclient.NewCreateWorldParentalChildrenUnlinkRequest("Pin_example") // CreateWorldParentalChildrenUnlinkRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldParentalChildrenUnlink(context.Background(), childId).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldParentalChildrenUnlink(context.Background(), childId).CreateWorldParentalChildrenUnlinkRequest(createWorldParentalChildrenUnlinkRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldParentalChildrenUnlink``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2687,6 +2817,7 @@ Other parameters are passed through a pointer to a apiCreateWorldParentalChildre
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldParentalChildrenUnlinkRequest** | **CreateWorldParentalChildrenUnlinkRequest** |  | 
 
 ### Return type
 
@@ -2698,7 +2829,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2765,7 +2896,7 @@ Other parameters are passed through a pointer to a apiCreateWorldParentalInviteR
 
 ## CreateWorldRatingCompute
 
-> CreateWorldRatingComputeResponse CreateWorldRatingCompute(ctx).Execute()
+> CreateWorldRatingComputeResponse CreateWorldRatingCompute(ctx).CreateWorldRatingComputeRequest(createWorldRatingComputeRequest).Execute()
 
 Rate a set of questionnaire answers exactly as publishing does: { answers } → rating (null when refused), reasons, content descriptors, interactive notices and refusals.
 
@@ -2782,10 +2913,11 @@ import (
 )
 
 func main() {
+    createWorldRatingComputeRequest := *openapiclient.NewCreateWorldRatingComputeRequest(map[string]interface{}{"key": interface{}(123)}) // CreateWorldRatingComputeRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.CreateWorldRatingCompute(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsApi.CreateWorldRatingCompute(context.Background()).CreateWorldRatingComputeRequest(createWorldRatingComputeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.CreateWorldRatingCompute``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2797,12 +2929,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldRatingComputeRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldRatingComputeRequest** | **CreateWorldRatingComputeRequest** |  | 
 
 ### Return type
 
@@ -2814,7 +2950,7 @@ Other parameters are passed through a pointer to a apiCreateWorldRatingComputeRe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3082,7 +3218,7 @@ Name | Type | Description  | Notes
 
 ## DeleteWorldExperience
 
-> DeleteWorldExperienceResponse DeleteWorldExperience(ctx, experienceId).Execute()
+> DeleteWorldExperienceResponse DeleteWorldExperience(ctx, experienceId).DeleteWorldExperienceRequest(deleteWorldExperienceRequest).Execute()
 
 Delete a game (a tombstone, restorable for 30 days). Body { confirmName } = the game's name.
 
@@ -3100,10 +3236,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    deleteWorldExperienceRequest := *openapiclient.NewDeleteWorldExperienceRequest("ConfirmName_example") // DeleteWorldExperienceRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.DeleteWorldExperience(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.DeleteWorldExperience(context.Background(), experienceId).DeleteWorldExperienceRequest(deleteWorldExperienceRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.DeleteWorldExperience``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3129,6 +3266,7 @@ Other parameters are passed through a pointer to a apiDeleteWorldExperienceReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **deleteWorldExperienceRequest** | **DeleteWorldExperienceRequest** |  | 
 
 ### Return type
 
@@ -3140,7 +3278,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3203,6 +3341,76 @@ Name | Type | Description  | Notes
 ### Return type
 
 **DeleteWorldExperienceBanResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## DeleteWorldExperienceLocalization
+
+> WorldExperienceLocalizationResponse DeleteWorldExperienceLocalization(ctx, experienceId, locale).Execute()
+
+Remove one language (its name, description and strings).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    experienceId := "experienceId_example" // string | 
+    locale := "locale_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.WorldsApi.DeleteWorldExperienceLocalization(context.Background(), experienceId, locale).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.DeleteWorldExperienceLocalization``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `DeleteWorldExperienceLocalization`: WorldExperienceLocalizationResponse
+    fmt.Fprintf(os.Stdout, "Response from `WorldsApi.DeleteWorldExperienceLocalization`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**experienceId** | **string** |  | 
+**locale** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteWorldExperienceLocalizationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+**WorldExperienceLocalizationResponse**
 
 ### Authorization
 
@@ -3347,7 +3555,7 @@ Other parameters are passed through a pointer to a apiDeleteWorldParentalInviteR
 
 ## GetWorldChart
 
-> GetWorldChartResponse GetWorldChart(ctx, chart).Execute()
+> GetWorldChartResponse GetWorldChart(ctx, chart).Genre(genre).Limit(limit).Execute()
 
 A chart: top-playing (players now), trending (this week vs last, retention-weighted), top-rated (Wilson lower bound of thumbs up, 10+ votes), new-rising, friends, most-favorited; ?genre= cuts it to one genre. Organic only: nothing paid.
 
@@ -3365,10 +3573,12 @@ import (
 
 func main() {
     chart := "chart_example" // string | 
+    genre := "genre_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.GetWorldChart(context.Background(), chart).Execute()
+    resp, r, err := apiClient.WorldsApi.GetWorldChart(context.Background(), chart).Genre(genre).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.GetWorldChart``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3394,6 +3604,8 @@ Other parameters are passed through a pointer to a apiGetWorldChartRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **genre** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -3740,7 +3952,7 @@ Name | Type | Description  | Notes
 
 ## GetWorldExperienceAnalytic
 
-> GetWorldExperienceAnalyticResponse GetWorldExperienceAnalytic(ctx, experienceId, report).Execute()
+> GetWorldExperienceAnalyticResponse GetWorldExperienceAnalytic(ctx, experienceId, report).From(from).To(to).Segment(segment).Funnel(funnel).Currency(currency).Execute()
 
 An analytics report: overview, engagement, retention, monetization, funnels, economy, performance, custom or costs (fleet CPU-minutes, egress, estimated cost). ?from=&to= (YYYY-MM-DD), retention ?segment=, funnels ?funnel=, economy ?currency=.
 
@@ -3759,10 +3971,15 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     report := "report_example" // string | 
+    from := "from_example" // string |  (optional)
+    to := "to_example" // string |  (optional)
+    segment := "segment_example" // string |  (optional)
+    funnel := "funnel_example" // string |  (optional)
+    currency := "currency_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.GetWorldExperienceAnalytic(context.Background(), experienceId, report).Execute()
+    resp, r, err := apiClient.WorldsApi.GetWorldExperienceAnalytic(context.Background(), experienceId, report).From(from).To(to).Segment(segment).Funnel(funnel).Currency(currency).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.GetWorldExperienceAnalytic``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3790,6 +4007,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **from** | **string** |  | 
+ **to** | **string** |  | 
+ **segment** | **string** |  | 
+ **funnel** | **string** |  | 
+ **currency** | **string** |  | 
 
 ### Return type
 
@@ -4068,6 +4290,142 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetWorldExperienceExperimentResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetWorldExperienceLocalization
+
+> WorldExperienceLocalizationResponse GetWorldExperienceLocalization(ctx, experienceId).Execute()
+
+A game's translations: per language its name, description and in-game strings (key -> text), the English source (the game's Details and string table) and what each language still misses.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    experienceId := "experienceId_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.WorldsApi.GetWorldExperienceLocalization(context.Background(), experienceId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.GetWorldExperienceLocalization``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetWorldExperienceLocalization`: WorldExperienceLocalizationResponse
+    fmt.Fprintf(os.Stdout, "Response from `WorldsApi.GetWorldExperienceLocalization`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**experienceId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetWorldExperienceLocalizationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**WorldExperienceLocalizationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetWorldExperienceLocalizationExport
+
+> string GetWorldExperienceLocalizationExport(ctx, experienceId).Locales(locales).Execute()
+
+The game's translations as one CSV sheet (key, en, then each language; ?locales=es,fr picks the columns).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    experienceId := "experienceId_example" // string | 
+    locales := "locales_example" // string |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.WorldsApi.GetWorldExperienceLocalizationExport(context.Background(), experienceId).Locales(locales).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.GetWorldExperienceLocalizationExport``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetWorldExperienceLocalizationExport`: string
+    fmt.Fprintf(os.Stdout, "Response from `WorldsApi.GetWorldExperienceLocalizationExport`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**experienceId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetWorldExperienceLocalizationExportRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **locales** | **string** |  | 
+
+### Return type
+
+**string**
 
 ### Authorization
 
@@ -5202,7 +5560,7 @@ Other parameters are passed through a pointer to a apiGetWorldMePrefRequest stru
 
 ## GetWorldParentalChildren
 
-> WorldParentalResponse GetWorldParentalChildren(ctx, childId).Execute()
+> WorldParentalResponse GetWorldParentalChildren(ctx, childId).Days(days).Execute()
 
 One linked account with ?days= (1-90) of playtime per experience.
 
@@ -5220,10 +5578,11 @@ import (
 
 func main() {
     childId := "childId_example" // string | 
+    days := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.GetWorldParentalChildren(context.Background(), childId).Execute()
+    resp, r, err := apiClient.WorldsApi.GetWorldParentalChildren(context.Background(), childId).Days(days).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.GetWorldParentalChildren``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5249,6 +5608,7 @@ Other parameters are passed through a pointer to a apiGetWorldParentalChildrenRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **days** | **float32** |  | 
 
 ### Return type
 
@@ -5501,7 +5861,7 @@ Other parameters are passed through a pointer to a apiGetWorldRatingQuestionnair
 
 ## GetWorldSearch
 
-> GetWorldSearchResponse GetWorldSearch(ctx).Execute()
+> GetWorldSearchResponse GetWorldSearch(ctx).Q(q).Genre(genre).Rating(rating).Device(device).Players(players).MinThumbs(minThumbs).Live(live).Friends(friends).Limit(limit).Execute()
 
 Search experiences by title, creator, tags and genre (typo-tolerant, synonyms such as obby / obstacle). Filters: genre, rating (everyone keeps to Everyone), device, players (one server holds at least N), minThumbs (percent), live, friends. No results suggests a chart.
 
@@ -5518,10 +5878,19 @@ import (
 )
 
 func main() {
+    q := "q_example" // string |  (optional)
+    genre := "genre_example" // string |  (optional)
+    rating := "rating_example" // string |  (optional)
+    device := "device_example" // string |  (optional)
+    players := float32(8.14) // float32 |  (optional)
+    minThumbs := float32(8.14) // float32 |  (optional)
+    live := "live_example" // string |  (optional)
+    friends := "friends_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.GetWorldSearch(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsApi.GetWorldSearch(context.Background()).Q(q).Genre(genre).Rating(rating).Device(device).Players(players).MinThumbs(minThumbs).Live(live).Friends(friends).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.GetWorldSearch``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5533,12 +5902,24 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetWorldSearchRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string** |  | 
+ **genre** | **string** |  | 
+ **rating** | **string** |  | 
+ **device** | **string** |  | 
+ **players** | **float32** |  | 
+ **minThumbs** | **float32** |  | 
+ **live** | **string** |  | 
+ **friends** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -5751,7 +6132,7 @@ Other parameters are passed through a pointer to a apiListWorldAppealsRequest st
 
 ## ListWorldExperienceAlerts
 
-> ListWorldExperienceAlertsResponse ListWorldExperienceAlerts(ctx, experienceId).Execute()
+> ListWorldExperienceAlertsResponse ListWorldExperienceAlerts(ctx, experienceId).Limit(limit).Cursor(cursor).Execute()
 
 Alerts that fired, newest first.
 
@@ -5769,10 +6150,12 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    limit := float32(8.14) // float32 |  (optional)
+    cursor := "cursor_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.ListWorldExperienceAlerts(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.ListWorldExperienceAlerts(context.Background(), experienceId).Limit(limit).Cursor(cursor).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.ListWorldExperienceAlerts``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5798,6 +6181,8 @@ Other parameters are passed through a pointer to a apiListWorldExperienceAlertsR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **limit** | **float32** |  | 
+ **cursor** | **string** |  | 
 
 ### Return type
 
@@ -5818,7 +6203,7 @@ Name | Type | Description  | Notes
 
 ## ListWorldExperienceAudit
 
-> ListWorldExperienceAuditResponse ListWorldExperienceAudit(ctx, experienceId).Execute()
+> ListWorldExperienceAuditResponse ListWorldExperienceAudit(ctx, experienceId).Limit(limit).Cursor(cursor).Execute()
 
 The live-ops audit log: every config, experiment, event and alert change, who made it, when.
 
@@ -5836,10 +6221,12 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    limit := float32(8.14) // float32 |  (optional)
+    cursor := "cursor_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.ListWorldExperienceAudit(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.ListWorldExperienceAudit(context.Background(), experienceId).Limit(limit).Cursor(cursor).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.ListWorldExperienceAudit``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5865,6 +6252,8 @@ Other parameters are passed through a pointer to a apiListWorldExperienceAuditRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **limit** | **float32** |  | 
+ **cursor** | **string** |  | 
 
 ### Return type
 
@@ -5885,7 +6274,7 @@ Name | Type | Description  | Notes
 
 ## ListWorldExperienceBans
 
-> ListWorldExperienceBansResponse ListWorldExperienceBans(ctx, experienceId).Execute()
+> ListWorldExperienceBansResponse ListWorldExperienceBans(ctx, experienceId).Cursor(cursor).Limit(limit).Execute()
 
 Players banned from your experience (by pairwise sub), oldest first (cursor).
 
@@ -5903,10 +6292,12 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    cursor := "cursor_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.ListWorldExperienceBans(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.ListWorldExperienceBans(context.Background(), experienceId).Cursor(cursor).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.ListWorldExperienceBans``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5932,6 +6323,8 @@ Other parameters are passed through a pointer to a apiListWorldExperienceBansReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **cursor** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -5952,7 +6345,7 @@ Name | Type | Description  | Notes
 
 ## ListWorldExperienceConfigVersions
 
-> ListWorldExperienceConfigVersionsResponse ListWorldExperienceConfigVersions(ctx, experienceId).Execute()
+> ListWorldExperienceConfigVersionsResponse ListWorldExperienceConfigVersions(ctx, experienceId).Limit(limit).Cursor(cursor).Execute()
 
 Config history, newest first: who changed which keys, when.
 
@@ -5970,10 +6363,12 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    limit := float32(8.14) // float32 |  (optional)
+    cursor := "cursor_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.ListWorldExperienceConfigVersions(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.ListWorldExperienceConfigVersions(context.Background(), experienceId).Limit(limit).Cursor(cursor).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.ListWorldExperienceConfigVersions``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5999,6 +6394,8 @@ Other parameters are passed through a pointer to a apiListWorldExperienceConfigV
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **limit** | **float32** |  | 
+ **cursor** | **string** |  | 
 
 ### Return type
 
@@ -6019,7 +6416,7 @@ Name | Type | Description  | Notes
 
 ## ListWorldExperienceEvents
 
-> ListWorldExperienceEventsResponse ListWorldExperienceEvents(ctx, experienceId).Execute()
+> ListWorldExperienceEventsResponse ListWorldExperienceEvents(ctx, experienceId).IncludeEnded(includeEnded).Execute()
 
 Scheduled and live events (?includeEnded=true for history).
 
@@ -6037,10 +6434,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    includeEnded := "includeEnded_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.ListWorldExperienceEvents(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.ListWorldExperienceEvents(context.Background(), experienceId).IncludeEnded(includeEnded).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.ListWorldExperienceEvents``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6066,6 +6464,7 @@ Other parameters are passed through a pointer to a apiListWorldExperienceEventsR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **includeEnded** | **string** |  | 
 
 ### Return type
 
@@ -6153,7 +6552,7 @@ Name | Type | Description  | Notes
 
 ## ListWorldExperienceModerationReports
 
-> ListWorldExperienceModerationReportsResponse ListWorldExperienceModerationReports(ctx, experienceId).Execute()
+> ListWorldExperienceModerationReportsResponse ListWorldExperienceModerationReports(ctx, experienceId).Cursor(cursor).Limit(limit).Execute()
 
 Reports about your experience, newest first (cursor). Reporter identity, account ids and other players' words are removed.
 
@@ -6171,10 +6570,12 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    cursor := "cursor_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.ListWorldExperienceModerationReports(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.ListWorldExperienceModerationReports(context.Background(), experienceId).Cursor(cursor).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.ListWorldExperienceModerationReports``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6200,6 +6601,8 @@ Other parameters are passed through a pointer to a apiListWorldExperienceModerat
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **cursor** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -6561,7 +6964,7 @@ Name | Type | Description  | Notes
 
 ## ListWorldExperiences
 
-> ListWorldExperiencesResponse ListWorldExperiences(ctx).Execute()
+> ListWorldExperiencesResponse ListWorldExperiences(ctx).Cursor(cursor).Limit(limit).Execute()
 
 Your experiences, newest first; cursor-paged (?cursor=&limit=).
 
@@ -6578,10 +6981,12 @@ import (
 )
 
 func main() {
+    cursor := "cursor_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.ListWorldExperiences(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsApi.ListWorldExperiences(context.Background()).Cursor(cursor).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.ListWorldExperiences``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6593,12 +6998,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWorldExperiencesRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -6677,7 +7087,7 @@ Other parameters are passed through a pointer to a apiListWorldFavoritesRequest 
 
 ## ListWorldGameMine
 
-> ListWorldGameMineResponse ListWorldGameMine(ctx).Execute()
+> ListWorldGameMineResponse ListWorldGameMine(ctx).Q(q).Status(status).Engine(engine).Genre(genre).Template(template).Owner(owner).Flag(flag).Sort(sort).Execute()
 
 Every game you own or collaborate on, 3D worlds and Classic, filtered (?q&status&engine&genre&template&owner&flag&sort; sort=revenue = highest earning first). Each row carries revenueCents: your creator-ledger earnings from it in USD cents (null for Classic).
 
@@ -6694,10 +7104,18 @@ import (
 )
 
 func main() {
+    q := "q_example" // string |  (optional)
+    status := "status_example" // string |  (optional)
+    engine := "engine_example" // string |  (optional)
+    genre := "genre_example" // string |  (optional)
+    template := "template_example" // string |  (optional)
+    owner := "owner_example" // string |  (optional)
+    flag := "flag_example" // string |  (optional)
+    sort := "sort_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.ListWorldGameMine(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsApi.ListWorldGameMine(context.Background()).Q(q).Status(status).Engine(engine).Genre(genre).Template(template).Owner(owner).Flag(flag).Sort(sort).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.ListWorldGameMine``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6709,12 +7127,23 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWorldGameMineRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string** |  | 
+ **status** | **string** |  | 
+ **engine** | **string** |  | 
+ **genre** | **string** |  | 
+ **template** | **string** |  | 
+ **owner** | **string** |  | 
+ **flag** | **string** |  | 
+ **sort** | **string** |  | 
 
 ### Return type
 
@@ -6909,7 +7338,7 @@ Other parameters are passed through a pointer to a apiListWorldRegionsRequest st
 
 ## ListWorldShopListings
 
-> ListWorldShopListingsResponse ListWorldShopListings(ctx).Execute()
+> ListWorldShopListingsResponse ListWorldShopListings(ctx).Q(q).Limit(limit).ExperienceId(experienceId).Execute()
 
 Your live Crossly listings a game can show and sell (shop objects bind to their id).
 
@@ -6926,10 +7355,13 @@ import (
 )
 
 func main() {
+    q := "q_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
+    experienceId := "experienceId_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.ListWorldShopListings(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsApi.ListWorldShopListings(context.Background()).Q(q).Limit(limit).ExperienceId(experienceId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.ListWorldShopListings``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6941,12 +7373,18 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWorldShopListingsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string** |  | 
+ **limit** | **float32** |  | 
+ **experienceId** | **string** |  | 
 
 ### Return type
 
@@ -6967,7 +7405,7 @@ Other parameters are passed through a pointer to a apiListWorldShopListingsReque
 
 ## ListWorldTransferRequests
 
-> ListWorldTransferRequestsResponse ListWorldTransferRequests(ctx).Execute()
+> ListWorldTransferRequestsResponse ListWorldTransferRequests(ctx).Direction(direction).Status(status).ExperienceId(experienceId).Execute()
 
 Ownership transfer requests you were asked (incoming) or sent (outgoing), newest first (?direction&status&experienceId).
 
@@ -6984,10 +7422,13 @@ import (
 )
 
 func main() {
+    direction := "direction_example" // string |  (optional)
+    status := "status_example" // string |  (optional)
+    experienceId := "experienceId_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.ListWorldTransferRequests(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsApi.ListWorldTransferRequests(context.Background()).Direction(direction).Status(status).ExperienceId(experienceId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.ListWorldTransferRequests``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6999,12 +7440,18 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWorldTransferRequestsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **direction** | **string** |  | 
+ **status** | **string** |  | 
+ **experienceId** | **string** |  | 
 
 ### Return type
 
@@ -7083,7 +7530,7 @@ Other parameters are passed through a pointer to a apiListWorldTransparencyReque
 
 ## UpdateWorldExperience
 
-> WorldExperienceResponse UpdateWorldExperience(ctx, experienceId).Execute()
+> WorldExperienceResponse UpdateWorldExperience(ctx, experienceId).UpdateWorldExperienceRequest(updateWorldExperienceRequest).Execute()
 
 Edit name, description, genre, rating or icon.
 
@@ -7101,10 +7548,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    updateWorldExperienceRequest := *openapiclient.NewUpdateWorldExperienceRequest() // UpdateWorldExperienceRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldExperience(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldExperience(context.Background(), experienceId).UpdateWorldExperienceRequest(updateWorldExperienceRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldExperience``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7130,6 +7578,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldExperienceReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldExperienceRequest** | **UpdateWorldExperienceRequest** |  | 
 
 ### Return type
 
@@ -7141,7 +7590,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7150,7 +7599,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceAccessLimit
 
-> GetWorldExperienceAccessLimitResponse UpdateWorldExperienceAccessLimit(ctx, experienceId).Execute()
+> GetWorldExperienceAccessLimitResponse UpdateWorldExperienceAccessLimit(ctx, experienceId).UpdateWorldExperienceAccessLimitRequest(updateWorldExperienceAccessLimitRequest).Execute()
 
 Limit who can play: { crewOnly } (only members of the owner's crew), { countryMode: all|allow|block, countries: ['US', ...] }. The owner and team are never limited.
 
@@ -7168,10 +7617,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    updateWorldExperienceAccessLimitRequest := *openapiclient.NewUpdateWorldExperienceAccessLimitRequest() // UpdateWorldExperienceAccessLimitRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceAccessLimit(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceAccessLimit(context.Background(), experienceId).UpdateWorldExperienceAccessLimitRequest(updateWorldExperienceAccessLimitRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldExperienceAccessLimit``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7197,6 +7647,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldExperienceAcces
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldExperienceAccessLimitRequest** | **UpdateWorldExperienceAccessLimitRequest** |  | 
 
 ### Return type
 
@@ -7208,7 +7659,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7217,7 +7668,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceAlertSetting
 
-> GetWorldExperienceAlertSettingResponse UpdateWorldExperienceAlertSetting(ctx, experienceId).Execute()
+> GetWorldExperienceAlertSettingResponse UpdateWorldExperienceAlertSetting(ctx, experienceId).UpdateWorldExperienceAlertSettingRequest(updateWorldExperienceAlertSettingRequest).Execute()
 
 Change alert rules and quiet hours.
 
@@ -7235,10 +7686,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    updateWorldExperienceAlertSettingRequest := *openapiclient.NewUpdateWorldExperienceAlertSettingRequest() // UpdateWorldExperienceAlertSettingRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceAlertSetting(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceAlertSetting(context.Background(), experienceId).UpdateWorldExperienceAlertSettingRequest(updateWorldExperienceAlertSettingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldExperienceAlertSetting``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7264,6 +7716,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldExperienceAlert
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldExperienceAlertSettingRequest** | **UpdateWorldExperienceAlertSettingRequest** |  | 
 
 ### Return type
 
@@ -7275,7 +7728,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7284,7 +7737,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceChatSetting
 
-> GetWorldExperienceChatSettingResponse UpdateWorldExperienceChatSetting(ctx, experienceId).Execute()
+> GetWorldExperienceChatSettingResponse UpdateWorldExperienceChatSetting(ctx, experienceId).UpdateWorldExperienceChatSettingRequest(updateWorldExperienceChatSettingRequest).Execute()
 
 Turn text chat off or use the strict filter for everyone (never looser than the platform).
 
@@ -7302,10 +7755,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    updateWorldExperienceChatSettingRequest := *openapiclient.NewUpdateWorldExperienceChatSettingRequest() // UpdateWorldExperienceChatSettingRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceChatSetting(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceChatSetting(context.Background(), experienceId).UpdateWorldExperienceChatSettingRequest(updateWorldExperienceChatSettingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldExperienceChatSetting``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7331,6 +7785,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldExperienceChatS
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldExperienceChatSettingRequest** | **UpdateWorldExperienceChatSettingRequest** |  | 
 
 ### Return type
 
@@ -7342,7 +7797,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7351,7 +7806,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceConfig
 
-> WorldExperienceConfigResponse UpdateWorldExperienceConfig(ctx, experienceId).Execute()
+> WorldExperienceConfigResponse UpdateWorldExperienceConfig(ctx, experienceId).UpdateWorldExperienceConfigRequest(updateWorldExperienceConfigRequest).Execute()
 
 Save the whole config document. Running servers get it within seconds (ConfigService.Changed). baseVersion guards against overwriting a newer save (409).
 
@@ -7369,10 +7824,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    updateWorldExperienceConfigRequest := *openapiclient.NewUpdateWorldExperienceConfigRequest() // UpdateWorldExperienceConfigRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceConfig(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceConfig(context.Background(), experienceId).UpdateWorldExperienceConfigRequest(updateWorldExperienceConfigRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldExperienceConfig``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7398,6 +7854,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldExperienceConfi
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldExperienceConfigRequest** | **UpdateWorldExperienceConfigRequest** |  | 
 
 ### Return type
 
@@ -7409,7 +7866,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7418,7 +7875,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceConfigValue
 
-> WorldExperienceConfigResponse UpdateWorldExperienceConfigValue(ctx, experienceId).Execute()
+> WorldExperienceConfigResponse UpdateWorldExperienceConfigValue(ctx, experienceId).UpdateWorldExperienceConfigValueRequest(updateWorldExperienceConfigValueRequest).Execute()
 
 Set and/or remove individual config keys.
 
@@ -7436,10 +7893,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    updateWorldExperienceConfigValueRequest := *openapiclient.NewUpdateWorldExperienceConfigValueRequest() // UpdateWorldExperienceConfigValueRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceConfigValue(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceConfigValue(context.Background(), experienceId).UpdateWorldExperienceConfigValueRequest(updateWorldExperienceConfigValueRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldExperienceConfigValue``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7465,6 +7923,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldExperienceConfi
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldExperienceConfigValueRequest** | **UpdateWorldExperienceConfigValueRequest** |  | 
 
 ### Return type
 
@@ -7476,7 +7935,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7485,7 +7944,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceEvent
 
-> WorldExperienceEventResponse UpdateWorldExperienceEvent(ctx, experienceId, eventId).Execute()
+> WorldExperienceEventResponse UpdateWorldExperienceEvent(ctx, experienceId, eventId).UpdateWorldExperienceEventRequest(updateWorldExperienceEventRequest).Execute()
 
 Reschedule or change a scheduled event; a live event may only move its end.
 
@@ -7504,10 +7963,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     eventId := "eventId_example" // string | 
+    updateWorldExperienceEventRequest := *openapiclient.NewUpdateWorldExperienceEventRequest() // UpdateWorldExperienceEventRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceEvent(context.Background(), experienceId, eventId).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceEvent(context.Background(), experienceId, eventId).UpdateWorldExperienceEventRequest(updateWorldExperienceEventRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldExperienceEvent``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7535,6 +7995,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateWorldExperienceEventRequest** | **UpdateWorldExperienceEventRequest** |  | 
 
 ### Return type
 
@@ -7546,7 +8007,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7555,7 +8016,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceExperiment
 
-> WorldExperienceExperimentResponse UpdateWorldExperienceExperiment(ctx, experienceId, experimentId).Execute()
+> WorldExperienceExperimentResponse UpdateWorldExperienceExperiment(ctx, experienceId, experimentId).UpdateWorldExperienceExperimentRequest(updateWorldExperienceExperimentRequest).Execute()
 
 Edit a draft (a running experiment may only rename or reword).
 
@@ -7574,10 +8035,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     experimentId := "experimentId_example" // string | 
+    updateWorldExperienceExperimentRequest := *openapiclient.NewUpdateWorldExperienceExperimentRequest() // UpdateWorldExperienceExperimentRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceExperiment(context.Background(), experienceId, experimentId).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceExperiment(context.Background(), experienceId, experimentId).UpdateWorldExperienceExperimentRequest(updateWorldExperienceExperimentRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldExperienceExperiment``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7605,6 +8067,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateWorldExperienceExperimentRequest** | **UpdateWorldExperienceExperimentRequest** |  | 
 
 ### Return type
 
@@ -7616,7 +8079,76 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateWorldExperienceLocalization
+
+> WorldExperienceLocalizationResponse UpdateWorldExperienceLocalization(ctx, experienceId).UpdateWorldExperienceLocalizationRequest(updateWorldExperienceLocalizationRequest).Execute()
+
+Save languages: { locales: { es: { name, description, strings: { \"shop.title\": \"Tienda\" } } } }. Each language sent replaces that language; the rest stay. English holds the source string table (its name and description are the Details).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    experienceId := "experienceId_example" // string | 
+    updateWorldExperienceLocalizationRequest := *openapiclient.NewUpdateWorldExperienceLocalizationRequest(map[string]interface{}{"key": interface{}(123)}) // UpdateWorldExperienceLocalizationRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceLocalization(context.Background(), experienceId).UpdateWorldExperienceLocalizationRequest(updateWorldExperienceLocalizationRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldExperienceLocalization``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateWorldExperienceLocalization`: WorldExperienceLocalizationResponse
+    fmt.Fprintf(os.Stdout, "Response from `WorldsApi.UpdateWorldExperienceLocalization`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**experienceId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateWorldExperienceLocalizationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **updateWorldExperienceLocalizationRequest** | **UpdateWorldExperienceLocalizationRequest** |  | 
+
+### Return type
+
+**WorldExperienceLocalizationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7625,7 +8157,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceMaturity
 
-> UpdateWorldExperienceMaturityResponse UpdateWorldExperienceMaturity(ctx, experienceId).Execute()
+> UpdateWorldExperienceMaturityResponse UpdateWorldExperienceMaturity(ctx, experienceId).CreateWorldRatingComputeRequest(createWorldRatingComputeRequest).Execute()
 
 Answer the questionnaire: { answers }. A stricter rating applies now; a looser or first Mature rating waits for the next reviewed publish (takesEffect).
 
@@ -7643,10 +8175,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldRatingComputeRequest := *openapiclient.NewCreateWorldRatingComputeRequest(map[string]interface{}{"key": interface{}(123)}) // CreateWorldRatingComputeRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceMaturity(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceMaturity(context.Background(), experienceId).CreateWorldRatingComputeRequest(createWorldRatingComputeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldExperienceMaturity``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7672,6 +8205,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldExperienceMatur
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldRatingComputeRequest** | **CreateWorldRatingComputeRequest** |  | 
 
 ### Return type
 
@@ -7683,7 +8217,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7692,7 +8226,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperiencePlace
 
-> WorldExperiencePlaceResponse UpdateWorldExperiencePlace(ctx, experienceId, placeId).Execute()
+> WorldExperiencePlaceResponse UpdateWorldExperiencePlace(ctx, experienceId, placeId).CreateWorldExperiencePlaceRequest(createWorldExperiencePlaceRequest).Execute()
 
 Place settings: name, max players (1-50), fill target, social slots, empty shutdown.
 
@@ -7711,10 +8245,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    createWorldExperiencePlaceRequest := *openapiclient.NewCreateWorldExperiencePlaceRequest() // CreateWorldExperiencePlaceRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldExperiencePlace(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldExperiencePlace(context.Background(), experienceId, placeId).CreateWorldExperiencePlaceRequest(createWorldExperiencePlaceRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldExperiencePlace``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7742,6 +8277,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldExperiencePlaceRequest** | **CreateWorldExperiencePlaceRequest** |  | 
 
 ### Return type
 
@@ -7753,7 +8289,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7762,7 +8298,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperiencePlaceDraft
 
-> GetWorldExperiencePlaceDraftResponse UpdateWorldExperiencePlaceDraft(ctx, experienceId, placeId).Execute()
+> GetWorldExperiencePlaceDraftResponse UpdateWorldExperiencePlaceDraft(ctx, experienceId, placeId).UpdateWorldExperiencePlaceDraftRequest(updateWorldExperiencePlaceDraftRequest).Execute()
 
 Save the draft. baseRevision is the revision you loaded (0 for none); a newer save elsewhere answers 409 draft_conflict.
 
@@ -7781,10 +8317,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    updateWorldExperiencePlaceDraftRequest := *openapiclient.NewUpdateWorldExperiencePlaceDraftRequest(interface{}(123), float32(123)) // UpdateWorldExperiencePlaceDraftRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldExperiencePlaceDraft(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldExperiencePlaceDraft(context.Background(), experienceId, placeId).UpdateWorldExperiencePlaceDraftRequest(updateWorldExperiencePlaceDraftRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldExperiencePlaceDraft``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7812,6 +8349,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateWorldExperiencePlaceDraftRequest** | **UpdateWorldExperiencePlaceDraftRequest** |  | 
 
 ### Return type
 
@@ -7823,7 +8361,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7832,7 +8370,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperiencePlaceVersionNote
 
-> UpdateWorldExperiencePlaceVersionNoteResponse UpdateWorldExperiencePlaceVersionNote(ctx, experienceId, placeId, versionId).Execute()
+> UpdateWorldExperiencePlaceVersionNoteResponse UpdateWorldExperiencePlaceVersionNote(ctx, experienceId, placeId, versionId).UpdateWorldExperiencePlaceVersionNoteRequest(updateWorldExperiencePlaceVersionNoteRequest).Execute()
 
 Edit a release version's changelog (the game page's What's new): { notes } up to 2000 characters.
 
@@ -7852,10 +8390,11 @@ func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
     versionId := "versionId_example" // string | 
+    updateWorldExperiencePlaceVersionNoteRequest := *openapiclient.NewUpdateWorldExperiencePlaceVersionNoteRequest("Notes_example") // UpdateWorldExperiencePlaceVersionNoteRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldExperiencePlaceVersionNote(context.Background(), experienceId, placeId, versionId).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldExperiencePlaceVersionNote(context.Background(), experienceId, placeId, versionId).UpdateWorldExperiencePlaceVersionNoteRequest(updateWorldExperiencePlaceVersionNoteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldExperiencePlaceVersionNote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7885,6 +8424,7 @@ Name | Type | Description  | Notes
 
 
 
+ **updateWorldExperiencePlaceVersionNoteRequest** | **UpdateWorldExperiencePlaceVersionNoteRequest** |  | 
 
 ### Return type
 
@@ -7896,7 +8436,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7905,7 +8445,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperiencePublish
 
-> WorldExperienceResponse2 UpdateWorldExperiencePublish(ctx, experienceId, requestId).Execute()
+> WorldExperienceResponse2 UpdateWorldExperiencePublish(ctx, experienceId, requestId).UpdateWorldExperiencePublishRequest(updateWorldExperiencePublishRequest).Execute()
 
 Steps 2–5: details, rating questionnaire answers, access (private | friends | unlisted | public), money review acknowledgement.
 
@@ -7924,10 +8464,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     requestId := "requestId_example" // string | 
+    updateWorldExperiencePublishRequest := *openapiclient.NewUpdateWorldExperiencePublishRequest() // UpdateWorldExperiencePublishRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldExperiencePublish(context.Background(), experienceId, requestId).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldExperiencePublish(context.Background(), experienceId, requestId).UpdateWorldExperiencePublishRequest(updateWorldExperiencePublishRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldExperiencePublish``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7955,6 +8496,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateWorldExperiencePublishRequest** | **UpdateWorldExperiencePublishRequest** |  | 
 
 ### Return type
 
@@ -7966,7 +8508,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7975,7 +8517,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceShowcase
 
-> UpdateWorldExperienceShowcaseResponse UpdateWorldExperienceShowcase(ctx, experienceId).Execute()
+> UpdateWorldExperienceShowcaseResponse UpdateWorldExperienceShowcase(ctx, experienceId).UpdateBrandDropListingRequest(updateBrandDropListingRequest).Execute()
 
 Set the showcased listings: { listingIds } (Crossly shop slugs of the owner's live listings, max 12, in order).
 
@@ -7993,10 +8535,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    updateBrandDropListingRequest := *openapiclient.NewUpdateBrandDropListingRequest([]string{"ListingIds_example"}) // UpdateBrandDropListingRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceShowcase(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldExperienceShowcase(context.Background(), experienceId).UpdateBrandDropListingRequest(updateBrandDropListingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldExperienceShowcase``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -8022,6 +8565,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldExperienceShowc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateBrandDropListingRequest** | **UpdateBrandDropListingRequest** |  | 
 
 ### Return type
 
@@ -8033,7 +8577,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -8042,7 +8586,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldFavorite
 
-> WorldResponse3 UpdateWorldFavorite(ctx).Execute()
+> WorldResponse3 UpdateWorldFavorite(ctx).UpdateWorldFavoriteRequest(updateWorldFavoriteRequest).Execute()
 
 Favourite or un-favourite an experience (idempotent).
 
@@ -8059,10 +8603,11 @@ import (
 )
 
 func main() {
+    updateWorldFavoriteRequest := *openapiclient.NewUpdateWorldFavoriteRequest("Key_example", false) // UpdateWorldFavoriteRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldFavorite(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldFavorite(context.Background()).UpdateWorldFavoriteRequest(updateWorldFavoriteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldFavorite``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -8074,12 +8619,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateWorldFavoriteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldFavoriteRequest** | **UpdateWorldFavoriteRequest** |  | 
 
 ### Return type
 
@@ -8091,7 +8640,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldFavoriteRequest
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -8100,7 +8649,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldFavoriteRequest
 
 ## UpdateWorldMature
 
-> GetWorldMatureResponse UpdateWorldMature(ctx).Execute()
+> GetWorldMatureResponse UpdateWorldMature(ctx).UpdateWorldMatureRequest(updateWorldMatureRequest).Execute()
 
 Switch \"Show Mature experiences\" on or off: { showMature }. On is refused while a final step blocks (too young, region, parental controls, safety hold); it never skips the ID check.
 
@@ -8117,10 +8666,11 @@ import (
 )
 
 func main() {
+    updateWorldMatureRequest := *openapiclient.NewUpdateWorldMatureRequest(false) // UpdateWorldMatureRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldMature(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldMature(context.Background()).UpdateWorldMatureRequest(updateWorldMatureRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldMature``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -8132,12 +8682,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateWorldMatureRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldMatureRequest** | **UpdateWorldMatureRequest** |  | 
 
 ### Return type
 
@@ -8149,7 +8703,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldMatureRequest s
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -8158,7 +8712,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldMatureRequest s
 
 ## UpdateWorldMePref
 
-> GetWorldMePrefResponse UpdateWorldMePref(ctx).Execute()
+> GetWorldMePrefResponse UpdateWorldMePref(ctx).UpdateWorldMePrefRequest(updateWorldMePrefRequest).Execute()
 
 Set your Crossly Carnival choices.
 
@@ -8175,10 +8729,11 @@ import (
 )
 
 func main() {
+    updateWorldMePrefRequest := *openapiclient.NewUpdateWorldMePrefRequest(false) // UpdateWorldMePrefRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldMePref(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldMePref(context.Background()).UpdateWorldMePrefRequest(updateWorldMePrefRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldMePref``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -8190,12 +8745,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateWorldMePrefRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldMePrefRequest** | **UpdateWorldMePrefRequest** |  | 
 
 ### Return type
 
@@ -8207,7 +8766,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldMePrefRequest s
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -8216,7 +8775,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldMePrefRequest s
 
 ## UpdateWorldParentalChildren
 
-> WorldParentalResponse UpdateWorldParentalChildren(ctx, childId).Execute()
+> WorldParentalResponse UpdateWorldParentalChildren(ctx, childId).UpdateWorldParentalChildrenRequest(updateWorldParentalChildrenRequest).Execute()
 
 Change a linked account's limits with your PIN: { pin, settings: { maxRating: everyone|teen, chat: on|friends|off, monthlySpendLimitCents (0 = no purchases, null = no limit) } }. Enforced server-side at join, chat, the purchase prompt and checkout.
 
@@ -8234,10 +8793,11 @@ import (
 
 func main() {
     childId := "childId_example" // string | 
+    updateWorldParentalChildrenRequest := *openapiclient.NewUpdateWorldParentalChildrenRequest("Pin_example", *openapiclient.NewUpdateWorldParentalChildrenRequestSettings()) // UpdateWorldParentalChildrenRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldParentalChildren(context.Background(), childId).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldParentalChildren(context.Background(), childId).UpdateWorldParentalChildrenRequest(updateWorldParentalChildrenRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldParentalChildren``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -8263,6 +8823,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldParentalChildre
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldParentalChildrenRequest** | **UpdateWorldParentalChildrenRequest** |  | 
 
 ### Return type
 
@@ -8274,7 +8835,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -8283,7 +8844,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldVote
 
-> WorldResponse3 UpdateWorldVote(ctx).Execute()
+> WorldResponse3 UpdateWorldVote(ctx).UpdateWorldVoteRequest(updateWorldVoteRequest).Execute()
 
 Thumbs up, down, or null to withdraw: one vote per player per experience, counted only after 10 minutes of play (403 vote_needs_playtime before). A light ranking signal.
 
@@ -8300,10 +8861,11 @@ import (
 )
 
 func main() {
+    updateWorldVoteRequest := *openapiclient.NewUpdateWorldVoteRequest("Key_example", "Vote_example") // UpdateWorldVoteRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsApi.UpdateWorldVote(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsApi.UpdateWorldVote(context.Background()).UpdateWorldVoteRequest(updateWorldVoteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsApi.UpdateWorldVote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -8315,12 +8877,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateWorldVoteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldVoteRequest** | **UpdateWorldVoteRequest** |  | 
 
 ### Return type
 
@@ -8332,7 +8898,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldVoteRequest str
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

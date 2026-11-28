@@ -15,6 +15,178 @@ import (
 	"time"
 )
 
+// CreateBulkBatchIdentifyRequest struct for CreateBulkBatchIdentifyRequest
+type CreateBulkBatchIdentifyRequest struct {
+	// Omit = the batch's route. Given = also stored as the batch's route when itemIds is omitted.
+	Route *string `json:"route,omitempty"`
+	// Omit = every item not yet identified.
+	ItemIds []string `json:"itemIds,omitempty"`
+	MagicMode *string `json:"magicMode,omitempty"`
+}
+
+// NewCreateBulkBatchIdentifyRequest instantiates a new CreateBulkBatchIdentifyRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBulkBatchIdentifyRequest() *CreateBulkBatchIdentifyRequest {
+	this := CreateBulkBatchIdentifyRequest{}
+	return &this
+}
+
+// NewCreateBulkBatchIdentifyRequestWithDefaults instantiates a new CreateBulkBatchIdentifyRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBulkBatchIdentifyRequestWithDefaults() *CreateBulkBatchIdentifyRequest {
+	this := CreateBulkBatchIdentifyRequest{}
+	return &this
+}
+
+// GetRoute returns the Route field value if set, zero value otherwise.
+func (o *CreateBulkBatchIdentifyRequest) GetRoute() string {
+	if o == nil || o.Route == nil {
+		var ret string
+		return ret
+	}
+	return *o.Route
+}
+
+// GetRouteOk returns a tuple with the Route field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBulkBatchIdentifyRequest) GetRouteOk() (*string, bool) {
+	if o == nil || o.Route == nil {
+		return nil, false
+	}
+	return o.Route, true
+}
+
+// HasRoute returns a boolean if a field has been set.
+func (o *CreateBulkBatchIdentifyRequest) HasRoute() bool {
+	if o != nil && o.Route != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRoute gets a reference to the given string and assigns it to the Route field.
+func (o *CreateBulkBatchIdentifyRequest) SetRoute(v string) {
+	o.Route = &v
+}
+
+// GetItemIds returns the ItemIds field value if set, zero value otherwise.
+func (o *CreateBulkBatchIdentifyRequest) GetItemIds() []string {
+	if o == nil || o.ItemIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.ItemIds
+}
+
+// GetItemIdsOk returns a tuple with the ItemIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBulkBatchIdentifyRequest) GetItemIdsOk() ([]string, bool) {
+	if o == nil || o.ItemIds == nil {
+		return nil, false
+	}
+	return o.ItemIds, true
+}
+
+// HasItemIds returns a boolean if a field has been set.
+func (o *CreateBulkBatchIdentifyRequest) HasItemIds() bool {
+	if o != nil && o.ItemIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetItemIds gets a reference to the given []string and assigns it to the ItemIds field.
+func (o *CreateBulkBatchIdentifyRequest) SetItemIds(v []string) {
+	o.ItemIds = v
+}
+
+// GetMagicMode returns the MagicMode field value if set, zero value otherwise.
+func (o *CreateBulkBatchIdentifyRequest) GetMagicMode() string {
+	if o == nil || o.MagicMode == nil {
+		var ret string
+		return ret
+	}
+	return *o.MagicMode
+}
+
+// GetMagicModeOk returns a tuple with the MagicMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBulkBatchIdentifyRequest) GetMagicModeOk() (*string, bool) {
+	if o == nil || o.MagicMode == nil {
+		return nil, false
+	}
+	return o.MagicMode, true
+}
+
+// HasMagicMode returns a boolean if a field has been set.
+func (o *CreateBulkBatchIdentifyRequest) HasMagicMode() bool {
+	if o != nil && o.MagicMode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMagicMode gets a reference to the given string and assigns it to the MagicMode field.
+func (o *CreateBulkBatchIdentifyRequest) SetMagicMode(v string) {
+	o.MagicMode = &v
+}
+
+func (o CreateBulkBatchIdentifyRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Route != nil {
+		toSerialize["route"] = o.Route
+	}
+	if o.ItemIds != nil {
+		toSerialize["itemIds"] = o.ItemIds
+	}
+	if o.MagicMode != nil {
+		toSerialize["magicMode"] = o.MagicMode
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBulkBatchIdentifyRequest struct {
+	value *CreateBulkBatchIdentifyRequest
+	isSet bool
+}
+
+func (v NullableCreateBulkBatchIdentifyRequest) Get() *CreateBulkBatchIdentifyRequest {
+	return v.value
+}
+
+func (v *NullableCreateBulkBatchIdentifyRequest) Set(val *CreateBulkBatchIdentifyRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBulkBatchIdentifyRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBulkBatchIdentifyRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBulkBatchIdentifyRequest(val *CreateBulkBatchIdentifyRequest) *NullableCreateBulkBatchIdentifyRequest {
+	return &NullableCreateBulkBatchIdentifyRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBulkBatchIdentifyRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBulkBatchIdentifyRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateBulkBatchIdentifyResponse struct for CreateBulkBatchIdentifyResponse
 type CreateBulkBatchIdentifyResponse struct {
 	Queued float32 `json:"queued"`
@@ -152,18 +324,730 @@ func (v *NullableCreateBulkBatchIdentifyResponse) UnmarshalJSON(src []byte) erro
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateBulkBatchItemBulkRequest struct for CreateBulkBatchItemBulkRequest
+type CreateBulkBatchItemBulkRequest struct {
+	ItemIds []string `json:"itemIds"`
+	Patch CreateBulkBatchItemBulkRequestPatch `json:"patch"`
+}
+
+// NewCreateBulkBatchItemBulkRequest instantiates a new CreateBulkBatchItemBulkRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBulkBatchItemBulkRequest(itemIds []string, patch CreateBulkBatchItemBulkRequestPatch) *CreateBulkBatchItemBulkRequest {
+	this := CreateBulkBatchItemBulkRequest{}
+	this.ItemIds = itemIds
+	this.Patch = patch
+	return &this
+}
+
+// NewCreateBulkBatchItemBulkRequestWithDefaults instantiates a new CreateBulkBatchItemBulkRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBulkBatchItemBulkRequestWithDefaults() *CreateBulkBatchItemBulkRequest {
+	this := CreateBulkBatchItemBulkRequest{}
+	return &this
+}
+
+// GetItemIds returns the ItemIds field value
+func (o *CreateBulkBatchItemBulkRequest) GetItemIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.ItemIds
+}
+
+// GetItemIdsOk returns a tuple with the ItemIds field value
+// and a boolean to check if the value has been set.
+func (o *CreateBulkBatchItemBulkRequest) GetItemIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ItemIds, true
+}
+
+// SetItemIds sets field value
+func (o *CreateBulkBatchItemBulkRequest) SetItemIds(v []string) {
+	o.ItemIds = v
+}
+
+// GetPatch returns the Patch field value
+func (o *CreateBulkBatchItemBulkRequest) GetPatch() CreateBulkBatchItemBulkRequestPatch {
+	if o == nil {
+		var ret CreateBulkBatchItemBulkRequestPatch
+		return ret
+	}
+
+	return o.Patch
+}
+
+// GetPatchOk returns a tuple with the Patch field value
+// and a boolean to check if the value has been set.
+func (o *CreateBulkBatchItemBulkRequest) GetPatchOk() (*CreateBulkBatchItemBulkRequestPatch, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Patch, true
+}
+
+// SetPatch sets field value
+func (o *CreateBulkBatchItemBulkRequest) SetPatch(v CreateBulkBatchItemBulkRequestPatch) {
+	o.Patch = v
+}
+
+func (o CreateBulkBatchItemBulkRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["itemIds"] = o.ItemIds
+	}
+	if true {
+		toSerialize["patch"] = o.Patch
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBulkBatchItemBulkRequest struct {
+	value *CreateBulkBatchItemBulkRequest
+	isSet bool
+}
+
+func (v NullableCreateBulkBatchItemBulkRequest) Get() *CreateBulkBatchItemBulkRequest {
+	return v.value
+}
+
+func (v *NullableCreateBulkBatchItemBulkRequest) Set(val *CreateBulkBatchItemBulkRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBulkBatchItemBulkRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBulkBatchItemBulkRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBulkBatchItemBulkRequest(val *CreateBulkBatchItemBulkRequest) *NullableCreateBulkBatchItemBulkRequest {
+	return &NullableCreateBulkBatchItemBulkRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBulkBatchItemBulkRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBulkBatchItemBulkRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateBulkBatchItemBulkRequestPatch struct for CreateBulkBatchItemBulkRequestPatch
+type CreateBulkBatchItemBulkRequestPatch struct {
+	PriceCents NullableFloat32 `json:"priceCents,omitempty"`
+	Quantity *float32 `json:"quantity,omitempty"`
+	CostBasisCents NullableFloat32 `json:"costBasisCents,omitempty"`
+	Condition NullableString `json:"condition,omitempty"`
+	Status *string `json:"status,omitempty"`
+	IdentifyRoute NullableString `json:"identifyRoute,omitempty"`
+}
+
+// NewCreateBulkBatchItemBulkRequestPatch instantiates a new CreateBulkBatchItemBulkRequestPatch object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBulkBatchItemBulkRequestPatch() *CreateBulkBatchItemBulkRequestPatch {
+	this := CreateBulkBatchItemBulkRequestPatch{}
+	return &this
+}
+
+// NewCreateBulkBatchItemBulkRequestPatchWithDefaults instantiates a new CreateBulkBatchItemBulkRequestPatch object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBulkBatchItemBulkRequestPatchWithDefaults() *CreateBulkBatchItemBulkRequestPatch {
+	this := CreateBulkBatchItemBulkRequestPatch{}
+	return &this
+}
+
+// GetPriceCents returns the PriceCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBulkBatchItemBulkRequestPatch) GetPriceCents() float32 {
+	if o == nil || o.PriceCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PriceCents.Get()
+}
+
+// GetPriceCentsOk returns a tuple with the PriceCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBulkBatchItemBulkRequestPatch) GetPriceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PriceCents.Get(), o.PriceCents.IsSet()
+}
+
+// HasPriceCents returns a boolean if a field has been set.
+func (o *CreateBulkBatchItemBulkRequestPatch) HasPriceCents() bool {
+	if o != nil && o.PriceCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPriceCents gets a reference to the given NullableFloat32 and assigns it to the PriceCents field.
+func (o *CreateBulkBatchItemBulkRequestPatch) SetPriceCents(v float32) {
+	o.PriceCents.Set(&v)
+}
+// SetPriceCentsNil sets the value for PriceCents to be an explicit nil
+func (o *CreateBulkBatchItemBulkRequestPatch) SetPriceCentsNil() {
+	o.PriceCents.Set(nil)
+}
+
+// UnsetPriceCents ensures that no value is present for PriceCents, not even an explicit nil
+func (o *CreateBulkBatchItemBulkRequestPatch) UnsetPriceCents() {
+	o.PriceCents.Unset()
+}
+
+// GetQuantity returns the Quantity field value if set, zero value otherwise.
+func (o *CreateBulkBatchItemBulkRequestPatch) GetQuantity() float32 {
+	if o == nil || o.Quantity == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Quantity
+}
+
+// GetQuantityOk returns a tuple with the Quantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBulkBatchItemBulkRequestPatch) GetQuantityOk() (*float32, bool) {
+	if o == nil || o.Quantity == nil {
+		return nil, false
+	}
+	return o.Quantity, true
+}
+
+// HasQuantity returns a boolean if a field has been set.
+func (o *CreateBulkBatchItemBulkRequestPatch) HasQuantity() bool {
+	if o != nil && o.Quantity != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetQuantity gets a reference to the given float32 and assigns it to the Quantity field.
+func (o *CreateBulkBatchItemBulkRequestPatch) SetQuantity(v float32) {
+	o.Quantity = &v
+}
+
+// GetCostBasisCents returns the CostBasisCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBulkBatchItemBulkRequestPatch) GetCostBasisCents() float32 {
+	if o == nil || o.CostBasisCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.CostBasisCents.Get()
+}
+
+// GetCostBasisCentsOk returns a tuple with the CostBasisCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBulkBatchItemBulkRequestPatch) GetCostBasisCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CostBasisCents.Get(), o.CostBasisCents.IsSet()
+}
+
+// HasCostBasisCents returns a boolean if a field has been set.
+func (o *CreateBulkBatchItemBulkRequestPatch) HasCostBasisCents() bool {
+	if o != nil && o.CostBasisCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCostBasisCents gets a reference to the given NullableFloat32 and assigns it to the CostBasisCents field.
+func (o *CreateBulkBatchItemBulkRequestPatch) SetCostBasisCents(v float32) {
+	o.CostBasisCents.Set(&v)
+}
+// SetCostBasisCentsNil sets the value for CostBasisCents to be an explicit nil
+func (o *CreateBulkBatchItemBulkRequestPatch) SetCostBasisCentsNil() {
+	o.CostBasisCents.Set(nil)
+}
+
+// UnsetCostBasisCents ensures that no value is present for CostBasisCents, not even an explicit nil
+func (o *CreateBulkBatchItemBulkRequestPatch) UnsetCostBasisCents() {
+	o.CostBasisCents.Unset()
+}
+
+// GetCondition returns the Condition field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBulkBatchItemBulkRequestPatch) GetCondition() string {
+	if o == nil || o.Condition.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Condition.Get()
+}
+
+// GetConditionOk returns a tuple with the Condition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBulkBatchItemBulkRequestPatch) GetConditionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Condition.Get(), o.Condition.IsSet()
+}
+
+// HasCondition returns a boolean if a field has been set.
+func (o *CreateBulkBatchItemBulkRequestPatch) HasCondition() bool {
+	if o != nil && o.Condition.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCondition gets a reference to the given NullableString and assigns it to the Condition field.
+func (o *CreateBulkBatchItemBulkRequestPatch) SetCondition(v string) {
+	o.Condition.Set(&v)
+}
+// SetConditionNil sets the value for Condition to be an explicit nil
+func (o *CreateBulkBatchItemBulkRequestPatch) SetConditionNil() {
+	o.Condition.Set(nil)
+}
+
+// UnsetCondition ensures that no value is present for Condition, not even an explicit nil
+func (o *CreateBulkBatchItemBulkRequestPatch) UnsetCondition() {
+	o.Condition.Unset()
+}
+
+// GetStatus returns the Status field value if set, zero value otherwise.
+func (o *CreateBulkBatchItemBulkRequestPatch) GetStatus() string {
+	if o == nil || o.Status == nil {
+		var ret string
+		return ret
+	}
+	return *o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBulkBatchItemBulkRequestPatch) GetStatusOk() (*string, bool) {
+	if o == nil || o.Status == nil {
+		return nil, false
+	}
+	return o.Status, true
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *CreateBulkBatchItemBulkRequestPatch) HasStatus() bool {
+	if o != nil && o.Status != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given string and assigns it to the Status field.
+func (o *CreateBulkBatchItemBulkRequestPatch) SetStatus(v string) {
+	o.Status = &v
+}
+
+// GetIdentifyRoute returns the IdentifyRoute field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBulkBatchItemBulkRequestPatch) GetIdentifyRoute() string {
+	if o == nil || o.IdentifyRoute.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.IdentifyRoute.Get()
+}
+
+// GetIdentifyRouteOk returns a tuple with the IdentifyRoute field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBulkBatchItemBulkRequestPatch) GetIdentifyRouteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.IdentifyRoute.Get(), o.IdentifyRoute.IsSet()
+}
+
+// HasIdentifyRoute returns a boolean if a field has been set.
+func (o *CreateBulkBatchItemBulkRequestPatch) HasIdentifyRoute() bool {
+	if o != nil && o.IdentifyRoute.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIdentifyRoute gets a reference to the given NullableString and assigns it to the IdentifyRoute field.
+func (o *CreateBulkBatchItemBulkRequestPatch) SetIdentifyRoute(v string) {
+	o.IdentifyRoute.Set(&v)
+}
+// SetIdentifyRouteNil sets the value for IdentifyRoute to be an explicit nil
+func (o *CreateBulkBatchItemBulkRequestPatch) SetIdentifyRouteNil() {
+	o.IdentifyRoute.Set(nil)
+}
+
+// UnsetIdentifyRoute ensures that no value is present for IdentifyRoute, not even an explicit nil
+func (o *CreateBulkBatchItemBulkRequestPatch) UnsetIdentifyRoute() {
+	o.IdentifyRoute.Unset()
+}
+
+func (o CreateBulkBatchItemBulkRequestPatch) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.PriceCents.IsSet() {
+		toSerialize["priceCents"] = o.PriceCents.Get()
+	}
+	if o.Quantity != nil {
+		toSerialize["quantity"] = o.Quantity
+	}
+	if o.CostBasisCents.IsSet() {
+		toSerialize["costBasisCents"] = o.CostBasisCents.Get()
+	}
+	if o.Condition.IsSet() {
+		toSerialize["condition"] = o.Condition.Get()
+	}
+	if o.Status != nil {
+		toSerialize["status"] = o.Status
+	}
+	if o.IdentifyRoute.IsSet() {
+		toSerialize["identifyRoute"] = o.IdentifyRoute.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBulkBatchItemBulkRequestPatch struct {
+	value *CreateBulkBatchItemBulkRequestPatch
+	isSet bool
+}
+
+func (v NullableCreateBulkBatchItemBulkRequestPatch) Get() *CreateBulkBatchItemBulkRequestPatch {
+	return v.value
+}
+
+func (v *NullableCreateBulkBatchItemBulkRequestPatch) Set(val *CreateBulkBatchItemBulkRequestPatch) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBulkBatchItemBulkRequestPatch) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBulkBatchItemBulkRequestPatch) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBulkBatchItemBulkRequestPatch(val *CreateBulkBatchItemBulkRequestPatch) *NullableCreateBulkBatchItemBulkRequestPatch {
+	return &NullableCreateBulkBatchItemBulkRequestPatch{value: val, isSet: true}
+}
+
+func (v NullableCreateBulkBatchItemBulkRequestPatch) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBulkBatchItemBulkRequestPatch) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateBulkBatchItemRequest struct for CreateBulkBatchItemRequest
+type CreateBulkBatchItemRequest struct {
+	// Already uploaded (presign); primary first.
+	ImageUrls []string `json:"imageUrls"`
+	BackImageUrl *string `json:"backImageUrl,omitempty"`
+	// A guided /scan capture this item came from.
+	ScanCaptureId *string `json:"scanCaptureId,omitempty"`
+	IdentifyRoute *string `json:"identifyRoute,omitempty"`
+	Title *string `json:"title,omitempty"`
+	// Omit to append at the end.
+	Position *float32 `json:"position,omitempty"`
+}
+
+// NewCreateBulkBatchItemRequest instantiates a new CreateBulkBatchItemRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBulkBatchItemRequest(imageUrls []string) *CreateBulkBatchItemRequest {
+	this := CreateBulkBatchItemRequest{}
+	this.ImageUrls = imageUrls
+	return &this
+}
+
+// NewCreateBulkBatchItemRequestWithDefaults instantiates a new CreateBulkBatchItemRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBulkBatchItemRequestWithDefaults() *CreateBulkBatchItemRequest {
+	this := CreateBulkBatchItemRequest{}
+	return &this
+}
+
+// GetImageUrls returns the ImageUrls field value
+func (o *CreateBulkBatchItemRequest) GetImageUrls() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.ImageUrls
+}
+
+// GetImageUrlsOk returns a tuple with the ImageUrls field value
+// and a boolean to check if the value has been set.
+func (o *CreateBulkBatchItemRequest) GetImageUrlsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ImageUrls, true
+}
+
+// SetImageUrls sets field value
+func (o *CreateBulkBatchItemRequest) SetImageUrls(v []string) {
+	o.ImageUrls = v
+}
+
+// GetBackImageUrl returns the BackImageUrl field value if set, zero value otherwise.
+func (o *CreateBulkBatchItemRequest) GetBackImageUrl() string {
+	if o == nil || o.BackImageUrl == nil {
+		var ret string
+		return ret
+	}
+	return *o.BackImageUrl
+}
+
+// GetBackImageUrlOk returns a tuple with the BackImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBulkBatchItemRequest) GetBackImageUrlOk() (*string, bool) {
+	if o == nil || o.BackImageUrl == nil {
+		return nil, false
+	}
+	return o.BackImageUrl, true
+}
+
+// HasBackImageUrl returns a boolean if a field has been set.
+func (o *CreateBulkBatchItemRequest) HasBackImageUrl() bool {
+	if o != nil && o.BackImageUrl != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBackImageUrl gets a reference to the given string and assigns it to the BackImageUrl field.
+func (o *CreateBulkBatchItemRequest) SetBackImageUrl(v string) {
+	o.BackImageUrl = &v
+}
+
+// GetScanCaptureId returns the ScanCaptureId field value if set, zero value otherwise.
+func (o *CreateBulkBatchItemRequest) GetScanCaptureId() string {
+	if o == nil || o.ScanCaptureId == nil {
+		var ret string
+		return ret
+	}
+	return *o.ScanCaptureId
+}
+
+// GetScanCaptureIdOk returns a tuple with the ScanCaptureId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBulkBatchItemRequest) GetScanCaptureIdOk() (*string, bool) {
+	if o == nil || o.ScanCaptureId == nil {
+		return nil, false
+	}
+	return o.ScanCaptureId, true
+}
+
+// HasScanCaptureId returns a boolean if a field has been set.
+func (o *CreateBulkBatchItemRequest) HasScanCaptureId() bool {
+	if o != nil && o.ScanCaptureId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetScanCaptureId gets a reference to the given string and assigns it to the ScanCaptureId field.
+func (o *CreateBulkBatchItemRequest) SetScanCaptureId(v string) {
+	o.ScanCaptureId = &v
+}
+
+// GetIdentifyRoute returns the IdentifyRoute field value if set, zero value otherwise.
+func (o *CreateBulkBatchItemRequest) GetIdentifyRoute() string {
+	if o == nil || o.IdentifyRoute == nil {
+		var ret string
+		return ret
+	}
+	return *o.IdentifyRoute
+}
+
+// GetIdentifyRouteOk returns a tuple with the IdentifyRoute field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBulkBatchItemRequest) GetIdentifyRouteOk() (*string, bool) {
+	if o == nil || o.IdentifyRoute == nil {
+		return nil, false
+	}
+	return o.IdentifyRoute, true
+}
+
+// HasIdentifyRoute returns a boolean if a field has been set.
+func (o *CreateBulkBatchItemRequest) HasIdentifyRoute() bool {
+	if o != nil && o.IdentifyRoute != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetIdentifyRoute gets a reference to the given string and assigns it to the IdentifyRoute field.
+func (o *CreateBulkBatchItemRequest) SetIdentifyRoute(v string) {
+	o.IdentifyRoute = &v
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise.
+func (o *CreateBulkBatchItemRequest) GetTitle() string {
+	if o == nil || o.Title == nil {
+		var ret string
+		return ret
+	}
+	return *o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBulkBatchItemRequest) GetTitleOk() (*string, bool) {
+	if o == nil || o.Title == nil {
+		return nil, false
+	}
+	return o.Title, true
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *CreateBulkBatchItemRequest) HasTitle() bool {
+	if o != nil && o.Title != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given string and assigns it to the Title field.
+func (o *CreateBulkBatchItemRequest) SetTitle(v string) {
+	o.Title = &v
+}
+
+// GetPosition returns the Position field value if set, zero value otherwise.
+func (o *CreateBulkBatchItemRequest) GetPosition() float32 {
+	if o == nil || o.Position == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Position
+}
+
+// GetPositionOk returns a tuple with the Position field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBulkBatchItemRequest) GetPositionOk() (*float32, bool) {
+	if o == nil || o.Position == nil {
+		return nil, false
+	}
+	return o.Position, true
+}
+
+// HasPosition returns a boolean if a field has been set.
+func (o *CreateBulkBatchItemRequest) HasPosition() bool {
+	if o != nil && o.Position != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPosition gets a reference to the given float32 and assigns it to the Position field.
+func (o *CreateBulkBatchItemRequest) SetPosition(v float32) {
+	o.Position = &v
+}
+
+func (o CreateBulkBatchItemRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["imageUrls"] = o.ImageUrls
+	}
+	if o.BackImageUrl != nil {
+		toSerialize["backImageUrl"] = o.BackImageUrl
+	}
+	if o.ScanCaptureId != nil {
+		toSerialize["scanCaptureId"] = o.ScanCaptureId
+	}
+	if o.IdentifyRoute != nil {
+		toSerialize["identifyRoute"] = o.IdentifyRoute
+	}
+	if o.Title != nil {
+		toSerialize["title"] = o.Title
+	}
+	if o.Position != nil {
+		toSerialize["position"] = o.Position
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBulkBatchItemRequest struct {
+	value *CreateBulkBatchItemRequest
+	isSet bool
+}
+
+func (v NullableCreateBulkBatchItemRequest) Get() *CreateBulkBatchItemRequest {
+	return v.value
+}
+
+func (v *NullableCreateBulkBatchItemRequest) Set(val *CreateBulkBatchItemRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBulkBatchItemRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBulkBatchItemRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBulkBatchItemRequest(val *CreateBulkBatchItemRequest) *NullableCreateBulkBatchItemRequest {
+	return &NullableCreateBulkBatchItemRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBulkBatchItemRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBulkBatchItemRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateBulkBatchItemResponse struct for CreateBulkBatchItemResponse
 type CreateBulkBatchItemResponse struct {
 	Id string `json:"id"`
 	CreatedAt time.Time `json:"createdAt"`
 	Status string `json:"status"`
+	VariantId NullableString `json:"variantId,omitempty"`
 	Quantity float32 `json:"quantity"`
 	Condition NullableString `json:"condition,omitempty"`
 	Grading NullableCreateBulkBatchItemResponseGrading `json:"grading,omitempty"`
 	CostBasisCents NullableFloat32 `json:"costBasisCents,omitempty"`
 	Title NullableString `json:"title,omitempty"`
 	ListingId NullableString `json:"listingId,omitempty"`
-	VariantId NullableString `json:"variantId,omitempty"`
 	BatchId string `json:"batchId"`
 	Error NullableString `json:"error,omitempty"`
 	Position float32 `json:"position"`
@@ -283,6 +1167,48 @@ func (o *CreateBulkBatchItemResponse) GetStatusOk() (*string, bool) {
 // SetStatus sets field value
 func (o *CreateBulkBatchItemResponse) SetStatus(v string) {
 	o.Status = v
+}
+
+// GetVariantId returns the VariantId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBulkBatchItemResponse) GetVariantId() string {
+	if o == nil || o.VariantId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.VariantId.Get()
+}
+
+// GetVariantIdOk returns a tuple with the VariantId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBulkBatchItemResponse) GetVariantIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.VariantId.Get(), o.VariantId.IsSet()
+}
+
+// HasVariantId returns a boolean if a field has been set.
+func (o *CreateBulkBatchItemResponse) HasVariantId() bool {
+	if o != nil && o.VariantId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVariantId gets a reference to the given NullableString and assigns it to the VariantId field.
+func (o *CreateBulkBatchItemResponse) SetVariantId(v string) {
+	o.VariantId.Set(&v)
+}
+// SetVariantIdNil sets the value for VariantId to be an explicit nil
+func (o *CreateBulkBatchItemResponse) SetVariantIdNil() {
+	o.VariantId.Set(nil)
+}
+
+// UnsetVariantId ensures that no value is present for VariantId, not even an explicit nil
+func (o *CreateBulkBatchItemResponse) UnsetVariantId() {
+	o.VariantId.Unset()
 }
 
 // GetQuantity returns the Quantity field value
@@ -517,48 +1443,6 @@ func (o *CreateBulkBatchItemResponse) SetListingIdNil() {
 // UnsetListingId ensures that no value is present for ListingId, not even an explicit nil
 func (o *CreateBulkBatchItemResponse) UnsetListingId() {
 	o.ListingId.Unset()
-}
-
-// GetVariantId returns the VariantId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateBulkBatchItemResponse) GetVariantId() string {
-	if o == nil || o.VariantId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.VariantId.Get()
-}
-
-// GetVariantIdOk returns a tuple with the VariantId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateBulkBatchItemResponse) GetVariantIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.VariantId.Get(), o.VariantId.IsSet()
-}
-
-// HasVariantId returns a boolean if a field has been set.
-func (o *CreateBulkBatchItemResponse) HasVariantId() bool {
-	if o != nil && o.VariantId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetVariantId gets a reference to the given NullableString and assigns it to the VariantId field.
-func (o *CreateBulkBatchItemResponse) SetVariantId(v string) {
-	o.VariantId.Set(&v)
-}
-// SetVariantIdNil sets the value for VariantId to be an explicit nil
-func (o *CreateBulkBatchItemResponse) SetVariantIdNil() {
-	o.VariantId.Set(nil)
-}
-
-// UnsetVariantId ensures that no value is present for VariantId, not even an explicit nil
-func (o *CreateBulkBatchItemResponse) UnsetVariantId() {
-	o.VariantId.Unset()
 }
 
 // GetBatchId returns the BatchId field value
@@ -1424,6 +2308,9 @@ func (o CreateBulkBatchItemResponse) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["status"] = o.Status
 	}
+	if o.VariantId.IsSet() {
+		toSerialize["variantId"] = o.VariantId.Get()
+	}
 	if true {
 		toSerialize["quantity"] = o.Quantity
 	}
@@ -1441,9 +2328,6 @@ func (o CreateBulkBatchItemResponse) MarshalJSON() ([]byte, error) {
 	}
 	if o.ListingId.IsSet() {
 		toSerialize["listingId"] = o.ListingId.Get()
-	}
-	if o.VariantId.IsSet() {
-		toSerialize["variantId"] = o.VariantId.Get()
 	}
 	if true {
 		toSerialize["batchId"] = o.BatchId
@@ -2060,6 +2944,216 @@ func (v NullableCreateBulkBatchItemResponseGrading) MarshalJSON() ([]byte, error
 }
 
 func (v *NullableCreateBulkBatchItemResponseGrading) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateBulkBatchPublishRequest struct for CreateBulkBatchPublishRequest
+type CreateBulkBatchPublishRequest struct {
+	// Omit = every publishable row (resolved + drafted).
+	ItemIds []string `json:"itemIds,omitempty"`
+	// 'crossly' (Market) and/or connected platform ids. Empty = drafts only.
+	Destinations []string `json:"destinations,omitempty"`
+	// false = drafts only (nothing goes live); true = publish to destinations now.
+	Live *bool `json:"live,omitempty"`
+	// Add quantity to an existing matching listing instead of making a twin. Default on.
+	MergeDuplicates *bool `json:"mergeDuplicates,omitempty"`
+}
+
+// NewCreateBulkBatchPublishRequest instantiates a new CreateBulkBatchPublishRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBulkBatchPublishRequest() *CreateBulkBatchPublishRequest {
+	this := CreateBulkBatchPublishRequest{}
+	return &this
+}
+
+// NewCreateBulkBatchPublishRequestWithDefaults instantiates a new CreateBulkBatchPublishRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBulkBatchPublishRequestWithDefaults() *CreateBulkBatchPublishRequest {
+	this := CreateBulkBatchPublishRequest{}
+	return &this
+}
+
+// GetItemIds returns the ItemIds field value if set, zero value otherwise.
+func (o *CreateBulkBatchPublishRequest) GetItemIds() []string {
+	if o == nil || o.ItemIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.ItemIds
+}
+
+// GetItemIdsOk returns a tuple with the ItemIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBulkBatchPublishRequest) GetItemIdsOk() ([]string, bool) {
+	if o == nil || o.ItemIds == nil {
+		return nil, false
+	}
+	return o.ItemIds, true
+}
+
+// HasItemIds returns a boolean if a field has been set.
+func (o *CreateBulkBatchPublishRequest) HasItemIds() bool {
+	if o != nil && o.ItemIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetItemIds gets a reference to the given []string and assigns it to the ItemIds field.
+func (o *CreateBulkBatchPublishRequest) SetItemIds(v []string) {
+	o.ItemIds = v
+}
+
+// GetDestinations returns the Destinations field value if set, zero value otherwise.
+func (o *CreateBulkBatchPublishRequest) GetDestinations() []string {
+	if o == nil || o.Destinations == nil {
+		var ret []string
+		return ret
+	}
+	return o.Destinations
+}
+
+// GetDestinationsOk returns a tuple with the Destinations field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBulkBatchPublishRequest) GetDestinationsOk() ([]string, bool) {
+	if o == nil || o.Destinations == nil {
+		return nil, false
+	}
+	return o.Destinations, true
+}
+
+// HasDestinations returns a boolean if a field has been set.
+func (o *CreateBulkBatchPublishRequest) HasDestinations() bool {
+	if o != nil && o.Destinations != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDestinations gets a reference to the given []string and assigns it to the Destinations field.
+func (o *CreateBulkBatchPublishRequest) SetDestinations(v []string) {
+	o.Destinations = v
+}
+
+// GetLive returns the Live field value if set, zero value otherwise.
+func (o *CreateBulkBatchPublishRequest) GetLive() bool {
+	if o == nil || o.Live == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Live
+}
+
+// GetLiveOk returns a tuple with the Live field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBulkBatchPublishRequest) GetLiveOk() (*bool, bool) {
+	if o == nil || o.Live == nil {
+		return nil, false
+	}
+	return o.Live, true
+}
+
+// HasLive returns a boolean if a field has been set.
+func (o *CreateBulkBatchPublishRequest) HasLive() bool {
+	if o != nil && o.Live != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLive gets a reference to the given bool and assigns it to the Live field.
+func (o *CreateBulkBatchPublishRequest) SetLive(v bool) {
+	o.Live = &v
+}
+
+// GetMergeDuplicates returns the MergeDuplicates field value if set, zero value otherwise.
+func (o *CreateBulkBatchPublishRequest) GetMergeDuplicates() bool {
+	if o == nil || o.MergeDuplicates == nil {
+		var ret bool
+		return ret
+	}
+	return *o.MergeDuplicates
+}
+
+// GetMergeDuplicatesOk returns a tuple with the MergeDuplicates field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBulkBatchPublishRequest) GetMergeDuplicatesOk() (*bool, bool) {
+	if o == nil || o.MergeDuplicates == nil {
+		return nil, false
+	}
+	return o.MergeDuplicates, true
+}
+
+// HasMergeDuplicates returns a boolean if a field has been set.
+func (o *CreateBulkBatchPublishRequest) HasMergeDuplicates() bool {
+	if o != nil && o.MergeDuplicates != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMergeDuplicates gets a reference to the given bool and assigns it to the MergeDuplicates field.
+func (o *CreateBulkBatchPublishRequest) SetMergeDuplicates(v bool) {
+	o.MergeDuplicates = &v
+}
+
+func (o CreateBulkBatchPublishRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ItemIds != nil {
+		toSerialize["itemIds"] = o.ItemIds
+	}
+	if o.Destinations != nil {
+		toSerialize["destinations"] = o.Destinations
+	}
+	if o.Live != nil {
+		toSerialize["live"] = o.Live
+	}
+	if o.MergeDuplicates != nil {
+		toSerialize["mergeDuplicates"] = o.MergeDuplicates
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBulkBatchPublishRequest struct {
+	value *CreateBulkBatchPublishRequest
+	isSet bool
+}
+
+func (v NullableCreateBulkBatchPublishRequest) Get() *CreateBulkBatchPublishRequest {
+	return v.value
+}
+
+func (v *NullableCreateBulkBatchPublishRequest) Set(val *CreateBulkBatchPublishRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBulkBatchPublishRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBulkBatchPublishRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBulkBatchPublishRequest(val *CreateBulkBatchPublishRequest) *NullableCreateBulkBatchPublishRequest {
+	return &NullableCreateBulkBatchPublishRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBulkBatchPublishRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBulkBatchPublishRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -3904,6 +4998,1729 @@ func (v NullableListBulkBatchesResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListBulkBatchesResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateBulkBatchItemRequest struct for UpdateBulkBatchItemRequest
+type UpdateBulkBatchItemRequest struct {
+	SkuId NullableString `json:"skuId,omitempty"`
+	VariantId NullableString `json:"variantId,omitempty"`
+	PriceCents NullableFloat32 `json:"priceCents,omitempty"`
+	Quantity *float32 `json:"quantity,omitempty"`
+	CostBasisCents NullableFloat32 `json:"costBasisCents,omitempty"`
+	Condition NullableString `json:"condition,omitempty"`
+	// 'skipped' drops a row; 'resolved' re-includes one.
+	Status *string `json:"status,omitempty"`
+	// Reorder / move photos between items (primary first).
+	ImageUrls []string `json:"imageUrls,omitempty"`
+	BackImageUrl NullableString `json:"backImageUrl,omitempty"`
+	Title NullableString `json:"title,omitempty"`
+	IdentifyRoute NullableString `json:"identifyRoute,omitempty"`
+	// The Magic draft the seller made for this item from the swipe deck.
+	MagicDraftId NullableString `json:"magicDraftId,omitempty"`
+	ScanCaptureId NullableString `json:"scanCaptureId,omitempty"`
+	Position *float32 `json:"position,omitempty"`
+}
+
+// NewUpdateBulkBatchItemRequest instantiates a new UpdateBulkBatchItemRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateBulkBatchItemRequest() *UpdateBulkBatchItemRequest {
+	this := UpdateBulkBatchItemRequest{}
+	return &this
+}
+
+// NewUpdateBulkBatchItemRequestWithDefaults instantiates a new UpdateBulkBatchItemRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateBulkBatchItemRequestWithDefaults() *UpdateBulkBatchItemRequest {
+	this := UpdateBulkBatchItemRequest{}
+	return &this
+}
+
+// GetSkuId returns the SkuId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBulkBatchItemRequest) GetSkuId() string {
+	if o == nil || o.SkuId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SkuId.Get()
+}
+
+// GetSkuIdOk returns a tuple with the SkuId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBulkBatchItemRequest) GetSkuIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SkuId.Get(), o.SkuId.IsSet()
+}
+
+// HasSkuId returns a boolean if a field has been set.
+func (o *UpdateBulkBatchItemRequest) HasSkuId() bool {
+	if o != nil && o.SkuId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSkuId gets a reference to the given NullableString and assigns it to the SkuId field.
+func (o *UpdateBulkBatchItemRequest) SetSkuId(v string) {
+	o.SkuId.Set(&v)
+}
+// SetSkuIdNil sets the value for SkuId to be an explicit nil
+func (o *UpdateBulkBatchItemRequest) SetSkuIdNil() {
+	o.SkuId.Set(nil)
+}
+
+// UnsetSkuId ensures that no value is present for SkuId, not even an explicit nil
+func (o *UpdateBulkBatchItemRequest) UnsetSkuId() {
+	o.SkuId.Unset()
+}
+
+// GetVariantId returns the VariantId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBulkBatchItemRequest) GetVariantId() string {
+	if o == nil || o.VariantId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.VariantId.Get()
+}
+
+// GetVariantIdOk returns a tuple with the VariantId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBulkBatchItemRequest) GetVariantIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.VariantId.Get(), o.VariantId.IsSet()
+}
+
+// HasVariantId returns a boolean if a field has been set.
+func (o *UpdateBulkBatchItemRequest) HasVariantId() bool {
+	if o != nil && o.VariantId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVariantId gets a reference to the given NullableString and assigns it to the VariantId field.
+func (o *UpdateBulkBatchItemRequest) SetVariantId(v string) {
+	o.VariantId.Set(&v)
+}
+// SetVariantIdNil sets the value for VariantId to be an explicit nil
+func (o *UpdateBulkBatchItemRequest) SetVariantIdNil() {
+	o.VariantId.Set(nil)
+}
+
+// UnsetVariantId ensures that no value is present for VariantId, not even an explicit nil
+func (o *UpdateBulkBatchItemRequest) UnsetVariantId() {
+	o.VariantId.Unset()
+}
+
+// GetPriceCents returns the PriceCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBulkBatchItemRequest) GetPriceCents() float32 {
+	if o == nil || o.PriceCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PriceCents.Get()
+}
+
+// GetPriceCentsOk returns a tuple with the PriceCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBulkBatchItemRequest) GetPriceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PriceCents.Get(), o.PriceCents.IsSet()
+}
+
+// HasPriceCents returns a boolean if a field has been set.
+func (o *UpdateBulkBatchItemRequest) HasPriceCents() bool {
+	if o != nil && o.PriceCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPriceCents gets a reference to the given NullableFloat32 and assigns it to the PriceCents field.
+func (o *UpdateBulkBatchItemRequest) SetPriceCents(v float32) {
+	o.PriceCents.Set(&v)
+}
+// SetPriceCentsNil sets the value for PriceCents to be an explicit nil
+func (o *UpdateBulkBatchItemRequest) SetPriceCentsNil() {
+	o.PriceCents.Set(nil)
+}
+
+// UnsetPriceCents ensures that no value is present for PriceCents, not even an explicit nil
+func (o *UpdateBulkBatchItemRequest) UnsetPriceCents() {
+	o.PriceCents.Unset()
+}
+
+// GetQuantity returns the Quantity field value if set, zero value otherwise.
+func (o *UpdateBulkBatchItemRequest) GetQuantity() float32 {
+	if o == nil || o.Quantity == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Quantity
+}
+
+// GetQuantityOk returns a tuple with the Quantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchItemRequest) GetQuantityOk() (*float32, bool) {
+	if o == nil || o.Quantity == nil {
+		return nil, false
+	}
+	return o.Quantity, true
+}
+
+// HasQuantity returns a boolean if a field has been set.
+func (o *UpdateBulkBatchItemRequest) HasQuantity() bool {
+	if o != nil && o.Quantity != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetQuantity gets a reference to the given float32 and assigns it to the Quantity field.
+func (o *UpdateBulkBatchItemRequest) SetQuantity(v float32) {
+	o.Quantity = &v
+}
+
+// GetCostBasisCents returns the CostBasisCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBulkBatchItemRequest) GetCostBasisCents() float32 {
+	if o == nil || o.CostBasisCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.CostBasisCents.Get()
+}
+
+// GetCostBasisCentsOk returns a tuple with the CostBasisCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBulkBatchItemRequest) GetCostBasisCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CostBasisCents.Get(), o.CostBasisCents.IsSet()
+}
+
+// HasCostBasisCents returns a boolean if a field has been set.
+func (o *UpdateBulkBatchItemRequest) HasCostBasisCents() bool {
+	if o != nil && o.CostBasisCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCostBasisCents gets a reference to the given NullableFloat32 and assigns it to the CostBasisCents field.
+func (o *UpdateBulkBatchItemRequest) SetCostBasisCents(v float32) {
+	o.CostBasisCents.Set(&v)
+}
+// SetCostBasisCentsNil sets the value for CostBasisCents to be an explicit nil
+func (o *UpdateBulkBatchItemRequest) SetCostBasisCentsNil() {
+	o.CostBasisCents.Set(nil)
+}
+
+// UnsetCostBasisCents ensures that no value is present for CostBasisCents, not even an explicit nil
+func (o *UpdateBulkBatchItemRequest) UnsetCostBasisCents() {
+	o.CostBasisCents.Unset()
+}
+
+// GetCondition returns the Condition field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBulkBatchItemRequest) GetCondition() string {
+	if o == nil || o.Condition.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Condition.Get()
+}
+
+// GetConditionOk returns a tuple with the Condition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBulkBatchItemRequest) GetConditionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Condition.Get(), o.Condition.IsSet()
+}
+
+// HasCondition returns a boolean if a field has been set.
+func (o *UpdateBulkBatchItemRequest) HasCondition() bool {
+	if o != nil && o.Condition.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCondition gets a reference to the given NullableString and assigns it to the Condition field.
+func (o *UpdateBulkBatchItemRequest) SetCondition(v string) {
+	o.Condition.Set(&v)
+}
+// SetConditionNil sets the value for Condition to be an explicit nil
+func (o *UpdateBulkBatchItemRequest) SetConditionNil() {
+	o.Condition.Set(nil)
+}
+
+// UnsetCondition ensures that no value is present for Condition, not even an explicit nil
+func (o *UpdateBulkBatchItemRequest) UnsetCondition() {
+	o.Condition.Unset()
+}
+
+// GetStatus returns the Status field value if set, zero value otherwise.
+func (o *UpdateBulkBatchItemRequest) GetStatus() string {
+	if o == nil || o.Status == nil {
+		var ret string
+		return ret
+	}
+	return *o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchItemRequest) GetStatusOk() (*string, bool) {
+	if o == nil || o.Status == nil {
+		return nil, false
+	}
+	return o.Status, true
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *UpdateBulkBatchItemRequest) HasStatus() bool {
+	if o != nil && o.Status != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given string and assigns it to the Status field.
+func (o *UpdateBulkBatchItemRequest) SetStatus(v string) {
+	o.Status = &v
+}
+
+// GetImageUrls returns the ImageUrls field value if set, zero value otherwise.
+func (o *UpdateBulkBatchItemRequest) GetImageUrls() []string {
+	if o == nil || o.ImageUrls == nil {
+		var ret []string
+		return ret
+	}
+	return o.ImageUrls
+}
+
+// GetImageUrlsOk returns a tuple with the ImageUrls field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchItemRequest) GetImageUrlsOk() ([]string, bool) {
+	if o == nil || o.ImageUrls == nil {
+		return nil, false
+	}
+	return o.ImageUrls, true
+}
+
+// HasImageUrls returns a boolean if a field has been set.
+func (o *UpdateBulkBatchItemRequest) HasImageUrls() bool {
+	if o != nil && o.ImageUrls != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetImageUrls gets a reference to the given []string and assigns it to the ImageUrls field.
+func (o *UpdateBulkBatchItemRequest) SetImageUrls(v []string) {
+	o.ImageUrls = v
+}
+
+// GetBackImageUrl returns the BackImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBulkBatchItemRequest) GetBackImageUrl() string {
+	if o == nil || o.BackImageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BackImageUrl.Get()
+}
+
+// GetBackImageUrlOk returns a tuple with the BackImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBulkBatchItemRequest) GetBackImageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BackImageUrl.Get(), o.BackImageUrl.IsSet()
+}
+
+// HasBackImageUrl returns a boolean if a field has been set.
+func (o *UpdateBulkBatchItemRequest) HasBackImageUrl() bool {
+	if o != nil && o.BackImageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBackImageUrl gets a reference to the given NullableString and assigns it to the BackImageUrl field.
+func (o *UpdateBulkBatchItemRequest) SetBackImageUrl(v string) {
+	o.BackImageUrl.Set(&v)
+}
+// SetBackImageUrlNil sets the value for BackImageUrl to be an explicit nil
+func (o *UpdateBulkBatchItemRequest) SetBackImageUrlNil() {
+	o.BackImageUrl.Set(nil)
+}
+
+// UnsetBackImageUrl ensures that no value is present for BackImageUrl, not even an explicit nil
+func (o *UpdateBulkBatchItemRequest) UnsetBackImageUrl() {
+	o.BackImageUrl.Unset()
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBulkBatchItemRequest) GetTitle() string {
+	if o == nil || o.Title.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Title.Get()
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBulkBatchItemRequest) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Title.Get(), o.Title.IsSet()
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *UpdateBulkBatchItemRequest) HasTitle() bool {
+	if o != nil && o.Title.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given NullableString and assigns it to the Title field.
+func (o *UpdateBulkBatchItemRequest) SetTitle(v string) {
+	o.Title.Set(&v)
+}
+// SetTitleNil sets the value for Title to be an explicit nil
+func (o *UpdateBulkBatchItemRequest) SetTitleNil() {
+	o.Title.Set(nil)
+}
+
+// UnsetTitle ensures that no value is present for Title, not even an explicit nil
+func (o *UpdateBulkBatchItemRequest) UnsetTitle() {
+	o.Title.Unset()
+}
+
+// GetIdentifyRoute returns the IdentifyRoute field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBulkBatchItemRequest) GetIdentifyRoute() string {
+	if o == nil || o.IdentifyRoute.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.IdentifyRoute.Get()
+}
+
+// GetIdentifyRouteOk returns a tuple with the IdentifyRoute field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBulkBatchItemRequest) GetIdentifyRouteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.IdentifyRoute.Get(), o.IdentifyRoute.IsSet()
+}
+
+// HasIdentifyRoute returns a boolean if a field has been set.
+func (o *UpdateBulkBatchItemRequest) HasIdentifyRoute() bool {
+	if o != nil && o.IdentifyRoute.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIdentifyRoute gets a reference to the given NullableString and assigns it to the IdentifyRoute field.
+func (o *UpdateBulkBatchItemRequest) SetIdentifyRoute(v string) {
+	o.IdentifyRoute.Set(&v)
+}
+// SetIdentifyRouteNil sets the value for IdentifyRoute to be an explicit nil
+func (o *UpdateBulkBatchItemRequest) SetIdentifyRouteNil() {
+	o.IdentifyRoute.Set(nil)
+}
+
+// UnsetIdentifyRoute ensures that no value is present for IdentifyRoute, not even an explicit nil
+func (o *UpdateBulkBatchItemRequest) UnsetIdentifyRoute() {
+	o.IdentifyRoute.Unset()
+}
+
+// GetMagicDraftId returns the MagicDraftId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBulkBatchItemRequest) GetMagicDraftId() string {
+	if o == nil || o.MagicDraftId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.MagicDraftId.Get()
+}
+
+// GetMagicDraftIdOk returns a tuple with the MagicDraftId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBulkBatchItemRequest) GetMagicDraftIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MagicDraftId.Get(), o.MagicDraftId.IsSet()
+}
+
+// HasMagicDraftId returns a boolean if a field has been set.
+func (o *UpdateBulkBatchItemRequest) HasMagicDraftId() bool {
+	if o != nil && o.MagicDraftId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMagicDraftId gets a reference to the given NullableString and assigns it to the MagicDraftId field.
+func (o *UpdateBulkBatchItemRequest) SetMagicDraftId(v string) {
+	o.MagicDraftId.Set(&v)
+}
+// SetMagicDraftIdNil sets the value for MagicDraftId to be an explicit nil
+func (o *UpdateBulkBatchItemRequest) SetMagicDraftIdNil() {
+	o.MagicDraftId.Set(nil)
+}
+
+// UnsetMagicDraftId ensures that no value is present for MagicDraftId, not even an explicit nil
+func (o *UpdateBulkBatchItemRequest) UnsetMagicDraftId() {
+	o.MagicDraftId.Unset()
+}
+
+// GetScanCaptureId returns the ScanCaptureId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBulkBatchItemRequest) GetScanCaptureId() string {
+	if o == nil || o.ScanCaptureId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ScanCaptureId.Get()
+}
+
+// GetScanCaptureIdOk returns a tuple with the ScanCaptureId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBulkBatchItemRequest) GetScanCaptureIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ScanCaptureId.Get(), o.ScanCaptureId.IsSet()
+}
+
+// HasScanCaptureId returns a boolean if a field has been set.
+func (o *UpdateBulkBatchItemRequest) HasScanCaptureId() bool {
+	if o != nil && o.ScanCaptureId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetScanCaptureId gets a reference to the given NullableString and assigns it to the ScanCaptureId field.
+func (o *UpdateBulkBatchItemRequest) SetScanCaptureId(v string) {
+	o.ScanCaptureId.Set(&v)
+}
+// SetScanCaptureIdNil sets the value for ScanCaptureId to be an explicit nil
+func (o *UpdateBulkBatchItemRequest) SetScanCaptureIdNil() {
+	o.ScanCaptureId.Set(nil)
+}
+
+// UnsetScanCaptureId ensures that no value is present for ScanCaptureId, not even an explicit nil
+func (o *UpdateBulkBatchItemRequest) UnsetScanCaptureId() {
+	o.ScanCaptureId.Unset()
+}
+
+// GetPosition returns the Position field value if set, zero value otherwise.
+func (o *UpdateBulkBatchItemRequest) GetPosition() float32 {
+	if o == nil || o.Position == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Position
+}
+
+// GetPositionOk returns a tuple with the Position field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchItemRequest) GetPositionOk() (*float32, bool) {
+	if o == nil || o.Position == nil {
+		return nil, false
+	}
+	return o.Position, true
+}
+
+// HasPosition returns a boolean if a field has been set.
+func (o *UpdateBulkBatchItemRequest) HasPosition() bool {
+	if o != nil && o.Position != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPosition gets a reference to the given float32 and assigns it to the Position field.
+func (o *UpdateBulkBatchItemRequest) SetPosition(v float32) {
+	o.Position = &v
+}
+
+func (o UpdateBulkBatchItemRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.SkuId.IsSet() {
+		toSerialize["skuId"] = o.SkuId.Get()
+	}
+	if o.VariantId.IsSet() {
+		toSerialize["variantId"] = o.VariantId.Get()
+	}
+	if o.PriceCents.IsSet() {
+		toSerialize["priceCents"] = o.PriceCents.Get()
+	}
+	if o.Quantity != nil {
+		toSerialize["quantity"] = o.Quantity
+	}
+	if o.CostBasisCents.IsSet() {
+		toSerialize["costBasisCents"] = o.CostBasisCents.Get()
+	}
+	if o.Condition.IsSet() {
+		toSerialize["condition"] = o.Condition.Get()
+	}
+	if o.Status != nil {
+		toSerialize["status"] = o.Status
+	}
+	if o.ImageUrls != nil {
+		toSerialize["imageUrls"] = o.ImageUrls
+	}
+	if o.BackImageUrl.IsSet() {
+		toSerialize["backImageUrl"] = o.BackImageUrl.Get()
+	}
+	if o.Title.IsSet() {
+		toSerialize["title"] = o.Title.Get()
+	}
+	if o.IdentifyRoute.IsSet() {
+		toSerialize["identifyRoute"] = o.IdentifyRoute.Get()
+	}
+	if o.MagicDraftId.IsSet() {
+		toSerialize["magicDraftId"] = o.MagicDraftId.Get()
+	}
+	if o.ScanCaptureId.IsSet() {
+		toSerialize["scanCaptureId"] = o.ScanCaptureId.Get()
+	}
+	if o.Position != nil {
+		toSerialize["position"] = o.Position
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateBulkBatchItemRequest struct {
+	value *UpdateBulkBatchItemRequest
+	isSet bool
+}
+
+func (v NullableUpdateBulkBatchItemRequest) Get() *UpdateBulkBatchItemRequest {
+	return v.value
+}
+
+func (v *NullableUpdateBulkBatchItemRequest) Set(val *UpdateBulkBatchItemRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateBulkBatchItemRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateBulkBatchItemRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateBulkBatchItemRequest(val *UpdateBulkBatchItemRequest) *NullableUpdateBulkBatchItemRequest {
+	return &NullableUpdateBulkBatchItemRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateBulkBatchItemRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateBulkBatchItemRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateBulkBatchRequest struct for UpdateBulkBatchRequest
+type UpdateBulkBatchRequest struct {
+	Preset *string `json:"preset,omitempty"`
+	IdentifyRoute *string `json:"identifyRoute,omitempty"`
+	Destinations []string `json:"destinations,omitempty"`
+	Options *UpdateBulkBatchRequestOptions `json:"options,omitempty"`
+	// 'identify' = capture is done. Going back to 'capture' adds more items.
+	Stage *string `json:"stage,omitempty"`
+}
+
+// NewUpdateBulkBatchRequest instantiates a new UpdateBulkBatchRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateBulkBatchRequest() *UpdateBulkBatchRequest {
+	this := UpdateBulkBatchRequest{}
+	return &this
+}
+
+// NewUpdateBulkBatchRequestWithDefaults instantiates a new UpdateBulkBatchRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateBulkBatchRequestWithDefaults() *UpdateBulkBatchRequest {
+	this := UpdateBulkBatchRequest{}
+	return &this
+}
+
+// GetPreset returns the Preset field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequest) GetPreset() string {
+	if o == nil || o.Preset == nil {
+		var ret string
+		return ret
+	}
+	return *o.Preset
+}
+
+// GetPresetOk returns a tuple with the Preset field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequest) GetPresetOk() (*string, bool) {
+	if o == nil || o.Preset == nil {
+		return nil, false
+	}
+	return o.Preset, true
+}
+
+// HasPreset returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequest) HasPreset() bool {
+	if o != nil && o.Preset != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPreset gets a reference to the given string and assigns it to the Preset field.
+func (o *UpdateBulkBatchRequest) SetPreset(v string) {
+	o.Preset = &v
+}
+
+// GetIdentifyRoute returns the IdentifyRoute field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequest) GetIdentifyRoute() string {
+	if o == nil || o.IdentifyRoute == nil {
+		var ret string
+		return ret
+	}
+	return *o.IdentifyRoute
+}
+
+// GetIdentifyRouteOk returns a tuple with the IdentifyRoute field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequest) GetIdentifyRouteOk() (*string, bool) {
+	if o == nil || o.IdentifyRoute == nil {
+		return nil, false
+	}
+	return o.IdentifyRoute, true
+}
+
+// HasIdentifyRoute returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequest) HasIdentifyRoute() bool {
+	if o != nil && o.IdentifyRoute != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetIdentifyRoute gets a reference to the given string and assigns it to the IdentifyRoute field.
+func (o *UpdateBulkBatchRequest) SetIdentifyRoute(v string) {
+	o.IdentifyRoute = &v
+}
+
+// GetDestinations returns the Destinations field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequest) GetDestinations() []string {
+	if o == nil || o.Destinations == nil {
+		var ret []string
+		return ret
+	}
+	return o.Destinations
+}
+
+// GetDestinationsOk returns a tuple with the Destinations field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequest) GetDestinationsOk() ([]string, bool) {
+	if o == nil || o.Destinations == nil {
+		return nil, false
+	}
+	return o.Destinations, true
+}
+
+// HasDestinations returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequest) HasDestinations() bool {
+	if o != nil && o.Destinations != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDestinations gets a reference to the given []string and assigns it to the Destinations field.
+func (o *UpdateBulkBatchRequest) SetDestinations(v []string) {
+	o.Destinations = v
+}
+
+// GetOptions returns the Options field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequest) GetOptions() UpdateBulkBatchRequestOptions {
+	if o == nil || o.Options == nil {
+		var ret UpdateBulkBatchRequestOptions
+		return ret
+	}
+	return *o.Options
+}
+
+// GetOptionsOk returns a tuple with the Options field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequest) GetOptionsOk() (*UpdateBulkBatchRequestOptions, bool) {
+	if o == nil || o.Options == nil {
+		return nil, false
+	}
+	return o.Options, true
+}
+
+// HasOptions returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequest) HasOptions() bool {
+	if o != nil && o.Options != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetOptions gets a reference to the given UpdateBulkBatchRequestOptions and assigns it to the Options field.
+func (o *UpdateBulkBatchRequest) SetOptions(v UpdateBulkBatchRequestOptions) {
+	o.Options = &v
+}
+
+// GetStage returns the Stage field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequest) GetStage() string {
+	if o == nil || o.Stage == nil {
+		var ret string
+		return ret
+	}
+	return *o.Stage
+}
+
+// GetStageOk returns a tuple with the Stage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequest) GetStageOk() (*string, bool) {
+	if o == nil || o.Stage == nil {
+		return nil, false
+	}
+	return o.Stage, true
+}
+
+// HasStage returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequest) HasStage() bool {
+	if o != nil && o.Stage != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStage gets a reference to the given string and assigns it to the Stage field.
+func (o *UpdateBulkBatchRequest) SetStage(v string) {
+	o.Stage = &v
+}
+
+func (o UpdateBulkBatchRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Preset != nil {
+		toSerialize["preset"] = o.Preset
+	}
+	if o.IdentifyRoute != nil {
+		toSerialize["identifyRoute"] = o.IdentifyRoute
+	}
+	if o.Destinations != nil {
+		toSerialize["destinations"] = o.Destinations
+	}
+	if o.Options != nil {
+		toSerialize["options"] = o.Options
+	}
+	if o.Stage != nil {
+		toSerialize["stage"] = o.Stage
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateBulkBatchRequest struct {
+	value *UpdateBulkBatchRequest
+	isSet bool
+}
+
+func (v NullableUpdateBulkBatchRequest) Get() *UpdateBulkBatchRequest {
+	return v.value
+}
+
+func (v *NullableUpdateBulkBatchRequest) Set(val *UpdateBulkBatchRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateBulkBatchRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateBulkBatchRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateBulkBatchRequest(val *UpdateBulkBatchRequest) *NullableUpdateBulkBatchRequest {
+	return &NullableUpdateBulkBatchRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateBulkBatchRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateBulkBatchRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateBulkBatchRequestOptions Merged into the stored options, not replacing them.
+type UpdateBulkBatchRequestOptions struct {
+	Rows *float32 `json:"rows,omitempty"`
+	Cols *float32 `json:"cols,omitempty"`
+	DetailCrops *bool `json:"detailCrops,omitempty"`
+	PricingRule *UpdateBulkBatchRequestOptionsPricingRule `json:"pricingRule,omitempty"`
+	Condition NullableString `json:"condition,omitempty"`
+	PriceRule NullableUpdateBulkBatchRequestOptionsPriceRule `json:"priceRule,omitempty"`
+	TemplateId *string `json:"templateId,omitempty"`
+	Grouping *string `json:"grouping,omitempty"`
+	PhotosPerItem *float32 `json:"photosPerItem,omitempty"`
+	MagicMode *string `json:"magicMode,omitempty"`
+}
+
+// NewUpdateBulkBatchRequestOptions instantiates a new UpdateBulkBatchRequestOptions object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateBulkBatchRequestOptions() *UpdateBulkBatchRequestOptions {
+	this := UpdateBulkBatchRequestOptions{}
+	return &this
+}
+
+// NewUpdateBulkBatchRequestOptionsWithDefaults instantiates a new UpdateBulkBatchRequestOptions object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateBulkBatchRequestOptionsWithDefaults() *UpdateBulkBatchRequestOptions {
+	this := UpdateBulkBatchRequestOptions{}
+	return &this
+}
+
+// GetRows returns the Rows field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequestOptions) GetRows() float32 {
+	if o == nil || o.Rows == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Rows
+}
+
+// GetRowsOk returns a tuple with the Rows field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequestOptions) GetRowsOk() (*float32, bool) {
+	if o == nil || o.Rows == nil {
+		return nil, false
+	}
+	return o.Rows, true
+}
+
+// HasRows returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequestOptions) HasRows() bool {
+	if o != nil && o.Rows != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRows gets a reference to the given float32 and assigns it to the Rows field.
+func (o *UpdateBulkBatchRequestOptions) SetRows(v float32) {
+	o.Rows = &v
+}
+
+// GetCols returns the Cols field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequestOptions) GetCols() float32 {
+	if o == nil || o.Cols == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Cols
+}
+
+// GetColsOk returns a tuple with the Cols field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequestOptions) GetColsOk() (*float32, bool) {
+	if o == nil || o.Cols == nil {
+		return nil, false
+	}
+	return o.Cols, true
+}
+
+// HasCols returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequestOptions) HasCols() bool {
+	if o != nil && o.Cols != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCols gets a reference to the given float32 and assigns it to the Cols field.
+func (o *UpdateBulkBatchRequestOptions) SetCols(v float32) {
+	o.Cols = &v
+}
+
+// GetDetailCrops returns the DetailCrops field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequestOptions) GetDetailCrops() bool {
+	if o == nil || o.DetailCrops == nil {
+		var ret bool
+		return ret
+	}
+	return *o.DetailCrops
+}
+
+// GetDetailCropsOk returns a tuple with the DetailCrops field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequestOptions) GetDetailCropsOk() (*bool, bool) {
+	if o == nil || o.DetailCrops == nil {
+		return nil, false
+	}
+	return o.DetailCrops, true
+}
+
+// HasDetailCrops returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequestOptions) HasDetailCrops() bool {
+	if o != nil && o.DetailCrops != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDetailCrops gets a reference to the given bool and assigns it to the DetailCrops field.
+func (o *UpdateBulkBatchRequestOptions) SetDetailCrops(v bool) {
+	o.DetailCrops = &v
+}
+
+// GetPricingRule returns the PricingRule field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequestOptions) GetPricingRule() UpdateBulkBatchRequestOptionsPricingRule {
+	if o == nil || o.PricingRule == nil {
+		var ret UpdateBulkBatchRequestOptionsPricingRule
+		return ret
+	}
+	return *o.PricingRule
+}
+
+// GetPricingRuleOk returns a tuple with the PricingRule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequestOptions) GetPricingRuleOk() (*UpdateBulkBatchRequestOptionsPricingRule, bool) {
+	if o == nil || o.PricingRule == nil {
+		return nil, false
+	}
+	return o.PricingRule, true
+}
+
+// HasPricingRule returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequestOptions) HasPricingRule() bool {
+	if o != nil && o.PricingRule != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPricingRule gets a reference to the given UpdateBulkBatchRequestOptionsPricingRule and assigns it to the PricingRule field.
+func (o *UpdateBulkBatchRequestOptions) SetPricingRule(v UpdateBulkBatchRequestOptionsPricingRule) {
+	o.PricingRule = &v
+}
+
+// GetCondition returns the Condition field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBulkBatchRequestOptions) GetCondition() string {
+	if o == nil || o.Condition.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Condition.Get()
+}
+
+// GetConditionOk returns a tuple with the Condition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBulkBatchRequestOptions) GetConditionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Condition.Get(), o.Condition.IsSet()
+}
+
+// HasCondition returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequestOptions) HasCondition() bool {
+	if o != nil && o.Condition.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCondition gets a reference to the given NullableString and assigns it to the Condition field.
+func (o *UpdateBulkBatchRequestOptions) SetCondition(v string) {
+	o.Condition.Set(&v)
+}
+// SetConditionNil sets the value for Condition to be an explicit nil
+func (o *UpdateBulkBatchRequestOptions) SetConditionNil() {
+	o.Condition.Set(nil)
+}
+
+// UnsetCondition ensures that no value is present for Condition, not even an explicit nil
+func (o *UpdateBulkBatchRequestOptions) UnsetCondition() {
+	o.Condition.Unset()
+}
+
+// GetPriceRule returns the PriceRule field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBulkBatchRequestOptions) GetPriceRule() UpdateBulkBatchRequestOptionsPriceRule {
+	if o == nil || o.PriceRule.Get() == nil {
+		var ret UpdateBulkBatchRequestOptionsPriceRule
+		return ret
+	}
+	return *o.PriceRule.Get()
+}
+
+// GetPriceRuleOk returns a tuple with the PriceRule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBulkBatchRequestOptions) GetPriceRuleOk() (*UpdateBulkBatchRequestOptionsPriceRule, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PriceRule.Get(), o.PriceRule.IsSet()
+}
+
+// HasPriceRule returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequestOptions) HasPriceRule() bool {
+	if o != nil && o.PriceRule.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPriceRule gets a reference to the given NullableUpdateBulkBatchRequestOptionsPriceRule and assigns it to the PriceRule field.
+func (o *UpdateBulkBatchRequestOptions) SetPriceRule(v UpdateBulkBatchRequestOptionsPriceRule) {
+	o.PriceRule.Set(&v)
+}
+// SetPriceRuleNil sets the value for PriceRule to be an explicit nil
+func (o *UpdateBulkBatchRequestOptions) SetPriceRuleNil() {
+	o.PriceRule.Set(nil)
+}
+
+// UnsetPriceRule ensures that no value is present for PriceRule, not even an explicit nil
+func (o *UpdateBulkBatchRequestOptions) UnsetPriceRule() {
+	o.PriceRule.Unset()
+}
+
+// GetTemplateId returns the TemplateId field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequestOptions) GetTemplateId() string {
+	if o == nil || o.TemplateId == nil {
+		var ret string
+		return ret
+	}
+	return *o.TemplateId
+}
+
+// GetTemplateIdOk returns a tuple with the TemplateId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequestOptions) GetTemplateIdOk() (*string, bool) {
+	if o == nil || o.TemplateId == nil {
+		return nil, false
+	}
+	return o.TemplateId, true
+}
+
+// HasTemplateId returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequestOptions) HasTemplateId() bool {
+	if o != nil && o.TemplateId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTemplateId gets a reference to the given string and assigns it to the TemplateId field.
+func (o *UpdateBulkBatchRequestOptions) SetTemplateId(v string) {
+	o.TemplateId = &v
+}
+
+// GetGrouping returns the Grouping field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequestOptions) GetGrouping() string {
+	if o == nil || o.Grouping == nil {
+		var ret string
+		return ret
+	}
+	return *o.Grouping
+}
+
+// GetGroupingOk returns a tuple with the Grouping field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequestOptions) GetGroupingOk() (*string, bool) {
+	if o == nil || o.Grouping == nil {
+		return nil, false
+	}
+	return o.Grouping, true
+}
+
+// HasGrouping returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequestOptions) HasGrouping() bool {
+	if o != nil && o.Grouping != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetGrouping gets a reference to the given string and assigns it to the Grouping field.
+func (o *UpdateBulkBatchRequestOptions) SetGrouping(v string) {
+	o.Grouping = &v
+}
+
+// GetPhotosPerItem returns the PhotosPerItem field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequestOptions) GetPhotosPerItem() float32 {
+	if o == nil || o.PhotosPerItem == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PhotosPerItem
+}
+
+// GetPhotosPerItemOk returns a tuple with the PhotosPerItem field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequestOptions) GetPhotosPerItemOk() (*float32, bool) {
+	if o == nil || o.PhotosPerItem == nil {
+		return nil, false
+	}
+	return o.PhotosPerItem, true
+}
+
+// HasPhotosPerItem returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequestOptions) HasPhotosPerItem() bool {
+	if o != nil && o.PhotosPerItem != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPhotosPerItem gets a reference to the given float32 and assigns it to the PhotosPerItem field.
+func (o *UpdateBulkBatchRequestOptions) SetPhotosPerItem(v float32) {
+	o.PhotosPerItem = &v
+}
+
+// GetMagicMode returns the MagicMode field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequestOptions) GetMagicMode() string {
+	if o == nil || o.MagicMode == nil {
+		var ret string
+		return ret
+	}
+	return *o.MagicMode
+}
+
+// GetMagicModeOk returns a tuple with the MagicMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequestOptions) GetMagicModeOk() (*string, bool) {
+	if o == nil || o.MagicMode == nil {
+		return nil, false
+	}
+	return o.MagicMode, true
+}
+
+// HasMagicMode returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequestOptions) HasMagicMode() bool {
+	if o != nil && o.MagicMode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMagicMode gets a reference to the given string and assigns it to the MagicMode field.
+func (o *UpdateBulkBatchRequestOptions) SetMagicMode(v string) {
+	o.MagicMode = &v
+}
+
+func (o UpdateBulkBatchRequestOptions) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Rows != nil {
+		toSerialize["rows"] = o.Rows
+	}
+	if o.Cols != nil {
+		toSerialize["cols"] = o.Cols
+	}
+	if o.DetailCrops != nil {
+		toSerialize["detailCrops"] = o.DetailCrops
+	}
+	if o.PricingRule != nil {
+		toSerialize["pricingRule"] = o.PricingRule
+	}
+	if o.Condition.IsSet() {
+		toSerialize["condition"] = o.Condition.Get()
+	}
+	if o.PriceRule.IsSet() {
+		toSerialize["priceRule"] = o.PriceRule.Get()
+	}
+	if o.TemplateId != nil {
+		toSerialize["templateId"] = o.TemplateId
+	}
+	if o.Grouping != nil {
+		toSerialize["grouping"] = o.Grouping
+	}
+	if o.PhotosPerItem != nil {
+		toSerialize["photosPerItem"] = o.PhotosPerItem
+	}
+	if o.MagicMode != nil {
+		toSerialize["magicMode"] = o.MagicMode
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateBulkBatchRequestOptions struct {
+	value *UpdateBulkBatchRequestOptions
+	isSet bool
+}
+
+func (v NullableUpdateBulkBatchRequestOptions) Get() *UpdateBulkBatchRequestOptions {
+	return v.value
+}
+
+func (v *NullableUpdateBulkBatchRequestOptions) Set(val *UpdateBulkBatchRequestOptions) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateBulkBatchRequestOptions) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateBulkBatchRequestOptions) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateBulkBatchRequestOptions(val *UpdateBulkBatchRequestOptions) *NullableUpdateBulkBatchRequestOptions {
+	return &NullableUpdateBulkBatchRequestOptions{value: val, isSet: true}
+}
+
+func (v NullableUpdateBulkBatchRequestOptions) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateBulkBatchRequestOptions) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateBulkBatchRequestOptionsPriceRule struct for UpdateBulkBatchRequestOptionsPriceRule
+type UpdateBulkBatchRequestOptionsPriceRule struct {
+	Kind string `json:"kind"`
+	Pct *float32 `json:"pct,omitempty"`
+}
+
+// NewUpdateBulkBatchRequestOptionsPriceRule instantiates a new UpdateBulkBatchRequestOptionsPriceRule object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateBulkBatchRequestOptionsPriceRule(kind string) *UpdateBulkBatchRequestOptionsPriceRule {
+	this := UpdateBulkBatchRequestOptionsPriceRule{}
+	this.Kind = kind
+	return &this
+}
+
+// NewUpdateBulkBatchRequestOptionsPriceRuleWithDefaults instantiates a new UpdateBulkBatchRequestOptionsPriceRule object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateBulkBatchRequestOptionsPriceRuleWithDefaults() *UpdateBulkBatchRequestOptionsPriceRule {
+	this := UpdateBulkBatchRequestOptionsPriceRule{}
+	return &this
+}
+
+// GetKind returns the Kind field value
+func (o *UpdateBulkBatchRequestOptionsPriceRule) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequestOptionsPriceRule) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *UpdateBulkBatchRequestOptionsPriceRule) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetPct returns the Pct field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequestOptionsPriceRule) GetPct() float32 {
+	if o == nil || o.Pct == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Pct
+}
+
+// GetPctOk returns a tuple with the Pct field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequestOptionsPriceRule) GetPctOk() (*float32, bool) {
+	if o == nil || o.Pct == nil {
+		return nil, false
+	}
+	return o.Pct, true
+}
+
+// HasPct returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequestOptionsPriceRule) HasPct() bool {
+	if o != nil && o.Pct != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPct gets a reference to the given float32 and assigns it to the Pct field.
+func (o *UpdateBulkBatchRequestOptionsPriceRule) SetPct(v float32) {
+	o.Pct = &v
+}
+
+func (o UpdateBulkBatchRequestOptionsPriceRule) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if o.Pct != nil {
+		toSerialize["pct"] = o.Pct
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateBulkBatchRequestOptionsPriceRule struct {
+	value *UpdateBulkBatchRequestOptionsPriceRule
+	isSet bool
+}
+
+func (v NullableUpdateBulkBatchRequestOptionsPriceRule) Get() *UpdateBulkBatchRequestOptionsPriceRule {
+	return v.value
+}
+
+func (v *NullableUpdateBulkBatchRequestOptionsPriceRule) Set(val *UpdateBulkBatchRequestOptionsPriceRule) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateBulkBatchRequestOptionsPriceRule) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateBulkBatchRequestOptionsPriceRule) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateBulkBatchRequestOptionsPriceRule(val *UpdateBulkBatchRequestOptionsPriceRule) *NullableUpdateBulkBatchRequestOptionsPriceRule {
+	return &NullableUpdateBulkBatchRequestOptionsPriceRule{value: val, isSet: true}
+}
+
+func (v NullableUpdateBulkBatchRequestOptionsPriceRule) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateBulkBatchRequestOptionsPriceRule) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateBulkBatchRequestOptionsPricingRule struct for UpdateBulkBatchRequestOptionsPricingRule
+type UpdateBulkBatchRequestOptionsPricingRule struct {
+	PercentOfMarket *float32 `json:"percentOfMarket,omitempty"`
+	FloorCents *float32 `json:"floorCents,omitempty"`
+	CeilingCents *float32 `json:"ceilingCents,omitempty"`
+	RoundToCents *float32 `json:"roundToCents,omitempty"`
+	Bands []map[string]interface{} `json:"bands,omitempty"`
+}
+
+// NewUpdateBulkBatchRequestOptionsPricingRule instantiates a new UpdateBulkBatchRequestOptionsPricingRule object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateBulkBatchRequestOptionsPricingRule() *UpdateBulkBatchRequestOptionsPricingRule {
+	this := UpdateBulkBatchRequestOptionsPricingRule{}
+	return &this
+}
+
+// NewUpdateBulkBatchRequestOptionsPricingRuleWithDefaults instantiates a new UpdateBulkBatchRequestOptionsPricingRule object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateBulkBatchRequestOptionsPricingRuleWithDefaults() *UpdateBulkBatchRequestOptionsPricingRule {
+	this := UpdateBulkBatchRequestOptionsPricingRule{}
+	return &this
+}
+
+// GetPercentOfMarket returns the PercentOfMarket field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) GetPercentOfMarket() float32 {
+	if o == nil || o.PercentOfMarket == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PercentOfMarket
+}
+
+// GetPercentOfMarketOk returns a tuple with the PercentOfMarket field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) GetPercentOfMarketOk() (*float32, bool) {
+	if o == nil || o.PercentOfMarket == nil {
+		return nil, false
+	}
+	return o.PercentOfMarket, true
+}
+
+// HasPercentOfMarket returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) HasPercentOfMarket() bool {
+	if o != nil && o.PercentOfMarket != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPercentOfMarket gets a reference to the given float32 and assigns it to the PercentOfMarket field.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) SetPercentOfMarket(v float32) {
+	o.PercentOfMarket = &v
+}
+
+// GetFloorCents returns the FloorCents field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) GetFloorCents() float32 {
+	if o == nil || o.FloorCents == nil {
+		var ret float32
+		return ret
+	}
+	return *o.FloorCents
+}
+
+// GetFloorCentsOk returns a tuple with the FloorCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) GetFloorCentsOk() (*float32, bool) {
+	if o == nil || o.FloorCents == nil {
+		return nil, false
+	}
+	return o.FloorCents, true
+}
+
+// HasFloorCents returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) HasFloorCents() bool {
+	if o != nil && o.FloorCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFloorCents gets a reference to the given float32 and assigns it to the FloorCents field.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) SetFloorCents(v float32) {
+	o.FloorCents = &v
+}
+
+// GetCeilingCents returns the CeilingCents field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) GetCeilingCents() float32 {
+	if o == nil || o.CeilingCents == nil {
+		var ret float32
+		return ret
+	}
+	return *o.CeilingCents
+}
+
+// GetCeilingCentsOk returns a tuple with the CeilingCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) GetCeilingCentsOk() (*float32, bool) {
+	if o == nil || o.CeilingCents == nil {
+		return nil, false
+	}
+	return o.CeilingCents, true
+}
+
+// HasCeilingCents returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) HasCeilingCents() bool {
+	if o != nil && o.CeilingCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCeilingCents gets a reference to the given float32 and assigns it to the CeilingCents field.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) SetCeilingCents(v float32) {
+	o.CeilingCents = &v
+}
+
+// GetRoundToCents returns the RoundToCents field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) GetRoundToCents() float32 {
+	if o == nil || o.RoundToCents == nil {
+		var ret float32
+		return ret
+	}
+	return *o.RoundToCents
+}
+
+// GetRoundToCentsOk returns a tuple with the RoundToCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) GetRoundToCentsOk() (*float32, bool) {
+	if o == nil || o.RoundToCents == nil {
+		return nil, false
+	}
+	return o.RoundToCents, true
+}
+
+// HasRoundToCents returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) HasRoundToCents() bool {
+	if o != nil && o.RoundToCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRoundToCents gets a reference to the given float32 and assigns it to the RoundToCents field.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) SetRoundToCents(v float32) {
+	o.RoundToCents = &v
+}
+
+// GetBands returns the Bands field value if set, zero value otherwise.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) GetBands() []map[string]interface{} {
+	if o == nil || o.Bands == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Bands
+}
+
+// GetBandsOk returns a tuple with the Bands field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) GetBandsOk() ([]map[string]interface{}, bool) {
+	if o == nil || o.Bands == nil {
+		return nil, false
+	}
+	return o.Bands, true
+}
+
+// HasBands returns a boolean if a field has been set.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) HasBands() bool {
+	if o != nil && o.Bands != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBands gets a reference to the given []map[string]interface{} and assigns it to the Bands field.
+func (o *UpdateBulkBatchRequestOptionsPricingRule) SetBands(v []map[string]interface{}) {
+	o.Bands = v
+}
+
+func (o UpdateBulkBatchRequestOptionsPricingRule) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.PercentOfMarket != nil {
+		toSerialize["percentOfMarket"] = o.PercentOfMarket
+	}
+	if o.FloorCents != nil {
+		toSerialize["floorCents"] = o.FloorCents
+	}
+	if o.CeilingCents != nil {
+		toSerialize["ceilingCents"] = o.CeilingCents
+	}
+	if o.RoundToCents != nil {
+		toSerialize["roundToCents"] = o.RoundToCents
+	}
+	if o.Bands != nil {
+		toSerialize["bands"] = o.Bands
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateBulkBatchRequestOptionsPricingRule struct {
+	value *UpdateBulkBatchRequestOptionsPricingRule
+	isSet bool
+}
+
+func (v NullableUpdateBulkBatchRequestOptionsPricingRule) Get() *UpdateBulkBatchRequestOptionsPricingRule {
+	return v.value
+}
+
+func (v *NullableUpdateBulkBatchRequestOptionsPricingRule) Set(val *UpdateBulkBatchRequestOptionsPricingRule) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateBulkBatchRequestOptionsPricingRule) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateBulkBatchRequestOptionsPricingRule) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateBulkBatchRequestOptionsPricingRule(val *UpdateBulkBatchRequestOptionsPricingRule) *NullableUpdateBulkBatchRequestOptionsPricingRule {
+	return &NullableUpdateBulkBatchRequestOptionsPricingRule{value: val, isSet: true}
+}
+
+func (v NullableUpdateBulkBatchRequestOptionsPricingRule) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateBulkBatchRequestOptionsPricingRule) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

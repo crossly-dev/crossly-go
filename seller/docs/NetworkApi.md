@@ -310,7 +310,7 @@ Name | Type | Description  | Notes
 
 ## UpdateNetworkPool
 
-> OkResponse UpdateNetworkPool(ctx).Execute()
+> OkResponse UpdateNetworkPool(ctx).UpdateNetworkPoolRequest(updateNetworkPoolRequest).Execute()
 
 Update per-action toggles + platforms on pool membership.
 
@@ -327,10 +327,11 @@ import (
 )
 
 func main() {
+    updateNetworkPoolRequest := *openapiclient.NewUpdateNetworkPoolRequest() // UpdateNetworkPoolRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.NetworkApi.UpdateNetworkPool(context.Background()).Execute()
+    resp, r, err := apiClient.NetworkApi.UpdateNetworkPool(context.Background()).UpdateNetworkPoolRequest(updateNetworkPoolRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `NetworkApi.UpdateNetworkPool``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -342,12 +343,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateNetworkPoolRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateNetworkPoolRequest** | **UpdateNetworkPoolRequest** |  | 
 
 ### Return type
 
@@ -359,7 +364,7 @@ Other parameters are passed through a pointer to a apiUpdateNetworkPoolRequest s
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

@@ -14,6 +14,360 @@ import (
 	"encoding/json"
 )
 
+// CreateAdOffsiteCampaignRequest struct for CreateAdOffsiteCampaignRequest
+type CreateAdOffsiteCampaignRequest struct {
+	Network string `json:"network"`
+	Category string `json:"category"`
+	Title string `json:"title"`
+	PriceCents float32 `json:"priceCents"`
+	LandingUrl string `json:"landingUrl"`
+	DailyBudgetCents float32 `json:"dailyBudgetCents"`
+	ListingId NullableString `json:"listingId,omitempty"`
+	Condition *string `json:"condition,omitempty"`
+	ImageUrl *string `json:"imageUrl,omitempty"`
+}
+
+// NewCreateAdOffsiteCampaignRequest instantiates a new CreateAdOffsiteCampaignRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAdOffsiteCampaignRequest(network string, category string, title string, priceCents float32, landingUrl string, dailyBudgetCents float32) *CreateAdOffsiteCampaignRequest {
+	this := CreateAdOffsiteCampaignRequest{}
+	this.Network = network
+	this.Category = category
+	this.Title = title
+	this.PriceCents = priceCents
+	this.LandingUrl = landingUrl
+	this.DailyBudgetCents = dailyBudgetCents
+	return &this
+}
+
+// NewCreateAdOffsiteCampaignRequestWithDefaults instantiates a new CreateAdOffsiteCampaignRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAdOffsiteCampaignRequestWithDefaults() *CreateAdOffsiteCampaignRequest {
+	this := CreateAdOffsiteCampaignRequest{}
+	return &this
+}
+
+// GetNetwork returns the Network field value
+func (o *CreateAdOffsiteCampaignRequest) GetNetwork() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Network
+}
+
+// GetNetworkOk returns a tuple with the Network field value
+// and a boolean to check if the value has been set.
+func (o *CreateAdOffsiteCampaignRequest) GetNetworkOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Network, true
+}
+
+// SetNetwork sets field value
+func (o *CreateAdOffsiteCampaignRequest) SetNetwork(v string) {
+	o.Network = v
+}
+
+// GetCategory returns the Category field value
+func (o *CreateAdOffsiteCampaignRequest) GetCategory() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Category
+}
+
+// GetCategoryOk returns a tuple with the Category field value
+// and a boolean to check if the value has been set.
+func (o *CreateAdOffsiteCampaignRequest) GetCategoryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Category, true
+}
+
+// SetCategory sets field value
+func (o *CreateAdOffsiteCampaignRequest) SetCategory(v string) {
+	o.Category = v
+}
+
+// GetTitle returns the Title field value
+func (o *CreateAdOffsiteCampaignRequest) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *CreateAdOffsiteCampaignRequest) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *CreateAdOffsiteCampaignRequest) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetPriceCents returns the PriceCents field value
+func (o *CreateAdOffsiteCampaignRequest) GetPriceCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PriceCents
+}
+
+// GetPriceCentsOk returns a tuple with the PriceCents field value
+// and a boolean to check if the value has been set.
+func (o *CreateAdOffsiteCampaignRequest) GetPriceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PriceCents, true
+}
+
+// SetPriceCents sets field value
+func (o *CreateAdOffsiteCampaignRequest) SetPriceCents(v float32) {
+	o.PriceCents = v
+}
+
+// GetLandingUrl returns the LandingUrl field value
+func (o *CreateAdOffsiteCampaignRequest) GetLandingUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.LandingUrl
+}
+
+// GetLandingUrlOk returns a tuple with the LandingUrl field value
+// and a boolean to check if the value has been set.
+func (o *CreateAdOffsiteCampaignRequest) GetLandingUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LandingUrl, true
+}
+
+// SetLandingUrl sets field value
+func (o *CreateAdOffsiteCampaignRequest) SetLandingUrl(v string) {
+	o.LandingUrl = v
+}
+
+// GetDailyBudgetCents returns the DailyBudgetCents field value
+func (o *CreateAdOffsiteCampaignRequest) GetDailyBudgetCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.DailyBudgetCents
+}
+
+// GetDailyBudgetCentsOk returns a tuple with the DailyBudgetCents field value
+// and a boolean to check if the value has been set.
+func (o *CreateAdOffsiteCampaignRequest) GetDailyBudgetCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DailyBudgetCents, true
+}
+
+// SetDailyBudgetCents sets field value
+func (o *CreateAdOffsiteCampaignRequest) SetDailyBudgetCents(v float32) {
+	o.DailyBudgetCents = v
+}
+
+// GetListingId returns the ListingId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateAdOffsiteCampaignRequest) GetListingId() string {
+	if o == nil || o.ListingId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ListingId.Get()
+}
+
+// GetListingIdOk returns a tuple with the ListingId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateAdOffsiteCampaignRequest) GetListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ListingId.Get(), o.ListingId.IsSet()
+}
+
+// HasListingId returns a boolean if a field has been set.
+func (o *CreateAdOffsiteCampaignRequest) HasListingId() bool {
+	if o != nil && o.ListingId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetListingId gets a reference to the given NullableString and assigns it to the ListingId field.
+func (o *CreateAdOffsiteCampaignRequest) SetListingId(v string) {
+	o.ListingId.Set(&v)
+}
+// SetListingIdNil sets the value for ListingId to be an explicit nil
+func (o *CreateAdOffsiteCampaignRequest) SetListingIdNil() {
+	o.ListingId.Set(nil)
+}
+
+// UnsetListingId ensures that no value is present for ListingId, not even an explicit nil
+func (o *CreateAdOffsiteCampaignRequest) UnsetListingId() {
+	o.ListingId.Unset()
+}
+
+// GetCondition returns the Condition field value if set, zero value otherwise.
+func (o *CreateAdOffsiteCampaignRequest) GetCondition() string {
+	if o == nil || o.Condition == nil {
+		var ret string
+		return ret
+	}
+	return *o.Condition
+}
+
+// GetConditionOk returns a tuple with the Condition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAdOffsiteCampaignRequest) GetConditionOk() (*string, bool) {
+	if o == nil || o.Condition == nil {
+		return nil, false
+	}
+	return o.Condition, true
+}
+
+// HasCondition returns a boolean if a field has been set.
+func (o *CreateAdOffsiteCampaignRequest) HasCondition() bool {
+	if o != nil && o.Condition != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCondition gets a reference to the given string and assigns it to the Condition field.
+func (o *CreateAdOffsiteCampaignRequest) SetCondition(v string) {
+	o.Condition = &v
+}
+
+// GetImageUrl returns the ImageUrl field value if set, zero value otherwise.
+func (o *CreateAdOffsiteCampaignRequest) GetImageUrl() string {
+	if o == nil || o.ImageUrl == nil {
+		var ret string
+		return ret
+	}
+	return *o.ImageUrl
+}
+
+// GetImageUrlOk returns a tuple with the ImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAdOffsiteCampaignRequest) GetImageUrlOk() (*string, bool) {
+	if o == nil || o.ImageUrl == nil {
+		return nil, false
+	}
+	return o.ImageUrl, true
+}
+
+// HasImageUrl returns a boolean if a field has been set.
+func (o *CreateAdOffsiteCampaignRequest) HasImageUrl() bool {
+	if o != nil && o.ImageUrl != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetImageUrl gets a reference to the given string and assigns it to the ImageUrl field.
+func (o *CreateAdOffsiteCampaignRequest) SetImageUrl(v string) {
+	o.ImageUrl = &v
+}
+
+func (o CreateAdOffsiteCampaignRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["network"] = o.Network
+	}
+	if true {
+		toSerialize["category"] = o.Category
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if true {
+		toSerialize["priceCents"] = o.PriceCents
+	}
+	if true {
+		toSerialize["landingUrl"] = o.LandingUrl
+	}
+	if true {
+		toSerialize["dailyBudgetCents"] = o.DailyBudgetCents
+	}
+	if o.ListingId.IsSet() {
+		toSerialize["listingId"] = o.ListingId.Get()
+	}
+	if o.Condition != nil {
+		toSerialize["condition"] = o.Condition
+	}
+	if o.ImageUrl != nil {
+		toSerialize["imageUrl"] = o.ImageUrl
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAdOffsiteCampaignRequest struct {
+	value *CreateAdOffsiteCampaignRequest
+	isSet bool
+}
+
+func (v NullableCreateAdOffsiteCampaignRequest) Get() *CreateAdOffsiteCampaignRequest {
+	return v.value
+}
+
+func (v *NullableCreateAdOffsiteCampaignRequest) Set(val *CreateAdOffsiteCampaignRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAdOffsiteCampaignRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAdOffsiteCampaignRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAdOffsiteCampaignRequest(val *CreateAdOffsiteCampaignRequest) *NullableCreateAdOffsiteCampaignRequest {
+	return &NullableCreateAdOffsiteCampaignRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateAdOffsiteCampaignRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAdOffsiteCampaignRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateAdOffsiteCampaignResponse struct for CreateAdOffsiteCampaignResponse
 type CreateAdOffsiteCampaignResponse struct {
 	Data CreateAdOffsiteCampaignResponseData `json:"data"`
@@ -1972,6 +2326,241 @@ func (v NullableGetAdOffsiteResponseDataTerms) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableGetAdOffsiteResponseDataTerms) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateAdOffsiteRequest struct for UpdateAdOffsiteRequest
+type UpdateAdOffsiteRequest struct {
+	Enabled bool `json:"enabled"`
+	MaxOffsiteShareBps *float32 `json:"maxOffsiteShareBps,omitempty"`
+	MinReturnBps *float32 `json:"minReturnBps,omitempty"`
+	ReturnWindowDays *float32 `json:"returnWindowDays,omitempty"`
+	AllowedNetworks []string `json:"allowedNetworks,omitempty"`
+}
+
+// NewUpdateAdOffsiteRequest instantiates a new UpdateAdOffsiteRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateAdOffsiteRequest(enabled bool) *UpdateAdOffsiteRequest {
+	this := UpdateAdOffsiteRequest{}
+	this.Enabled = enabled
+	return &this
+}
+
+// NewUpdateAdOffsiteRequestWithDefaults instantiates a new UpdateAdOffsiteRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateAdOffsiteRequestWithDefaults() *UpdateAdOffsiteRequest {
+	this := UpdateAdOffsiteRequest{}
+	return &this
+}
+
+// GetEnabled returns the Enabled field value
+func (o *UpdateAdOffsiteRequest) GetEnabled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value
+// and a boolean to check if the value has been set.
+func (o *UpdateAdOffsiteRequest) GetEnabledOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Enabled, true
+}
+
+// SetEnabled sets field value
+func (o *UpdateAdOffsiteRequest) SetEnabled(v bool) {
+	o.Enabled = v
+}
+
+// GetMaxOffsiteShareBps returns the MaxOffsiteShareBps field value if set, zero value otherwise.
+func (o *UpdateAdOffsiteRequest) GetMaxOffsiteShareBps() float32 {
+	if o == nil || o.MaxOffsiteShareBps == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MaxOffsiteShareBps
+}
+
+// GetMaxOffsiteShareBpsOk returns a tuple with the MaxOffsiteShareBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateAdOffsiteRequest) GetMaxOffsiteShareBpsOk() (*float32, bool) {
+	if o == nil || o.MaxOffsiteShareBps == nil {
+		return nil, false
+	}
+	return o.MaxOffsiteShareBps, true
+}
+
+// HasMaxOffsiteShareBps returns a boolean if a field has been set.
+func (o *UpdateAdOffsiteRequest) HasMaxOffsiteShareBps() bool {
+	if o != nil && o.MaxOffsiteShareBps != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxOffsiteShareBps gets a reference to the given float32 and assigns it to the MaxOffsiteShareBps field.
+func (o *UpdateAdOffsiteRequest) SetMaxOffsiteShareBps(v float32) {
+	o.MaxOffsiteShareBps = &v
+}
+
+// GetMinReturnBps returns the MinReturnBps field value if set, zero value otherwise.
+func (o *UpdateAdOffsiteRequest) GetMinReturnBps() float32 {
+	if o == nil || o.MinReturnBps == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MinReturnBps
+}
+
+// GetMinReturnBpsOk returns a tuple with the MinReturnBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateAdOffsiteRequest) GetMinReturnBpsOk() (*float32, bool) {
+	if o == nil || o.MinReturnBps == nil {
+		return nil, false
+	}
+	return o.MinReturnBps, true
+}
+
+// HasMinReturnBps returns a boolean if a field has been set.
+func (o *UpdateAdOffsiteRequest) HasMinReturnBps() bool {
+	if o != nil && o.MinReturnBps != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMinReturnBps gets a reference to the given float32 and assigns it to the MinReturnBps field.
+func (o *UpdateAdOffsiteRequest) SetMinReturnBps(v float32) {
+	o.MinReturnBps = &v
+}
+
+// GetReturnWindowDays returns the ReturnWindowDays field value if set, zero value otherwise.
+func (o *UpdateAdOffsiteRequest) GetReturnWindowDays() float32 {
+	if o == nil || o.ReturnWindowDays == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ReturnWindowDays
+}
+
+// GetReturnWindowDaysOk returns a tuple with the ReturnWindowDays field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateAdOffsiteRequest) GetReturnWindowDaysOk() (*float32, bool) {
+	if o == nil || o.ReturnWindowDays == nil {
+		return nil, false
+	}
+	return o.ReturnWindowDays, true
+}
+
+// HasReturnWindowDays returns a boolean if a field has been set.
+func (o *UpdateAdOffsiteRequest) HasReturnWindowDays() bool {
+	if o != nil && o.ReturnWindowDays != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReturnWindowDays gets a reference to the given float32 and assigns it to the ReturnWindowDays field.
+func (o *UpdateAdOffsiteRequest) SetReturnWindowDays(v float32) {
+	o.ReturnWindowDays = &v
+}
+
+// GetAllowedNetworks returns the AllowedNetworks field value if set, zero value otherwise.
+func (o *UpdateAdOffsiteRequest) GetAllowedNetworks() []string {
+	if o == nil || o.AllowedNetworks == nil {
+		var ret []string
+		return ret
+	}
+	return o.AllowedNetworks
+}
+
+// GetAllowedNetworksOk returns a tuple with the AllowedNetworks field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateAdOffsiteRequest) GetAllowedNetworksOk() ([]string, bool) {
+	if o == nil || o.AllowedNetworks == nil {
+		return nil, false
+	}
+	return o.AllowedNetworks, true
+}
+
+// HasAllowedNetworks returns a boolean if a field has been set.
+func (o *UpdateAdOffsiteRequest) HasAllowedNetworks() bool {
+	if o != nil && o.AllowedNetworks != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowedNetworks gets a reference to the given []string and assigns it to the AllowedNetworks field.
+func (o *UpdateAdOffsiteRequest) SetAllowedNetworks(v []string) {
+	o.AllowedNetworks = v
+}
+
+func (o UpdateAdOffsiteRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["enabled"] = o.Enabled
+	}
+	if o.MaxOffsiteShareBps != nil {
+		toSerialize["maxOffsiteShareBps"] = o.MaxOffsiteShareBps
+	}
+	if o.MinReturnBps != nil {
+		toSerialize["minReturnBps"] = o.MinReturnBps
+	}
+	if o.ReturnWindowDays != nil {
+		toSerialize["returnWindowDays"] = o.ReturnWindowDays
+	}
+	if o.AllowedNetworks != nil {
+		toSerialize["allowedNetworks"] = o.AllowedNetworks
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateAdOffsiteRequest struct {
+	value *UpdateAdOffsiteRequest
+	isSet bool
+}
+
+func (v NullableUpdateAdOffsiteRequest) Get() *UpdateAdOffsiteRequest {
+	return v.value
+}
+
+func (v *NullableUpdateAdOffsiteRequest) Set(val *UpdateAdOffsiteRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateAdOffsiteRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateAdOffsiteRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateAdOffsiteRequest(val *UpdateAdOffsiteRequest) *NullableUpdateAdOffsiteRequest {
+	return &NullableUpdateAdOffsiteRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateAdOffsiteRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateAdOffsiteRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

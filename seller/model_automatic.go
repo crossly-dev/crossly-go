@@ -15,6 +15,758 @@ import (
 	"fmt"
 )
 
+// CreateAutomaticDiscountPreviewRequest struct for CreateAutomaticDiscountPreviewRequest
+type CreateAutomaticDiscountPreviewRequest struct {
+	Cart []CreateAutomaticDiscountPreviewRequestCart `json:"cart"`
+	Draft *CreateAutomaticDiscountPreviewRequestDraft `json:"draft,omitempty"`
+}
+
+// NewCreateAutomaticDiscountPreviewRequest instantiates a new CreateAutomaticDiscountPreviewRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAutomaticDiscountPreviewRequest(cart []CreateAutomaticDiscountPreviewRequestCart) *CreateAutomaticDiscountPreviewRequest {
+	this := CreateAutomaticDiscountPreviewRequest{}
+	this.Cart = cart
+	return &this
+}
+
+// NewCreateAutomaticDiscountPreviewRequestWithDefaults instantiates a new CreateAutomaticDiscountPreviewRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAutomaticDiscountPreviewRequestWithDefaults() *CreateAutomaticDiscountPreviewRequest {
+	this := CreateAutomaticDiscountPreviewRequest{}
+	return &this
+}
+
+// GetCart returns the Cart field value
+func (o *CreateAutomaticDiscountPreviewRequest) GetCart() []CreateAutomaticDiscountPreviewRequestCart {
+	if o == nil {
+		var ret []CreateAutomaticDiscountPreviewRequestCart
+		return ret
+	}
+
+	return o.Cart
+}
+
+// GetCartOk returns a tuple with the Cart field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountPreviewRequest) GetCartOk() ([]CreateAutomaticDiscountPreviewRequestCart, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Cart, true
+}
+
+// SetCart sets field value
+func (o *CreateAutomaticDiscountPreviewRequest) SetCart(v []CreateAutomaticDiscountPreviewRequestCart) {
+	o.Cart = v
+}
+
+// GetDraft returns the Draft field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountPreviewRequest) GetDraft() CreateAutomaticDiscountPreviewRequestDraft {
+	if o == nil || o.Draft == nil {
+		var ret CreateAutomaticDiscountPreviewRequestDraft
+		return ret
+	}
+	return *o.Draft
+}
+
+// GetDraftOk returns a tuple with the Draft field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountPreviewRequest) GetDraftOk() (*CreateAutomaticDiscountPreviewRequestDraft, bool) {
+	if o == nil || o.Draft == nil {
+		return nil, false
+	}
+	return o.Draft, true
+}
+
+// HasDraft returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountPreviewRequest) HasDraft() bool {
+	if o != nil && o.Draft != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDraft gets a reference to the given CreateAutomaticDiscountPreviewRequestDraft and assigns it to the Draft field.
+func (o *CreateAutomaticDiscountPreviewRequest) SetDraft(v CreateAutomaticDiscountPreviewRequestDraft) {
+	o.Draft = &v
+}
+
+func (o CreateAutomaticDiscountPreviewRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["cart"] = o.Cart
+	}
+	if o.Draft != nil {
+		toSerialize["draft"] = o.Draft
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAutomaticDiscountPreviewRequest struct {
+	value *CreateAutomaticDiscountPreviewRequest
+	isSet bool
+}
+
+func (v NullableCreateAutomaticDiscountPreviewRequest) Get() *CreateAutomaticDiscountPreviewRequest {
+	return v.value
+}
+
+func (v *NullableCreateAutomaticDiscountPreviewRequest) Set(val *CreateAutomaticDiscountPreviewRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAutomaticDiscountPreviewRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAutomaticDiscountPreviewRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAutomaticDiscountPreviewRequest(val *CreateAutomaticDiscountPreviewRequest) *NullableCreateAutomaticDiscountPreviewRequest {
+	return &NullableCreateAutomaticDiscountPreviewRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateAutomaticDiscountPreviewRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAutomaticDiscountPreviewRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateAutomaticDiscountPreviewRequestCart struct for CreateAutomaticDiscountPreviewRequestCart
+type CreateAutomaticDiscountPreviewRequestCart struct {
+	PlatformListingId string `json:"platformListingId"`
+	Quantity float32 `json:"quantity"`
+	UnitPriceCents *float32 `json:"unitPriceCents,omitempty"`
+}
+
+// NewCreateAutomaticDiscountPreviewRequestCart instantiates a new CreateAutomaticDiscountPreviewRequestCart object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAutomaticDiscountPreviewRequestCart(platformListingId string, quantity float32) *CreateAutomaticDiscountPreviewRequestCart {
+	this := CreateAutomaticDiscountPreviewRequestCart{}
+	this.PlatformListingId = platformListingId
+	this.Quantity = quantity
+	return &this
+}
+
+// NewCreateAutomaticDiscountPreviewRequestCartWithDefaults instantiates a new CreateAutomaticDiscountPreviewRequestCart object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAutomaticDiscountPreviewRequestCartWithDefaults() *CreateAutomaticDiscountPreviewRequestCart {
+	this := CreateAutomaticDiscountPreviewRequestCart{}
+	return &this
+}
+
+// GetPlatformListingId returns the PlatformListingId field value
+func (o *CreateAutomaticDiscountPreviewRequestCart) GetPlatformListingId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PlatformListingId
+}
+
+// GetPlatformListingIdOk returns a tuple with the PlatformListingId field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountPreviewRequestCart) GetPlatformListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PlatformListingId, true
+}
+
+// SetPlatformListingId sets field value
+func (o *CreateAutomaticDiscountPreviewRequestCart) SetPlatformListingId(v string) {
+	o.PlatformListingId = v
+}
+
+// GetQuantity returns the Quantity field value
+func (o *CreateAutomaticDiscountPreviewRequestCart) GetQuantity() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Quantity
+}
+
+// GetQuantityOk returns a tuple with the Quantity field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountPreviewRequestCart) GetQuantityOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Quantity, true
+}
+
+// SetQuantity sets field value
+func (o *CreateAutomaticDiscountPreviewRequestCart) SetQuantity(v float32) {
+	o.Quantity = v
+}
+
+// GetUnitPriceCents returns the UnitPriceCents field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountPreviewRequestCart) GetUnitPriceCents() float32 {
+	if o == nil || o.UnitPriceCents == nil {
+		var ret float32
+		return ret
+	}
+	return *o.UnitPriceCents
+}
+
+// GetUnitPriceCentsOk returns a tuple with the UnitPriceCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountPreviewRequestCart) GetUnitPriceCentsOk() (*float32, bool) {
+	if o == nil || o.UnitPriceCents == nil {
+		return nil, false
+	}
+	return o.UnitPriceCents, true
+}
+
+// HasUnitPriceCents returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountPreviewRequestCart) HasUnitPriceCents() bool {
+	if o != nil && o.UnitPriceCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetUnitPriceCents gets a reference to the given float32 and assigns it to the UnitPriceCents field.
+func (o *CreateAutomaticDiscountPreviewRequestCart) SetUnitPriceCents(v float32) {
+	o.UnitPriceCents = &v
+}
+
+func (o CreateAutomaticDiscountPreviewRequestCart) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platformListingId"] = o.PlatformListingId
+	}
+	if true {
+		toSerialize["quantity"] = o.Quantity
+	}
+	if o.UnitPriceCents != nil {
+		toSerialize["unitPriceCents"] = o.UnitPriceCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAutomaticDiscountPreviewRequestCart struct {
+	value *CreateAutomaticDiscountPreviewRequestCart
+	isSet bool
+}
+
+func (v NullableCreateAutomaticDiscountPreviewRequestCart) Get() *CreateAutomaticDiscountPreviewRequestCart {
+	return v.value
+}
+
+func (v *NullableCreateAutomaticDiscountPreviewRequestCart) Set(val *CreateAutomaticDiscountPreviewRequestCart) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAutomaticDiscountPreviewRequestCart) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAutomaticDiscountPreviewRequestCart) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAutomaticDiscountPreviewRequestCart(val *CreateAutomaticDiscountPreviewRequestCart) *NullableCreateAutomaticDiscountPreviewRequestCart {
+	return &NullableCreateAutomaticDiscountPreviewRequestCart{value: val, isSet: true}
+}
+
+func (v NullableCreateAutomaticDiscountPreviewRequestCart) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAutomaticDiscountPreviewRequestCart) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateAutomaticDiscountPreviewRequestDraft struct for CreateAutomaticDiscountPreviewRequestDraft
+type CreateAutomaticDiscountPreviewRequestDraft struct {
+	Name string `json:"name"`
+	Kind string `json:"kind"`
+	Tiers []MinQtyPercentBps `json:"tiers"`
+	AppliesTo *CreateAutomaticDiscountRequestAppliesTo `json:"appliesTo,omitempty"`
+	Exclusions *CreateAutomaticDiscountRequestExclusions `json:"exclusions,omitempty"`
+	Channels []CreateAutomaticDiscountPreviewRequestDraftChannelsItem `json:"channels,omitempty"`
+	Schedule *CreateDiscountCodeRequestRulesSchedule `json:"schedule,omitempty"`
+	Stacking *CreateAutomaticDiscountRequestStacking `json:"stacking,omitempty"`
+	Active *bool `json:"active,omitempty"`
+}
+
+// NewCreateAutomaticDiscountPreviewRequestDraft instantiates a new CreateAutomaticDiscountPreviewRequestDraft object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAutomaticDiscountPreviewRequestDraft(name string, kind string, tiers []MinQtyPercentBps) *CreateAutomaticDiscountPreviewRequestDraft {
+	this := CreateAutomaticDiscountPreviewRequestDraft{}
+	this.Name = name
+	this.Kind = kind
+	this.Tiers = tiers
+	return &this
+}
+
+// NewCreateAutomaticDiscountPreviewRequestDraftWithDefaults instantiates a new CreateAutomaticDiscountPreviewRequestDraft object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAutomaticDiscountPreviewRequestDraftWithDefaults() *CreateAutomaticDiscountPreviewRequestDraft {
+	this := CreateAutomaticDiscountPreviewRequestDraft{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateAutomaticDiscountPreviewRequestDraft) SetName(v string) {
+	o.Name = v
+}
+
+// GetKind returns the Kind field value
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *CreateAutomaticDiscountPreviewRequestDraft) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetTiers returns the Tiers field value
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetTiers() []MinQtyPercentBps {
+	if o == nil {
+		var ret []MinQtyPercentBps
+		return ret
+	}
+
+	return o.Tiers
+}
+
+// GetTiersOk returns a tuple with the Tiers field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetTiersOk() ([]MinQtyPercentBps, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Tiers, true
+}
+
+// SetTiers sets field value
+func (o *CreateAutomaticDiscountPreviewRequestDraft) SetTiers(v []MinQtyPercentBps) {
+	o.Tiers = v
+}
+
+// GetAppliesTo returns the AppliesTo field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetAppliesTo() CreateAutomaticDiscountRequestAppliesTo {
+	if o == nil || o.AppliesTo == nil {
+		var ret CreateAutomaticDiscountRequestAppliesTo
+		return ret
+	}
+	return *o.AppliesTo
+}
+
+// GetAppliesToOk returns a tuple with the AppliesTo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetAppliesToOk() (*CreateAutomaticDiscountRequestAppliesTo, bool) {
+	if o == nil || o.AppliesTo == nil {
+		return nil, false
+	}
+	return o.AppliesTo, true
+}
+
+// HasAppliesTo returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) HasAppliesTo() bool {
+	if o != nil && o.AppliesTo != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAppliesTo gets a reference to the given CreateAutomaticDiscountRequestAppliesTo and assigns it to the AppliesTo field.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) SetAppliesTo(v CreateAutomaticDiscountRequestAppliesTo) {
+	o.AppliesTo = &v
+}
+
+// GetExclusions returns the Exclusions field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetExclusions() CreateAutomaticDiscountRequestExclusions {
+	if o == nil || o.Exclusions == nil {
+		var ret CreateAutomaticDiscountRequestExclusions
+		return ret
+	}
+	return *o.Exclusions
+}
+
+// GetExclusionsOk returns a tuple with the Exclusions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetExclusionsOk() (*CreateAutomaticDiscountRequestExclusions, bool) {
+	if o == nil || o.Exclusions == nil {
+		return nil, false
+	}
+	return o.Exclusions, true
+}
+
+// HasExclusions returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) HasExclusions() bool {
+	if o != nil && o.Exclusions != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExclusions gets a reference to the given CreateAutomaticDiscountRequestExclusions and assigns it to the Exclusions field.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) SetExclusions(v CreateAutomaticDiscountRequestExclusions) {
+	o.Exclusions = &v
+}
+
+// GetChannels returns the Channels field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetChannels() []CreateAutomaticDiscountPreviewRequestDraftChannelsItem {
+	if o == nil || o.Channels == nil {
+		var ret []CreateAutomaticDiscountPreviewRequestDraftChannelsItem
+		return ret
+	}
+	return o.Channels
+}
+
+// GetChannelsOk returns a tuple with the Channels field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetChannelsOk() ([]CreateAutomaticDiscountPreviewRequestDraftChannelsItem, bool) {
+	if o == nil || o.Channels == nil {
+		return nil, false
+	}
+	return o.Channels, true
+}
+
+// HasChannels returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) HasChannels() bool {
+	if o != nil && o.Channels != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetChannels gets a reference to the given []CreateAutomaticDiscountPreviewRequestDraftChannelsItem and assigns it to the Channels field.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) SetChannels(v []CreateAutomaticDiscountPreviewRequestDraftChannelsItem) {
+	o.Channels = v
+}
+
+// GetSchedule returns the Schedule field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetSchedule() CreateDiscountCodeRequestRulesSchedule {
+	if o == nil || o.Schedule == nil {
+		var ret CreateDiscountCodeRequestRulesSchedule
+		return ret
+	}
+	return *o.Schedule
+}
+
+// GetScheduleOk returns a tuple with the Schedule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetScheduleOk() (*CreateDiscountCodeRequestRulesSchedule, bool) {
+	if o == nil || o.Schedule == nil {
+		return nil, false
+	}
+	return o.Schedule, true
+}
+
+// HasSchedule returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) HasSchedule() bool {
+	if o != nil && o.Schedule != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSchedule gets a reference to the given CreateDiscountCodeRequestRulesSchedule and assigns it to the Schedule field.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) SetSchedule(v CreateDiscountCodeRequestRulesSchedule) {
+	o.Schedule = &v
+}
+
+// GetStacking returns the Stacking field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetStacking() CreateAutomaticDiscountRequestStacking {
+	if o == nil || o.Stacking == nil {
+		var ret CreateAutomaticDiscountRequestStacking
+		return ret
+	}
+	return *o.Stacking
+}
+
+// GetStackingOk returns a tuple with the Stacking field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetStackingOk() (*CreateAutomaticDiscountRequestStacking, bool) {
+	if o == nil || o.Stacking == nil {
+		return nil, false
+	}
+	return o.Stacking, true
+}
+
+// HasStacking returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) HasStacking() bool {
+	if o != nil && o.Stacking != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStacking gets a reference to the given CreateAutomaticDiscountRequestStacking and assigns it to the Stacking field.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) SetStacking(v CreateAutomaticDiscountRequestStacking) {
+	o.Stacking = &v
+}
+
+// GetActive returns the Active field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetActive() bool {
+	if o == nil || o.Active == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Active
+}
+
+// GetActiveOk returns a tuple with the Active field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) GetActiveOk() (*bool, bool) {
+	if o == nil || o.Active == nil {
+		return nil, false
+	}
+	return o.Active, true
+}
+
+// HasActive returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) HasActive() bool {
+	if o != nil && o.Active != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetActive gets a reference to the given bool and assigns it to the Active field.
+func (o *CreateAutomaticDiscountPreviewRequestDraft) SetActive(v bool) {
+	o.Active = &v
+}
+
+func (o CreateAutomaticDiscountPreviewRequestDraft) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["tiers"] = o.Tiers
+	}
+	if o.AppliesTo != nil {
+		toSerialize["appliesTo"] = o.AppliesTo
+	}
+	if o.Exclusions != nil {
+		toSerialize["exclusions"] = o.Exclusions
+	}
+	if o.Channels != nil {
+		toSerialize["channels"] = o.Channels
+	}
+	if o.Schedule != nil {
+		toSerialize["schedule"] = o.Schedule
+	}
+	if o.Stacking != nil {
+		toSerialize["stacking"] = o.Stacking
+	}
+	if o.Active != nil {
+		toSerialize["active"] = o.Active
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAutomaticDiscountPreviewRequestDraft struct {
+	value *CreateAutomaticDiscountPreviewRequestDraft
+	isSet bool
+}
+
+func (v NullableCreateAutomaticDiscountPreviewRequestDraft) Get() *CreateAutomaticDiscountPreviewRequestDraft {
+	return v.value
+}
+
+func (v *NullableCreateAutomaticDiscountPreviewRequestDraft) Set(val *CreateAutomaticDiscountPreviewRequestDraft) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAutomaticDiscountPreviewRequestDraft) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAutomaticDiscountPreviewRequestDraft) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAutomaticDiscountPreviewRequestDraft(val *CreateAutomaticDiscountPreviewRequestDraft) *NullableCreateAutomaticDiscountPreviewRequestDraft {
+	return &NullableCreateAutomaticDiscountPreviewRequestDraft{value: val, isSet: true}
+}
+
+func (v NullableCreateAutomaticDiscountPreviewRequestDraft) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAutomaticDiscountPreviewRequestDraft) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateAutomaticDiscountPreviewRequestDraftChannelsItem the model 'CreateAutomaticDiscountPreviewRequestDraftChannelsItem'
+type CreateAutomaticDiscountPreviewRequestDraftChannelsItem string
+
+// List of CreateAutomaticDiscountPreviewRequestDraftChannelsItem
+const (
+	CREATEAUTOMATICDISCOUNTPREVIEWREQUESTDRAFTCHANNELSITEM_STOREFRONT CreateAutomaticDiscountPreviewRequestDraftChannelsItem = "storefront"
+	CREATEAUTOMATICDISCOUNTPREVIEWREQUESTDRAFTCHANNELSITEM_LIVE CreateAutomaticDiscountPreviewRequestDraftChannelsItem = "live"
+	CREATEAUTOMATICDISCOUNTPREVIEWREQUESTDRAFTCHANNELSITEM_MARKETPLACE CreateAutomaticDiscountPreviewRequestDraftChannelsItem = "marketplace"
+	CREATEAUTOMATICDISCOUNTPREVIEWREQUESTDRAFTCHANNELSITEM_RENTALS CreateAutomaticDiscountPreviewRequestDraftChannelsItem = "rentals"
+	CREATEAUTOMATICDISCOUNTPREVIEWREQUESTDRAFTCHANNELSITEM_WORLD CreateAutomaticDiscountPreviewRequestDraftChannelsItem = "world"
+	CREATEAUTOMATICDISCOUNTPREVIEWREQUESTDRAFTCHANNELSITEM_WEBSITE CreateAutomaticDiscountPreviewRequestDraftChannelsItem = "website"
+	CREATEAUTOMATICDISCOUNTPREVIEWREQUESTDRAFTCHANNELSITEM_POS CreateAutomaticDiscountPreviewRequestDraftChannelsItem = "pos"
+)
+
+// All allowed values of CreateAutomaticDiscountPreviewRequestDraftChannelsItem enum
+var AllowedCreateAutomaticDiscountPreviewRequestDraftChannelsItemEnumValues = []CreateAutomaticDiscountPreviewRequestDraftChannelsItem{
+	"storefront",
+	"live",
+	"marketplace",
+	"rentals",
+	"world",
+	"website",
+	"pos",
+}
+
+func (v *CreateAutomaticDiscountPreviewRequestDraftChannelsItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := CreateAutomaticDiscountPreviewRequestDraftChannelsItem(value)
+	for _, existing := range AllowedCreateAutomaticDiscountPreviewRequestDraftChannelsItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid CreateAutomaticDiscountPreviewRequestDraftChannelsItem", value)
+}
+
+// NewCreateAutomaticDiscountPreviewRequestDraftChannelsItemFromValue returns a pointer to a valid CreateAutomaticDiscountPreviewRequestDraftChannelsItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewCreateAutomaticDiscountPreviewRequestDraftChannelsItemFromValue(v string) (*CreateAutomaticDiscountPreviewRequestDraftChannelsItem, error) {
+	ev := CreateAutomaticDiscountPreviewRequestDraftChannelsItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for CreateAutomaticDiscountPreviewRequestDraftChannelsItem: valid values are %v", v, AllowedCreateAutomaticDiscountPreviewRequestDraftChannelsItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v CreateAutomaticDiscountPreviewRequestDraftChannelsItem) IsValid() bool {
+	for _, existing := range AllowedCreateAutomaticDiscountPreviewRequestDraftChannelsItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to CreateAutomaticDiscountPreviewRequestDraftChannelsItem value
+func (v CreateAutomaticDiscountPreviewRequestDraftChannelsItem) Ptr() *CreateAutomaticDiscountPreviewRequestDraftChannelsItem {
+	return &v
+}
+
+type NullableCreateAutomaticDiscountPreviewRequestDraftChannelsItem struct {
+	value *CreateAutomaticDiscountPreviewRequestDraftChannelsItem
+	isSet bool
+}
+
+func (v NullableCreateAutomaticDiscountPreviewRequestDraftChannelsItem) Get() *CreateAutomaticDiscountPreviewRequestDraftChannelsItem {
+	return v.value
+}
+
+func (v *NullableCreateAutomaticDiscountPreviewRequestDraftChannelsItem) Set(val *CreateAutomaticDiscountPreviewRequestDraftChannelsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAutomaticDiscountPreviewRequestDraftChannelsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAutomaticDiscountPreviewRequestDraftChannelsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAutomaticDiscountPreviewRequestDraftChannelsItem(val *CreateAutomaticDiscountPreviewRequestDraftChannelsItem) *NullableCreateAutomaticDiscountPreviewRequestDraftChannelsItem {
+	return &NullableCreateAutomaticDiscountPreviewRequestDraftChannelsItem{value: val, isSet: true}
+}
+
+func (v NullableCreateAutomaticDiscountPreviewRequestDraftChannelsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAutomaticDiscountPreviewRequestDraftChannelsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateAutomaticDiscountPreviewResponse struct for CreateAutomaticDiscountPreviewResponse
 type CreateAutomaticDiscountPreviewResponse struct {
 	Data CreateAutomaticDiscountPreviewResponseData `json:"data"`
@@ -566,6 +1318,1725 @@ func (v *NullableCreateAutomaticDiscountPreviewResponseDataLines) UnmarshalJSON(
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateAutomaticDiscountRequest struct for CreateAutomaticDiscountRequest
+type CreateAutomaticDiscountRequest struct {
+	Name string `json:"name"`
+	Kind string `json:"kind"`
+	Tiers []MinQtyPercentBps `json:"tiers"`
+	AppliesTo *CreateAutomaticDiscountRequestAppliesTo `json:"appliesTo,omitempty"`
+	Exclusions *CreateAutomaticDiscountRequestExclusions `json:"exclusions,omitempty"`
+	Channels []CreateAutomaticDiscountRequestChannelsItem `json:"channels,omitempty"`
+	Schedule *CreateAutomaticDiscountRequestSchedule `json:"schedule,omitempty"`
+	Stacking *CreateAutomaticDiscountRequestStacking `json:"stacking,omitempty"`
+	Active *bool `json:"active,omitempty"`
+}
+
+// NewCreateAutomaticDiscountRequest instantiates a new CreateAutomaticDiscountRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAutomaticDiscountRequest(name string, kind string, tiers []MinQtyPercentBps) *CreateAutomaticDiscountRequest {
+	this := CreateAutomaticDiscountRequest{}
+	this.Name = name
+	this.Kind = kind
+	this.Tiers = tiers
+	return &this
+}
+
+// NewCreateAutomaticDiscountRequestWithDefaults instantiates a new CreateAutomaticDiscountRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAutomaticDiscountRequestWithDefaults() *CreateAutomaticDiscountRequest {
+	this := CreateAutomaticDiscountRequest{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateAutomaticDiscountRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateAutomaticDiscountRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetKind returns the Kind field value
+func (o *CreateAutomaticDiscountRequest) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequest) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *CreateAutomaticDiscountRequest) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetTiers returns the Tiers field value
+func (o *CreateAutomaticDiscountRequest) GetTiers() []MinQtyPercentBps {
+	if o == nil {
+		var ret []MinQtyPercentBps
+		return ret
+	}
+
+	return o.Tiers
+}
+
+// GetTiersOk returns a tuple with the Tiers field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequest) GetTiersOk() ([]MinQtyPercentBps, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Tiers, true
+}
+
+// SetTiers sets field value
+func (o *CreateAutomaticDiscountRequest) SetTiers(v []MinQtyPercentBps) {
+	o.Tiers = v
+}
+
+// GetAppliesTo returns the AppliesTo field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequest) GetAppliesTo() CreateAutomaticDiscountRequestAppliesTo {
+	if o == nil || o.AppliesTo == nil {
+		var ret CreateAutomaticDiscountRequestAppliesTo
+		return ret
+	}
+	return *o.AppliesTo
+}
+
+// GetAppliesToOk returns a tuple with the AppliesTo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequest) GetAppliesToOk() (*CreateAutomaticDiscountRequestAppliesTo, bool) {
+	if o == nil || o.AppliesTo == nil {
+		return nil, false
+	}
+	return o.AppliesTo, true
+}
+
+// HasAppliesTo returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequest) HasAppliesTo() bool {
+	if o != nil && o.AppliesTo != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAppliesTo gets a reference to the given CreateAutomaticDiscountRequestAppliesTo and assigns it to the AppliesTo field.
+func (o *CreateAutomaticDiscountRequest) SetAppliesTo(v CreateAutomaticDiscountRequestAppliesTo) {
+	o.AppliesTo = &v
+}
+
+// GetExclusions returns the Exclusions field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequest) GetExclusions() CreateAutomaticDiscountRequestExclusions {
+	if o == nil || o.Exclusions == nil {
+		var ret CreateAutomaticDiscountRequestExclusions
+		return ret
+	}
+	return *o.Exclusions
+}
+
+// GetExclusionsOk returns a tuple with the Exclusions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequest) GetExclusionsOk() (*CreateAutomaticDiscountRequestExclusions, bool) {
+	if o == nil || o.Exclusions == nil {
+		return nil, false
+	}
+	return o.Exclusions, true
+}
+
+// HasExclusions returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequest) HasExclusions() bool {
+	if o != nil && o.Exclusions != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExclusions gets a reference to the given CreateAutomaticDiscountRequestExclusions and assigns it to the Exclusions field.
+func (o *CreateAutomaticDiscountRequest) SetExclusions(v CreateAutomaticDiscountRequestExclusions) {
+	o.Exclusions = &v
+}
+
+// GetChannels returns the Channels field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequest) GetChannels() []CreateAutomaticDiscountRequestChannelsItem {
+	if o == nil || o.Channels == nil {
+		var ret []CreateAutomaticDiscountRequestChannelsItem
+		return ret
+	}
+	return o.Channels
+}
+
+// GetChannelsOk returns a tuple with the Channels field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequest) GetChannelsOk() ([]CreateAutomaticDiscountRequestChannelsItem, bool) {
+	if o == nil || o.Channels == nil {
+		return nil, false
+	}
+	return o.Channels, true
+}
+
+// HasChannels returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequest) HasChannels() bool {
+	if o != nil && o.Channels != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetChannels gets a reference to the given []CreateAutomaticDiscountRequestChannelsItem and assigns it to the Channels field.
+func (o *CreateAutomaticDiscountRequest) SetChannels(v []CreateAutomaticDiscountRequestChannelsItem) {
+	o.Channels = v
+}
+
+// GetSchedule returns the Schedule field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequest) GetSchedule() CreateAutomaticDiscountRequestSchedule {
+	if o == nil || o.Schedule == nil {
+		var ret CreateAutomaticDiscountRequestSchedule
+		return ret
+	}
+	return *o.Schedule
+}
+
+// GetScheduleOk returns a tuple with the Schedule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequest) GetScheduleOk() (*CreateAutomaticDiscountRequestSchedule, bool) {
+	if o == nil || o.Schedule == nil {
+		return nil, false
+	}
+	return o.Schedule, true
+}
+
+// HasSchedule returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequest) HasSchedule() bool {
+	if o != nil && o.Schedule != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSchedule gets a reference to the given CreateAutomaticDiscountRequestSchedule and assigns it to the Schedule field.
+func (o *CreateAutomaticDiscountRequest) SetSchedule(v CreateAutomaticDiscountRequestSchedule) {
+	o.Schedule = &v
+}
+
+// GetStacking returns the Stacking field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequest) GetStacking() CreateAutomaticDiscountRequestStacking {
+	if o == nil || o.Stacking == nil {
+		var ret CreateAutomaticDiscountRequestStacking
+		return ret
+	}
+	return *o.Stacking
+}
+
+// GetStackingOk returns a tuple with the Stacking field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequest) GetStackingOk() (*CreateAutomaticDiscountRequestStacking, bool) {
+	if o == nil || o.Stacking == nil {
+		return nil, false
+	}
+	return o.Stacking, true
+}
+
+// HasStacking returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequest) HasStacking() bool {
+	if o != nil && o.Stacking != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStacking gets a reference to the given CreateAutomaticDiscountRequestStacking and assigns it to the Stacking field.
+func (o *CreateAutomaticDiscountRequest) SetStacking(v CreateAutomaticDiscountRequestStacking) {
+	o.Stacking = &v
+}
+
+// GetActive returns the Active field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequest) GetActive() bool {
+	if o == nil || o.Active == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Active
+}
+
+// GetActiveOk returns a tuple with the Active field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequest) GetActiveOk() (*bool, bool) {
+	if o == nil || o.Active == nil {
+		return nil, false
+	}
+	return o.Active, true
+}
+
+// HasActive returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequest) HasActive() bool {
+	if o != nil && o.Active != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetActive gets a reference to the given bool and assigns it to the Active field.
+func (o *CreateAutomaticDiscountRequest) SetActive(v bool) {
+	o.Active = &v
+}
+
+func (o CreateAutomaticDiscountRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["tiers"] = o.Tiers
+	}
+	if o.AppliesTo != nil {
+		toSerialize["appliesTo"] = o.AppliesTo
+	}
+	if o.Exclusions != nil {
+		toSerialize["exclusions"] = o.Exclusions
+	}
+	if o.Channels != nil {
+		toSerialize["channels"] = o.Channels
+	}
+	if o.Schedule != nil {
+		toSerialize["schedule"] = o.Schedule
+	}
+	if o.Stacking != nil {
+		toSerialize["stacking"] = o.Stacking
+	}
+	if o.Active != nil {
+		toSerialize["active"] = o.Active
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAutomaticDiscountRequest struct {
+	value *CreateAutomaticDiscountRequest
+	isSet bool
+}
+
+func (v NullableCreateAutomaticDiscountRequest) Get() *CreateAutomaticDiscountRequest {
+	return v.value
+}
+
+func (v *NullableCreateAutomaticDiscountRequest) Set(val *CreateAutomaticDiscountRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAutomaticDiscountRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAutomaticDiscountRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAutomaticDiscountRequest(val *CreateAutomaticDiscountRequest) *NullableCreateAutomaticDiscountRequest {
+	return &NullableCreateAutomaticDiscountRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateAutomaticDiscountRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAutomaticDiscountRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateAutomaticDiscountRequestAppliesTo struct for CreateAutomaticDiscountRequestAppliesTo
+type CreateAutomaticDiscountRequestAppliesTo struct {
+	Mode *string `json:"mode,omitempty"`
+	ListingIds []string `json:"listingIds,omitempty"`
+	Categories []string `json:"categories,omitempty"`
+	Tags []string `json:"tags,omitempty"`
+	Brands []string `json:"brands,omitempty"`
+	Conditions []string `json:"conditions,omitempty"`
+	CollectionIds []string `json:"collectionIds,omitempty"`
+	CatalogIds []string `json:"catalogIds,omitempty"`
+	PriceMinCents NullableFloat32 `json:"priceMinCents,omitempty"`
+	PriceMaxCents NullableFloat32 `json:"priceMaxCents,omitempty"`
+}
+
+// NewCreateAutomaticDiscountRequestAppliesTo instantiates a new CreateAutomaticDiscountRequestAppliesTo object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAutomaticDiscountRequestAppliesTo() *CreateAutomaticDiscountRequestAppliesTo {
+	this := CreateAutomaticDiscountRequestAppliesTo{}
+	return &this
+}
+
+// NewCreateAutomaticDiscountRequestAppliesToWithDefaults instantiates a new CreateAutomaticDiscountRequestAppliesTo object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAutomaticDiscountRequestAppliesToWithDefaults() *CreateAutomaticDiscountRequestAppliesTo {
+	this := CreateAutomaticDiscountRequestAppliesTo{}
+	return &this
+}
+
+// GetMode returns the Mode field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetMode() string {
+	if o == nil || o.Mode == nil {
+		var ret string
+		return ret
+	}
+	return *o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetModeOk() (*string, bool) {
+	if o == nil || o.Mode == nil {
+		return nil, false
+	}
+	return o.Mode, true
+}
+
+// HasMode returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) HasMode() bool {
+	if o != nil && o.Mode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given string and assigns it to the Mode field.
+func (o *CreateAutomaticDiscountRequestAppliesTo) SetMode(v string) {
+	o.Mode = &v
+}
+
+// GetListingIds returns the ListingIds field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetListingIds() []string {
+	if o == nil || o.ListingIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.ListingIds
+}
+
+// GetListingIdsOk returns a tuple with the ListingIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetListingIdsOk() ([]string, bool) {
+	if o == nil || o.ListingIds == nil {
+		return nil, false
+	}
+	return o.ListingIds, true
+}
+
+// HasListingIds returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) HasListingIds() bool {
+	if o != nil && o.ListingIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetListingIds gets a reference to the given []string and assigns it to the ListingIds field.
+func (o *CreateAutomaticDiscountRequestAppliesTo) SetListingIds(v []string) {
+	o.ListingIds = v
+}
+
+// GetCategories returns the Categories field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetCategories() []string {
+	if o == nil || o.Categories == nil {
+		var ret []string
+		return ret
+	}
+	return o.Categories
+}
+
+// GetCategoriesOk returns a tuple with the Categories field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetCategoriesOk() ([]string, bool) {
+	if o == nil || o.Categories == nil {
+		return nil, false
+	}
+	return o.Categories, true
+}
+
+// HasCategories returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) HasCategories() bool {
+	if o != nil && o.Categories != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCategories gets a reference to the given []string and assigns it to the Categories field.
+func (o *CreateAutomaticDiscountRequestAppliesTo) SetCategories(v []string) {
+	o.Categories = v
+}
+
+// GetTags returns the Tags field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetTags() []string {
+	if o == nil || o.Tags == nil {
+		var ret []string
+		return ret
+	}
+	return o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetTagsOk() ([]string, bool) {
+	if o == nil || o.Tags == nil {
+		return nil, false
+	}
+	return o.Tags, true
+}
+
+// HasTags returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) HasTags() bool {
+	if o != nil && o.Tags != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTags gets a reference to the given []string and assigns it to the Tags field.
+func (o *CreateAutomaticDiscountRequestAppliesTo) SetTags(v []string) {
+	o.Tags = v
+}
+
+// GetBrands returns the Brands field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetBrands() []string {
+	if o == nil || o.Brands == nil {
+		var ret []string
+		return ret
+	}
+	return o.Brands
+}
+
+// GetBrandsOk returns a tuple with the Brands field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetBrandsOk() ([]string, bool) {
+	if o == nil || o.Brands == nil {
+		return nil, false
+	}
+	return o.Brands, true
+}
+
+// HasBrands returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) HasBrands() bool {
+	if o != nil && o.Brands != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBrands gets a reference to the given []string and assigns it to the Brands field.
+func (o *CreateAutomaticDiscountRequestAppliesTo) SetBrands(v []string) {
+	o.Brands = v
+}
+
+// GetConditions returns the Conditions field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetConditions() []string {
+	if o == nil || o.Conditions == nil {
+		var ret []string
+		return ret
+	}
+	return o.Conditions
+}
+
+// GetConditionsOk returns a tuple with the Conditions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetConditionsOk() ([]string, bool) {
+	if o == nil || o.Conditions == nil {
+		return nil, false
+	}
+	return o.Conditions, true
+}
+
+// HasConditions returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) HasConditions() bool {
+	if o != nil && o.Conditions != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetConditions gets a reference to the given []string and assigns it to the Conditions field.
+func (o *CreateAutomaticDiscountRequestAppliesTo) SetConditions(v []string) {
+	o.Conditions = v
+}
+
+// GetCollectionIds returns the CollectionIds field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetCollectionIds() []string {
+	if o == nil || o.CollectionIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.CollectionIds
+}
+
+// GetCollectionIdsOk returns a tuple with the CollectionIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetCollectionIdsOk() ([]string, bool) {
+	if o == nil || o.CollectionIds == nil {
+		return nil, false
+	}
+	return o.CollectionIds, true
+}
+
+// HasCollectionIds returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) HasCollectionIds() bool {
+	if o != nil && o.CollectionIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCollectionIds gets a reference to the given []string and assigns it to the CollectionIds field.
+func (o *CreateAutomaticDiscountRequestAppliesTo) SetCollectionIds(v []string) {
+	o.CollectionIds = v
+}
+
+// GetCatalogIds returns the CatalogIds field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetCatalogIds() []string {
+	if o == nil || o.CatalogIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.CatalogIds
+}
+
+// GetCatalogIdsOk returns a tuple with the CatalogIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetCatalogIdsOk() ([]string, bool) {
+	if o == nil || o.CatalogIds == nil {
+		return nil, false
+	}
+	return o.CatalogIds, true
+}
+
+// HasCatalogIds returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) HasCatalogIds() bool {
+	if o != nil && o.CatalogIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCatalogIds gets a reference to the given []string and assigns it to the CatalogIds field.
+func (o *CreateAutomaticDiscountRequestAppliesTo) SetCatalogIds(v []string) {
+	o.CatalogIds = v
+}
+
+// GetPriceMinCents returns the PriceMinCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetPriceMinCents() float32 {
+	if o == nil || o.PriceMinCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PriceMinCents.Get()
+}
+
+// GetPriceMinCentsOk returns a tuple with the PriceMinCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetPriceMinCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PriceMinCents.Get(), o.PriceMinCents.IsSet()
+}
+
+// HasPriceMinCents returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) HasPriceMinCents() bool {
+	if o != nil && o.PriceMinCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPriceMinCents gets a reference to the given NullableFloat32 and assigns it to the PriceMinCents field.
+func (o *CreateAutomaticDiscountRequestAppliesTo) SetPriceMinCents(v float32) {
+	o.PriceMinCents.Set(&v)
+}
+// SetPriceMinCentsNil sets the value for PriceMinCents to be an explicit nil
+func (o *CreateAutomaticDiscountRequestAppliesTo) SetPriceMinCentsNil() {
+	o.PriceMinCents.Set(nil)
+}
+
+// UnsetPriceMinCents ensures that no value is present for PriceMinCents, not even an explicit nil
+func (o *CreateAutomaticDiscountRequestAppliesTo) UnsetPriceMinCents() {
+	o.PriceMinCents.Unset()
+}
+
+// GetPriceMaxCents returns the PriceMaxCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetPriceMaxCents() float32 {
+	if o == nil || o.PriceMaxCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PriceMaxCents.Get()
+}
+
+// GetPriceMaxCentsOk returns a tuple with the PriceMaxCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateAutomaticDiscountRequestAppliesTo) GetPriceMaxCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PriceMaxCents.Get(), o.PriceMaxCents.IsSet()
+}
+
+// HasPriceMaxCents returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestAppliesTo) HasPriceMaxCents() bool {
+	if o != nil && o.PriceMaxCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPriceMaxCents gets a reference to the given NullableFloat32 and assigns it to the PriceMaxCents field.
+func (o *CreateAutomaticDiscountRequestAppliesTo) SetPriceMaxCents(v float32) {
+	o.PriceMaxCents.Set(&v)
+}
+// SetPriceMaxCentsNil sets the value for PriceMaxCents to be an explicit nil
+func (o *CreateAutomaticDiscountRequestAppliesTo) SetPriceMaxCentsNil() {
+	o.PriceMaxCents.Set(nil)
+}
+
+// UnsetPriceMaxCents ensures that no value is present for PriceMaxCents, not even an explicit nil
+func (o *CreateAutomaticDiscountRequestAppliesTo) UnsetPriceMaxCents() {
+	o.PriceMaxCents.Unset()
+}
+
+func (o CreateAutomaticDiscountRequestAppliesTo) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Mode != nil {
+		toSerialize["mode"] = o.Mode
+	}
+	if o.ListingIds != nil {
+		toSerialize["listingIds"] = o.ListingIds
+	}
+	if o.Categories != nil {
+		toSerialize["categories"] = o.Categories
+	}
+	if o.Tags != nil {
+		toSerialize["tags"] = o.Tags
+	}
+	if o.Brands != nil {
+		toSerialize["brands"] = o.Brands
+	}
+	if o.Conditions != nil {
+		toSerialize["conditions"] = o.Conditions
+	}
+	if o.CollectionIds != nil {
+		toSerialize["collectionIds"] = o.CollectionIds
+	}
+	if o.CatalogIds != nil {
+		toSerialize["catalogIds"] = o.CatalogIds
+	}
+	if o.PriceMinCents.IsSet() {
+		toSerialize["priceMinCents"] = o.PriceMinCents.Get()
+	}
+	if o.PriceMaxCents.IsSet() {
+		toSerialize["priceMaxCents"] = o.PriceMaxCents.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAutomaticDiscountRequestAppliesTo struct {
+	value *CreateAutomaticDiscountRequestAppliesTo
+	isSet bool
+}
+
+func (v NullableCreateAutomaticDiscountRequestAppliesTo) Get() *CreateAutomaticDiscountRequestAppliesTo {
+	return v.value
+}
+
+func (v *NullableCreateAutomaticDiscountRequestAppliesTo) Set(val *CreateAutomaticDiscountRequestAppliesTo) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAutomaticDiscountRequestAppliesTo) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAutomaticDiscountRequestAppliesTo) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAutomaticDiscountRequestAppliesTo(val *CreateAutomaticDiscountRequestAppliesTo) *NullableCreateAutomaticDiscountRequestAppliesTo {
+	return &NullableCreateAutomaticDiscountRequestAppliesTo{value: val, isSet: true}
+}
+
+func (v NullableCreateAutomaticDiscountRequestAppliesTo) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAutomaticDiscountRequestAppliesTo) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateAutomaticDiscountRequestChannelsItem the model 'CreateAutomaticDiscountRequestChannelsItem'
+type CreateAutomaticDiscountRequestChannelsItem string
+
+// List of CreateAutomaticDiscountRequestChannelsItem
+const (
+	CREATEAUTOMATICDISCOUNTREQUESTCHANNELSITEM_STOREFRONT CreateAutomaticDiscountRequestChannelsItem = "storefront"
+	CREATEAUTOMATICDISCOUNTREQUESTCHANNELSITEM_LIVE CreateAutomaticDiscountRequestChannelsItem = "live"
+	CREATEAUTOMATICDISCOUNTREQUESTCHANNELSITEM_MARKETPLACE CreateAutomaticDiscountRequestChannelsItem = "marketplace"
+	CREATEAUTOMATICDISCOUNTREQUESTCHANNELSITEM_RENTALS CreateAutomaticDiscountRequestChannelsItem = "rentals"
+	CREATEAUTOMATICDISCOUNTREQUESTCHANNELSITEM_WORLD CreateAutomaticDiscountRequestChannelsItem = "world"
+	CREATEAUTOMATICDISCOUNTREQUESTCHANNELSITEM_WEBSITE CreateAutomaticDiscountRequestChannelsItem = "website"
+	CREATEAUTOMATICDISCOUNTREQUESTCHANNELSITEM_POS CreateAutomaticDiscountRequestChannelsItem = "pos"
+)
+
+// All allowed values of CreateAutomaticDiscountRequestChannelsItem enum
+var AllowedCreateAutomaticDiscountRequestChannelsItemEnumValues = []CreateAutomaticDiscountRequestChannelsItem{
+	"storefront",
+	"live",
+	"marketplace",
+	"rentals",
+	"world",
+	"website",
+	"pos",
+}
+
+func (v *CreateAutomaticDiscountRequestChannelsItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := CreateAutomaticDiscountRequestChannelsItem(value)
+	for _, existing := range AllowedCreateAutomaticDiscountRequestChannelsItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid CreateAutomaticDiscountRequestChannelsItem", value)
+}
+
+// NewCreateAutomaticDiscountRequestChannelsItemFromValue returns a pointer to a valid CreateAutomaticDiscountRequestChannelsItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewCreateAutomaticDiscountRequestChannelsItemFromValue(v string) (*CreateAutomaticDiscountRequestChannelsItem, error) {
+	ev := CreateAutomaticDiscountRequestChannelsItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for CreateAutomaticDiscountRequestChannelsItem: valid values are %v", v, AllowedCreateAutomaticDiscountRequestChannelsItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v CreateAutomaticDiscountRequestChannelsItem) IsValid() bool {
+	for _, existing := range AllowedCreateAutomaticDiscountRequestChannelsItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to CreateAutomaticDiscountRequestChannelsItem value
+func (v CreateAutomaticDiscountRequestChannelsItem) Ptr() *CreateAutomaticDiscountRequestChannelsItem {
+	return &v
+}
+
+type NullableCreateAutomaticDiscountRequestChannelsItem struct {
+	value *CreateAutomaticDiscountRequestChannelsItem
+	isSet bool
+}
+
+func (v NullableCreateAutomaticDiscountRequestChannelsItem) Get() *CreateAutomaticDiscountRequestChannelsItem {
+	return v.value
+}
+
+func (v *NullableCreateAutomaticDiscountRequestChannelsItem) Set(val *CreateAutomaticDiscountRequestChannelsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAutomaticDiscountRequestChannelsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAutomaticDiscountRequestChannelsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAutomaticDiscountRequestChannelsItem(val *CreateAutomaticDiscountRequestChannelsItem) *NullableCreateAutomaticDiscountRequestChannelsItem {
+	return &NullableCreateAutomaticDiscountRequestChannelsItem{value: val, isSet: true}
+}
+
+func (v NullableCreateAutomaticDiscountRequestChannelsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAutomaticDiscountRequestChannelsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateAutomaticDiscountRequestExclusions struct for CreateAutomaticDiscountRequestExclusions
+type CreateAutomaticDiscountRequestExclusions struct {
+	SaleItems *bool `json:"saleItems,omitempty"`
+	ListingIds []string `json:"listingIds,omitempty"`
+	Tags []string `json:"tags,omitempty"`
+}
+
+// NewCreateAutomaticDiscountRequestExclusions instantiates a new CreateAutomaticDiscountRequestExclusions object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAutomaticDiscountRequestExclusions() *CreateAutomaticDiscountRequestExclusions {
+	this := CreateAutomaticDiscountRequestExclusions{}
+	return &this
+}
+
+// NewCreateAutomaticDiscountRequestExclusionsWithDefaults instantiates a new CreateAutomaticDiscountRequestExclusions object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAutomaticDiscountRequestExclusionsWithDefaults() *CreateAutomaticDiscountRequestExclusions {
+	this := CreateAutomaticDiscountRequestExclusions{}
+	return &this
+}
+
+// GetSaleItems returns the SaleItems field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestExclusions) GetSaleItems() bool {
+	if o == nil || o.SaleItems == nil {
+		var ret bool
+		return ret
+	}
+	return *o.SaleItems
+}
+
+// GetSaleItemsOk returns a tuple with the SaleItems field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestExclusions) GetSaleItemsOk() (*bool, bool) {
+	if o == nil || o.SaleItems == nil {
+		return nil, false
+	}
+	return o.SaleItems, true
+}
+
+// HasSaleItems returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestExclusions) HasSaleItems() bool {
+	if o != nil && o.SaleItems != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSaleItems gets a reference to the given bool and assigns it to the SaleItems field.
+func (o *CreateAutomaticDiscountRequestExclusions) SetSaleItems(v bool) {
+	o.SaleItems = &v
+}
+
+// GetListingIds returns the ListingIds field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestExclusions) GetListingIds() []string {
+	if o == nil || o.ListingIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.ListingIds
+}
+
+// GetListingIdsOk returns a tuple with the ListingIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestExclusions) GetListingIdsOk() ([]string, bool) {
+	if o == nil || o.ListingIds == nil {
+		return nil, false
+	}
+	return o.ListingIds, true
+}
+
+// HasListingIds returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestExclusions) HasListingIds() bool {
+	if o != nil && o.ListingIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetListingIds gets a reference to the given []string and assigns it to the ListingIds field.
+func (o *CreateAutomaticDiscountRequestExclusions) SetListingIds(v []string) {
+	o.ListingIds = v
+}
+
+// GetTags returns the Tags field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestExclusions) GetTags() []string {
+	if o == nil || o.Tags == nil {
+		var ret []string
+		return ret
+	}
+	return o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestExclusions) GetTagsOk() ([]string, bool) {
+	if o == nil || o.Tags == nil {
+		return nil, false
+	}
+	return o.Tags, true
+}
+
+// HasTags returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestExclusions) HasTags() bool {
+	if o != nil && o.Tags != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTags gets a reference to the given []string and assigns it to the Tags field.
+func (o *CreateAutomaticDiscountRequestExclusions) SetTags(v []string) {
+	o.Tags = v
+}
+
+func (o CreateAutomaticDiscountRequestExclusions) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.SaleItems != nil {
+		toSerialize["saleItems"] = o.SaleItems
+	}
+	if o.ListingIds != nil {
+		toSerialize["listingIds"] = o.ListingIds
+	}
+	if o.Tags != nil {
+		toSerialize["tags"] = o.Tags
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAutomaticDiscountRequestExclusions struct {
+	value *CreateAutomaticDiscountRequestExclusions
+	isSet bool
+}
+
+func (v NullableCreateAutomaticDiscountRequestExclusions) Get() *CreateAutomaticDiscountRequestExclusions {
+	return v.value
+}
+
+func (v *NullableCreateAutomaticDiscountRequestExclusions) Set(val *CreateAutomaticDiscountRequestExclusions) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAutomaticDiscountRequestExclusions) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAutomaticDiscountRequestExclusions) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAutomaticDiscountRequestExclusions(val *CreateAutomaticDiscountRequestExclusions) *NullableCreateAutomaticDiscountRequestExclusions {
+	return &NullableCreateAutomaticDiscountRequestExclusions{value: val, isSet: true}
+}
+
+func (v NullableCreateAutomaticDiscountRequestExclusions) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAutomaticDiscountRequestExclusions) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateAutomaticDiscountRequestSchedule struct for CreateAutomaticDiscountRequestSchedule
+type CreateAutomaticDiscountRequestSchedule struct {
+	StartsAt NullableString `json:"startsAt,omitempty"`
+	EndsAt NullableString `json:"endsAt,omitempty"`
+	Windows []CreateAutomaticDiscountRequestScheduleWindows `json:"windows,omitempty"`
+	// Whose clock the windows read.
+	TimeZone *string `json:"timeZone,omitempty"`
+	// The store's IANA zone (the api fills it from the store at save time).
+	StoreTimeZone NullableString `json:"storeTimeZone,omitempty"`
+}
+
+// NewCreateAutomaticDiscountRequestSchedule instantiates a new CreateAutomaticDiscountRequestSchedule object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAutomaticDiscountRequestSchedule() *CreateAutomaticDiscountRequestSchedule {
+	this := CreateAutomaticDiscountRequestSchedule{}
+	return &this
+}
+
+// NewCreateAutomaticDiscountRequestScheduleWithDefaults instantiates a new CreateAutomaticDiscountRequestSchedule object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAutomaticDiscountRequestScheduleWithDefaults() *CreateAutomaticDiscountRequestSchedule {
+	this := CreateAutomaticDiscountRequestSchedule{}
+	return &this
+}
+
+// GetStartsAt returns the StartsAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateAutomaticDiscountRequestSchedule) GetStartsAt() string {
+	if o == nil || o.StartsAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StartsAt.Get()
+}
+
+// GetStartsAtOk returns a tuple with the StartsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateAutomaticDiscountRequestSchedule) GetStartsAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StartsAt.Get(), o.StartsAt.IsSet()
+}
+
+// HasStartsAt returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestSchedule) HasStartsAt() bool {
+	if o != nil && o.StartsAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStartsAt gets a reference to the given NullableString and assigns it to the StartsAt field.
+func (o *CreateAutomaticDiscountRequestSchedule) SetStartsAt(v string) {
+	o.StartsAt.Set(&v)
+}
+// SetStartsAtNil sets the value for StartsAt to be an explicit nil
+func (o *CreateAutomaticDiscountRequestSchedule) SetStartsAtNil() {
+	o.StartsAt.Set(nil)
+}
+
+// UnsetStartsAt ensures that no value is present for StartsAt, not even an explicit nil
+func (o *CreateAutomaticDiscountRequestSchedule) UnsetStartsAt() {
+	o.StartsAt.Unset()
+}
+
+// GetEndsAt returns the EndsAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateAutomaticDiscountRequestSchedule) GetEndsAt() string {
+	if o == nil || o.EndsAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.EndsAt.Get()
+}
+
+// GetEndsAtOk returns a tuple with the EndsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateAutomaticDiscountRequestSchedule) GetEndsAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EndsAt.Get(), o.EndsAt.IsSet()
+}
+
+// HasEndsAt returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestSchedule) HasEndsAt() bool {
+	if o != nil && o.EndsAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndsAt gets a reference to the given NullableString and assigns it to the EndsAt field.
+func (o *CreateAutomaticDiscountRequestSchedule) SetEndsAt(v string) {
+	o.EndsAt.Set(&v)
+}
+// SetEndsAtNil sets the value for EndsAt to be an explicit nil
+func (o *CreateAutomaticDiscountRequestSchedule) SetEndsAtNil() {
+	o.EndsAt.Set(nil)
+}
+
+// UnsetEndsAt ensures that no value is present for EndsAt, not even an explicit nil
+func (o *CreateAutomaticDiscountRequestSchedule) UnsetEndsAt() {
+	o.EndsAt.Unset()
+}
+
+// GetWindows returns the Windows field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestSchedule) GetWindows() []CreateAutomaticDiscountRequestScheduleWindows {
+	if o == nil || o.Windows == nil {
+		var ret []CreateAutomaticDiscountRequestScheduleWindows
+		return ret
+	}
+	return o.Windows
+}
+
+// GetWindowsOk returns a tuple with the Windows field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestSchedule) GetWindowsOk() ([]CreateAutomaticDiscountRequestScheduleWindows, bool) {
+	if o == nil || o.Windows == nil {
+		return nil, false
+	}
+	return o.Windows, true
+}
+
+// HasWindows returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestSchedule) HasWindows() bool {
+	if o != nil && o.Windows != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetWindows gets a reference to the given []CreateAutomaticDiscountRequestScheduleWindows and assigns it to the Windows field.
+func (o *CreateAutomaticDiscountRequestSchedule) SetWindows(v []CreateAutomaticDiscountRequestScheduleWindows) {
+	o.Windows = v
+}
+
+// GetTimeZone returns the TimeZone field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestSchedule) GetTimeZone() string {
+	if o == nil || o.TimeZone == nil {
+		var ret string
+		return ret
+	}
+	return *o.TimeZone
+}
+
+// GetTimeZoneOk returns a tuple with the TimeZone field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestSchedule) GetTimeZoneOk() (*string, bool) {
+	if o == nil || o.TimeZone == nil {
+		return nil, false
+	}
+	return o.TimeZone, true
+}
+
+// HasTimeZone returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestSchedule) HasTimeZone() bool {
+	if o != nil && o.TimeZone != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTimeZone gets a reference to the given string and assigns it to the TimeZone field.
+func (o *CreateAutomaticDiscountRequestSchedule) SetTimeZone(v string) {
+	o.TimeZone = &v
+}
+
+// GetStoreTimeZone returns the StoreTimeZone field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateAutomaticDiscountRequestSchedule) GetStoreTimeZone() string {
+	if o == nil || o.StoreTimeZone.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StoreTimeZone.Get()
+}
+
+// GetStoreTimeZoneOk returns a tuple with the StoreTimeZone field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateAutomaticDiscountRequestSchedule) GetStoreTimeZoneOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StoreTimeZone.Get(), o.StoreTimeZone.IsSet()
+}
+
+// HasStoreTimeZone returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestSchedule) HasStoreTimeZone() bool {
+	if o != nil && o.StoreTimeZone.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStoreTimeZone gets a reference to the given NullableString and assigns it to the StoreTimeZone field.
+func (o *CreateAutomaticDiscountRequestSchedule) SetStoreTimeZone(v string) {
+	o.StoreTimeZone.Set(&v)
+}
+// SetStoreTimeZoneNil sets the value for StoreTimeZone to be an explicit nil
+func (o *CreateAutomaticDiscountRequestSchedule) SetStoreTimeZoneNil() {
+	o.StoreTimeZone.Set(nil)
+}
+
+// UnsetStoreTimeZone ensures that no value is present for StoreTimeZone, not even an explicit nil
+func (o *CreateAutomaticDiscountRequestSchedule) UnsetStoreTimeZone() {
+	o.StoreTimeZone.Unset()
+}
+
+func (o CreateAutomaticDiscountRequestSchedule) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.StartsAt.IsSet() {
+		toSerialize["startsAt"] = o.StartsAt.Get()
+	}
+	if o.EndsAt.IsSet() {
+		toSerialize["endsAt"] = o.EndsAt.Get()
+	}
+	if o.Windows != nil {
+		toSerialize["windows"] = o.Windows
+	}
+	if o.TimeZone != nil {
+		toSerialize["timeZone"] = o.TimeZone
+	}
+	if o.StoreTimeZone.IsSet() {
+		toSerialize["storeTimeZone"] = o.StoreTimeZone.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAutomaticDiscountRequestSchedule struct {
+	value *CreateAutomaticDiscountRequestSchedule
+	isSet bool
+}
+
+func (v NullableCreateAutomaticDiscountRequestSchedule) Get() *CreateAutomaticDiscountRequestSchedule {
+	return v.value
+}
+
+func (v *NullableCreateAutomaticDiscountRequestSchedule) Set(val *CreateAutomaticDiscountRequestSchedule) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAutomaticDiscountRequestSchedule) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAutomaticDiscountRequestSchedule) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAutomaticDiscountRequestSchedule(val *CreateAutomaticDiscountRequestSchedule) *NullableCreateAutomaticDiscountRequestSchedule {
+	return &NullableCreateAutomaticDiscountRequestSchedule{value: val, isSet: true}
+}
+
+func (v NullableCreateAutomaticDiscountRequestSchedule) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAutomaticDiscountRequestSchedule) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateAutomaticDiscountRequestScheduleWindows struct for CreateAutomaticDiscountRequestScheduleWindows
+type CreateAutomaticDiscountRequestScheduleWindows struct {
+	StartMinute float32 `json:"startMinute"`
+	EndMinute float32 `json:"endMinute"`
+	// 0 = Sunday … 6 = Saturday. Empty = every day.
+	Days []float32 `json:"days,omitempty"`
+}
+
+// NewCreateAutomaticDiscountRequestScheduleWindows instantiates a new CreateAutomaticDiscountRequestScheduleWindows object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAutomaticDiscountRequestScheduleWindows(startMinute float32, endMinute float32) *CreateAutomaticDiscountRequestScheduleWindows {
+	this := CreateAutomaticDiscountRequestScheduleWindows{}
+	this.StartMinute = startMinute
+	this.EndMinute = endMinute
+	return &this
+}
+
+// NewCreateAutomaticDiscountRequestScheduleWindowsWithDefaults instantiates a new CreateAutomaticDiscountRequestScheduleWindows object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAutomaticDiscountRequestScheduleWindowsWithDefaults() *CreateAutomaticDiscountRequestScheduleWindows {
+	this := CreateAutomaticDiscountRequestScheduleWindows{}
+	return &this
+}
+
+// GetStartMinute returns the StartMinute field value
+func (o *CreateAutomaticDiscountRequestScheduleWindows) GetStartMinute() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.StartMinute
+}
+
+// GetStartMinuteOk returns a tuple with the StartMinute field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestScheduleWindows) GetStartMinuteOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StartMinute, true
+}
+
+// SetStartMinute sets field value
+func (o *CreateAutomaticDiscountRequestScheduleWindows) SetStartMinute(v float32) {
+	o.StartMinute = v
+}
+
+// GetEndMinute returns the EndMinute field value
+func (o *CreateAutomaticDiscountRequestScheduleWindows) GetEndMinute() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.EndMinute
+}
+
+// GetEndMinuteOk returns a tuple with the EndMinute field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestScheduleWindows) GetEndMinuteOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EndMinute, true
+}
+
+// SetEndMinute sets field value
+func (o *CreateAutomaticDiscountRequestScheduleWindows) SetEndMinute(v float32) {
+	o.EndMinute = v
+}
+
+// GetDays returns the Days field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestScheduleWindows) GetDays() []float32 {
+	if o == nil || o.Days == nil {
+		var ret []float32
+		return ret
+	}
+	return o.Days
+}
+
+// GetDaysOk returns a tuple with the Days field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestScheduleWindows) GetDaysOk() ([]float32, bool) {
+	if o == nil || o.Days == nil {
+		return nil, false
+	}
+	return o.Days, true
+}
+
+// HasDays returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestScheduleWindows) HasDays() bool {
+	if o != nil && o.Days != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDays gets a reference to the given []float32 and assigns it to the Days field.
+func (o *CreateAutomaticDiscountRequestScheduleWindows) SetDays(v []float32) {
+	o.Days = v
+}
+
+func (o CreateAutomaticDiscountRequestScheduleWindows) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["startMinute"] = o.StartMinute
+	}
+	if true {
+		toSerialize["endMinute"] = o.EndMinute
+	}
+	if o.Days != nil {
+		toSerialize["days"] = o.Days
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAutomaticDiscountRequestScheduleWindows struct {
+	value *CreateAutomaticDiscountRequestScheduleWindows
+	isSet bool
+}
+
+func (v NullableCreateAutomaticDiscountRequestScheduleWindows) Get() *CreateAutomaticDiscountRequestScheduleWindows {
+	return v.value
+}
+
+func (v *NullableCreateAutomaticDiscountRequestScheduleWindows) Set(val *CreateAutomaticDiscountRequestScheduleWindows) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAutomaticDiscountRequestScheduleWindows) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAutomaticDiscountRequestScheduleWindows) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAutomaticDiscountRequestScheduleWindows(val *CreateAutomaticDiscountRequestScheduleWindows) *NullableCreateAutomaticDiscountRequestScheduleWindows {
+	return &NullableCreateAutomaticDiscountRequestScheduleWindows{value: val, isSet: true}
+}
+
+func (v NullableCreateAutomaticDiscountRequestScheduleWindows) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAutomaticDiscountRequestScheduleWindows) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateAutomaticDiscountRequestStacking struct for CreateAutomaticDiscountRequestStacking
+type CreateAutomaticDiscountRequestStacking struct {
+	WithAutomatic *bool `json:"withAutomatic,omitempty"`
+	WithLoyalty *bool `json:"withLoyalty,omitempty"`
+	WithOtherCodes *bool `json:"withOtherCodes,omitempty"`
+	// Lower runs first when two discounts compete (0..100).
+	Priority *float32 `json:"priority,omitempty"`
+}
+
+// NewCreateAutomaticDiscountRequestStacking instantiates a new CreateAutomaticDiscountRequestStacking object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAutomaticDiscountRequestStacking() *CreateAutomaticDiscountRequestStacking {
+	this := CreateAutomaticDiscountRequestStacking{}
+	return &this
+}
+
+// NewCreateAutomaticDiscountRequestStackingWithDefaults instantiates a new CreateAutomaticDiscountRequestStacking object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAutomaticDiscountRequestStackingWithDefaults() *CreateAutomaticDiscountRequestStacking {
+	this := CreateAutomaticDiscountRequestStacking{}
+	return &this
+}
+
+// GetWithAutomatic returns the WithAutomatic field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestStacking) GetWithAutomatic() bool {
+	if o == nil || o.WithAutomatic == nil {
+		var ret bool
+		return ret
+	}
+	return *o.WithAutomatic
+}
+
+// GetWithAutomaticOk returns a tuple with the WithAutomatic field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestStacking) GetWithAutomaticOk() (*bool, bool) {
+	if o == nil || o.WithAutomatic == nil {
+		return nil, false
+	}
+	return o.WithAutomatic, true
+}
+
+// HasWithAutomatic returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestStacking) HasWithAutomatic() bool {
+	if o != nil && o.WithAutomatic != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetWithAutomatic gets a reference to the given bool and assigns it to the WithAutomatic field.
+func (o *CreateAutomaticDiscountRequestStacking) SetWithAutomatic(v bool) {
+	o.WithAutomatic = &v
+}
+
+// GetWithLoyalty returns the WithLoyalty field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestStacking) GetWithLoyalty() bool {
+	if o == nil || o.WithLoyalty == nil {
+		var ret bool
+		return ret
+	}
+	return *o.WithLoyalty
+}
+
+// GetWithLoyaltyOk returns a tuple with the WithLoyalty field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestStacking) GetWithLoyaltyOk() (*bool, bool) {
+	if o == nil || o.WithLoyalty == nil {
+		return nil, false
+	}
+	return o.WithLoyalty, true
+}
+
+// HasWithLoyalty returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestStacking) HasWithLoyalty() bool {
+	if o != nil && o.WithLoyalty != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetWithLoyalty gets a reference to the given bool and assigns it to the WithLoyalty field.
+func (o *CreateAutomaticDiscountRequestStacking) SetWithLoyalty(v bool) {
+	o.WithLoyalty = &v
+}
+
+// GetWithOtherCodes returns the WithOtherCodes field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestStacking) GetWithOtherCodes() bool {
+	if o == nil || o.WithOtherCodes == nil {
+		var ret bool
+		return ret
+	}
+	return *o.WithOtherCodes
+}
+
+// GetWithOtherCodesOk returns a tuple with the WithOtherCodes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestStacking) GetWithOtherCodesOk() (*bool, bool) {
+	if o == nil || o.WithOtherCodes == nil {
+		return nil, false
+	}
+	return o.WithOtherCodes, true
+}
+
+// HasWithOtherCodes returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestStacking) HasWithOtherCodes() bool {
+	if o != nil && o.WithOtherCodes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetWithOtherCodes gets a reference to the given bool and assigns it to the WithOtherCodes field.
+func (o *CreateAutomaticDiscountRequestStacking) SetWithOtherCodes(v bool) {
+	o.WithOtherCodes = &v
+}
+
+// GetPriority returns the Priority field value if set, zero value otherwise.
+func (o *CreateAutomaticDiscountRequestStacking) GetPriority() float32 {
+	if o == nil || o.Priority == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Priority
+}
+
+// GetPriorityOk returns a tuple with the Priority field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomaticDiscountRequestStacking) GetPriorityOk() (*float32, bool) {
+	if o == nil || o.Priority == nil {
+		return nil, false
+	}
+	return o.Priority, true
+}
+
+// HasPriority returns a boolean if a field has been set.
+func (o *CreateAutomaticDiscountRequestStacking) HasPriority() bool {
+	if o != nil && o.Priority != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPriority gets a reference to the given float32 and assigns it to the Priority field.
+func (o *CreateAutomaticDiscountRequestStacking) SetPriority(v float32) {
+	o.Priority = &v
+}
+
+func (o CreateAutomaticDiscountRequestStacking) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.WithAutomatic != nil {
+		toSerialize["withAutomatic"] = o.WithAutomatic
+	}
+	if o.WithLoyalty != nil {
+		toSerialize["withLoyalty"] = o.WithLoyalty
+	}
+	if o.WithOtherCodes != nil {
+		toSerialize["withOtherCodes"] = o.WithOtherCodes
+	}
+	if o.Priority != nil {
+		toSerialize["priority"] = o.Priority
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAutomaticDiscountRequestStacking struct {
+	value *CreateAutomaticDiscountRequestStacking
+	isSet bool
+}
+
+func (v NullableCreateAutomaticDiscountRequestStacking) Get() *CreateAutomaticDiscountRequestStacking {
+	return v.value
+}
+
+func (v *NullableCreateAutomaticDiscountRequestStacking) Set(val *CreateAutomaticDiscountRequestStacking) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAutomaticDiscountRequestStacking) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAutomaticDiscountRequestStacking) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAutomaticDiscountRequestStacking(val *CreateAutomaticDiscountRequestStacking) *NullableCreateAutomaticDiscountRequestStacking {
+	return &NullableCreateAutomaticDiscountRequestStacking{value: val, isSet: true}
+}
+
+func (v NullableCreateAutomaticDiscountRequestStacking) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAutomaticDiscountRequestStacking) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateAutomaticDiscountResponse struct for CreateAutomaticDiscountResponse
 type CreateAutomaticDiscountResponse struct {
 	Data ListAutomaticDiscountsItem `json:"data"`
@@ -662,7 +3133,7 @@ type ListAutomaticDiscountsItem struct {
 	Id string `json:"id"`
 	Name string `json:"name"`
 	Kind string `json:"kind"`
-	Tiers []ListAutomaticDiscountsItemTiers `json:"tiers"`
+	Tiers []MinQtyPercentBps `json:"tiers"`
 	AppliesTo ListAutomaticDiscountsItemAppliesTo `json:"appliesTo"`
 	Exclusions ListAutomaticDiscountsItemExclusions `json:"exclusions"`
 	Channels []ListAutomaticDiscountsItemChannelsItem `json:"channels"`
@@ -677,7 +3148,7 @@ type ListAutomaticDiscountsItem struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListAutomaticDiscountsItem(id string, name string, kind string, tiers []ListAutomaticDiscountsItemTiers, appliesTo ListAutomaticDiscountsItemAppliesTo, exclusions ListAutomaticDiscountsItemExclusions, channels []ListAutomaticDiscountsItemChannelsItem, schedule ListAutomaticDiscountsItemSchedule, stacking ListAutomaticDiscountsItemStacking, active bool, createdAt string, updatedAt string) *ListAutomaticDiscountsItem {
+func NewListAutomaticDiscountsItem(id string, name string, kind string, tiers []MinQtyPercentBps, appliesTo ListAutomaticDiscountsItemAppliesTo, exclusions ListAutomaticDiscountsItemExclusions, channels []ListAutomaticDiscountsItemChannelsItem, schedule ListAutomaticDiscountsItemSchedule, stacking ListAutomaticDiscountsItemStacking, active bool, createdAt string, updatedAt string) *ListAutomaticDiscountsItem {
 	this := ListAutomaticDiscountsItem{}
 	this.Id = id
 	this.Name = name
@@ -775,9 +3246,9 @@ func (o *ListAutomaticDiscountsItem) SetKind(v string) {
 }
 
 // GetTiers returns the Tiers field value
-func (o *ListAutomaticDiscountsItem) GetTiers() []ListAutomaticDiscountsItemTiers {
+func (o *ListAutomaticDiscountsItem) GetTiers() []MinQtyPercentBps {
 	if o == nil {
-		var ret []ListAutomaticDiscountsItemTiers
+		var ret []MinQtyPercentBps
 		return ret
 	}
 
@@ -786,7 +3257,7 @@ func (o *ListAutomaticDiscountsItem) GetTiers() []ListAutomaticDiscountsItemTier
 
 // GetTiersOk returns a tuple with the Tiers field value
 // and a boolean to check if the value has been set.
-func (o *ListAutomaticDiscountsItem) GetTiersOk() ([]ListAutomaticDiscountsItemTiers, bool) {
+func (o *ListAutomaticDiscountsItem) GetTiersOk() ([]MinQtyPercentBps, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -794,7 +3265,7 @@ func (o *ListAutomaticDiscountsItem) GetTiersOk() ([]ListAutomaticDiscountsItemT
 }
 
 // SetTiers sets field value
-func (o *ListAutomaticDiscountsItem) SetTiers(v []ListAutomaticDiscountsItemTiers) {
+func (o *ListAutomaticDiscountsItem) SetTiers(v []MinQtyPercentBps) {
 	o.Tiers = v
 }
 
@@ -1458,9 +3929,9 @@ type ListAutomaticDiscountsItemChannelsItem string
 
 // List of ListAutomaticDiscountsItemChannelsItem
 const (
+	LISTAUTOMATICDISCOUNTSITEMCHANNELSITEM_STOREFRONT ListAutomaticDiscountsItemChannelsItem = "storefront"
 	LISTAUTOMATICDISCOUNTSITEMCHANNELSITEM_LIVE ListAutomaticDiscountsItemChannelsItem = "live"
 	LISTAUTOMATICDISCOUNTSITEMCHANNELSITEM_MARKETPLACE ListAutomaticDiscountsItemChannelsItem = "marketplace"
-	LISTAUTOMATICDISCOUNTSITEMCHANNELSITEM_STOREFRONT ListAutomaticDiscountsItemChannelsItem = "storefront"
 	LISTAUTOMATICDISCOUNTSITEMCHANNELSITEM_RENTALS ListAutomaticDiscountsItemChannelsItem = "rentals"
 	LISTAUTOMATICDISCOUNTSITEMCHANNELSITEM_WORLD ListAutomaticDiscountsItemChannelsItem = "world"
 	LISTAUTOMATICDISCOUNTSITEMCHANNELSITEM_WEBSITE ListAutomaticDiscountsItemChannelsItem = "website"
@@ -1469,9 +3940,9 @@ const (
 
 // All allowed values of ListAutomaticDiscountsItemChannelsItem enum
 var AllowedListAutomaticDiscountsItemChannelsItemEnumValues = []ListAutomaticDiscountsItemChannelsItem{
+	"storefront",
 	"live",
 	"marketplace",
-	"storefront",
 	"rentals",
 	"world",
 	"website",
@@ -2291,126 +4762,6 @@ func (v NullableListAutomaticDiscountsItemStacking) MarshalJSON() ([]byte, error
 }
 
 func (v *NullableListAutomaticDiscountsItemStacking) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListAutomaticDiscountsItemTiers struct for ListAutomaticDiscountsItemTiers
-type ListAutomaticDiscountsItemTiers struct {
-	MinQty float32 `json:"minQty"`
-	PercentBps float32 `json:"percentBps"`
-}
-
-// NewListAutomaticDiscountsItemTiers instantiates a new ListAutomaticDiscountsItemTiers object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListAutomaticDiscountsItemTiers(minQty float32, percentBps float32) *ListAutomaticDiscountsItemTiers {
-	this := ListAutomaticDiscountsItemTiers{}
-	this.MinQty = minQty
-	this.PercentBps = percentBps
-	return &this
-}
-
-// NewListAutomaticDiscountsItemTiersWithDefaults instantiates a new ListAutomaticDiscountsItemTiers object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListAutomaticDiscountsItemTiersWithDefaults() *ListAutomaticDiscountsItemTiers {
-	this := ListAutomaticDiscountsItemTiers{}
-	return &this
-}
-
-// GetMinQty returns the MinQty field value
-func (o *ListAutomaticDiscountsItemTiers) GetMinQty() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.MinQty
-}
-
-// GetMinQtyOk returns a tuple with the MinQty field value
-// and a boolean to check if the value has been set.
-func (o *ListAutomaticDiscountsItemTiers) GetMinQtyOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MinQty, true
-}
-
-// SetMinQty sets field value
-func (o *ListAutomaticDiscountsItemTiers) SetMinQty(v float32) {
-	o.MinQty = v
-}
-
-// GetPercentBps returns the PercentBps field value
-func (o *ListAutomaticDiscountsItemTiers) GetPercentBps() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.PercentBps
-}
-
-// GetPercentBpsOk returns a tuple with the PercentBps field value
-// and a boolean to check if the value has been set.
-func (o *ListAutomaticDiscountsItemTiers) GetPercentBpsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PercentBps, true
-}
-
-// SetPercentBps sets field value
-func (o *ListAutomaticDiscountsItemTiers) SetPercentBps(v float32) {
-	o.PercentBps = v
-}
-
-func (o ListAutomaticDiscountsItemTiers) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["minQty"] = o.MinQty
-	}
-	if true {
-		toSerialize["percentBps"] = o.PercentBps
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListAutomaticDiscountsItemTiers struct {
-	value *ListAutomaticDiscountsItemTiers
-	isSet bool
-}
-
-func (v NullableListAutomaticDiscountsItemTiers) Get() *ListAutomaticDiscountsItemTiers {
-	return v.value
-}
-
-func (v *NullableListAutomaticDiscountsItemTiers) Set(val *ListAutomaticDiscountsItemTiers) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListAutomaticDiscountsItemTiers) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListAutomaticDiscountsItemTiers) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListAutomaticDiscountsItemTiers(val *ListAutomaticDiscountsItemTiers) *NullableListAutomaticDiscountsItemTiers {
-	return &NullableListAutomaticDiscountsItemTiers{value: val, isSet: true}
-}
-
-func (v NullableListAutomaticDiscountsItemTiers) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListAutomaticDiscountsItemTiers) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

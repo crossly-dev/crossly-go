@@ -74,7 +74,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerAgentSessionReq
 
 ## CreateBuyerAgentSessionAct
 
-> CreateBuyerAgentSessionActResponse CreateBuyerAgentSessionAct(ctx, id).Execute()
+> CreateBuyerAgentSessionActResponse CreateBuyerAgentSessionAct(ctx, id).CreateBuyerAgentSessionActRequest(createBuyerAgentSessionActRequest).Execute()
 
 Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
 
@@ -92,10 +92,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createBuyerAgentSessionActRequest := *openapiclient.NewCreateBuyerAgentSessionActRequest("Type_example") // CreateBuyerAgentSessionActRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerAgentApi.CreateBuyerAgentSessionAct(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerAgentApi.CreateBuyerAgentSessionAct(context.Background(), id).CreateBuyerAgentSessionActRequest(createBuyerAgentSessionActRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerAgentApi.CreateBuyerAgentSessionAct``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -121,6 +122,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerAgentSessionAct
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerAgentSessionActRequest** | **CreateBuyerAgentSessionActRequest** |  | 
 
 ### Return type
 
@@ -132,7 +134,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -141,7 +143,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerAgentSessionReact
 
-> DeleteBuyerAgentSessionResponse CreateBuyerAgentSessionReact(ctx, id).Execute()
+> DeleteBuyerAgentSessionResponse CreateBuyerAgentSessionReact(ctx, id).CreateBuyerAgentSessionReactRequest(createBuyerAgentSessionReactRequest).Execute()
 
 Like or dislike an option; the next search leans toward likes and drops dislikes.
 
@@ -159,10 +161,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createBuyerAgentSessionReactRequest := *openapiclient.NewCreateBuyerAgentSessionReactRequest("Slug_example", "Reaction_example") // CreateBuyerAgentSessionReactRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerAgentApi.CreateBuyerAgentSessionReact(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerAgentApi.CreateBuyerAgentSessionReact(context.Background(), id).CreateBuyerAgentSessionReactRequest(createBuyerAgentSessionReactRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerAgentApi.CreateBuyerAgentSessionReact``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -188,6 +191,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerAgentSessionRea
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerAgentSessionReactRequest** | **CreateBuyerAgentSessionReactRequest** |  | 
 
 ### Return type
 
@@ -199,7 +203,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -208,7 +212,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerAgentSessionTurn
 
-> CreateBuyerAgentSessionTurnResponse CreateBuyerAgentSessionTurn(ctx, id).Execute()
+> CreateBuyerAgentSessionTurnResponse CreateBuyerAgentSessionTurn(ctx, id).CreateBuyerAgentSessionTurnRequest(createBuyerAgentSessionTurnRequest).Execute()
 
 Say something to the agent: what you want, a critique of the options (\"cheaper\", \"more like #2\"), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
 
@@ -226,10 +230,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createBuyerAgentSessionTurnRequest := *openapiclient.NewCreateBuyerAgentSessionTurnRequest() // CreateBuyerAgentSessionTurnRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerAgentApi.CreateBuyerAgentSessionTurn(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerAgentApi.CreateBuyerAgentSessionTurn(context.Background(), id).CreateBuyerAgentSessionTurnRequest(createBuyerAgentSessionTurnRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerAgentApi.CreateBuyerAgentSessionTurn``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -255,6 +260,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerAgentSessionTur
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerAgentSessionTurnRequest** | **CreateBuyerAgentSessionTurnRequest** |  | 
 
 ### Return type
 
@@ -266,7 +272,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

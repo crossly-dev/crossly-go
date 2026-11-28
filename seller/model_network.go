@@ -137,16 +137,15 @@ func (v *NullableCreateNetworkPoolResponse) UnmarshalJSON(src []byte) error {
 
 // GetNetworkPoolResponse struct for GetNetworkPoolResponse
 type GetNetworkPoolResponse struct {
-	Member GetNetworkPoolResponseMember `json:"member"`
+	Member NullableGetNetworkPoolResponseMember `json:"member,omitempty"`
 }
 
 // NewGetNetworkPoolResponse instantiates a new GetNetworkPoolResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetNetworkPoolResponse(member GetNetworkPoolResponseMember) *GetNetworkPoolResponse {
+func NewGetNetworkPoolResponse() *GetNetworkPoolResponse {
 	this := GetNetworkPoolResponse{}
-	this.Member = member
 	return &this
 }
 
@@ -158,34 +157,52 @@ func NewGetNetworkPoolResponseWithDefaults() *GetNetworkPoolResponse {
 	return &this
 }
 
-// GetMember returns the Member field value
+// GetMember returns the Member field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *GetNetworkPoolResponse) GetMember() GetNetworkPoolResponseMember {
-	if o == nil {
+	if o == nil || o.Member.Get() == nil {
 		var ret GetNetworkPoolResponseMember
 		return ret
 	}
-
-	return o.Member
+	return *o.Member.Get()
 }
 
-// GetMemberOk returns a tuple with the Member field value
+// GetMemberOk returns a tuple with the Member field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GetNetworkPoolResponse) GetMemberOk() (*GetNetworkPoolResponseMember, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Member, true
+	return o.Member.Get(), o.Member.IsSet()
 }
 
-// SetMember sets field value
+// HasMember returns a boolean if a field has been set.
+func (o *GetNetworkPoolResponse) HasMember() bool {
+	if o != nil && o.Member.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMember gets a reference to the given NullableGetNetworkPoolResponseMember and assigns it to the Member field.
 func (o *GetNetworkPoolResponse) SetMember(v GetNetworkPoolResponseMember) {
-	o.Member = v
+	o.Member.Set(&v)
+}
+// SetMemberNil sets the value for Member to be an explicit nil
+func (o *GetNetworkPoolResponse) SetMemberNil() {
+	o.Member.Set(nil)
+}
+
+// UnsetMember ensures that no value is present for Member, not even an explicit nil
+func (o *GetNetworkPoolResponse) UnsetMember() {
+	o.Member.Unset()
 }
 
 func (o GetNetworkPoolResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["member"] = o.Member
+	if o.Member.IsSet() {
+		toSerialize["member"] = o.Member.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -230,8 +247,8 @@ func (v *NullableGetNetworkPoolResponse) UnmarshalJSON(src []byte) error {
 type GetNetworkPoolResponseMember struct {
 	Id string `json:"id"`
 	UserId string `json:"userId"`
-	Platforms string `json:"platforms"`
 	JoinedAt time.Time `json:"joinedAt"`
+	Platforms string `json:"platforms"`
 	ShareEnabled bool `json:"shareEnabled"`
 	FollowEnabled bool `json:"followEnabled"`
 	LikeEnabled bool `json:"likeEnabled"`
@@ -245,12 +262,12 @@ type GetNetworkPoolResponseMember struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetNetworkPoolResponseMember(id string, userId string, platforms string, joinedAt time.Time, shareEnabled bool, followEnabled bool, likeEnabled bool, engagementsPerformed float32, engagementsReceived float32) *GetNetworkPoolResponseMember {
+func NewGetNetworkPoolResponseMember(id string, userId string, joinedAt time.Time, platforms string, shareEnabled bool, followEnabled bool, likeEnabled bool, engagementsPerformed float32, engagementsReceived float32) *GetNetworkPoolResponseMember {
 	this := GetNetworkPoolResponseMember{}
 	this.Id = id
 	this.UserId = userId
-	this.Platforms = platforms
 	this.JoinedAt = joinedAt
+	this.Platforms = platforms
 	this.ShareEnabled = shareEnabled
 	this.FollowEnabled = followEnabled
 	this.LikeEnabled = likeEnabled
@@ -315,30 +332,6 @@ func (o *GetNetworkPoolResponseMember) SetUserId(v string) {
 	o.UserId = v
 }
 
-// GetPlatforms returns the Platforms field value
-func (o *GetNetworkPoolResponseMember) GetPlatforms() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Platforms
-}
-
-// GetPlatformsOk returns a tuple with the Platforms field value
-// and a boolean to check if the value has been set.
-func (o *GetNetworkPoolResponseMember) GetPlatformsOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Platforms, true
-}
-
-// SetPlatforms sets field value
-func (o *GetNetworkPoolResponseMember) SetPlatforms(v string) {
-	o.Platforms = v
-}
-
 // GetJoinedAt returns the JoinedAt field value
 func (o *GetNetworkPoolResponseMember) GetJoinedAt() time.Time {
 	if o == nil {
@@ -361,6 +354,30 @@ func (o *GetNetworkPoolResponseMember) GetJoinedAtOk() (*time.Time, bool) {
 // SetJoinedAt sets field value
 func (o *GetNetworkPoolResponseMember) SetJoinedAt(v time.Time) {
 	o.JoinedAt = v
+}
+
+// GetPlatforms returns the Platforms field value
+func (o *GetNetworkPoolResponseMember) GetPlatforms() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platforms
+}
+
+// GetPlatformsOk returns a tuple with the Platforms field value
+// and a boolean to check if the value has been set.
+func (o *GetNetworkPoolResponseMember) GetPlatformsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platforms, true
+}
+
+// SetPlatforms sets field value
+func (o *GetNetworkPoolResponseMember) SetPlatforms(v string) {
+	o.Platforms = v
 }
 
 // GetShareEnabled returns the ShareEnabled field value
@@ -576,10 +593,10 @@ func (o GetNetworkPoolResponseMember) MarshalJSON() ([]byte, error) {
 		toSerialize["userId"] = o.UserId
 	}
 	if true {
-		toSerialize["platforms"] = o.Platforms
+		toSerialize["joinedAt"] = o.JoinedAt
 	}
 	if true {
-		toSerialize["joinedAt"] = o.JoinedAt
+		toSerialize["platforms"] = o.Platforms
 	}
 	if true {
 		toSerialize["shareEnabled"] = o.ShareEnabled
@@ -738,10 +755,10 @@ type ListNetworkPoolLogItem struct {
 	Platform string `json:"platform"`
 	ActionType string `json:"actionType"`
 	TargetUserId string `json:"targetUserId"`
-	RuleId NullableString `json:"ruleId,omitempty"`
 	EngagerUserId string `json:"engagerUserId"`
 	TargetListingId NullableString `json:"targetListingId,omitempty"`
 	TargetPlatformListingId NullableString `json:"targetPlatformListingId,omitempty"`
+	RuleId NullableString `json:"ruleId,omitempty"`
 	PerformedAt time.Time `json:"performedAt"`
 }
 
@@ -864,48 +881,6 @@ func (o *ListNetworkPoolLogItem) SetTargetUserId(v string) {
 	o.TargetUserId = v
 }
 
-// GetRuleId returns the RuleId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListNetworkPoolLogItem) GetRuleId() string {
-	if o == nil || o.RuleId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.RuleId.Get()
-}
-
-// GetRuleIdOk returns a tuple with the RuleId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListNetworkPoolLogItem) GetRuleIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.RuleId.Get(), o.RuleId.IsSet()
-}
-
-// HasRuleId returns a boolean if a field has been set.
-func (o *ListNetworkPoolLogItem) HasRuleId() bool {
-	if o != nil && o.RuleId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetRuleId gets a reference to the given NullableString and assigns it to the RuleId field.
-func (o *ListNetworkPoolLogItem) SetRuleId(v string) {
-	o.RuleId.Set(&v)
-}
-// SetRuleIdNil sets the value for RuleId to be an explicit nil
-func (o *ListNetworkPoolLogItem) SetRuleIdNil() {
-	o.RuleId.Set(nil)
-}
-
-// UnsetRuleId ensures that no value is present for RuleId, not even an explicit nil
-func (o *ListNetworkPoolLogItem) UnsetRuleId() {
-	o.RuleId.Unset()
-}
-
 // GetEngagerUserId returns the EngagerUserId field value
 func (o *ListNetworkPoolLogItem) GetEngagerUserId() string {
 	if o == nil {
@@ -1014,6 +989,48 @@ func (o *ListNetworkPoolLogItem) UnsetTargetPlatformListingId() {
 	o.TargetPlatformListingId.Unset()
 }
 
+// GetRuleId returns the RuleId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListNetworkPoolLogItem) GetRuleId() string {
+	if o == nil || o.RuleId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.RuleId.Get()
+}
+
+// GetRuleIdOk returns a tuple with the RuleId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListNetworkPoolLogItem) GetRuleIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RuleId.Get(), o.RuleId.IsSet()
+}
+
+// HasRuleId returns a boolean if a field has been set.
+func (o *ListNetworkPoolLogItem) HasRuleId() bool {
+	if o != nil && o.RuleId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRuleId gets a reference to the given NullableString and assigns it to the RuleId field.
+func (o *ListNetworkPoolLogItem) SetRuleId(v string) {
+	o.RuleId.Set(&v)
+}
+// SetRuleIdNil sets the value for RuleId to be an explicit nil
+func (o *ListNetworkPoolLogItem) SetRuleIdNil() {
+	o.RuleId.Set(nil)
+}
+
+// UnsetRuleId ensures that no value is present for RuleId, not even an explicit nil
+func (o *ListNetworkPoolLogItem) UnsetRuleId() {
+	o.RuleId.Unset()
+}
+
 // GetPerformedAt returns the PerformedAt field value
 func (o *ListNetworkPoolLogItem) GetPerformedAt() time.Time {
 	if o == nil {
@@ -1052,9 +1069,6 @@ func (o ListNetworkPoolLogItem) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["targetUserId"] = o.TargetUserId
 	}
-	if o.RuleId.IsSet() {
-		toSerialize["ruleId"] = o.RuleId.Get()
-	}
 	if true {
 		toSerialize["engagerUserId"] = o.EngagerUserId
 	}
@@ -1063,6 +1077,9 @@ func (o ListNetworkPoolLogItem) MarshalJSON() ([]byte, error) {
 	}
 	if o.TargetPlatformListingId.IsSet() {
 		toSerialize["targetPlatformListingId"] = o.TargetPlatformListingId.Get()
+	}
+	if o.RuleId.IsSet() {
+		toSerialize["ruleId"] = o.RuleId.Get()
 	}
 	if true {
 		toSerialize["performedAt"] = o.PerformedAt
@@ -1267,6 +1284,212 @@ func (v NullableListNetworkPoolLogResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListNetworkPoolLogResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateNetworkPoolRequest struct for UpdateNetworkPoolRequest
+type UpdateNetworkPoolRequest struct {
+	ShareEnabled *bool `json:"shareEnabled,omitempty"`
+	FollowEnabled *bool `json:"followEnabled,omitempty"`
+	LikeEnabled *bool `json:"likeEnabled,omitempty"`
+	Platforms []string `json:"platforms,omitempty"`
+}
+
+// NewUpdateNetworkPoolRequest instantiates a new UpdateNetworkPoolRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateNetworkPoolRequest() *UpdateNetworkPoolRequest {
+	this := UpdateNetworkPoolRequest{}
+	return &this
+}
+
+// NewUpdateNetworkPoolRequestWithDefaults instantiates a new UpdateNetworkPoolRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateNetworkPoolRequestWithDefaults() *UpdateNetworkPoolRequest {
+	this := UpdateNetworkPoolRequest{}
+	return &this
+}
+
+// GetShareEnabled returns the ShareEnabled field value if set, zero value otherwise.
+func (o *UpdateNetworkPoolRequest) GetShareEnabled() bool {
+	if o == nil || o.ShareEnabled == nil {
+		var ret bool
+		return ret
+	}
+	return *o.ShareEnabled
+}
+
+// GetShareEnabledOk returns a tuple with the ShareEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateNetworkPoolRequest) GetShareEnabledOk() (*bool, bool) {
+	if o == nil || o.ShareEnabled == nil {
+		return nil, false
+	}
+	return o.ShareEnabled, true
+}
+
+// HasShareEnabled returns a boolean if a field has been set.
+func (o *UpdateNetworkPoolRequest) HasShareEnabled() bool {
+	if o != nil && o.ShareEnabled != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetShareEnabled gets a reference to the given bool and assigns it to the ShareEnabled field.
+func (o *UpdateNetworkPoolRequest) SetShareEnabled(v bool) {
+	o.ShareEnabled = &v
+}
+
+// GetFollowEnabled returns the FollowEnabled field value if set, zero value otherwise.
+func (o *UpdateNetworkPoolRequest) GetFollowEnabled() bool {
+	if o == nil || o.FollowEnabled == nil {
+		var ret bool
+		return ret
+	}
+	return *o.FollowEnabled
+}
+
+// GetFollowEnabledOk returns a tuple with the FollowEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateNetworkPoolRequest) GetFollowEnabledOk() (*bool, bool) {
+	if o == nil || o.FollowEnabled == nil {
+		return nil, false
+	}
+	return o.FollowEnabled, true
+}
+
+// HasFollowEnabled returns a boolean if a field has been set.
+func (o *UpdateNetworkPoolRequest) HasFollowEnabled() bool {
+	if o != nil && o.FollowEnabled != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFollowEnabled gets a reference to the given bool and assigns it to the FollowEnabled field.
+func (o *UpdateNetworkPoolRequest) SetFollowEnabled(v bool) {
+	o.FollowEnabled = &v
+}
+
+// GetLikeEnabled returns the LikeEnabled field value if set, zero value otherwise.
+func (o *UpdateNetworkPoolRequest) GetLikeEnabled() bool {
+	if o == nil || o.LikeEnabled == nil {
+		var ret bool
+		return ret
+	}
+	return *o.LikeEnabled
+}
+
+// GetLikeEnabledOk returns a tuple with the LikeEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateNetworkPoolRequest) GetLikeEnabledOk() (*bool, bool) {
+	if o == nil || o.LikeEnabled == nil {
+		return nil, false
+	}
+	return o.LikeEnabled, true
+}
+
+// HasLikeEnabled returns a boolean if a field has been set.
+func (o *UpdateNetworkPoolRequest) HasLikeEnabled() bool {
+	if o != nil && o.LikeEnabled != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLikeEnabled gets a reference to the given bool and assigns it to the LikeEnabled field.
+func (o *UpdateNetworkPoolRequest) SetLikeEnabled(v bool) {
+	o.LikeEnabled = &v
+}
+
+// GetPlatforms returns the Platforms field value if set, zero value otherwise.
+func (o *UpdateNetworkPoolRequest) GetPlatforms() []string {
+	if o == nil || o.Platforms == nil {
+		var ret []string
+		return ret
+	}
+	return o.Platforms
+}
+
+// GetPlatformsOk returns a tuple with the Platforms field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateNetworkPoolRequest) GetPlatformsOk() ([]string, bool) {
+	if o == nil || o.Platforms == nil {
+		return nil, false
+	}
+	return o.Platforms, true
+}
+
+// HasPlatforms returns a boolean if a field has been set.
+func (o *UpdateNetworkPoolRequest) HasPlatforms() bool {
+	if o != nil && o.Platforms != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPlatforms gets a reference to the given []string and assigns it to the Platforms field.
+func (o *UpdateNetworkPoolRequest) SetPlatforms(v []string) {
+	o.Platforms = v
+}
+
+func (o UpdateNetworkPoolRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ShareEnabled != nil {
+		toSerialize["shareEnabled"] = o.ShareEnabled
+	}
+	if o.FollowEnabled != nil {
+		toSerialize["followEnabled"] = o.FollowEnabled
+	}
+	if o.LikeEnabled != nil {
+		toSerialize["likeEnabled"] = o.LikeEnabled
+	}
+	if o.Platforms != nil {
+		toSerialize["platforms"] = o.Platforms
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateNetworkPoolRequest struct {
+	value *UpdateNetworkPoolRequest
+	isSet bool
+}
+
+func (v NullableUpdateNetworkPoolRequest) Get() *UpdateNetworkPoolRequest {
+	return v.value
+}
+
+func (v *NullableUpdateNetworkPoolRequest) Set(val *UpdateNetworkPoolRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateNetworkPoolRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateNetworkPoolRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateNetworkPoolRequest(val *UpdateNetworkPoolRequest) *NullableUpdateNetworkPoolRequest {
+	return &NullableUpdateNetworkPoolRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateNetworkPoolRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateNetworkPoolRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

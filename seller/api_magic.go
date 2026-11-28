@@ -191,8 +191,13 @@ func (a *MagicApiService) CreateMagicAutoDecisionUndoExecute(r ApiCreateMagicAut
 type ApiCreateMagicAutoItemRequest struct {
 	ctx context.Context
 	ApiService *MagicApiService
+	createMagicAutoItemRequest *CreateMagicAutoItemRequest
 }
 
+func (r ApiCreateMagicAutoItemRequest) CreateMagicAutoItemRequest(createMagicAutoItemRequest CreateMagicAutoItemRequest) ApiCreateMagicAutoItemRequest {
+	r.createMagicAutoItemRequest = &createMagicAutoItemRequest
+	return r
+}
 
 func (r ApiCreateMagicAutoItemRequest) Execute() (*CreateMagicAutoItemResponse, *http.Response, error) {
 	return r.ApiService.CreateMagicAutoItemExecute(r)
@@ -231,9 +236,12 @@ func (a *MagicApiService) CreateMagicAutoItemExecute(r ApiCreateMagicAutoItemReq
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createMagicAutoItemRequest == nil {
+		return localVarReturnValue, nil, reportError("createMagicAutoItemRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -249,6 +257,8 @@ func (a *MagicApiService) CreateMagicAutoItemExecute(r ApiCreateMagicAutoItemReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createMagicAutoItemRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -349,8 +359,13 @@ type ApiCreateMagicAutoRunRequest struct {
 	ctx context.Context
 	ApiService *MagicApiService
 	runId string
+	createMagicAutoRunRequest *CreateMagicAutoRunRequest
 }
 
+func (r ApiCreateMagicAutoRunRequest) CreateMagicAutoRunRequest(createMagicAutoRunRequest CreateMagicAutoRunRequest) ApiCreateMagicAutoRunRequest {
+	r.createMagicAutoRunRequest = &createMagicAutoRunRequest
+	return r
+}
 
 func (r ApiCreateMagicAutoRunRequest) Execute() (*CreateMagicAutoRunResponse, *http.Response, error) {
 	return r.ApiService.CreateMagicAutoRunExecute(r)
@@ -394,7 +409,7 @@ func (a *MagicApiService) CreateMagicAutoRunExecute(r ApiCreateMagicAutoRunReque
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -410,6 +425,8 @@ func (a *MagicApiService) CreateMagicAutoRunExecute(r ApiCreateMagicAutoRunReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createMagicAutoRunRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -510,8 +527,13 @@ type ApiCreateMagicAutoRunSwipeRequest struct {
 	ctx context.Context
 	ApiService *MagicApiService
 	runId string
+	createMagicAutoRunSwipeRequest *CreateMagicAutoRunSwipeRequest
 }
 
+func (r ApiCreateMagicAutoRunSwipeRequest) CreateMagicAutoRunSwipeRequest(createMagicAutoRunSwipeRequest CreateMagicAutoRunSwipeRequest) ApiCreateMagicAutoRunSwipeRequest {
+	r.createMagicAutoRunSwipeRequest = &createMagicAutoRunSwipeRequest
+	return r
+}
 
 func (r ApiCreateMagicAutoRunSwipeRequest) Execute() (*CreateMagicAutoRunSwipeResponse, *http.Response, error) {
 	return r.ApiService.CreateMagicAutoRunSwipeExecute(r)
@@ -555,7 +577,7 @@ func (a *MagicApiService) CreateMagicAutoRunSwipeExecute(r ApiCreateMagicAutoRun
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -571,6 +593,8 @@ func (a *MagicApiService) CreateMagicAutoRunSwipeExecute(r ApiCreateMagicAutoRun
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createMagicAutoRunSwipeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -670,15 +694,20 @@ func (a *MagicApiService) CreateMagicAutoRunSwipeExecute(r ApiCreateMagicAutoRun
 type ApiCreateMagicScanRequest struct {
 	ctx context.Context
 	ApiService *MagicApiService
+	createMagicScanRequest *CreateMagicScanRequest
 }
 
+func (r ApiCreateMagicScanRequest) CreateMagicScanRequest(createMagicScanRequest CreateMagicScanRequest) ApiCreateMagicScanRequest {
+	r.createMagicScanRequest = &createMagicScanRequest
+	return r
+}
 
 func (r ApiCreateMagicScanRequest) Execute() (*CreateMagicScanResponse, *http.Response, error) {
 	return r.ApiService.CreateMagicScanExecute(r)
 }
 
 /*
-CreateMagicScan Run a Magic List image scan.
+CreateMagicScan Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiCreateMagicScanRequest
@@ -710,9 +739,12 @@ func (a *MagicApiService) CreateMagicScanExecute(r ApiCreateMagicScanRequest) (*
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createMagicScanRequest == nil {
+		return localVarReturnValue, nil, reportError("createMagicScanRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -728,6 +760,8 @@ func (a *MagicApiService) CreateMagicScanExecute(r ApiCreateMagicScanRequest) (*
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createMagicScanRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -828,8 +862,13 @@ type ApiCreateMagicScanSynthesizeRequest struct {
 	ctx context.Context
 	ApiService *MagicApiService
 	runId string
+	createMagicScanSynthesizeRequest *CreateMagicScanSynthesizeRequest
 }
 
+func (r ApiCreateMagicScanSynthesizeRequest) CreateMagicScanSynthesizeRequest(createMagicScanSynthesizeRequest CreateMagicScanSynthesizeRequest) ApiCreateMagicScanSynthesizeRequest {
+	r.createMagicScanSynthesizeRequest = &createMagicScanSynthesizeRequest
+	return r
+}
 
 func (r ApiCreateMagicScanSynthesizeRequest) Execute() (*CreateMagicScanSynthesizeResponse, *http.Response, error) {
 	return r.ApiService.CreateMagicScanSynthesizeExecute(r)
@@ -871,9 +910,12 @@ func (a *MagicApiService) CreateMagicScanSynthesizeExecute(r ApiCreateMagicScanS
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createMagicScanSynthesizeRequest == nil {
+		return localVarReturnValue, nil, reportError("createMagicScanSynthesizeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -889,6 +931,8 @@ func (a *MagicApiService) CreateMagicScanSynthesizeExecute(r ApiCreateMagicScanS
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createMagicScanSynthesizeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

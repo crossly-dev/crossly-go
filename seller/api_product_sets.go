@@ -30,8 +30,13 @@ type ProductSetsApiService service
 type ApiCreateProductSetRequest struct {
 	ctx context.Context
 	ApiService *ProductSetsApiService
+	createProductSetRequest *CreateProductSetRequest
 }
 
+func (r ApiCreateProductSetRequest) CreateProductSetRequest(createProductSetRequest CreateProductSetRequest) ApiCreateProductSetRequest {
+	r.createProductSetRequest = &createProductSetRequest
+	return r
+}
 
 func (r ApiCreateProductSetRequest) Execute() (*ListProductSetsItem, *http.Response, error) {
 	return r.ApiService.CreateProductSetExecute(r)
@@ -70,9 +75,12 @@ func (a *ProductSetsApiService) CreateProductSetExecute(r ApiCreateProductSetReq
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createProductSetRequest == nil {
+		return localVarReturnValue, nil, reportError("createProductSetRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +96,8 @@ func (a *ProductSetsApiService) CreateProductSetExecute(r ApiCreateProductSetReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createProductSetRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -188,8 +198,13 @@ type ApiCreateProductSetBulkRequest struct {
 	ctx context.Context
 	ApiService *ProductSetsApiService
 	id string
+	createProductSetBulkRequest *CreateProductSetBulkRequest
 }
 
+func (r ApiCreateProductSetBulkRequest) CreateProductSetBulkRequest(createProductSetBulkRequest CreateProductSetBulkRequest) ApiCreateProductSetBulkRequest {
+	r.createProductSetBulkRequest = &createProductSetBulkRequest
+	return r
+}
 
 func (r ApiCreateProductSetBulkRequest) Execute() (*CreateProductSetBulkResponse, *http.Response, error) {
 	return r.ApiService.CreateProductSetBulkExecute(r)
@@ -231,9 +246,12 @@ func (a *ProductSetsApiService) CreateProductSetBulkExecute(r ApiCreateProductSe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createProductSetBulkRequest == nil {
+		return localVarReturnValue, nil, reportError("createProductSetBulkRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -249,6 +267,8 @@ func (a *ProductSetsApiService) CreateProductSetBulkExecute(r ApiCreateProductSe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createProductSetBulkRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -349,8 +369,13 @@ type ApiCreateProductSetMemberRequest struct {
 	ctx context.Context
 	ApiService *ProductSetsApiService
 	id string
+	createProductSetMemberRequest *CreateProductSetMemberRequest
 }
 
+func (r ApiCreateProductSetMemberRequest) CreateProductSetMemberRequest(createProductSetMemberRequest CreateProductSetMemberRequest) ApiCreateProductSetMemberRequest {
+	r.createProductSetMemberRequest = &createProductSetMemberRequest
+	return r
+}
 
 func (r ApiCreateProductSetMemberRequest) Execute() (*ListProductSetsItem, *http.Response, error) {
 	return r.ApiService.CreateProductSetMemberExecute(r)
@@ -392,9 +417,12 @@ func (a *ProductSetsApiService) CreateProductSetMemberExecute(r ApiCreateProduct
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createProductSetMemberRequest == nil {
+		return localVarReturnValue, nil, reportError("createProductSetMemberRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -410,6 +438,8 @@ func (a *ProductSetsApiService) CreateProductSetMemberExecute(r ApiCreateProduct
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createProductSetMemberRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1166,8 +1196,13 @@ type ApiUpdateProductSetRequest struct {
 	ctx context.Context
 	ApiService *ProductSetsApiService
 	id string
+	updateProductSetRequest *UpdateProductSetRequest
 }
 
+func (r ApiUpdateProductSetRequest) UpdateProductSetRequest(updateProductSetRequest UpdateProductSetRequest) ApiUpdateProductSetRequest {
+	r.updateProductSetRequest = &updateProductSetRequest
+	return r
+}
 
 func (r ApiUpdateProductSetRequest) Execute() (*ListProductSetsItem, *http.Response, error) {
 	return r.ApiService.UpdateProductSetExecute(r)
@@ -1209,9 +1244,12 @@ func (a *ProductSetsApiService) UpdateProductSetExecute(r ApiUpdateProductSetReq
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateProductSetRequest == nil {
+		return localVarReturnValue, nil, reportError("updateProductSetRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1227,6 +1265,8 @@ func (a *ProductSetsApiService) UpdateProductSetExecute(r ApiUpdateProductSetReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateProductSetRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

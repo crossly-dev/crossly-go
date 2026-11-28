@@ -459,6 +459,133 @@ func (v *NullableCreateBuyerCartItemResponseData) UnmarshalJSON(src []byte) erro
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateBuyerCartOptimizerRequest struct for CreateBuyerCartOptimizerRequest
+type CreateBuyerCartOptimizerRequest struct {
+	Text string `json:"text"`
+	FewestPackages *bool `json:"fewestPackages,omitempty"`
+}
+
+// NewCreateBuyerCartOptimizerRequest instantiates a new CreateBuyerCartOptimizerRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerCartOptimizerRequest(text string) *CreateBuyerCartOptimizerRequest {
+	this := CreateBuyerCartOptimizerRequest{}
+	this.Text = text
+	return &this
+}
+
+// NewCreateBuyerCartOptimizerRequestWithDefaults instantiates a new CreateBuyerCartOptimizerRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerCartOptimizerRequestWithDefaults() *CreateBuyerCartOptimizerRequest {
+	this := CreateBuyerCartOptimizerRequest{}
+	return &this
+}
+
+// GetText returns the Text field value
+func (o *CreateBuyerCartOptimizerRequest) GetText() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Text
+}
+
+// GetTextOk returns a tuple with the Text field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerCartOptimizerRequest) GetTextOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Text, true
+}
+
+// SetText sets field value
+func (o *CreateBuyerCartOptimizerRequest) SetText(v string) {
+	o.Text = v
+}
+
+// GetFewestPackages returns the FewestPackages field value if set, zero value otherwise.
+func (o *CreateBuyerCartOptimizerRequest) GetFewestPackages() bool {
+	if o == nil || o.FewestPackages == nil {
+		var ret bool
+		return ret
+	}
+	return *o.FewestPackages
+}
+
+// GetFewestPackagesOk returns a tuple with the FewestPackages field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerCartOptimizerRequest) GetFewestPackagesOk() (*bool, bool) {
+	if o == nil || o.FewestPackages == nil {
+		return nil, false
+	}
+	return o.FewestPackages, true
+}
+
+// HasFewestPackages returns a boolean if a field has been set.
+func (o *CreateBuyerCartOptimizerRequest) HasFewestPackages() bool {
+	if o != nil && o.FewestPackages != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFewestPackages gets a reference to the given bool and assigns it to the FewestPackages field.
+func (o *CreateBuyerCartOptimizerRequest) SetFewestPackages(v bool) {
+	o.FewestPackages = &v
+}
+
+func (o CreateBuyerCartOptimizerRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["text"] = o.Text
+	}
+	if o.FewestPackages != nil {
+		toSerialize["fewestPackages"] = o.FewestPackages
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerCartOptimizerRequest struct {
+	value *CreateBuyerCartOptimizerRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerCartOptimizerRequest) Get() *CreateBuyerCartOptimizerRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerCartOptimizerRequest) Set(val *CreateBuyerCartOptimizerRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerCartOptimizerRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerCartOptimizerRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerCartOptimizerRequest(val *CreateBuyerCartOptimizerRequest) *NullableCreateBuyerCartOptimizerRequest {
+	return &NullableCreateBuyerCartOptimizerRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerCartOptimizerRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerCartOptimizerRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateBuyerCartOptimizerResponse struct for CreateBuyerCartOptimizerResponse
 type CreateBuyerCartOptimizerResponse struct {
 	Data CreateBuyerCartOptimizerResponseData `json:"data"`
@@ -1321,6 +1448,142 @@ func (v NullableCreateBuyerCartOptimizerResponseDataLinesPick) MarshalJSON() ([]
 }
 
 func (v *NullableCreateBuyerCartOptimizerResponseDataLinesPick) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateBuyerCartQuoteRequest struct for CreateBuyerCartQuoteRequest
+type CreateBuyerCartQuoteRequest struct {
+	// Seller user id → shipping service id (from a previous quote's shippingOptions).
+	ShippingServiceBySeller map[string]interface{} `json:"shippingServiceBySeller,omitempty"`
+	// A gift off a registry (GET /v1/buyer/registry/:token): ships to the registrant, whose address is never returned.
+	RegistryToken *string `json:"registryToken,omitempty"`
+}
+
+// NewCreateBuyerCartQuoteRequest instantiates a new CreateBuyerCartQuoteRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerCartQuoteRequest() *CreateBuyerCartQuoteRequest {
+	this := CreateBuyerCartQuoteRequest{}
+	return &this
+}
+
+// NewCreateBuyerCartQuoteRequestWithDefaults instantiates a new CreateBuyerCartQuoteRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerCartQuoteRequestWithDefaults() *CreateBuyerCartQuoteRequest {
+	this := CreateBuyerCartQuoteRequest{}
+	return &this
+}
+
+// GetShippingServiceBySeller returns the ShippingServiceBySeller field value if set, zero value otherwise.
+func (o *CreateBuyerCartQuoteRequest) GetShippingServiceBySeller() map[string]interface{} {
+	if o == nil || o.ShippingServiceBySeller == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.ShippingServiceBySeller
+}
+
+// GetShippingServiceBySellerOk returns a tuple with the ShippingServiceBySeller field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerCartQuoteRequest) GetShippingServiceBySellerOk() (map[string]interface{}, bool) {
+	if o == nil || o.ShippingServiceBySeller == nil {
+		return nil, false
+	}
+	return o.ShippingServiceBySeller, true
+}
+
+// HasShippingServiceBySeller returns a boolean if a field has been set.
+func (o *CreateBuyerCartQuoteRequest) HasShippingServiceBySeller() bool {
+	if o != nil && o.ShippingServiceBySeller != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetShippingServiceBySeller gets a reference to the given map[string]interface{} and assigns it to the ShippingServiceBySeller field.
+func (o *CreateBuyerCartQuoteRequest) SetShippingServiceBySeller(v map[string]interface{}) {
+	o.ShippingServiceBySeller = v
+}
+
+// GetRegistryToken returns the RegistryToken field value if set, zero value otherwise.
+func (o *CreateBuyerCartQuoteRequest) GetRegistryToken() string {
+	if o == nil || o.RegistryToken == nil {
+		var ret string
+		return ret
+	}
+	return *o.RegistryToken
+}
+
+// GetRegistryTokenOk returns a tuple with the RegistryToken field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerCartQuoteRequest) GetRegistryTokenOk() (*string, bool) {
+	if o == nil || o.RegistryToken == nil {
+		return nil, false
+	}
+	return o.RegistryToken, true
+}
+
+// HasRegistryToken returns a boolean if a field has been set.
+func (o *CreateBuyerCartQuoteRequest) HasRegistryToken() bool {
+	if o != nil && o.RegistryToken != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRegistryToken gets a reference to the given string and assigns it to the RegistryToken field.
+func (o *CreateBuyerCartQuoteRequest) SetRegistryToken(v string) {
+	o.RegistryToken = &v
+}
+
+func (o CreateBuyerCartQuoteRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ShippingServiceBySeller != nil {
+		toSerialize["shippingServiceBySeller"] = o.ShippingServiceBySeller
+	}
+	if o.RegistryToken != nil {
+		toSerialize["registryToken"] = o.RegistryToken
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerCartQuoteRequest struct {
+	value *CreateBuyerCartQuoteRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerCartQuoteRequest) Get() *CreateBuyerCartQuoteRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerCartQuoteRequest) Set(val *CreateBuyerCartQuoteRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerCartQuoteRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerCartQuoteRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerCartQuoteRequest(val *CreateBuyerCartQuoteRequest) *NullableCreateBuyerCartQuoteRequest {
+	return &NullableCreateBuyerCartQuoteRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerCartQuoteRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerCartQuoteRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

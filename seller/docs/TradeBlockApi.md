@@ -86,7 +86,7 @@ Name | Type | Description  | Notes
 
 ## CreateTradeBlockEvolutionRecipe
 
-> CreateTradeBlockEvolutionRecipeResponse CreateTradeBlockEvolutionRecipe(ctx).Execute()
+> CreateTradeBlockEvolutionRecipeResponse CreateTradeBlockEvolutionRecipe(ctx).CreateTradeBlockEvolutionRecipeRequest(createTradeBlockEvolutionRecipeRequest).Execute()
 
 Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
 
@@ -103,10 +103,11 @@ import (
 )
 
 func main() {
+    createTradeBlockEvolutionRecipeRequest := *openapiclient.NewCreateTradeBlockEvolutionRecipeRequest("Name_example", *openapiclient.NewCreateTradeBlockEvolutionRecipeRequestInputA("VariantId_example"), "OutputCosmeticId_example") // CreateTradeBlockEvolutionRecipeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TradeBlockApi.CreateTradeBlockEvolutionRecipe(context.Background()).Execute()
+    resp, r, err := apiClient.TradeBlockApi.CreateTradeBlockEvolutionRecipe(context.Background()).CreateTradeBlockEvolutionRecipeRequest(createTradeBlockEvolutionRecipeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TradeBlockApi.CreateTradeBlockEvolutionRecipe``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -118,12 +119,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateTradeBlockEvolutionRecipeRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTradeBlockEvolutionRecipeRequest** | **CreateTradeBlockEvolutionRecipeRequest** |  | 
 
 ### Return type
 
@@ -135,7 +140,7 @@ Other parameters are passed through a pointer to a apiCreateTradeBlockEvolutionR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -144,7 +149,7 @@ Other parameters are passed through a pointer to a apiCreateTradeBlockEvolutionR
 
 ## CreateTradeBlockOfferRespond
 
-> CreateTradeBlockOfferRespondResponse CreateTradeBlockOfferRespond(ctx, id).Execute()
+> CreateTradeBlockOfferRespondResponse CreateTradeBlockOfferRespond(ctx, id).CreateTradeBlockOfferRespondRequest(createTradeBlockOfferRespondRequest).Execute()
 
 Accept, decline, counter, or withdraw a Trade Block offer.
 
@@ -162,10 +167,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createTradeBlockOfferRespondRequest := *openapiclient.NewCreateTradeBlockOfferRespondRequest("Action_example") // CreateTradeBlockOfferRespondRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TradeBlockApi.CreateTradeBlockOfferRespond(context.Background(), id).Execute()
+    resp, r, err := apiClient.TradeBlockApi.CreateTradeBlockOfferRespond(context.Background(), id).CreateTradeBlockOfferRespondRequest(createTradeBlockOfferRespondRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TradeBlockApi.CreateTradeBlockOfferRespond``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -191,6 +197,7 @@ Other parameters are passed through a pointer to a apiCreateTradeBlockOfferRespo
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createTradeBlockOfferRespondRequest** | **CreateTradeBlockOfferRespondRequest** |  | 
 
 ### Return type
 
@@ -202,7 +209,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -278,7 +285,7 @@ Name | Type | Description  | Notes
 
 ## CreateTradeBlockPostOffer
 
-> IdResponse CreateTradeBlockPostOffer(ctx, id).Execute()
+> IdResponse CreateTradeBlockPostOffer(ctx, id).CreateTradeBlockPostOfferRequest(createTradeBlockPostOfferRequest).Execute()
 
 Respond to a post with a concrete swap: items on each side (0..N), optional cash.
 
@@ -296,10 +303,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createTradeBlockPostOfferRequest := *openapiclient.NewCreateTradeBlockPostOfferRequest() // CreateTradeBlockPostOfferRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TradeBlockApi.CreateTradeBlockPostOffer(context.Background(), id).Execute()
+    resp, r, err := apiClient.TradeBlockApi.CreateTradeBlockPostOffer(context.Background(), id).CreateTradeBlockPostOfferRequest(createTradeBlockPostOfferRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TradeBlockApi.CreateTradeBlockPostOffer``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -325,6 +333,7 @@ Other parameters are passed through a pointer to a apiCreateTradeBlockPostOfferR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createTradeBlockPostOfferRequest** | **CreateTradeBlockPostOfferRequest** |  | 
 
 ### Return type
 
@@ -336,7 +345,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -345,7 +354,7 @@ Name | Type | Description  | Notes
 
 ## CreateTradeBlockSetRecipe
 
-> CreateTradeBlockSetRecipeResponse CreateTradeBlockSetRecipe(ctx).Execute()
+> CreateTradeBlockSetRecipeResponse CreateTradeBlockSetRecipe(ctx).CreateTradeBlockSetRecipeRequest(createTradeBlockSetRecipeRequest).Execute()
 
 Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
 
@@ -362,10 +371,11 @@ import (
 )
 
 func main() {
+    createTradeBlockSetRecipeRequest := *openapiclient.NewCreateTradeBlockSetRecipeRequest("Name_example", []openapiclient.CreateTradeBlockEvolutionRecipeRequestInputA{*openapiclient.NewCreateTradeBlockEvolutionRecipeRequestInputA("VariantId_example")}, "OutputCosmeticId_example") // CreateTradeBlockSetRecipeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TradeBlockApi.CreateTradeBlockSetRecipe(context.Background()).Execute()
+    resp, r, err := apiClient.TradeBlockApi.CreateTradeBlockSetRecipe(context.Background()).CreateTradeBlockSetRecipeRequest(createTradeBlockSetRecipeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TradeBlockApi.CreateTradeBlockSetRecipe``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -377,12 +387,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateTradeBlockSetRecipeRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTradeBlockSetRecipeRequest** | **CreateTradeBlockSetRecipeRequest** |  | 
 
 ### Return type
 
@@ -394,7 +408,7 @@ Other parameters are passed through a pointer to a apiCreateTradeBlockSetRecipeR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

@@ -12,6 +12,8 @@ Method | HTTP request | Description
 [**ListPolicyReturns**](ReturnsApi.md#ListPolicyReturns) | **Get** /v1/policy-returns | Returns Crossly buyers opened under your return policy or try at home; filter by orderId.
 [**ListReturns**](ReturnsApi.md#ListReturns) | **Get** /v1/returns | List returns. Default: your return records (the physical-return workflow), status&#x3D;open|closed|&lt;exact&gt;. source&#x3D;request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
 [**UpdateReturn**](ReturnsApi.md#UpdateReturn) | **Patch** /v1/returns/{id} | Transition return status (received/inspected/restocked) and bump inventory on restock.
+[**UpdateReturnAssignee**](ReturnsApi.md#UpdateReturnAssignee) | **Patch** /v1/returns/assignee | Assign many returns to a teammate, round robin across several, or unassign them (null).
+[**UpdateReturnAssigneeById**](ReturnsApi.md#UpdateReturnAssigneeById) | **Patch** /v1/returns/{id}/assignee | Assign one return to a teammate, or unassign it (null).
 
 
 
@@ -84,7 +86,7 @@ Name | Type | Description  | Notes
 
 ## CreateReturn
 
-> GetReturnResponse CreateReturn(ctx).Execute()
+> GetReturnResponse CreateReturn(ctx).OrderIdReasonRequest(orderIdReasonRequest).Execute()
 
 Open a return record on an order (rejects if another open return exists).
 
@@ -101,10 +103,11 @@ import (
 )
 
 func main() {
+    orderIdReasonRequest := *openapiclient.NewOrderIdReasonRequest("OrderId_example") // OrderIdReasonRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ReturnsApi.CreateReturn(context.Background()).Execute()
+    resp, r, err := apiClient.ReturnsApi.CreateReturn(context.Background()).OrderIdReasonRequest(orderIdReasonRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ReturnsApi.CreateReturn``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -116,12 +119,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateReturnRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orderIdReasonRequest** | **OrderIdReasonRequest** |  | 
 
 ### Return type
 
@@ -133,7 +140,7 @@ Other parameters are passed through a pointer to a apiCreateReturnRequest struct
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -142,7 +149,7 @@ Other parameters are passed through a pointer to a apiCreateReturnRequest struct
 
 ## CreateReturnAccept
 
-> CreateReturnAcceptResponse CreateReturnAccept(ctx, id).Execute()
+> CreateReturnAcceptResponse CreateReturnAccept(ctx, id).CreateReturnAcceptRequest(createReturnAcceptRequest).Execute()
 
 Accept a Crossly-marketplace return request: a prepaid return label to your return address (the buyer has 14 days to ship), a return record linked to it, and optionally a refund now (refund: { amount? } in dollars; needs orders:refund). Without one, the rest is refunded when the return is delivered. Safe to repeat. Crossposted orders: not_supported_on_platform.
 
@@ -160,10 +167,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createReturnAcceptRequest := *openapiclient.NewCreateReturnAcceptRequest() // CreateReturnAcceptRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ReturnsApi.CreateReturnAccept(context.Background(), id).Execute()
+    resp, r, err := apiClient.ReturnsApi.CreateReturnAccept(context.Background(), id).CreateReturnAcceptRequest(createReturnAcceptRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ReturnsApi.CreateReturnAccept``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -189,6 +197,7 @@ Other parameters are passed through a pointer to a apiCreateReturnAcceptRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createReturnAcceptRequest** | **CreateReturnAcceptRequest** |  | 
 
 ### Return type
 
@@ -200,7 +209,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -345,7 +354,7 @@ Name | Type | Description  | Notes
 
 ## ListPolicyReturns
 
-> ListPolicyReturnsResponse ListPolicyReturns(ctx).Execute()
+> ListPolicyReturnsResponse ListPolicyReturns(ctx).OrderId(orderId).Execute()
 
 Returns Crossly buyers opened under your return policy or try at home; filter by orderId.
 
@@ -362,10 +371,11 @@ import (
 )
 
 func main() {
+    orderId := "orderId_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ReturnsApi.ListPolicyReturns(context.Background()).Execute()
+    resp, r, err := apiClient.ReturnsApi.ListPolicyReturns(context.Background()).OrderId(orderId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ReturnsApi.ListPolicyReturns``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -377,12 +387,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListPolicyReturnsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orderId** | **string** |  | 
 
 ### Return type
 
@@ -403,7 +417,7 @@ Other parameters are passed through a pointer to a apiListPolicyReturnsRequest s
 
 ## ListReturns
 
-> ListReturnsResponse ListReturns(ctx).Execute()
+> ListReturnsResponse ListReturns(ctx).Assignee(assignee).Execute()
 
 List returns. Default: your return records (the physical-return workflow), status=open|closed|<exact>. source=request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
 
@@ -420,10 +434,11 @@ import (
 )
 
 func main() {
+    assignee := "assignee_example" // string | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ReturnsApi.ListReturns(context.Background()).Execute()
+    resp, r, err := apiClient.ReturnsApi.ListReturns(context.Background()).Assignee(assignee).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ReturnsApi.ListReturns``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -435,12 +450,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListReturnsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **assignee** | **string** | Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | 
 
 ### Return type
 
@@ -461,7 +480,7 @@ Other parameters are passed through a pointer to a apiListReturnsRequest struct 
 
 ## UpdateReturn
 
-> GetReturnResponse UpdateReturn(ctx, id).Execute()
+> GetReturnResponse UpdateReturn(ctx, id).UpdateReturnRequest(updateReturnRequest).Execute()
 
 Transition return status (received/inspected/restocked) and bump inventory on restock.
 
@@ -479,10 +498,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateReturnRequest := *openapiclient.NewUpdateReturnRequest() // UpdateReturnRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ReturnsApi.UpdateReturn(context.Background(), id).Execute()
+    resp, r, err := apiClient.ReturnsApi.UpdateReturn(context.Background(), id).UpdateReturnRequest(updateReturnRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ReturnsApi.UpdateReturn``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -508,10 +528,136 @@ Other parameters are passed through a pointer to a apiUpdateReturnRequest struct
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateReturnRequest** | **UpdateReturnRequest** |  | 
 
 ### Return type
 
 **GetReturnResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateReturnAssignee
+
+> UpdateOrderAssigneeResponse UpdateReturnAssignee(ctx).Execute()
+
+Assign many returns to a teammate, round robin across several, or unassign them (null).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.ReturnsApi.UpdateReturnAssignee(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `ReturnsApi.UpdateReturnAssignee``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateReturnAssignee`: UpdateOrderAssigneeResponse
+    fmt.Fprintf(os.Stdout, "Response from `ReturnsApi.UpdateReturnAssignee`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateReturnAssigneeRequest struct via the builder pattern
+
+
+### Return type
+
+**UpdateOrderAssigneeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateReturnAssigneeById
+
+> UpdateOrderAssigneeByIdResponse UpdateReturnAssigneeById(ctx, id).Execute()
+
+Assign one return to a teammate, or unassign it (null).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.ReturnsApi.UpdateReturnAssigneeById(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `ReturnsApi.UpdateReturnAssigneeById``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateReturnAssigneeById`: UpdateOrderAssigneeByIdResponse
+    fmt.Fprintf(os.Stdout, "Response from `ReturnsApi.UpdateReturnAssigneeById`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateReturnAssigneeByIdRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**UpdateOrderAssigneeByIdResponse**
 
 ### Authorization
 

@@ -822,8 +822,13 @@ func (a *NetworkApiService) ListNetworkPoolLogExecute(r ApiListNetworkPoolLogReq
 type ApiUpdateNetworkPoolRequest struct {
 	ctx context.Context
 	ApiService *NetworkApiService
+	updateNetworkPoolRequest *UpdateNetworkPoolRequest
 }
 
+func (r ApiUpdateNetworkPoolRequest) UpdateNetworkPoolRequest(updateNetworkPoolRequest UpdateNetworkPoolRequest) ApiUpdateNetworkPoolRequest {
+	r.updateNetworkPoolRequest = &updateNetworkPoolRequest
+	return r
+}
 
 func (r ApiUpdateNetworkPoolRequest) Execute() (*OkResponse, *http.Response, error) {
 	return r.ApiService.UpdateNetworkPoolExecute(r)
@@ -862,9 +867,12 @@ func (a *NetworkApiService) UpdateNetworkPoolExecute(r ApiUpdateNetworkPoolReque
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateNetworkPoolRequest == nil {
+		return localVarReturnValue, nil, reportError("updateNetworkPoolRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -880,6 +888,8 @@ func (a *NetworkApiService) UpdateNetworkPoolExecute(r ApiUpdateNetworkPoolReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateNetworkPoolRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

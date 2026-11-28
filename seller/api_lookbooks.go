@@ -30,8 +30,13 @@ type LookbooksApiService service
 type ApiCreateLookbookRequest struct {
 	ctx context.Context
 	ApiService *LookbooksApiService
+	createLookbookRequest *CreateLookbookRequest
 }
 
+func (r ApiCreateLookbookRequest) CreateLookbookRequest(createLookbookRequest CreateLookbookRequest) ApiCreateLookbookRequest {
+	r.createLookbookRequest = &createLookbookRequest
+	return r
+}
 
 func (r ApiCreateLookbookRequest) Execute() (*CreateLookbookResponse, *http.Response, error) {
 	return r.ApiService.CreateLookbookExecute(r)
@@ -72,7 +77,7 @@ func (a *LookbooksApiService) CreateLookbookExecute(r ApiCreateLookbookRequest) 
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +93,8 @@ func (a *LookbooksApiService) CreateLookbookExecute(r ApiCreateLookbookRequest) 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createLookbookRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -187,8 +194,13 @@ func (a *LookbooksApiService) CreateLookbookExecute(r ApiCreateLookbookRequest) 
 type ApiCreateLookbookCampaignRequest struct {
 	ctx context.Context
 	ApiService *LookbooksApiService
+	createLookbookCampaignRequest *CreateLookbookCampaignRequest
 }
 
+func (r ApiCreateLookbookCampaignRequest) CreateLookbookCampaignRequest(createLookbookCampaignRequest CreateLookbookCampaignRequest) ApiCreateLookbookCampaignRequest {
+	r.createLookbookCampaignRequest = &createLookbookCampaignRequest
+	return r
+}
 
 func (r ApiCreateLookbookCampaignRequest) Execute() (*LookbookCampaignResponse, *http.Response, error) {
 	return r.ApiService.CreateLookbookCampaignExecute(r)
@@ -229,7 +241,7 @@ func (a *LookbooksApiService) CreateLookbookCampaignExecute(r ApiCreateLookbookC
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -245,6 +257,8 @@ func (a *LookbooksApiService) CreateLookbookCampaignExecute(r ApiCreateLookbookC
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createLookbookCampaignRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -505,8 +519,13 @@ func (a *LookbooksApiService) CreateLookbookCampaignCancelExecute(r ApiCreateLoo
 type ApiCreateLookbookCampaignPreviewRequest struct {
 	ctx context.Context
 	ApiService *LookbooksApiService
+	createLookbookCampaignRequest *CreateLookbookCampaignRequest
 }
 
+func (r ApiCreateLookbookCampaignPreviewRequest) CreateLookbookCampaignRequest(createLookbookCampaignRequest CreateLookbookCampaignRequest) ApiCreateLookbookCampaignPreviewRequest {
+	r.createLookbookCampaignRequest = &createLookbookCampaignRequest
+	return r
+}
 
 func (r ApiCreateLookbookCampaignPreviewRequest) Execute() (*CreateLookbookCampaignPreviewResponse, *http.Response, error) {
 	return r.ApiService.CreateLookbookCampaignPreviewExecute(r)
@@ -547,7 +566,7 @@ func (a *LookbooksApiService) CreateLookbookCampaignPreviewExecute(r ApiCreateLo
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -563,6 +582,8 @@ func (a *LookbooksApiService) CreateLookbookCampaignPreviewExecute(r ApiCreateLo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createLookbookCampaignRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -663,8 +684,13 @@ type ApiCreateLookbookShareLinkRequest struct {
 	ctx context.Context
 	ApiService *LookbooksApiService
 	id string
+	createLookbookShareLinkRequest *CreateLookbookShareLinkRequest
 }
 
+func (r ApiCreateLookbookShareLinkRequest) CreateLookbookShareLinkRequest(createLookbookShareLinkRequest CreateLookbookShareLinkRequest) ApiCreateLookbookShareLinkRequest {
+	r.createLookbookShareLinkRequest = &createLookbookShareLinkRequest
+	return r
+}
 
 func (r ApiCreateLookbookShareLinkRequest) Execute() (*CreateLookbookShareLinkResponse, *http.Response, error) {
 	return r.ApiService.CreateLookbookShareLinkExecute(r)
@@ -708,7 +734,7 @@ func (a *LookbooksApiService) CreateLookbookShareLinkExecute(r ApiCreateLookbook
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -724,6 +750,8 @@ func (a *LookbooksApiService) CreateLookbookShareLinkExecute(r ApiCreateLookbook
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createLookbookShareLinkRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -823,8 +851,13 @@ func (a *LookbooksApiService) CreateLookbookShareLinkExecute(r ApiCreateLookbook
 type ApiCreatePrintMailJobRequest struct {
 	ctx context.Context
 	ApiService *LookbooksApiService
+	createPrintMailJobRequest *CreatePrintMailJobRequest
 }
 
+func (r ApiCreatePrintMailJobRequest) CreatePrintMailJobRequest(createPrintMailJobRequest CreatePrintMailJobRequest) ApiCreatePrintMailJobRequest {
+	r.createPrintMailJobRequest = &createPrintMailJobRequest
+	return r
+}
 
 func (r ApiCreatePrintMailJobRequest) Execute() (*CreatePrintMailJobResponse, *http.Response, error) {
 	return r.ApiService.CreatePrintMailJobExecute(r)
@@ -865,7 +898,7 @@ func (a *LookbooksApiService) CreatePrintMailJobExecute(r ApiCreatePrintMailJobR
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -881,6 +914,8 @@ func (a *LookbooksApiService) CreatePrintMailJobExecute(r ApiCreatePrintMailJobR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createPrintMailJobRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -981,8 +1016,13 @@ type ApiCreatePrintMailJobConfirmRequest struct {
 	ctx context.Context
 	ApiService *LookbooksApiService
 	id string
+	createPrintMailJobConfirmRequest *CreatePrintMailJobConfirmRequest
 }
 
+func (r ApiCreatePrintMailJobConfirmRequest) CreatePrintMailJobConfirmRequest(createPrintMailJobConfirmRequest CreatePrintMailJobConfirmRequest) ApiCreatePrintMailJobConfirmRequest {
+	r.createPrintMailJobConfirmRequest = &createPrintMailJobConfirmRequest
+	return r
+}
 
 func (r ApiCreatePrintMailJobConfirmRequest) Execute() (*CreatePrintMailJobConfirmResponse, *http.Response, error) {
 	return r.ApiService.CreatePrintMailJobConfirmExecute(r)
@@ -1026,7 +1066,7 @@ func (a *LookbooksApiService) CreatePrintMailJobConfirmExecute(r ApiCreatePrintM
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1042,6 +1082,8 @@ func (a *LookbooksApiService) CreatePrintMailJobConfirmExecute(r ApiCreatePrintM
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createPrintMailJobConfirmRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1621,8 +1663,23 @@ type ApiListLookbookCampaignRecipientsRequest struct {
 	ctx context.Context
 	ApiService *LookbooksApiService
 	id string
+	status *string
+	page *float32
+	limit *float32
 }
 
+func (r ApiListLookbookCampaignRecipientsRequest) Status(status string) ApiListLookbookCampaignRecipientsRequest {
+	r.status = &status
+	return r
+}
+func (r ApiListLookbookCampaignRecipientsRequest) Page(page float32) ApiListLookbookCampaignRecipientsRequest {
+	r.page = &page
+	return r
+}
+func (r ApiListLookbookCampaignRecipientsRequest) Limit(limit float32) ApiListLookbookCampaignRecipientsRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListLookbookCampaignRecipientsRequest) Execute() (*ListLookbookCampaignRecipientsResponse, *http.Response, error) {
 	return r.ApiService.ListLookbookCampaignRecipientsExecute(r)
@@ -1665,6 +1722,15 @@ func (a *LookbooksApiService) ListLookbookCampaignRecipientsExecute(r ApiListLoo
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.status != nil {
+		localVarQueryParams.Add("status", parameterToString(*r.status, ""))
+	}
+	if r.page != nil {
+		localVarQueryParams.Add("page", parameterToString(*r.page, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1781,8 +1847,13 @@ func (a *LookbooksApiService) ListLookbookCampaignRecipientsExecute(r ApiListLoo
 type ApiListLookbookCampaignsRequest struct {
 	ctx context.Context
 	ApiService *LookbooksApiService
+	collectionId *string
 }
 
+func (r ApiListLookbookCampaignsRequest) CollectionId(collectionId string) ApiListLookbookCampaignsRequest {
+	r.collectionId = &collectionId
+	return r
+}
 
 func (r ApiListLookbookCampaignsRequest) Execute() (*ListLookbookCampaignsResponse, *http.Response, error) {
 	return r.ApiService.ListLookbookCampaignsExecute(r)
@@ -1822,6 +1893,9 @@ func (a *LookbooksApiService) ListLookbookCampaignsExecute(r ApiListLookbookCamp
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.collectionId != nil {
+		localVarQueryParams.Add("collectionId", parameterToString(*r.collectionId, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2249,12 +2323,185 @@ func (a *LookbooksApiService) ListPrintMailJobsExecute(r ApiListPrintMailJobsReq
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiUpdateEmailProviderUsRequest struct {
+	ctx context.Context
+	ApiService *LookbooksApiService
+	id string
+	updateEmailProviderUsRequest *UpdateEmailProviderUsRequest
+}
+
+func (r ApiUpdateEmailProviderUsRequest) UpdateEmailProviderUsRequest(updateEmailProviderUsRequest UpdateEmailProviderUsRequest) ApiUpdateEmailProviderUsRequest {
+	r.updateEmailProviderUsRequest = &updateEmailProviderUsRequest
+	return r
+}
+
+func (r ApiUpdateEmailProviderUsRequest) Execute() (*UpdateEmailProviderUsResponse, *http.Response, error) {
+	return r.ApiService.UpdateEmailProviderUsExecute(r)
+}
+
+/*
+UpdateEmailProviderUs Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices = wholesale invoices and quotes, receipts = other buyer notices, sent from this address instead of from Crossly.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @return ApiUpdateEmailProviderUsRequest
+*/
+func (a *LookbooksApiService) UpdateEmailProviderUs(ctx context.Context, id string) ApiUpdateEmailProviderUsRequest {
+	return ApiUpdateEmailProviderUsRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return UpdateEmailProviderUsResponse
+func (a *LookbooksApiService) UpdateEmailProviderUsExecute(r ApiUpdateEmailProviderUsRequest) (*UpdateEmailProviderUsResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *UpdateEmailProviderUsResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LookbooksApiService.UpdateEmailProviderUs")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/email-providers/{id}/uses"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.updateEmailProviderUsRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiUpdateLookbookDesignRequest struct {
 	ctx context.Context
 	ApiService *LookbooksApiService
 	id string
+	updateLookbookDesignRequest *UpdateLookbookDesignRequest
 }
 
+func (r ApiUpdateLookbookDesignRequest) UpdateLookbookDesignRequest(updateLookbookDesignRequest UpdateLookbookDesignRequest) ApiUpdateLookbookDesignRequest {
+	r.updateLookbookDesignRequest = &updateLookbookDesignRequest
+	return r
+}
 
 func (r ApiUpdateLookbookDesignRequest) Execute() (*UpdateLookbookDesignResponse, *http.Response, error) {
 	return r.ApiService.UpdateLookbookDesignExecute(r)
@@ -2298,7 +2545,7 @@ func (a *LookbooksApiService) UpdateLookbookDesignExecute(r ApiUpdateLookbookDes
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2314,6 +2561,8 @@ func (a *LookbooksApiService) UpdateLookbookDesignExecute(r ApiUpdateLookbookDes
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateLookbookDesignRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

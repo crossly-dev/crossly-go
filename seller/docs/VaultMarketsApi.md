@@ -1540,7 +1540,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketAutoBuyRe
 
 ## CreateVaultMarketBlock
 
-> ListVaultMarketBlocksItem CreateVaultMarketBlock(ctx).Execute()
+> ListVaultMarketBlocksItem CreateVaultMarketBlock(ctx).CreateVaultMarketBlockRequest(createVaultMarketBlockRequest).Execute()
 
 Place a block buy for an entity: one order booked to the first sub-account in `plan` (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share's cash moves between the entity's own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
 
@@ -1557,10 +1557,11 @@ import (
 )
 
 func main() {
+    createVaultMarketBlockRequest := *openapiclient.NewCreateVaultMarketBlockRequest("EntityId_example", *openapiclient.NewCreateVaultMarketBlockRequestOrder(float32(123), "Side_example", "BookKey_example"), []openapiclient.CreateVaultMarketBlockRequestPlan{*openapiclient.NewCreateVaultMarketBlockRequestPlan("SubaccountId_example", float32(123))}) // CreateVaultMarketBlockRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketBlock(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketBlock(context.Background()).CreateVaultMarketBlockRequest(createVaultMarketBlockRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketBlock``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1572,12 +1573,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketBlockRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketBlockRequest** | **CreateVaultMarketBlockRequest** |  | 
 
 ### Return type
 
@@ -1589,7 +1594,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketBlockRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2031,7 +2036,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketDcmLink
 
-> CreateVaultMarketDcmLinkResponse CreateVaultMarketDcmLink(ctx).Execute()
+> CreateVaultMarketDcmLinkResponse CreateVaultMarketDcmLink(ctx).CreateVaultMarketDcmLinkRequest(createVaultMarketDcmLinkRequest).Execute()
 
 Link a partner exchange account to your account (or to a firm sub-account you manage, `subaccountId`) so Crossly can show its positions: `accountRef` (the account id there) and `code` (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
 
@@ -2048,10 +2053,11 @@ import (
 )
 
 func main() {
+    createVaultMarketDcmLinkRequest := *openapiclient.NewCreateVaultMarketDcmLinkRequest("AccountRef_example", "Code_example") // CreateVaultMarketDcmLinkRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketDcmLink(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketDcmLink(context.Background()).CreateVaultMarketDcmLinkRequest(createVaultMarketDcmLinkRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketDcmLink``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2063,12 +2069,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketDcmLinkRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketDcmLinkRequest** | **CreateVaultMarketDcmLinkRequest** |  | 
 
 ### Return type
 
@@ -2080,7 +2090,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketDcmLinkRe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2089,7 +2099,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketDcmLinkRe
 
 ## CreateVaultMarketDcmUnlink
 
-> CreateVaultMarketDcmUnlinkResponse CreateVaultMarketDcmUnlink(ctx).Execute()
+> CreateVaultMarketDcmUnlinkResponse CreateVaultMarketDcmUnlink(ctx).CreateVaultMarketDcmUnlinkRequest(createVaultMarketDcmUnlinkRequest).Execute()
 
 Unlink the partner exchange account from your account (or the firm sub-account `subaccountId`): Crossly stops reading it and its hedges leave portfolio margin.
 
@@ -2106,10 +2116,11 @@ import (
 )
 
 func main() {
+    createVaultMarketDcmUnlinkRequest := *openapiclient.NewCreateVaultMarketDcmUnlinkRequest() // CreateVaultMarketDcmUnlinkRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketDcmUnlink(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketDcmUnlink(context.Background()).CreateVaultMarketDcmUnlinkRequest(createVaultMarketDcmUnlinkRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketDcmUnlink``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2121,12 +2132,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketDcmUnlinkRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketDcmUnlinkRequest** | **CreateVaultMarketDcmUnlinkRequest** |  | 
 
 ### Return type
 
@@ -2138,7 +2153,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketDcmUnlink
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2562,7 +2577,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketDonationR
 
 ## CreateVaultMarketEntity
 
-> CreateVaultMarketEntityResponse CreateVaultMarketEntity(ctx).Execute()
+> CreateVaultMarketEntityResponse CreateVaultMarketEntity(ctx).CreateVaultMarketEntityRequest(createVaultMarketEntityRequest).Execute()
 
 Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
 
@@ -2579,10 +2594,11 @@ import (
 )
 
 func main() {
+    createVaultMarketEntityRequest := *openapiclient.NewCreateVaultMarketEntityRequest("LegalName_example", "EntityType_example", "Jurisdiction_example") // CreateVaultMarketEntityRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketEntity(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketEntity(context.Background()).CreateVaultMarketEntityRequest(createVaultMarketEntityRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketEntity``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2594,12 +2610,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketEntityRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketEntityRequest** | **CreateVaultMarketEntityRequest** |  | 
 
 ### Return type
 
@@ -2611,7 +2631,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketEntityReq
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2687,7 +2707,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketEntityHalt
 
-> CreateVaultMarketEntityHaltResponse CreateVaultMarketEntityHalt(ctx, id).Execute()
+> CreateVaultMarketEntityHaltResponse CreateVaultMarketEntityHalt(ctx, id).CreateVaultMarketEntityHaltRequest(createVaultMarketEntityHaltRequest).Execute()
 
 Admin or risk: the firm kill switch. Halts the entity (no `subaccountId`) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.
 
@@ -2705,10 +2725,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketEntityHaltRequest := *openapiclient.NewCreateVaultMarketEntityHaltRequest("Reason_example") // CreateVaultMarketEntityHaltRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketEntityHalt(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketEntityHalt(context.Background(), id).CreateVaultMarketEntityHaltRequest(createVaultMarketEntityHaltRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketEntityHalt``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2734,6 +2755,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketEntityHal
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketEntityHaltRequest** | **CreateVaultMarketEntityHaltRequest** |  | 
 
 ### Return type
 
@@ -2745,7 +2767,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2824,7 +2846,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketEntityInvitation
 
-> GetVaultMarketEntityResponse CreateVaultMarketEntityInvitation(ctx, id).Execute()
+> GetVaultMarketEntityResponse CreateVaultMarketEntityInvitation(ctx, id).CreateWorldSpaceRequestByUserIdRequest(createWorldSpaceRequestByUserIdRequest).Execute()
 
 Accept or decline an invitation (`accept`). Trading, admin and risk roles need a verified ID to accept.
 
@@ -2842,10 +2864,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldSpaceRequestByUserIdRequest := *openapiclient.NewCreateWorldSpaceRequestByUserIdRequest(false) // CreateWorldSpaceRequestByUserIdRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketEntityInvitation(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketEntityInvitation(context.Background(), id).CreateWorldSpaceRequestByUserIdRequest(createWorldSpaceRequestByUserIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketEntityInvitation``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2871,6 +2894,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketEntityInv
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldSpaceRequestByUserIdRequest** | **CreateWorldSpaceRequestByUserIdRequest** |  | 
 
 ### Return type
 
@@ -2882,7 +2906,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2958,7 +2982,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketEntityMember
 
-> GetVaultMarketEntityByIdResponse CreateVaultMarketEntityMember(ctx, id).Execute()
+> GetVaultMarketEntityByIdResponse CreateVaultMarketEntityMember(ctx, id).CreateVaultMarketEntityMemberRequest(createVaultMarketEntityMemberRequest).Execute()
 
 Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
 
@@ -2976,10 +3000,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketEntityMemberRequest := *openapiclient.NewCreateVaultMarketEntityMemberRequest("Email_example", "Role_example") // CreateVaultMarketEntityMemberRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketEntityMember(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketEntityMember(context.Background(), id).CreateVaultMarketEntityMemberRequest(createVaultMarketEntityMemberRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketEntityMember``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3005,6 +3030,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketEntityMem
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketEntityMemberRequest** | **CreateVaultMarketEntityMemberRequest** |  | 
 
 ### Return type
 
@@ -3016,7 +3042,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3025,7 +3051,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketEntitySubaccount
 
-> GetVaultMarketEntityByIdResponse CreateVaultMarketEntitySubaccount(ctx, id).Execute()
+> GetVaultMarketEntityByIdResponse CreateVaultMarketEntitySubaccount(ctx, id).CreateVaultMarketEntitySubaccountRequest(createVaultMarketEntitySubaccountRequest).Execute()
 
 Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity's caps.
 
@@ -3043,10 +3069,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketEntitySubaccountRequest := *openapiclient.NewCreateVaultMarketEntitySubaccountRequest("Name_example") // CreateVaultMarketEntitySubaccountRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketEntitySubaccount(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketEntitySubaccount(context.Background(), id).CreateVaultMarketEntitySubaccountRequest(createVaultMarketEntitySubaccountRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketEntitySubaccount``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3072,6 +3099,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketEntitySub
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketEntitySubaccountRequest** | **CreateVaultMarketEntitySubaccountRequest** |  | 
 
 ### Return type
 
@@ -3083,7 +3111,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3479,7 +3507,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketGradeToVault
 
-> ListVaultMarketGradeToVaultItem CreateVaultMarketGradeToVault(ctx).Execute()
+> ListVaultMarketGradeToVaultItem CreateVaultMarketGradeToVault(ctx).CreateVaultMarketGradeToVaultRequest(createVaultMarketGradeToVaultRequest).Execute()
 
 Start Grade to Vault on one item (`source` inventory or vault_unit). With `runId` the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
 
@@ -3496,10 +3524,11 @@ import (
 )
 
 func main() {
+    createVaultMarketGradeToVaultRequest := *openapiclient.NewCreateVaultMarketGradeToVaultRequest("Source_example") // CreateVaultMarketGradeToVaultRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketGradeToVault(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketGradeToVault(context.Background()).CreateVaultMarketGradeToVaultRequest(createVaultMarketGradeToVaultRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketGradeToVault``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3511,12 +3540,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketGradeToVaultRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketGradeToVaultRequest** | **CreateVaultMarketGradeToVaultRequest** |  | 
 
 ### Return type
 
@@ -3528,7 +3561,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketGradeToVa
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3537,7 +3570,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketGradeToVa
 
 ## CreateVaultMarketGradeToVaultBook
 
-> ListVaultMarketGradeToVaultItem CreateVaultMarketGradeToVaultBook(ctx, id).Execute()
+> ListVaultMarketGradeToVaultItem CreateVaultMarketGradeToVaultBook(ctx, id).CreateVaultMarketGradeToVaultBookRequest(createVaultMarketGradeToVaultBookRequest).Execute()
 
 Book (or re-book) the grading slot of a flow still at \"picked\". Answers 503 naming GRADING_HUB_ADDRESS when runs are not open.
 
@@ -3555,10 +3588,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketGradeToVaultBookRequest := *openapiclient.NewCreateVaultMarketGradeToVaultBookRequest("RunId_example") // CreateVaultMarketGradeToVaultBookRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketGradeToVaultBook(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketGradeToVaultBook(context.Background(), id).CreateVaultMarketGradeToVaultBookRequest(createVaultMarketGradeToVaultBookRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketGradeToVaultBook``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3584,6 +3618,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketGradeToVa
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketGradeToVaultBookRequest** | **CreateVaultMarketGradeToVaultBookRequest** |  | 
 
 ### Return type
 
@@ -3595,7 +3630,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3738,7 +3773,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketGradeToVaultList
 
-> ListVaultMarketGradeToVaultItem CreateVaultMarketGradeToVaultList(ctx, id).Execute()
+> ListVaultMarketGradeToVaultItem CreateVaultMarketGradeToVaultList(ctx, id).CreateVaultMarketGradeToVaultListRequest(createVaultMarketGradeToVaultListRequest).Execute()
 
 Confirm the price for the grade the unit came back with (`confirm: true`, `gradeKey` must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
 
@@ -3756,10 +3791,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketGradeToVaultListRequest := *openapiclient.NewCreateVaultMarketGradeToVaultListRequest(float32(123), "GradeKey_example", false) // CreateVaultMarketGradeToVaultListRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketGradeToVaultList(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketGradeToVaultList(context.Background(), id).CreateVaultMarketGradeToVaultListRequest(createVaultMarketGradeToVaultListRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketGradeToVaultList``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3785,6 +3821,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketGradeToVa
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketGradeToVaultListRequest** | **CreateVaultMarketGradeToVaultListRequest** |  | 
 
 ### Return type
 
@@ -3796,7 +3833,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3805,7 +3842,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketGradeToVaultShipped
 
-> ListVaultMarketGradeToVaultItem CreateVaultMarketGradeToVaultShipped(ctx, id).Execute()
+> ListVaultMarketGradeToVaultItem CreateVaultMarketGradeToVaultShipped(ctx, id).CreateGradingSubmissionShippedRequest(createGradingSubmissionShippedRequest).Execute()
 
 You mailed the card to the grading hub (an inventory card, once its run locked).
 
@@ -3823,10 +3860,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createGradingSubmissionShippedRequest := *openapiclient.NewCreateGradingSubmissionShippedRequest() // CreateGradingSubmissionShippedRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketGradeToVaultShipped(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketGradeToVaultShipped(context.Background(), id).CreateGradingSubmissionShippedRequest(createGradingSubmissionShippedRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketGradeToVaultShipped``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3852,6 +3890,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketGradeToVa
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createGradingSubmissionShippedRequest** | **CreateGradingSubmissionShippedRequest** |  | 
 
 ### Return type
 
@@ -3863,7 +3902,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -6432,7 +6471,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketOptionCombo
 
-> CreateVaultMarketOptionComboResponse CreateVaultMarketOptionCombo(ctx).Execute()
+> CreateVaultMarketOptionComboResponse CreateVaultMarketOptionCombo(ctx).CreateVaultMarketOptionComboRequest(createVaultMarketOptionComboRequest).Execute()
 
 Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs' own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
 
@@ -6449,10 +6488,11 @@ import (
 )
 
 func main() {
+    createVaultMarketOptionComboRequest := *openapiclient.NewCreateVaultMarketOptionComboRequest([]openapiclient.CreateVaultMarketOptionComboRequestLegs{*openapiclient.NewCreateVaultMarketOptionComboRequestLegs("ContractId_example", "Side_example")}, float32(123), float32(123)) // CreateVaultMarketOptionComboRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketOptionCombo(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketOptionCombo(context.Background()).CreateVaultMarketOptionComboRequest(createVaultMarketOptionComboRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketOptionCombo``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6464,12 +6504,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketOptionComboRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionComboRequest** | **CreateVaultMarketOptionComboRequest** |  | 
 
 ### Return type
 
@@ -6481,7 +6525,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketOptionCom
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -6883,7 +6927,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketOptionCoveredCall
 
-> CreateVaultMarketOptionCoveredCallResponse CreateVaultMarketOptionCoveredCall(ctx).Execute()
+> CreateVaultMarketOptionCoveredCallResponse CreateVaultMarketOptionCoveredCall(ctx).CreateVaultMarketOptionCoveredCallRequest(createVaultMarketOptionCoveredCallRequest).Execute()
 
 Write a covered call: lock a stored vault unit (`vaultItemId`) as collateral and sell up to one call on its own key (`contractId`, `quantity` <= 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
 
@@ -6900,10 +6944,11 @@ import (
 )
 
 func main() {
+    createVaultMarketOptionCoveredCallRequest := *openapiclient.NewCreateVaultMarketOptionCoveredCallRequest("VaultItemId_example", "ContractId_example") // CreateVaultMarketOptionCoveredCallRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketOptionCoveredCall(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketOptionCoveredCall(context.Background()).CreateVaultMarketOptionCoveredCallRequest(createVaultMarketOptionCoveredCallRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketOptionCoveredCall``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6915,12 +6960,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketOptionCoveredCallRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionCoveredCallRequest** | **CreateVaultMarketOptionCoveredCallRequest** |  | 
 
 ### Return type
 
@@ -6932,7 +6981,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketOptionCov
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7182,7 +7231,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketOptionMmQ
 
 ## CreateVaultMarketOptionOrder
 
-> CreateVaultMarketOptionOrderResponse CreateVaultMarketOptionOrder(ctx).Execute()
+> CreateVaultMarketOptionOrderResponse CreateVaultMarketOptionOrder(ctx).CreateVaultMarketOptionOrderRequest(createVaultMarketOptionOrderRequest).Execute()
 
 Place an options order: `contractId`, `side`, `quantity` in contracts (three decimals), a `priceCents` or an `iv` (`quoteMode`), `tif` gtc / gtd (with `expiresAt`) / ioc, `postOnly`. Idempotent on `clientOrderId`. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its `termsVersion`). `subaccountId` trades for a firm sub-account you may trade.
 
@@ -7199,10 +7248,11 @@ import (
 )
 
 func main() {
+    createVaultMarketOptionOrderRequest := *openapiclient.NewCreateVaultMarketOptionOrderRequest("ContractId_example", "Side_example", float32(123)) // CreateVaultMarketOptionOrderRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketOptionOrder(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketOptionOrder(context.Background()).CreateVaultMarketOptionOrderRequest(createVaultMarketOptionOrderRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketOptionOrder``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7214,12 +7264,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketOptionOrderRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionOrderRequest** | **CreateVaultMarketOptionOrderRequest** |  | 
 
 ### Return type
 
@@ -7231,7 +7285,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketOptionOrd
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7548,7 +7602,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketOptionPra
 
 ## CreateVaultMarketOptionQuote
 
-> CreateVaultMarketOptionQuoteResponse CreateVaultMarketOptionQuote(ctx).Execute()
+> CreateVaultMarketOptionQuoteResponse CreateVaultMarketOptionQuote(ctx).CreateVaultMarketOptionQuoteRequest(createVaultMarketOptionQuoteRequest).Execute()
 
 Price a ticket without placing it: give a price per contract or an implied vol (`quoteMode`), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
 
@@ -7565,10 +7619,11 @@ import (
 )
 
 func main() {
+    createVaultMarketOptionQuoteRequest := *openapiclient.NewCreateVaultMarketOptionQuoteRequest("ContractId_example", "Side_example", float32(123)) // CreateVaultMarketOptionQuoteRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketOptionQuote(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketOptionQuote(context.Background()).CreateVaultMarketOptionQuoteRequest(createVaultMarketOptionQuoteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketOptionQuote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7580,12 +7635,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketOptionQuoteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionQuoteRequest** | **CreateVaultMarketOptionQuoteRequest** |  | 
 
 ### Return type
 
@@ -7597,7 +7656,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketOptionQuo
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7932,7 +7991,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketOptionRoll
 
-> CreateVaultMarketOptionRollResponse CreateVaultMarketOptionRoll(ctx).Execute()
+> CreateVaultMarketOptionRollResponse CreateVaultMarketOptionRoll(ctx).CreateVaultMarketOptionRollRequest(createVaultMarketOptionRollRequest).Execute()
 
 Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. `practice` rolls a practice position.
 
@@ -7949,10 +8008,11 @@ import (
 )
 
 func main() {
+    createVaultMarketOptionRollRequest := *openapiclient.NewCreateVaultMarketOptionRollRequest("FromContractId_example", "ToContractId_example", float32(123)) // CreateVaultMarketOptionRollRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketOptionRoll(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketOptionRoll(context.Background()).CreateVaultMarketOptionRollRequest(createVaultMarketOptionRollRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketOptionRoll``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7964,12 +8024,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketOptionRollRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionRollRequest** | **CreateVaultMarketOptionRollRequest** |  | 
 
 ### Return type
 
@@ -7981,7 +8045,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketOptionRol
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -8182,7 +8246,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketP2pLoanRefiAuction
 
-> GetVaultMarketP2pLoanResponse CreateVaultMarketP2pLoanRefiAuction(ctx, id).Execute()
+> GetVaultMarketP2pLoanResponse CreateVaultMarketP2pLoanRefiAuction(ctx, id).CreateVaultMarketP2pLoanRefiAuctionRequest(createVaultMarketP2pLoanRefiAuctionRequest).Execute()
 
 Borrower: look for a cheaper lender. A refinancing auction runs for `hours` (1-72, default 24); the rate a new lender gets climbs from `startAprBps` (default half the loan rate) to just under the loan rate now. The first lender to take it pays your lender off and the loan carries on at that lower rate. Nobody by the end: nothing changes.
 
@@ -8200,10 +8264,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketP2pLoanRefiAuctionRequest := *openapiclient.NewCreateVaultMarketP2pLoanRefiAuctionRequest() // CreateVaultMarketP2pLoanRefiAuctionRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketP2pLoanRefiAuction(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketP2pLoanRefiAuction(context.Background(), id).CreateVaultMarketP2pLoanRefiAuctionRequest(createVaultMarketP2pLoanRefiAuctionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketP2pLoanRefiAuction``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -8229,6 +8294,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketP2pLoanRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketP2pLoanRefiAuctionRequest** | **CreateVaultMarketP2pLoanRefiAuctionRequest** |  | 
 
 ### Return type
 
@@ -8240,7 +8306,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -8316,7 +8382,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketP2pLoanRefinance
 
-> GetVaultMarketP2pLoanResponse CreateVaultMarketP2pLoanRefinance(ctx, id).Execute()
+> GetVaultMarketP2pLoanResponse CreateVaultMarketP2pLoanRefinance(ctx, id).CreateVaultMarketP2pLoanRefinanceRequest(createVaultMarketP2pLoanRefinanceRequest).Execute()
 
 Take over a loan in a refinancing auction (a lender call or a borrower search for a cheaper lender): you pay the old lender everything owed now (refused above `maxPayoffCents`), which becomes your loan to the same borrower at the auction rate now. Needs a verified ID, an active account and the current lending terms. Pass `requestId` to make a retry safe.
 
@@ -8334,10 +8400,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketP2pLoanRefinanceRequest := *openapiclient.NewCreateVaultMarketP2pLoanRefinanceRequest() // CreateVaultMarketP2pLoanRefinanceRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketP2pLoanRefinance(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketP2pLoanRefinance(context.Background(), id).CreateVaultMarketP2pLoanRefinanceRequest(createVaultMarketP2pLoanRefinanceRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketP2pLoanRefinance``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -8363,6 +8430,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketP2pLoanRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketP2pLoanRefinanceRequest** | **CreateVaultMarketP2pLoanRefinanceRequest** |  | 
 
 ### Return type
 
@@ -8374,7 +8442,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -8383,7 +8451,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketP2pLoanRepay
 
-> GetVaultMarketP2pLoanResponse CreateVaultMarketP2pLoanRepay(ctx, id).Execute()
+> GetVaultMarketP2pLoanResponse CreateVaultMarketP2pLoanRepay(ctx, id).CreateVaultMarketP2pLoanRepayRequest(createVaultMarketP2pLoanRepayRequest).Execute()
 
 Borrower: repay from your custodian account to the lender. Without `amountCents`, in full (principal plus interest to the second; the unit is free once the custodian has it). With `amountCents` below what is owed, a part payment: interest first, then principal, at least the interest owed now and at least $1; the loan stays open on the principal left. Pass `requestId` to make a retry safe.
 
@@ -8401,10 +8469,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketP2pLoanRepayRequest := *openapiclient.NewCreateVaultMarketP2pLoanRepayRequest() // CreateVaultMarketP2pLoanRepayRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketP2pLoanRepay(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketP2pLoanRepay(context.Background(), id).CreateVaultMarketP2pLoanRepayRequest(createVaultMarketP2pLoanRepayRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketP2pLoanRepay``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -8430,6 +8499,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketP2pLoanRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketP2pLoanRepayRequest** | **CreateVaultMarketP2pLoanRepayRequest** |  | 
 
 ### Return type
 
@@ -8441,7 +8511,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -8450,7 +8520,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketP2pOffer
 
-> ListVaultMarketP2pOffersItem CreateVaultMarketP2pOffer(ctx).Execute()
+> ListVaultMarketP2pOffersItem CreateVaultMarketP2pOffer(ctx).CreateVaultMarketP2pOfferRequest(createVaultMarketP2pOfferRequest).Execute()
 
 Offer to lend: `principalCents` per loan at `aprBps` a year against an item (`bookKey`) or one unit (`vaultItemId`), for up to `maxLoans` loans, lasting `expiresInDays` (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
 
@@ -8467,10 +8537,11 @@ import (
 )
 
 func main() {
+    createVaultMarketP2pOfferRequest := *openapiclient.NewCreateVaultMarketP2pOfferRequest(float32(123), float32(123)) // CreateVaultMarketP2pOfferRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketP2pOffer(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketP2pOffer(context.Background()).CreateVaultMarketP2pOfferRequest(createVaultMarketP2pOfferRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketP2pOffer``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -8482,12 +8553,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketP2pOfferRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketP2pOfferRequest** | **CreateVaultMarketP2pOfferRequest** |  | 
 
 ### Return type
 
@@ -8499,7 +8574,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketP2pOfferR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -8575,7 +8650,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketP2pOfferTake
 
-> GetVaultMarketP2pLoanResponse CreateVaultMarketP2pOfferTake(ctx, id).Execute()
+> GetVaultMarketP2pLoanResponse CreateVaultMarketP2pOfferTake(ctx, id).CreateVaultMarketP2pOfferTakeRequest(createVaultMarketP2pOfferTakeRequest).Execute()
 
 Borrow: take an offer against one of your stored vault units (`vaultItemId`). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass `requestId` to make a retry safe.
 
@@ -8593,10 +8668,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketP2pOfferTakeRequest := *openapiclient.NewCreateVaultMarketP2pOfferTakeRequest("VaultItemId_example") // CreateVaultMarketP2pOfferTakeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketP2pOfferTake(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketP2pOfferTake(context.Background(), id).CreateVaultMarketP2pOfferTakeRequest(createVaultMarketP2pOfferTakeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketP2pOfferTake``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -8622,6 +8698,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketP2pOfferT
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketP2pOfferTakeRequest** | **CreateVaultMarketP2pOfferTakeRequest** |  | 
 
 ### Return type
 
@@ -8633,7 +8710,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -9124,7 +9201,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketPortfolioMarginEnroll
 
-> CreateVaultMarketPortfolioMarginEnrollResponse CreateVaultMarketPortfolioMarginEnroll(ctx).Execute()
+> CreateVaultMarketPortfolioMarginEnrollResponse CreateVaultMarketPortfolioMarginEnroll(ctx).CreateVaultMarketPortfolioMarginLeaveRequest(createVaultMarketPortfolioMarginLeaveRequest).Execute()
 
 Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
 
@@ -9141,10 +9218,11 @@ import (
 )
 
 func main() {
+    createVaultMarketPortfolioMarginLeaveRequest := *openapiclient.NewCreateVaultMarketPortfolioMarginLeaveRequest("SubaccountId_example") // CreateVaultMarketPortfolioMarginLeaveRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketPortfolioMarginEnroll(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketPortfolioMarginEnroll(context.Background()).CreateVaultMarketPortfolioMarginLeaveRequest(createVaultMarketPortfolioMarginLeaveRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketPortfolioMarginEnroll``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -9156,12 +9234,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketPortfolioMarginEnrollRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketPortfolioMarginLeaveRequest** | **CreateVaultMarketPortfolioMarginLeaveRequest** |  | 
 
 ### Return type
 
@@ -9173,7 +9255,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketPortfolio
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -9182,7 +9264,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketPortfolio
 
 ## CreateVaultMarketPortfolioMarginLeave
 
-> CreateVaultMarketPortfolioMarginLeaveResponse CreateVaultMarketPortfolioMarginLeave(ctx).Execute()
+> CreateVaultMarketPortfolioMarginLeaveResponse CreateVaultMarketPortfolioMarginLeave(ctx).CreateVaultMarketPortfolioMarginLeaveRequest(createVaultMarketPortfolioMarginLeaveRequest).Execute()
 
 Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
 
@@ -9199,10 +9281,11 @@ import (
 )
 
 func main() {
+    createVaultMarketPortfolioMarginLeaveRequest := *openapiclient.NewCreateVaultMarketPortfolioMarginLeaveRequest("SubaccountId_example") // CreateVaultMarketPortfolioMarginLeaveRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketPortfolioMarginLeave(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketPortfolioMarginLeave(context.Background()).CreateVaultMarketPortfolioMarginLeaveRequest(createVaultMarketPortfolioMarginLeaveRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketPortfolioMarginLeave``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -9214,12 +9297,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketPortfolioMarginLeaveRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketPortfolioMarginLeaveRequest** | **CreateVaultMarketPortfolioMarginLeaveRequest** |  | 
 
 ### Return type
 
@@ -9231,7 +9318,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketPortfolio
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -11570,7 +11657,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketProOcoReq
 
 ## CreateVaultMarketProOrder
 
-> CreateVaultMarketProOrderResponse CreateVaultMarketProOrder(ctx).Execute()
+> CreateVaultMarketProOrderResponse CreateVaultMarketProOrder(ctx).CreateVaultMarketProOrderRequest(createVaultMarketProOrderRequest).Execute()
 
 Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg `displayQuantity`; a TWAP or VWAP algo over a window. Idempotent on `clientOrderId`. `subaccountId` trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
 
@@ -11587,10 +11674,11 @@ import (
 )
 
 func main() {
+    createVaultMarketProOrderRequest := *openapiclient.NewCreateVaultMarketProOrderRequest("BookKey_example", "Side_example", float32(123)) // CreateVaultMarketProOrderRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketProOrder(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketProOrder(context.Background()).CreateVaultMarketProOrderRequest(createVaultMarketProOrderRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketProOrder``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -11602,12 +11690,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketProOrderRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketProOrderRequest** | **CreateVaultMarketProOrderRequest** |  | 
 
 ### Return type
 
@@ -11619,7 +11711,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketProOrderR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -11695,7 +11787,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketProOrderCancelAll
 
-> CreateVaultMarketProOrderCancelAllResponse CreateVaultMarketProOrderCancelAll(ctx).Execute()
+> CreateVaultMarketProOrderCancelAllResponse CreateVaultMarketProOrderCancelAll(ctx).CreateVaultMarketProOrderCancelAllRequest(createVaultMarketProOrderCancelAllRequest).Execute()
 
 Cancel every open order, or every one on a book key. Returns `{ cancelled }`.
 
@@ -11712,10 +11804,11 @@ import (
 )
 
 func main() {
+    createVaultMarketProOrderCancelAllRequest := *openapiclient.NewCreateVaultMarketProOrderCancelAllRequest() // CreateVaultMarketProOrderCancelAllRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketProOrderCancelAll(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketProOrderCancelAll(context.Background()).CreateVaultMarketProOrderCancelAllRequest(createVaultMarketProOrderCancelAllRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketProOrderCancelAll``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -11727,12 +11820,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketProOrderCancelAllRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketProOrderCancelAllRequest** | **CreateVaultMarketProOrderCancelAllRequest** |  | 
 
 ### Return type
 
@@ -11744,7 +11841,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketProOrderC
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -12637,7 +12734,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketShareAutoInvest
 
-> ListVaultMarketShareAutoInvestItem CreateVaultMarketShareAutoInvest(ctx).Execute()
+> ListVaultMarketShareAutoInvestItem CreateVaultMarketShareAutoInvest(ctx).CreateVaultMarketShareAutoInvestRequest(createVaultMarketShareAutoInvestRequest).Execute()
 
 Start auto-invest: `amountCents` ($5-$10,000) `every` week or month into `seriesIds` (equal weights) or `targets` (seriesId + weightBps summing to 10,000) or a `basketId` (with `rebalance` to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to `maxPremiumBps` over the indicative value. `practice` runs it on paper.
 
@@ -12654,10 +12751,11 @@ import (
 )
 
 func main() {
+    createVaultMarketShareAutoInvestRequest := *openapiclient.NewCreateVaultMarketShareAutoInvestRequest(float32(123), "Every_example") // CreateVaultMarketShareAutoInvestRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareAutoInvest(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareAutoInvest(context.Background()).CreateVaultMarketShareAutoInvestRequest(createVaultMarketShareAutoInvestRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketShareAutoInvest``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -12669,12 +12767,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketShareAutoInvestRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketShareAutoInvestRequest** | **CreateVaultMarketShareAutoInvestRequest** |  | 
 
 ### Return type
 
@@ -12686,7 +12788,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareAuto
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -12762,7 +12864,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketShareAutoInvestUpdate
 
-> ListVaultMarketShareAutoInvestItem CreateVaultMarketShareAutoInvestUpdate(ctx, id).Execute()
+> ListVaultMarketShareAutoInvestItem CreateVaultMarketShareAutoInvestUpdate(ctx, id).CreateVaultMarketShareAutoInvestUpdateRequest(createVaultMarketShareAutoInvestUpdateRequest).Execute()
 
 Change a plan (amount, cadence, series or weights, cap, rebalance) or set its `status` active, paused or cancelled.
 
@@ -12780,10 +12882,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketShareAutoInvestUpdateRequest := *openapiclient.NewCreateVaultMarketShareAutoInvestUpdateRequest() // CreateVaultMarketShareAutoInvestUpdateRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareAutoInvestUpdate(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareAutoInvestUpdate(context.Background(), id).CreateVaultMarketShareAutoInvestUpdateRequest(createVaultMarketShareAutoInvestUpdateRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketShareAutoInvestUpdate``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -12809,6 +12912,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareAuto
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketShareAutoInvestUpdateRequest** | **CreateVaultMarketShareAutoInvestUpdateRequest** |  | 
 
 ### Return type
 
@@ -12820,7 +12924,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -12829,7 +12933,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketShareBasketBuy
 
-> CreateVaultMarketShareBasketBuyResponse CreateVaultMarketShareBasketBuy(ctx, id).Execute()
+> CreateVaultMarketShareBasketBuyResponse CreateVaultMarketShareBasketBuy(ctx, id).CreateVaultMarketShareBasketBuyRequest(createVaultMarketShareBasketBuyRequest).Execute()
 
 Buy a basket once: `amountCents` split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to `maxPremiumBps`). `practice` buys on paper.
 
@@ -12847,10 +12951,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketShareBasketBuyRequest := *openapiclient.NewCreateVaultMarketShareBasketBuyRequest(float32(123)) // CreateVaultMarketShareBasketBuyRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareBasketBuy(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareBasketBuy(context.Background(), id).CreateVaultMarketShareBasketBuyRequest(createVaultMarketShareBasketBuyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketShareBasketBuy``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -12876,6 +12981,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareBask
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketShareBasketBuyRequest** | **CreateVaultMarketShareBasketBuyRequest** |  | 
 
 ### Return type
 
@@ -12887,7 +12993,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -12963,7 +13069,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketShareBuyoutVote
 
-> CreateVaultMarketShareBuyoutFundResponse CreateVaultMarketShareBuyoutVote(ctx, id).Execute()
+> CreateVaultMarketShareBuyoutFundResponse CreateVaultMarketShareBuyoutVote(ctx, id).CreateVaultMarketShareBuyoutVoteRequest(createVaultMarketShareBuyoutVoteRequest).Execute()
 
 Vote `yes` or `no` on a buyout with the shares you held when the vote opened. You can change your vote while it is open.
 
@@ -12981,10 +13087,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketShareBuyoutVoteRequest := *openapiclient.NewCreateVaultMarketShareBuyoutVoteRequest("Choice_example") // CreateVaultMarketShareBuyoutVoteRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareBuyoutVote(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareBuyoutVote(context.Background(), id).CreateVaultMarketShareBuyoutVoteRequest(createVaultMarketShareBuyoutVoteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketShareBuyoutVote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -13010,6 +13117,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareBuyo
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketShareBuyoutVoteRequest** | **CreateVaultMarketShareBuyoutVoteRequest** |  | 
 
 ### Return type
 
@@ -13021,7 +13129,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -13356,7 +13464,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketShareInvestor
 
-> GetVaultMarketShareInvestorResponse CreateVaultMarketShareInvestor(ctx).Execute()
+> GetVaultMarketShareInvestorResponse CreateVaultMarketShareInvestor(ctx).CreateVaultMarketShareInvestorRequest(createVaultMarketShareInvestorRequest).Execute()
 
 Open or update your investor account at the venue: accept the current investor terms (`acceptTerms`), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
 
@@ -13373,10 +13481,11 @@ import (
 )
 
 func main() {
+    createVaultMarketShareInvestorRequest := *openapiclient.NewCreateVaultMarketShareInvestorRequest("AcceptTerms_example") // CreateVaultMarketShareInvestorRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareInvestor(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareInvestor(context.Background()).CreateVaultMarketShareInvestorRequest(createVaultMarketShareInvestorRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketShareInvestor``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -13388,12 +13497,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketShareInvestorRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketShareInvestorRequest** | **CreateVaultMarketShareInvestorRequest** |  | 
 
 ### Return type
 
@@ -13405,7 +13518,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareInve
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -13606,7 +13719,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketSharePape
 
 ## CreateVaultMarketSharePaperSeryOrder
 
-> CreateVaultMarketSharePaperSeryOrderResponse CreateVaultMarketSharePaperSeryOrder(ctx, id).Execute()
+> CreateVaultMarketSharePaperSeryOrderResponse CreateVaultMarketSharePaperSeryOrder(ctx, id).CreateVaultMarketShareSeryOrderRequest(createVaultMarketShareSeryOrderRequest).Execute()
 
 Place a practice order (play money) with the same rules as the real share book.
 
@@ -13624,10 +13737,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketShareSeryOrderRequest := *openapiclient.NewCreateVaultMarketShareSeryOrderRequest("Side_example", "Type_example") // CreateVaultMarketShareSeryOrderRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketSharePaperSeryOrder(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketSharePaperSeryOrder(context.Background(), id).CreateVaultMarketShareSeryOrderRequest(createVaultMarketShareSeryOrderRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketSharePaperSeryOrder``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -13653,6 +13767,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketSharePape
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketShareSeryOrderRequest** | **CreateVaultMarketShareSeryOrderRequest** |  | 
 
 ### Return type
 
@@ -13664,7 +13779,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -13673,7 +13788,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketSharePaperSerySubscribe
 
-> GetVaultMarketSharePaperResponse CreateVaultMarketSharePaperSerySubscribe(ctx, id).Execute()
+> GetVaultMarketSharePaperResponse CreateVaultMarketSharePaperSerySubscribe(ctx, id).CreateVaultMarketSharePaperSerySubscribeRequest(createVaultMarketSharePaperSerySubscribeRequest).Execute()
 
 Subscribe with play money to a practice series’ offering.
 
@@ -13691,10 +13806,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketSharePaperSerySubscribeRequest := *openapiclient.NewCreateVaultMarketSharePaperSerySubscribeRequest(float32(123)) // CreateVaultMarketSharePaperSerySubscribeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketSharePaperSerySubscribe(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketSharePaperSerySubscribe(context.Background(), id).CreateVaultMarketSharePaperSerySubscribeRequest(createVaultMarketSharePaperSerySubscribeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketSharePaperSerySubscribe``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -13720,6 +13836,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketSharePape
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketSharePaperSerySubscribeRequest** | **CreateVaultMarketSharePaperSerySubscribeRequest** |  | 
 
 ### Return type
 
@@ -13731,7 +13848,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -13740,7 +13857,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketShareRoomHide
 
-> CreateVaultMarketShareRoomHideResponse CreateVaultMarketShareRoomHide(ctx, id).Execute()
+> CreateVaultMarketShareRoomHideResponse CreateVaultMarketShareRoomHide(ctx, id).ReasonRequest(reasonRequest).Execute()
 
 Take down one of your own holder-room posts (`reason`).
 
@@ -13758,10 +13875,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    reasonRequest := *openapiclient.NewReasonRequest("Reason_example") // ReasonRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareRoomHide(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareRoomHide(context.Background(), id).ReasonRequest(reasonRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketShareRoomHide``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -13787,6 +13905,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareRoom
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **reasonRequest** | **ReasonRequest** |  | 
 
 ### Return type
 
@@ -13798,7 +13917,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -13807,7 +13926,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketShareSery
 
-> ListVaultMarketShareSeriesItem CreateVaultMarketShareSery(ctx).Execute()
+> ListVaultMarketShareSeriesItem CreateVaultMarketShareSery(ctx).CreateVaultMarketShareSeryRequest(createVaultMarketShareSeryRequest).Execute()
 
 Propose a Vault Shares series for one of your units (`vaultItemId`), keeping `retainedShares` (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass `requestId` to make a retry safe.
 
@@ -13824,10 +13943,11 @@ import (
 )
 
 func main() {
+    createVaultMarketShareSeryRequest := *openapiclient.NewCreateVaultMarketShareSeryRequest("VaultItemId_example") // CreateVaultMarketShareSeryRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSery(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSery(context.Background()).CreateVaultMarketShareSeryRequest(createVaultMarketShareSeryRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketShareSery``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -13839,12 +13959,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketShareSeryRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketShareSeryRequest** | **CreateVaultMarketShareSeryRequest** |  | 
 
 ### Return type
 
@@ -13856,7 +13980,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareSery
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -13865,7 +13989,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareSery
 
 ## CreateVaultMarketShareSeryBuyout
 
-> CreateVaultMarketShareBuyoutFundResponse CreateVaultMarketShareSeryBuyout(ctx, id).Execute()
+> CreateVaultMarketShareBuyoutFundResponse CreateVaultMarketShareSeryBuyout(ctx, id).CreateVaultMarketShareSeryBuyoutRequest(createVaultMarketShareSeryBuyoutRequest).Execute()
 
 Bid for the whole item (`offerCents`, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.
 
@@ -13883,10 +14007,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketShareSeryBuyoutRequest := *openapiclient.NewCreateVaultMarketShareSeryBuyoutRequest(float32(123)) // CreateVaultMarketShareSeryBuyoutRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSeryBuyout(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSeryBuyout(context.Background(), id).CreateVaultMarketShareSeryBuyoutRequest(createVaultMarketShareSeryBuyoutRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketShareSeryBuyout``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -13912,6 +14037,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareSery
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketShareSeryBuyoutRequest** | **CreateVaultMarketShareSeryBuyoutRequest** |  | 
 
 ### Return type
 
@@ -13923,7 +14049,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -13932,7 +14058,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketShareSeryGift
 
-> ListVaultMarketShareGiftsItem CreateVaultMarketShareSeryGift(ctx, id).Execute()
+> ListVaultMarketShareGiftsItem CreateVaultMarketShareSeryGift(ctx, id).CreateVaultMarketShareSeryGiftRequest(createVaultMarketShareSeryGiftRequest).Execute()
 
 Give whole `shares` of a series to someone (`to`: their @handle, email or user id), with an optional `message`. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.
 
@@ -13950,10 +14076,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketShareSeryGiftRequest := *openapiclient.NewCreateVaultMarketShareSeryGiftRequest("To_example", float32(123)) // CreateVaultMarketShareSeryGiftRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSeryGift(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSeryGift(context.Background(), id).CreateVaultMarketShareSeryGiftRequest(createVaultMarketShareSeryGiftRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketShareSeryGift``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -13979,6 +14106,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareSery
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketShareSeryGiftRequest** | **CreateVaultMarketShareSeryGiftRequest** |  | 
 
 ### Return type
 
@@ -13990,7 +14118,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -13999,7 +14127,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketShareSeryOrder
 
-> ListVaultMarketShareOrdersItem CreateVaultMarketShareSeryOrder(ctx, id).Execute()
+> ListVaultMarketShareOrdersItem CreateVaultMarketShareSeryOrder(ctx, id).CreateVaultMarketShareSeryOrderRequest(createVaultMarketShareSeryOrderRequest).Execute()
 
 Place an order on a series’ share book: `side`, `type` limit or market (immediate-or-cancel inside a 10% band), `tif` gtc / gtd (`expiresAt`) / ioc, whole `shares` or a buy’s `amountCents` (turned into whole shares at the most it could pay), integer `limitCents` a share, `postOnly`. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass `requestId` to make a retry safe.
 
@@ -14017,10 +14145,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketShareSeryOrderRequest := *openapiclient.NewCreateVaultMarketShareSeryOrderRequest("Side_example", "Type_example") // CreateVaultMarketShareSeryOrderRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSeryOrder(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSeryOrder(context.Background(), id).CreateVaultMarketShareSeryOrderRequest(createVaultMarketShareSeryOrderRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketShareSeryOrder``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -14046,6 +14175,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareSery
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketShareSeryOrderRequest** | **CreateVaultMarketShareSeryOrderRequest** |  | 
 
 ### Return type
 
@@ -14057,7 +14187,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -14066,7 +14196,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketShareSeryRecombine
 
-> CreateVaultMarketShareSeryRecombineResponse CreateVaultMarketShareSeryRecombine(ctx, id).Execute()
+> CreateVaultMarketShareSeryRecombineResponse CreateVaultMarketShareSeryRecombine(ctx, id).CreateVaultMarketShareSeryRecombineRequest(createVaultMarketShareSeryRecombineRequest).Execute()
 
 You hold every share: take the item back whole. With `withdraw`, it ships home at once (any receipt token is burned as it leaves). Storage and insurance the series owed stay with the unit.
 
@@ -14084,10 +14214,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketShareSeryRecombineRequest := *openapiclient.NewCreateVaultMarketShareSeryRecombineRequest() // CreateVaultMarketShareSeryRecombineRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSeryRecombine(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSeryRecombine(context.Background(), id).CreateVaultMarketShareSeryRecombineRequest(createVaultMarketShareSeryRecombineRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketShareSeryRecombine``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -14113,6 +14244,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareSery
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketShareSeryRecombineRequest** | **CreateVaultMarketShareSeryRecombineRequest** |  | 
 
 ### Return type
 
@@ -14124,7 +14256,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -14133,7 +14265,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketShareSeryRoom
 
-> CreateVaultMarketShareSeryRoomResponse CreateVaultMarketShareSeryRoom(ctx, id).Execute()
+> CreateVaultMarketShareSeryRoomResponse CreateVaultMarketShareSeryRoom(ctx, id).BodyRequest(bodyRequest).Execute()
 
 Post in the holder room (shareholders only), up to 1,000 characters.
 
@@ -14151,10 +14283,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    bodyRequest := *openapiclient.NewBodyRequest("Body_example") // BodyRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSeryRoom(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSeryRoom(context.Background(), id).BodyRequest(bodyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketShareSeryRoom``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -14180,6 +14313,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareSery
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **bodyRequest** | **BodyRequest** |  | 
 
 ### Return type
 
@@ -14191,7 +14325,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -14200,7 +14334,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketShareSerySubscribe
 
-> ListVaultMarketShareSubscriptionsItem CreateVaultMarketShareSerySubscribe(ctx, id).Execute()
+> ListVaultMarketShareSubscriptionsItem CreateVaultMarketShareSerySubscribe(ctx, id).CreateVaultMarketShareSerySubscribeRequest(createVaultMarketShareSerySubscribeRequest).Execute()
 
 Subscribe for whole `shares` in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass `jointVaultId`. Pass `requestId` to make a retry safe.
 
@@ -14218,10 +14352,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketShareSerySubscribeRequest := *openapiclient.NewCreateVaultMarketShareSerySubscribeRequest(float32(123)) // CreateVaultMarketShareSerySubscribeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSerySubscribe(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSerySubscribe(context.Background(), id).CreateVaultMarketShareSerySubscribeRequest(createVaultMarketShareSerySubscribeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketShareSerySubscribe``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -14247,6 +14382,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareSery
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketShareSerySubscribeRequest** | **CreateVaultMarketShareSerySubscribeRequest** |  | 
 
 ### Return type
 
@@ -14258,7 +14394,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -14267,7 +14403,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketShareSeryUnwatch
 
-> CreateVaultMarketShareSeryWatchResponse CreateVaultMarketShareSeryUnwatch(ctx, id).Execute()
+> CreateVaultMarketShareSeryWatchResponse CreateVaultMarketShareSeryUnwatch(ctx, id).CreateVaultMarketShareSeryUnwatchRequest(createVaultMarketShareSeryUnwatchRequest).Execute()
 
 Stop being told about a drop (`kind` notify) or leave its waitlist (`kind` waitlist).
 
@@ -14285,10 +14421,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketShareSeryUnwatchRequest := *openapiclient.NewCreateVaultMarketShareSeryUnwatchRequest("Kind_example") // CreateVaultMarketShareSeryUnwatchRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSeryUnwatch(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSeryUnwatch(context.Background(), id).CreateVaultMarketShareSeryUnwatchRequest(createVaultMarketShareSeryUnwatchRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketShareSeryUnwatch``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -14314,6 +14451,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareSery
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketShareSeryUnwatchRequest** | **CreateVaultMarketShareSeryUnwatchRequest** |  | 
 
 ### Return type
 
@@ -14325,7 +14463,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -14334,7 +14472,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketShareSeryUpdate
 
-> IdResponse CreateVaultMarketShareSeryUpdate(ctx, id).Execute()
+> IdResponse CreateVaultMarketShareSeryUpdate(ctx, id).CreateVaultMarketShareSeryUpdateRequest(createVaultMarketShareSeryUpdateRequest).Execute()
 
 Post an update on your own item’s series (you are its originator): `kind` story, provenance, condition, appraisal, exhibition or event, a `title`, a `body`, an optional https `mediaUrl`, `holdersOnly`. Holders are told.
 
@@ -14352,10 +14490,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketShareSeryUpdateRequest := *openapiclient.NewCreateVaultMarketShareSeryUpdateRequest("Kind_example", "Title_example", "Body_example") // CreateVaultMarketShareSeryUpdateRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSeryUpdate(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSeryUpdate(context.Background(), id).CreateVaultMarketShareSeryUpdateRequest(createVaultMarketShareSeryUpdateRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketShareSeryUpdate``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -14381,6 +14520,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareSery
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketShareSeryUpdateRequest** | **CreateVaultMarketShareSeryUpdateRequest** |  | 
 
 ### Return type
 
@@ -14392,7 +14532,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -14401,7 +14541,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketShareSeryWatch
 
-> CreateVaultMarketShareSeryWatchResponse CreateVaultMarketShareSeryWatch(ctx, id).Execute()
+> CreateVaultMarketShareSeryWatchResponse CreateVaultMarketShareSeryWatch(ctx, id).CreateVaultMarketShareSeryWatchRequest(createVaultMarketShareSeryWatchRequest).Execute()
 
 Ask to be told about a drop (`kind` notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (`kind` waitlist, with the `shares` you want).
 
@@ -14419,10 +14559,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketShareSeryWatchRequest := *openapiclient.NewCreateVaultMarketShareSeryWatchRequest("Kind_example") // CreateVaultMarketShareSeryWatchRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSeryWatch(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareSeryWatch(context.Background(), id).CreateVaultMarketShareSeryWatchRequest(createVaultMarketShareSeryWatchRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketShareSeryWatch``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -14448,6 +14589,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareSery
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketShareSeryWatchRequest** | **CreateVaultMarketShareSeryWatchRequest** |  | 
 
 ### Return type
 
@@ -14459,7 +14601,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -14602,7 +14744,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketShareViewingBook
 
-> CreateVaultMarketShareViewingBookResponse CreateVaultMarketShareViewingBook(ctx, id).Execute()
+> CreateVaultMarketShareViewingBookResponse CreateVaultMarketShareViewingBook(ctx, id).CreateVaultMarketShareViewingBookRequest(createVaultMarketShareViewingBookRequest).Execute()
 
 Book a place on a viewing day (shareholders only), with up to the day’s `guests`. Bookings close a day before; booking again changes your guests.
 
@@ -14620,10 +14762,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketShareViewingBookRequest := *openapiclient.NewCreateVaultMarketShareViewingBookRequest() // CreateVaultMarketShareViewingBookRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareViewingBook(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketShareViewingBook(context.Background(), id).CreateVaultMarketShareViewingBookRequest(createVaultMarketShareViewingBookRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketShareViewingBook``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -14649,6 +14792,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShareView
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketShareViewingBookRequest** | **CreateVaultMarketShareViewingBookRequest** |  | 
 
 ### Return type
 
@@ -14660,7 +14804,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -14794,7 +14938,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketShortRequ
 
 ## CreateVaultMarketSupplyBatchLabel
 
-> GetVaultMarketSupplyBatchResponse CreateVaultMarketSupplyBatchLabel(ctx, id).Execute()
+> GetVaultMarketSupplyBatchResponse CreateVaultMarketSupplyBatchLabel(ctx, id).CreateVaultMarketSupplyBatchLabelRequest(createVaultMarketSupplyBatchLabelRequest).Execute()
 
 Buy a box's prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
 
@@ -14812,10 +14956,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultMarketSupplyBatchLabelRequest := *openapiclient.NewCreateVaultMarketSupplyBatchLabelRequest() // CreateVaultMarketSupplyBatchLabelRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketSupplyBatchLabel(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketSupplyBatchLabel(context.Background(), id).CreateVaultMarketSupplyBatchLabelRequest(createVaultMarketSupplyBatchLabelRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketSupplyBatchLabel``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -14841,6 +14986,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketSupplyBat
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultMarketSupplyBatchLabelRequest** | **CreateVaultMarketSupplyBatchLabelRequest** |  | 
 
 ### Return type
 
@@ -14852,7 +14998,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -14928,7 +15074,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketSupplySend
 
-> CreateVaultMarketSupplySendResponse CreateVaultMarketSupplySend(ctx).Execute()
+> CreateVaultMarketSupplySendResponse CreateVaultMarketSupplySend(ctx).CreateVaultMarketSupplySendRequest(createVaultMarketSupplySendRequest).Execute()
 
 Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
 
@@ -14945,10 +15091,11 @@ import (
 )
 
 func main() {
+    createVaultMarketSupplySendRequest := *openapiclient.NewCreateVaultMarketSupplySendRequest([]openapiclient.CreateVaultMarketSupplySendRequestItems{*openapiclient.NewCreateVaultMarketSupplySendRequestItems("InventoryItemId_example")}) // CreateVaultMarketSupplySendRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketSupplySend(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketSupplySend(context.Background()).CreateVaultMarketSupplySendRequest(createVaultMarketSupplySendRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketSupplySend``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -14960,12 +15107,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketSupplySendRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketSupplySendRequest** | **CreateVaultMarketSupplySendRequest** |  | 
 
 ### Return type
 
@@ -14977,7 +15128,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketSupplySen
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -14986,7 +15137,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketSupplySen
 
 ## CreateVaultMarketSupplySendIn
 
-> CreateVaultMarketSupplySendInResponse CreateVaultMarketSupplySendIn(ctx).Execute()
+> CreateVaultMarketSupplySendInResponse CreateVaultMarketSupplySendIn(ctx).CreateVaultMarketSupplySendInRequest(createVaultMarketSupplySendInRequest).Execute()
 
 Send inventory items to the vault: `method: label` (one box on a prepaid label) or `dropoff` at a partner (`partnerId`, from the finder; you get a counter code). Each item can carry its declared value; `insured` insures the box for it.
 
@@ -15003,10 +15154,11 @@ import (
 )
 
 func main() {
+    createVaultMarketSupplySendInRequest := *openapiclient.NewCreateVaultMarketSupplySendInRequest([]openapiclient.CreateVaultMarketSupplySendInRequestItems{*openapiclient.NewCreateVaultMarketSupplySendInRequestItems("InventoryItemId_example")}, "Method_example") // CreateVaultMarketSupplySendInRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketSupplySendIn(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketSupplySendIn(context.Background()).CreateVaultMarketSupplySendInRequest(createVaultMarketSupplySendInRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketSupplySendIn``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -15018,12 +15170,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketSupplySendInRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketSupplySendInRequest** | **CreateVaultMarketSupplySendInRequest** |  | 
 
 ### Return type
 
@@ -15035,7 +15191,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketSupplySen
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -15620,7 +15776,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultMarketValuationStatement
 
-> CreateVaultMarketValuationStatementResponse CreateVaultMarketValuationStatement(ctx).Execute()
+> CreateVaultMarketValuationStatementResponse CreateVaultMarketValuationStatement(ctx).CreateVaultMarketValuationStatementRequest(createVaultMarketValuationStatementRequest).Execute()
 
 Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
 
@@ -15637,10 +15793,11 @@ import (
 )
 
 func main() {
+    createVaultMarketValuationStatementRequest := *openapiclient.NewCreateVaultMarketValuationStatementRequest("Purpose_example") // CreateVaultMarketValuationStatementRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketValuationStatement(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketValuationStatement(context.Background()).CreateVaultMarketValuationStatementRequest(createVaultMarketValuationStatementRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketValuationStatement``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -15652,12 +15809,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketValuationStatementRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketValuationStatementRequest** | **CreateVaultMarketValuationStatementRequest** |  | 
 
 ### Return type
 
@@ -15669,7 +15830,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketValuation
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -15736,7 +15897,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketWatchlist
 
 ## CreateVaultMarketWidgetToken
 
-> CreateVaultMarketWidgetTokenResponse CreateVaultMarketWidgetToken(ctx).Execute()
+> CreateVaultMarketWidgetTokenResponse CreateVaultMarketWidgetToken(ctx).CreateVaultMarketWidgetTokenRequest(createVaultMarketWidgetTokenRequest).Execute()
 
 Mint a widget token for one phone (`deviceName`, `installId`); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
 
@@ -15753,10 +15914,11 @@ import (
 )
 
 func main() {
+    createVaultMarketWidgetTokenRequest := *openapiclient.NewCreateVaultMarketWidgetTokenRequest("DeviceName_example", "InstallId_example") // CreateVaultMarketWidgetTokenRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketWidgetToken(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultMarketWidgetToken(context.Background()).CreateVaultMarketWidgetTokenRequest(createVaultMarketWidgetTokenRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultMarketWidgetToken``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -15768,12 +15930,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultMarketWidgetTokenRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketWidgetTokenRequest** | **CreateVaultMarketWidgetTokenRequest** |  | 
 
 ### Return type
 
@@ -15785,7 +15951,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketWidgetTok
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -15794,7 +15960,7 @@ Other parameters are passed through a pointer to a apiCreateVaultMarketWidgetTok
 
 ## CreateVaultReceiptTokenConfirm
 
-> CreateVaultReceiptTokenConfirmResponse CreateVaultReceiptTokenConfirm(ctx, id).Execute()
+> CreateVaultReceiptTokenConfirmResponse CreateVaultReceiptTokenConfirm(ctx, id).CreateVaultReceiptTokenConfirmRequest(createVaultReceiptTokenConfirmRequest).Execute()
 
 After your wallet sent the export: read the chain and mark the token live once its one token exists. Pass the `signature` your wallet returned to record it (kept only if it landed).
 
@@ -15812,10 +15978,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultReceiptTokenConfirmRequest := *openapiclient.NewCreateVaultReceiptTokenConfirmRequest() // CreateVaultReceiptTokenConfirmRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultReceiptTokenConfirm(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultReceiptTokenConfirm(context.Background(), id).CreateVaultReceiptTokenConfirmRequest(createVaultReceiptTokenConfirmRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultReceiptTokenConfirm``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -15841,6 +16008,7 @@ Other parameters are passed through a pointer to a apiCreateVaultReceiptTokenCon
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultReceiptTokenConfirmRequest** | **CreateVaultReceiptTokenConfirmRequest** |  | 
 
 ### Return type
 
@@ -15852,7 +16020,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -15861,7 +16029,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultReceiptTokenExport
 
-> CreateVaultReceiptTokenExportResponse CreateVaultReceiptTokenExport(ctx).Execute()
+> CreateVaultReceiptTokenExportResponse CreateVaultReceiptTokenExport(ctx).CreateVaultReceiptTokenExportRequest(createVaultReceiptTokenExportRequest).Execute()
 
 Send one unit (`vaultItemId`) warehouse receipt to one of your verified Solana wallets (`wallet`) as a token, accepting the current terms (`acceptTerms`). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
 
@@ -15878,10 +16046,11 @@ import (
 )
 
 func main() {
+    createVaultReceiptTokenExportRequest := *openapiclient.NewCreateVaultReceiptTokenExportRequest("VaultItemId_example", "Wallet_example", "AcceptTerms_example") // CreateVaultReceiptTokenExportRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultReceiptTokenExport(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultReceiptTokenExport(context.Background()).CreateVaultReceiptTokenExportRequest(createVaultReceiptTokenExportRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultReceiptTokenExport``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -15893,12 +16062,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultReceiptTokenExportRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultReceiptTokenExportRequest** | **CreateVaultReceiptTokenExportRequest** |  | 
 
 ### Return type
 
@@ -15910,7 +16083,7 @@ Other parameters are passed through a pointer to a apiCreateVaultReceiptTokenExp
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -15919,7 +16092,7 @@ Other parameters are passed through a pointer to a apiCreateVaultReceiptTokenExp
 
 ## CreateVaultReceiptTokenRedeem
 
-> CreateVaultReceiptTokenRedeemResponse CreateVaultReceiptTokenRedeem(ctx, id).Execute()
+> CreateVaultReceiptTokenRedeemResponse CreateVaultReceiptTokenRedeem(ctx, id).CreateVaultReceiptTokenRedeemRequest(createVaultReceiptTokenRedeemRequest).Execute()
 
 Redeem a receipt token held in one of your verified Solana wallets (`wallet`): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.
 
@@ -15937,10 +16110,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultReceiptTokenRedeemRequest := *openapiclient.NewCreateVaultReceiptTokenRedeemRequest("Wallet_example") // CreateVaultReceiptTokenRedeemRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultReceiptTokenRedeem(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultReceiptTokenRedeem(context.Background(), id).CreateVaultReceiptTokenRedeemRequest(createVaultReceiptTokenRedeemRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultReceiptTokenRedeem``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -15966,6 +16140,7 @@ Other parameters are passed through a pointer to a apiCreateVaultReceiptTokenRed
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultReceiptTokenRedeemRequest** | **CreateVaultReceiptTokenRedeemRequest** |  | 
 
 ### Return type
 
@@ -15977,7 +16152,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -15986,7 +16161,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultReceiptTokenRedeemConfirm
 
-> CreateVaultReceiptTokenRedeemConfirmResponse CreateVaultReceiptTokenRedeemConfirm(ctx, id).Execute()
+> CreateVaultReceiptTokenRedeemConfirmResponse CreateVaultReceiptTokenRedeemConfirm(ctx, id).CreateVaultReceiptTokenConfirmRequest(createVaultReceiptTokenConfirmRequest).Execute()
 
 After your wallet sent the redeem: read the chain; once the token is burned the unit moves into your vault (if it was not yours already). Pass the `signature` to record it.
 
@@ -16004,10 +16179,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVaultReceiptTokenConfirmRequest := *openapiclient.NewCreateVaultReceiptTokenConfirmRequest() // CreateVaultReceiptTokenConfirmRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultReceiptTokenRedeemConfirm(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultReceiptTokenRedeemConfirm(context.Background(), id).CreateVaultReceiptTokenConfirmRequest(createVaultReceiptTokenConfirmRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultReceiptTokenRedeemConfirm``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -16033,6 +16209,7 @@ Other parameters are passed through a pointer to a apiCreateVaultReceiptTokenRed
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVaultReceiptTokenConfirmRequest** | **CreateVaultReceiptTokenConfirmRequest** |  | 
 
 ### Return type
 
@@ -16044,7 +16221,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -16053,7 +16230,7 @@ Name | Type | Description  | Notes
 
 ## CreateVaultReceiptTokenWalletAllow
 
-> CreateVaultReceiptTokenWalletAllowResponse CreateVaultReceiptTokenWalletAllow(ctx).Execute()
+> CreateVaultReceiptTokenWalletAllowResponse CreateVaultReceiptTokenWalletAllow(ctx).CreateVaultReceiptTokenRedeemRequest(createVaultReceiptTokenRedeemRequest).Execute()
 
 Put one of your verified Solana wallets (`wallet`) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
 
@@ -16070,10 +16247,11 @@ import (
 )
 
 func main() {
+    createVaultReceiptTokenRedeemRequest := *openapiclient.NewCreateVaultReceiptTokenRedeemRequest("Wallet_example") // CreateVaultReceiptTokenRedeemRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.CreateVaultReceiptTokenWalletAllow(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.CreateVaultReceiptTokenWalletAllow(context.Background()).CreateVaultReceiptTokenRedeemRequest(createVaultReceiptTokenRedeemRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.CreateVaultReceiptTokenWalletAllow``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -16085,12 +16263,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVaultReceiptTokenWalletAllowRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultReceiptTokenRedeemRequest** | **CreateVaultReceiptTokenRedeemRequest** |  | 
 
 ### Return type
 
@@ -16102,7 +16284,7 @@ Other parameters are passed through a pointer to a apiCreateVaultReceiptTokenWal
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -21200,7 +21382,7 @@ Name | Type | Description  | Notes
 
 ## GetVaultMarketIndexFeedFunding
 
-> GetVaultMarketIndexFeedFundingResponse GetVaultMarketIndexFeedFunding(ctx, slug).Execute()
+> GetVaultMarketIndexFeedFundingResponse GetVaultMarketIndexFeedFunding(ctx, slug).PremiumBps(premiumBps).InterestBps(interestBps).Execute()
 
 Reference funding for a perpetual-style future on the index: your premium `premiumBps` (TWAP of (impact mid - index)/index) through F = P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
 
@@ -21218,10 +21400,12 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    premiumBps := float32(8.14) // float32 | 
+    interestBps := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.GetVaultMarketIndexFeedFunding(context.Background(), slug).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.GetVaultMarketIndexFeedFunding(context.Background(), slug).PremiumBps(premiumBps).InterestBps(interestBps).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.GetVaultMarketIndexFeedFunding``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -21247,6 +21431,8 @@ Other parameters are passed through a pointer to a apiGetVaultMarketIndexFeedFun
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **premiumBps** | **float32** |  | 
+ **interestBps** | **float32** |  | 
 
 ### Return type
 
@@ -21267,7 +21453,7 @@ Name | Type | Description  | Notes
 
 ## GetVaultMarketIndexFeedSettlement
 
-> GetVaultMarketIndexFeedSettlementResponse GetVaultMarketIndexFeedSettlement(ctx, slug).Execute()
+> GetVaultMarketIndexFeedSettlementResponse GetVaultMarketIndexFeedSettlement(ctx, slug).Days(days).Execute()
 
 The frozen 7-day TWAP settlement series for a licensed index (written once a day, never restated), with the closes behind each value. Signed like the feed.
 
@@ -21285,10 +21471,11 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    days := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.GetVaultMarketIndexFeedSettlement(context.Background(), slug).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.GetVaultMarketIndexFeedSettlement(context.Background(), slug).Days(days).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.GetVaultMarketIndexFeedSettlement``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -21314,6 +21501,7 @@ Other parameters are passed through a pointer to a apiGetVaultMarketIndexFeedSet
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **days** | **float32** |  | 
 
 ### Return type
 
@@ -26337,7 +26525,7 @@ Other parameters are passed through a pointer to a apiGetVaultMarketPredictionRu
 
 ## GetVaultMarketPredictionStream
 
-> string GetVaultMarketPredictionStream(ctx).Execute()
+> string GetVaultMarketPredictionStream(ctx).Markets(markets).Execute()
 
 A server-sent event stream for up to 50 markets (`markets`=id,id): `ready`, then `pm_depth`, `pm_trades`, `pm_probability`, `pm_status` and `pm_settlement`, each carrying its marketId.
 
@@ -26354,10 +26542,11 @@ import (
 )
 
 func main() {
+    markets := "markets_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.GetVaultMarketPredictionStream(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.GetVaultMarketPredictionStream(context.Background()).Markets(markets).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.GetVaultMarketPredictionStream``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -26369,12 +26558,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetVaultMarketPredictionStreamRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **markets** | **string** |  | 
 
 ### Return type
 
@@ -26877,7 +27070,7 @@ Other parameters are passed through a pointer to a apiGetVaultMarketProStatReque
 
 ## GetVaultMarketProStream
 
-> string GetVaultMarketProStream(ctx).Execute()
+> string GetVaultMarketProStream(ctx).BookKey(bookKey).Execute()
 
 A long-lived text/event-stream for a book key: `snapshot` first, then `depth`, `trades`, `mark` and `halt` events as they change.
 
@@ -26894,10 +27087,11 @@ import (
 )
 
 func main() {
+    bookKey := "bookKey_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.GetVaultMarketProStream(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.GetVaultMarketProStream(context.Background()).BookKey(bookKey).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.GetVaultMarketProStream``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -26909,12 +27103,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetVaultMarketProStreamRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **bookKey** | **string** |  | 
 
 ### Return type
 
@@ -32946,7 +33144,7 @@ Other parameters are passed through a pointer to a apiListVaultMarketGiftsReques
 
 ## ListVaultMarketGradeToVault
 
-> ListVaultMarketGradeToVaultResponse ListVaultMarketGradeToVault(ctx).Execute()
+> ListVaultMarketGradeToVaultResponse ListVaultMarketGradeToVault(ctx).Live(live).Execute()
 
 Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. `live=1` for those still going.
 
@@ -32963,10 +33161,11 @@ import (
 )
 
 func main() {
+    live := "live_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.ListVaultMarketGradeToVault(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.ListVaultMarketGradeToVault(context.Background()).Live(live).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.ListVaultMarketGradeToVault``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -32978,12 +33177,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListVaultMarketGradeToVaultRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **live** | **string** |  | 
 
 ### Return type
 
@@ -36083,7 +36286,7 @@ Other parameters are passed through a pointer to a apiListVaultMarketPartnerAccr
 
 ## ListVaultMarketPartnerFinder
 
-> ListVaultMarketPartnerFinderResponse ListVaultMarketPartnerFinder(ctx).Execute()
+> ListVaultMarketPartnerFinderResponse ListVaultMarketPartnerFinder(ctx).PostalCode(postalCode).Service(service).Execute()
 
 Vault drop-off partners near a `postalCode`, optionally offering a `service`: address, hours and services.
 
@@ -36100,10 +36303,12 @@ import (
 )
 
 func main() {
+    postalCode := "postalCode_example" // string |  (optional)
+    service := "service_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.ListVaultMarketPartnerFinder(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.ListVaultMarketPartnerFinder(context.Background()).PostalCode(postalCode).Service(service).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.ListVaultMarketPartnerFinder``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -36115,12 +36320,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListVaultMarketPartnerFinderRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **postalCode** | **string** |  | 
+ **service** | **string** |  | 
 
 ### Return type
 
@@ -39113,7 +39323,7 @@ Other parameters are passed through a pointer to a apiListVaultMarketShareWorldR
 
 ## ListVaultMarketSupplyDeclaredValues
 
-> ListVaultMarketSupplyDeclaredValuesResponse ListVaultMarketSupplyDeclaredValues(ctx).Execute()
+> ListVaultMarketSupplyDeclaredValuesResponse ListVaultMarketSupplyDeclaredValues(ctx).InventoryItemIds(inventoryItemIds).Execute()
 
 What each item's declared value starts at, by your insurance rule (market, cost or price). `inventoryItemIds` comma-separated.
 
@@ -39130,10 +39340,11 @@ import (
 )
 
 func main() {
+    inventoryItemIds := "inventoryItemIds_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.ListVaultMarketSupplyDeclaredValues(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.ListVaultMarketSupplyDeclaredValues(context.Background()).InventoryItemIds(inventoryItemIds).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.ListVaultMarketSupplyDeclaredValues``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -39145,12 +39356,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListVaultMarketSupplyDeclaredValuesRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemIds** | **string** |  | 
 
 ### Return type
 
@@ -39171,7 +39386,7 @@ Other parameters are passed through a pointer to a apiListVaultMarketSupplyDecla
 
 ## ListVaultMarketSupplyDeposits
 
-> ListVaultMarketSupplyDepositsResponse ListVaultMarketSupplyDeposits(ctx).Execute()
+> ListVaultMarketSupplyDepositsResponse ListVaultMarketSupplyDeposits(ctx).InventoryItemIds(inventoryItemIds).Execute()
 
 Your units sent to the vault, newest first, each with its state and its key's Instant Exit line (\"Instant Exit now: $X (N% of mark)\" or \"No market yet\"). Filter with `inventoryItemIds` (comma-separated).
 
@@ -39188,10 +39403,11 @@ import (
 )
 
 func main() {
+    inventoryItemIds := "inventoryItemIds_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.ListVaultMarketSupplyDeposits(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.ListVaultMarketSupplyDeposits(context.Background()).InventoryItemIds(inventoryItemIds).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.ListVaultMarketSupplyDeposits``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -39203,12 +39419,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListVaultMarketSupplyDepositsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemIds** | **string** |  | 
 
 ### Return type
 
@@ -39229,7 +39449,7 @@ Other parameters are passed through a pointer to a apiListVaultMarketSupplyDepos
 
 ## ListVaultMarketSupplyEligibility
 
-> ListVaultMarketSupplyEligibilityResponse ListVaultMarketSupplyEligibility(ctx).Execute()
+> ListVaultMarketSupplyEligibilityResponse ListVaultMarketSupplyEligibility(ctx).InventoryItemIds(inventoryItemIds).ListingId(listingId).Execute()
 
 Can these inventory items (`inventoryItemIds`, comma-separated, or every item linked to `listingId`) be sent to the vault now? Each says why not.
 
@@ -39246,10 +39466,12 @@ import (
 )
 
 func main() {
+    inventoryItemIds := "inventoryItemIds_example" // string |  (optional)
+    listingId := "listingId_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.ListVaultMarketSupplyEligibility(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.ListVaultMarketSupplyEligibility(context.Background()).InventoryItemIds(inventoryItemIds).ListingId(listingId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.ListVaultMarketSupplyEligibility``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -39261,12 +39483,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListVaultMarketSupplyEligibilityRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemIds** | **string** |  | 
+ **listingId** | **string** |  | 
 
 ### Return type
 
@@ -40099,7 +40326,7 @@ Other parameters are passed through a pointer to a apiUpdateVaultMarketAlertPref
 
 ## UpdateVaultMarketAutoBuy
 
-> UpdateVaultMarketAutoBuyResponse UpdateVaultMarketAutoBuy(ctx).Execute()
+> UpdateVaultMarketAutoBuyResponse UpdateVaultMarketAutoBuy(ctx).UpdateVaultMarketAutoBuyRequest(updateVaultMarketAutoBuyRequest).Execute()
 
 Set up or change Auto-buy with payouts: `shareBps` (1–50%) and the whole want list in order, each with an optional `maxPriceCents` (fee included).
 
@@ -40116,10 +40343,11 @@ import (
 )
 
 func main() {
+    updateVaultMarketAutoBuyRequest := *openapiclient.NewUpdateVaultMarketAutoBuyRequest(float32(123), []openapiclient.UpdateVaultMarketAutoBuyRequestWants{*openapiclient.NewUpdateVaultMarketAutoBuyRequestWants("BookKey_example")}) // UpdateVaultMarketAutoBuyRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketAutoBuy(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketAutoBuy(context.Background()).UpdateVaultMarketAutoBuyRequest(updateVaultMarketAutoBuyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.UpdateVaultMarketAutoBuy``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -40131,12 +40359,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateVaultMarketAutoBuyRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateVaultMarketAutoBuyRequest** | **UpdateVaultMarketAutoBuyRequest** |  | 
 
 ### Return type
 
@@ -40148,7 +40380,7 @@ Other parameters are passed through a pointer to a apiUpdateVaultMarketAutoBuyRe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -40157,7 +40389,7 @@ Other parameters are passed through a pointer to a apiUpdateVaultMarketAutoBuyRe
 
 ## UpdateVaultMarketBlockAllocation
 
-> ListVaultMarketBlocksItem UpdateVaultMarketBlockAllocation(ctx, orderId).Execute()
+> ListVaultMarketBlocksItem UpdateVaultMarketBlockAllocation(ctx, orderId).UpdateVaultMarketBlockAllocationRequest(updateVaultMarketBlockAllocationRequest).Execute()
 
 Post-trade allocation: set or replace the plan for a buy you placed for one of the entity's sub-accounts (that sub-account leads). Refused once any share has moved.
 
@@ -40175,10 +40407,11 @@ import (
 
 func main() {
     orderId := "orderId_example" // string | 
+    updateVaultMarketBlockAllocationRequest := *openapiclient.NewUpdateVaultMarketBlockAllocationRequest([]openapiclient.CreateVaultMarketBlockRequestPlan{*openapiclient.NewCreateVaultMarketBlockRequestPlan("SubaccountId_example", float32(123))}) // UpdateVaultMarketBlockAllocationRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketBlockAllocation(context.Background(), orderId).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketBlockAllocation(context.Background(), orderId).UpdateVaultMarketBlockAllocationRequest(updateVaultMarketBlockAllocationRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.UpdateVaultMarketBlockAllocation``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -40204,6 +40437,7 @@ Other parameters are passed through a pointer to a apiUpdateVaultMarketBlockAllo
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateVaultMarketBlockAllocationRequest** | **UpdateVaultMarketBlockAllocationRequest** |  | 
 
 ### Return type
 
@@ -40215,7 +40449,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -40407,7 +40641,7 @@ Name | Type | Description  | Notes
 
 ## UpdateVaultMarketEntityMember
 
-> GetVaultMarketEntityByIdResponse UpdateVaultMarketEntityMember(ctx, id, memberId).Execute()
+> GetVaultMarketEntityByIdResponse UpdateVaultMarketEntityMember(ctx, id, memberId).UpdateVaultMarketEntityMemberRequest(updateVaultMarketEntityMemberRequest).Execute()
 
 Admin: change a member's role, limits or sub-accounts. The last admin cannot be demoted.
 
@@ -40426,10 +40660,11 @@ import (
 func main() {
     id := "id_example" // string | 
     memberId := "memberId_example" // string | 
+    updateVaultMarketEntityMemberRequest := *openapiclient.NewUpdateVaultMarketEntityMemberRequest() // UpdateVaultMarketEntityMemberRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketEntityMember(context.Background(), id, memberId).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketEntityMember(context.Background(), id, memberId).UpdateVaultMarketEntityMemberRequest(updateVaultMarketEntityMemberRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.UpdateVaultMarketEntityMember``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -40457,6 +40692,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateVaultMarketEntityMemberRequest** | **UpdateVaultMarketEntityMemberRequest** |  | 
 
 ### Return type
 
@@ -40468,7 +40704,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -40477,7 +40713,7 @@ Name | Type | Description  | Notes
 
 ## UpdateVaultMarketEntitySubaccountLimit
 
-> GetVaultMarketEntityByIdResponse UpdateVaultMarketEntitySubaccountLimit(ctx, id, subId).Execute()
+> GetVaultMarketEntityByIdResponse UpdateVaultMarketEntitySubaccountLimit(ctx, id, subId).UpdateVaultMarketEntitySubaccountLimitRequest(updateVaultMarketEntitySubaccountLimitRequest).Execute()
 
 Admin: set a sub-account's limits (per-order notional, units per key, gross, net, leverage), held to the entity's caps. `limits: null` clears them.
 
@@ -40496,10 +40732,11 @@ import (
 func main() {
     id := "id_example" // string | 
     subId := "subId_example" // string | 
+    updateVaultMarketEntitySubaccountLimitRequest := *openapiclient.NewUpdateVaultMarketEntitySubaccountLimitRequest() // UpdateVaultMarketEntitySubaccountLimitRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketEntitySubaccountLimit(context.Background(), id, subId).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketEntitySubaccountLimit(context.Background(), id, subId).UpdateVaultMarketEntitySubaccountLimitRequest(updateVaultMarketEntitySubaccountLimitRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.UpdateVaultMarketEntitySubaccountLimit``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -40527,6 +40764,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateVaultMarketEntitySubaccountLimitRequest** | **UpdateVaultMarketEntitySubaccountLimitRequest** |  | 
 
 ### Return type
 
@@ -40538,7 +40776,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -40547,7 +40785,7 @@ Name | Type | Description  | Notes
 
 ## UpdateVaultMarketEntityUsdElection
 
-> GetVaultMarketEntityByIdResponse UpdateVaultMarketEntityUsdElection(ctx, id).Execute()
+> GetVaultMarketEntityByIdResponse UpdateVaultMarketEntityUsdElection(ctx, id).UpdateVaultMarketEntityUsdElectionRequest(updateVaultMarketEntityUsdElectionRequest).Execute()
 
 Admin: elect USD for the entity (`usdOnly`). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
 
@@ -40565,10 +40803,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateVaultMarketEntityUsdElectionRequest := *openapiclient.NewUpdateVaultMarketEntityUsdElectionRequest(false) // UpdateVaultMarketEntityUsdElectionRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketEntityUsdElection(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketEntityUsdElection(context.Background(), id).UpdateVaultMarketEntityUsdElectionRequest(updateVaultMarketEntityUsdElectionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.UpdateVaultMarketEntityUsdElection``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -40594,6 +40833,7 @@ Other parameters are passed through a pointer to a apiUpdateVaultMarketEntityUsd
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateVaultMarketEntityUsdElectionRequest** | **UpdateVaultMarketEntityUsdElectionRequest** |  | 
 
 ### Return type
 
@@ -40605,7 +40845,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -40864,7 +41104,7 @@ Name | Type | Description  | Notes
 
 ## UpdateVaultMarketItemSellFrom
 
-> GetVaultMarketItemLocationResponse UpdateVaultMarketItemSellFrom(ctx, inventoryItemId).Execute()
+> GetVaultMarketItemLocationResponse UpdateVaultMarketItemSellFrom(ctx, inventoryItemId).UpdateVaultMarketItemSellFromRequest(updateVaultMarketItemSellFromRequest).Execute()
 
 Set which unit a sale of this item ships first: `vault_first`, `warehouse_first` or `cheapest` (to ship); null = your default. Quantities stay the same on every channel: only who ships changes.
 
@@ -40882,10 +41122,11 @@ import (
 
 func main() {
     inventoryItemId := "inventoryItemId_example" // string | 
+    updateVaultMarketItemSellFromRequest := *openapiclient.NewUpdateVaultMarketItemSellFromRequest("SellFrom_example") // UpdateVaultMarketItemSellFromRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketItemSellFrom(context.Background(), inventoryItemId).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketItemSellFrom(context.Background(), inventoryItemId).UpdateVaultMarketItemSellFromRequest(updateVaultMarketItemSellFromRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.UpdateVaultMarketItemSellFrom``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -40911,6 +41152,7 @@ Other parameters are passed through a pointer to a apiUpdateVaultMarketItemSellF
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateVaultMarketItemSellFromRequest** | **UpdateVaultMarketItemSellFromRequest** |  | 
 
 ### Return type
 
@@ -40922,7 +41164,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -41279,7 +41521,7 @@ Other parameters are passed through a pointer to a apiUpdateVaultMarketPaperLead
 
 ## UpdateVaultMarketPartnerMe
 
-> UpdateVaultMarketPartnerMeResponse UpdateVaultMarketPartnerMe(ctx).Execute()
+> UpdateVaultMarketPartnerMeResponse UpdateVaultMarketPartnerMe(ctx).UpdateVaultMarketPartnerMeRequest(updateVaultMarketPartnerMeRequest).Execute()
 
 Your drop-off partnership's finder profile: postal code, opening hours, services and whether you are listed.
 
@@ -41296,10 +41538,11 @@ import (
 )
 
 func main() {
+    updateVaultMarketPartnerMeRequest := *openapiclient.NewUpdateVaultMarketPartnerMeRequest() // UpdateVaultMarketPartnerMeRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketPartnerMe(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketPartnerMe(context.Background()).UpdateVaultMarketPartnerMeRequest(updateVaultMarketPartnerMeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.UpdateVaultMarketPartnerMe``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -41311,12 +41554,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateVaultMarketPartnerMeRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateVaultMarketPartnerMeRequest** | **UpdateVaultMarketPartnerMeRequest** |  | 
 
 ### Return type
 
@@ -41328,7 +41575,7 @@ Other parameters are passed through a pointer to a apiUpdateVaultMarketPartnerMe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -41846,7 +42093,7 @@ Name | Type | Description  | Notes
 
 ## UpdateVaultMarketSetting
 
-> GetVaultMarketSettingResponse UpdateVaultMarketSetting(ctx).Execute()
+> GetVaultMarketSettingResponse UpdateVaultMarketSetting(ctx).UpdateVaultMarketSettingRequest(updateVaultMarketSettingRequest).Execute()
 
 Change your vault defaults; send only the fields you change.
 
@@ -41863,10 +42110,11 @@ import (
 )
 
 func main() {
+    updateVaultMarketSettingRequest := *openapiclient.NewUpdateVaultMarketSettingRequest() // UpdateVaultMarketSettingRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketSetting(context.Background()).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketSetting(context.Background()).UpdateVaultMarketSettingRequest(updateVaultMarketSettingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.UpdateVaultMarketSetting``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -41878,12 +42126,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateVaultMarketSettingRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateVaultMarketSettingRequest** | **UpdateVaultMarketSettingRequest** |  | 
 
 ### Return type
 
@@ -41895,7 +42147,7 @@ Other parameters are passed through a pointer to a apiUpdateVaultMarketSettingRe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -41971,7 +42223,7 @@ Name | Type | Description  | Notes
 
 ## UpdateVaultMarketSupplyDeposit
 
-> UpdateVaultMarketSupplyDepositResponse UpdateVaultMarketSupplyDeposit(ctx, id).Execute()
+> UpdateVaultMarketSupplyDepositResponse UpdateVaultMarketSupplyDeposit(ctx, id).UpdateVaultMarketSupplyDepositRequest(updateVaultMarketSupplyDepositRequest).Execute()
 
 Change a deposit's toggles: `autoListBps` (list at that share of the mark once stored; null = do not) and `lendWhenIdle`.
 
@@ -41989,10 +42241,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateVaultMarketSupplyDepositRequest := *openapiclient.NewUpdateVaultMarketSupplyDepositRequest() // UpdateVaultMarketSupplyDepositRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketSupplyDeposit(context.Background(), id).Execute()
+    resp, r, err := apiClient.VaultMarketsApi.UpdateVaultMarketSupplyDeposit(context.Background(), id).UpdateVaultMarketSupplyDepositRequest(updateVaultMarketSupplyDepositRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `VaultMarketsApi.UpdateVaultMarketSupplyDeposit``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -42018,6 +42271,7 @@ Other parameters are passed through a pointer to a apiUpdateVaultMarketSupplyDep
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateVaultMarketSupplyDepositRequest** | **UpdateVaultMarketSupplyDepositRequest** |  | 
 
 ### Return type
 
@@ -42029,7 +42283,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

@@ -30,11 +30,11 @@ type DefaultApiService service
 type ApiCreateCosmDesignerChainAutoUnlockRequest struct {
 	ctx context.Context
 	ApiService *DefaultApiService
-	requestBody *map[string]interface{}
+	createCosmDesignerChainAutoUnlockRequest *CreateCosmDesignerChainAutoUnlockRequest
 }
 
-func (r ApiCreateCosmDesignerChainAutoUnlockRequest) RequestBody(requestBody map[string]interface{}) ApiCreateCosmDesignerChainAutoUnlockRequest {
-	r.requestBody = &requestBody
+func (r ApiCreateCosmDesignerChainAutoUnlockRequest) CreateCosmDesignerChainAutoUnlockRequest(createCosmDesignerChainAutoUnlockRequest CreateCosmDesignerChainAutoUnlockRequest) ApiCreateCosmDesignerChainAutoUnlockRequest {
+	r.createCosmDesignerChainAutoUnlockRequest = &createCosmDesignerChainAutoUnlockRequest
 	return r
 }
 
@@ -77,8 +77,8 @@ func (a *DefaultApiService) CreateCosmDesignerChainAutoUnlockExecute(r ApiCreate
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.requestBody == nil {
-		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
+	if r.createCosmDesignerChainAutoUnlockRequest == nil {
+		return localVarReturnValue, nil, reportError("createCosmDesignerChainAutoUnlockRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -99,7 +99,7 @@ func (a *DefaultApiService) CreateCosmDesignerChainAutoUnlockExecute(r ApiCreate
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestBody
+	localVarPostBody = r.createCosmDesignerChainAutoUnlockRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -199,11 +199,11 @@ func (a *DefaultApiService) CreateCosmDesignerChainAutoUnlockExecute(r ApiCreate
 type ApiCreateCosmDesignerChainUnlockRequest struct {
 	ctx context.Context
 	ApiService *DefaultApiService
-	requestBody *map[string]interface{}
+	createCosmDesignerChainUnlockRequest *CreateCosmDesignerChainUnlockRequest
 }
 
-func (r ApiCreateCosmDesignerChainUnlockRequest) RequestBody(requestBody map[string]interface{}) ApiCreateCosmDesignerChainUnlockRequest {
-	r.requestBody = &requestBody
+func (r ApiCreateCosmDesignerChainUnlockRequest) CreateCosmDesignerChainUnlockRequest(createCosmDesignerChainUnlockRequest CreateCosmDesignerChainUnlockRequest) ApiCreateCosmDesignerChainUnlockRequest {
+	r.createCosmDesignerChainUnlockRequest = &createCosmDesignerChainUnlockRequest
 	return r
 }
 
@@ -246,8 +246,8 @@ func (a *DefaultApiService) CreateCosmDesignerChainUnlockExecute(r ApiCreateCosm
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.requestBody == nil {
-		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
+	if r.createCosmDesignerChainUnlockRequest == nil {
+		return localVarReturnValue, nil, reportError("createCosmDesignerChainUnlockRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -268,7 +268,7 @@ func (a *DefaultApiService) CreateCosmDesignerChainUnlockExecute(r ApiCreateCosm
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestBody
+	localVarPostBody = r.createCosmDesignerChainUnlockRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -368,11 +368,11 @@ func (a *DefaultApiService) CreateCosmDesignerChainUnlockExecute(r ApiCreateCosm
 type ApiCreateCosmDesignerMaterialiseRequest struct {
 	ctx context.Context
 	ApiService *DefaultApiService
-	requestBody *map[string]interface{}
+	createCosmDesignerMaterialiseRequest *CreateCosmDesignerMaterialiseRequest
 }
 
-func (r ApiCreateCosmDesignerMaterialiseRequest) RequestBody(requestBody map[string]interface{}) ApiCreateCosmDesignerMaterialiseRequest {
-	r.requestBody = &requestBody
+func (r ApiCreateCosmDesignerMaterialiseRequest) CreateCosmDesignerMaterialiseRequest(createCosmDesignerMaterialiseRequest CreateCosmDesignerMaterialiseRequest) ApiCreateCosmDesignerMaterialiseRequest {
+	r.createCosmDesignerMaterialiseRequest = &createCosmDesignerMaterialiseRequest
 	return r
 }
 
@@ -415,8 +415,8 @@ func (a *DefaultApiService) CreateCosmDesignerMaterialiseExecute(r ApiCreateCosm
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.requestBody == nil {
-		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
+	if r.createCosmDesignerMaterialiseRequest == nil {
+		return localVarReturnValue, nil, reportError("createCosmDesignerMaterialiseRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -437,7 +437,7 @@ func (a *DefaultApiService) CreateCosmDesignerMaterialiseExecute(r ApiCreateCosm
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestBody
+	localVarPostBody = r.createCosmDesignerMaterialiseRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -537,11 +537,11 @@ func (a *DefaultApiService) CreateCosmDesignerMaterialiseExecute(r ApiCreateCosm
 type ApiCreateCosmDesignerMaterialiseConfirmRequest struct {
 	ctx context.Context
 	ApiService *DefaultApiService
-	requestBody *map[string]interface{}
+	createCosmDesignerMaterialiseConfirmRequest *CreateCosmDesignerMaterialiseConfirmRequest
 }
 
-func (r ApiCreateCosmDesignerMaterialiseConfirmRequest) RequestBody(requestBody map[string]interface{}) ApiCreateCosmDesignerMaterialiseConfirmRequest {
-	r.requestBody = &requestBody
+func (r ApiCreateCosmDesignerMaterialiseConfirmRequest) CreateCosmDesignerMaterialiseConfirmRequest(createCosmDesignerMaterialiseConfirmRequest CreateCosmDesignerMaterialiseConfirmRequest) ApiCreateCosmDesignerMaterialiseConfirmRequest {
+	r.createCosmDesignerMaterialiseConfirmRequest = &createCosmDesignerMaterialiseConfirmRequest
 	return r
 }
 
@@ -584,8 +584,8 @@ func (a *DefaultApiService) CreateCosmDesignerMaterialiseConfirmExecute(r ApiCre
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.requestBody == nil {
-		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
+	if r.createCosmDesignerMaterialiseConfirmRequest == nil {
+		return localVarReturnValue, nil, reportError("createCosmDesignerMaterialiseConfirmRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -606,7 +606,7 @@ func (a *DefaultApiService) CreateCosmDesignerMaterialiseConfirmExecute(r ApiCre
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestBody
+	localVarPostBody = r.createCosmDesignerMaterialiseConfirmRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -706,11 +706,11 @@ func (a *DefaultApiService) CreateCosmDesignerMaterialiseConfirmExecute(r ApiCre
 type ApiCreateCosmDesignerMaterialiseReleaseRequest struct {
 	ctx context.Context
 	ApiService *DefaultApiService
-	requestBody *map[string]interface{}
+	createCosmDesignerMaterialiseReleaseRequest *CreateCosmDesignerMaterialiseReleaseRequest
 }
 
-func (r ApiCreateCosmDesignerMaterialiseReleaseRequest) RequestBody(requestBody map[string]interface{}) ApiCreateCosmDesignerMaterialiseReleaseRequest {
-	r.requestBody = &requestBody
+func (r ApiCreateCosmDesignerMaterialiseReleaseRequest) CreateCosmDesignerMaterialiseReleaseRequest(createCosmDesignerMaterialiseReleaseRequest CreateCosmDesignerMaterialiseReleaseRequest) ApiCreateCosmDesignerMaterialiseReleaseRequest {
+	r.createCosmDesignerMaterialiseReleaseRequest = &createCosmDesignerMaterialiseReleaseRequest
 	return r
 }
 
@@ -753,8 +753,8 @@ func (a *DefaultApiService) CreateCosmDesignerMaterialiseReleaseExecute(r ApiCre
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.requestBody == nil {
-		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
+	if r.createCosmDesignerMaterialiseReleaseRequest == nil {
+		return localVarReturnValue, nil, reportError("createCosmDesignerMaterialiseReleaseRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -775,7 +775,7 @@ func (a *DefaultApiService) CreateCosmDesignerMaterialiseReleaseExecute(r ApiCre
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestBody
+	localVarPostBody = r.createCosmDesignerMaterialiseReleaseRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -875,11 +875,11 @@ func (a *DefaultApiService) CreateCosmDesignerMaterialiseReleaseExecute(r ApiCre
 type ApiCreateCosmDesignerSubmitForReviewRequest struct {
 	ctx context.Context
 	ApiService *DefaultApiService
-	requestBody *map[string]interface{}
+	createCosmDesignerChainUnlockRequest *CreateCosmDesignerChainUnlockRequest
 }
 
-func (r ApiCreateCosmDesignerSubmitForReviewRequest) RequestBody(requestBody map[string]interface{}) ApiCreateCosmDesignerSubmitForReviewRequest {
-	r.requestBody = &requestBody
+func (r ApiCreateCosmDesignerSubmitForReviewRequest) CreateCosmDesignerChainUnlockRequest(createCosmDesignerChainUnlockRequest CreateCosmDesignerChainUnlockRequest) ApiCreateCosmDesignerSubmitForReviewRequest {
+	r.createCosmDesignerChainUnlockRequest = &createCosmDesignerChainUnlockRequest
 	return r
 }
 
@@ -922,8 +922,8 @@ func (a *DefaultApiService) CreateCosmDesignerSubmitForReviewExecute(r ApiCreate
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.requestBody == nil {
-		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
+	if r.createCosmDesignerChainUnlockRequest == nil {
+		return localVarReturnValue, nil, reportError("createCosmDesignerChainUnlockRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -944,7 +944,7 @@ func (a *DefaultApiService) CreateCosmDesignerSubmitForReviewExecute(r ApiCreate
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestBody
+	localVarPostBody = r.createCosmDesignerChainUnlockRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1044,11 +1044,11 @@ func (a *DefaultApiService) CreateCosmDesignerSubmitForReviewExecute(r ApiCreate
 type ApiCreateCosmDesignerTermRequest struct {
 	ctx context.Context
 	ApiService *DefaultApiService
-	requestBody *map[string]interface{}
+	createCosmDesignerTermRequest *CreateCosmDesignerTermRequest
 }
 
-func (r ApiCreateCosmDesignerTermRequest) RequestBody(requestBody map[string]interface{}) ApiCreateCosmDesignerTermRequest {
-	r.requestBody = &requestBody
+func (r ApiCreateCosmDesignerTermRequest) CreateCosmDesignerTermRequest(createCosmDesignerTermRequest CreateCosmDesignerTermRequest) ApiCreateCosmDesignerTermRequest {
+	r.createCosmDesignerTermRequest = &createCosmDesignerTermRequest
 	return r
 }
 
@@ -1091,8 +1091,8 @@ func (a *DefaultApiService) CreateCosmDesignerTermExecute(r ApiCreateCosmDesigne
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.requestBody == nil {
-		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
+	if r.createCosmDesignerTermRequest == nil {
+		return localVarReturnValue, nil, reportError("createCosmDesignerTermRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1113,7 +1113,7 @@ func (a *DefaultApiService) CreateCosmDesignerTermExecute(r ApiCreateCosmDesigne
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestBody
+	localVarPostBody = r.createCosmDesignerTermRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

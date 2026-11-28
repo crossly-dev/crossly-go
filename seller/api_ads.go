@@ -31,8 +31,13 @@ type AdsApiService service
 type ApiCreateAdOffsiteCampaignRequest struct {
 	ctx context.Context
 	ApiService *AdsApiService
+	createAdOffsiteCampaignRequest *CreateAdOffsiteCampaignRequest
 }
 
+func (r ApiCreateAdOffsiteCampaignRequest) CreateAdOffsiteCampaignRequest(createAdOffsiteCampaignRequest CreateAdOffsiteCampaignRequest) ApiCreateAdOffsiteCampaignRequest {
+	r.createAdOffsiteCampaignRequest = &createAdOffsiteCampaignRequest
+	return r
+}
 
 func (r ApiCreateAdOffsiteCampaignRequest) Execute() (*CreateAdOffsiteCampaignResponse, *http.Response, error) {
 	return r.ApiService.CreateAdOffsiteCampaignExecute(r)
@@ -73,9 +78,12 @@ func (a *AdsApiService) CreateAdOffsiteCampaignExecute(r ApiCreateAdOffsiteCampa
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createAdOffsiteCampaignRequest == nil {
+		return localVarReturnValue, nil, reportError("createAdOffsiteCampaignRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -91,6 +99,8 @@ func (a *AdsApiService) CreateAdOffsiteCampaignExecute(r ApiCreateAdOffsiteCampa
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createAdOffsiteCampaignRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -349,8 +359,13 @@ func (a *AdsApiService) CreateAdOffsiteResumeExecute(r ApiCreateAdOffsiteResumeR
 type ApiCreateListingAdBulkAddRequest struct {
 	ctx context.Context
 	ApiService *AdsApiService
+	createListingAdBulkAddRequest *CreateListingAdBulkAddRequest
 }
 
+func (r ApiCreateListingAdBulkAddRequest) CreateListingAdBulkAddRequest(createListingAdBulkAddRequest CreateListingAdBulkAddRequest) ApiCreateListingAdBulkAddRequest {
+	r.createListingAdBulkAddRequest = &createListingAdBulkAddRequest
+	return r
+}
 
 func (r ApiCreateListingAdBulkAddRequest) Execute() (*CreateListingAdBulkAddResponse, *http.Response, error) {
 	return r.ApiService.CreateListingAdBulkAddExecute(r)
@@ -389,9 +404,12 @@ func (a *AdsApiService) CreateListingAdBulkAddExecute(r ApiCreateListingAdBulkAd
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createListingAdBulkAddRequest == nil {
+		return localVarReturnValue, nil, reportError("createListingAdBulkAddRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -407,6 +425,8 @@ func (a *AdsApiService) CreateListingAdBulkAddExecute(r ApiCreateListingAdBulkAd
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createListingAdBulkAddRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -507,8 +527,13 @@ type ApiCreateListingAdCampaignRequest struct {
 	ctx context.Context
 	ApiService *AdsApiService
 	platform string
+	createListingAdCampaignRequest *CreateListingAdCampaignRequest
 }
 
+func (r ApiCreateListingAdCampaignRequest) CreateListingAdCampaignRequest(createListingAdCampaignRequest CreateListingAdCampaignRequest) ApiCreateListingAdCampaignRequest {
+	r.createListingAdCampaignRequest = &createListingAdCampaignRequest
+	return r
+}
 
 func (r ApiCreateListingAdCampaignRequest) Execute() (*CreateListingAdCampaignResponse, *http.Response, error) {
 	return r.ApiService.CreateListingAdCampaignExecute(r)
@@ -550,9 +575,12 @@ func (a *AdsApiService) CreateListingAdCampaignExecute(r ApiCreateListingAdCampa
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createListingAdCampaignRequest == nil {
+		return localVarReturnValue, nil, reportError("createListingAdCampaignRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -568,6 +596,8 @@ func (a *AdsApiService) CreateListingAdCampaignExecute(r ApiCreateListingAdCampa
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createListingAdCampaignRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -669,8 +699,13 @@ type ApiCreateListingAdCampaignListingRequest struct {
 	ApiService *AdsApiService
 	platform string
 	campaignId string
+	createListingAdCampaignListingRequest *CreateListingAdCampaignListingRequest
 }
 
+func (r ApiCreateListingAdCampaignListingRequest) CreateListingAdCampaignListingRequest(createListingAdCampaignListingRequest CreateListingAdCampaignListingRequest) ApiCreateListingAdCampaignListingRequest {
+	r.createListingAdCampaignListingRequest = &createListingAdCampaignListingRequest
+	return r
+}
 
 func (r ApiCreateListingAdCampaignListingRequest) Execute() (*CreateListingAdCampaignListingResponse, *http.Response, error) {
 	return r.ApiService.CreateListingAdCampaignListingExecute(r)
@@ -715,9 +750,12 @@ func (a *AdsApiService) CreateListingAdCampaignListingExecute(r ApiCreateListing
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createListingAdCampaignListingRequest == nil {
+		return localVarReturnValue, nil, reportError("createListingAdCampaignListingRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -733,6 +771,8 @@ func (a *AdsApiService) CreateListingAdCampaignListingExecute(r ApiCreateListing
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createListingAdCampaignListingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -834,8 +874,13 @@ type ApiCreateListingAdCampaignListingRemoveRequest struct {
 	ApiService *AdsApiService
 	platform string
 	campaignId string
+	updateLiveStreamLineupRequest *UpdateLiveStreamLineupRequest
 }
 
+func (r ApiCreateListingAdCampaignListingRemoveRequest) UpdateLiveStreamLineupRequest(updateLiveStreamLineupRequest UpdateLiveStreamLineupRequest) ApiCreateListingAdCampaignListingRemoveRequest {
+	r.updateLiveStreamLineupRequest = &updateLiveStreamLineupRequest
+	return r
+}
 
 func (r ApiCreateListingAdCampaignListingRemoveRequest) Execute() (*CreateListingAdCampaignListingResponse, *http.Response, error) {
 	return r.ApiService.CreateListingAdCampaignListingRemoveExecute(r)
@@ -880,9 +925,12 @@ func (a *AdsApiService) CreateListingAdCampaignListingRemoveExecute(r ApiCreateL
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateLiveStreamLineupRequest == nil {
+		return localVarReturnValue, nil, reportError("updateLiveStreamLineupRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -898,6 +946,8 @@ func (a *AdsApiService) CreateListingAdCampaignListingRemoveExecute(r ApiCreateL
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateLiveStreamLineupRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -997,8 +1047,13 @@ func (a *AdsApiService) CreateListingAdCampaignListingRemoveExecute(r ApiCreateL
 type ApiCreateSponsoredAdBillingTopupLinkRequest struct {
 	ctx context.Context
 	ApiService *AdsApiService
+	createSponsoredAdBillingTopupLinkRequest *CreateSponsoredAdBillingTopupLinkRequest
 }
 
+func (r ApiCreateSponsoredAdBillingTopupLinkRequest) CreateSponsoredAdBillingTopupLinkRequest(createSponsoredAdBillingTopupLinkRequest CreateSponsoredAdBillingTopupLinkRequest) ApiCreateSponsoredAdBillingTopupLinkRequest {
+	r.createSponsoredAdBillingTopupLinkRequest = &createSponsoredAdBillingTopupLinkRequest
+	return r
+}
 
 func (r ApiCreateSponsoredAdBillingTopupLinkRequest) Execute() (*CreateSponsoredAdBillingTopupLinkResponse, *http.Response, error) {
 	return r.ApiService.CreateSponsoredAdBillingTopupLinkExecute(r)
@@ -1037,9 +1092,12 @@ func (a *AdsApiService) CreateSponsoredAdBillingTopupLinkExecute(r ApiCreateSpon
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createSponsoredAdBillingTopupLinkRequest == nil {
+		return localVarReturnValue, nil, reportError("createSponsoredAdBillingTopupLinkRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1055,6 +1113,8 @@ func (a *AdsApiService) CreateSponsoredAdBillingTopupLinkExecute(r ApiCreateSpon
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createSponsoredAdBillingTopupLinkRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1154,8 +1214,13 @@ func (a *AdsApiService) CreateSponsoredAdBillingTopupLinkExecute(r ApiCreateSpon
 type ApiCreateSponsoredAdBoostRemoveRequest struct {
 	ctx context.Context
 	ApiService *AdsApiService
+	updateLiveStreamLineupRequest *UpdateLiveStreamLineupRequest
 }
 
+func (r ApiCreateSponsoredAdBoostRemoveRequest) UpdateLiveStreamLineupRequest(updateLiveStreamLineupRequest UpdateLiveStreamLineupRequest) ApiCreateSponsoredAdBoostRemoveRequest {
+	r.updateLiveStreamLineupRequest = &updateLiveStreamLineupRequest
+	return r
+}
 
 func (r ApiCreateSponsoredAdBoostRemoveRequest) Execute() (*CreateSponsoredAdBoostRemoveResponse, *http.Response, error) {
 	return r.ApiService.CreateSponsoredAdBoostRemoveExecute(r)
@@ -1194,9 +1259,12 @@ func (a *AdsApiService) CreateSponsoredAdBoostRemoveExecute(r ApiCreateSponsored
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateLiveStreamLineupRequest == nil {
+		return localVarReturnValue, nil, reportError("updateLiveStreamLineupRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1212,6 +1280,8 @@ func (a *AdsApiService) CreateSponsoredAdBoostRemoveExecute(r ApiCreateSponsored
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateLiveStreamLineupRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1949,8 +2019,18 @@ func (a *AdsApiService) GetAdOffsiteExecute(r ApiGetAdOffsiteRequest) (*GetAdOff
 type ApiGetAdOffsiteEligibilityRequest struct {
 	ctx context.Context
 	ApiService *AdsApiService
+	network *string
+	category *string
 }
 
+func (r ApiGetAdOffsiteEligibilityRequest) Network(network string) ApiGetAdOffsiteEligibilityRequest {
+	r.network = &network
+	return r
+}
+func (r ApiGetAdOffsiteEligibilityRequest) Category(category string) ApiGetAdOffsiteEligibilityRequest {
+	r.category = &category
+	return r
+}
 
 func (r ApiGetAdOffsiteEligibilityRequest) Execute() (*GetAdOffsiteEligibilityResponse, *http.Response, error) {
 	return r.ApiService.GetAdOffsiteEligibilityExecute(r)
@@ -1991,7 +2071,15 @@ func (a *AdsApiService) GetAdOffsiteEligibilityExecute(r ApiGetAdOffsiteEligibil
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.network == nil {
+		return localVarReturnValue, nil, reportError("network is required and must be specified")
+	}
+	if r.category == nil {
+		return localVarReturnValue, nil, reportError("category is required and must be specified")
+	}
 
+	localVarQueryParams.Add("network", parameterToString(*r.network, ""))
+	localVarQueryParams.Add("category", parameterToString(*r.category, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2428,8 +2516,13 @@ func (a *AdsApiService) GetListingAdListingExecute(r ApiGetListingAdListingReque
 type ApiGetSponsoredAdBillingRequest struct {
 	ctx context.Context
 	ApiService *AdsApiService
+	refresh *string
 }
 
+func (r ApiGetSponsoredAdBillingRequest) Refresh(refresh string) ApiGetSponsoredAdBillingRequest {
+	r.refresh = &refresh
+	return r
+}
 
 func (r ApiGetSponsoredAdBillingRequest) Execute() (*GetSponsoredAdBillingResponse, *http.Response, error) {
 	return r.ApiService.GetSponsoredAdBillingExecute(r)
@@ -2469,6 +2562,9 @@ func (a *AdsApiService) GetSponsoredAdBillingExecute(r ApiGetSponsoredAdBillingR
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.refresh != nil {
+		localVarQueryParams.Add("refresh", parameterToString(*r.refresh, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3069,8 +3165,18 @@ type ApiGetSponsoredAdCampaignRequest struct {
 	ctx context.Context
 	ApiService *AdsApiService
 	id string
+	from *string
+	to *string
 }
 
+func (r ApiGetSponsoredAdCampaignRequest) From(from string) ApiGetSponsoredAdCampaignRequest {
+	r.from = &from
+	return r
+}
+func (r ApiGetSponsoredAdCampaignRequest) To(to string) ApiGetSponsoredAdCampaignRequest {
+	r.to = &to
+	return r
+}
 
 func (r ApiGetSponsoredAdCampaignRequest) Execute() (*SponsoredAdCampaignResponse, *http.Response, error) {
 	return r.ApiService.GetSponsoredAdCampaignExecute(r)
@@ -3113,6 +3219,12 @@ func (a *AdsApiService) GetSponsoredAdCampaignExecute(r ApiGetSponsoredAdCampaig
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.from != nil {
+		localVarQueryParams.Add("from", parameterToString(*r.from, ""))
+	}
+	if r.to != nil {
+		localVarQueryParams.Add("to", parameterToString(*r.to, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3229,8 +3341,13 @@ func (a *AdsApiService) GetSponsoredAdCampaignExecute(r ApiGetSponsoredAdCampaig
 type ApiGetSponsoredAdFundRequest struct {
 	ctx context.Context
 	ApiService *AdsApiService
+	refresh *string
 }
 
+func (r ApiGetSponsoredAdFundRequest) Refresh(refresh string) ApiGetSponsoredAdFundRequest {
+	r.refresh = &refresh
+	return r
+}
 
 func (r ApiGetSponsoredAdFundRequest) Execute() (*GetSponsoredAdFundResponse, *http.Response, error) {
 	return r.ApiService.GetSponsoredAdFundExecute(r)
@@ -3270,6 +3387,9 @@ func (a *AdsApiService) GetSponsoredAdFundExecute(r ApiGetSponsoredAdFundRequest
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.refresh != nil {
+		localVarQueryParams.Add("refresh", parameterToString(*r.refresh, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3386,8 +3506,18 @@ func (a *AdsApiService) GetSponsoredAdFundExecute(r ApiGetSponsoredAdFundRequest
 type ApiGetSponsoredAdReportRequest struct {
 	ctx context.Context
 	ApiService *AdsApiService
+	from *string
+	to *string
 }
 
+func (r ApiGetSponsoredAdReportRequest) From(from string) ApiGetSponsoredAdReportRequest {
+	r.from = &from
+	return r
+}
+func (r ApiGetSponsoredAdReportRequest) To(to string) ApiGetSponsoredAdReportRequest {
+	r.to = &to
+	return r
+}
 
 func (r ApiGetSponsoredAdReportRequest) Execute() (*GetSponsoredAdReportResponse, *http.Response, error) {
 	return r.ApiService.GetSponsoredAdReportExecute(r)
@@ -3427,6 +3557,12 @@ func (a *AdsApiService) GetSponsoredAdReportExecute(r ApiGetSponsoredAdReportReq
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.from != nil {
+		localVarQueryParams.Add("from", parameterToString(*r.from, ""))
+	}
+	if r.to != nil {
+		localVarQueryParams.Add("to", parameterToString(*r.to, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3701,8 +3837,13 @@ type ApiListListingAdCampaignsRequest struct {
 	ctx context.Context
 	ApiService *AdsApiService
 	platform string
+	refresh *string
 }
 
+func (r ApiListListingAdCampaignsRequest) Refresh(refresh string) ApiListListingAdCampaignsRequest {
+	r.refresh = &refresh
+	return r
+}
 
 func (r ApiListListingAdCampaignsRequest) Execute() (*ListListingAdCampaignsResponse, *http.Response, error) {
 	return r.ApiService.ListListingAdCampaignsExecute(r)
@@ -3745,6 +3886,9 @@ func (a *AdsApiService) ListListingAdCampaignsExecute(r ApiListListingAdCampaign
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.refresh != nil {
+		localVarQueryParams.Add("refresh", parameterToString(*r.refresh, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4018,8 +4162,23 @@ func (a *AdsApiService) ListListingAdPlatformsExecute(r ApiListListingAdPlatform
 type ApiListSponsoredAdBillingHistoryRequest struct {
 	ctx context.Context
 	ApiService *AdsApiService
+	kind *string
+	before *string
+	limit *float32
 }
 
+func (r ApiListSponsoredAdBillingHistoryRequest) Kind(kind string) ApiListSponsoredAdBillingHistoryRequest {
+	r.kind = &kind
+	return r
+}
+func (r ApiListSponsoredAdBillingHistoryRequest) Before(before string) ApiListSponsoredAdBillingHistoryRequest {
+	r.before = &before
+	return r
+}
+func (r ApiListSponsoredAdBillingHistoryRequest) Limit(limit float32) ApiListSponsoredAdBillingHistoryRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListSponsoredAdBillingHistoryRequest) Execute() (*ListSponsoredAdBillingHistoryResponse, *http.Response, error) {
 	return r.ApiService.ListSponsoredAdBillingHistoryExecute(r)
@@ -4059,6 +4218,15 @@ func (a *AdsApiService) ListSponsoredAdBillingHistoryExecute(r ApiListSponsoredA
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.kind != nil {
+		localVarQueryParams.Add("kind", parameterToString(*r.kind, ""))
+	}
+	if r.before != nil {
+		localVarQueryParams.Add("before", parameterToString(*r.before, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4489,8 +4657,18 @@ func (a *AdsApiService) ListSponsoredAdBoostsExecute(r ApiListSponsoredAdBoostsR
 type ApiListSponsoredAdCampaignsRequest struct {
 	ctx context.Context
 	ApiService *AdsApiService
+	from *string
+	to *string
 }
 
+func (r ApiListSponsoredAdCampaignsRequest) From(from string) ApiListSponsoredAdCampaignsRequest {
+	r.from = &from
+	return r
+}
+func (r ApiListSponsoredAdCampaignsRequest) To(to string) ApiListSponsoredAdCampaignsRequest {
+	r.to = &to
+	return r
+}
 
 func (r ApiListSponsoredAdCampaignsRequest) Execute() (*ListSponsoredAdCampaignsResponse, *http.Response, error) {
 	return r.ApiService.ListSponsoredAdCampaignsExecute(r)
@@ -4530,6 +4708,12 @@ func (a *AdsApiService) ListSponsoredAdCampaignsExecute(r ApiListSponsoredAdCamp
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.from != nil {
+		localVarQueryParams.Add("from", parameterToString(*r.from, ""))
+	}
+	if r.to != nil {
+		localVarQueryParams.Add("to", parameterToString(*r.to, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4646,8 +4830,18 @@ func (a *AdsApiService) ListSponsoredAdCampaignsExecute(r ApiListSponsoredAdCamp
 type ApiListSponsoredAdListingsRequest struct {
 	ctx context.Context
 	ApiService *AdsApiService
+	from *string
+	to *string
 }
 
+func (r ApiListSponsoredAdListingsRequest) From(from string) ApiListSponsoredAdListingsRequest {
+	r.from = &from
+	return r
+}
+func (r ApiListSponsoredAdListingsRequest) To(to string) ApiListSponsoredAdListingsRequest {
+	r.to = &to
+	return r
+}
 
 func (r ApiListSponsoredAdListingsRequest) Execute() (*ListSponsoredAdListingsResponse, *http.Response, error) {
 	return r.ApiService.ListSponsoredAdListingsExecute(r)
@@ -4687,6 +4881,12 @@ func (a *AdsApiService) ListSponsoredAdListingsExecute(r ApiListSponsoredAdListi
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.from != nil {
+		localVarQueryParams.Add("from", parameterToString(*r.from, ""))
+	}
+	if r.to != nil {
+		localVarQueryParams.Add("to", parameterToString(*r.to, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4803,8 +5003,13 @@ func (a *AdsApiService) ListSponsoredAdListingsExecute(r ApiListSponsoredAdListi
 type ApiUpdateAdOffsiteRequest struct {
 	ctx context.Context
 	ApiService *AdsApiService
+	updateAdOffsiteRequest *UpdateAdOffsiteRequest
 }
 
+func (r ApiUpdateAdOffsiteRequest) UpdateAdOffsiteRequest(updateAdOffsiteRequest UpdateAdOffsiteRequest) ApiUpdateAdOffsiteRequest {
+	r.updateAdOffsiteRequest = &updateAdOffsiteRequest
+	return r
+}
 
 func (r ApiUpdateAdOffsiteRequest) Execute() (*UpdateAdOffsiteResponse, *http.Response, error) {
 	return r.ApiService.UpdateAdOffsiteExecute(r)
@@ -4845,9 +5050,12 @@ func (a *AdsApiService) UpdateAdOffsiteExecute(r ApiUpdateAdOffsiteRequest) (*Up
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateAdOffsiteRequest == nil {
+		return localVarReturnValue, nil, reportError("updateAdOffsiteRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4863,6 +5071,8 @@ func (a *AdsApiService) UpdateAdOffsiteExecute(r ApiUpdateAdOffsiteRequest) (*Up
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateAdOffsiteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4964,8 +5174,13 @@ type ApiUpdateListingAdCampaignRequest struct {
 	ApiService *AdsApiService
 	platform string
 	campaignId string
+	updateListingAdCampaignRequest *UpdateListingAdCampaignRequest
 }
 
+func (r ApiUpdateListingAdCampaignRequest) UpdateListingAdCampaignRequest(updateListingAdCampaignRequest UpdateListingAdCampaignRequest) ApiUpdateListingAdCampaignRequest {
+	r.updateListingAdCampaignRequest = &updateListingAdCampaignRequest
+	return r
+}
 
 func (r ApiUpdateListingAdCampaignRequest) Execute() (*CreateListingAdCampaignResponse, *http.Response, error) {
 	return r.ApiService.UpdateListingAdCampaignExecute(r)
@@ -5010,9 +5225,12 @@ func (a *AdsApiService) UpdateListingAdCampaignExecute(r ApiUpdateListingAdCampa
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateListingAdCampaignRequest == nil {
+		return localVarReturnValue, nil, reportError("updateListingAdCampaignRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5028,6 +5246,8 @@ func (a *AdsApiService) UpdateListingAdCampaignExecute(r ApiUpdateListingAdCampa
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateListingAdCampaignRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5129,8 +5349,13 @@ type ApiUpdateListingAdListingRateRequest struct {
 	ApiService *AdsApiService
 	platform string
 	platformListingId string
+	updateListingAdListingRateRequest *UpdateListingAdListingRateRequest
 }
 
+func (r ApiUpdateListingAdListingRateRequest) UpdateListingAdListingRateRequest(updateListingAdListingRateRequest UpdateListingAdListingRateRequest) ApiUpdateListingAdListingRateRequest {
+	r.updateListingAdListingRateRequest = &updateListingAdListingRateRequest
+	return r
+}
 
 func (r ApiUpdateListingAdListingRateRequest) Execute() (*UpdateListingAdListingRateResponse, *http.Response, error) {
 	return r.ApiService.UpdateListingAdListingRateExecute(r)
@@ -5175,9 +5400,12 @@ func (a *AdsApiService) UpdateListingAdListingRateExecute(r ApiUpdateListingAdLi
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateListingAdListingRateRequest == nil {
+		return localVarReturnValue, nil, reportError("updateListingAdListingRateRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5193,6 +5421,8 @@ func (a *AdsApiService) UpdateListingAdListingRateExecute(r ApiUpdateListingAdLi
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateListingAdListingRateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5292,8 +5522,13 @@ func (a *AdsApiService) UpdateListingAdListingRateExecute(r ApiUpdateListingAdLi
 type ApiUpdateSponsoredAdBillingAutoTopupRequest struct {
 	ctx context.Context
 	ApiService *AdsApiService
+	updateSponsoredAdBillingAutoTopupRequest *UpdateSponsoredAdBillingAutoTopupRequest
 }
 
+func (r ApiUpdateSponsoredAdBillingAutoTopupRequest) UpdateSponsoredAdBillingAutoTopupRequest(updateSponsoredAdBillingAutoTopupRequest UpdateSponsoredAdBillingAutoTopupRequest) ApiUpdateSponsoredAdBillingAutoTopupRequest {
+	r.updateSponsoredAdBillingAutoTopupRequest = &updateSponsoredAdBillingAutoTopupRequest
+	return r
+}
 
 func (r ApiUpdateSponsoredAdBillingAutoTopupRequest) Execute() (*SponsoredAdResponse, *http.Response, error) {
 	return r.ApiService.UpdateSponsoredAdBillingAutoTopupExecute(r)
@@ -5332,9 +5567,12 @@ func (a *AdsApiService) UpdateSponsoredAdBillingAutoTopupExecute(r ApiUpdateSpon
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateSponsoredAdBillingAutoTopupRequest == nil {
+		return localVarReturnValue, nil, reportError("updateSponsoredAdBillingAutoTopupRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5350,6 +5588,8 @@ func (a *AdsApiService) UpdateSponsoredAdBillingAutoTopupExecute(r ApiUpdateSpon
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateSponsoredAdBillingAutoTopupRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5449,8 +5689,13 @@ func (a *AdsApiService) UpdateSponsoredAdBillingAutoTopupExecute(r ApiUpdateSpon
 type ApiUpdateSponsoredAdBoostRequest struct {
 	ctx context.Context
 	ApiService *AdsApiService
+	updateSponsoredAdBoostRequest *UpdateSponsoredAdBoostRequest
 }
 
+func (r ApiUpdateSponsoredAdBoostRequest) UpdateSponsoredAdBoostRequest(updateSponsoredAdBoostRequest UpdateSponsoredAdBoostRequest) ApiUpdateSponsoredAdBoostRequest {
+	r.updateSponsoredAdBoostRequest = &updateSponsoredAdBoostRequest
+	return r
+}
 
 func (r ApiUpdateSponsoredAdBoostRequest) Execute() (*UpdateSponsoredAdBoostResponse, *http.Response, error) {
 	return r.ApiService.UpdateSponsoredAdBoostExecute(r)
@@ -5489,9 +5734,12 @@ func (a *AdsApiService) UpdateSponsoredAdBoostExecute(r ApiUpdateSponsoredAdBoos
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateSponsoredAdBoostRequest == nil {
+		return localVarReturnValue, nil, reportError("updateSponsoredAdBoostRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5507,6 +5755,8 @@ func (a *AdsApiService) UpdateSponsoredAdBoostExecute(r ApiUpdateSponsoredAdBoos
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateSponsoredAdBoostRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

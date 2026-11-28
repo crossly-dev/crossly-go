@@ -29,7 +29,7 @@ Method | HTTP request | Description
 
 ## CreateProductionCandidateAccept
 
-> CreateProductionCandidateAcceptResponse CreateProductionCandidateAccept(ctx, id).Execute()
+> CreateProductionCandidateAcceptResponse CreateProductionCandidateAccept(ctx, id).CreateProductionCandidateAcceptRequest(createProductionCandidateAcceptRequest).Execute()
 
 Accept a graduated design's production terms (edition size, cost, holder access).
 
@@ -47,10 +47,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createProductionCandidateAcceptRequest := *openapiclient.NewCreateProductionCandidateAcceptRequest(interface{}(123), interface{}(123)) // CreateProductionCandidateAcceptRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ProductionApi.CreateProductionCandidateAccept(context.Background(), id).Execute()
+    resp, r, err := apiClient.ProductionApi.CreateProductionCandidateAccept(context.Background(), id).CreateProductionCandidateAcceptRequest(createProductionCandidateAcceptRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ProductionApi.CreateProductionCandidateAccept``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -76,6 +77,7 @@ Other parameters are passed through a pointer to a apiCreateProductionCandidateA
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createProductionCandidateAcceptRequest** | **CreateProductionCandidateAcceptRequest** |  | 
 
 ### Return type
 
@@ -87,7 +89,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -163,7 +165,7 @@ Name | Type | Description  | Notes
 
 ## CreateProductionCandidateVote
 
-> CreateProductionCandidateVoteResponse CreateProductionCandidateVote(ctx, id).Execute()
+> CreateProductionCandidateVoteResponse CreateProductionCandidateVote(ctx, id).CreateProductionCandidateVoteRequest(createProductionCandidateVoteRequest).Execute()
 
 Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
 
@@ -181,10 +183,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createProductionCandidateVoteRequest := *openapiclient.NewCreateProductionCandidateVoteRequest(false) // CreateProductionCandidateVoteRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ProductionApi.CreateProductionCandidateVote(context.Background(), id).Execute()
+    resp, r, err := apiClient.ProductionApi.CreateProductionCandidateVote(context.Background(), id).CreateProductionCandidateVoteRequest(createProductionCandidateVoteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ProductionApi.CreateProductionCandidateVote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -210,6 +213,7 @@ Other parameters are passed through a pointer to a apiCreateProductionCandidateV
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createProductionCandidateVoteRequest** | **CreateProductionCandidateVoteRequest** |  | 
 
 ### Return type
 
@@ -221,7 +225,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -230,7 +234,7 @@ Name | Type | Description  | Notes
 
 ## CreateProductionDesignBrief
 
-> CreateProductionDesignSpecResponse CreateProductionDesignBrief(ctx, cosmeticId).Execute()
+> CreateProductionDesignSpecResponse CreateProductionDesignBrief(ctx, cosmeticId).CreateProductionDesignBriefRequest(createProductionDesignBriefRequest).Execute()
 
 Set a design's production brief (materials, finish, box, reference images).
 
@@ -248,10 +252,11 @@ import (
 
 func main() {
     cosmeticId := "cosmeticId_example" // string | 
+    createProductionDesignBriefRequest := *openapiclient.NewCreateProductionDesignBriefRequest() // CreateProductionDesignBriefRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ProductionApi.CreateProductionDesignBrief(context.Background(), cosmeticId).Execute()
+    resp, r, err := apiClient.ProductionApi.CreateProductionDesignBrief(context.Background(), cosmeticId).CreateProductionDesignBriefRequest(createProductionDesignBriefRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ProductionApi.CreateProductionDesignBrief``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -277,6 +282,7 @@ Other parameters are passed through a pointer to a apiCreateProductionDesignBrie
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createProductionDesignBriefRequest** | **CreateProductionDesignBriefRequest** |  | 
 
 ### Return type
 
@@ -288,7 +294,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -297,7 +303,7 @@ Name | Type | Description  | Notes
 
 ## CreateProductionDesignConsent
 
-> CreateProductionDesignSpecResponse CreateProductionDesignConsent(ctx, cosmeticId).Execute()
+> CreateProductionDesignSpecResponse CreateProductionDesignConsent(ctx, cosmeticId).CreateProductionDesignConsentRequest(createProductionDesignConsentRequest).Execute()
 
 Opt a design in or out of physical production.
 
@@ -315,10 +321,11 @@ import (
 
 func main() {
     cosmeticId := "cosmeticId_example" // string | 
+    createProductionDesignConsentRequest := *openapiclient.NewCreateProductionDesignConsentRequest(false) // CreateProductionDesignConsentRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ProductionApi.CreateProductionDesignConsent(context.Background(), cosmeticId).Execute()
+    resp, r, err := apiClient.ProductionApi.CreateProductionDesignConsent(context.Background(), cosmeticId).CreateProductionDesignConsentRequest(createProductionDesignConsentRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ProductionApi.CreateProductionDesignConsent``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -344,6 +351,7 @@ Other parameters are passed through a pointer to a apiCreateProductionDesignCons
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createProductionDesignConsentRequest** | **CreateProductionDesignConsentRequest** |  | 
 
 ### Return type
 
@@ -355,7 +363,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -364,7 +372,7 @@ Name | Type | Description  | Notes
 
 ## CreateProductionDesignSpec
 
-> CreateProductionDesignSpecResponse CreateProductionDesignSpec(ctx, cosmeticId).Execute()
+> CreateProductionDesignSpecResponse CreateProductionDesignSpec(ctx, cosmeticId).CreateProductionDesignSpecRequest(createProductionDesignSpecRequest).Execute()
 
 Set a design's production spec (category, materials, complexity, packaging).
 
@@ -382,10 +390,11 @@ import (
 
 func main() {
     cosmeticId := "cosmeticId_example" // string | 
+    createProductionDesignSpecRequest := *openapiclient.NewCreateProductionDesignSpecRequest("Category_example", "MaterialTier_example", "Complexity_example", "Packaging_example") // CreateProductionDesignSpecRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ProductionApi.CreateProductionDesignSpec(context.Background(), cosmeticId).Execute()
+    resp, r, err := apiClient.ProductionApi.CreateProductionDesignSpec(context.Background(), cosmeticId).CreateProductionDesignSpecRequest(createProductionDesignSpecRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ProductionApi.CreateProductionDesignSpec``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -411,6 +420,7 @@ Other parameters are passed through a pointer to a apiCreateProductionDesignSpec
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createProductionDesignSpecRequest** | **CreateProductionDesignSpecRequest** |  | 
 
 ### Return type
 
@@ -422,7 +432,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -431,7 +441,7 @@ Name | Type | Description  | Notes
 
 ## CreateProductionEstimate
 
-> CreateProductionEstimateResponse CreateProductionEstimate(ctx).Execute()
+> CreateProductionEstimateResponse CreateProductionEstimate(ctx).CreateProductionEstimateRequest(createProductionEstimateRequest).Execute()
 
 Estimate a run's landed cost from a spec + edition size (overshoots for safety).
 
@@ -448,10 +458,11 @@ import (
 )
 
 func main() {
+    createProductionEstimateRequest := *openapiclient.NewCreateProductionEstimateRequest(*openapiclient.NewCreateProductionDesignSpecRequest("Category_example", "MaterialTier_example", "Complexity_example", "Packaging_example"), interface{}(123)) // CreateProductionEstimateRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ProductionApi.CreateProductionEstimate(context.Background()).Execute()
+    resp, r, err := apiClient.ProductionApi.CreateProductionEstimate(context.Background()).CreateProductionEstimateRequest(createProductionEstimateRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ProductionApi.CreateProductionEstimate``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -463,12 +474,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateProductionEstimateRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createProductionEstimateRequest** | **CreateProductionEstimateRequest** |  | 
 
 ### Return type
 
@@ -480,7 +495,7 @@ Other parameters are passed through a pointer to a apiCreateProductionEstimateRe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -489,7 +504,7 @@ Other parameters are passed through a pointer to a apiCreateProductionEstimateRe
 
 ## CreateProductionRunPurchase
 
-> CreateProductionRunPurchaseResponse CreateProductionRunPurchase(ctx, id).Execute()
+> CreateProductionRunPurchaseResponse CreateProductionRunPurchase(ctx, id).CreateProductionRunPurchaseRequest(createProductionRunPurchaseRequest).Execute()
 
 Buy a limited-edition unit of a physical run (holder pricing applies).
 
@@ -507,10 +522,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createProductionRunPurchaseRequest := *openapiclient.NewCreateProductionRunPurchaseRequest() // CreateProductionRunPurchaseRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ProductionApi.CreateProductionRunPurchase(context.Background(), id).Execute()
+    resp, r, err := apiClient.ProductionApi.CreateProductionRunPurchase(context.Background(), id).CreateProductionRunPurchaseRequest(createProductionRunPurchaseRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ProductionApi.CreateProductionRunPurchase``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -536,6 +552,7 @@ Other parameters are passed through a pointer to a apiCreateProductionRunPurchas
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createProductionRunPurchaseRequest** | **CreateProductionRunPurchaseRequest** |  | 
 
 ### Return type
 
@@ -547,7 +564,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1235,7 +1252,7 @@ Name | Type | Description  | Notes
 
 ## UpdateProductionPo
 
-> UpdateProductionPoResponse UpdateProductionPo(ctx, poId).Execute()
+> UpdateProductionPoResponse UpdateProductionPo(ctx, poId).UpdateProductionPoRequest(updateProductionPoRequest).Execute()
 
 Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
 
@@ -1253,10 +1270,11 @@ import (
 
 func main() {
     poId := "poId_example" // string | 
+    updateProductionPoRequest := *openapiclient.NewUpdateProductionPoRequest() // UpdateProductionPoRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ProductionApi.UpdateProductionPo(context.Background(), poId).Execute()
+    resp, r, err := apiClient.ProductionApi.UpdateProductionPo(context.Background(), poId).UpdateProductionPoRequest(updateProductionPoRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ProductionApi.UpdateProductionPo``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1282,6 +1300,7 @@ Other parameters are passed through a pointer to a apiUpdateProductionPoRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateProductionPoRequest** | **UpdateProductionPoRequest** |  | 
 
 ### Return type
 
@@ -1293,7 +1312,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

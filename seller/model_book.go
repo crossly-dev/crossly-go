@@ -119,6 +119,13 @@ type CreateBookExpenseResponseData struct {
 	Recurring NullableString `json:"recurring,omitempty"`
 	RecurringUntil NullableString `json:"recurringUntil,omitempty"`
 	Source string `json:"source"`
+	// The charge it came from (a billing charge, an interest movement, a grading order); null for manual rows.
+	SourceRef NullableString `json:"sourceRef,omitempty"`
+	// Where it came from in words (\"Crossly ads\", \"Entered by you\").
+	SourceLabel string `json:"sourceLabel"`
+	// Posted by Crossly for its own charge (audit4 D4): read-only, shown with a Crossly badge.
+	Crossly bool `json:"crossly"`
+	PossibleDuplicateOf NullableCreateBookExpenseResponseDataPossibleDuplicateOf `json:"possibleDuplicateOf,omitempty"`
 	CreatedAt NullableString `json:"createdAt,omitempty"`
 	UpdatedAt NullableString `json:"updatedAt,omitempty"`
 	// In a listed window: how many times it occurs there and what that totals.
@@ -130,7 +137,7 @@ type CreateBookExpenseResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateBookExpenseResponseData(id string, date string, amountCents float32, category string, categoryLabel string, scheduleCLine string, source string) *CreateBookExpenseResponseData {
+func NewCreateBookExpenseResponseData(id string, date string, amountCents float32, category string, categoryLabel string, scheduleCLine string, source string, sourceLabel string, crossly bool) *CreateBookExpenseResponseData {
 	this := CreateBookExpenseResponseData{}
 	this.Id = id
 	this.Date = date
@@ -139,6 +146,8 @@ func NewCreateBookExpenseResponseData(id string, date string, amountCents float3
 	this.CategoryLabel = categoryLabel
 	this.ScheduleCLine = scheduleCLine
 	this.Source = source
+	this.SourceLabel = sourceLabel
+	this.Crossly = crossly
 	return &this
 }
 
@@ -528,6 +537,138 @@ func (o *CreateBookExpenseResponseData) SetSource(v string) {
 	o.Source = v
 }
 
+// GetSourceRef returns the SourceRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBookExpenseResponseData) GetSourceRef() string {
+	if o == nil || o.SourceRef.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SourceRef.Get()
+}
+
+// GetSourceRefOk returns a tuple with the SourceRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBookExpenseResponseData) GetSourceRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SourceRef.Get(), o.SourceRef.IsSet()
+}
+
+// HasSourceRef returns a boolean if a field has been set.
+func (o *CreateBookExpenseResponseData) HasSourceRef() bool {
+	if o != nil && o.SourceRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceRef gets a reference to the given NullableString and assigns it to the SourceRef field.
+func (o *CreateBookExpenseResponseData) SetSourceRef(v string) {
+	o.SourceRef.Set(&v)
+}
+// SetSourceRefNil sets the value for SourceRef to be an explicit nil
+func (o *CreateBookExpenseResponseData) SetSourceRefNil() {
+	o.SourceRef.Set(nil)
+}
+
+// UnsetSourceRef ensures that no value is present for SourceRef, not even an explicit nil
+func (o *CreateBookExpenseResponseData) UnsetSourceRef() {
+	o.SourceRef.Unset()
+}
+
+// GetSourceLabel returns the SourceLabel field value
+func (o *CreateBookExpenseResponseData) GetSourceLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SourceLabel
+}
+
+// GetSourceLabelOk returns a tuple with the SourceLabel field value
+// and a boolean to check if the value has been set.
+func (o *CreateBookExpenseResponseData) GetSourceLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SourceLabel, true
+}
+
+// SetSourceLabel sets field value
+func (o *CreateBookExpenseResponseData) SetSourceLabel(v string) {
+	o.SourceLabel = v
+}
+
+// GetCrossly returns the Crossly field value
+func (o *CreateBookExpenseResponseData) GetCrossly() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Crossly
+}
+
+// GetCrosslyOk returns a tuple with the Crossly field value
+// and a boolean to check if the value has been set.
+func (o *CreateBookExpenseResponseData) GetCrosslyOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Crossly, true
+}
+
+// SetCrossly sets field value
+func (o *CreateBookExpenseResponseData) SetCrossly(v bool) {
+	o.Crossly = v
+}
+
+// GetPossibleDuplicateOf returns the PossibleDuplicateOf field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBookExpenseResponseData) GetPossibleDuplicateOf() CreateBookExpenseResponseDataPossibleDuplicateOf {
+	if o == nil || o.PossibleDuplicateOf.Get() == nil {
+		var ret CreateBookExpenseResponseDataPossibleDuplicateOf
+		return ret
+	}
+	return *o.PossibleDuplicateOf.Get()
+}
+
+// GetPossibleDuplicateOfOk returns a tuple with the PossibleDuplicateOf field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBookExpenseResponseData) GetPossibleDuplicateOfOk() (*CreateBookExpenseResponseDataPossibleDuplicateOf, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PossibleDuplicateOf.Get(), o.PossibleDuplicateOf.IsSet()
+}
+
+// HasPossibleDuplicateOf returns a boolean if a field has been set.
+func (o *CreateBookExpenseResponseData) HasPossibleDuplicateOf() bool {
+	if o != nil && o.PossibleDuplicateOf.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPossibleDuplicateOf gets a reference to the given NullableCreateBookExpenseResponseDataPossibleDuplicateOf and assigns it to the PossibleDuplicateOf field.
+func (o *CreateBookExpenseResponseData) SetPossibleDuplicateOf(v CreateBookExpenseResponseDataPossibleDuplicateOf) {
+	o.PossibleDuplicateOf.Set(&v)
+}
+// SetPossibleDuplicateOfNil sets the value for PossibleDuplicateOf to be an explicit nil
+func (o *CreateBookExpenseResponseData) SetPossibleDuplicateOfNil() {
+	o.PossibleDuplicateOf.Set(nil)
+}
+
+// UnsetPossibleDuplicateOf ensures that no value is present for PossibleDuplicateOf, not even an explicit nil
+func (o *CreateBookExpenseResponseData) UnsetPossibleDuplicateOf() {
+	o.PossibleDuplicateOf.Unset()
+}
+
 // GetCreatedAt returns the CreatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateBookExpenseResponseData) GetCreatedAt() string {
 	if o == nil || o.CreatedAt.Get() == nil {
@@ -734,6 +875,18 @@ func (o CreateBookExpenseResponseData) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["source"] = o.Source
 	}
+	if o.SourceRef.IsSet() {
+		toSerialize["sourceRef"] = o.SourceRef.Get()
+	}
+	if true {
+		toSerialize["sourceLabel"] = o.SourceLabel
+	}
+	if true {
+		toSerialize["crossly"] = o.Crossly
+	}
+	if o.PossibleDuplicateOf.IsSet() {
+		toSerialize["possibleDuplicateOf"] = o.PossibleDuplicateOf.Get()
+	}
 	if o.CreatedAt.IsSet() {
 		toSerialize["createdAt"] = o.CreatedAt.Get()
 	}
@@ -781,6 +934,201 @@ func (v NullableCreateBookExpenseResponseData) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableCreateBookExpenseResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateBookExpenseResponseDataPossibleDuplicateOf On a new manual expense: a Crossly-posted row it may duplicate (same amount within 3 days).
+type CreateBookExpenseResponseDataPossibleDuplicateOf struct {
+	Id string `json:"id"`
+	Date string `json:"date"`
+	SourceLabel string `json:"sourceLabel"`
+	Description NullableString `json:"description,omitempty"`
+}
+
+// NewCreateBookExpenseResponseDataPossibleDuplicateOf instantiates a new CreateBookExpenseResponseDataPossibleDuplicateOf object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBookExpenseResponseDataPossibleDuplicateOf(id string, date string, sourceLabel string) *CreateBookExpenseResponseDataPossibleDuplicateOf {
+	this := CreateBookExpenseResponseDataPossibleDuplicateOf{}
+	this.Id = id
+	this.Date = date
+	this.SourceLabel = sourceLabel
+	return &this
+}
+
+// NewCreateBookExpenseResponseDataPossibleDuplicateOfWithDefaults instantiates a new CreateBookExpenseResponseDataPossibleDuplicateOf object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBookExpenseResponseDataPossibleDuplicateOfWithDefaults() *CreateBookExpenseResponseDataPossibleDuplicateOf {
+	this := CreateBookExpenseResponseDataPossibleDuplicateOf{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *CreateBookExpenseResponseDataPossibleDuplicateOf) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *CreateBookExpenseResponseDataPossibleDuplicateOf) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *CreateBookExpenseResponseDataPossibleDuplicateOf) SetId(v string) {
+	o.Id = v
+}
+
+// GetDate returns the Date field value
+func (o *CreateBookExpenseResponseDataPossibleDuplicateOf) GetDate() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Date
+}
+
+// GetDateOk returns a tuple with the Date field value
+// and a boolean to check if the value has been set.
+func (o *CreateBookExpenseResponseDataPossibleDuplicateOf) GetDateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Date, true
+}
+
+// SetDate sets field value
+func (o *CreateBookExpenseResponseDataPossibleDuplicateOf) SetDate(v string) {
+	o.Date = v
+}
+
+// GetSourceLabel returns the SourceLabel field value
+func (o *CreateBookExpenseResponseDataPossibleDuplicateOf) GetSourceLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SourceLabel
+}
+
+// GetSourceLabelOk returns a tuple with the SourceLabel field value
+// and a boolean to check if the value has been set.
+func (o *CreateBookExpenseResponseDataPossibleDuplicateOf) GetSourceLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SourceLabel, true
+}
+
+// SetSourceLabel sets field value
+func (o *CreateBookExpenseResponseDataPossibleDuplicateOf) SetSourceLabel(v string) {
+	o.SourceLabel = v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBookExpenseResponseDataPossibleDuplicateOf) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBookExpenseResponseDataPossibleDuplicateOf) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateBookExpenseResponseDataPossibleDuplicateOf) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *CreateBookExpenseResponseDataPossibleDuplicateOf) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *CreateBookExpenseResponseDataPossibleDuplicateOf) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *CreateBookExpenseResponseDataPossibleDuplicateOf) UnsetDescription() {
+	o.Description.Unset()
+}
+
+func (o CreateBookExpenseResponseDataPossibleDuplicateOf) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["date"] = o.Date
+	}
+	if true {
+		toSerialize["sourceLabel"] = o.SourceLabel
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBookExpenseResponseDataPossibleDuplicateOf struct {
+	value *CreateBookExpenseResponseDataPossibleDuplicateOf
+	isSet bool
+}
+
+func (v NullableCreateBookExpenseResponseDataPossibleDuplicateOf) Get() *CreateBookExpenseResponseDataPossibleDuplicateOf {
+	return v.value
+}
+
+func (v *NullableCreateBookExpenseResponseDataPossibleDuplicateOf) Set(val *CreateBookExpenseResponseDataPossibleDuplicateOf) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBookExpenseResponseDataPossibleDuplicateOf) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBookExpenseResponseDataPossibleDuplicateOf) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBookExpenseResponseDataPossibleDuplicateOf(val *CreateBookExpenseResponseDataPossibleDuplicateOf) *NullableCreateBookExpenseResponseDataPossibleDuplicateOf {
+	return &NullableCreateBookExpenseResponseDataPossibleDuplicateOf{value: val, isSet: true}
+}
+
+func (v NullableCreateBookExpenseResponseDataPossibleDuplicateOf) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBookExpenseResponseDataPossibleDuplicateOf) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1219,6 +1567,13 @@ type GetBookExpenseResponseDataRows struct {
 	Recurring NullableString `json:"recurring,omitempty"`
 	RecurringUntil NullableString `json:"recurringUntil,omitempty"`
 	Source string `json:"source"`
+	// The charge it came from (a billing charge, an interest movement, a grading order); null for manual rows.
+	SourceRef NullableString `json:"sourceRef,omitempty"`
+	// Where it came from in words (\"Crossly ads\", \"Entered by you\").
+	SourceLabel string `json:"sourceLabel"`
+	// Posted by Crossly for its own charge (audit4 D4): read-only, shown with a Crossly badge.
+	Crossly bool `json:"crossly"`
+	PossibleDuplicateOf NullableCreateBookExpenseResponseDataPossibleDuplicateOf `json:"possibleDuplicateOf,omitempty"`
 	CreatedAt NullableString `json:"createdAt,omitempty"`
 	UpdatedAt NullableString `json:"updatedAt,omitempty"`
 }
@@ -1227,7 +1582,7 @@ type GetBookExpenseResponseDataRows struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetBookExpenseResponseDataRows(occurrences float32, amountInRangeCents float32, id string, date string, amountCents float32, category string, categoryLabel string, scheduleCLine string, source string) *GetBookExpenseResponseDataRows {
+func NewGetBookExpenseResponseDataRows(occurrences float32, amountInRangeCents float32, id string, date string, amountCents float32, category string, categoryLabel string, scheduleCLine string, source string, sourceLabel string, crossly bool) *GetBookExpenseResponseDataRows {
 	this := GetBookExpenseResponseDataRows{}
 	this.Occurrences = occurrences
 	this.AmountInRangeCents = amountInRangeCents
@@ -1238,6 +1593,8 @@ func NewGetBookExpenseResponseDataRows(occurrences float32, amountInRangeCents f
 	this.CategoryLabel = categoryLabel
 	this.ScheduleCLine = scheduleCLine
 	this.Source = source
+	this.SourceLabel = sourceLabel
+	this.Crossly = crossly
 	return &this
 }
 
@@ -1675,6 +2032,138 @@ func (o *GetBookExpenseResponseDataRows) SetSource(v string) {
 	o.Source = v
 }
 
+// GetSourceRef returns the SourceRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetBookExpenseResponseDataRows) GetSourceRef() string {
+	if o == nil || o.SourceRef.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SourceRef.Get()
+}
+
+// GetSourceRefOk returns a tuple with the SourceRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetBookExpenseResponseDataRows) GetSourceRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SourceRef.Get(), o.SourceRef.IsSet()
+}
+
+// HasSourceRef returns a boolean if a field has been set.
+func (o *GetBookExpenseResponseDataRows) HasSourceRef() bool {
+	if o != nil && o.SourceRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceRef gets a reference to the given NullableString and assigns it to the SourceRef field.
+func (o *GetBookExpenseResponseDataRows) SetSourceRef(v string) {
+	o.SourceRef.Set(&v)
+}
+// SetSourceRefNil sets the value for SourceRef to be an explicit nil
+func (o *GetBookExpenseResponseDataRows) SetSourceRefNil() {
+	o.SourceRef.Set(nil)
+}
+
+// UnsetSourceRef ensures that no value is present for SourceRef, not even an explicit nil
+func (o *GetBookExpenseResponseDataRows) UnsetSourceRef() {
+	o.SourceRef.Unset()
+}
+
+// GetSourceLabel returns the SourceLabel field value
+func (o *GetBookExpenseResponseDataRows) GetSourceLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SourceLabel
+}
+
+// GetSourceLabelOk returns a tuple with the SourceLabel field value
+// and a boolean to check if the value has been set.
+func (o *GetBookExpenseResponseDataRows) GetSourceLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SourceLabel, true
+}
+
+// SetSourceLabel sets field value
+func (o *GetBookExpenseResponseDataRows) SetSourceLabel(v string) {
+	o.SourceLabel = v
+}
+
+// GetCrossly returns the Crossly field value
+func (o *GetBookExpenseResponseDataRows) GetCrossly() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Crossly
+}
+
+// GetCrosslyOk returns a tuple with the Crossly field value
+// and a boolean to check if the value has been set.
+func (o *GetBookExpenseResponseDataRows) GetCrosslyOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Crossly, true
+}
+
+// SetCrossly sets field value
+func (o *GetBookExpenseResponseDataRows) SetCrossly(v bool) {
+	o.Crossly = v
+}
+
+// GetPossibleDuplicateOf returns the PossibleDuplicateOf field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetBookExpenseResponseDataRows) GetPossibleDuplicateOf() CreateBookExpenseResponseDataPossibleDuplicateOf {
+	if o == nil || o.PossibleDuplicateOf.Get() == nil {
+		var ret CreateBookExpenseResponseDataPossibleDuplicateOf
+		return ret
+	}
+	return *o.PossibleDuplicateOf.Get()
+}
+
+// GetPossibleDuplicateOfOk returns a tuple with the PossibleDuplicateOf field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetBookExpenseResponseDataRows) GetPossibleDuplicateOfOk() (*CreateBookExpenseResponseDataPossibleDuplicateOf, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PossibleDuplicateOf.Get(), o.PossibleDuplicateOf.IsSet()
+}
+
+// HasPossibleDuplicateOf returns a boolean if a field has been set.
+func (o *GetBookExpenseResponseDataRows) HasPossibleDuplicateOf() bool {
+	if o != nil && o.PossibleDuplicateOf.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPossibleDuplicateOf gets a reference to the given NullableCreateBookExpenseResponseDataPossibleDuplicateOf and assigns it to the PossibleDuplicateOf field.
+func (o *GetBookExpenseResponseDataRows) SetPossibleDuplicateOf(v CreateBookExpenseResponseDataPossibleDuplicateOf) {
+	o.PossibleDuplicateOf.Set(&v)
+}
+// SetPossibleDuplicateOfNil sets the value for PossibleDuplicateOf to be an explicit nil
+func (o *GetBookExpenseResponseDataRows) SetPossibleDuplicateOfNil() {
+	o.PossibleDuplicateOf.Set(nil)
+}
+
+// UnsetPossibleDuplicateOf ensures that no value is present for PossibleDuplicateOf, not even an explicit nil
+func (o *GetBookExpenseResponseDataRows) UnsetPossibleDuplicateOf() {
+	o.PossibleDuplicateOf.Unset()
+}
+
 // GetCreatedAt returns the CreatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *GetBookExpenseResponseDataRows) GetCreatedAt() string {
 	if o == nil || o.CreatedAt.Get() == nil {
@@ -1802,6 +2291,18 @@ func (o GetBookExpenseResponseDataRows) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["source"] = o.Source
+	}
+	if o.SourceRef.IsSet() {
+		toSerialize["sourceRef"] = o.SourceRef.Get()
+	}
+	if true {
+		toSerialize["sourceLabel"] = o.SourceLabel
+	}
+	if true {
+		toSerialize["crossly"] = o.Crossly
+	}
+	if o.PossibleDuplicateOf.IsSet() {
+		toSerialize["possibleDuplicateOf"] = o.PossibleDuplicateOf.Get()
 	}
 	if o.CreatedAt.IsSet() {
 		toSerialize["createdAt"] = o.CreatedAt.Get()
@@ -1946,7 +2447,7 @@ type GetBookResponseData struct {
 	FirstSaleYear NullableFloat32 `json:"firstSaleYear,omitempty"`
 	Period string `json:"period"`
 	Range GetBookExpenseResponseDataRange `json:"range"`
-	PrevRange FromTo2 `json:"prevRange"`
+	PrevRange CreateListingTagRenameRequest `json:"prevRange"`
 	Kpis GetBookResponseDataKpis `json:"kpis"`
 	Pnl GetBookResponseDataPnl `json:"pnl"`
 	Monthly []GetBookResponseDataMonthly `json:"monthly"`
@@ -1963,7 +2464,7 @@ type GetBookResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetBookResponseData(year float32, period string, range_ GetBookExpenseResponseDataRange, prevRange FromTo2, kpis GetBookResponseDataKpis, pnl GetBookResponseDataPnl, monthly []GetBookResponseDataMonthly, byMarketplace []GetBookResponseDataByMarketplace, cogsDetail GetBookResponseDataCogsDetail, mileage GetBookResponseDataMileage, expensesTotals []GetBookResponseDataExpensesTotals, estimatedTax GetBookResponseDataEstimatedTax, salesTax GetBookResponseDataSalesTax, health GetBookResponseDataHealth) *GetBookResponseData {
+func NewGetBookResponseData(year float32, period string, range_ GetBookExpenseResponseDataRange, prevRange CreateListingTagRenameRequest, kpis GetBookResponseDataKpis, pnl GetBookResponseDataPnl, monthly []GetBookResponseDataMonthly, byMarketplace []GetBookResponseDataByMarketplace, cogsDetail GetBookResponseDataCogsDetail, mileage GetBookResponseDataMileage, expensesTotals []GetBookResponseDataExpensesTotals, estimatedTax GetBookResponseDataEstimatedTax, salesTax GetBookResponseDataSalesTax, health GetBookResponseDataHealth) *GetBookResponseData {
 	this := GetBookResponseData{}
 	this.Year = year
 	this.Period = period
@@ -2105,9 +2606,9 @@ func (o *GetBookResponseData) SetRange(v GetBookExpenseResponseDataRange) {
 }
 
 // GetPrevRange returns the PrevRange field value
-func (o *GetBookResponseData) GetPrevRange() FromTo2 {
+func (o *GetBookResponseData) GetPrevRange() CreateListingTagRenameRequest {
 	if o == nil {
-		var ret FromTo2
+		var ret CreateListingTagRenameRequest
 		return ret
 	}
 
@@ -2116,7 +2617,7 @@ func (o *GetBookResponseData) GetPrevRange() FromTo2 {
 
 // GetPrevRangeOk returns a tuple with the PrevRange field value
 // and a boolean to check if the value has been set.
-func (o *GetBookResponseData) GetPrevRangeOk() (*FromTo2, bool) {
+func (o *GetBookResponseData) GetPrevRangeOk() (*CreateListingTagRenameRequest, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -2124,7 +2625,7 @@ func (o *GetBookResponseData) GetPrevRangeOk() (*FromTo2, bool) {
 }
 
 // SetPrevRange sets field value
-func (o *GetBookResponseData) SetPrevRange(v FromTo2) {
+func (o *GetBookResponseData) SetPrevRange(v CreateListingTagRenameRequest) {
 	o.PrevRange = v
 }
 

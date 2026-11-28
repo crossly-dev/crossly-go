@@ -20,6 +20,9 @@ Method | HTTP request | Description
 [**CreateSpatialSceneUnpin**](WorldApi.md#CreateSpatialSceneUnpin) | **Post** /v1/spatial/scenes/{id}/unpin | Clear every pin in one of your rooms, so it arranges itself again.
 [**CreateSpatialSceneVisibility**](WorldApi.md#CreateSpatialSceneVisibility) | **Post** /v1/spatial/scenes/{id}/visibility | Make one of your rooms private, unlisted (anyone with the link) or public (in the lobby and searchable).
 [**CreateSpatialSceneWarehouseStock**](WorldApi.md#CreateSpatialSceneWarehouseStock) | **Post** /v1/spatial/scenes/{id}/warehouse/stock | Put an inventory item (or unit) on a rack in one of your warehouse rooms.
+[**CreateSpatialStreetAdmissionAccept**](WorldApi.md#CreateSpatialStreetAdmissionAccept) | **Post** /v1/spatial/streets/admissions/{id}/accept | Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+[**CreateSpatialStreetAdmissionDecline**](WorldApi.md#CreateSpatialStreetAdmissionDecline) | **Post** /v1/spatial/streets/admissions/{id}/decline | Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+[**CreateSpatialStreetAdmissionWithdraw**](WorldApi.md#CreateSpatialStreetAdmissionWithdraw) | **Post** /v1/spatial/streets/admissions/{id}/withdraw | Take back a street admission your store sent: its shop application, or an invitation from its street.
 [**CreateSpatialStreetApply**](WorldApi.md#CreateSpatialStreetApply) | **Post** /v1/spatial/streets/{slug}/apply | Ask to open your shop on a street whose owner reviews applications.
 [**CreateSpatialStreetInvite**](WorldApi.md#CreateSpatialStreetInvite) | **Post** /v1/spatial/streets/{slug}/invite | Invite a shop (by its slug) to open on a street you own.
 [**CreateWorldAttendantTestChat**](WorldApi.md#CreateWorldAttendantTestChat) | **Post** /v1/world/attendant/test-chat | One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
@@ -107,7 +110,7 @@ Method | HTTP request | Description
 [**CreateWorldStaffAssignmentRateWorker**](WorldApi.md#CreateWorldStaffAssignmentRateWorker) | **Post** /v1/world/staff/assignments/{id}/rate-worker | Rate the worker of one of your seats.
 [**CreateWorldStaffPosting**](WorldApi.md#CreateWorldStaffPosting) | **Post** /v1/world/staff/postings | Post a job: a showroom, stall or convention, pay, recurrence and rules.
 [**CreateWorldStaffPostingStatus**](WorldApi.md#CreateWorldStaffPostingStatus) | **Post** /v1/world/staff/postings/{id}/status | Open, pause or close a posting.
-[**CreateWorldStreetOwnedUpkeepPay**](WorldApi.md#CreateWorldStreetOwnedUpkeepPay) | **Post** /v1/world/streets/owned/{id}/upkeep/pay | Pay your street&#39;s upkeep forward.
+[**CreateWorldStreetOwnedUpkeepPay**](WorldApi.md#CreateWorldStreetOwnedUpkeepPay) | **Post** /v1/world/streets/owned/{id}/upkeep/pay | Pay your store&#39;s street upkeep forward.
 [**CreateWorldVenueBookingCancel**](WorldApi.md#CreateWorldVenueBookingCancel) | **Post** /v1/world/venue-bookings/{id}/cancel | Cancel a hall rental: the whole rent back until 7 days before the first day, nothing after.
 [**CreateWorldWorkAssignmentRateEmployer**](WorldApi.md#CreateWorldWorkAssignmentRateEmployer) | **Post** /v1/world/work/assignments/{id}/rate-employer | Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
 [**CreateWorldWorkPostingApply**](WorldApi.md#CreateWorldWorkPostingApply) | **Post** /v1/world/work/postings/{id}/apply | Apply for a job.
@@ -213,8 +216,10 @@ Method | HTTP request | Description
 [**GetWorldSpaceCanHost**](WorldApi.md#GetWorldSpaceCanHost) | **Get** /v1/world/spaces/can-host | Whether you may open a Space: sellers only, at most two active.
 [**GetWorldStaffPosting**](WorldApi.md#GetWorldStaffPosting) | **Get** /v1/world/staff/postings/{id} | One of your postings, with its shifts.
 [**GetWorldStaffReputation**](WorldApi.md#GetWorldStaffReputation) | **Get** /v1/world/staff/reputation | Your employer reputation, rated by the people who worked your public jobs.
+[**GetWorldStand**](WorldApi.md#GetWorldStand) | **Get** /v1/world/stands/{kind}/{id} | The stands of one of your places: kind plot (the showroom standing on it; none &#x3D; no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+[**GetWorldStandShop**](WorldApi.md#GetWorldStandShop) | **Get** /v1/world/stands/shop | The stands of your shop (its primary showroom&#39;s visible fixtures, in order): index (what a drop&#39;s world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
 [**GetWorldStreetFund**](WorldApi.md#GetWorldStreetFund) | **Get** /v1/world/streets/{slug}/fund | A street&#39;s fund: the CBX property payments on its plots over the last four weeks, and the street events it unlocked.
-[**GetWorldStreetOwned**](WorldApi.md#GetWorldStreetOwned) | **Get** /v1/world/streets/owned/{id} | A street you own: tenants, applications, upkeep, look, fund.
+[**GetWorldStreetOwned**](WorldApi.md#GetWorldStreetOwned) | **Get** /v1/world/streets/owned/{id} | A street your store owns: tenants, applications, upkeep, look, fund, and the owning &#x60;store&#x60;.
 [**GetWorldStreetTrespassBarrier**](WorldApi.md#GetWorldStreetTrespassBarrier) | **Get** /v1/world/streets/{slug}/trespass-barriers | Plot numbers on the street you are trespassed from.
 [**GetWorldTrialLeaderboard**](WorldApi.md#GetWorldTrialLeaderboard) | **Get** /v1/world/trials/{course}/leaderboard | A Time Trials course&#39;s boards, as the board beside it in the Commons shows them: data.course, week, weekly (this week&#39;s ten fastest: rank, name, short, named, ms, at) and allTime (the ten fastest ever, each person once). A name shows only for somebody who chose to be seen by name in the world; everyone else is \&quot;A player\&quot;. 404 for an unknown course; course 1 is commons-loop.
 [**GetWorldTrialMine**](WorldApi.md#GetWorldTrialMine) | **Get** /v1/world/trials/mine | Your Hoverboard Time Trials bests: data.week (its Monday, YYYY-MM-DD, UTC) and courses, each with course (id, name, parMs, rings, lengthM), week (your best lap this week in ms, your place on the weekly board, laps finished, and the split at each ring) or null, and allTime (your best ever in ms, your place on the all-time board, when) or null. Laps are timed by Crossly from where it saw you ride in the world; nothing here writes one.
@@ -338,7 +343,7 @@ Method | HTTP request | Description
 [**UpdateWorldSpaceHolderGate**](WorldApi.md#UpdateWorldSpaceHolderGate) | **Put** /v1/world/spaces/{slug}/holder-gate | Make your Space holders-only: only holders of an NFT collection join it (others can look in). Send null to open it again. Returns &#x60;{ gate }&#x60;.
 [**UpdateWorldStaffPosting**](WorldApi.md#UpdateWorldStaffPosting) | **Put** /v1/world/staff/postings/{id} | Replace a posting; its future unstaffed shifts are re-made.
 [**UpdateWorldStallBookingBooth**](WorldApi.md#UpdateWorldStallBookingBooth) | **Put** /v1/world/stalls/bookings/{id}/booth | Dress the booth of a stall you booked (decor you hold).
-[**UpdateWorldStreetOwnedTheme**](WorldApi.md#UpdateWorldStreetOwnedTheme) | **Put** /v1/world/streets/owned/{id}/theme | Set your street&#39;s theme.
+[**UpdateWorldStreetOwnedTheme**](WorldApi.md#UpdateWorldStreetOwnedTheme) | **Put** /v1/world/streets/owned/{id}/theme | Set your store&#39;s street theme.
 
 
 
@@ -402,7 +407,7 @@ Other parameters are passed through a pointer to a apiCreateGamePackBreakRequest
 
 ## CreateGamePackBreakPick
 
-> CreateGamePackBreakPickResponse CreateGamePackBreakPick(ctx, id).Execute()
+> CreateGamePackBreakPickResponse CreateGamePackBreakPick(ctx, id).CreateGamePackBreakPickRequest(createGamePackBreakPickRequest).Execute()
 
 Pick the pull you think is worth the most: every lowest open ask is revealed, and a win earns a fee-back coupon.
 
@@ -420,10 +425,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createGamePackBreakPickRequest := *openapiclient.NewCreateGamePackBreakPickRequest(float32(123)) // CreateGamePackBreakPickRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateGamePackBreakPick(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateGamePackBreakPick(context.Background(), id).CreateGamePackBreakPickRequest(createGamePackBreakPickRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateGamePackBreakPick``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -449,6 +455,7 @@ Other parameters are passed through a pointer to a apiCreateGamePackBreakPickReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createGamePackBreakPickRequest** | **CreateGamePackBreakPickRequest** |  | 
 
 ### Return type
 
@@ -460,7 +467,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -469,7 +476,7 @@ Name | Type | Description  | Notes
 
 ## CreateShowroom
 
-> CreateShowroomResponse CreateShowroom(ctx).StorefrontId(storefrontId).Execute()
+> CreateShowroomResponse CreateShowroom(ctx).CreateShowroomRequest(createShowroomRequest).StorefrontId(storefrontId).Execute()
 
 Add a showroom. The first is included; an extra one has a monthly fee and is added in the dashboard (402 world_payment_failed here).
 
@@ -486,11 +493,12 @@ import (
 )
 
 func main() {
+    createShowroomRequest := *openapiclient.NewCreateShowroomRequest("Name_example") // CreateShowroomRequest | 
     storefrontId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Which store (else X-Storefront-Id, else your default store). (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateShowroom(context.Background()).StorefrontId(storefrontId).Execute()
+    resp, r, err := apiClient.WorldApi.CreateShowroom(context.Background()).CreateShowroomRequest(createShowroomRequest).StorefrontId(storefrontId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateShowroom``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -511,6 +519,7 @@ Other parameters are passed through a pointer to a apiCreateShowroomRequest stru
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **createShowroomRequest** | **CreateShowroomRequest** |  | 
  **storefrontId** | **string** | Which store (else X-Storefront-Id, else your default store). | 
 
 ### Return type
@@ -523,7 +532,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -532,7 +541,7 @@ Name | Type | Description  | Notes
 
 ## CreateShowroomPlacement
 
-> CreateShowroomPlacementResponse CreateShowroomPlacement(ctx, id).StorefrontId(storefrontId).Execute()
+> CreateShowroomPlacementResponse CreateShowroomPlacement(ctx, id).CreateShowroomPlacementRequest(createShowroomPlacementRequest).StorefrontId(storefrontId).Execute()
 
 Stand a showroom on a plot your store owns or rents (403 when it does not; 409 when another showroom stands there).
 
@@ -550,11 +559,12 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createShowroomPlacementRequest := *openapiclient.NewCreateShowroomPlacementRequest("PlotId_example") // CreateShowroomPlacementRequest | 
     storefrontId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Which store (else X-Storefront-Id, else your default store). (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateShowroomPlacement(context.Background(), id).StorefrontId(storefrontId).Execute()
+    resp, r, err := apiClient.WorldApi.CreateShowroomPlacement(context.Background(), id).CreateShowroomPlacementRequest(createShowroomPlacementRequest).StorefrontId(storefrontId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateShowroomPlacement``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -580,6 +590,7 @@ Other parameters are passed through a pointer to a apiCreateShowroomPlacementReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createShowroomPlacementRequest** | **CreateShowroomPlacementRequest** |  | 
  **storefrontId** | **string** | Which store (else X-Storefront-Id, else your default store). | 
 
 ### Return type
@@ -592,7 +603,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -601,7 +612,7 @@ Name | Type | Description  | Notes
 
 ## CreateSpatialInviteAccept
 
-> CreateSpatialInviteAcceptResponse CreateSpatialInviteAccept(ctx).Execute()
+> CreateSpatialInviteAcceptResponse CreateSpatialInviteAccept(ctx).CreateOrderPackScanRequest(createOrderPackScanRequest).Execute()
 
 Redeem an invite code (dashes optional); returns the room it opens.
 
@@ -618,10 +629,11 @@ import (
 )
 
 func main() {
+    createOrderPackScanRequest := *openapiclient.NewCreateOrderPackScanRequest("Code_example") // CreateOrderPackScanRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateSpatialInviteAccept(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateSpatialInviteAccept(context.Background()).CreateOrderPackScanRequest(createOrderPackScanRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateSpatialInviteAccept``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -633,12 +645,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateSpatialInviteAcceptRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderPackScanRequest** | **CreateOrderPackScanRequest** |  | 
 
 ### Return type
 
@@ -650,7 +666,7 @@ Other parameters are passed through a pointer to a apiCreateSpatialInviteAcceptR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -789,7 +805,7 @@ Name | Type | Description  | Notes
 
 ## CreateSpatialSceneGrant
 
-> CreateSpatialSceneGrantResponse CreateSpatialSceneGrant(ctx, id).Execute()
+> CreateSpatialSceneGrantResponse CreateSpatialSceneGrant(ctx, id).CreateSpatialSceneGrantRequest(createSpatialSceneGrantRequest).Execute()
 
 Let a specific user into one of your rooms (visitor or staff), no code needed.
 
@@ -807,10 +823,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createSpatialSceneGrantRequest := *openapiclient.NewCreateSpatialSceneGrantRequest("UserId_example") // CreateSpatialSceneGrantRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateSpatialSceneGrant(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateSpatialSceneGrant(context.Background(), id).CreateSpatialSceneGrantRequest(createSpatialSceneGrantRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateSpatialSceneGrant``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -836,6 +853,7 @@ Other parameters are passed through a pointer to a apiCreateSpatialSceneGrantReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createSpatialSceneGrantRequest** | **CreateSpatialSceneGrantRequest** |  | 
 
 ### Return type
 
@@ -847,7 +865,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -856,7 +874,7 @@ Name | Type | Description  | Notes
 
 ## CreateSpatialSceneInvite
 
-> CreateSpatialSceneInviteResponse CreateSpatialSceneInvite(ctx, id).Execute()
+> CreateSpatialSceneInviteResponse CreateSpatialSceneInvite(ctx, id).CreateSpatialSceneInviteRequest(createSpatialSceneInviteRequest).Execute()
 
 Mint an invite code to one of your rooms (visitor or staff, optional expiry in hours). The code is in this response only: just its hash is stored.
 
@@ -874,10 +892,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createSpatialSceneInviteRequest := *openapiclient.NewCreateSpatialSceneInviteRequest() // CreateSpatialSceneInviteRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateSpatialSceneInvite(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateSpatialSceneInvite(context.Background(), id).CreateSpatialSceneInviteRequest(createSpatialSceneInviteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateSpatialSceneInvite``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -903,6 +922,7 @@ Other parameters are passed through a pointer to a apiCreateSpatialSceneInviteRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createSpatialSceneInviteRequest** | **CreateSpatialSceneInviteRequest** |  | 
 
 ### Return type
 
@@ -914,7 +934,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -923,7 +943,7 @@ Name | Type | Description  | Notes
 
 ## CreateSpatialSceneNode
 
-> CreateSpatialSceneNodeResponse CreateSpatialSceneNode(ctx, id).Execute()
+> CreateSpatialSceneNodeResponse CreateSpatialSceneNode(ctx, id).CreateSpatialSceneNodeRequest(createSpatialSceneNodeRequest).Execute()
 
 Add a unit (rack, shelf, bin) to one of your warehouse rooms.
 
@@ -941,10 +961,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createSpatialSceneNodeRequest := *openapiclient.NewCreateSpatialSceneNodeRequest("UnitKey_example") // CreateSpatialSceneNodeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateSpatialSceneNode(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateSpatialSceneNode(context.Background(), id).CreateSpatialSceneNodeRequest(createSpatialSceneNodeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateSpatialSceneNode``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -970,6 +991,7 @@ Other parameters are passed through a pointer to a apiCreateSpatialSceneNodeRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createSpatialSceneNodeRequest** | **CreateSpatialSceneNodeRequest** |  | 
 
 ### Return type
 
@@ -981,7 +1003,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1126,7 +1148,7 @@ Name | Type | Description  | Notes
 
 ## CreateSpatialSceneShopPlace
 
-> CreateSpatialSceneShopPlaceResponse CreateSpatialSceneShopPlace(ctx, id).Execute()
+> CreateSpatialSceneShopPlaceResponse CreateSpatialSceneShopPlace(ctx, id).CreateSpatialSceneShopPlaceRequest(createSpatialSceneShopPlaceRequest).Execute()
 
 Place an inventory item in a section and display of your shop room.
 
@@ -1144,10 +1166,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createSpatialSceneShopPlaceRequest := *openapiclient.NewCreateSpatialSceneShopPlaceRequest("SectionId_example", "ContainerKey_example", float32(123), float32(123), "InventoryItemId_example") // CreateSpatialSceneShopPlaceRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateSpatialSceneShopPlace(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateSpatialSceneShopPlace(context.Background(), id).CreateSpatialSceneShopPlaceRequest(createSpatialSceneShopPlaceRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateSpatialSceneShopPlace``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1173,6 +1196,7 @@ Other parameters are passed through a pointer to a apiCreateSpatialSceneShopPlac
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createSpatialSceneShopPlaceRequest** | **CreateSpatialSceneShopPlaceRequest** |  | 
 
 ### Return type
 
@@ -1184,7 +1208,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1329,7 +1353,7 @@ Name | Type | Description  | Notes
 
 ## CreateSpatialSceneWarehouseStock
 
-> CreateSpatialScenePlaceResponse CreateSpatialSceneWarehouseStock(ctx, id).Execute()
+> CreateSpatialScenePlaceResponse CreateSpatialSceneWarehouseStock(ctx, id).CreateSpatialSceneWarehouseStockRequest(createSpatialSceneWarehouseStockRequest).Execute()
 
 Put an inventory item (or unit) on a rack in one of your warehouse rooms.
 
@@ -1347,10 +1371,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createSpatialSceneWarehouseStockRequest := *openapiclient.NewCreateSpatialSceneWarehouseStockRequest("NodeId_example", "InventoryItemId_example") // CreateSpatialSceneWarehouseStockRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateSpatialSceneWarehouseStock(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateSpatialSceneWarehouseStock(context.Background(), id).CreateSpatialSceneWarehouseStockRequest(createSpatialSceneWarehouseStockRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateSpatialSceneWarehouseStock``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1376,10 +1401,212 @@ Other parameters are passed through a pointer to a apiCreateSpatialSceneWarehous
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createSpatialSceneWarehouseStockRequest** | **CreateSpatialSceneWarehouseStockRequest** |  | 
 
 ### Return type
 
 **CreateSpatialScenePlaceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateSpatialStreetAdmissionAccept
+
+> SpatialStreetAdmissionResponse CreateSpatialStreetAdmissionAccept(ctx, id).Execute()
+
+Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.WorldApi.CreateSpatialStreetAdmissionAccept(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateSpatialStreetAdmissionAccept``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateSpatialStreetAdmissionAccept`: SpatialStreetAdmissionResponse
+    fmt.Fprintf(os.Stdout, "Response from `WorldApi.CreateSpatialStreetAdmissionAccept`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateSpatialStreetAdmissionAcceptRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**SpatialStreetAdmissionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateSpatialStreetAdmissionDecline
+
+> SpatialStreetAdmissionResponse CreateSpatialStreetAdmissionDecline(ctx, id).Execute()
+
+Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.WorldApi.CreateSpatialStreetAdmissionDecline(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateSpatialStreetAdmissionDecline``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateSpatialStreetAdmissionDecline`: SpatialStreetAdmissionResponse
+    fmt.Fprintf(os.Stdout, "Response from `WorldApi.CreateSpatialStreetAdmissionDecline`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateSpatialStreetAdmissionDeclineRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**SpatialStreetAdmissionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateSpatialStreetAdmissionWithdraw
+
+> SpatialStreetAdmissionResponse CreateSpatialStreetAdmissionWithdraw(ctx, id).Execute()
+
+Take back a street admission your store sent: its shop application, or an invitation from its street.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.WorldApi.CreateSpatialStreetAdmissionWithdraw(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateSpatialStreetAdmissionWithdraw``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateSpatialStreetAdmissionWithdraw`: SpatialStreetAdmissionResponse
+    fmt.Fprintf(os.Stdout, "Response from `WorldApi.CreateSpatialStreetAdmissionWithdraw`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateSpatialStreetAdmissionWithdrawRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**SpatialStreetAdmissionResponse**
 
 ### Authorization
 
@@ -1463,7 +1690,7 @@ Name | Type | Description  | Notes
 
 ## CreateSpatialStreetInvite
 
-> CreateSpatialStreetApplyResponse CreateSpatialStreetInvite(ctx, slug).Execute()
+> CreateSpatialStreetApplyResponse CreateSpatialStreetInvite(ctx, slug).CreateSpatialStreetInviteRequest(createSpatialStreetInviteRequest).Execute()
 
 Invite a shop (by its slug) to open on a street you own.
 
@@ -1481,10 +1708,11 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    createSpatialStreetInviteRequest := *openapiclient.NewCreateSpatialStreetInviteRequest("ShopSlug_example") // CreateSpatialStreetInviteRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateSpatialStreetInvite(context.Background(), slug).Execute()
+    resp, r, err := apiClient.WorldApi.CreateSpatialStreetInvite(context.Background(), slug).CreateSpatialStreetInviteRequest(createSpatialStreetInviteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateSpatialStreetInvite``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1510,6 +1738,7 @@ Other parameters are passed through a pointer to a apiCreateSpatialStreetInviteR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createSpatialStreetInviteRequest** | **CreateSpatialStreetInviteRequest** |  | 
 
 ### Return type
 
@@ -1521,7 +1750,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1530,7 +1759,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldAttendantTestChat
 
-> CreateWorldAttendantTestChatResponse CreateWorldAttendantTestChat(ctx).Execute()
+> CreateWorldAttendantTestChatResponse CreateWorldAttendantTestChat(ctx).CreateWorldAttendantTestChatRequest(createWorldAttendantTestChatRequest).Execute()
 
 One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
 
@@ -1547,10 +1776,11 @@ import (
 )
 
 func main() {
+    createWorldAttendantTestChatRequest := *openapiclient.NewCreateWorldAttendantTestChatRequest("Message_example") // CreateWorldAttendantTestChatRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldAttendantTestChat(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldAttendantTestChat(context.Background()).CreateWorldAttendantTestChatRequest(createWorldAttendantTestChatRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldAttendantTestChat``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1562,12 +1792,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldAttendantTestChatRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldAttendantTestChatRequest** | **CreateWorldAttendantTestChatRequest** |  | 
 
 ### Return type
 
@@ -1579,7 +1813,7 @@ Other parameters are passed through a pointer to a apiCreateWorldAttendantTestCh
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1714,7 +1948,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldAvatarWearable
 
-> CreateWorldAvatarWearableResponse CreateWorldAvatarWearable(ctx).Execute()
+> CreateWorldAvatarWearableResponse CreateWorldAvatarWearable(ctx).CreateWorldAvatarWearableRequest(createWorldAvatarWearableRequest).Execute()
 
 Author a wearable for a body slot (a mesh profile and params, an asking price in COSM base units as a string). A submission: inactive until an operator approves it.
 
@@ -1731,10 +1965,11 @@ import (
 )
 
 func main() {
+    createWorldAvatarWearableRequest := *openapiclient.NewCreateWorldAvatarWearableRequest("Slug_example", "Name_example", "Slot_example", "MeshProfile_example", "PriceBaseUnits_example") // CreateWorldAvatarWearableRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldAvatarWearable(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldAvatarWearable(context.Background()).CreateWorldAvatarWearableRequest(createWorldAvatarWearableRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldAvatarWearable``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1746,12 +1981,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldAvatarWearableRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldAvatarWearableRequest** | **CreateWorldAvatarWearableRequest** |  | 
 
 ### Return type
 
@@ -1763,7 +2002,7 @@ Other parameters are passed through a pointer to a apiCreateWorldAvatarWearableR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1964,7 +2203,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldConvention
 
-> CreateWorldConventionResponse CreateWorldConvention(ctx).Execute()
+> CreateWorldConventionResponse CreateWorldConvention(ctx).CreateWorldConventionRequest(createWorldConventionRequest).Execute()
 
 Host a convention in one of your rooms: title, dates, tables and how sellers get one (invite, free, a fee in cents, or a revenue share in basis points).
 
@@ -1981,10 +2220,11 @@ import (
 )
 
 func main() {
+    createWorldConventionRequest := *openapiclient.NewCreateWorldConventionRequest("SceneId_example", "Title_example", interface{}(123), interface{}(123), "EntryModel_example") // CreateWorldConventionRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldConvention(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldConvention(context.Background()).CreateWorldConventionRequest(createWorldConventionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldConvention``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1996,12 +2236,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldConventionRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldConventionRequest** | **CreateWorldConventionRequest** |  | 
 
 ### Return type
 
@@ -2013,7 +2257,7 @@ Other parameters are passed through a pointer to a apiCreateWorldConventionReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2022,7 +2266,7 @@ Other parameters are passed through a pointer to a apiCreateWorldConventionReque
 
 ## CreateWorldConventionAccept
 
-> CreateWorldConventionAcceptResponse CreateWorldConventionAccept(ctx, id).Execute()
+> CreateWorldConventionAcceptResponse CreateWorldConventionAccept(ctx, id).CreateWorldConventionAcceptRequest(createWorldConventionAcceptRequest).Execute()
 
 Accept: your own invitation (no body), or, as host, an application (username).
 
@@ -2040,10 +2284,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldConventionAcceptRequest := *openapiclient.NewCreateWorldConventionAcceptRequest() // CreateWorldConventionAcceptRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldConventionAccept(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldConventionAccept(context.Background(), id).CreateWorldConventionAcceptRequest(createWorldConventionAcceptRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldConventionAccept``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2069,6 +2314,7 @@ Other parameters are passed through a pointer to a apiCreateWorldConventionAccep
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldConventionAcceptRequest** | **CreateWorldConventionAcceptRequest** |  | 
 
 ### Return type
 
@@ -2080,7 +2326,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2156,7 +2402,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldConventionBoothApply
 
-> CreateWorldConventionBoothApplyResponse CreateWorldConventionBoothApply(ctx, id).Execute()
+> CreateWorldConventionBoothApplyResponse CreateWorldConventionBoothApply(ctx, id).CreateWorldConventionBoothApplyRequest(createWorldConventionBoothApplyRequest).Execute()
 
 Apply for a booth tier (or book it at once in open mode): { tierId, note?, categories? }.
 
@@ -2174,10 +2420,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldConventionBoothApplyRequest := *openapiclient.NewCreateWorldConventionBoothApplyRequest("TierId_example") // CreateWorldConventionBoothApplyRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldConventionBoothApply(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldConventionBoothApply(context.Background(), id).CreateWorldConventionBoothApplyRequest(createWorldConventionBoothApplyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldConventionBoothApply``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2203,6 +2450,7 @@ Other parameters are passed through a pointer to a apiCreateWorldConventionBooth
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldConventionBoothApplyRequest** | **CreateWorldConventionBoothApplyRequest** |  | 
 
 ### Return type
 
@@ -2214,7 +2462,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2223,7 +2471,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldConventionBoothFee
 
-> CreateWorldConventionBoothFeeResponse CreateWorldConventionBoothFee(ctx, id).Execute()
+> CreateWorldConventionBoothFeeResponse CreateWorldConventionBoothFee(ctx, id).CreateWorldConventionBoothFeeRequest(createWorldConventionBoothFeeRequest).Execute()
 
 Pay your booth fee to the organiser on a Worlds rail: { rail: \"cash\" | \"cbx\" }. Once per booth. Full-access token and Idempotency-Key required.
 
@@ -2241,10 +2489,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldConventionBoothFeeRequest := *openapiclient.NewCreateWorldConventionBoothFeeRequest("Rail_example") // CreateWorldConventionBoothFeeRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldConventionBoothFee(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldConventionBoothFee(context.Background(), id).CreateWorldConventionBoothFeeRequest(createWorldConventionBoothFeeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldConventionBoothFee``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2270,6 +2519,7 @@ Other parameters are passed through a pointer to a apiCreateWorldConventionBooth
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldConventionBoothFeeRequest** | **CreateWorldConventionBoothFeeRequest** |  | 
 
 ### Return type
 
@@ -2281,7 +2531,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2290,7 +2540,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldConventionCheckIn
 
-> CreateWorldConventionCheckInResponse CreateWorldConventionCheckIn(ctx, id).Execute()
+> CreateWorldConventionCheckInResponse CreateWorldConventionCheckIn(ctx, id).CreateWorldConventionCheckInRequest(createWorldConventionCheckInRequest).Execute()
 
 Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in with {}.
 
@@ -2308,10 +2558,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldConventionCheckInRequest := *openapiclient.NewCreateWorldConventionCheckInRequest() // CreateWorldConventionCheckInRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldConventionCheckIn(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldConventionCheckIn(context.Background(), id).CreateWorldConventionCheckInRequest(createWorldConventionCheckInRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldConventionCheckIn``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2337,6 +2588,7 @@ Other parameters are passed through a pointer to a apiCreateWorldConventionCheck
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldConventionCheckInRequest** | **CreateWorldConventionCheckInRequest** |  | 
 
 ### Return type
 
@@ -2348,7 +2600,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2357,7 +2609,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldConventionFull
 
-> GetWorldConventionManageResponse CreateWorldConventionFull(ctx).Execute()
+> GetWorldConventionManageResponse CreateWorldConventionFull(ctx).CreateWorldConventionFullRequest(createWorldConventionFullRequest).Execute()
 
 Create a convention in full: venue + days (rented and paid now on the rail), hours, theme, booth tiers and prices, application or open booking, seller limits, promotion. Full-access token and Idempotency-Key required.
 
@@ -2374,10 +2626,11 @@ import (
 )
 
 func main() {
+    createWorldConventionFullRequest := *openapiclient.NewCreateWorldConventionFullRequest("Title_example", "VenueId_example", "StartsOn_example", "EndsOn_example", "Rail_example", []openapiclient.CreateWorldConventionFullRequestTiers{*openapiclient.NewCreateWorldConventionFullRequestTiers("Name_example", "Size_example", float32(123), float32(123))}) // CreateWorldConventionFullRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldConventionFull(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldConventionFull(context.Background()).CreateWorldConventionFullRequest(createWorldConventionFullRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldConventionFull``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2389,12 +2642,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldConventionFullRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldConventionFullRequest** | **CreateWorldConventionFullRequest** |  | 
 
 ### Return type
 
@@ -2406,7 +2663,7 @@ Other parameters are passed through a pointer to a apiCreateWorldConventionFullR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2415,7 +2672,7 @@ Other parameters are passed through a pointer to a apiCreateWorldConventionFullR
 
 ## CreateWorldConventionInvite
 
-> CreateWorldSpaceInviteResponse CreateWorldConventionInvite(ctx, id).Execute()
+> CreateWorldSpaceInviteResponse CreateWorldConventionInvite(ctx, id).CreateWorldConventionPaidRequest(createWorldConventionPaidRequest).Execute()
 
 Invite a seller (by shop handle) to a convention you host.
 
@@ -2433,10 +2690,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldConventionPaidRequest := *openapiclient.NewCreateWorldConventionPaidRequest("Username_example") // CreateWorldConventionPaidRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldConventionInvite(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldConventionInvite(context.Background(), id).CreateWorldConventionPaidRequest(createWorldConventionPaidRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldConventionInvite``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2462,6 +2720,7 @@ Other parameters are passed through a pointer to a apiCreateWorldConventionInvit
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldConventionPaidRequest** | **CreateWorldConventionPaidRequest** |  | 
 
 ### Return type
 
@@ -2473,7 +2732,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2482,7 +2741,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldConventionMessage
 
-> CreateWorldConventionMessageResponse CreateWorldConventionMessage(ctx, id).Execute()
+> CreateWorldConventionMessageResponse CreateWorldConventionMessage(ctx, id).CreateWorldConventionMessageRequest(createWorldConventionMessageRequest).Execute()
 
 Send a convention message: { body, toUserId? }. The organiser writes to one seller or every seller; an exhibitor writes to the organiser.
 
@@ -2500,10 +2759,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldConventionMessageRequest := *openapiclient.NewCreateWorldConventionMessageRequest("Body_example") // CreateWorldConventionMessageRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldConventionMessage(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldConventionMessage(context.Background(), id).CreateWorldConventionMessageRequest(createWorldConventionMessageRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldConventionMessage``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2529,6 +2789,7 @@ Other parameters are passed through a pointer to a apiCreateWorldConventionMessa
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldConventionMessageRequest** | **CreateWorldConventionMessageRequest** |  | 
 
 ### Return type
 
@@ -2540,7 +2801,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2549,7 +2810,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldConventionPaid
 
-> UpdateGroupBuyResponse CreateWorldConventionPaid(ctx, id).Execute()
+> UpdateGroupBuyResponse CreateWorldConventionPaid(ctx, id).CreateWorldConventionPaidRequest(createWorldConventionPaidRequest).Execute()
 
 As host, record that a seller (username) paid their table fee off-platform. Moves no money.
 
@@ -2567,10 +2828,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldConventionPaidRequest := *openapiclient.NewCreateWorldConventionPaidRequest("Username_example") // CreateWorldConventionPaidRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldConventionPaid(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldConventionPaid(context.Background(), id).CreateWorldConventionPaidRequest(createWorldConventionPaidRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldConventionPaid``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2596,6 +2858,7 @@ Other parameters are passed through a pointer to a apiCreateWorldConventionPaidR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldConventionPaidRequest** | **CreateWorldConventionPaidRequest** |  | 
 
 ### Return type
 
@@ -2607,7 +2870,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2616,7 +2879,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldConventionSellerAssign
 
-> CreateWorldConventionSellerAssignResponse CreateWorldConventionSellerAssign(ctx, id).Execute()
+> CreateWorldConventionSellerAssignResponse CreateWorldConventionSellerAssign(ctx, id).CreateWorldConventionSellerAssignRequest(createWorldConventionSellerAssignRequest).Execute()
 
 Move an accepted seller to another booth of their tier (swaps with whoever is there): { exhibitorId, boothKey }.
 
@@ -2634,10 +2897,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldConventionSellerAssignRequest := *openapiclient.NewCreateWorldConventionSellerAssignRequest("ExhibitorId_example", "BoothKey_example") // CreateWorldConventionSellerAssignRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldConventionSellerAssign(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldConventionSellerAssign(context.Background(), id).CreateWorldConventionSellerAssignRequest(createWorldConventionSellerAssignRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldConventionSellerAssign``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2663,6 +2927,7 @@ Other parameters are passed through a pointer to a apiCreateWorldConventionSelle
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldConventionSellerAssignRequest** | **CreateWorldConventionSellerAssignRequest** |  | 
 
 ### Return type
 
@@ -2674,7 +2939,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2683,7 +2948,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldConventionSellerDecide
 
-> CreateWorldConventionBoothApplyResponse CreateWorldConventionSellerDecide(ctx, id).Execute()
+> CreateWorldConventionBoothApplyResponse CreateWorldConventionSellerDecide(ctx, id).CreateWorldConventionSellerDecideRequest(createWorldConventionSellerDecideRequest).Execute()
 
 Approve (terms frozen, a booth assigned) or decline an application: { exhibitorId, decision }.
 
@@ -2701,10 +2966,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldConventionSellerDecideRequest := *openapiclient.NewCreateWorldConventionSellerDecideRequest("ExhibitorId_example", "Decision_example") // CreateWorldConventionSellerDecideRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldConventionSellerDecide(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldConventionSellerDecide(context.Background(), id).CreateWorldConventionSellerDecideRequest(createWorldConventionSellerDecideRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldConventionSellerDecide``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2730,6 +2996,7 @@ Other parameters are passed through a pointer to a apiCreateWorldConventionSelle
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldConventionSellerDecideRequest** | **CreateWorldConventionSellerDecideRequest** |  | 
 
 ### Return type
 
@@ -2741,7 +3008,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2750,7 +3017,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldConventionWithdraw
 
-> UpdateGroupBuyResponse CreateWorldConventionWithdraw(ctx, id).Execute()
+> UpdateGroupBuyResponse CreateWorldConventionWithdraw(ctx, id).CreateWorldConventionWithdrawRequest(createWorldConventionWithdrawRequest).Execute()
 
 Withdraw your table or decline your invitation; as host, decline someone (username).
 
@@ -2768,10 +3035,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldConventionWithdrawRequest := *openapiclient.NewCreateWorldConventionWithdrawRequest() // CreateWorldConventionWithdrawRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldConventionWithdraw(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldConventionWithdraw(context.Background(), id).CreateWorldConventionWithdrawRequest(createWorldConventionWithdrawRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldConventionWithdraw``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2797,6 +3065,7 @@ Other parameters are passed through a pointer to a apiCreateWorldConventionWithd
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldConventionWithdrawRequest** | **CreateWorldConventionWithdrawRequest** |  | 
 
 ### Return type
 
@@ -2808,7 +3077,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3064,7 +3333,7 @@ Other parameters are passed through a pointer to a apiCreateWorldCrewLeaveReques
 
 ## CreateWorldDecorDesign
 
-> CreateWorldDecorDesignResponse CreateWorldDecorDesign(ctx).Execute()
+> CreateWorldDecorDesignResponse CreateWorldDecorDesign(ctx).CreateWorldDecorDesignRequest(createWorldDecorDesignRequest).Execute()
 
 Author a decor design (what it unlocks, a mesh profile and params, an asking price in COSM base units as a string). Inactive until an operator approves it.
 
@@ -3081,10 +3350,11 @@ import (
 )
 
 func main() {
+    createWorldDecorDesignRequest := *openapiclient.NewCreateWorldDecorDesignRequest("UnlocksKey_example", "Slug_example", "Name_example", "MeshProfile_example", "PriceBaseUnits_example") // CreateWorldDecorDesignRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldDecorDesign(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldDecorDesign(context.Background()).CreateWorldDecorDesignRequest(createWorldDecorDesignRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldDecorDesign``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3096,12 +3366,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldDecorDesignRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldDecorDesignRequest** | **CreateWorldDecorDesignRequest** |  | 
 
 ### Return type
 
@@ -3113,7 +3387,7 @@ Other parameters are passed through a pointer to a apiCreateWorldDecorDesignRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3189,7 +3463,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldDecorRetract
 
-> CreateWorldDecorRetractResponse CreateWorldDecorRetract(ctx).Execute()
+> CreateWorldDecorRetractResponse CreateWorldDecorRetract(ctx).CreateWorldDecorRetractRequest(createWorldDecorRetractRequest).Execute()
 
 Take a placed decor piece back into your inventory; answers the inventory after.
 
@@ -3206,10 +3480,11 @@ import (
 )
 
 func main() {
+    createWorldDecorRetractRequest := *openapiclient.NewCreateWorldDecorRetractRequest(*openapiclient.NewCreateWorldDecorRetractRequestSpace("Kind_example", "Id_example"), "Key_example", "Value_example") // CreateWorldDecorRetractRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldDecorRetract(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldDecorRetract(context.Background()).CreateWorldDecorRetractRequest(createWorldDecorRetractRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldDecorRetract``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3221,12 +3496,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldDecorRetractRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldDecorRetractRequest** | **CreateWorldDecorRetractRequest** |  | 
 
 ### Return type
 
@@ -3238,7 +3517,7 @@ Other parameters are passed through a pointer to a apiCreateWorldDecorRetractReq
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3452,7 +3731,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldGamePackage
 
-> CreateWorldGamePackageResponse CreateWorldGamePackage(ctx).Execute()
+> CreateWorldGamePackageResponse CreateWorldGamePackage(ctx).CreateWorldGamePackageRequest(createWorldGamePackageRequest).Execute()
 
 Submit a game package version for review: files as { path, base64 } (game.json, thumb.png, logic/, scene/, audio/, images/). Checked like the CLI, assets quarantined, the entry document dry-run, then reviewed by a person.
 
@@ -3469,10 +3748,11 @@ import (
 )
 
 func main() {
+    createWorldGamePackageRequest := *openapiclient.NewCreateWorldGamePackageRequest([]openapiclient.PathBase64{*openapiclient.NewPathBase64("Path_example", "Base64_example")}) // CreateWorldGamePackageRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldGamePackage(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldGamePackage(context.Background()).CreateWorldGamePackageRequest(createWorldGamePackageRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldGamePackage``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3484,12 +3764,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldGamePackageRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldGamePackageRequest** | **CreateWorldGamePackageRequest** |  | 
 
 ### Return type
 
@@ -3501,7 +3785,7 @@ Other parameters are passed through a pointer to a apiCreateWorldGamePackageRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3510,7 +3794,7 @@ Other parameters are passed through a pointer to a apiCreateWorldGamePackageRequ
 
 ## CreateWorldGamePackageCheck
 
-> CreateWorldGamePackageCheckResponse CreateWorldGamePackageCheck(ctx).Execute()
+> CreateWorldGamePackageCheckResponse CreateWorldGamePackageCheck(ctx).CreateTcgCreatorGameRequest(createTcgCreatorGameRequest).Execute()
 
 Validate a game package exactly as a submission is checked (the shared intake report, your version still free) without storing, uploading or queuing anything: world-kit validate for an agent. Same files body as submit.
 
@@ -3527,10 +3811,11 @@ import (
 )
 
 func main() {
+    createTcgCreatorGameRequest := *openapiclient.NewCreateTcgCreatorGameRequest([]openapiclient.PathBase64{*openapiclient.NewPathBase64("Path_example", "Base64_example")}) // CreateTcgCreatorGameRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldGamePackageCheck(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldGamePackageCheck(context.Background()).CreateTcgCreatorGameRequest(createTcgCreatorGameRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldGamePackageCheck``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3542,12 +3827,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldGamePackageCheckRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTcgCreatorGameRequest** | **CreateTcgCreatorGameRequest** |  | 
 
 ### Return type
 
@@ -3559,7 +3848,7 @@ Other parameters are passed through a pointer to a apiCreateWorldGamePackageChec
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3568,7 +3857,7 @@ Other parameters are passed through a pointer to a apiCreateWorldGamePackageChec
 
 ## CreateWorldGamePackagePublish
 
-> CreateWorldGamePackagePublishResponse CreateWorldGamePackagePublish(ctx, id).Execute()
+> CreateWorldGamePackagePublishResponse CreateWorldGamePackagePublish(ctx, id).CreateWorldGamePackagePublishRequest(createWorldGamePackagePublishRequest).Execute()
 
 Make an approved version the one every placed copy runs (rollback or roll-forward; running copies restart on it) and list the game again if it was unpublished. Body { version }. Starter seller plan or higher.
 
@@ -3586,10 +3875,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldGamePackagePublishRequest := *openapiclient.NewCreateWorldGamePackagePublishRequest("Version_example") // CreateWorldGamePackagePublishRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldGamePackagePublish(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldGamePackagePublish(context.Background(), id).CreateWorldGamePackagePublishRequest(createWorldGamePackagePublishRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldGamePackagePublish``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3615,6 +3905,7 @@ Other parameters are passed through a pointer to a apiCreateWorldGamePackagePubl
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldGamePackagePublishRequest** | **CreateWorldGamePackagePublishRequest** |  | 
 
 ### Return type
 
@@ -3626,7 +3917,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3839,7 +4130,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldGameRating
 
-> CreateWorldGameRatingResponse CreateWorldGameRating(ctx, id).Execute()
+> CreateWorldGameRatingResponse CreateWorldGameRating(ctx, id).CreateWorldGameRatingRequest(createWorldGameRatingRequest).Execute()
 
 Rate a game you played, 1 to 5 stars (rating again replaces it). Only players the runner recorded in that game can rate it.
 
@@ -3857,10 +4148,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldGameRatingRequest := *openapiclient.NewCreateWorldGameRatingRequest(float32(123)) // CreateWorldGameRatingRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldGameRating(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldGameRating(context.Background(), id).CreateWorldGameRatingRequest(createWorldGameRatingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldGameRating``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3886,6 +4178,7 @@ Other parameters are passed through a pointer to a apiCreateWorldGameRatingReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldGameRatingRequest** | **CreateWorldGameRatingRequest** |  | 
 
 ### Return type
 
@@ -3897,7 +4190,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3906,7 +4199,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldGameReport
 
-> CreateWorldGameReportResponse CreateWorldGameReport(ctx, id).Execute()
+> CreateWorldGameReportResponse CreateWorldGameReport(ctx, id).CreateWorldGameReportRequest(createWorldGameReportRequest).Execute()
 
 Report a game: reason broken | unfair | offensive | scam | other, optional detail. Staff review it; the creator is told the reason, never who.
 
@@ -3924,10 +4217,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldGameReportRequest := *openapiclient.NewCreateWorldGameReportRequest("Reason_example") // CreateWorldGameReportRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldGameReport(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldGameReport(context.Background(), id).CreateWorldGameReportRequest(createWorldGameReportRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldGameReport``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3953,6 +4247,7 @@ Other parameters are passed through a pointer to a apiCreateWorldGameReportReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldGameReportRequest** | **CreateWorldGameReportRequest** |  | 
 
 ### Return type
 
@@ -3964,7 +4259,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4043,7 +4338,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldGrailMatch
 
-> CreateWorldGrailMatchResponse CreateWorldGrailMatch(ctx).Execute()
+> CreateWorldGrailMatchResponse CreateWorldGrailMatch(ctx).CreateWorldGrailMatchRequest(createWorldGrailMatchRequest).Execute()
 
 Grail glints: send the ids on show somewhere (listingIds -- listings.id, inventoryIds, skuIds -- catalogue market SKUs; up to 400 each) and get back data.listingIds / data.inventoryIds / data.skuIds: the ones that are things you already want -- an open bid, a watched or wishlisted listing (or one selling the same SKU), a market watch, or a card your deck is missing. Read-only.
 
@@ -4060,10 +4355,11 @@ import (
 )
 
 func main() {
+    createWorldGrailMatchRequest := *openapiclient.NewCreateWorldGrailMatchRequest() // CreateWorldGrailMatchRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldGrailMatch(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldGrailMatch(context.Background()).CreateWorldGrailMatchRequest(createWorldGrailMatchRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldGrailMatch``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4075,12 +4371,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldGrailMatchRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldGrailMatchRequest** | **CreateWorldGrailMatchRequest** |  | 
 
 ### Return type
 
@@ -4092,7 +4392,7 @@ Other parameters are passed through a pointer to a apiCreateWorldGrailMatchReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4101,7 +4401,7 @@ Other parameters are passed through a pointer to a apiCreateWorldGrailMatchReque
 
 ## CreateWorldHallLoan
 
-> CreateWorldHallLoanResponse CreateWorldHallLoan(ctx).Execute()
+> CreateWorldHallLoanResponse CreateWorldHallLoan(ctx).CreateWorldHallLoanRequest(createWorldHallLoanRequest).Execute()
 
 Lend a piece from your vault to this week's Hall of Grails exhibition: { vaultItemId, credit: 'name' | 'anonymous' }. It shows under your plaque until the exhibition ends; it stays in your vault (still listable and withdrawable), and stops showing if it leaves.
 
@@ -4118,10 +4418,11 @@ import (
 )
 
 func main() {
+    createWorldHallLoanRequest := *openapiclient.NewCreateWorldHallLoanRequest("VaultItemId_example") // CreateWorldHallLoanRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldHallLoan(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldHallLoan(context.Background()).CreateWorldHallLoanRequest(createWorldHallLoanRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldHallLoan``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4133,12 +4434,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldHallLoanRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldHallLoanRequest** | **CreateWorldHallLoanRequest** |  | 
 
 ### Return type
 
@@ -4150,7 +4455,7 @@ Other parameters are passed through a pointer to a apiCreateWorldHallLoanRequest
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4159,7 +4464,7 @@ Other parameters are passed through a pointer to a apiCreateWorldHallLoanRequest
 
 ## CreateWorldHomeAsk
 
-> CreateWorldHomeAskResponse CreateWorldHomeAsk(ctx, slug).Execute()
+> CreateWorldHomeAskResponse CreateWorldHomeAsk(ctx, slug).CreateWorldHomeAskRequest(createWorldHomeAskRequest).Execute()
 
 Ask a home owner whether they would sell a piece you saw there (an item or a decor piece).
 
@@ -4177,10 +4482,11 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    createWorldHomeAskRequest := *openapiclient.NewCreateWorldHomeAskRequest(*openapiclient.NewGetWorldHomePlaceableResponseDataItemsRef("Kind_example", "Id_example")) // CreateWorldHomeAskRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldHomeAsk(context.Background(), slug).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldHomeAsk(context.Background(), slug).CreateWorldHomeAskRequest(createWorldHomeAskRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldHomeAsk``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4206,6 +4512,7 @@ Other parameters are passed through a pointer to a apiCreateWorldHomeAskRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldHomeAskRequest** | **CreateWorldHomeAskRequest** |  | 
 
 ### Return type
 
@@ -4217,7 +4524,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4226,7 +4533,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldHomeGuestbook
 
-> CreateWorldHomeGuestbookResponse CreateWorldHomeGuestbook(ctx, slug).Execute()
+> CreateWorldHomeGuestbookResponse CreateWorldHomeGuestbook(ctx, slug).BodyRequest(bodyRequest).Execute()
 
 Sign a home guestbook (one short line).
 
@@ -4244,10 +4551,11 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    bodyRequest := *openapiclient.NewBodyRequest("Body_example") // BodyRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldHomeGuestbook(context.Background(), slug).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldHomeGuestbook(context.Background(), slug).BodyRequest(bodyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldHomeGuestbook``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4273,6 +4581,7 @@ Other parameters are passed through a pointer to a apiCreateWorldHomeGuestbookRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **bodyRequest** | **BodyRequest** |  | 
 
 ### Return type
 
@@ -4284,7 +4593,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4293,7 +4602,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldHomeGuestbookReport
 
-> CreateWorldGameReportResponse CreateWorldHomeGuestbookReport(ctx, slug, id).Execute()
+> CreateWorldGameReportResponse CreateWorldHomeGuestbookReport(ctx, slug, id).CreateWorldHomeGuestbookReportRequest(createWorldHomeGuestbookReportRequest).Execute()
 
 Report a guestbook entry to moderation.
 
@@ -4312,10 +4621,11 @@ import (
 func main() {
     slug := "slug_example" // string | 
     id := "id_example" // string | 
+    createWorldHomeGuestbookReportRequest := *openapiclient.NewCreateWorldHomeGuestbookReportRequest("Reason_example") // CreateWorldHomeGuestbookReportRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldHomeGuestbookReport(context.Background(), slug, id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldHomeGuestbookReport(context.Background(), slug, id).CreateWorldHomeGuestbookReportRequest(createWorldHomeGuestbookReportRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldHomeGuestbookReport``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4343,6 +4653,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldHomeGuestbookReportRequest** | **CreateWorldHomeGuestbookReportRequest** |  | 
 
 ### Return type
 
@@ -4354,7 +4665,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4421,7 +4732,7 @@ Other parameters are passed through a pointer to a apiCreateWorldHuntStartReques
 
 ## CreateWorldInteractiveAsset
 
-> CreateWorldInteractiveAssetResponse CreateWorldInteractiveAsset(ctx).Execute()
+> CreateWorldInteractiveAssetResponse CreateWorldInteractiveAsset(ctx).CreateWorldInteractiveAssetRequest(createWorldInteractiveAssetRequest).Execute()
 
 Upload one asset: kind glb (4 MB), wav (4 MB) or png (1 MB), the file as base64; purpose product (your designs, the default) or game (Carnival Studio files such as badge icons). Answers its sha256 and the path to reference from MML.
 
@@ -4438,10 +4749,11 @@ import (
 )
 
 func main() {
+    createWorldInteractiveAssetRequest := *openapiclient.NewCreateWorldInteractiveAssetRequest("Kind_example", "DataBase64_example") // CreateWorldInteractiveAssetRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldInteractiveAsset(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldInteractiveAsset(context.Background()).CreateWorldInteractiveAssetRequest(createWorldInteractiveAssetRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldInteractiveAsset``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4453,12 +4765,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldInteractiveAssetRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldInteractiveAssetRequest** | **CreateWorldInteractiveAssetRequest** |  | 
 
 ### Return type
 
@@ -4470,7 +4786,7 @@ Other parameters are passed through a pointer to a apiCreateWorldInteractiveAsse
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4479,7 +4795,7 @@ Other parameters are passed through a pointer to a apiCreateWorldInteractiveAsse
 
 ## CreateWorldInteractiveDesign
 
-> GetWorldInteractiveDesignResponse CreateWorldInteractiveDesign(ctx).Execute()
+> GetWorldInteractiveDesignResponse CreateWorldInteractiveDesign(ctx).CreateWorldInteractiveDesignRequest(createWorldInteractiveDesignRequest).Execute()
 
 Create an interactive design: name, footprint (s, m, l or f), optional tint and description, an asking price in COSM base units (a string, six decimals) and optional max supply. Inactive until ops approve a submitted version.
 
@@ -4496,10 +4812,11 @@ import (
 )
 
 func main() {
+    createWorldInteractiveDesignRequest := *openapiclient.NewCreateWorldInteractiveDesignRequest("Name_example", "Footprint_example", "PriceBaseUnits_example") // CreateWorldInteractiveDesignRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldInteractiveDesign(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldInteractiveDesign(context.Background()).CreateWorldInteractiveDesignRequest(createWorldInteractiveDesignRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldInteractiveDesign``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4511,12 +4828,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldInteractiveDesignRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldInteractiveDesignRequest** | **CreateWorldInteractiveDesignRequest** |  | 
 
 ### Return type
 
@@ -4528,7 +4849,7 @@ Other parameters are passed through a pointer to a apiCreateWorldInteractiveDesi
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4738,7 +5059,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldInteractiveReset
 
-> CreateWorldInteractiveResetResponse CreateWorldInteractiveReset(ctx).Execute()
+> CreateWorldInteractiveResetResponse CreateWorldInteractiveReset(ctx).CreateWorldInteractiveResetRequest(createWorldInteractiveResetRequest).Execute()
 
 Wipe the stored state of an interactive piece standing in a place you own (a home or your boutique).
 
@@ -4755,10 +5076,11 @@ import (
 )
 
 func main() {
+    createWorldInteractiveResetRequest := *openapiclient.NewCreateWorldInteractiveResetRequest("InstanceId_example") // CreateWorldInteractiveResetRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldInteractiveReset(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldInteractiveReset(context.Background()).CreateWorldInteractiveResetRequest(createWorldInteractiveResetRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldInteractiveReset``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4770,12 +5092,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldInteractiveResetRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldInteractiveResetRequest** | **CreateWorldInteractiveResetRequest** |  | 
 
 ### Return type
 
@@ -4787,7 +5113,7 @@ Other parameters are passed through a pointer to a apiCreateWorldInteractiveRese
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4796,7 +5122,7 @@ Other parameters are passed through a pointer to a apiCreateWorldInteractiveRese
 
 ## CreateWorldJobAppraisalAnswer
 
-> CreateWorldJobAppraisalAnswerResponse CreateWorldJobAppraisalAnswer(ctx, id).Execute()
+> CreateWorldJobAppraisalAnswerResponse CreateWorldJobAppraisalAnswer(ctx, id).CreateWorldJobAppraisalAnswerRequest(createWorldJobAppraisalAnswerRequest).Execute()
 
 Answer a price check: your estimate of the item value in CENTS and an optional note. Moves no money; the asker may accept it.
 
@@ -4814,10 +5140,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldJobAppraisalAnswerRequest := *openapiclient.NewCreateWorldJobAppraisalAnswerRequest(float32(123)) // CreateWorldJobAppraisalAnswerRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldJobAppraisalAnswer(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldJobAppraisalAnswer(context.Background(), id).CreateWorldJobAppraisalAnswerRequest(createWorldJobAppraisalAnswerRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldJobAppraisalAnswer``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4843,6 +5170,7 @@ Other parameters are passed through a pointer to a apiCreateWorldJobAppraisalAns
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldJobAppraisalAnswerRequest** | **CreateWorldJobAppraisalAnswerRequest** |  | 
 
 ### Return type
 
@@ -4854,7 +5182,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4997,7 +5325,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldMarketBuy
 
-> CreateWorldMarketBuyResponse CreateWorldMarketBuy(ctx, kind, id).Execute()
+> CreateWorldMarketBuyResponse CreateWorldMarketBuy(ctx, kind, id).CreateWorldMarketBuyRequest(createWorldMarketBuyRequest).Execute()
 
 Buy a plot or a street.
 
@@ -5016,10 +5344,11 @@ import (
 func main() {
     kind := "kind_example" // string | 
     id := "id_example" // string | 
+    createWorldMarketBuyRequest := *openapiclient.NewCreateWorldMarketBuyRequest() // CreateWorldMarketBuyRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldMarketBuy(context.Background(), kind, id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldMarketBuy(context.Background(), kind, id).CreateWorldMarketBuyRequest(createWorldMarketBuyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldMarketBuy``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5047,6 +5376,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldMarketBuyRequest** | **CreateWorldMarketBuyRequest** |  | 
 
 ### Return type
 
@@ -5058,7 +5388,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -5067,7 +5397,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldMarketListing
 
-> CreateWorldMarketListingResponse CreateWorldMarketListing(ctx).Execute()
+> CreateWorldMarketListingResponse CreateWorldMarketListing(ctx).CreateWorldMarketListingRequest(createWorldMarketListingRequest).Execute()
 
 List a plot for sale or rent, or a street for sale.
 
@@ -5084,10 +5414,11 @@ import (
 )
 
 func main() {
+    createWorldMarketListingRequest := *openapiclient.NewCreateWorldMarketListingRequest("Kind_example", "Id_example", "Mode_example", float32(123)) // CreateWorldMarketListingRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldMarketListing(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldMarketListing(context.Background()).CreateWorldMarketListingRequest(createWorldMarketListingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldMarketListing``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5099,12 +5430,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldMarketListingRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldMarketListingRequest** | **CreateWorldMarketListingRequest** |  | 
 
 ### Return type
 
@@ -5116,7 +5451,7 @@ Other parameters are passed through a pointer to a apiCreateWorldMarketListingRe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -5125,7 +5460,7 @@ Other parameters are passed through a pointer to a apiCreateWorldMarketListingRe
 
 ## CreateWorldMarketPlotRent
 
-> CreateWorldMarketPlotRentResponse CreateWorldMarketPlotRent(ctx, id).Execute()
+> CreateWorldMarketPlotRentResponse CreateWorldMarketPlotRent(ctx, id).CreateWorldMarketBuyRequest(createWorldMarketBuyRequest).Execute()
 
 Rent a plot offered for lease.
 
@@ -5143,10 +5478,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldMarketBuyRequest := *openapiclient.NewCreateWorldMarketBuyRequest() // CreateWorldMarketBuyRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldMarketPlotRent(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldMarketPlotRent(context.Background(), id).CreateWorldMarketBuyRequest(createWorldMarketBuyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldMarketPlotRent``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5172,6 +5508,7 @@ Other parameters are passed through a pointer to a apiCreateWorldMarketPlotRentR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldMarketBuyRequest** | **CreateWorldMarketBuyRequest** |  | 
 
 ### Return type
 
@@ -5183,7 +5520,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -5380,7 +5717,7 @@ Other parameters are passed through a pointer to a apiCreateWorldPartyRequest st
 
 ## CreateWorldPartyChat
 
-> WorldResponse CreateWorldPartyChat(ctx, id).Execute()
+> WorldResponse CreateWorldPartyChat(ctx, id).CreateWorldPartyChatRequest(createWorldPartyChatRequest).Execute()
 
 Say something in your party chat (up to 2000 characters).
 
@@ -5398,10 +5735,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldPartyChatRequest := *openapiclient.NewCreateWorldPartyChatRequest("Text_example") // CreateWorldPartyChatRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldPartyChat(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldPartyChat(context.Background(), id).CreateWorldPartyChatRequest(createWorldPartyChatRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldPartyChat``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5427,6 +5765,7 @@ Other parameters are passed through a pointer to a apiCreateWorldPartyChatReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldPartyChatRequest** | **CreateWorldPartyChatRequest** |  | 
 
 ### Return type
 
@@ -5438,7 +5777,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -5447,7 +5786,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldPartyInvite
 
-> CreateWorldPartyInviteResponse CreateWorldPartyInvite(ctx, id).Execute()
+> CreateWorldPartyInviteResponse CreateWorldPartyInvite(ctx, id).UserIdRequest(userIdRequest).Execute()
 
 Invite a friend (userId) to your party.
 
@@ -5465,10 +5804,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    userIdRequest := *openapiclient.NewUserIdRequest("UserId_example") // UserIdRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldPartyInvite(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldPartyInvite(context.Background(), id).UserIdRequest(userIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldPartyInvite``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5494,6 +5834,7 @@ Other parameters are passed through a pointer to a apiCreateWorldPartyInviteRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **userIdRequest** | **UserIdRequest** |  | 
 
 ### Return type
 
@@ -5505,7 +5846,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -5648,7 +5989,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldPartyKick
 
-> CreateWorldPartyKickResponse CreateWorldPartyKick(ctx, id).Execute()
+> CreateWorldPartyKickResponse CreateWorldPartyKick(ctx, id).UserIdRequest(userIdRequest).Execute()
 
 As leader, remove a member (userId).
 
@@ -5666,10 +6007,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    userIdRequest := *openapiclient.NewUserIdRequest("UserId_example") // UserIdRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldPartyKick(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldPartyKick(context.Background(), id).UserIdRequest(userIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldPartyKick``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5695,6 +6037,7 @@ Other parameters are passed through a pointer to a apiCreateWorldPartyKickReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **userIdRequest** | **UserIdRequest** |  | 
 
 ### Return type
 
@@ -5706,7 +6049,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -5715,7 +6058,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldPartyLeader
 
-> CreateWorldPartyLeaderResponse CreateWorldPartyLeader(ctx, id).Execute()
+> CreateWorldPartyLeaderResponse CreateWorldPartyLeader(ctx, id).UserIdRequest(userIdRequest).Execute()
 
 As leader, pass the lead to a member (userId).
 
@@ -5733,10 +6076,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    userIdRequest := *openapiclient.NewUserIdRequest("UserId_example") // UserIdRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldPartyLeader(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldPartyLeader(context.Background(), id).UserIdRequest(userIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldPartyLeader``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5762,6 +6106,7 @@ Other parameters are passed through a pointer to a apiCreateWorldPartyLeaderRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **userIdRequest** | **UserIdRequest** |  | 
 
 ### Return type
 
@@ -5773,7 +6118,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -5849,7 +6194,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldPartyWishlist
 
-> CreateWorldPartyWishlistResponse CreateWorldPartyWishlist(ctx, id).Execute()
+> CreateWorldPartyWishlistResponse CreateWorldPartyWishlist(ctx, id).CreateWorldPartyWishlistRequest(createWorldPartyWishlistRequest).Execute()
 
 Add a listing (listingId, or its shop slug) to the party wishlist; answers the wishlist.
 
@@ -5867,10 +6212,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldPartyWishlistRequest := *openapiclient.NewCreateWorldPartyWishlistRequest() // CreateWorldPartyWishlistRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldPartyWishlist(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldPartyWishlist(context.Background(), id).CreateWorldPartyWishlistRequest(createWorldPartyWishlistRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldPartyWishlist``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5896,6 +6242,7 @@ Other parameters are passed through a pointer to a apiCreateWorldPartyWishlistRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldPartyWishlistRequest** | **CreateWorldPartyWishlistRequest** |  | 
 
 ### Return type
 
@@ -5907,7 +6254,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -6056,7 +6403,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldPropertyPlotPhotoUploadUrl
 
-> CreateWorldPropertyPlotPhotoUploadUrlResponse CreateWorldPropertyPlotPhotoUploadUrl(ctx, plotId).Execute()
+> CreateWorldPropertyPlotPhotoUploadUrlResponse CreateWorldPropertyPlotPhotoUploadUrl(ctx, plotId).CreateWorldPropertyPlotPhotoUploadUrlRequest(createWorldPropertyPlotPhotoUploadUrlRequest).Execute()
 
 A presigned upload for a plot's photo (WebP/PNG/JPEG, up to 4 MB): PUT the image to uploadUrl with the same Content-Type and exact Content-Length, then store publicUrl with PUT .../photo.
 
@@ -6074,10 +6421,11 @@ import (
 
 func main() {
     plotId := "plotId_example" // string | 
+    createWorldPropertyPlotPhotoUploadUrlRequest := *openapiclient.NewCreateWorldPropertyPlotPhotoUploadUrlRequest("ContentType_example", float32(123)) // CreateWorldPropertyPlotPhotoUploadUrlRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldPropertyPlotPhotoUploadUrl(context.Background(), plotId).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldPropertyPlotPhotoUploadUrl(context.Background(), plotId).CreateWorldPropertyPlotPhotoUploadUrlRequest(createWorldPropertyPlotPhotoUploadUrlRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldPropertyPlotPhotoUploadUrl``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6103,6 +6451,7 @@ Other parameters are passed through a pointer to a apiCreateWorldPropertyPlotPho
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldPropertyPlotPhotoUploadUrlRequest** | **CreateWorldPropertyPlotPhotoUploadUrlRequest** |  | 
 
 ### Return type
 
@@ -6114,7 +6463,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -6123,7 +6472,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldPropertyPlotShowroom
 
-> CreateWorldPropertyPlotShowroomResponse CreateWorldPropertyPlotShowroom(ctx, plotId).Execute()
+> CreateWorldPropertyPlotShowroomResponse CreateWorldPropertyPlotShowroom(ctx, plotId).CreateWorldPropertyPlotShowroomRequest(createWorldPropertyPlotShowroomRequest).Execute()
 
 Stand one of your showrooms on a plot you own or rent.
 
@@ -6141,10 +6490,11 @@ import (
 
 func main() {
     plotId := "plotId_example" // string | 
+    createWorldPropertyPlotShowroomRequest := *openapiclient.NewCreateWorldPropertyPlotShowroomRequest("ShowroomId_example") // CreateWorldPropertyPlotShowroomRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldPropertyPlotShowroom(context.Background(), plotId).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldPropertyPlotShowroom(context.Background(), plotId).CreateWorldPropertyPlotShowroomRequest(createWorldPropertyPlotShowroomRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldPropertyPlotShowroom``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6170,6 +6520,7 @@ Other parameters are passed through a pointer to a apiCreateWorldPropertyPlotSho
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldPropertyPlotShowroomRequest** | **CreateWorldPropertyPlotShowroomRequest** |  | 
 
 ### Return type
 
@@ -6181,7 +6532,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -6190,7 +6541,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldPropertyTrespassed
 
-> ListWorldPropertyTrespassedResponse CreateWorldPropertyTrespassed(ctx).Execute()
+> ListWorldPropertyTrespassedResponse CreateWorldPropertyTrespassed(ctx).CreateWorldPropertyTrespassedRequest(createWorldPropertyTrespassedRequest).Execute()
 
 Ban someone owner-wide or from one showroom.
 
@@ -6207,10 +6558,11 @@ import (
 )
 
 func main() {
+    createWorldPropertyTrespassedRequest := *openapiclient.NewCreateWorldPropertyTrespassedRequest("Scope_example") // CreateWorldPropertyTrespassedRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldPropertyTrespassed(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldPropertyTrespassed(context.Background()).CreateWorldPropertyTrespassedRequest(createWorldPropertyTrespassedRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldPropertyTrespassed``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6222,12 +6574,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldPropertyTrespassedRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldPropertyTrespassedRequest** | **CreateWorldPropertyTrespassedRequest** |  | 
 
 ### Return type
 
@@ -6239,7 +6595,7 @@ Other parameters are passed through a pointer to a apiCreateWorldPropertyTrespas
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -6248,7 +6604,7 @@ Other parameters are passed through a pointer to a apiCreateWorldPropertyTrespas
 
 ## CreateWorldSpace
 
-> CreateWorldSpaceResponse CreateWorldSpace(ctx).Execute()
+> CreateWorldSpaceResponse CreateWorldSpace(ctx).CreateWorldSpaceRequest(createWorldSpaceRequest).Execute()
 
 Open a Space (sellers only, at most two): slug, name, venue, optional membership and about.
 
@@ -6265,10 +6621,11 @@ import (
 )
 
 func main() {
+    createWorldSpaceRequest := *openapiclient.NewCreateWorldSpaceRequest("Slug_example", "Name_example", "Venue_example") // CreateWorldSpaceRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldSpace(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldSpace(context.Background()).CreateWorldSpaceRequest(createWorldSpaceRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldSpace``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6280,12 +6637,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldSpaceRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldSpaceRequest** | **CreateWorldSpaceRequest** |  | 
 
 ### Return type
 
@@ -6297,7 +6658,7 @@ Other parameters are passed through a pointer to a apiCreateWorldSpaceRequest st
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -6306,7 +6667,7 @@ Other parameters are passed through a pointer to a apiCreateWorldSpaceRequest st
 
 ## CreateWorldSpaceEvent
 
-> CreateWorldSpaceEventResponse CreateWorldSpaceEvent(ctx, slug).Execute()
+> CreateWorldSpaceEventResponse CreateWorldSpaceEvent(ctx, slug).CreateWorldSpaceEventRequest(createWorldSpaceEventRequest).Execute()
 
 As host or co-host, put an event on: title, kind, optional about, ISO start and end with offset.
 
@@ -6324,10 +6685,11 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    createWorldSpaceEventRequest := *openapiclient.NewCreateWorldSpaceEventRequest("Title_example", "Kind_example", "StartsAt_example", "EndsAt_example") // CreateWorldSpaceEventRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldSpaceEvent(context.Background(), slug).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldSpaceEvent(context.Background(), slug).CreateWorldSpaceEventRequest(createWorldSpaceEventRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldSpaceEvent``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6353,6 +6715,7 @@ Other parameters are passed through a pointer to a apiCreateWorldSpaceEventReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldSpaceEventRequest** | **CreateWorldSpaceEventRequest** |  | 
 
 ### Return type
 
@@ -6364,7 +6727,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -6373,7 +6736,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldSpaceEventRsvp
 
-> CreateWorldSpaceEventRsvpResponse CreateWorldSpaceEventRsvp(ctx, slug, id).Execute()
+> CreateWorldSpaceEventRsvpResponse CreateWorldSpaceEventRsvp(ctx, slug, id).CreateWorldSpaceEventRsvpRequest(createWorldSpaceEventRsvpRequest).Execute()
 
 Say whether you are going to an event.
 
@@ -6392,10 +6755,11 @@ import (
 func main() {
     slug := "slug_example" // string | 
     id := "id_example" // string | 
+    createWorldSpaceEventRsvpRequest := *openapiclient.NewCreateWorldSpaceEventRsvpRequest(false) // CreateWorldSpaceEventRsvpRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldSpaceEventRsvp(context.Background(), slug, id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldSpaceEventRsvp(context.Background(), slug, id).CreateWorldSpaceEventRsvpRequest(createWorldSpaceEventRsvpRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldSpaceEventRsvp``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6423,6 +6787,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldSpaceEventRsvpRequest** | **CreateWorldSpaceEventRsvpRequest** |  | 
 
 ### Return type
 
@@ -6434,7 +6799,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -6443,7 +6808,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldSpaceInvite
 
-> CreateWorldSpaceInviteResponse CreateWorldSpaceInvite(ctx, slug).Execute()
+> CreateWorldSpaceInviteResponse CreateWorldSpaceInvite(ctx, slug).UserIdRequest(userIdRequest).Execute()
 
 Invite somebody (userId) to a Space.
 
@@ -6461,10 +6826,11 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    userIdRequest := *openapiclient.NewUserIdRequest("UserId_example") // UserIdRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldSpaceInvite(context.Background(), slug).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldSpaceInvite(context.Background(), slug).UserIdRequest(userIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldSpaceInvite``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6490,6 +6856,7 @@ Other parameters are passed through a pointer to a apiCreateWorldSpaceInviteRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **userIdRequest** | **UserIdRequest** |  | 
 
 ### Return type
 
@@ -6501,7 +6868,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -6644,7 +7011,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldSpaceRequestByUserId
 
-> CreateWorldSpaceRequestByUserIdResponse CreateWorldSpaceRequestByUserId(ctx, slug, userId).Execute()
+> CreateWorldSpaceRequestByUserIdResponse CreateWorldSpaceRequestByUserId(ctx, slug, userId).CreateWorldSpaceRequestByUserIdRequest(createWorldSpaceRequestByUserIdRequest).Execute()
 
 As host or co-host, accept or turn down a request to join.
 
@@ -6663,10 +7030,11 @@ import (
 func main() {
     slug := "slug_example" // string | 
     userId := "userId_example" // string | 
+    createWorldSpaceRequestByUserIdRequest := *openapiclient.NewCreateWorldSpaceRequestByUserIdRequest(false) // CreateWorldSpaceRequestByUserIdRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldSpaceRequestByUserId(context.Background(), slug, userId).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldSpaceRequestByUserId(context.Background(), slug, userId).CreateWorldSpaceRequestByUserIdRequest(createWorldSpaceRequestByUserIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldSpaceRequestByUserId``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6694,6 +7062,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldSpaceRequestByUserIdRequest** | **CreateWorldSpaceRequestByUserIdRequest** |  | 
 
 ### Return type
 
@@ -6705,7 +7074,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -6714,7 +7083,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldSpaceRole
 
-> CreateWorldSpaceRoleResponse CreateWorldSpaceRole(ctx, slug).Execute()
+> CreateWorldSpaceRoleResponse CreateWorldSpaceRole(ctx, slug).CreateWorldSpaceRoleRequest(createWorldSpaceRoleRequest).Execute()
 
 As host, make a member a co-host or back to a member.
 
@@ -6732,10 +7101,11 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    createWorldSpaceRoleRequest := *openapiclient.NewCreateWorldSpaceRoleRequest("UserId_example", "Role_example") // CreateWorldSpaceRoleRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldSpaceRole(context.Background(), slug).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldSpaceRole(context.Background(), slug).CreateWorldSpaceRoleRequest(createWorldSpaceRoleRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldSpaceRole``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6761,6 +7131,7 @@ Other parameters are passed through a pointer to a apiCreateWorldSpaceRoleReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldSpaceRoleRequest** | **CreateWorldSpaceRoleRequest** |  | 
 
 ### Return type
 
@@ -6772,7 +7143,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -6781,7 +7152,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldStaffApplicationDecide
 
-> CreateWorldStaffApplicationDecideResponse CreateWorldStaffApplicationDecide(ctx, id).Execute()
+> CreateWorldStaffApplicationDecideResponse CreateWorldStaffApplicationDecide(ctx, id).CreateWorldStaffApplicationDecideRequest(createWorldStaffApplicationDecideRequest).Execute()
 
 Accept or decline an application.
 
@@ -6799,10 +7170,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldStaffApplicationDecideRequest := *openapiclient.NewCreateWorldStaffApplicationDecideRequest("Decision_example") // CreateWorldStaffApplicationDecideRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldStaffApplicationDecide(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldStaffApplicationDecide(context.Background(), id).CreateWorldStaffApplicationDecideRequest(createWorldStaffApplicationDecideRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldStaffApplicationDecide``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6828,6 +7200,7 @@ Other parameters are passed through a pointer to a apiCreateWorldStaffApplicatio
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldStaffApplicationDecideRequest** | **CreateWorldStaffApplicationDecideRequest** |  | 
 
 ### Return type
 
@@ -6839,7 +7212,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -6848,7 +7221,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldStaffAssignmentRateWorker
 
-> CreateWorldStaffAssignmentRateWorkerResponse CreateWorldStaffAssignmentRateWorker(ctx, id).Execute()
+> CreateWorldStaffAssignmentRateWorkerResponse CreateWorldStaffAssignmentRateWorker(ctx, id).CreateWorldStaffAssignmentRateWorkerRequest(createWorldStaffAssignmentRateWorkerRequest).Execute()
 
 Rate the worker of one of your seats.
 
@@ -6866,10 +7239,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldStaffAssignmentRateWorkerRequest := *openapiclient.NewCreateWorldStaffAssignmentRateWorkerRequest(float32(123), float32(123), float32(123)) // CreateWorldStaffAssignmentRateWorkerRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldStaffAssignmentRateWorker(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldStaffAssignmentRateWorker(context.Background(), id).CreateWorldStaffAssignmentRateWorkerRequest(createWorldStaffAssignmentRateWorkerRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldStaffAssignmentRateWorker``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6895,6 +7269,7 @@ Other parameters are passed through a pointer to a apiCreateWorldStaffAssignment
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldStaffAssignmentRateWorkerRequest** | **CreateWorldStaffAssignmentRateWorkerRequest** |  | 
 
 ### Return type
 
@@ -6906,7 +7281,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -6915,7 +7290,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldStaffPosting
 
-> WorldStaffPostingResponse CreateWorldStaffPosting(ctx).Execute()
+> WorldStaffPostingResponse CreateWorldStaffPosting(ctx).CreateWorldStaffPostingRequest(createWorldStaffPostingRequest).Execute()
 
 Post a job: a showroom, stall or convention, pay, recurrence and rules.
 
@@ -6932,10 +7307,11 @@ import (
 )
 
 func main() {
+    createWorldStaffPostingRequest := *openapiclient.NewCreateWorldStaffPostingRequest("TargetKind_example", "TargetId_example", "Role_example", "Title_example", "Visibility_example", *openapiclient.NewCreateWorldStaffPostingRequestPay("Rail_example", "Basis_example"), "Timezone_example", *openapiclient.NewCreateWorldStaffPostingRequestRecurrence("Freq_example"), "StartsAt_example", "EndsAt_example", float32(123)) // CreateWorldStaffPostingRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldStaffPosting(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldStaffPosting(context.Background()).CreateWorldStaffPostingRequest(createWorldStaffPostingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldStaffPosting``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6947,12 +7323,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorldStaffPostingRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldStaffPostingRequest** | **CreateWorldStaffPostingRequest** |  | 
 
 ### Return type
 
@@ -6964,7 +7344,7 @@ Other parameters are passed through a pointer to a apiCreateWorldStaffPostingReq
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -6973,7 +7353,7 @@ Other parameters are passed through a pointer to a apiCreateWorldStaffPostingReq
 
 ## CreateWorldStaffPostingStatus
 
-> WorldStaffPostingResponse CreateWorldStaffPostingStatus(ctx, id).Execute()
+> WorldStaffPostingResponse CreateWorldStaffPostingStatus(ctx, id).CreateWorldStaffPostingStatusRequest(createWorldStaffPostingStatusRequest).Execute()
 
 Open, pause or close a posting.
 
@@ -6991,10 +7371,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldStaffPostingStatusRequest := *openapiclient.NewCreateWorldStaffPostingStatusRequest("Status_example") // CreateWorldStaffPostingStatusRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldStaffPostingStatus(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldStaffPostingStatus(context.Background(), id).CreateWorldStaffPostingStatusRequest(createWorldStaffPostingStatusRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldStaffPostingStatus``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7020,6 +7401,7 @@ Other parameters are passed through a pointer to a apiCreateWorldStaffPostingSta
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldStaffPostingStatusRequest** | **CreateWorldStaffPostingStatusRequest** |  | 
 
 ### Return type
 
@@ -7031,7 +7413,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7040,9 +7422,9 @@ Name | Type | Description  | Notes
 
 ## CreateWorldStreetOwnedUpkeepPay
 
-> CreateWorldStreetOwnedUpkeepPayResponse CreateWorldStreetOwnedUpkeepPay(ctx, id).Execute()
+> CreateWorldStreetOwnedUpkeepPayResponse CreateWorldStreetOwnedUpkeepPay(ctx, id).CreateWorldStreetOwnedUpkeepPayRequest(createWorldStreetOwnedUpkeepPayRequest).Execute()
 
-Pay your street's upkeep forward.
+Pay your store's street upkeep forward.
 
 ### Example
 
@@ -7058,10 +7440,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldStreetOwnedUpkeepPayRequest := *openapiclient.NewCreateWorldStreetOwnedUpkeepPayRequest(float32(123)) // CreateWorldStreetOwnedUpkeepPayRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldStreetOwnedUpkeepPay(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldStreetOwnedUpkeepPay(context.Background(), id).CreateWorldStreetOwnedUpkeepPayRequest(createWorldStreetOwnedUpkeepPayRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldStreetOwnedUpkeepPay``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7087,6 +7470,7 @@ Other parameters are passed through a pointer to a apiCreateWorldStreetOwnedUpke
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldStreetOwnedUpkeepPayRequest** | **CreateWorldStreetOwnedUpkeepPayRequest** |  | 
 
 ### Return type
 
@@ -7098,7 +7482,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7174,7 +7558,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldWorkAssignmentRateEmployer
 
-> CreateWorldStaffAssignmentRateWorkerResponse CreateWorldWorkAssignmentRateEmployer(ctx, id).Execute()
+> CreateWorldStaffAssignmentRateWorkerResponse CreateWorldWorkAssignmentRateEmployer(ctx, id).CreateWorldWorkAssignmentRateEmployerRequest(createWorldWorkAssignmentRateEmployerRequest).Execute()
 
 Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
 
@@ -7192,10 +7576,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldWorkAssignmentRateEmployerRequest := *openapiclient.NewCreateWorldWorkAssignmentRateEmployerRequest(float32(123), float32(123), float32(123)) // CreateWorldWorkAssignmentRateEmployerRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldWorkAssignmentRateEmployer(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldWorkAssignmentRateEmployer(context.Background(), id).CreateWorldWorkAssignmentRateEmployerRequest(createWorldWorkAssignmentRateEmployerRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldWorkAssignmentRateEmployer``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7221,6 +7606,7 @@ Other parameters are passed through a pointer to a apiCreateWorldWorkAssignmentR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldWorkAssignmentRateEmployerRequest** | **CreateWorldWorkAssignmentRateEmployerRequest** |  | 
 
 ### Return type
 
@@ -7232,7 +7618,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7241,7 +7627,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldWorkPostingApply
 
-> CreateWorldWorkPostingApplyResponse CreateWorldWorkPostingApply(ctx, id).Execute()
+> CreateWorldWorkPostingApplyResponse CreateWorldWorkPostingApply(ctx, id).CreateVideoRequestDeclineRequest(createVideoRequestDeclineRequest).Execute()
 
 Apply for a job.
 
@@ -7259,10 +7645,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVideoRequestDeclineRequest := *openapiclient.NewCreateVideoRequestDeclineRequest() // CreateVideoRequestDeclineRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.CreateWorldWorkPostingApply(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.CreateWorldWorkPostingApply(context.Background(), id).CreateVideoRequestDeclineRequest(createVideoRequestDeclineRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.CreateWorldWorkPostingApply``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7288,6 +7675,7 @@ Other parameters are passed through a pointer to a apiCreateWorldWorkPostingAppl
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVideoRequestDeclineRequest** | **CreateVideoRequestDeclineRequest** |  | 
 
 ### Return type
 
@@ -7299,7 +7687,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7519,7 +7907,7 @@ Name | Type | Description  | Notes
 
 ## DeleteSpatialSceneNode
 
-> DeleteSpatialSceneNodeResponse DeleteSpatialSceneNode(ctx, id).Execute()
+> DeleteSpatialSceneNodeResponse DeleteSpatialSceneNode(ctx, id).DeleteSpatialSceneNodeRequest(deleteSpatialSceneNodeRequest).Execute()
 
 Remove units (by id, up to 500) from one of your warehouse rooms.
 
@@ -7537,10 +7925,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    deleteSpatialSceneNodeRequest := *openapiclient.NewDeleteSpatialSceneNodeRequest([]string{"NodeIds_example"}) // DeleteSpatialSceneNodeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.DeleteSpatialSceneNode(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.DeleteSpatialSceneNode(context.Background(), id).DeleteSpatialSceneNodeRequest(deleteSpatialSceneNodeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.DeleteSpatialSceneNode``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7566,6 +7955,7 @@ Other parameters are passed through a pointer to a apiDeleteSpatialSceneNodeRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **deleteSpatialSceneNodeRequest** | **DeleteSpatialSceneNodeRequest** |  | 
 
 ### Return type
 
@@ -7577,7 +7967,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7586,7 +7976,7 @@ Name | Type | Description  | Notes
 
 ## DeleteSpatialSceneWarehouseStock
 
-> DeleteSpatialSceneGrantResponse DeleteSpatialSceneWarehouseStock(ctx, id).Execute()
+> DeleteSpatialSceneGrantResponse DeleteSpatialSceneWarehouseStock(ctx, id).DeleteSpatialSceneWarehouseStockRequest(deleteSpatialSceneWarehouseStockRequest).Execute()
 
 Take an inventory item (or unit) off its rack.
 
@@ -7604,10 +7994,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    deleteSpatialSceneWarehouseStockRequest := *openapiclient.NewDeleteSpatialSceneWarehouseStockRequest("InventoryItemId_example") // DeleteSpatialSceneWarehouseStockRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.DeleteSpatialSceneWarehouseStock(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.DeleteSpatialSceneWarehouseStock(context.Background(), id).DeleteSpatialSceneWarehouseStockRequest(deleteSpatialSceneWarehouseStockRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.DeleteSpatialSceneWarehouseStock``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7633,6 +8024,7 @@ Other parameters are passed through a pointer to a apiDeleteSpatialSceneWarehous
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **deleteSpatialSceneWarehouseStockRequest** | **DeleteSpatialSceneWarehouseStockRequest** |  | 
 
 ### Return type
 
@@ -7644,7 +8036,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7922,7 +8314,7 @@ Name | Type | Description  | Notes
 
 ## DeleteWorldGamePackage
 
-> DeleteWorldGamePackageResponse DeleteWorldGamePackage(ctx, id).Execute()
+> DeleteWorldGamePackageResponse DeleteWorldGamePackage(ctx, id).DeleteWorldExperienceRequest(deleteWorldExperienceRequest).Execute()
 
 Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
 
@@ -7940,10 +8332,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    deleteWorldExperienceRequest := *openapiclient.NewDeleteWorldExperienceRequest("ConfirmName_example") // DeleteWorldExperienceRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.DeleteWorldGamePackage(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.DeleteWorldGamePackage(context.Background(), id).DeleteWorldExperienceRequest(deleteWorldExperienceRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.DeleteWorldGamePackage``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7969,6 +8362,7 @@ Other parameters are passed through a pointer to a apiDeleteWorldGamePackageRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **deleteWorldExperienceRequest** | **DeleteWorldExperienceRequest** |  | 
 
 ### Return type
 
@@ -7980,7 +8374,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -8607,7 +9001,7 @@ Name | Type | Description  | Notes
 
 ## DeleteWorldPropertyTrespassed
 
-> DeleteSpatialSceneGrantResponse DeleteWorldPropertyTrespassed(ctx, userId).Execute()
+> DeleteSpatialSceneGrantResponse DeleteWorldPropertyTrespassed(ctx, userId).Place(place).Execute()
 
 Lift a ban.
 
@@ -8625,10 +9019,11 @@ import (
 
 func main() {
     userId := "userId_example" // string | 
+    place := "place_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.DeleteWorldPropertyTrespassed(context.Background(), userId).Execute()
+    resp, r, err := apiClient.WorldApi.DeleteWorldPropertyTrespassed(context.Background(), userId).Place(place).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.DeleteWorldPropertyTrespassed``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -8654,6 +9049,7 @@ Other parameters are passed through a pointer to a apiDeleteWorldPropertyTrespas
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **place** | **string** |  | 
 
 ### Return type
 
@@ -11655,7 +12051,7 @@ Name | Type | Description  | Notes
 
 ## GetWorldGamePackageStat
 
-> GetWorldGamePackageStatResponse GetWorldGamePackageStat(ctx, id).Execute()
+> GetWorldGamePackageStatResponse GetWorldGamePackageStat(ctx, id).Days(days).Execute()
 
 Play stats for one of your Classic games: 30-day totals, the daily series the launcher ranks on (uniques, sessions, playtime, first-play bounces, D1/D7/D28), its ranking score, test impressions and players right now. ?days=1-90.
 
@@ -11673,10 +12069,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    days := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.GetWorldGamePackageStat(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.GetWorldGamePackageStat(context.Background(), id).Days(days).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.GetWorldGamePackageStat``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -11702,6 +12099,7 @@ Other parameters are passed through a pointer to a apiGetWorldGamePackageStatReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **days** | **float32** |  | 
 
 ### Return type
 
@@ -11789,7 +12187,7 @@ Name | Type | Description  | Notes
 
 ## GetWorldGameTemplate
 
-> GetWorldGameTemplateResponse GetWorldGameTemplate(ctx, kind).Execute()
+> GetWorldGameTemplateResponse GetWorldGameTemplate(ctx, kind).Id(id).Name(name).Execute()
 
 A fresh game package from a template (table, arena, object; collection is an NFT capability declaration), as { path, base64 } files: the world-kit init, for an agent with no local kit. ?id=my-game&name=My Game.
 
@@ -11807,10 +12205,12 @@ import (
 
 func main() {
     kind := "kind_example" // string | 
+    id := "id_example" // string |  (optional)
+    name := "name_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.GetWorldGameTemplate(context.Background(), kind).Execute()
+    resp, r, err := apiClient.WorldApi.GetWorldGameTemplate(context.Background(), kind).Id(id).Name(name).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.GetWorldGameTemplate``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -11836,6 +12236,8 @@ Other parameters are passed through a pointer to a apiGetWorldGameTemplateReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **id** | **string** |  | 
+ **name** | **string** |  | 
 
 ### Return type
 
@@ -13811,6 +14213,141 @@ Other parameters are passed through a pointer to a apiGetWorldStaffReputationReq
 [[Back to README]](../README.md)
 
 
+## GetWorldStand
+
+> GetWorldStandResponse GetWorldStand(ctx, kind, id).StorefrontId(storefrontId).Execute()
+
+The stands of one of your places: kind plot (the showroom standing on it; none = no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    kind := "kind_example" // string | 
+    id := "id_example" // string | 
+    storefrontId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Which store (else X-Storefront-Id, else your default store). (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.WorldApi.GetWorldStand(context.Background(), kind, id).StorefrontId(storefrontId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.GetWorldStand``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetWorldStand`: GetWorldStandResponse
+    fmt.Fprintf(os.Stdout, "Response from `WorldApi.GetWorldStand`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**kind** | **string** |  | 
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetWorldStandRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **storefrontId** | **string** | Which store (else X-Storefront-Id, else your default store). | 
+
+### Return type
+
+**GetWorldStandResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetWorldStandShop
+
+> GetWorldStandResponse GetWorldStandShop(ctx).StorefrontId(storefrontId).Execute()
+
+The stands of your shop (its primary showroom's visible fixtures, in order): index (what a drop's world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    storefrontId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Which store (else X-Storefront-Id, else your default store). (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.WorldApi.GetWorldStandShop(context.Background()).StorefrontId(storefrontId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.GetWorldStandShop``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetWorldStandShop`: GetWorldStandResponse
+    fmt.Fprintf(os.Stdout, "Response from `WorldApi.GetWorldStandShop`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetWorldStandShopRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefrontId** | **string** | Which store (else X-Storefront-Id, else your default store). | 
+
+### Return type
+
+**GetWorldStandResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## GetWorldStreetFund
 
 > GetWorldStreetFundResponse GetWorldStreetFund(ctx, slug).Execute()
@@ -13882,7 +14419,7 @@ Name | Type | Description  | Notes
 
 > GetWorldStreetOwnedResponse GetWorldStreetOwned(ctx, id).Execute()
 
-A street you own: tenants, applications, upkeep, look, fund.
+A street your store owns: tenants, applications, upkeep, look, fund, and the owning `store`.
 
 ### Example
 
@@ -14139,7 +14676,7 @@ Other parameters are passed through a pointer to a apiGetWorldTrialMineRequest s
 
 ## GetWorldVenueQuote
 
-> GetWorldVenueQuoteResponse GetWorldVenueQuote(ctx, id).Execute()
+> GetWorldVenueQuoteResponse GetWorldVenueQuote(ctx, id).StartsOn(startsOn).EndsOn(endsOn).Execute()
 
 What a hall costs for those days (startsOn, endsOn), the full-refund date, and whether it is free.
 
@@ -14157,10 +14694,12 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    startsOn := "startsOn_example" // string | 
+    endsOn := "endsOn_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.GetWorldVenueQuote(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.GetWorldVenueQuote(context.Background(), id).StartsOn(startsOn).EndsOn(endsOn).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.GetWorldVenueQuote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -14186,6 +14725,8 @@ Other parameters are passed through a pointer to a apiGetWorldVenueQuoteRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **startsOn** | **string** |  | 
+ **endsOn** | **string** |  | 
 
 ### Return type
 
@@ -14496,7 +15037,7 @@ Other parameters are passed through a pointer to a apiListGameCouponsRequest str
 
 ## ListShowroomItemSearch
 
-> ListShowroomItemSearchResponse ListShowroomItemSearch(ctx, id).StorefrontId(storefrontId).Execute()
+> ListShowroomItemSearchResponse ListShowroomItemSearch(ctx, id).StorefrontId(storefrontId).Q(q).Brand(brand).Category(category).Condition(condition).Listed(listed).Execute()
 
 Search this store's in-stock items (title, brand, SKU) to put on a fixture or in a window slot; each with listed / passport / multi_unit badges.
 
@@ -14515,10 +15056,15 @@ import (
 func main() {
     id := "id_example" // string | 
     storefrontId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Which store (else X-Storefront-Id, else your default store). (optional)
+    q := "q_example" // string |  (optional)
+    brand := "brand_example" // string |  (optional)
+    category := "category_example" // string |  (optional)
+    condition := "condition_example" // string |  (optional)
+    listed := "listed_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.ListShowroomItemSearch(context.Background(), id).StorefrontId(storefrontId).Execute()
+    resp, r, err := apiClient.WorldApi.ListShowroomItemSearch(context.Background(), id).StorefrontId(storefrontId).Q(q).Brand(brand).Category(category).Condition(condition).Listed(listed).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.ListShowroomItemSearch``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -14545,6 +15091,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **storefrontId** | **string** | Which store (else X-Storefront-Id, else your default store). | 
+ **q** | **string** |  | 
+ **brand** | **string** |  | 
+ **category** | **string** |  | 
+ **condition** | **string** |  | 
+ **listed** | **string** |  | 
 
 ### Return type
 
@@ -14753,7 +15304,7 @@ Name | Type | Description  | Notes
 
 ## ListSpatialSceneWarehouseUnplaced
 
-> ListSpatialSceneWarehouseUnplacedResponse ListSpatialSceneWarehouseUnplaced(ctx, id).Execute()
+> ListSpatialSceneWarehouseUnplacedResponse ListSpatialSceneWarehouseUnplaced(ctx, id).Q(q).Limit(limit).Execute()
 
 Stock not yet on a shelf in a warehouse room you can arrange (q filters by title).
 
@@ -14771,10 +15322,12 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    q := "q_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.ListSpatialSceneWarehouseUnplaced(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.ListSpatialSceneWarehouseUnplaced(context.Background(), id).Q(q).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.ListSpatialSceneWarehouseUnplaced``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -14800,6 +15353,8 @@ Other parameters are passed through a pointer to a apiListSpatialSceneWarehouseU
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **q** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -15492,7 +16047,7 @@ Name | Type | Description  | Notes
 
 ## ListWorldConventionMessages
 
-> ListWorldConventionMessagesResponse ListWorldConventionMessages(ctx, id).Execute()
+> ListWorldConventionMessagesResponse ListWorldConventionMessages(ctx, id).With(with).Execute()
 
 Convention messages you may read: the organiser all of them (?with=<userId> for one seller), an exhibitor theirs and the broadcasts.
 
@@ -15510,10 +16065,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    with := "with_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.ListWorldConventionMessages(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.ListWorldConventionMessages(context.Background(), id).With(with).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.ListWorldConventionMessages``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -15539,6 +16095,7 @@ Other parameters are passed through a pointer to a apiListWorldConventionMessage
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **with** | **string** |  | 
 
 ### Return type
 
@@ -16035,7 +16592,7 @@ Other parameters are passed through a pointer to a apiListWorldDecorInventoryReq
 
 ## ListWorldDecorMarket
 
-> ListWorldDecorMarketResponse ListWorldDecorMarket(ctx).Execute()
+> ListWorldDecorMarketResponse ListWorldDecorMarket(ctx).Pair(pair).Execute()
 
 Decor copies other people are reselling (asks in COSM); optional pair filter. Read only: listing and buying stay on crossly.net.
 
@@ -16052,10 +16609,11 @@ import (
 )
 
 func main() {
+    pair := "pair_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.ListWorldDecorMarket(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.ListWorldDecorMarket(context.Background()).Pair(pair).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.ListWorldDecorMarket``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -16067,12 +16625,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWorldDecorMarketRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pair** | **string** |  | 
 
 ### Return type
 
@@ -16977,7 +17539,7 @@ Name | Type | Description  | Notes
 
 ## ListWorldJobBoard
 
-> ListWorldJobBoardResponse ListWorldJobBoard(ctx).Execute()
+> ListWorldJobBoardResponse ListWorldJobBoard(ctx).Role(role).Rail(rail).Basis(basis).Place(place).MinPayCents(minPayCents).MinEmployerRep(minEmployerRep).After(after).Before(before).Q(q).Sort(sort).Limit(limit).Execute()
 
 The public Job Board, filterable.
 
@@ -16994,10 +17556,21 @@ import (
 )
 
 func main() {
+    role := "role_example" // string |  (optional)
+    rail := "rail_example" // string |  (optional)
+    basis := "basis_example" // string |  (optional)
+    place := "place_example" // string |  (optional)
+    minPayCents := float32(8.14) // float32 |  (optional)
+    minEmployerRep := float32(8.14) // float32 |  (optional)
+    after := "after_example" // string |  (optional)
+    before := "before_example" // string |  (optional)
+    q := "q_example" // string |  (optional)
+    sort := "sort_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.ListWorldJobBoard(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.ListWorldJobBoard(context.Background()).Role(role).Rail(rail).Basis(basis).Place(place).MinPayCents(minPayCents).MinEmployerRep(minEmployerRep).After(after).Before(before).Q(q).Sort(sort).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.ListWorldJobBoard``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -17009,12 +17582,26 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWorldJobBoardRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **role** | **string** |  | 
+ **rail** | **string** |  | 
+ **basis** | **string** |  | 
+ **place** | **string** |  | 
+ **minPayCents** | **float32** |  | 
+ **minEmployerRep** | **float32** |  | 
+ **after** | **string** |  | 
+ **before** | **string** |  | 
+ **q** | **string** |  | 
+ **sort** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -17093,7 +17680,7 @@ Other parameters are passed through a pointer to a apiListWorldJobPostedRequest 
 
 ## ListWorldMarket
 
-> ListWorldMarketResponse ListWorldMarket(ctx).Execute()
+> ListWorldMarketResponse ListWorldMarket(ctx).Kind(kind).Mode(mode).Street(street).Theme(theme).MinPrice(minPrice).MaxPrice(maxPrice).Size(size).Traffic(traffic).Sort(sort).Offset(offset).Limit(limit).Execute()
 
 Plots and streets for sale or rent in the Worlds Market.
 
@@ -17110,10 +17697,21 @@ import (
 )
 
 func main() {
+    kind := "kind_example" // string |  (optional)
+    mode := "mode_example" // string |  (optional)
+    street := "street_example" // string |  (optional)
+    theme := "theme_example" // string |  (optional)
+    minPrice := float32(8.14) // float32 |  (optional)
+    maxPrice := float32(8.14) // float32 |  (optional)
+    size := "size_example" // string |  (optional)
+    traffic := "traffic_example" // string |  (optional)
+    sort := "sort_example" // string |  (optional)
+    offset := float32(8.14) // float32 |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.ListWorldMarket(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.ListWorldMarket(context.Background()).Kind(kind).Mode(mode).Street(street).Theme(theme).MinPrice(minPrice).MaxPrice(maxPrice).Size(size).Traffic(traffic).Sort(sort).Offset(offset).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.ListWorldMarket``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -17125,12 +17723,26 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWorldMarketRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **string** |  | 
+ **mode** | **string** |  | 
+ **street** | **string** |  | 
+ **theme** | **string** |  | 
+ **minPrice** | **float32** |  | 
+ **maxPrice** | **float32** |  | 
+ **size** | **string** |  | 
+ **traffic** | **string** |  | 
+ **sort** | **string** |  | 
+ **offset** | **float32** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -17745,7 +18357,7 @@ Name | Type | Description  | Notes
 
 ## ListWorldPromoted
 
-> ListWorldPromotedResponse ListWorldPromoted(ctx).Execute()
+> ListWorldPromotedResponse ListWorldPromoted(ctx).Kind(kind).Limit(limit).Execute()
 
 Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, labelled \"Promoted\"), with the token to send when one is opened.
 
@@ -17762,10 +18374,12 @@ import (
 )
 
 func main() {
+    kind := "kind_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.ListWorldPromoted(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.ListWorldPromoted(context.Background()).Kind(kind).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.ListWorldPromoted``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -17777,12 +18391,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWorldPromotedRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -18035,7 +18654,7 @@ Other parameters are passed through a pointer to a apiListWorldPropertyTrespasse
 
 ## ListWorldProvenance
 
-> ListWorldProvenanceResponse ListWorldProvenance(ctx).Execute()
+> ListWorldProvenanceResponse ListWorldProvenance(ctx).ListingIds(listingIds).Execute()
 
 Provenance trails: where in Crossly World your purchases were found, newest first (optionally ?listingIds=a,b -- platform listing ids). data: [{ platformListingId, slug (the listing public slug), kind (room | window | stall | space | drop | auction | worn | agent), place (its name, or null when gone), at, line -- e.g. \"Found at The Sneaker Vault, Oct 2026\" }]. Yours only.
 
@@ -18052,10 +18671,11 @@ import (
 )
 
 func main() {
+    listingIds := "listingIds_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.ListWorldProvenance(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.ListWorldProvenance(context.Background()).ListingIds(listingIds).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.ListWorldProvenance``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -18067,12 +18687,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWorldProvenanceRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **listingIds** | **string** |  | 
 
 ### Return type
 
@@ -18334,7 +18958,7 @@ Other parameters are passed through a pointer to a apiListWorldSpaceWhatsOnReque
 
 ## ListWorldSpaces
 
-> ListWorldSpacesResponse ListWorldSpaces(ctx).Execute()
+> ListWorldSpacesResponse ListWorldSpaces(ctx).Venue(venue).Execute()
 
 The Spaces directory: seller-hosted clubs with a venue, members and events (optional venue filter).
 
@@ -18351,10 +18975,11 @@ import (
 )
 
 func main() {
+    venue := "venue_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.ListWorldSpaces(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.ListWorldSpaces(context.Background()).Venue(venue).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.ListWorldSpaces``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -18366,12 +18991,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWorldSpacesRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **venue** | **string** |  | 
 
 ### Return type
 
@@ -18392,7 +19021,7 @@ Other parameters are passed through a pointer to a apiListWorldSpacesRequest str
 
 ## ListWorldStaffApplicants
 
-> ListWorldStaffApplicantsResponse ListWorldStaffApplicants(ctx).Execute()
+> ListWorldStaffApplicantsResponse ListWorldStaffApplicants(ctx).PostingId(postingId).Execute()
 
 Who applied to your postings, with their worker reputation.
 
@@ -18409,10 +19038,11 @@ import (
 )
 
 func main() {
+    postingId := "postingId_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.ListWorldStaffApplicants(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.ListWorldStaffApplicants(context.Background()).PostingId(postingId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.ListWorldStaffApplicants``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -18424,12 +19054,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWorldStaffApplicantsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **postingId** | **string** |  | 
 
 ### Return type
 
@@ -18914,7 +19548,7 @@ Other parameters are passed through a pointer to a apiListWorldTradeTableListing
 
 ## ListWorldVenues
 
-> ListWorldVenuesResponse ListWorldVenues(ctx).Execute()
+> ListWorldVenuesResponse ListWorldVenues(ctx).From(from).To(to).Execute()
 
 The Convention Center halls for rent: size, floor, booths, price per day, and the days already taken (from, to).
 
@@ -18931,10 +19565,12 @@ import (
 )
 
 func main() {
+    from := "from_example" // string |  (optional)
+    to := "to_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.ListWorldVenues(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.ListWorldVenues(context.Background()).From(from).To(to).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.ListWorldVenues``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -18946,12 +19582,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWorldVenuesRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **string** |  | 
+ **to** | **string** |  | 
 
 ### Return type
 
@@ -18972,7 +19613,7 @@ Other parameters are passed through a pointer to a apiListWorldVenuesRequest str
 
 ## UpdateShowroom
 
-> UpdateShowroomResponse UpdateShowroom(ctx).StorefrontId(storefrontId).Execute()
+> UpdateShowroomResponse UpdateShowroom(ctx).UpdateShowroomRequest(updateShowroomRequest).StorefrontId(storefrontId).Execute()
 
 Replace the whole showroom layout (room, fixtures, placements, settings). Validated as a whole: every item must be this store's, every pin must fit its fixture, no two pins share a slot. Send If-Match (or expectedVersion) to refuse with 409 version_conflict if it changed meanwhile.
 
@@ -18989,11 +19630,12 @@ import (
 )
 
 func main() {
+    updateShowroomRequest := *openapiclient.NewUpdateShowroomRequest(*openapiclient.NewUpdateShowroomRequestRoom("Name_example", "Size_example", float32(123), *openapiclient.NewUpdateShowroomRequestRoomLook("Theme_example", "Wall_example", "Floor_example", "CoveColour_example", NullableFloat32(123), "Shopfront_example", "ShopfrontColour_example", "Facade_example", "SignStyle_example", "SignFont_example", "WindowMood_example"), []openapiclient.GetShowroomResponseDataRoomProps{*openapiclient.NewGetShowroomResponseDataRoomProps("Model_example", []float32{float32(123)})}), []openapiclient.UpdateShowroomRequestFixtures{*openapiclient.NewUpdateShowroomRequestFixtures("Id_example", "Display_example", "Label_example", false, []float32{float32(123)}, NullableFloat32(123), NullableFloat32(123))}, []openapiclient.UpdateShowroomRequestPlacements{*openapiclient.NewUpdateShowroomRequestPlacements("FixtureId_example", float32(123), float32(123), "ItemId_example", "UnitId_example")}, *openapiclient.NewUpdateShowroomRequestSettings("Visibility_example", false, []openapiclient.UpdateShowroomRequestSettingsGroupByItem{openapiclient.UpdateShowroomRequestSettingsGroupByItem("brand")}, []openapiclient.UpdateShowroomRequestSettingsSortByItem{openapiclient.UpdateShowroomRequestSettingsSortByItem("brand")}, "Overlay_example")) // UpdateShowroomRequest | 
     storefrontId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Which store (else X-Storefront-Id, else your default store). (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateShowroom(context.Background()).StorefrontId(storefrontId).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateShowroom(context.Background()).UpdateShowroomRequest(updateShowroomRequest).StorefrontId(storefrontId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateShowroom``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19014,6 +19656,7 @@ Other parameters are passed through a pointer to a apiUpdateShowroomRequest stru
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **updateShowroomRequest** | **UpdateShowroomRequest** |  | 
  **storefrontId** | **string** | Which store (else X-Storefront-Id, else your default store). | 
 
 ### Return type
@@ -19026,7 +19669,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -19035,7 +19678,7 @@ Name | Type | Description  | Notes
 
 ## UpdateShowroom2
 
-> UpdateShowroom2Response UpdateShowroom2(ctx).StorefrontId(storefrontId).Execute()
+> UpdateShowroom2Response UpdateShowroom2(ctx).UpdateShowroom2Request(updateShowroom2Request).StorefrontId(storefrontId).Execute()
 
 Apply showroom ops in order, all or nothing: place, move, remove, fill (from a category / tag / brand / collection / search, in price, age, value or title order), sort, clear, add_fixture, update_fixture, remove_fixture, set_room, set_settings. Idempotent; refusals name the op (details.opIndex) with codes slot_occupied, item_not_in_store, fixture_capacity, unknown_fixture, unknown_display, version_conflict.
 
@@ -19052,11 +19695,12 @@ import (
 )
 
 func main() {
+    updateShowroom2Request := *openapiclient.NewUpdateShowroom2Request([]openapiclient.UpdateShowroom2RequestOpsItem{*openapiclient.NewUpdateShowroom2RequestOpsItem("Op_example")}) // UpdateShowroom2Request | 
     storefrontId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Which store (else X-Storefront-Id, else your default store). (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateShowroom2(context.Background()).StorefrontId(storefrontId).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateShowroom2(context.Background()).UpdateShowroom2Request(updateShowroom2Request).StorefrontId(storefrontId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateShowroom2``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19077,6 +19721,7 @@ Other parameters are passed through a pointer to a apiUpdateShowroom2Request str
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **updateShowroom2Request** | **UpdateShowroom2Request** |  | 
  **storefrontId** | **string** | Which store (else X-Storefront-Id, else your default store). | 
 
 ### Return type
@@ -19089,7 +19734,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -19098,7 +19743,7 @@ Name | Type | Description  | Notes
 
 ## UpdateShowroom3
 
-> UpdateShowroom2Response UpdateShowroom3(ctx, id).StorefrontId(storefrontId).Execute()
+> UpdateShowroom2Response UpdateShowroom3(ctx, id).UpdateShowroom2Request(updateShowroom2Request).StorefrontId(storefrontId).Execute()
 
 Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v1/showroom).
 
@@ -19116,11 +19761,12 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateShowroom2Request := *openapiclient.NewUpdateShowroom2Request([]openapiclient.UpdateShowroom2RequestOpsItem{*openapiclient.NewUpdateShowroom2RequestOpsItem("Op_example")}) // UpdateShowroom2Request | 
     storefrontId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Which store (else X-Storefront-Id, else your default store). (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateShowroom3(context.Background(), id).StorefrontId(storefrontId).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateShowroom3(context.Background(), id).UpdateShowroom2Request(updateShowroom2Request).StorefrontId(storefrontId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateShowroom3``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19146,6 +19792,7 @@ Other parameters are passed through a pointer to a apiUpdateShowroom3Request str
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateShowroom2Request** | **UpdateShowroom2Request** |  | 
  **storefrontId** | **string** | Which store (else X-Storefront-Id, else your default store). | 
 
 ### Return type
@@ -19158,7 +19805,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -19167,7 +19814,7 @@ Name | Type | Description  | Notes
 
 ## UpdateShowroomById
 
-> UpdateShowroomResponse UpdateShowroomById(ctx, id).StorefrontId(storefrontId).Execute()
+> UpdateShowroomResponse UpdateShowroomById(ctx, id).UpdateShowroomRequest(updateShowroomRequest).StorefrontId(storefrontId).Execute()
 
 Replace one showroom's whole layout. If-Match (or expectedVersion) refuses with 409 version_conflict on a concurrent edit.
 
@@ -19185,11 +19832,12 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateShowroomRequest := *openapiclient.NewUpdateShowroomRequest(*openapiclient.NewUpdateShowroomRequestRoom("Name_example", "Size_example", float32(123), *openapiclient.NewUpdateShowroomRequestRoomLook("Theme_example", "Wall_example", "Floor_example", "CoveColour_example", NullableFloat32(123), "Shopfront_example", "ShopfrontColour_example", "Facade_example", "SignStyle_example", "SignFont_example", "WindowMood_example"), []openapiclient.GetShowroomResponseDataRoomProps{*openapiclient.NewGetShowroomResponseDataRoomProps("Model_example", []float32{float32(123)})}), []openapiclient.UpdateShowroomRequestFixtures{*openapiclient.NewUpdateShowroomRequestFixtures("Id_example", "Display_example", "Label_example", false, []float32{float32(123)}, NullableFloat32(123), NullableFloat32(123))}, []openapiclient.UpdateShowroomRequestPlacements{*openapiclient.NewUpdateShowroomRequestPlacements("FixtureId_example", float32(123), float32(123), "ItemId_example", "UnitId_example")}, *openapiclient.NewUpdateShowroomRequestSettings("Visibility_example", false, []openapiclient.UpdateShowroomRequestSettingsGroupByItem{openapiclient.UpdateShowroomRequestSettingsGroupByItem("brand")}, []openapiclient.UpdateShowroomRequestSettingsSortByItem{openapiclient.UpdateShowroomRequestSettingsSortByItem("brand")}, "Overlay_example")) // UpdateShowroomRequest | 
     storefrontId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Which store (else X-Storefront-Id, else your default store). (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateShowroomById(context.Background(), id).StorefrontId(storefrontId).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateShowroomById(context.Background(), id).UpdateShowroomRequest(updateShowroomRequest).StorefrontId(storefrontId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateShowroomById``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19215,6 +19863,7 @@ Other parameters are passed through a pointer to a apiUpdateShowroomByIdRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateShowroomRequest** | **UpdateShowroomRequest** |  | 
  **storefrontId** | **string** | Which store (else X-Storefront-Id, else your default store). | 
 
 ### Return type
@@ -19227,7 +19876,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -19303,7 +19952,7 @@ Name | Type | Description  | Notes
 
 ## UpdateSpatialSceneNode
 
-> UpdateSpatialSceneNodeResponse UpdateSpatialSceneNode(ctx, id, nodeId).Execute()
+> UpdateSpatialSceneNodeResponse UpdateSpatialSceneNode(ctx, id, nodeId).UpdateSpatialSceneNodeRequest(updateSpatialSceneNodeRequest).Execute()
 
 Move a rack in one of your warehouse rooms (position in metres).
 
@@ -19322,10 +19971,11 @@ import (
 func main() {
     id := "id_example" // string | 
     nodeId := "nodeId_example" // string | 
+    updateSpatialSceneNodeRequest := *openapiclient.NewUpdateSpatialSceneNodeRequest([]float32{float32(123)}) // UpdateSpatialSceneNodeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateSpatialSceneNode(context.Background(), id, nodeId).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateSpatialSceneNode(context.Background(), id, nodeId).UpdateSpatialSceneNodeRequest(updateSpatialSceneNodeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateSpatialSceneNode``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19353,6 +20003,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateSpatialSceneNodeRequest** | **UpdateSpatialSceneNodeRequest** |  | 
 
 ### Return type
 
@@ -19364,7 +20015,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -19373,7 +20024,7 @@ Name | Type | Description  | Notes
 
 ## UpdateSpatialSceneSetting
 
-> SpatialSceneResponse UpdateSpatialSceneSetting(ctx, id).Execute()
+> SpatialSceneResponse UpdateSpatialSceneSetting(ctx, id).UpdateSpatialSceneSettingRequest(updateSpatialSceneSettingRequest).Execute()
 
 How one of your rooms is laid out and lit: grouping and sort keys, theme, overlay and the arrival camera. Cosmetics and the shop layout have their own writers.
 
@@ -19391,10 +20042,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateSpatialSceneSettingRequest := *openapiclient.NewUpdateSpatialSceneSettingRequest() // UpdateSpatialSceneSettingRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateSpatialSceneSetting(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateSpatialSceneSetting(context.Background(), id).UpdateSpatialSceneSettingRequest(updateSpatialSceneSettingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateSpatialSceneSetting``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19420,6 +20072,7 @@ Other parameters are passed through a pointer to a apiUpdateSpatialSceneSettingR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateSpatialSceneSettingRequest** | **UpdateSpatialSceneSettingRequest** |  | 
 
 ### Return type
 
@@ -19431,7 +20084,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -19440,7 +20093,7 @@ Name | Type | Description  | Notes
 
 ## UpdateSpatialSceneShopLayout
 
-> UpdateSpatialSceneShopLayoutResponse UpdateSpatialSceneShopLayout(ctx, id).Execute()
+> UpdateSpatialSceneShopLayoutResponse UpdateSpatialSceneShopLayout(ctx, id).UpdateSpatialSceneShopLayoutRequest(updateSpatialSceneShopLayoutRequest).Execute()
 
 Save your shop room's sections and displays (validated server-side; the response is the stored layout).
 
@@ -19458,10 +20111,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateSpatialSceneShopLayoutRequest := *openapiclient.NewUpdateSpatialSceneShopLayoutRequest(interface{}(123)) // UpdateSpatialSceneShopLayoutRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateSpatialSceneShopLayout(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateSpatialSceneShopLayout(context.Background(), id).UpdateSpatialSceneShopLayoutRequest(updateSpatialSceneShopLayoutRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateSpatialSceneShopLayout``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19487,6 +20141,7 @@ Other parameters are passed through a pointer to a apiUpdateSpatialSceneShopLayo
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateSpatialSceneShopLayoutRequest** | **UpdateSpatialSceneShopLayoutRequest** |  | 
 
 ### Return type
 
@@ -19498,7 +20153,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -19507,7 +20162,7 @@ Name | Type | Description  | Notes
 
 ## UpdateSpatialSceneWindow
 
-> UpdateSpatialSceneWindowResponse UpdateSpatialSceneWindow(ctx, id).Execute()
+> UpdateSpatialSceneWindowResponse UpdateSpatialSceneWindow(ctx, id).UpdateBrandDropListingRequest(updateBrandDropListingRequest).Execute()
 
 Choose up to three of your live Crossly listings for the street window of your shop, in slot order. Picks that sell drop out and the newest fill in; an empty list goes back to newest first.
 
@@ -19525,10 +20180,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateBrandDropListingRequest := *openapiclient.NewUpdateBrandDropListingRequest([]string{"ListingIds_example"}) // UpdateBrandDropListingRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateSpatialSceneWindow(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateSpatialSceneWindow(context.Background(), id).UpdateBrandDropListingRequest(updateBrandDropListingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateSpatialSceneWindow``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19554,6 +20210,7 @@ Other parameters are passed through a pointer to a apiUpdateSpatialSceneWindowRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateBrandDropListingRequest** | **UpdateBrandDropListingRequest** |  | 
 
 ### Return type
 
@@ -19565,7 +20222,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -19641,7 +20298,7 @@ Name | Type | Description  | Notes
 
 ## UpdateSpatialStreetOwned
 
-> SpatialStreetResponse UpdateSpatialStreetOwned(ctx, id).Execute()
+> SpatialStreetResponse UpdateSpatialStreetOwned(ctx, id).UpdateSpatialStreetOwnedRequest(updateSpatialStreetOwnedRequest).Execute()
 
 Who may open a shop on a street you own (open, apply or invite).
 
@@ -19659,10 +20316,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateSpatialStreetOwnedRequest := *openapiclient.NewUpdateSpatialStreetOwnedRequest("Admission_example") // UpdateSpatialStreetOwnedRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateSpatialStreetOwned(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateSpatialStreetOwned(context.Background(), id).UpdateSpatialStreetOwnedRequest(updateSpatialStreetOwnedRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateSpatialStreetOwned``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19688,6 +20346,7 @@ Other parameters are passed through a pointer to a apiUpdateSpatialStreetOwnedRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateSpatialStreetOwnedRequest** | **UpdateSpatialStreetOwnedRequest** |  | 
 
 ### Return type
 
@@ -19699,7 +20358,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -19708,7 +20367,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldAttendant
 
-> UpdateWorldAttendantResponse UpdateWorldAttendant(ctx).Execute()
+> UpdateWorldAttendantResponse UpdateWorldAttendant(ctx).UpdateWorldAttendantRequest(updateWorldAttendantRequest).Execute()
 
 Create or replace your AI attendant (BYOK: switching it on needs your AI key).
 
@@ -19725,10 +20384,11 @@ import (
 )
 
 func main() {
+    updateWorldAttendantRequest := *openapiclient.NewUpdateWorldAttendantRequest("Name_example", "Brain_example", false, *openapiclient.NewUpdateWorldAttendantRequestAppearance("AvatarModel_example", "Outfit_example", *openapiclient.NewGetWorldAttendantResponseDataAttendantAppearanceColours("Primary_example", "Accent_example")), *openapiclient.NewGetWorldAttendantResponseDataAttendantPersonality("Tone_example", "Verbosity_example", "Greeting_example", []string{"Catchphrases_example"}), *openapiclient.NewUpdateWorldAttendantRequestKnowledge(false, false, []openapiclient.UpdateWorldAttendantRequestKnowledgeFaqs{*openapiclient.NewUpdateWorldAttendantRequestKnowledgeFaqs("Q_example", "A_example")}), []openapiclient.UpdateWorldAttendantRequestLanguagesItem{openapiclient.UpdateWorldAttendantRequestLanguagesItem("it")}, *openapiclient.NewGetWorldAttendantResponseDataAttendantAllowedActions(false, *openapiclient.NewGetWorldAttendantResponseDataAttendantAllowedActionsOffers(false, float32(123)), *openapiclient.NewGetWorldAttendantResponseDataAttendantAllowedActionsHolds(false, float32(123)), false), []string{"ShowroomIds_example"}) // UpdateWorldAttendantRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldAttendant(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldAttendant(context.Background()).UpdateWorldAttendantRequest(updateWorldAttendantRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldAttendant``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19740,12 +20400,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateWorldAttendantRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldAttendantRequest** | **UpdateWorldAttendantRequest** |  | 
 
 ### Return type
 
@@ -19757,7 +20421,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldAttendantReques
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -19766,7 +20430,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldAttendantReques
 
 ## UpdateWorldAvatarIdentity
 
-> UpdateWorldAvatarIdentityResponse UpdateWorldAvatarIdentity(ctx).Execute()
+> UpdateWorldAvatarIdentityResponse UpdateWorldAvatarIdentity(ctx).UpdateWorldAvatarIdentityRequest(updateWorldAvatarIdentityRequest).Execute()
 
 Choose named or anonymous. Rooms you are already in keep the old answer until you rejoin.
 
@@ -19783,10 +20447,11 @@ import (
 )
 
 func main() {
+    updateWorldAvatarIdentityRequest := *openapiclient.NewUpdateWorldAvatarIdentityRequest("Choice_example") // UpdateWorldAvatarIdentityRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldAvatarIdentity(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldAvatarIdentity(context.Background()).UpdateWorldAvatarIdentityRequest(updateWorldAvatarIdentityRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldAvatarIdentity``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19798,12 +20463,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateWorldAvatarIdentityRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldAvatarIdentityRequest** | **UpdateWorldAvatarIdentityRequest** |  | 
 
 ### Return type
 
@@ -19815,7 +20484,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldAvatarIdentityR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -19824,7 +20493,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldAvatarIdentityR
 
 ## UpdateWorldAvatarLook
 
-> UpdateWorldAvatarLookResponse UpdateWorldAvatarLook(ctx).Execute()
+> UpdateWorldAvatarLookResponse UpdateWorldAvatarLook(ctx).UpdateWorldAvatarLookRequest(updateWorldAvatarLookRequest).Execute()
 
 Save your world look to the account, so every device starts from it. look: null stays anonymous. appearance.outfit = { top, outer, bottom, shoes, hat } picks the basic outfit (GET /v1/world/avatar/basics).
 
@@ -19841,10 +20510,11 @@ import (
 )
 
 func main() {
+    updateWorldAvatarLookRequest := *openapiclient.NewUpdateWorldAvatarLookRequest(interface{}(123), map[string]interface{}{"key": interface{}(123)}) // UpdateWorldAvatarLookRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldAvatarLook(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldAvatarLook(context.Background()).UpdateWorldAvatarLookRequest(updateWorldAvatarLookRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldAvatarLook``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19856,12 +20526,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateWorldAvatarLookRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldAvatarLookRequest** | **UpdateWorldAvatarLookRequest** |  | 
 
 ### Return type
 
@@ -19873,7 +20547,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldAvatarLookReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -19940,7 +20614,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldAvatarNftBadgeR
 
 ## UpdateWorldCapabilityWear
 
-> GetWorldCapabilityWearResponse UpdateWorldCapabilityWear(ctx).Execute()
+> GetWorldCapabilityWearResponse UpdateWorldCapabilityWear(ctx).UpdateWorldCapabilityWearRequest(updateWorldCapabilityWearRequest).Execute()
 
 Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or pass refId null to take it off. Its collection must declare a wear capability for that slot.
 
@@ -19957,10 +20631,11 @@ import (
 )
 
 func main() {
+    updateWorldCapabilityWearRequest := *openapiclient.NewUpdateWorldCapabilityWearRequest("Slot_example", "RefId_example") // UpdateWorldCapabilityWearRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldCapabilityWear(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldCapabilityWear(context.Background()).UpdateWorldCapabilityWearRequest(updateWorldCapabilityWearRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldCapabilityWear``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -19972,12 +20647,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateWorldCapabilityWearRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldCapabilityWearRequest** | **UpdateWorldCapabilityWearRequest** |  | 
 
 ### Return type
 
@@ -19989,7 +20668,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldCapabilityWearR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -20068,7 +20747,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldControl
 
-> GetWorldControlResponse UpdateWorldControl(ctx).Execute()
+> GetWorldControlResponse UpdateWorldControl(ctx).UpdateWorldControlRequest(updateWorldControlRequest).Execute()
 
 Save your world controls settings to the account (any subset of prefs; out-of-range values take the default) and/or mark the controls tutorial seen.
 
@@ -20085,10 +20764,11 @@ import (
 )
 
 func main() {
+    updateWorldControlRequest := *openapiclient.NewUpdateWorldControlRequest() // UpdateWorldControlRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldControl(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldControl(context.Background()).UpdateWorldControlRequest(updateWorldControlRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldControl``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -20100,12 +20780,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateWorldControlRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldControlRequest** | **UpdateWorldControlRequest** |  | 
 
 ### Return type
 
@@ -20117,7 +20801,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldControlRequest 
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -20126,7 +20810,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldControlRequest 
 
 ## UpdateWorldConventionHall
 
-> UpdateWorldConventionHallResponse UpdateWorldConventionHall(ctx, id).Execute()
+> UpdateWorldConventionHallResponse UpdateWorldConventionHall(ctx, id).UpdateWorldConventionHallRequest(updateWorldConventionHallRequest).Execute()
 
 Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisles, too many booths or a booth with a seller removed.
 
@@ -20144,10 +20828,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateWorldConventionHallRequest := *openapiclient.NewUpdateWorldConventionHallRequest(interface{}(123), float32(123)) // UpdateWorldConventionHallRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldConventionHall(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldConventionHall(context.Background(), id).UpdateWorldConventionHallRequest(updateWorldConventionHallRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldConventionHall``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -20173,6 +20858,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldConventionHallR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldConventionHallRequest** | **UpdateWorldConventionHallRequest** |  | 
 
 ### Return type
 
@@ -20184,7 +20870,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -20193,7 +20879,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldConventionMyBooth
 
-> UpdateWorldConventionMyBoothResponse UpdateWorldConventionMyBooth(ctx, id).Execute()
+> UpdateWorldConventionMyBoothResponse UpdateWorldConventionMyBooth(ctx, id).UpdateBrandDropListingRequest(updateBrandDropListingRequest).Execute()
 
 Pick what your booth shows: { listingIds } — any of your live listings, up to the tier’s capacity.
 
@@ -20211,10 +20897,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateBrandDropListingRequest := *openapiclient.NewUpdateBrandDropListingRequest([]string{"ListingIds_example"}) // UpdateBrandDropListingRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldConventionMyBooth(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldConventionMyBooth(context.Background(), id).UpdateBrandDropListingRequest(updateBrandDropListingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldConventionMyBooth``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -20240,6 +20927,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldConventionMyBoo
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateBrandDropListingRequest** | **UpdateBrandDropListingRequest** |  | 
 
 ### Return type
 
@@ -20251,7 +20939,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -20260,7 +20948,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldConventionStatus
 
-> UpdateWorldConventionStatusResponse UpdateWorldConventionStatus(ctx, id).Execute()
+> UpdateWorldConventionStatusResponse UpdateWorldConventionStatus(ctx, id).UpdateWorldConventionStatusRequest(updateWorldConventionStatusRequest).Execute()
 
 Open, start, end or cancel a convention you host.
 
@@ -20278,10 +20966,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateWorldConventionStatusRequest := *openapiclient.NewUpdateWorldConventionStatusRequest("Status_example") // UpdateWorldConventionStatusRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldConventionStatus(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldConventionStatus(context.Background(), id).UpdateWorldConventionStatusRequest(updateWorldConventionStatusRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldConventionStatus``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -20307,6 +20996,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldConventionStatu
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldConventionStatusRequest** | **UpdateWorldConventionStatusRequest** |  | 
 
 ### Return type
 
@@ -20318,7 +21008,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -20327,7 +21017,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldCosmDesignChainAutoUnlock
 
-> CreateCosmDesignerChainAutoUnlockResponse UpdateWorldCosmDesignChainAutoUnlock(ctx, id).Execute()
+> CreateCosmDesignerChainAutoUnlockResponse UpdateWorldCosmDesignChainAutoUnlock(ctx, id).EnabledRequest(enabledRequest).Execute()
 
 Opt one of your COSM designs in or out of the free chain unlock it earns when popular (on by default). Answers its popularity.
 
@@ -20345,10 +21035,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    enabledRequest := *openapiclient.NewEnabledRequest(false) // EnabledRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldCosmDesignChainAutoUnlock(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldCosmDesignChainAutoUnlock(context.Background(), id).EnabledRequest(enabledRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldCosmDesignChainAutoUnlock``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -20374,6 +21065,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldCosmDesignChain
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **enabledRequest** | **EnabledRequest** |  | 
 
 ### Return type
 
@@ -20385,7 +21077,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -20457,7 +21149,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldFitValueShare
 
-> UpdateWorldFitValueShareResponse UpdateWorldFitValueShare(ctx).Execute()
+> UpdateWorldFitValueShareResponse UpdateWorldFitValueShare(ctx).UpdateWorldFitValueShareRequest(updateWorldFitValueShareRequest).Execute()
 
 Whether people in a room can see what your outfit is worth.
 
@@ -20474,10 +21166,11 @@ import (
 )
 
 func main() {
+    updateWorldFitValueShareRequest := *openapiclient.NewUpdateWorldFitValueShareRequest(false) // UpdateWorldFitValueShareRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldFitValueShare(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldFitValueShare(context.Background()).UpdateWorldFitValueShareRequest(updateWorldFitValueShareRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldFitValueShare``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -20489,12 +21182,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateWorldFitValueShareRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldFitValueShareRequest** | **UpdateWorldFitValueShareRequest** |  | 
 
 ### Return type
 
@@ -20506,7 +21203,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldFitValueShareRe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -20515,7 +21212,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldFitValueShareRe
 
 ## UpdateWorldHome
 
-> WorldHomeResponse UpdateWorldHome(ctx).Execute()
+> WorldHomeResponse UpdateWorldHome(ctx).UpdateWorldHomeRequest(updateWorldHomeRequest).Execute()
 
 Your home: privacy (open, friends, private), theme, and wall, floor and mood decor you hold.
 
@@ -20532,10 +21229,11 @@ import (
 )
 
 func main() {
+    updateWorldHomeRequest := *openapiclient.NewUpdateWorldHomeRequest() // UpdateWorldHomeRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldHome(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldHome(context.Background()).UpdateWorldHomeRequest(updateWorldHomeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldHome``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -20547,12 +21245,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateWorldHomeRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldHomeRequest** | **UpdateWorldHomeRequest** |  | 
 
 ### Return type
 
@@ -20564,7 +21266,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldHomeRequest str
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -20636,7 +21338,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldHomeLayout
 
-> WorldHomeResponse UpdateWorldHomeLayout(ctx).Execute()
+> WorldHomeResponse UpdateWorldHomeLayout(ctx).UpdateWorldHomeLayoutRequest(updateWorldHomeLayoutRequest).Execute()
 
 Arrange your home: the full layout (up to 200 pieces you own), validated server-side.
 
@@ -20653,10 +21355,11 @@ import (
 )
 
 func main() {
+    updateWorldHomeLayoutRequest := *openapiclient.NewUpdateWorldHomeLayoutRequest([]interface{}{nil}) // UpdateWorldHomeLayoutRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldHomeLayout(context.Background()).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldHomeLayout(context.Background()).UpdateWorldHomeLayoutRequest(updateWorldHomeLayoutRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldHomeLayout``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -20668,12 +21371,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateWorldHomeLayoutRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldHomeLayoutRequest** | **UpdateWorldHomeLayoutRequest** |  | 
 
 ### Return type
 
@@ -20685,7 +21392,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldHomeLayoutReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -20694,7 +21401,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldHomeLayoutReque
 
 ## UpdateWorldHomeLayoutBySlug
 
-> WorldHomeResponse UpdateWorldHomeLayoutBySlug(ctx, slug).Execute()
+> WorldHomeResponse UpdateWorldHomeLayoutBySlug(ctx, slug).UpdateWorldHomeLayoutRequest(updateWorldHomeLayoutRequest).Execute()
 
 Rearrange a home you co-build (never adding the owner bought pieces).
 
@@ -20712,10 +21419,11 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    updateWorldHomeLayoutRequest := *openapiclient.NewUpdateWorldHomeLayoutRequest([]interface{}{nil}) // UpdateWorldHomeLayoutRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldHomeLayoutBySlug(context.Background(), slug).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldHomeLayoutBySlug(context.Background(), slug).UpdateWorldHomeLayoutRequest(updateWorldHomeLayoutRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldHomeLayoutBySlug``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -20741,6 +21449,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldHomeLayoutBySlu
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldHomeLayoutRequest** | **UpdateWorldHomeLayoutRequest** |  | 
 
 ### Return type
 
@@ -20752,7 +21461,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -20761,7 +21470,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldInteractiveDesignDraft
 
-> UpdateWorldInteractiveDesignDraftResponse UpdateWorldInteractiveDesignDraft(ctx, id).Execute()
+> UpdateWorldInteractiveDesignDraftResponse UpdateWorldInteractiveDesignDraft(ctx, id).UpdateWorldInteractiveDesignDraftRequest(updateWorldInteractiveDesignDraftRequest).Execute()
 
 Save the draft MML source (up to 64 KB); the response carries its static check.
 
@@ -20779,10 +21488,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateWorldInteractiveDesignDraftRequest := *openapiclient.NewUpdateWorldInteractiveDesignDraftRequest("Source_example") // UpdateWorldInteractiveDesignDraftRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldInteractiveDesignDraft(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldInteractiveDesignDraft(context.Background(), id).UpdateWorldInteractiveDesignDraftRequest(updateWorldInteractiveDesignDraftRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldInteractiveDesignDraft``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -20808,6 +21518,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldInteractiveDesi
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldInteractiveDesignDraftRequest** | **UpdateWorldInteractiveDesignDraftRequest** |  | 
 
 ### Return type
 
@@ -20819,7 +21530,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -20828,7 +21539,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldListingHoldersOnly
 
-> UpdateWorldListingHoldersOnlyResponse UpdateWorldListingHoldersOnly(ctx, id).Execute()
+> UpdateWorldListingHoldersOnlyResponse UpdateWorldListingHoldersOnly(ctx, id).EnabledRequest(enabledRequest).Execute()
 
 Reserve one of your listings for holders of a collection you declared a holders_only perk for (or release it). Checkout refuses anybody else.
 
@@ -20846,10 +21557,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    enabledRequest := *openapiclient.NewEnabledRequest(false) // EnabledRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldListingHoldersOnly(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldListingHoldersOnly(context.Background(), id).EnabledRequest(enabledRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldListingHoldersOnly``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -20875,6 +21587,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldListingHoldersO
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **enabledRequest** | **EnabledRequest** |  | 
 
 ### Return type
 
@@ -20886,7 +21599,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -21027,7 +21740,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldPropertyPlotPhoto
 
-> UpdateWorldPropertyPlotPhotoResponse UpdateWorldPropertyPlotPhoto(ctx, plotId).Execute()
+> UpdateWorldPropertyPlotPhotoResponse UpdateWorldPropertyPlotPhoto(ctx, plotId).UpdateWorldPropertyPlotPhotoRequest(updateWorldPropertyPlotPhotoRequest).Execute()
 
 Store a plot's photo: an image of its frontage you uploaded through POST .../photo/upload-url, a render (buildKey must be the plot's current one) or an in-world capture.
 
@@ -21045,10 +21758,11 @@ import (
 
 func main() {
     plotId := "plotId_example" // string | 
+    updateWorldPropertyPlotPhotoRequest := *openapiclient.NewUpdateWorldPropertyPlotPhotoRequest("Url_example", "BuildKey_example") // UpdateWorldPropertyPlotPhotoRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldPropertyPlotPhoto(context.Background(), plotId).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldPropertyPlotPhoto(context.Background(), plotId).UpdateWorldPropertyPlotPhotoRequest(updateWorldPropertyPlotPhotoRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldPropertyPlotPhoto``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -21074,6 +21788,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldPropertyPlotPho
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldPropertyPlotPhotoRequest** | **UpdateWorldPropertyPlotPhotoRequest** |  | 
 
 ### Return type
 
@@ -21085,7 +21800,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -21094,7 +21809,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldPropertyRenting
 
-> UpdateWorldPropertyRentingResponse UpdateWorldPropertyRenting(ctx, leaseId).Execute()
+> UpdateWorldPropertyRentingResponse UpdateWorldPropertyRenting(ctx, leaseId).UpdateWorldPropertyRentingRequest(updateWorldPropertyRentingRequest).Execute()
 
 Turn weekly autopay on or off (card leases).
 
@@ -21112,10 +21827,11 @@ import (
 
 func main() {
     leaseId := "leaseId_example" // string | 
+    updateWorldPropertyRentingRequest := *openapiclient.NewUpdateWorldPropertyRentingRequest(false) // UpdateWorldPropertyRentingRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldPropertyRenting(context.Background(), leaseId).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldPropertyRenting(context.Background(), leaseId).UpdateWorldPropertyRentingRequest(updateWorldPropertyRentingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldPropertyRenting``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -21141,6 +21857,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldPropertyRenting
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldPropertyRentingRequest** | **UpdateWorldPropertyRentingRequest** |  | 
 
 ### Return type
 
@@ -21152,7 +21869,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -21291,7 +22008,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldSpace
 
-> UpdateWorldSpaceResponse UpdateWorldSpace(ctx, slug).Execute()
+> UpdateWorldSpaceResponse UpdateWorldSpace(ctx, slug).UpdateWorldSpaceRequest(updateWorldSpaceRequest).Execute()
 
 As host, change a Space name, about or membership.
 
@@ -21309,10 +22026,11 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    updateWorldSpaceRequest := *openapiclient.NewUpdateWorldSpaceRequest() // UpdateWorldSpaceRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldSpace(context.Background(), slug).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldSpace(context.Background(), slug).UpdateWorldSpaceRequest(updateWorldSpaceRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldSpace``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -21338,6 +22056,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldSpaceRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldSpaceRequest** | **UpdateWorldSpaceRequest** |  | 
 
 ### Return type
 
@@ -21349,7 +22068,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -21425,7 +22144,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldStaffPosting
 
-> WorldStaffPostingResponse UpdateWorldStaffPosting(ctx, id).Execute()
+> WorldStaffPostingResponse UpdateWorldStaffPosting(ctx, id).CreateWorldStaffPostingRequest(createWorldStaffPostingRequest).Execute()
 
 Replace a posting; its future unstaffed shifts are re-made.
 
@@ -21443,10 +22162,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWorldStaffPostingRequest := *openapiclient.NewCreateWorldStaffPostingRequest("TargetKind_example", "TargetId_example", "Role_example", "Title_example", "Visibility_example", *openapiclient.NewCreateWorldStaffPostingRequestPay("Rail_example", "Basis_example"), "Timezone_example", *openapiclient.NewCreateWorldStaffPostingRequestRecurrence("Freq_example"), "StartsAt_example", "EndsAt_example", float32(123)) // CreateWorldStaffPostingRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldStaffPosting(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldStaffPosting(context.Background(), id).CreateWorldStaffPostingRequest(createWorldStaffPostingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldStaffPosting``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -21472,6 +22192,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldStaffPostingReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldStaffPostingRequest** | **CreateWorldStaffPostingRequest** |  | 
 
 ### Return type
 
@@ -21483,7 +22204,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -21559,9 +22280,9 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldStreetOwnedTheme
 
-> UpdateWorldStreetOwnedThemeResponse UpdateWorldStreetOwnedTheme(ctx, id).Execute()
+> UpdateWorldStreetOwnedThemeResponse UpdateWorldStreetOwnedTheme(ctx, id).UpdateWorldStreetOwnedThemeRequest(updateWorldStreetOwnedThemeRequest).Execute()
 
-Set your street's theme.
+Set your store's street theme.
 
 ### Example
 
@@ -21577,10 +22298,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateWorldStreetOwnedThemeRequest := *openapiclient.NewUpdateWorldStreetOwnedThemeRequest("Theme_example") // UpdateWorldStreetOwnedThemeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldApi.UpdateWorldStreetOwnedTheme(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorldApi.UpdateWorldStreetOwnedTheme(context.Background(), id).UpdateWorldStreetOwnedThemeRequest(updateWorldStreetOwnedThemeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldApi.UpdateWorldStreetOwnedTheme``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -21606,6 +22328,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldStreetOwnedThem
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldStreetOwnedThemeRequest** | **UpdateWorldStreetOwnedThemeRequest** |  | 
 
 ### Return type
 
@@ -21617,7 +22340,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

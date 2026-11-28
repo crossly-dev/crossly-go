@@ -19,6 +19,7 @@ import (
 	"strings"
 	"os"
 	"time"
+	"reflect"
 )
 
 // Linger please
@@ -194,8 +195,13 @@ type ApiCreateLiveShipmentShipRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createLiveShipmentShipRequest *CreateLiveShipmentShipRequest
 }
 
+func (r ApiCreateLiveShipmentShipRequest) CreateLiveShipmentShipRequest(createLiveShipmentShipRequest CreateLiveShipmentShipRequest) ApiCreateLiveShipmentShipRequest {
+	r.createLiveShipmentShipRequest = &createLiveShipmentShipRequest
+	return r
+}
 
 func (r ApiCreateLiveShipmentShipRequest) Execute() (*CreateLiveShipmentShipResponse, *http.Response, error) {
 	return r.ApiService.CreateLiveShipmentShipExecute(r)
@@ -237,9 +243,12 @@ func (a *OrdersApiService) CreateLiveShipmentShipExecute(r ApiCreateLiveShipment
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createLiveShipmentShipRequest == nil {
+		return localVarReturnValue, nil, reportError("createLiveShipmentShipRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -255,6 +264,8 @@ func (a *OrdersApiService) CreateLiveShipmentShipExecute(r ApiCreateLiveShipment
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createLiveShipmentShipRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -354,8 +365,13 @@ func (a *OrdersApiService) CreateLiveShipmentShipExecute(r ApiCreateLiveShipment
 type ApiCreateOrderBulkDeleteRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
+	createOrderBulkDeleteRequest *CreateOrderBulkDeleteRequest
 }
 
+func (r ApiCreateOrderBulkDeleteRequest) CreateOrderBulkDeleteRequest(createOrderBulkDeleteRequest CreateOrderBulkDeleteRequest) ApiCreateOrderBulkDeleteRequest {
+	r.createOrderBulkDeleteRequest = &createOrderBulkDeleteRequest
+	return r
+}
 
 func (r ApiCreateOrderBulkDeleteRequest) Execute() (*CreateOrderBulkDeleteResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderBulkDeleteExecute(r)
@@ -394,9 +410,12 @@ func (a *OrdersApiService) CreateOrderBulkDeleteExecute(r ApiCreateOrderBulkDele
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createOrderBulkDeleteRequest == nil {
+		return localVarReturnValue, nil, reportError("createOrderBulkDeleteRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -412,6 +431,8 @@ func (a *OrdersApiService) CreateOrderBulkDeleteExecute(r ApiCreateOrderBulkDele
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderBulkDeleteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -511,8 +532,13 @@ func (a *OrdersApiService) CreateOrderBulkDeleteExecute(r ApiCreateOrderBulkDele
 type ApiCreateOrderBulkExportRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
+	createOrderBulkExportRequest *CreateOrderBulkExportRequest
 }
 
+func (r ApiCreateOrderBulkExportRequest) CreateOrderBulkExportRequest(createOrderBulkExportRequest CreateOrderBulkExportRequest) ApiCreateOrderBulkExportRequest {
+	r.createOrderBulkExportRequest = &createOrderBulkExportRequest
+	return r
+}
 
 func (r ApiCreateOrderBulkExportRequest) Execute() (string, *http.Response, error) {
 	return r.ApiService.CreateOrderBulkExportExecute(r)
@@ -551,9 +577,12 @@ func (a *OrdersApiService) CreateOrderBulkExportExecute(r ApiCreateOrderBulkExpo
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createOrderBulkExportRequest == nil {
+		return localVarReturnValue, nil, reportError("createOrderBulkExportRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -569,6 +598,8 @@ func (a *OrdersApiService) CreateOrderBulkExportExecute(r ApiCreateOrderBulkExpo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderBulkExportRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -668,8 +699,13 @@ func (a *OrdersApiService) CreateOrderBulkExportExecute(r ApiCreateOrderBulkExpo
 type ApiCreateOrderBulkMarkDisputedRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
+	createOrderBulkMarkDisputedRequest *CreateOrderBulkMarkDisputedRequest
 }
 
+func (r ApiCreateOrderBulkMarkDisputedRequest) CreateOrderBulkMarkDisputedRequest(createOrderBulkMarkDisputedRequest CreateOrderBulkMarkDisputedRequest) ApiCreateOrderBulkMarkDisputedRequest {
+	r.createOrderBulkMarkDisputedRequest = &createOrderBulkMarkDisputedRequest
+	return r
+}
 
 func (r ApiCreateOrderBulkMarkDisputedRequest) Execute() (*UpdatedResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderBulkMarkDisputedExecute(r)
@@ -708,9 +744,12 @@ func (a *OrdersApiService) CreateOrderBulkMarkDisputedExecute(r ApiCreateOrderBu
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createOrderBulkMarkDisputedRequest == nil {
+		return localVarReturnValue, nil, reportError("createOrderBulkMarkDisputedRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -726,6 +765,8 @@ func (a *OrdersApiService) CreateOrderBulkMarkDisputedExecute(r ApiCreateOrderBu
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderBulkMarkDisputedRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -825,8 +866,13 @@ func (a *OrdersApiService) CreateOrderBulkMarkDisputedExecute(r ApiCreateOrderBu
 type ApiCreateOrderBulkMarkShippedRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
+	createOrderBulkMarkShippedRequest *CreateOrderBulkMarkShippedRequest
 }
 
+func (r ApiCreateOrderBulkMarkShippedRequest) CreateOrderBulkMarkShippedRequest(createOrderBulkMarkShippedRequest CreateOrderBulkMarkShippedRequest) ApiCreateOrderBulkMarkShippedRequest {
+	r.createOrderBulkMarkShippedRequest = &createOrderBulkMarkShippedRequest
+	return r
+}
 
 func (r ApiCreateOrderBulkMarkShippedRequest) Execute() (*CreateOrderBulkMarkShippedResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderBulkMarkShippedExecute(r)
@@ -865,9 +911,12 @@ func (a *OrdersApiService) CreateOrderBulkMarkShippedExecute(r ApiCreateOrderBul
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createOrderBulkMarkShippedRequest == nil {
+		return localVarReturnValue, nil, reportError("createOrderBulkMarkShippedRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -883,6 +932,8 @@ func (a *OrdersApiService) CreateOrderBulkMarkShippedExecute(r ApiCreateOrderBul
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderBulkMarkShippedRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -982,8 +1033,13 @@ func (a *OrdersApiService) CreateOrderBulkMarkShippedExecute(r ApiCreateOrderBul
 type ApiCreateOrderBulkPackingSlipRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
+	createOrderBulkExportRequest *CreateOrderBulkExportRequest
 }
 
+func (r ApiCreateOrderBulkPackingSlipRequest) CreateOrderBulkExportRequest(createOrderBulkExportRequest CreateOrderBulkExportRequest) ApiCreateOrderBulkPackingSlipRequest {
+	r.createOrderBulkExportRequest = &createOrderBulkExportRequest
+	return r
+}
 
 func (r ApiCreateOrderBulkPackingSlipRequest) Execute() (**os.File, *http.Response, error) {
 	return r.ApiService.CreateOrderBulkPackingSlipExecute(r)
@@ -1022,9 +1078,12 @@ func (a *OrdersApiService) CreateOrderBulkPackingSlipExecute(r ApiCreateOrderBul
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createOrderBulkExportRequest == nil {
+		return localVarReturnValue, nil, reportError("createOrderBulkExportRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1040,6 +1099,8 @@ func (a *OrdersApiService) CreateOrderBulkPackingSlipExecute(r ApiCreateOrderBul
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderBulkExportRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1140,8 +1201,13 @@ type ApiCreateOrderCancelRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createOrderCancelRequest *CreateOrderCancelRequest
 }
 
+func (r ApiCreateOrderCancelRequest) CreateOrderCancelRequest(createOrderCancelRequest CreateOrderCancelRequest) ApiCreateOrderCancelRequest {
+	r.createOrderCancelRequest = &createOrderCancelRequest
+	return r
+}
 
 func (r ApiCreateOrderCancelRequest) Execute() (*CreateOrderCancelResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderCancelExecute(r)
@@ -1185,7 +1251,7 @@ func (a *OrdersApiService) CreateOrderCancelExecute(r ApiCreateOrderCancelReques
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1201,6 +1267,8 @@ func (a *OrdersApiService) CreateOrderCancelExecute(r ApiCreateOrderCancelReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderCancelRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1301,8 +1369,13 @@ type ApiCreateOrderCorrectTrackingRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createOrderCorrectTrackingRequest *CreateOrderCorrectTrackingRequest
 }
 
+func (r ApiCreateOrderCorrectTrackingRequest) CreateOrderCorrectTrackingRequest(createOrderCorrectTrackingRequest CreateOrderCorrectTrackingRequest) ApiCreateOrderCorrectTrackingRequest {
+	r.createOrderCorrectTrackingRequest = &createOrderCorrectTrackingRequest
+	return r
+}
 
 func (r ApiCreateOrderCorrectTrackingRequest) Execute() (*CreateOrderCorrectTrackingResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderCorrectTrackingExecute(r)
@@ -1348,7 +1421,7 @@ func (a *OrdersApiService) CreateOrderCorrectTrackingExecute(r ApiCreateOrderCor
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1364,6 +1437,8 @@ func (a *OrdersApiService) CreateOrderCorrectTrackingExecute(r ApiCreateOrderCor
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderCorrectTrackingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1464,8 +1539,13 @@ type ApiCreateOrderDisputeRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createOrderDisputeRequest *CreateOrderDisputeRequest
 }
 
+func (r ApiCreateOrderDisputeRequest) CreateOrderDisputeRequest(createOrderDisputeRequest CreateOrderDisputeRequest) ApiCreateOrderDisputeRequest {
+	r.createOrderDisputeRequest = &createOrderDisputeRequest
+	return r
+}
 
 func (r ApiCreateOrderDisputeRequest) Execute() (*CreateOrderDisputeResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderDisputeExecute(r)
@@ -1507,9 +1587,12 @@ func (a *OrdersApiService) CreateOrderDisputeExecute(r ApiCreateOrderDisputeRequ
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createOrderDisputeRequest == nil {
+		return localVarReturnValue, nil, reportError("createOrderDisputeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1525,6 +1608,8 @@ func (a *OrdersApiService) CreateOrderDisputeExecute(r ApiCreateOrderDisputeRequ
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderDisputeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1624,8 +1709,13 @@ func (a *OrdersApiService) CreateOrderDisputeExecute(r ApiCreateOrderDisputeRequ
 type ApiCreateOrderImportRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
+	createOrderImportRequest *CreateOrderImportRequest
 }
 
+func (r ApiCreateOrderImportRequest) CreateOrderImportRequest(createOrderImportRequest CreateOrderImportRequest) ApiCreateOrderImportRequest {
+	r.createOrderImportRequest = &createOrderImportRequest
+	return r
+}
 
 func (r ApiCreateOrderImportRequest) Execute() (*CreateOrderImportResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderImportExecute(r)
@@ -1664,9 +1754,12 @@ func (a *OrdersApiService) CreateOrderImportExecute(r ApiCreateOrderImportReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createOrderImportRequest == nil {
+		return localVarReturnValue, nil, reportError("createOrderImportRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1682,6 +1775,8 @@ func (a *OrdersApiService) CreateOrderImportExecute(r ApiCreateOrderImportReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderImportRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1782,8 +1877,13 @@ type ApiCreateOrderLabelRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createOrderLabelRequest *CreateOrderLabelRequest
 }
 
+func (r ApiCreateOrderLabelRequest) CreateOrderLabelRequest(createOrderLabelRequest CreateOrderLabelRequest) ApiCreateOrderLabelRequest {
+	r.createOrderLabelRequest = &createOrderLabelRequest
+	return r
+}
 
 func (r ApiCreateOrderLabelRequest) Execute() (*CreateOrderLabelResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderLabelExecute(r)
@@ -1825,9 +1925,12 @@ func (a *OrdersApiService) CreateOrderLabelExecute(r ApiCreateOrderLabelRequest)
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createOrderLabelRequest == nil {
+		return localVarReturnValue, nil, reportError("createOrderLabelRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1843,6 +1946,176 @@ func (a *OrdersApiService) CreateOrderLabelExecute(r ApiCreateOrderLabelRequest)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderLabelRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiCreateOrderLabelPrintRequest struct {
+	ctx context.Context
+	ApiService *OrdersApiService
+	id string
+	createOrderLabelPrintRequest *CreateOrderLabelPrintRequest
+}
+
+func (r ApiCreateOrderLabelPrintRequest) CreateOrderLabelPrintRequest(createOrderLabelPrintRequest CreateOrderLabelPrintRequest) ApiCreateOrderLabelPrintRequest {
+	r.createOrderLabelPrintRequest = &createOrderLabelPrintRequest
+	return r
+}
+
+func (r ApiCreateOrderLabelPrintRequest) Execute() (*CreateOrderLabelPrintResponse, *http.Response, error) {
+	return r.ApiService.CreateOrderLabelPrintExecute(r)
+}
+
+/*
+CreateOrderLabelPrint Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @return ApiCreateOrderLabelPrintRequest
+*/
+func (a *OrdersApiService) CreateOrderLabelPrint(ctx context.Context, id string) ApiCreateOrderLabelPrintRequest {
+	return ApiCreateOrderLabelPrintRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return CreateOrderLabelPrintResponse
+func (a *OrdersApiService) CreateOrderLabelPrintExecute(r ApiCreateOrderLabelPrintRequest) (*CreateOrderLabelPrintResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CreateOrderLabelPrintResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrdersApiService.CreateOrderLabelPrint")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/orders/{id}/label/print"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.createOrderLabelPrintRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2106,8 +2379,13 @@ type ApiCreateOrderLinkListingRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createOrderLinkListingRequest *CreateOrderLinkListingRequest
 }
 
+func (r ApiCreateOrderLinkListingRequest) CreateOrderLinkListingRequest(createOrderLinkListingRequest CreateOrderLinkListingRequest) ApiCreateOrderLinkListingRequest {
+	r.createOrderLinkListingRequest = &createOrderLinkListingRequest
+	return r
+}
 
 func (r ApiCreateOrderLinkListingRequest) Execute() (*CreateOrderLinkListingResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderLinkListingExecute(r)
@@ -2151,9 +2429,12 @@ func (a *OrdersApiService) CreateOrderLinkListingExecute(r ApiCreateOrderLinkLis
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createOrderLinkListingRequest == nil {
+		return localVarReturnValue, nil, reportError("createOrderLinkListingRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2169,6 +2450,8 @@ func (a *OrdersApiService) CreateOrderLinkListingExecute(r ApiCreateOrderLinkLis
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderLinkListingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2269,8 +2552,13 @@ type ApiCreateOrderMessageRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createOrderMessageRequest *CreateOrderMessageRequest
 }
 
+func (r ApiCreateOrderMessageRequest) CreateOrderMessageRequest(createOrderMessageRequest CreateOrderMessageRequest) ApiCreateOrderMessageRequest {
+	r.createOrderMessageRequest = &createOrderMessageRequest
+	return r
+}
 
 func (r ApiCreateOrderMessageRequest) Execute() (*CreateOrderMessageResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderMessageExecute(r)
@@ -2312,9 +2600,12 @@ func (a *OrdersApiService) CreateOrderMessageExecute(r ApiCreateOrderMessageRequ
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createOrderMessageRequest == nil {
+		return localVarReturnValue, nil, reportError("createOrderMessageRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2330,6 +2621,8 @@ func (a *OrdersApiService) CreateOrderMessageExecute(r ApiCreateOrderMessageRequ
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderMessageRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2597,11 +2890,184 @@ func (a *OrdersApiService) CreateOrderOrderChatExecute(r ApiCreateOrderOrderChat
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiCreateOrderPackScanRequest struct {
+	ctx context.Context
+	ApiService *OrdersApiService
+	id string
+	createOrderPackScanRequest *CreateOrderPackScanRequest
+}
+
+func (r ApiCreateOrderPackScanRequest) CreateOrderPackScanRequest(createOrderPackScanRequest CreateOrderPackScanRequest) ApiCreateOrderPackScanRequest {
+	r.createOrderPackScanRequest = &createOrderPackScanRequest
+	return r
+}
+
+func (r ApiCreateOrderPackScanRequest) Execute() (*CreateOrderPackScanResponse, *http.Response, error) {
+	return r.ApiService.CreateOrderPackScanExecute(r)
+}
+
+/*
+CreateOrderPackScan Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @return ApiCreateOrderPackScanRequest
+*/
+func (a *OrdersApiService) CreateOrderPackScan(ctx context.Context, id string) ApiCreateOrderPackScanRequest {
+	return ApiCreateOrderPackScanRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return CreateOrderPackScanResponse
+func (a *OrdersApiService) CreateOrderPackScanExecute(r ApiCreateOrderPackScanRequest) (*CreateOrderPackScanResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CreateOrderPackScanResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrdersApiService.CreateOrderPackScan")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/orders/{id}/pack-scan"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.createOrderPackScanRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiCreateOrderPickupRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
+	createOrderPickupRequest *CreateOrderPickupRequest
 }
 
+func (r ApiCreateOrderPickupRequest) CreateOrderPickupRequest(createOrderPickupRequest CreateOrderPickupRequest) ApiCreateOrderPickupRequest {
+	r.createOrderPickupRequest = &createOrderPickupRequest
+	return r
+}
 
 func (r ApiCreateOrderPickupRequest) Execute() (*CreateOrderPickupResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderPickupExecute(r)
@@ -2640,9 +3106,12 @@ func (a *OrdersApiService) CreateOrderPickupExecute(r ApiCreateOrderPickupReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createOrderPickupRequest == nil {
+		return localVarReturnValue, nil, reportError("createOrderPickupRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2658,6 +3127,8 @@ func (a *OrdersApiService) CreateOrderPickupExecute(r ApiCreateOrderPickupReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderPickupRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2758,8 +3229,13 @@ type ApiCreateOrderPickupLabelRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createOrderPickupLabelRequest *CreateOrderPickupLabelRequest
 }
 
+func (r ApiCreateOrderPickupLabelRequest) CreateOrderPickupLabelRequest(createOrderPickupLabelRequest CreateOrderPickupLabelRequest) ApiCreateOrderPickupLabelRequest {
+	r.createOrderPickupLabelRequest = &createOrderPickupLabelRequest
+	return r
+}
 
 func (r ApiCreateOrderPickupLabelRequest) Execute() (*CreateOrderPickupLabelResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderPickupLabelExecute(r)
@@ -2803,7 +3279,7 @@ func (a *OrdersApiService) CreateOrderPickupLabelExecute(r ApiCreateOrderPickupL
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2819,6 +3295,8 @@ func (a *OrdersApiService) CreateOrderPickupLabelExecute(r ApiCreateOrderPickupL
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderPickupLabelRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3885,8 +4363,13 @@ type ApiCreateOrderRateRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createOrderRateRequest *CreateOrderRateRequest
 }
 
+func (r ApiCreateOrderRateRequest) CreateOrderRateRequest(createOrderRateRequest CreateOrderRateRequest) ApiCreateOrderRateRequest {
+	r.createOrderRateRequest = &createOrderRateRequest
+	return r
+}
 
 func (r ApiCreateOrderRateRequest) Execute() (*CreateOrderRateResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderRateExecute(r)
@@ -3928,9 +4411,12 @@ func (a *OrdersApiService) CreateOrderRateExecute(r ApiCreateOrderRateRequest) (
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createOrderRateRequest == nil {
+		return localVarReturnValue, nil, reportError("createOrderRateRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3946,6 +4432,8 @@ func (a *OrdersApiService) CreateOrderRateExecute(r ApiCreateOrderRateRequest) (
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderRateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4046,8 +4534,13 @@ type ApiCreateOrderRefundRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createOrderRefundRequest *CreateOrderRefundRequest
 }
 
+func (r ApiCreateOrderRefundRequest) CreateOrderRefundRequest(createOrderRefundRequest CreateOrderRefundRequest) ApiCreateOrderRefundRequest {
+	r.createOrderRefundRequest = &createOrderRefundRequest
+	return r
+}
 
 func (r ApiCreateOrderRefundRequest) Execute() (*CreateOrderRefundResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderRefundExecute(r)
@@ -4094,7 +4587,7 @@ func (a *OrdersApiService) CreateOrderRefundExecute(r ApiCreateOrderRefundReques
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4110,6 +4603,8 @@ func (a *OrdersApiService) CreateOrderRefundExecute(r ApiCreateOrderRefundReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderRefundRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4210,8 +4705,13 @@ type ApiCreateOrderRefundByIdRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createOrderRefundByIdRequest *CreateOrderRefundByIdRequest
 }
 
+func (r ApiCreateOrderRefundByIdRequest) CreateOrderRefundByIdRequest(createOrderRefundByIdRequest CreateOrderRefundByIdRequest) ApiCreateOrderRefundByIdRequest {
+	r.createOrderRefundByIdRequest = &createOrderRefundByIdRequest
+	return r
+}
 
 func (r ApiCreateOrderRefundByIdRequest) Execute() (*CreateOrderRefundByIdResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderRefundByIdExecute(r)
@@ -4255,7 +4755,7 @@ func (a *OrdersApiService) CreateOrderRefundByIdExecute(r ApiCreateOrderRefundBy
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4271,6 +4771,8 @@ func (a *OrdersApiService) CreateOrderRefundByIdExecute(r ApiCreateOrderRefundBy
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderRefundByIdRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4372,8 +4874,13 @@ type ApiCreateOrderRefundResolveRequest struct {
 	ApiService *OrdersApiService
 	id string
 	refundId string
+	createOrderRefundResolveRequest *CreateOrderRefundResolveRequest
 }
 
+func (r ApiCreateOrderRefundResolveRequest) CreateOrderRefundResolveRequest(createOrderRefundResolveRequest CreateOrderRefundResolveRequest) ApiCreateOrderRefundResolveRequest {
+	r.createOrderRefundResolveRequest = &createOrderRefundResolveRequest
+	return r
+}
 
 func (r ApiCreateOrderRefundResolveRequest) Execute() (*ListOrderRefundsItem, *http.Response, error) {
 	return r.ApiService.CreateOrderRefundResolveExecute(r)
@@ -4420,7 +4927,7 @@ func (a *OrdersApiService) CreateOrderRefundResolveExecute(r ApiCreateOrderRefun
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4436,6 +4943,8 @@ func (a *OrdersApiService) CreateOrderRefundResolveExecute(r ApiCreateOrderRefun
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderRefundResolveRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4535,8 +5044,13 @@ func (a *OrdersApiService) CreateOrderRefundResolveExecute(r ApiCreateOrderRefun
 type ApiCreateOrderScanFormRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
+	createOrderScanFormRequest *CreateOrderScanFormRequest
 }
 
+func (r ApiCreateOrderScanFormRequest) CreateOrderScanFormRequest(createOrderScanFormRequest CreateOrderScanFormRequest) ApiCreateOrderScanFormRequest {
+	r.createOrderScanFormRequest = &createOrderScanFormRequest
+	return r
+}
 
 func (r ApiCreateOrderScanFormRequest) Execute() (*CreateOrderScanFormResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderScanFormExecute(r)
@@ -4577,7 +5091,7 @@ func (a *OrdersApiService) CreateOrderScanFormExecute(r ApiCreateOrderScanFormRe
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4593,6 +5107,8 @@ func (a *OrdersApiService) CreateOrderScanFormExecute(r ApiCreateOrderScanFormRe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderScanFormRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4693,8 +5209,13 @@ type ApiCreateOrderTrackingRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createOrderTrackingRequest *CreateOrderTrackingRequest
 }
 
+func (r ApiCreateOrderTrackingRequest) CreateOrderTrackingRequest(createOrderTrackingRequest CreateOrderTrackingRequest) ApiCreateOrderTrackingRequest {
+	r.createOrderTrackingRequest = &createOrderTrackingRequest
+	return r
+}
 
 func (r ApiCreateOrderTrackingRequest) Execute() (*CreateOrderTrackingResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderTrackingExecute(r)
@@ -4736,9 +5257,12 @@ func (a *OrdersApiService) CreateOrderTrackingExecute(r ApiCreateOrderTrackingRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createOrderTrackingRequest == nil {
+		return localVarReturnValue, nil, reportError("createOrderTrackingRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4754,6 +5278,8 @@ func (a *OrdersApiService) CreateOrderTrackingExecute(r ApiCreateOrderTrackingRe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderTrackingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4854,8 +5380,13 @@ type ApiCreateOrderWhatnotLabelRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createOrderWhatnotLabelRequest *CreateOrderWhatnotLabelRequest
 }
 
+func (r ApiCreateOrderWhatnotLabelRequest) CreateOrderWhatnotLabelRequest(createOrderWhatnotLabelRequest CreateOrderWhatnotLabelRequest) ApiCreateOrderWhatnotLabelRequest {
+	r.createOrderWhatnotLabelRequest = &createOrderWhatnotLabelRequest
+	return r
+}
 
 func (r ApiCreateOrderWhatnotLabelRequest) Execute() (*CreateOrderWhatnotLabelResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderWhatnotLabelExecute(r)
@@ -4899,7 +5430,7 @@ func (a *OrdersApiService) CreateOrderWhatnotLabelExecute(r ApiCreateOrderWhatno
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4915,6 +5446,8 @@ func (a *OrdersApiService) CreateOrderWhatnotLabelExecute(r ApiCreateOrderWhatno
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderWhatnotLabelRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5015,8 +5548,13 @@ type ApiCreateOrderWhatnotPackageRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createOrderWhatnotPackageRequest *CreateOrderWhatnotPackageRequest
 }
 
+func (r ApiCreateOrderWhatnotPackageRequest) CreateOrderWhatnotPackageRequest(createOrderWhatnotPackageRequest CreateOrderWhatnotPackageRequest) ApiCreateOrderWhatnotPackageRequest {
+	r.createOrderWhatnotPackageRequest = &createOrderWhatnotPackageRequest
+	return r
+}
 
 func (r ApiCreateOrderWhatnotPackageRequest) Execute() (*GetOrderWhatnotShipmentResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderWhatnotPackageExecute(r)
@@ -5058,9 +5596,12 @@ func (a *OrdersApiService) CreateOrderWhatnotPackageExecute(r ApiCreateOrderWhat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createOrderWhatnotPackageRequest == nil {
+		return localVarReturnValue, nil, reportError("createOrderWhatnotPackageRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5076,6 +5617,8 @@ func (a *OrdersApiService) CreateOrderWhatnotPackageExecute(r ApiCreateOrderWhat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderWhatnotPackageRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5176,8 +5719,13 @@ type ApiCreateOrderWhatnotPackageQuoteRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createOrderWhatnotPackageRequest *CreateOrderWhatnotPackageRequest
 }
 
+func (r ApiCreateOrderWhatnotPackageQuoteRequest) CreateOrderWhatnotPackageRequest(createOrderWhatnotPackageRequest CreateOrderWhatnotPackageRequest) ApiCreateOrderWhatnotPackageQuoteRequest {
+	r.createOrderWhatnotPackageRequest = &createOrderWhatnotPackageRequest
+	return r
+}
 
 func (r ApiCreateOrderWhatnotPackageQuoteRequest) Execute() (*CreateOrderWhatnotPackageQuoteResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderWhatnotPackageQuoteExecute(r)
@@ -5219,9 +5767,12 @@ func (a *OrdersApiService) CreateOrderWhatnotPackageQuoteExecute(r ApiCreateOrde
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createOrderWhatnotPackageRequest == nil {
+		return localVarReturnValue, nil, reportError("createOrderWhatnotPackageRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5237,6 +5788,8 @@ func (a *OrdersApiService) CreateOrderWhatnotPackageQuoteExecute(r ApiCreateOrde
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderWhatnotPackageRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5659,8 +6212,13 @@ type ApiCreateRentalClaimRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createRentalClaimRequest *CreateRentalClaimRequest
 }
 
+func (r ApiCreateRentalClaimRequest) CreateRentalClaimRequest(createRentalClaimRequest CreateRentalClaimRequest) ApiCreateRentalClaimRequest {
+	r.createRentalClaimRequest = &createRentalClaimRequest
+	return r
+}
 
 func (r ApiCreateRentalClaimRequest) Execute() (*RentalResponse, *http.Response, error) {
 	return r.ApiService.CreateRentalClaimExecute(r)
@@ -5702,9 +6260,12 @@ func (a *OrdersApiService) CreateRentalClaimExecute(r ApiCreateRentalClaimReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createRentalClaimRequest == nil {
+		return localVarReturnValue, nil, reportError("createRentalClaimRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5720,6 +6281,8 @@ func (a *OrdersApiService) CreateRentalClaimExecute(r ApiCreateRentalClaimReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createRentalClaimRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -6143,8 +6706,13 @@ type ApiCreateRentalExtensionDecideRequest struct {
 	ApiService *OrdersApiService
 	id string
 	extensionId string
+	createRentalExtensionDecideRequest *CreateRentalExtensionDecideRequest
 }
 
+func (r ApiCreateRentalExtensionDecideRequest) CreateRentalExtensionDecideRequest(createRentalExtensionDecideRequest CreateRentalExtensionDecideRequest) ApiCreateRentalExtensionDecideRequest {
+	r.createRentalExtensionDecideRequest = &createRentalExtensionDecideRequest
+	return r
+}
 
 func (r ApiCreateRentalExtensionDecideRequest) Execute() (*CreateRentalExtensionDecideResponse, *http.Response, error) {
 	return r.ApiService.CreateRentalExtensionDecideExecute(r)
@@ -6189,9 +6757,12 @@ func (a *OrdersApiService) CreateRentalExtensionDecideExecute(r ApiCreateRentalE
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createRentalExtensionDecideRequest == nil {
+		return localVarReturnValue, nil, reportError("createRentalExtensionDecideRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -6207,6 +6778,8 @@ func (a *OrdersApiService) CreateRentalExtensionDecideExecute(r ApiCreateRentalE
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createRentalExtensionDecideRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -6307,8 +6880,13 @@ type ApiCreateRentalInspectRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createRentalInspectRequest *CreateRentalInspectRequest
 }
 
+func (r ApiCreateRentalInspectRequest) CreateRentalInspectRequest(createRentalInspectRequest CreateRentalInspectRequest) ApiCreateRentalInspectRequest {
+	r.createRentalInspectRequest = &createRentalInspectRequest
+	return r
+}
 
 func (r ApiCreateRentalInspectRequest) Execute() (*RentalResponse, *http.Response, error) {
 	return r.ApiService.CreateRentalInspectExecute(r)
@@ -6352,7 +6930,7 @@ func (a *OrdersApiService) CreateRentalInspectExecute(r ApiCreateRentalInspectRe
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -6368,6 +6946,8 @@ func (a *OrdersApiService) CreateRentalInspectExecute(r ApiCreateRentalInspectRe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createRentalInspectRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -7112,8 +7692,13 @@ type ApiCreateRentalShippedRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	createRentalShippedRequest *CreateRentalShippedRequest
 }
 
+func (r ApiCreateRentalShippedRequest) CreateRentalShippedRequest(createRentalShippedRequest CreateRentalShippedRequest) ApiCreateRentalShippedRequest {
+	r.createRentalShippedRequest = &createRentalShippedRequest
+	return r
+}
 
 func (r ApiCreateRentalShippedRequest) Execute() (*RentalResponse, *http.Response, error) {
 	return r.ApiService.CreateRentalShippedExecute(r)
@@ -7156,6 +7741,181 @@ func (a *OrdersApiService) CreateRentalShippedExecute(r ApiCreateRentalShippedRe
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.createRentalShippedRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGetDeviceScaleRequest struct {
+	ctx context.Context
+	ApiService *OrdersApiService
+	agentId *string
+	timeoutMs *int32
+}
+
+func (r ApiGetDeviceScaleRequest) AgentId(agentId string) ApiGetDeviceScaleRequest {
+	r.agentId = &agentId
+	return r
+}
+func (r ApiGetDeviceScaleRequest) TimeoutMs(timeoutMs int32) ApiGetDeviceScaleRequest {
+	r.timeoutMs = &timeoutMs
+	return r
+}
+
+func (r ApiGetDeviceScaleRequest) Execute() (*GetDeviceScaleResponse, *http.Response, error) {
+	return r.ApiService.GetDeviceScaleExecute(r)
+}
+
+/*
+GetDeviceScale Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGetDeviceScaleRequest
+*/
+func (a *OrdersApiService) GetDeviceScale(ctx context.Context) ApiGetDeviceScaleRequest {
+	return ApiGetDeviceScaleRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return GetDeviceScaleResponse
+func (a *OrdersApiService) GetDeviceScaleExecute(r ApiGetDeviceScaleRequest) (*GetDeviceScaleResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetDeviceScaleResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrdersApiService.GetDeviceScale")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/devices/scale"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.agentId != nil {
+		localVarQueryParams.Add("agentId", parameterToString(*r.agentId, ""))
+	}
+	if r.timeoutMs != nil {
+		localVarQueryParams.Add("timeoutMs", parameterToString(*r.timeoutMs, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -7283,7 +8043,7 @@ func (r ApiGetOrderRequest) Execute() (*GetOrderResponse, *http.Response, error)
 /*
 GetOrder Get one order, with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource ("exact" = the fee the marketplace charged, "estimated"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource ("exact" = the fee the marketplace charged, "estimated"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id
@@ -8484,6 +9244,187 @@ func (a *OrdersApiService) GetOrderPackingSlipExecute(r ApiGetOrderPackingSlipRe
 
 	// to determine the Accept header
 	localVarHTTPHeaderAccepts := []string{"application/pdf", "application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGetOrderPickListRequest struct {
+	ctx context.Context
+	ApiService *OrdersApiService
+	orderIds *string
+	format *string
+	storefrontId *string
+}
+
+func (r ApiGetOrderPickListRequest) OrderIds(orderIds string) ApiGetOrderPickListRequest {
+	r.orderIds = &orderIds
+	return r
+}
+func (r ApiGetOrderPickListRequest) Format(format string) ApiGetOrderPickListRequest {
+	r.format = &format
+	return r
+}
+func (r ApiGetOrderPickListRequest) StorefrontId(storefrontId string) ApiGetOrderPickListRequest {
+	r.storefrontId = &storefrontId
+	return r
+}
+
+func (r ApiGetOrderPickListRequest) Execute() (*GetOrderPickListResponse, *http.Response, error) {
+	return r.ApiService.GetOrderPickListExecute(r)
+}
+
+/*
+GetOrderPickList The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format=pdf for the printable list.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGetOrderPickListRequest
+*/
+func (a *OrdersApiService) GetOrderPickList(ctx context.Context) ApiGetOrderPickListRequest {
+	return ApiGetOrderPickListRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return GetOrderPickListResponse
+func (a *OrdersApiService) GetOrderPickListExecute(r ApiGetOrderPickListRequest) (*GetOrderPickListResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetOrderPickListResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrdersApiService.GetOrderPickList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/orders/pick-list"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.orderIds != nil {
+		localVarQueryParams.Add("orderIds", parameterToString(*r.orderIds, ""))
+	}
+	if r.format != nil {
+		localVarQueryParams.Add("format", parameterToString(*r.format, ""))
+	}
+	if r.storefrontId != nil {
+		localVarQueryParams.Add("storefrontId", parameterToString(*r.storefrontId, ""))
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -10037,6 +10978,167 @@ func (a *OrdersApiService) GetOrderShipmentExecute(r ApiGetOrderShipmentRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiGetOrderSuggestedParcelRequest struct {
+	ctx context.Context
+	ApiService *OrdersApiService
+	id string
+}
+
+
+func (r ApiGetOrderSuggestedParcelRequest) Execute() (*GetOrderSuggestedParcelResponse, *http.Response, error) {
+	return r.ApiService.GetOrderSuggestedParcelExecute(r)
+}
+
+/*
+GetOrderSuggestedParcel The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @return ApiGetOrderSuggestedParcelRequest
+*/
+func (a *OrdersApiService) GetOrderSuggestedParcel(ctx context.Context, id string) ApiGetOrderSuggestedParcelRequest {
+	return ApiGetOrderSuggestedParcelRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return GetOrderSuggestedParcelResponse
+func (a *OrdersApiService) GetOrderSuggestedParcelExecute(r ApiGetOrderSuggestedParcelRequest) (*GetOrderSuggestedParcelResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetOrderSuggestedParcelResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrdersApiService.GetOrderSuggestedParcel")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/orders/{id}/suggested-parcel"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiGetOrderWhatnotPackingSlipRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
@@ -10523,8 +11625,23 @@ func (a *OrdersApiService) GetRentalExecute(r ApiGetRentalRequest) (*GetRentalRe
 type ApiGetRentalCalendarRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
+	from *string
+	to *string
+	platformListingId *string
 }
 
+func (r ApiGetRentalCalendarRequest) From(from string) ApiGetRentalCalendarRequest {
+	r.from = &from
+	return r
+}
+func (r ApiGetRentalCalendarRequest) To(to string) ApiGetRentalCalendarRequest {
+	r.to = &to
+	return r
+}
+func (r ApiGetRentalCalendarRequest) PlatformListingId(platformListingId string) ApiGetRentalCalendarRequest {
+	r.platformListingId = &platformListingId
+	return r
+}
 
 func (r ApiGetRentalCalendarRequest) Execute() (*GetRentalCalendarResponse, *http.Response, error) {
 	return r.ApiService.GetRentalCalendarExecute(r)
@@ -10559,6 +11676,178 @@ func (a *OrdersApiService) GetRentalCalendarExecute(r ApiGetRentalCalendarReques
 	}
 
 	localVarPath := localBasePath + "/v1/rentals/calendar"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.from == nil {
+		return localVarReturnValue, nil, reportError("from is required and must be specified")
+	}
+	if r.to == nil {
+		return localVarReturnValue, nil, reportError("to is required and must be specified")
+	}
+
+	localVarQueryParams.Add("from", parameterToString(*r.from, ""))
+	localVarQueryParams.Add("to", parameterToString(*r.to, ""))
+	if r.platformListingId != nil {
+		localVarQueryParams.Add("platformListingId", parameterToString(*r.platformListingId, ""))
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGetRentalInventoryRequest struct {
+	ctx context.Context
+	ApiService *OrdersApiService
+	inventoryItemId string
+}
+
+
+func (r ApiGetRentalInventoryRequest) Execute() (*GetRentalInventoryResponse, *http.Response, error) {
+	return r.ApiService.GetRentalInventoryExecute(r)
+}
+
+/*
+GetRentalInventory An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param inventoryItemId
+ @return ApiGetRentalInventoryRequest
+*/
+func (a *OrdersApiService) GetRentalInventory(ctx context.Context, inventoryItemId string) ApiGetRentalInventoryRequest {
+	return ApiGetRentalInventoryRequest{
+		ApiService: a,
+		ctx: ctx,
+		inventoryItemId: inventoryItemId,
+	}
+}
+
+// Execute executes the request
+//  @return GetRentalInventoryResponse
+func (a *OrdersApiService) GetRentalInventoryExecute(r ApiGetRentalInventoryRequest) (*GetRentalInventoryResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetRentalInventoryResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrdersApiService.GetRentalInventory")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/rentals/inventory/{inventoryItemId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"inventoryItemId"+"}", url.PathEscape(parameterToString(r.inventoryItemId, "")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -10837,8 +12126,18 @@ func (a *OrdersApiService) ListLayawaysExecute(r ApiListLayawaysRequest) (*ListL
 type ApiListLiveShipmentsRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
+	streamId *string
+	status *string
 }
 
+func (r ApiListLiveShipmentsRequest) StreamId(streamId string) ApiListLiveShipmentsRequest {
+	r.streamId = &streamId
+	return r
+}
+func (r ApiListLiveShipmentsRequest) Status(status string) ApiListLiveShipmentsRequest {
+	r.status = &status
+	return r
+}
 
 func (r ApiListLiveShipmentsRequest) Execute() (*ListLiveShipmentsResponse, *http.Response, error) {
 	return r.ApiService.ListLiveShipmentsExecute(r)
@@ -10878,6 +12177,12 @@ func (a *OrdersApiService) ListLiveShipmentsExecute(r ApiListLiveShipmentsReques
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.streamId != nil {
+		localVarQueryParams.Add("streamId", parameterToString(*r.streamId, ""))
+	}
+	if r.status != nil {
+		localVarQueryParams.Add("status", parameterToString(*r.status, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -11796,7 +13101,9 @@ type ApiListOrdersRequest struct {
 	channel *string
 	details *string
 	unlinked *string
+	orderNumber *string
 	updatedSince *time.Time
+	assignee *string
 }
 
 func (r ApiListOrdersRequest) Page(page int32) ApiListOrdersRequest {
@@ -11830,9 +13137,19 @@ func (r ApiListOrdersRequest) Unlinked(unlinked string) ApiListOrdersRequest {
 	r.unlinked = &unlinked
 	return r
 }
+// Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId).
+func (r ApiListOrdersRequest) OrderNumber(orderNumber string) ApiListOrdersRequest {
+	r.orderNumber = &orderNumber
+	return r
+}
 // Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes.
 func (r ApiListOrdersRequest) UpdatedSince(updatedSince time.Time) ApiListOrdersRequest {
 	r.updatedSince = &updatedSince
+	return r
+}
+// Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id.
+func (r ApiListOrdersRequest) Assignee(assignee string) ApiListOrdersRequest {
+	r.assignee = &assignee
 	return r
 }
 
@@ -11843,7 +13160,7 @@ func (r ApiListOrdersRequest) Execute() (*ListOrdersResponse, *http.Response, er
 /*
 ListOrders List orders, each with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource ("exact" = the fee the marketplace charged, "estimated"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource ("exact" = the fee the marketplace charged, "estimated"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiListOrdersRequest
@@ -11897,8 +13214,14 @@ func (a *OrdersApiService) ListOrdersExecute(r ApiListOrdersRequest) (*ListOrder
 	if r.unlinked != nil {
 		localVarQueryParams.Add("unlinked", parameterToString(*r.unlinked, ""))
 	}
+	if r.orderNumber != nil {
+		localVarQueryParams.Add("orderNumber", parameterToString(*r.orderNumber, ""))
+	}
 	if r.updatedSince != nil {
 		localVarQueryParams.Add("updatedSince", parameterToString(*r.updatedSince, ""))
+	}
+	if r.assignee != nil {
+		localVarQueryParams.Add("assignee", parameterToString(*r.assignee, ""))
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -12016,8 +13339,48 @@ func (a *OrdersApiService) ListOrdersExecute(r ApiListOrdersRequest) (*ListOrder
 type ApiListRentalHistoryRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
+	view *string
+	status *[]string
+	q *string
+	from *string
+	to *string
+	platformListingId *string
+	limit *float32
+	offset *float32
 }
 
+func (r ApiListRentalHistoryRequest) View(view string) ApiListRentalHistoryRequest {
+	r.view = &view
+	return r
+}
+func (r ApiListRentalHistoryRequest) Status(status []string) ApiListRentalHistoryRequest {
+	r.status = &status
+	return r
+}
+func (r ApiListRentalHistoryRequest) Q(q string) ApiListRentalHistoryRequest {
+	r.q = &q
+	return r
+}
+func (r ApiListRentalHistoryRequest) From(from string) ApiListRentalHistoryRequest {
+	r.from = &from
+	return r
+}
+func (r ApiListRentalHistoryRequest) To(to string) ApiListRentalHistoryRequest {
+	r.to = &to
+	return r
+}
+func (r ApiListRentalHistoryRequest) PlatformListingId(platformListingId string) ApiListRentalHistoryRequest {
+	r.platformListingId = &platformListingId
+	return r
+}
+func (r ApiListRentalHistoryRequest) Limit(limit float32) ApiListRentalHistoryRequest {
+	r.limit = &limit
+	return r
+}
+func (r ApiListRentalHistoryRequest) Offset(offset float32) ApiListRentalHistoryRequest {
+	r.offset = &offset
+	return r
+}
 
 func (r ApiListRentalHistoryRequest) Execute() (*ListRentalHistoryResponse, *http.Response, error) {
 	return r.ApiService.ListRentalHistoryExecute(r)
@@ -12057,6 +13420,38 @@ func (a *OrdersApiService) ListRentalHistoryExecute(r ApiListRentalHistoryReques
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.view != nil {
+		localVarQueryParams.Add("view", parameterToString(*r.view, ""))
+	}
+	if r.status != nil {
+		t := *r.status
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				localVarQueryParams.Add("status", parameterToString(s.Index(i), "multi"))
+			}
+		} else {
+			localVarQueryParams.Add("status", parameterToString(t, "multi"))
+		}
+	}
+	if r.q != nil {
+		localVarQueryParams.Add("q", parameterToString(*r.q, ""))
+	}
+	if r.from != nil {
+		localVarQueryParams.Add("from", parameterToString(*r.from, ""))
+	}
+	if r.to != nil {
+		localVarQueryParams.Add("to", parameterToString(*r.to, ""))
+	}
+	if r.platformListingId != nil {
+		localVarQueryParams.Add("platformListingId", parameterToString(*r.platformListingId, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
+	if r.offset != nil {
+		localVarQueryParams.Add("offset", parameterToString(*r.offset, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -12331,8 +13726,13 @@ type ApiUpdateOrderRequest struct {
 	ctx context.Context
 	ApiService *OrdersApiService
 	id string
+	updateOrderRequest *UpdateOrderRequest
 }
 
+func (r ApiUpdateOrderRequest) UpdateOrderRequest(updateOrderRequest UpdateOrderRequest) ApiUpdateOrderRequest {
+	r.updateOrderRequest = &updateOrderRequest
+	return r
+}
 
 func (r ApiUpdateOrderRequest) Execute() (*UpdateOrderResponse, *http.Response, error) {
 	return r.ApiService.UpdateOrderExecute(r)
@@ -12369,6 +13769,329 @@ func (a *OrdersApiService) UpdateOrderExecute(r ApiUpdateOrderRequest) (*UpdateO
 	}
 
 	localVarPath := localBasePath + "/v1/orders/{id}"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.updateOrderRequest == nil {
+		return localVarReturnValue, nil, reportError("updateOrderRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.updateOrderRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUpdateOrderAssigneeRequest struct {
+	ctx context.Context
+	ApiService *OrdersApiService
+}
+
+
+func (r ApiUpdateOrderAssigneeRequest) Execute() (*UpdateOrderAssigneeResponse, *http.Response, error) {
+	return r.ApiService.UpdateOrderAssigneeExecute(r)
+}
+
+/*
+UpdateOrderAssignee Assign many orders to a teammate, round robin across several, or unassign them (null).
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiUpdateOrderAssigneeRequest
+*/
+func (a *OrdersApiService) UpdateOrderAssignee(ctx context.Context) ApiUpdateOrderAssigneeRequest {
+	return ApiUpdateOrderAssigneeRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return UpdateOrderAssigneeResponse
+func (a *OrdersApiService) UpdateOrderAssigneeExecute(r ApiUpdateOrderAssigneeRequest) (*UpdateOrderAssigneeResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *UpdateOrderAssigneeResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrdersApiService.UpdateOrderAssignee")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/orders/assignee"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUpdateOrderAssigneeByIdRequest struct {
+	ctx context.Context
+	ApiService *OrdersApiService
+	id string
+}
+
+
+func (r ApiUpdateOrderAssigneeByIdRequest) Execute() (*UpdateOrderAssigneeByIdResponse, *http.Response, error) {
+	return r.ApiService.UpdateOrderAssigneeByIdExecute(r)
+}
+
+/*
+UpdateOrderAssigneeById Assign one order to a teammate, or unassign it (null).
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @return ApiUpdateOrderAssigneeByIdRequest
+*/
+func (a *OrdersApiService) UpdateOrderAssigneeById(ctx context.Context, id string) ApiUpdateOrderAssigneeByIdRequest {
+	return ApiUpdateOrderAssigneeByIdRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return UpdateOrderAssigneeByIdResponse
+func (a *OrdersApiService) UpdateOrderAssigneeByIdExecute(r ApiUpdateOrderAssigneeByIdRequest) (*UpdateOrderAssigneeByIdResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *UpdateOrderAssigneeByIdResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrdersApiService.UpdateOrderAssigneeById")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/orders/{id}/assignee"
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
 
 	localVarHeaderParams := make(map[string]string)

@@ -186,8 +186,13 @@ func (a *SandboxApiService) CreateSandboxResetExecute(r ApiCreateSandboxResetReq
 type ApiCreateSandboxSimulateInventoryRequest struct {
 	ctx context.Context
 	ApiService *SandboxApiService
+	createSandboxSimulateInventoryRequest *CreateSandboxSimulateInventoryRequest
 }
 
+func (r ApiCreateSandboxSimulateInventoryRequest) CreateSandboxSimulateInventoryRequest(createSandboxSimulateInventoryRequest CreateSandboxSimulateInventoryRequest) ApiCreateSandboxSimulateInventoryRequest {
+	r.createSandboxSimulateInventoryRequest = &createSandboxSimulateInventoryRequest
+	return r
+}
 
 func (r ApiCreateSandboxSimulateInventoryRequest) Execute() (*CreateInboxConversationBulkResponse, *http.Response, error) {
 	return r.ApiService.CreateSandboxSimulateInventoryExecute(r)
@@ -226,9 +231,12 @@ func (a *SandboxApiService) CreateSandboxSimulateInventoryExecute(r ApiCreateSan
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createSandboxSimulateInventoryRequest == nil {
+		return localVarReturnValue, nil, reportError("createSandboxSimulateInventoryRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -244,6 +252,8 @@ func (a *SandboxApiService) CreateSandboxSimulateInventoryExecute(r ApiCreateSan
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createSandboxSimulateInventoryRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -343,8 +353,13 @@ func (a *SandboxApiService) CreateSandboxSimulateInventoryExecute(r ApiCreateSan
 type ApiCreateSandboxSimulateListingSoldOutRequest struct {
 	ctx context.Context
 	ApiService *SandboxApiService
+	createSandboxSimulateListingSoldOutRequest *CreateSandboxSimulateListingSoldOutRequest
 }
 
+func (r ApiCreateSandboxSimulateListingSoldOutRequest) CreateSandboxSimulateListingSoldOutRequest(createSandboxSimulateListingSoldOutRequest CreateSandboxSimulateListingSoldOutRequest) ApiCreateSandboxSimulateListingSoldOutRequest {
+	r.createSandboxSimulateListingSoldOutRequest = &createSandboxSimulateListingSoldOutRequest
+	return r
+}
 
 func (r ApiCreateSandboxSimulateListingSoldOutRequest) Execute() (*CreateSandboxSimulateListingSoldOutResponse, *http.Response, error) {
 	return r.ApiService.CreateSandboxSimulateListingSoldOutExecute(r)
@@ -383,9 +398,12 @@ func (a *SandboxApiService) CreateSandboxSimulateListingSoldOutExecute(r ApiCrea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createSandboxSimulateListingSoldOutRequest == nil {
+		return localVarReturnValue, nil, reportError("createSandboxSimulateListingSoldOutRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -401,6 +419,8 @@ func (a *SandboxApiService) CreateSandboxSimulateListingSoldOutExecute(r ApiCrea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createSandboxSimulateListingSoldOutRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -500,8 +520,13 @@ func (a *SandboxApiService) CreateSandboxSimulateListingSoldOutExecute(r ApiCrea
 type ApiCreateSandboxSimulateOrderRequest struct {
 	ctx context.Context
 	ApiService *SandboxApiService
+	createSandboxSimulateOrderRequest *CreateSandboxSimulateOrderRequest
 }
 
+func (r ApiCreateSandboxSimulateOrderRequest) CreateSandboxSimulateOrderRequest(createSandboxSimulateOrderRequest CreateSandboxSimulateOrderRequest) ApiCreateSandboxSimulateOrderRequest {
+	r.createSandboxSimulateOrderRequest = &createSandboxSimulateOrderRequest
+	return r
+}
 
 func (r ApiCreateSandboxSimulateOrderRequest) Execute() (*CreateSandboxSimulateOrderResponse, *http.Response, error) {
 	return r.ApiService.CreateSandboxSimulateOrderExecute(r)
@@ -540,9 +565,12 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderExecute(r ApiCreateSandbox
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createSandboxSimulateOrderRequest == nil {
+		return localVarReturnValue, nil, reportError("createSandboxSimulateOrderRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -558,6 +586,8 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderExecute(r ApiCreateSandbox
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createSandboxSimulateOrderRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -657,8 +687,13 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderExecute(r ApiCreateSandbox
 type ApiCreateSandboxSimulateOrderAddressRequest struct {
 	ctx context.Context
 	ApiService *SandboxApiService
+	createSandboxSimulateOrderAddressRequest *CreateSandboxSimulateOrderAddressRequest
 }
 
+func (r ApiCreateSandboxSimulateOrderAddressRequest) CreateSandboxSimulateOrderAddressRequest(createSandboxSimulateOrderAddressRequest CreateSandboxSimulateOrderAddressRequest) ApiCreateSandboxSimulateOrderAddressRequest {
+	r.createSandboxSimulateOrderAddressRequest = &createSandboxSimulateOrderAddressRequest
+	return r
+}
 
 func (r ApiCreateSandboxSimulateOrderAddressRequest) Execute() (*CreateSandboxSimulateOrderAddressResponse, *http.Response, error) {
 	return r.ApiService.CreateSandboxSimulateOrderAddressExecute(r)
@@ -697,9 +732,12 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderAddressExecute(r ApiCreate
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createSandboxSimulateOrderAddressRequest == nil {
+		return localVarReturnValue, nil, reportError("createSandboxSimulateOrderAddressRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -715,6 +753,8 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderAddressExecute(r ApiCreate
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createSandboxSimulateOrderAddressRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -814,8 +854,13 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderAddressExecute(r ApiCreate
 type ApiCreateSandboxSimulateOrderCancelledRequest struct {
 	ctx context.Context
 	ApiService *SandboxApiService
+	orderIdReasonRequest *OrderIdReasonRequest
 }
 
+func (r ApiCreateSandboxSimulateOrderCancelledRequest) OrderIdReasonRequest(orderIdReasonRequest OrderIdReasonRequest) ApiCreateSandboxSimulateOrderCancelledRequest {
+	r.orderIdReasonRequest = &orderIdReasonRequest
+	return r
+}
 
 func (r ApiCreateSandboxSimulateOrderCancelledRequest) Execute() (*CreateSandboxSimulateOrderCancelledResponse, *http.Response, error) {
 	return r.ApiService.CreateSandboxSimulateOrderCancelledExecute(r)
@@ -854,9 +899,12 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderCancelledExecute(r ApiCrea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.orderIdReasonRequest == nil {
+		return localVarReturnValue, nil, reportError("orderIdReasonRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -872,6 +920,8 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderCancelledExecute(r ApiCrea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.orderIdReasonRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -971,8 +1021,13 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderCancelledExecute(r ApiCrea
 type ApiCreateSandboxSimulateOrderDeliveredRequest struct {
 	ctx context.Context
 	ApiService *SandboxApiService
+	orderIdReasonRequest *OrderIdReasonRequest
 }
 
+func (r ApiCreateSandboxSimulateOrderDeliveredRequest) OrderIdReasonRequest(orderIdReasonRequest OrderIdReasonRequest) ApiCreateSandboxSimulateOrderDeliveredRequest {
+	r.orderIdReasonRequest = &orderIdReasonRequest
+	return r
+}
 
 func (r ApiCreateSandboxSimulateOrderDeliveredRequest) Execute() (*CreateSandboxSimulateOrderDeliveredResponse, *http.Response, error) {
 	return r.ApiService.CreateSandboxSimulateOrderDeliveredExecute(r)
@@ -1011,9 +1066,12 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderDeliveredExecute(r ApiCrea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.orderIdReasonRequest == nil {
+		return localVarReturnValue, nil, reportError("orderIdReasonRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1029,6 +1087,8 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderDeliveredExecute(r ApiCrea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.orderIdReasonRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1128,8 +1188,13 @@ func (a *SandboxApiService) CreateSandboxSimulateOrderDeliveredExecute(r ApiCrea
 type ApiCreateSandboxSimulateRefundRequest struct {
 	ctx context.Context
 	ApiService *SandboxApiService
+	createSandboxSimulateRefundRequest *CreateSandboxSimulateRefundRequest
 }
 
+func (r ApiCreateSandboxSimulateRefundRequest) CreateSandboxSimulateRefundRequest(createSandboxSimulateRefundRequest CreateSandboxSimulateRefundRequest) ApiCreateSandboxSimulateRefundRequest {
+	r.createSandboxSimulateRefundRequest = &createSandboxSimulateRefundRequest
+	return r
+}
 
 func (r ApiCreateSandboxSimulateRefundRequest) Execute() (*CreateSandboxSimulateRefundResponse, *http.Response, error) {
 	return r.ApiService.CreateSandboxSimulateRefundExecute(r)
@@ -1168,9 +1233,12 @@ func (a *SandboxApiService) CreateSandboxSimulateRefundExecute(r ApiCreateSandbo
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createSandboxSimulateRefundRequest == nil {
+		return localVarReturnValue, nil, reportError("createSandboxSimulateRefundRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1186,6 +1254,8 @@ func (a *SandboxApiService) CreateSandboxSimulateRefundExecute(r ApiCreateSandbo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createSandboxSimulateRefundRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1442,8 +1512,13 @@ func (a *SandboxApiService) GetSandboxExecute(r ApiGetSandboxRequest) (*GetSandb
 type ApiListSandboxEventsRequest struct {
 	ctx context.Context
 	ApiService *SandboxApiService
+	limit *float32
 }
 
+func (r ApiListSandboxEventsRequest) Limit(limit float32) ApiListSandboxEventsRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListSandboxEventsRequest) Execute() (*ListSandboxEventsResponse, *http.Response, error) {
 	return r.ApiService.ListSandboxEventsExecute(r)
@@ -1483,6 +1558,9 @@ func (a *SandboxApiService) ListSandboxEventsExecute(r ApiListSandboxEventsReque
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

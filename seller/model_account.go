@@ -12,6 +12,7 @@ package crossly
 
 import (
 	"encoding/json"
+	"fmt"
 	"time"
 )
 
@@ -353,6 +354,104 @@ func (v *NullableCreateAccountLogoutAllResponse) UnmarshalJSON(src []byte) error
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateAccountReconfirmDeletionRequest struct for CreateAccountReconfirmDeletionRequest
+type CreateAccountReconfirmDeletionRequest struct {
+	ConfirmEmail *string `json:"confirmEmail,omitempty"`
+}
+
+// NewCreateAccountReconfirmDeletionRequest instantiates a new CreateAccountReconfirmDeletionRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAccountReconfirmDeletionRequest() *CreateAccountReconfirmDeletionRequest {
+	this := CreateAccountReconfirmDeletionRequest{}
+	return &this
+}
+
+// NewCreateAccountReconfirmDeletionRequestWithDefaults instantiates a new CreateAccountReconfirmDeletionRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAccountReconfirmDeletionRequestWithDefaults() *CreateAccountReconfirmDeletionRequest {
+	this := CreateAccountReconfirmDeletionRequest{}
+	return &this
+}
+
+// GetConfirmEmail returns the ConfirmEmail field value if set, zero value otherwise.
+func (o *CreateAccountReconfirmDeletionRequest) GetConfirmEmail() string {
+	if o == nil || o.ConfirmEmail == nil {
+		var ret string
+		return ret
+	}
+	return *o.ConfirmEmail
+}
+
+// GetConfirmEmailOk returns a tuple with the ConfirmEmail field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAccountReconfirmDeletionRequest) GetConfirmEmailOk() (*string, bool) {
+	if o == nil || o.ConfirmEmail == nil {
+		return nil, false
+	}
+	return o.ConfirmEmail, true
+}
+
+// HasConfirmEmail returns a boolean if a field has been set.
+func (o *CreateAccountReconfirmDeletionRequest) HasConfirmEmail() bool {
+	if o != nil && o.ConfirmEmail != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetConfirmEmail gets a reference to the given string and assigns it to the ConfirmEmail field.
+func (o *CreateAccountReconfirmDeletionRequest) SetConfirmEmail(v string) {
+	o.ConfirmEmail = &v
+}
+
+func (o CreateAccountReconfirmDeletionRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ConfirmEmail != nil {
+		toSerialize["confirmEmail"] = o.ConfirmEmail
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAccountReconfirmDeletionRequest struct {
+	value *CreateAccountReconfirmDeletionRequest
+	isSet bool
+}
+
+func (v NullableCreateAccountReconfirmDeletionRequest) Get() *CreateAccountReconfirmDeletionRequest {
+	return v.value
+}
+
+func (v *NullableCreateAccountReconfirmDeletionRequest) Set(val *CreateAccountReconfirmDeletionRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAccountReconfirmDeletionRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAccountReconfirmDeletionRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAccountReconfirmDeletionRequest(val *CreateAccountReconfirmDeletionRequest) *NullableCreateAccountReconfirmDeletionRequest {
+	return &NullableCreateAccountReconfirmDeletionRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateAccountReconfirmDeletionRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAccountReconfirmDeletionRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateAccountReconfirmDeletionResponse struct for CreateAccountReconfirmDeletionResponse
 type CreateAccountReconfirmDeletionResponse struct {
 	Id string `json:"id"`
@@ -498,6 +597,304 @@ func (v NullableCreateAccountReconfirmDeletionResponse) MarshalJSON() ([]byte, e
 }
 
 func (v *NullableCreateAccountReconfirmDeletionResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateAccountRequest struct for CreateAccountRequest
+type CreateAccountRequest struct {
+	Platform string `json:"platform"`
+	Label *string `json:"label,omitempty"`
+	AcceptOverage *bool `json:"acceptOverage,omitempty"`
+}
+
+// NewCreateAccountRequest instantiates a new CreateAccountRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAccountRequest(platform string) *CreateAccountRequest {
+	this := CreateAccountRequest{}
+	this.Platform = platform
+	return &this
+}
+
+// NewCreateAccountRequestWithDefaults instantiates a new CreateAccountRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAccountRequestWithDefaults() *CreateAccountRequest {
+	this := CreateAccountRequest{}
+	return &this
+}
+
+// GetPlatform returns the Platform field value
+func (o *CreateAccountRequest) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *CreateAccountRequest) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *CreateAccountRequest) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetLabel returns the Label field value if set, zero value otherwise.
+func (o *CreateAccountRequest) GetLabel() string {
+	if o == nil || o.Label == nil {
+		var ret string
+		return ret
+	}
+	return *o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAccountRequest) GetLabelOk() (*string, bool) {
+	if o == nil || o.Label == nil {
+		return nil, false
+	}
+	return o.Label, true
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *CreateAccountRequest) HasLabel() bool {
+	if o != nil && o.Label != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given string and assigns it to the Label field.
+func (o *CreateAccountRequest) SetLabel(v string) {
+	o.Label = &v
+}
+
+// GetAcceptOverage returns the AcceptOverage field value if set, zero value otherwise.
+func (o *CreateAccountRequest) GetAcceptOverage() bool {
+	if o == nil || o.AcceptOverage == nil {
+		var ret bool
+		return ret
+	}
+	return *o.AcceptOverage
+}
+
+// GetAcceptOverageOk returns a tuple with the AcceptOverage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAccountRequest) GetAcceptOverageOk() (*bool, bool) {
+	if o == nil || o.AcceptOverage == nil {
+		return nil, false
+	}
+	return o.AcceptOverage, true
+}
+
+// HasAcceptOverage returns a boolean if a field has been set.
+func (o *CreateAccountRequest) HasAcceptOverage() bool {
+	if o != nil && o.AcceptOverage != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAcceptOverage gets a reference to the given bool and assigns it to the AcceptOverage field.
+func (o *CreateAccountRequest) SetAcceptOverage(v bool) {
+	o.AcceptOverage = &v
+}
+
+func (o CreateAccountRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if o.Label != nil {
+		toSerialize["label"] = o.Label
+	}
+	if o.AcceptOverage != nil {
+		toSerialize["acceptOverage"] = o.AcceptOverage
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAccountRequest struct {
+	value *CreateAccountRequest
+	isSet bool
+}
+
+func (v NullableCreateAccountRequest) Get() *CreateAccountRequest {
+	return v.value
+}
+
+func (v *NullableCreateAccountRequest) Set(val *CreateAccountRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAccountRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAccountRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAccountRequest(val *CreateAccountRequest) *NullableCreateAccountRequest {
+	return &NullableCreateAccountRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateAccountRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAccountRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateAccountRequestDeletionRequest struct for CreateAccountRequestDeletionRequest
+type CreateAccountRequestDeletionRequest struct {
+	Reason *string `json:"reason,omitempty"`
+	// The account's email address, typed: the same confirmation the dashboard asks for.
+	ConfirmEmail *string `json:"confirmEmail,omitempty"`
+}
+
+// NewCreateAccountRequestDeletionRequest instantiates a new CreateAccountRequestDeletionRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAccountRequestDeletionRequest() *CreateAccountRequestDeletionRequest {
+	this := CreateAccountRequestDeletionRequest{}
+	return &this
+}
+
+// NewCreateAccountRequestDeletionRequestWithDefaults instantiates a new CreateAccountRequestDeletionRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAccountRequestDeletionRequestWithDefaults() *CreateAccountRequestDeletionRequest {
+	this := CreateAccountRequestDeletionRequest{}
+	return &this
+}
+
+// GetReason returns the Reason field value if set, zero value otherwise.
+func (o *CreateAccountRequestDeletionRequest) GetReason() string {
+	if o == nil || o.Reason == nil {
+		var ret string
+		return ret
+	}
+	return *o.Reason
+}
+
+// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAccountRequestDeletionRequest) GetReasonOk() (*string, bool) {
+	if o == nil || o.Reason == nil {
+		return nil, false
+	}
+	return o.Reason, true
+}
+
+// HasReason returns a boolean if a field has been set.
+func (o *CreateAccountRequestDeletionRequest) HasReason() bool {
+	if o != nil && o.Reason != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReason gets a reference to the given string and assigns it to the Reason field.
+func (o *CreateAccountRequestDeletionRequest) SetReason(v string) {
+	o.Reason = &v
+}
+
+// GetConfirmEmail returns the ConfirmEmail field value if set, zero value otherwise.
+func (o *CreateAccountRequestDeletionRequest) GetConfirmEmail() string {
+	if o == nil || o.ConfirmEmail == nil {
+		var ret string
+		return ret
+	}
+	return *o.ConfirmEmail
+}
+
+// GetConfirmEmailOk returns a tuple with the ConfirmEmail field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAccountRequestDeletionRequest) GetConfirmEmailOk() (*string, bool) {
+	if o == nil || o.ConfirmEmail == nil {
+		return nil, false
+	}
+	return o.ConfirmEmail, true
+}
+
+// HasConfirmEmail returns a boolean if a field has been set.
+func (o *CreateAccountRequestDeletionRequest) HasConfirmEmail() bool {
+	if o != nil && o.ConfirmEmail != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetConfirmEmail gets a reference to the given string and assigns it to the ConfirmEmail field.
+func (o *CreateAccountRequestDeletionRequest) SetConfirmEmail(v string) {
+	o.ConfirmEmail = &v
+}
+
+func (o CreateAccountRequestDeletionRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Reason != nil {
+		toSerialize["reason"] = o.Reason
+	}
+	if o.ConfirmEmail != nil {
+		toSerialize["confirmEmail"] = o.ConfirmEmail
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAccountRequestDeletionRequest struct {
+	value *CreateAccountRequestDeletionRequest
+	isSet bool
+}
+
+func (v NullableCreateAccountRequestDeletionRequest) Get() *CreateAccountRequestDeletionRequest {
+	return v.value
+}
+
+func (v *NullableCreateAccountRequestDeletionRequest) Set(val *CreateAccountRequestDeletionRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAccountRequestDeletionRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAccountRequestDeletionRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAccountRequestDeletionRequest(val *CreateAccountRequestDeletionRequest) *NullableCreateAccountRequestDeletionRequest {
+	return &NullableCreateAccountRequestDeletionRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateAccountRequestDeletionRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAccountRequestDeletionRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -2399,6 +2796,637 @@ func (v *NullableGetAccountIdentityVerificationResponseDataLastError) UnmarshalJ
 	return json.Unmarshal(src, &v.value)
 }
 
+// GetAccountNotificationPreferenceResponse struct for GetAccountNotificationPreferenceResponse
+type GetAccountNotificationPreferenceResponse struct {
+	Channels []GetAccountNotificationPreferenceResponseChannelsItem `json:"channels"`
+	Groups []GetAccountNotificationPreferenceResponseGroups `json:"groups"`
+}
+
+// NewGetAccountNotificationPreferenceResponse instantiates a new GetAccountNotificationPreferenceResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAccountNotificationPreferenceResponse(channels []GetAccountNotificationPreferenceResponseChannelsItem, groups []GetAccountNotificationPreferenceResponseGroups) *GetAccountNotificationPreferenceResponse {
+	this := GetAccountNotificationPreferenceResponse{}
+	this.Channels = channels
+	this.Groups = groups
+	return &this
+}
+
+// NewGetAccountNotificationPreferenceResponseWithDefaults instantiates a new GetAccountNotificationPreferenceResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAccountNotificationPreferenceResponseWithDefaults() *GetAccountNotificationPreferenceResponse {
+	this := GetAccountNotificationPreferenceResponse{}
+	return &this
+}
+
+// GetChannels returns the Channels field value
+func (o *GetAccountNotificationPreferenceResponse) GetChannels() []GetAccountNotificationPreferenceResponseChannelsItem {
+	if o == nil {
+		var ret []GetAccountNotificationPreferenceResponseChannelsItem
+		return ret
+	}
+
+	return o.Channels
+}
+
+// GetChannelsOk returns a tuple with the Channels field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountNotificationPreferenceResponse) GetChannelsOk() ([]GetAccountNotificationPreferenceResponseChannelsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Channels, true
+}
+
+// SetChannels sets field value
+func (o *GetAccountNotificationPreferenceResponse) SetChannels(v []GetAccountNotificationPreferenceResponseChannelsItem) {
+	o.Channels = v
+}
+
+// GetGroups returns the Groups field value
+func (o *GetAccountNotificationPreferenceResponse) GetGroups() []GetAccountNotificationPreferenceResponseGroups {
+	if o == nil {
+		var ret []GetAccountNotificationPreferenceResponseGroups
+		return ret
+	}
+
+	return o.Groups
+}
+
+// GetGroupsOk returns a tuple with the Groups field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountNotificationPreferenceResponse) GetGroupsOk() ([]GetAccountNotificationPreferenceResponseGroups, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Groups, true
+}
+
+// SetGroups sets field value
+func (o *GetAccountNotificationPreferenceResponse) SetGroups(v []GetAccountNotificationPreferenceResponseGroups) {
+	o.Groups = v
+}
+
+func (o GetAccountNotificationPreferenceResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["channels"] = o.Channels
+	}
+	if true {
+		toSerialize["groups"] = o.Groups
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAccountNotificationPreferenceResponse struct {
+	value *GetAccountNotificationPreferenceResponse
+	isSet bool
+}
+
+func (v NullableGetAccountNotificationPreferenceResponse) Get() *GetAccountNotificationPreferenceResponse {
+	return v.value
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponse) Set(val *GetAccountNotificationPreferenceResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAccountNotificationPreferenceResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAccountNotificationPreferenceResponse(val *GetAccountNotificationPreferenceResponse) *NullableGetAccountNotificationPreferenceResponse {
+	return &NullableGetAccountNotificationPreferenceResponse{value: val, isSet: true}
+}
+
+func (v NullableGetAccountNotificationPreferenceResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAccountNotificationPreferenceResponseChannelsItem the model 'GetAccountNotificationPreferenceResponseChannelsItem'
+type GetAccountNotificationPreferenceResponseChannelsItem string
+
+// List of GetAccountNotificationPreferenceResponseChannelsItem
+const (
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSECHANNELSITEM_EMAIL GetAccountNotificationPreferenceResponseChannelsItem = "email"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSECHANNELSITEM_PUSH GetAccountNotificationPreferenceResponseChannelsItem = "push"
+	GETACCOUNTNOTIFICATIONPREFERENCERESPONSECHANNELSITEM_IN_APP GetAccountNotificationPreferenceResponseChannelsItem = "inApp"
+)
+
+// All allowed values of GetAccountNotificationPreferenceResponseChannelsItem enum
+var AllowedGetAccountNotificationPreferenceResponseChannelsItemEnumValues = []GetAccountNotificationPreferenceResponseChannelsItem{
+	"email",
+	"push",
+	"inApp",
+}
+
+func (v *GetAccountNotificationPreferenceResponseChannelsItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := GetAccountNotificationPreferenceResponseChannelsItem(value)
+	for _, existing := range AllowedGetAccountNotificationPreferenceResponseChannelsItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid GetAccountNotificationPreferenceResponseChannelsItem", value)
+}
+
+// NewGetAccountNotificationPreferenceResponseChannelsItemFromValue returns a pointer to a valid GetAccountNotificationPreferenceResponseChannelsItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewGetAccountNotificationPreferenceResponseChannelsItemFromValue(v string) (*GetAccountNotificationPreferenceResponseChannelsItem, error) {
+	ev := GetAccountNotificationPreferenceResponseChannelsItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for GetAccountNotificationPreferenceResponseChannelsItem: valid values are %v", v, AllowedGetAccountNotificationPreferenceResponseChannelsItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v GetAccountNotificationPreferenceResponseChannelsItem) IsValid() bool {
+	for _, existing := range AllowedGetAccountNotificationPreferenceResponseChannelsItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to GetAccountNotificationPreferenceResponseChannelsItem value
+func (v GetAccountNotificationPreferenceResponseChannelsItem) Ptr() *GetAccountNotificationPreferenceResponseChannelsItem {
+	return &v
+}
+
+type NullableGetAccountNotificationPreferenceResponseChannelsItem struct {
+	value *GetAccountNotificationPreferenceResponseChannelsItem
+	isSet bool
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseChannelsItem) Get() *GetAccountNotificationPreferenceResponseChannelsItem {
+	return v.value
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseChannelsItem) Set(val *GetAccountNotificationPreferenceResponseChannelsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseChannelsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseChannelsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAccountNotificationPreferenceResponseChannelsItem(val *GetAccountNotificationPreferenceResponseChannelsItem) *NullableGetAccountNotificationPreferenceResponseChannelsItem {
+	return &NullableGetAccountNotificationPreferenceResponseChannelsItem{value: val, isSet: true}
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseChannelsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseChannelsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAccountNotificationPreferenceResponseGroups struct for GetAccountNotificationPreferenceResponseGroups
+type GetAccountNotificationPreferenceResponseGroups struct {
+	Events []map[string]interface{} `json:"events"`
+	Id string `json:"id"`
+	Label string `json:"label"`
+	Description string `json:"description"`
+}
+
+// NewGetAccountNotificationPreferenceResponseGroups instantiates a new GetAccountNotificationPreferenceResponseGroups object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAccountNotificationPreferenceResponseGroups(events []map[string]interface{}, id string, label string, description string) *GetAccountNotificationPreferenceResponseGroups {
+	this := GetAccountNotificationPreferenceResponseGroups{}
+	this.Events = events
+	this.Id = id
+	this.Label = label
+	this.Description = description
+	return &this
+}
+
+// NewGetAccountNotificationPreferenceResponseGroupsWithDefaults instantiates a new GetAccountNotificationPreferenceResponseGroups object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAccountNotificationPreferenceResponseGroupsWithDefaults() *GetAccountNotificationPreferenceResponseGroups {
+	this := GetAccountNotificationPreferenceResponseGroups{}
+	return &this
+}
+
+// GetEvents returns the Events field value
+func (o *GetAccountNotificationPreferenceResponseGroups) GetEvents() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+
+	return o.Events
+}
+
+// GetEventsOk returns a tuple with the Events field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountNotificationPreferenceResponseGroups) GetEventsOk() ([]map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Events, true
+}
+
+// SetEvents sets field value
+func (o *GetAccountNotificationPreferenceResponseGroups) SetEvents(v []map[string]interface{}) {
+	o.Events = v
+}
+
+// GetId returns the Id field value
+func (o *GetAccountNotificationPreferenceResponseGroups) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountNotificationPreferenceResponseGroups) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetAccountNotificationPreferenceResponseGroups) SetId(v string) {
+	o.Id = v
+}
+
+// GetLabel returns the Label field value
+func (o *GetAccountNotificationPreferenceResponseGroups) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountNotificationPreferenceResponseGroups) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *GetAccountNotificationPreferenceResponseGroups) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetDescription returns the Description field value
+func (o *GetAccountNotificationPreferenceResponseGroups) GetDescription() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountNotificationPreferenceResponseGroups) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Description, true
+}
+
+// SetDescription sets field value
+func (o *GetAccountNotificationPreferenceResponseGroups) SetDescription(v string) {
+	o.Description = v
+}
+
+func (o GetAccountNotificationPreferenceResponseGroups) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["events"] = o.Events
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if true {
+		toSerialize["description"] = o.Description
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAccountNotificationPreferenceResponseGroups struct {
+	value *GetAccountNotificationPreferenceResponseGroups
+	isSet bool
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseGroups) Get() *GetAccountNotificationPreferenceResponseGroups {
+	return v.value
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseGroups) Set(val *GetAccountNotificationPreferenceResponseGroups) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseGroups) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseGroups) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAccountNotificationPreferenceResponseGroups(val *GetAccountNotificationPreferenceResponseGroups) *NullableGetAccountNotificationPreferenceResponseGroups {
+	return &NullableGetAccountNotificationPreferenceResponseGroups{value: val, isSet: true}
+}
+
+func (v NullableGetAccountNotificationPreferenceResponseGroups) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAccountNotificationPreferenceResponseGroups) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetAccountSignInIdentityResponse struct for GetAccountSignInIdentityResponse
+type GetAccountSignInIdentityResponse struct {
+	Available bool `json:"available"`
+	Provider string `json:"provider"`
+	// Linked sign-in providers as display names ('Google', 'Apple', …).
+	LinkedProviders []string `json:"linkedProviders"`
+	HasPassword bool `json:"hasPassword"`
+	Passkeys float32 `json:"passkeys"`
+	TwoStep bool `json:"twoStep"`
+}
+
+// NewGetAccountSignInIdentityResponse instantiates a new GetAccountSignInIdentityResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetAccountSignInIdentityResponse(available bool, provider string, linkedProviders []string, hasPassword bool, passkeys float32, twoStep bool) *GetAccountSignInIdentityResponse {
+	this := GetAccountSignInIdentityResponse{}
+	this.Available = available
+	this.Provider = provider
+	this.LinkedProviders = linkedProviders
+	this.HasPassword = hasPassword
+	this.Passkeys = passkeys
+	this.TwoStep = twoStep
+	return &this
+}
+
+// NewGetAccountSignInIdentityResponseWithDefaults instantiates a new GetAccountSignInIdentityResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetAccountSignInIdentityResponseWithDefaults() *GetAccountSignInIdentityResponse {
+	this := GetAccountSignInIdentityResponse{}
+	return &this
+}
+
+// GetAvailable returns the Available field value
+func (o *GetAccountSignInIdentityResponse) GetAvailable() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Available
+}
+
+// GetAvailableOk returns a tuple with the Available field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountSignInIdentityResponse) GetAvailableOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Available, true
+}
+
+// SetAvailable sets field value
+func (o *GetAccountSignInIdentityResponse) SetAvailable(v bool) {
+	o.Available = v
+}
+
+// GetProvider returns the Provider field value
+func (o *GetAccountSignInIdentityResponse) GetProvider() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Provider
+}
+
+// GetProviderOk returns a tuple with the Provider field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountSignInIdentityResponse) GetProviderOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Provider, true
+}
+
+// SetProvider sets field value
+func (o *GetAccountSignInIdentityResponse) SetProvider(v string) {
+	o.Provider = v
+}
+
+// GetLinkedProviders returns the LinkedProviders field value
+func (o *GetAccountSignInIdentityResponse) GetLinkedProviders() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.LinkedProviders
+}
+
+// GetLinkedProvidersOk returns a tuple with the LinkedProviders field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountSignInIdentityResponse) GetLinkedProvidersOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LinkedProviders, true
+}
+
+// SetLinkedProviders sets field value
+func (o *GetAccountSignInIdentityResponse) SetLinkedProviders(v []string) {
+	o.LinkedProviders = v
+}
+
+// GetHasPassword returns the HasPassword field value
+func (o *GetAccountSignInIdentityResponse) GetHasPassword() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.HasPassword
+}
+
+// GetHasPasswordOk returns a tuple with the HasPassword field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountSignInIdentityResponse) GetHasPasswordOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.HasPassword, true
+}
+
+// SetHasPassword sets field value
+func (o *GetAccountSignInIdentityResponse) SetHasPassword(v bool) {
+	o.HasPassword = v
+}
+
+// GetPasskeys returns the Passkeys field value
+func (o *GetAccountSignInIdentityResponse) GetPasskeys() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Passkeys
+}
+
+// GetPasskeysOk returns a tuple with the Passkeys field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountSignInIdentityResponse) GetPasskeysOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Passkeys, true
+}
+
+// SetPasskeys sets field value
+func (o *GetAccountSignInIdentityResponse) SetPasskeys(v float32) {
+	o.Passkeys = v
+}
+
+// GetTwoStep returns the TwoStep field value
+func (o *GetAccountSignInIdentityResponse) GetTwoStep() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.TwoStep
+}
+
+// GetTwoStepOk returns a tuple with the TwoStep field value
+// and a boolean to check if the value has been set.
+func (o *GetAccountSignInIdentityResponse) GetTwoStepOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TwoStep, true
+}
+
+// SetTwoStep sets field value
+func (o *GetAccountSignInIdentityResponse) SetTwoStep(v bool) {
+	o.TwoStep = v
+}
+
+func (o GetAccountSignInIdentityResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["available"] = o.Available
+	}
+	if true {
+		toSerialize["provider"] = o.Provider
+	}
+	if true {
+		toSerialize["linkedProviders"] = o.LinkedProviders
+	}
+	if true {
+		toSerialize["hasPassword"] = o.HasPassword
+	}
+	if true {
+		toSerialize["passkeys"] = o.Passkeys
+	}
+	if true {
+		toSerialize["twoStep"] = o.TwoStep
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetAccountSignInIdentityResponse struct {
+	value *GetAccountSignInIdentityResponse
+	isSet bool
+}
+
+func (v NullableGetAccountSignInIdentityResponse) Get() *GetAccountSignInIdentityResponse {
+	return v.value
+}
+
+func (v *NullableGetAccountSignInIdentityResponse) Set(val *GetAccountSignInIdentityResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetAccountSignInIdentityResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetAccountSignInIdentityResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetAccountSignInIdentityResponse(val *GetAccountSignInIdentityResponse) *NullableGetAccountSignInIdentityResponse {
+	return &NullableGetAccountSignInIdentityResponse{value: val, isSet: true}
+}
+
+func (v NullableGetAccountSignInIdentityResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetAccountSignInIdentityResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // ListAccountsItem struct for ListAccountsItem
 type ListAccountsItem struct {
 	Id string `json:"id"`
@@ -2905,6 +3933,246 @@ func (v NullableListAccountsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListAccountsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateAccountNotificationPreferenceRequest struct for UpdateAccountNotificationPreferenceRequest
+type UpdateAccountNotificationPreferenceRequest struct {
+	Changes []UpdateAccountNotificationPreferenceRequestChanges `json:"changes"`
+}
+
+// NewUpdateAccountNotificationPreferenceRequest instantiates a new UpdateAccountNotificationPreferenceRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateAccountNotificationPreferenceRequest(changes []UpdateAccountNotificationPreferenceRequestChanges) *UpdateAccountNotificationPreferenceRequest {
+	this := UpdateAccountNotificationPreferenceRequest{}
+	this.Changes = changes
+	return &this
+}
+
+// NewUpdateAccountNotificationPreferenceRequestWithDefaults instantiates a new UpdateAccountNotificationPreferenceRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateAccountNotificationPreferenceRequestWithDefaults() *UpdateAccountNotificationPreferenceRequest {
+	this := UpdateAccountNotificationPreferenceRequest{}
+	return &this
+}
+
+// GetChanges returns the Changes field value
+func (o *UpdateAccountNotificationPreferenceRequest) GetChanges() []UpdateAccountNotificationPreferenceRequestChanges {
+	if o == nil {
+		var ret []UpdateAccountNotificationPreferenceRequestChanges
+		return ret
+	}
+
+	return o.Changes
+}
+
+// GetChangesOk returns a tuple with the Changes field value
+// and a boolean to check if the value has been set.
+func (o *UpdateAccountNotificationPreferenceRequest) GetChangesOk() ([]UpdateAccountNotificationPreferenceRequestChanges, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Changes, true
+}
+
+// SetChanges sets field value
+func (o *UpdateAccountNotificationPreferenceRequest) SetChanges(v []UpdateAccountNotificationPreferenceRequestChanges) {
+	o.Changes = v
+}
+
+func (o UpdateAccountNotificationPreferenceRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["changes"] = o.Changes
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateAccountNotificationPreferenceRequest struct {
+	value *UpdateAccountNotificationPreferenceRequest
+	isSet bool
+}
+
+func (v NullableUpdateAccountNotificationPreferenceRequest) Get() *UpdateAccountNotificationPreferenceRequest {
+	return v.value
+}
+
+func (v *NullableUpdateAccountNotificationPreferenceRequest) Set(val *UpdateAccountNotificationPreferenceRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateAccountNotificationPreferenceRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateAccountNotificationPreferenceRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateAccountNotificationPreferenceRequest(val *UpdateAccountNotificationPreferenceRequest) *NullableUpdateAccountNotificationPreferenceRequest {
+	return &NullableUpdateAccountNotificationPreferenceRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateAccountNotificationPreferenceRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateAccountNotificationPreferenceRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateAccountNotificationPreferenceRequestChanges struct for UpdateAccountNotificationPreferenceRequestChanges
+type UpdateAccountNotificationPreferenceRequestChanges struct {
+	EventId string `json:"eventId"`
+	Channel string `json:"channel"`
+	On bool `json:"on"`
+}
+
+// NewUpdateAccountNotificationPreferenceRequestChanges instantiates a new UpdateAccountNotificationPreferenceRequestChanges object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateAccountNotificationPreferenceRequestChanges(eventId string, channel string, on bool) *UpdateAccountNotificationPreferenceRequestChanges {
+	this := UpdateAccountNotificationPreferenceRequestChanges{}
+	this.EventId = eventId
+	this.Channel = channel
+	this.On = on
+	return &this
+}
+
+// NewUpdateAccountNotificationPreferenceRequestChangesWithDefaults instantiates a new UpdateAccountNotificationPreferenceRequestChanges object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateAccountNotificationPreferenceRequestChangesWithDefaults() *UpdateAccountNotificationPreferenceRequestChanges {
+	this := UpdateAccountNotificationPreferenceRequestChanges{}
+	return &this
+}
+
+// GetEventId returns the EventId field value
+func (o *UpdateAccountNotificationPreferenceRequestChanges) GetEventId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.EventId
+}
+
+// GetEventIdOk returns a tuple with the EventId field value
+// and a boolean to check if the value has been set.
+func (o *UpdateAccountNotificationPreferenceRequestChanges) GetEventIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EventId, true
+}
+
+// SetEventId sets field value
+func (o *UpdateAccountNotificationPreferenceRequestChanges) SetEventId(v string) {
+	o.EventId = v
+}
+
+// GetChannel returns the Channel field value
+func (o *UpdateAccountNotificationPreferenceRequestChanges) GetChannel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Channel
+}
+
+// GetChannelOk returns a tuple with the Channel field value
+// and a boolean to check if the value has been set.
+func (o *UpdateAccountNotificationPreferenceRequestChanges) GetChannelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Channel, true
+}
+
+// SetChannel sets field value
+func (o *UpdateAccountNotificationPreferenceRequestChanges) SetChannel(v string) {
+	o.Channel = v
+}
+
+// GetOn returns the On field value
+func (o *UpdateAccountNotificationPreferenceRequestChanges) GetOn() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.On
+}
+
+// GetOnOk returns a tuple with the On field value
+// and a boolean to check if the value has been set.
+func (o *UpdateAccountNotificationPreferenceRequestChanges) GetOnOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.On, true
+}
+
+// SetOn sets field value
+func (o *UpdateAccountNotificationPreferenceRequestChanges) SetOn(v bool) {
+	o.On = v
+}
+
+func (o UpdateAccountNotificationPreferenceRequestChanges) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["eventId"] = o.EventId
+	}
+	if true {
+		toSerialize["channel"] = o.Channel
+	}
+	if true {
+		toSerialize["on"] = o.On
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateAccountNotificationPreferenceRequestChanges struct {
+	value *UpdateAccountNotificationPreferenceRequestChanges
+	isSet bool
+}
+
+func (v NullableUpdateAccountNotificationPreferenceRequestChanges) Get() *UpdateAccountNotificationPreferenceRequestChanges {
+	return v.value
+}
+
+func (v *NullableUpdateAccountNotificationPreferenceRequestChanges) Set(val *UpdateAccountNotificationPreferenceRequestChanges) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateAccountNotificationPreferenceRequestChanges) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateAccountNotificationPreferenceRequestChanges) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateAccountNotificationPreferenceRequestChanges(val *UpdateAccountNotificationPreferenceRequestChanges) *NullableUpdateAccountNotificationPreferenceRequestChanges {
+	return &NullableUpdateAccountNotificationPreferenceRequestChanges{value: val, isSet: true}
+}
+
+func (v NullableUpdateAccountNotificationPreferenceRequestChanges) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateAccountNotificationPreferenceRequestChanges) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

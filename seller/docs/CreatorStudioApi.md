@@ -4,6 +4,9 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**CreateCreatorCardGame**](CreatorStudioApi.md#CreateCreatorCardGame) | **Post** /v1/creator/cards/games | Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
+[**CreateCreatorCardGameCheck**](CreatorStudioApi.md#CreateCreatorCardGameCheck) | **Post** /v1/creator/cards/games/{id}/check | The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+[**CreateCreatorCardGamePublish**](CreatorStudioApi.md#CreateCreatorCardGamePublish) | **Post** /v1/creator/cards/games/{id}/publish | Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
 [**CreateCreatorCardSet**](CreatorStudioApi.md#CreateCreatorCardSet) | **Post** /v1/creator/cards/sets | Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
 [**CreateCreatorCardSetArt**](CreatorStudioApi.md#CreateCreatorCardSetArt) | **Post** /v1/creator/cards/sets/{id}/art/{slug} | One card&#39;s art: a PNG (base64, at most 1 MB and 2048 px), scanned and stored until the version is approved.
 [**CreateCreatorCardSetCheck**](CreatorStudioApi.md#CreateCreatorCardSetCheck) | **Post** /v1/creator/cards/sets/{id}/check | The full check publish runs: draft issues, tcgStaticConformance and bot-vs-bot games of the set.
@@ -21,9 +24,11 @@ Method | HTTP request | Description
 [**CreateCreatorReviewReply**](CreatorStudioApi.md#CreateCreatorReviewReply) | **Post** /v1/creator/reviews/{reviewId}/reply | Reply to a buyer review of your creation (or change your reply).
 [**CreateCreatorReviewReport**](CreatorStudioApi.md#CreateCreatorReviewReport) | **Post** /v1/creator/reviews/{reviewId}/report | Report a buyer review to Crossly (abuse, spam, not a real buyer).
 [**CreateCreatorReviewUnhide**](CreatorStudioApi.md#CreateCreatorReviewUnhide) | **Post** /v1/creator/reviews/{reviewId}/unhide | Show a hidden buyer review on your page again.
+[**DeleteCreatorCardGame**](CreatorStudioApi.md#DeleteCreatorCardGame) | **Delete** /v1/creator/cards/games/{id} | Delete a composed card game that was never published.
 [**DeleteCreatorCardSet**](CreatorStudioApi.md#DeleteCreatorCardSet) | **Delete** /v1/creator/cards/sets/{id} | Delete a set draft that was never published.
 [**DeleteCreatorItemModel**](CreatorStudioApi.md#DeleteCreatorItemModel) | **Delete** /v1/creator/items/models/{id} | Delete a draft or rejected model.
 [**DeleteCreatorItemWearable**](CreatorStudioApi.md#DeleteCreatorItemWearable) | **Delete** /v1/creator/items/wearables/{id} | Delete a draft wearable.
+[**GetCreatorCardGame**](CreatorStudioApi.md#GetCreatorCardGame) | **Get** /v1/creator/cards/games/{id} | One composed card game with its check: issues by field and conformance problems.
 [**GetCreatorCardSet**](CreatorStudioApi.md#GetCreatorCardSet) | **Get** /v1/creator/cards/sets/{id} | One set draft with its check: draft issues by field and tcgStaticConformance problems.
 [**GetCreatorCardSetProgress**](CreatorStudioApi.md#GetCreatorCardSetProgress) | **Get** /v1/creator/cards/sets/{id}/progress | A set&#39;s three steps: live on COSM, the mint threshold toward NFTs, and the print-run cost (trading_cards estimate) against production funding banked.
 [**GetCreatorCollection**](CreatorStudioApi.md#GetCreatorCollection) | **Get** /v1/creator/collections/{collectionId} | One collection (a card set, a launch or a claimed contract): its six-stage road to the chain, the launch (phase timeline, proceeds, recent mints), sales by marketplace, royalty estimate, holders, its cards or creations with their earnings, holder perks set at mint, and which actions apply.
@@ -40,6 +45,7 @@ Method | HTTP request | Description
 [**GetCreatorOverview**](CreatorStudioApi.md#GetCreatorOverview) | **Get** /v1/creator/overview | Creator Studio overview: earnings this month and last by rail, live creations, review queue, publish lock and next steps.
 [**GetCreatorTemplate**](CreatorStudioApi.md#GetCreatorTemplate) | **Get** /v1/creator/templates/{format} | The template files for a format (wearable, model, decor, interactive, card_set): crossly-creation.json, creations.csv where it applies, and a README.
 [**GetCreatorTemplateZip**](CreatorStudioApi.md#GetCreatorTemplateZip) | **Get** /v1/creator/templates/{format}/zip | A format&#39;s template as a .zip download (the same files as GET /templates/:format, plus its empty folders).
+[**ListCreatorCardGames**](CreatorStudioApi.md#ListCreatorCardGames) | **Get** /v1/creator/cards/games | Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
 [**ListCreatorCardSets**](CreatorStudioApi.md#ListCreatorCardSets) | **Get** /v1/creator/cards/sets | Your card set drafts, each with its road from COSM to print: live on COSM, the mint threshold (collectors, packs opened, resales) and the print-run cost against what NFT sales have banked.
 [**ListCreatorCreationReviews**](CreatorStudioApi.md#ListCreatorCreationReviews) | **Get** /v1/creator/creations/{format}/{id}/reviews | Buyer reviews of one creation, newest first (hidden ones included).
 [**ListCreatorCreations**](CreatorStudioApi.md#ListCreatorCreations) | **Get** /v1/creator/creations | Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
@@ -49,17 +55,18 @@ Method | HTTP request | Description
 [**ListCreatorItemWearables**](CreatorStudioApi.md#ListCreatorItemWearables) | **Get** /v1/creator/items/wearables | Your wearables: drafts, in review, live or with changes requested, each with its automated checks and per-colourway designs.
 [**ListCreatorItems**](CreatorStudioApi.md#ListCreatorItems) | **Get** /v1/creator/items | Every creation of your shop — wearables, decor, uploaded 3D models, interactive objects, Classic games, card games (incl. unpublished designer sets), physical runs — with status, price and earnings.
 [**ListCreatorReviews**](CreatorStudioApi.md#ListCreatorReviews) | **Get** /v1/creator/reviews | Every creator submission (items, interactive objects, Classic games, card games) and its review decision with the reviewer note.
+[**UpdateCreatorCardGame**](CreatorStudioApi.md#UpdateCreatorCardGame) | **Put** /v1/creator/cards/games/{id} | Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
 [**UpdateCreatorCardSet**](CreatorStudioApi.md#UpdateCreatorCardSet) | **Put** /v1/creator/cards/sets/{id} | Save the whole draft: cards (name, type, rarity, rules text, flavour, power/draw/guard), COSM prices and supply, frame colours, print plan. Every word goes through the text filter. Art is merged: a card without &#x60;art&#x60; (or with art as read) keeps its stored art, &#x60;art: null&#x60; clears it; only the art upload sets art. Answers the check.
 [**UpdateCreatorCollectionPerk**](CreatorStudioApi.md#UpdateCreatorCollectionPerk) | **Put** /v1/creator/collections/{collectionId}/perks | Replace a collection&#39;s holder perks: &#x60;{ perks: [...] }&#x60;, at most one of each type: percent_off { percent 1-50 }, early_access { hours 1-720 }, world_item { creationRef, name }, loyalty_tier { tierId, tierName } (one of your loyalty tiers), each with an optional note. 409 when the collection has no launch yet.
 [**UpdateCreatorItemWearable**](CreatorStudioApi.md#UpdateCreatorItemWearable) | **Patch** /v1/creator/items/wearables/{id} | Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
 
 
 
-## CreateCreatorCardSet
+## CreateCreatorCardGame
 
-> CreatorCardSetResponse CreateCreatorCardSet(ctx).Execute()
+> CreatorCardGameResponse CreateCreatorCardGame(ctx).Execute()
 
-Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
+Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
 
 ### Example
 
@@ -77,13 +84,13 @@ func main() {
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorCardSet(context.Background()).Execute()
+    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorCardGame(context.Background()).Execute()
     if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.CreateCreatorCardSet``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.CreateCreatorCardGame``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `CreateCreatorCardSet`: CreatorCardSetResponse
-    fmt.Fprintf(os.Stdout, "Response from `CreatorStudioApi.CreateCreatorCardSet`: %v\n", resp)
+    // response from `CreateCreatorCardGame`: CreatorCardGameResponse
+    fmt.Fprintf(os.Stdout, "Response from `CreatorStudioApi.CreateCreatorCardGame`: %v\n", resp)
 }
 ```
 
@@ -93,12 +100,12 @@ This endpoint does not need any parameter.
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiCreateCreatorCardSetRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiCreateCreatorCardGameRequest struct via the builder pattern
 
 
 ### Return type
 
-**CreatorCardSetResponse**
+**CreatorCardGameResponse**
 
 ### Authorization
 
@@ -113,9 +120,206 @@ Other parameters are passed through a pointer to a apiCreateCreatorCardSetReques
 [[Back to README]](../README.md)
 
 
+## CreateCreatorCardGameCheck
+
+> CreatorCardGameResponse CreateCreatorCardGameCheck(ctx, id).Execute()
+
+The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorCardGameCheck(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.CreateCreatorCardGameCheck``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateCreatorCardGameCheck`: CreatorCardGameResponse
+    fmt.Fprintf(os.Stdout, "Response from `CreatorStudioApi.CreateCreatorCardGameCheck`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateCreatorCardGameCheckRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**CreatorCardGameResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateCreatorCardGamePublish
+
+> CreateCreatorCardGamePublishResponse CreateCreatorCardGamePublish(ctx, id).Execute()
+
+Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorCardGamePublish(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.CreateCreatorCardGamePublish``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateCreatorCardGamePublish`: CreateCreatorCardGamePublishResponse
+    fmt.Fprintf(os.Stdout, "Response from `CreatorStudioApi.CreateCreatorCardGamePublish`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateCreatorCardGamePublishRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**CreateCreatorCardGamePublishResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateCreatorCardSet
+
+> CreatorCardSetResponse CreateCreatorCardSet(ctx).CreateCreatorCardSetRequest(createCreatorCardSetRequest).Execute()
+
+Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createCreatorCardSetRequest := *openapiclient.NewCreateCreatorCardSetRequest("GameId_example", "SetCode_example", "Name_example") // CreateCreatorCardSetRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorCardSet(context.Background()).CreateCreatorCardSetRequest(createCreatorCardSetRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.CreateCreatorCardSet``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateCreatorCardSet`: CreatorCardSetResponse
+    fmt.Fprintf(os.Stdout, "Response from `CreatorStudioApi.CreateCreatorCardSet`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateCreatorCardSetRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorCardSetRequest** | **CreateCreatorCardSetRequest** |  | 
+
+### Return type
+
+**CreatorCardSetResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## CreateCreatorCardSetArt
 
-> CreatorCardSetResponse CreateCreatorCardSetArt(ctx, id, slug).Execute()
+> CreatorCardSetResponse CreateCreatorCardSetArt(ctx, id, slug).CreateCreatorCardSetArtRequest(createCreatorCardSetArtRequest).Execute()
 
 One card's art: a PNG (base64, at most 1 MB and 2048 px), scanned and stored until the version is approved.
 
@@ -134,10 +338,11 @@ import (
 func main() {
     id := "id_example" // string | 
     slug := "slug_example" // string | 
+    createCreatorCardSetArtRequest := *openapiclient.NewCreateCreatorCardSetArtRequest("PngBase64_example") // CreateCreatorCardSetArtRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorCardSetArt(context.Background(), id, slug).Execute()
+    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorCardSetArt(context.Background(), id, slug).CreateCreatorCardSetArtRequest(createCreatorCardSetArtRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.CreateCreatorCardSetArt``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -165,6 +370,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createCreatorCardSetArtRequest** | **CreateCreatorCardSetArtRequest** |  | 
 
 ### Return type
 
@@ -176,7 +382,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -319,7 +525,7 @@ Name | Type | Description  | Notes
 
 ## CreateCreatorCreationSubmit
 
-> CreateCreatorCreationSubmitResponse CreateCreatorCreationSubmit(ctx, format, id).Execute()
+> CreateCreatorCreationSubmitResponse CreateCreatorCreationSubmit(ctx, format, id).CreateCreatorCreationSubmitRequest(createCreatorCreationSubmitRequest).Execute()
 
 Send one creation to review through its format's own submit (wearable, model, decor, interactive, card: its whole set). Games are published from world-kit.
 
@@ -338,10 +544,11 @@ import (
 func main() {
     format := "format_example" // string | 
     id := "id_example" // string | 
+    createCreatorCreationSubmitRequest := *openapiclient.NewCreateCreatorCreationSubmitRequest() // CreateCreatorCreationSubmitRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorCreationSubmit(context.Background(), format, id).Execute()
+    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorCreationSubmit(context.Background(), format, id).CreateCreatorCreationSubmitRequest(createCreatorCreationSubmitRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.CreateCreatorCreationSubmit``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -369,6 +576,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createCreatorCreationSubmitRequest** | **CreateCreatorCreationSubmitRequest** |  | 
 
 ### Return type
 
@@ -380,7 +588,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -389,7 +597,7 @@ Name | Type | Description  | Notes
 
 ## CreateCreatorImport
 
-> GetCreatorImportResponse CreateCreatorImport(ctx).Execute()
+> GetCreatorImportResponse CreateCreatorImport(ctx).CreateCreatorImportRequest(createCreatorImportRequest).Execute()
 
 Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
 
@@ -406,10 +614,11 @@ import (
 )
 
 func main() {
+    createCreatorImportRequest := *openapiclient.NewCreateCreatorImportRequest("Manifest_example") // CreateCreatorImportRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorImport(context.Background()).Execute()
+    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorImport(context.Background()).CreateCreatorImportRequest(createCreatorImportRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.CreateCreatorImport``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -421,12 +630,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCreatorImportRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorImportRequest** | **CreateCreatorImportRequest** |  | 
 
 ### Return type
 
@@ -438,7 +651,7 @@ Other parameters are passed through a pointer to a apiCreateCreatorImportRequest
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -514,7 +727,7 @@ Name | Type | Description  | Notes
 
 ## CreateCreatorItemModel
 
-> CreatorItemModelResponse CreateCreatorItemModel(ctx).Execute()
+> CreatorItemModelResponse CreateCreatorItemModel(ctx).CreateCreatorItemModelRequest(createCreatorItemModelRequest).Execute()
 
 Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
 
@@ -531,10 +744,11 @@ import (
 )
 
 func main() {
+    createCreatorItemModelRequest := *openapiclient.NewCreateCreatorItemModelRequest("GlbBase64_example", "Name_example") // CreateCreatorItemModelRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorItemModel(context.Background()).Execute()
+    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorItemModel(context.Background()).CreateCreatorItemModelRequest(createCreatorItemModelRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.CreateCreatorItemModel``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -546,12 +760,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCreatorItemModelRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorItemModelRequest** | **CreateCreatorItemModelRequest** |  | 
 
 ### Return type
 
@@ -563,7 +781,7 @@ Other parameters are passed through a pointer to a apiCreateCreatorItemModelRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -572,7 +790,7 @@ Other parameters are passed through a pointer to a apiCreateCreatorItemModelRequ
 
 ## CreateCreatorItemModelCheck
 
-> CreateCreatorItemModelCheckResponse CreateCreatorItemModelCheck(ctx).Execute()
+> CreateCreatorItemModelCheckResponse CreateCreatorItemModelCheck(ctx).CreateCreatorItemModelCheckRequest(createCreatorItemModelCheckRequest).Execute()
 
 The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
 
@@ -589,10 +807,11 @@ import (
 )
 
 func main() {
+    createCreatorItemModelCheckRequest := *openapiclient.NewCreateCreatorItemModelCheckRequest("GlbBase64_example") // CreateCreatorItemModelCheckRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorItemModelCheck(context.Background()).Execute()
+    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorItemModelCheck(context.Background()).CreateCreatorItemModelCheckRequest(createCreatorItemModelCheckRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.CreateCreatorItemModelCheck``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -604,12 +823,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCreatorItemModelCheckRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorItemModelCheckRequest** | **CreateCreatorItemModelCheckRequest** |  | 
 
 ### Return type
 
@@ -621,7 +844,7 @@ Other parameters are passed through a pointer to a apiCreateCreatorItemModelChec
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -697,7 +920,7 @@ Name | Type | Description  | Notes
 
 ## CreateCreatorItemPreview
 
-> CreateCreatorItemPreviewResponse CreateCreatorItemPreview(ctx).Execute()
+> CreateCreatorItemPreviewResponse CreateCreatorItemPreview(ctx).CreateCreatorCardSetArtRequest(createCreatorCardSetArtRequest).Execute()
 
 Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
 
@@ -714,10 +937,11 @@ import (
 )
 
 func main() {
+    createCreatorCardSetArtRequest := *openapiclient.NewCreateCreatorCardSetArtRequest("PngBase64_example") // CreateCreatorCardSetArtRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorItemPreview(context.Background()).Execute()
+    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorItemPreview(context.Background()).CreateCreatorCardSetArtRequest(createCreatorCardSetArtRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.CreateCreatorItemPreview``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -729,12 +953,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCreatorItemPreviewRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorCardSetArtRequest** | **CreateCreatorCardSetArtRequest** |  | 
 
 ### Return type
 
@@ -746,7 +974,7 @@ Other parameters are passed through a pointer to a apiCreateCreatorItemPreviewRe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -755,7 +983,7 @@ Other parameters are passed through a pointer to a apiCreateCreatorItemPreviewRe
 
 ## CreateCreatorItemWearable
 
-> CreatorItemWearableResponse CreateCreatorItemWearable(ctx).Execute()
+> CreatorItemWearableResponse CreateCreatorItemWearable(ctx).CreateCreatorItemWearableRequest(createCreatorItemWearableRequest).Execute()
 
 Start a wearable from a template: slug, name, colourways (panel -> #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
 
@@ -772,10 +1000,11 @@ import (
 )
 
 func main() {
+    createCreatorItemWearableRequest := *openapiclient.NewCreateCreatorItemWearableRequest("TemplateKey_example", "Slug_example", "Name_example", []openapiclient.ListCreatorItemWearablesItemColourways{*openapiclient.NewListCreatorItemWearablesItemColourways("Name_example", map[string]interface{}{"key": interface{}(123)})}, float32(123)) // CreateCreatorItemWearableRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorItemWearable(context.Background()).Execute()
+    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorItemWearable(context.Background()).CreateCreatorItemWearableRequest(createCreatorItemWearableRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.CreateCreatorItemWearable``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -787,12 +1016,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCreatorItemWearableRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorItemWearableRequest** | **CreateCreatorItemWearableRequest** |  | 
 
 ### Return type
 
@@ -804,7 +1037,7 @@ Other parameters are passed through a pointer to a apiCreateCreatorItemWearableR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -813,7 +1046,7 @@ Other parameters are passed through a pointer to a apiCreateCreatorItemWearableR
 
 ## CreateCreatorItemWearableSubmit
 
-> CreatorItemWearableResponse CreateCreatorItemWearableSubmit(ctx, id).Execute()
+> CreatorItemWearableResponse CreateCreatorItemWearableSubmit(ctx, id).CreateCreatorItemWearableSubmitRequest(createCreatorItemWearableSubmitRequest).Execute()
 
 Submit a wearable whose checks pass: each colourway becomes a COSM design (inactive) filed for review. Needs an https preview image (POST /v1/creator/items/previews).
 
@@ -831,10 +1064,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createCreatorItemWearableSubmitRequest := *openapiclient.NewCreateCreatorItemWearableSubmitRequest("PreviewImageUrl_example") // CreateCreatorItemWearableSubmitRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorItemWearableSubmit(context.Background(), id).Execute()
+    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorItemWearableSubmit(context.Background(), id).CreateCreatorItemWearableSubmitRequest(createCreatorItemWearableSubmitRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.CreateCreatorItemWearableSubmit``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -860,6 +1094,7 @@ Other parameters are passed through a pointer to a apiCreateCreatorItemWearableS
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createCreatorItemWearableSubmitRequest** | **CreateCreatorItemWearableSubmitRequest** |  | 
 
 ### Return type
 
@@ -871,7 +1106,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -880,7 +1115,7 @@ Name | Type | Description  | Notes
 
 ## CreateCreatorReviewHide
 
-> CreatorReviewResponse CreateCreatorReviewHide(ctx, reviewId).Execute()
+> CreatorReviewResponse CreateCreatorReviewHide(ctx, reviewId).ReasonRequest2(reasonRequest2).Execute()
 
 Hide a buyer review from your public page (it is kept, and its rating still counts).
 
@@ -898,10 +1133,11 @@ import (
 
 func main() {
     reviewId := "reviewId_example" // string | 
+    reasonRequest2 := *openapiclient.NewReasonRequest2() // ReasonRequest2 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorReviewHide(context.Background(), reviewId).Execute()
+    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorReviewHide(context.Background(), reviewId).ReasonRequest2(reasonRequest2).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.CreateCreatorReviewHide``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -927,6 +1163,7 @@ Other parameters are passed through a pointer to a apiCreateCreatorReviewHideReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **reasonRequest2** | **ReasonRequest2** |  | 
 
 ### Return type
 
@@ -938,7 +1175,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -947,7 +1184,7 @@ Name | Type | Description  | Notes
 
 ## CreateCreatorReviewReply
 
-> CreatorReviewResponse CreateCreatorReviewReply(ctx, reviewId).Execute()
+> CreatorReviewResponse CreateCreatorReviewReply(ctx, reviewId).CreateCreatorReviewReplyRequest(createCreatorReviewReplyRequest).Execute()
 
 Reply to a buyer review of your creation (or change your reply).
 
@@ -965,10 +1202,11 @@ import (
 
 func main() {
     reviewId := "reviewId_example" // string | 
+    createCreatorReviewReplyRequest := *openapiclient.NewCreateCreatorReviewReplyRequest("Reply_example") // CreateCreatorReviewReplyRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorReviewReply(context.Background(), reviewId).Execute()
+    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorReviewReply(context.Background(), reviewId).CreateCreatorReviewReplyRequest(createCreatorReviewReplyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.CreateCreatorReviewReply``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -994,6 +1232,7 @@ Other parameters are passed through a pointer to a apiCreateCreatorReviewReplyRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createCreatorReviewReplyRequest** | **CreateCreatorReviewReplyRequest** |  | 
 
 ### Return type
 
@@ -1005,7 +1244,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1014,7 +1253,7 @@ Name | Type | Description  | Notes
 
 ## CreateCreatorReviewReport
 
-> CreatorReviewResponse CreateCreatorReviewReport(ctx, reviewId).Execute()
+> CreatorReviewResponse CreateCreatorReviewReport(ctx, reviewId).ReasonRequest(reasonRequest).Execute()
 
 Report a buyer review to Crossly (abuse, spam, not a real buyer).
 
@@ -1032,10 +1271,11 @@ import (
 
 func main() {
     reviewId := "reviewId_example" // string | 
+    reasonRequest := *openapiclient.NewReasonRequest("Reason_example") // ReasonRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorReviewReport(context.Background(), reviewId).Execute()
+    resp, r, err := apiClient.CreatorStudioApi.CreateCreatorReviewReport(context.Background(), reviewId).ReasonRequest(reasonRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.CreateCreatorReviewReport``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1061,6 +1301,7 @@ Other parameters are passed through a pointer to a apiCreateCreatorReviewReportR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **reasonRequest** | **ReasonRequest** |  | 
 
 ### Return type
 
@@ -1072,7 +1313,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1132,6 +1373,71 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreatorReviewResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## DeleteCreatorCardGame
+
+> DeleteCreatorCardGame(ctx, id).Execute()
+
+Delete a composed card game that was never published.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.CreatorStudioApi.DeleteCreatorCardGame(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.DeleteCreatorCardGame``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteCreatorCardGameRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+ (empty response body)
 
 ### Authorization
 
@@ -1327,6 +1633,73 @@ Name | Type | Description  | Notes
 ### Return type
 
  (empty response body)
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetCreatorCardGame
+
+> CreatorCardGameResponse GetCreatorCardGame(ctx, id).Execute()
+
+One composed card game with its check: issues by field and conformance problems.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.CreatorStudioApi.GetCreatorCardGame(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.GetCreatorCardGame``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetCreatorCardGame`: CreatorCardGameResponse
+    fmt.Fprintf(os.Stdout, "Response from `CreatorStudioApi.GetCreatorCardGame`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetCreatorCardGameRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**CreatorCardGameResponse**
 
 ### Authorization
 
@@ -2394,6 +2767,64 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ListCreatorCardGames
+
+> ListCreatorCardGamesResponse ListCreatorCardGames(ctx).Execute()
+
+Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.CreatorStudioApi.ListCreatorCardGames(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.ListCreatorCardGames``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListCreatorCardGames`: ListCreatorCardGamesResponse
+    fmt.Fprintf(os.Stdout, "Response from `CreatorStudioApi.ListCreatorCardGames`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListCreatorCardGamesRequest struct via the builder pattern
+
+
+### Return type
+
+**ListCreatorCardGamesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## ListCreatorCardSets
 
 > ListCreatorCardSetsResponse ListCreatorCardSets(ctx).Execute()
@@ -2454,7 +2885,7 @@ Other parameters are passed through a pointer to a apiListCreatorCardSetsRequest
 
 ## ListCreatorCreationReviews
 
-> ListCreatorCreationReviewsResponse ListCreatorCreationReviews(ctx, format, id).Execute()
+> ListCreatorCreationReviewsResponse ListCreatorCreationReviews(ctx, format, id).Cursor(cursor).Limit(limit).Execute()
 
 Buyer reviews of one creation, newest first (hidden ones included).
 
@@ -2473,10 +2904,12 @@ import (
 func main() {
     format := "format_example" // string | 
     id := "id_example" // string | 
+    cursor := "cursor_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorStudioApi.ListCreatorCreationReviews(context.Background(), format, id).Execute()
+    resp, r, err := apiClient.CreatorStudioApi.ListCreatorCreationReviews(context.Background(), format, id).Cursor(cursor).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.ListCreatorCreationReviews``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2504,6 +2937,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **cursor** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -2524,7 +2959,7 @@ Name | Type | Description  | Notes
 
 ## ListCreatorCreations
 
-> ListCreatorCreationsResponse ListCreatorCreations(ctx).Execute()
+> ListCreatorCreationsResponse ListCreatorCreations(ctx).Kind(kind).Format(format).Status(status).Collection(collection).Q(q).Execute()
 
 Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
 
@@ -2541,10 +2976,15 @@ import (
 )
 
 func main() {
+    kind := "kind_example" // string |  (optional)
+    format := "format_example" // string |  (optional)
+    status := "status_example" // string |  (optional)
+    collection := "collection_example" // string |  (optional)
+    q := "q_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorStudioApi.ListCreatorCreations(context.Background()).Execute()
+    resp, r, err := apiClient.CreatorStudioApi.ListCreatorCreations(context.Background()).Kind(kind).Format(format).Status(status).Collection(collection).Q(q).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.ListCreatorCreations``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2556,12 +2996,20 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListCreatorCreationsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **string** |  | 
+ **format** | **string** |  | 
+ **status** | **string** |  | 
+ **collection** | **string** |  | 
+ **q** | **string** |  | 
 
 ### Return type
 
@@ -2984,6 +3432,73 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## UpdateCreatorCardGame
+
+> CreatorCardGameResponse UpdateCreatorCardGame(ctx, id).Execute()
+
+Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.CreatorStudioApi.UpdateCreatorCardGame(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.UpdateCreatorCardGame``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateCreatorCardGame`: CreatorCardGameResponse
+    fmt.Fprintf(os.Stdout, "Response from `CreatorStudioApi.UpdateCreatorCardGame`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateCreatorCardGameRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**CreatorCardGameResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## UpdateCreatorCardSet
 
 > CreatorCardSetResponse UpdateCreatorCardSet(ctx, id).Execute()
@@ -3120,7 +3635,7 @@ Name | Type | Description  | Notes
 
 ## UpdateCreatorItemWearable
 
-> CreatorItemWearableResponse UpdateCreatorItemWearable(ctx, id).Execute()
+> CreatorItemWearableResponse UpdateCreatorItemWearable(ctx, id).UpdateCreatorItemWearableRequest(updateCreatorItemWearableRequest).Execute()
 
 Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
 
@@ -3138,10 +3653,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateCreatorItemWearableRequest := *openapiclient.NewUpdateCreatorItemWearableRequest() // UpdateCreatorItemWearableRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorStudioApi.UpdateCreatorItemWearable(context.Background(), id).Execute()
+    resp, r, err := apiClient.CreatorStudioApi.UpdateCreatorItemWearable(context.Background(), id).UpdateCreatorItemWearableRequest(updateCreatorItemWearableRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CreatorStudioApi.UpdateCreatorItemWearable``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3167,6 +3683,7 @@ Other parameters are passed through a pointer to a apiUpdateCreatorItemWearableR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateCreatorItemWearableRequest** | **UpdateCreatorItemWearableRequest** |  | 
 
 ### Return type
 
@@ -3178,7 +3695,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

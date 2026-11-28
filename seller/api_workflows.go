@@ -530,8 +530,13 @@ func (a *WorkflowsApiService) CreateWorkflowApprovalDecideExecute(r ApiCreateWor
 type ApiCreateWorkflowChainRequest struct {
 	ctx context.Context
 	ApiService *WorkflowsApiService
+	createWorkflowChainRequest *CreateWorkflowChainRequest
 }
 
+func (r ApiCreateWorkflowChainRequest) CreateWorkflowChainRequest(createWorkflowChainRequest CreateWorkflowChainRequest) ApiCreateWorkflowChainRequest {
+	r.createWorkflowChainRequest = &createWorkflowChainRequest
+	return r
+}
 
 func (r ApiCreateWorkflowChainRequest) Execute() (*IdResponse, *http.Response, error) {
 	return r.ApiService.CreateWorkflowChainExecute(r)
@@ -575,9 +580,12 @@ func (a *WorkflowsApiService) CreateWorkflowChainExecute(r ApiCreateWorkflowChai
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWorkflowChainRequest == nil {
+		return localVarReturnValue, nil, reportError("createWorkflowChainRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -593,6 +601,8 @@ func (a *WorkflowsApiService) CreateWorkflowChainExecute(r ApiCreateWorkflowChai
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWorkflowChainRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1523,11 +1533,11 @@ func (a *WorkflowsApiService) CreateWorkflowExpressionPreviewExecute(r ApiCreate
 type ApiCreateWorkflowImportRequest struct {
 	ctx context.Context
 	ApiService *WorkflowsApiService
-	requestBody *map[string]interface{}
+	createWorkflowImportRequest *CreateWorkflowImportRequest
 }
 
-func (r ApiCreateWorkflowImportRequest) RequestBody(requestBody map[string]interface{}) ApiCreateWorkflowImportRequest {
-	r.requestBody = &requestBody
+func (r ApiCreateWorkflowImportRequest) CreateWorkflowImportRequest(createWorkflowImportRequest CreateWorkflowImportRequest) ApiCreateWorkflowImportRequest {
+	r.createWorkflowImportRequest = &createWorkflowImportRequest
 	return r
 }
 
@@ -1568,9 +1578,6 @@ func (a *WorkflowsApiService) CreateWorkflowImportExecute(r ApiCreateWorkflowImp
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.requestBody == nil {
-		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
-	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{"application/json"}
@@ -1590,7 +1597,7 @@ func (a *WorkflowsApiService) CreateWorkflowImportExecute(r ApiCreateWorkflowImp
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestBody
+	localVarPostBody = r.createWorkflowImportRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3022,8 +3029,13 @@ type ApiCreateWorkflowVersionRestoreRequest struct {
 	ApiService *WorkflowsApiService
 	id string
 	v int32
+	createWorkflowVersionRestoreRequest *CreateWorkflowVersionRestoreRequest
 }
 
+func (r ApiCreateWorkflowVersionRestoreRequest) CreateWorkflowVersionRestoreRequest(createWorkflowVersionRestoreRequest CreateWorkflowVersionRestoreRequest) ApiCreateWorkflowVersionRestoreRequest {
+	r.createWorkflowVersionRestoreRequest = &createWorkflowVersionRestoreRequest
+	return r
+}
 
 func (r ApiCreateWorkflowVersionRestoreRequest) Execute() (*WorkflowResponse, *http.Response, error) {
 	return r.ApiService.CreateWorkflowVersionRestoreExecute(r)
@@ -3073,7 +3085,7 @@ func (a *WorkflowsApiService) CreateWorkflowVersionRestoreExecute(r ApiCreateWor
 	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3089,6 +3101,8 @@ func (a *WorkflowsApiService) CreateWorkflowVersionRestoreExecute(r ApiCreateWor
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWorkflowVersionRestoreRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -6327,8 +6341,13 @@ type ApiUpdateWorkflowChainRequest struct {
 	ctx context.Context
 	ApiService *WorkflowsApiService
 	id string
+	createWorkflowChainRequest *CreateWorkflowChainRequest
 }
 
+func (r ApiUpdateWorkflowChainRequest) CreateWorkflowChainRequest(createWorkflowChainRequest CreateWorkflowChainRequest) ApiUpdateWorkflowChainRequest {
+	r.createWorkflowChainRequest = &createWorkflowChainRequest
+	return r
+}
 
 func (r ApiUpdateWorkflowChainRequest) Execute() (*OkResponse, *http.Response, error) {
 	return r.ApiService.UpdateWorkflowChainExecute(r)
@@ -6375,9 +6394,12 @@ func (a *WorkflowsApiService) UpdateWorkflowChainExecute(r ApiUpdateWorkflowChai
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWorkflowChainRequest == nil {
+		return localVarReturnValue, nil, reportError("createWorkflowChainRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -6393,6 +6415,8 @@ func (a *WorkflowsApiService) UpdateWorkflowChainExecute(r ApiUpdateWorkflowChai
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWorkflowChainRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

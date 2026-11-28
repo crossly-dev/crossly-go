@@ -16,6 +16,143 @@ import (
 	"time"
 )
 
+// CreateWorldAttendantTestChatRequest struct for CreateWorldAttendantTestChatRequest
+type CreateWorldAttendantTestChatRequest struct {
+	Message string `json:"message"`
+	SceneId NullableString `json:"sceneId,omitempty"`
+}
+
+// NewCreateWorldAttendantTestChatRequest instantiates a new CreateWorldAttendantTestChatRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldAttendantTestChatRequest(message string) *CreateWorldAttendantTestChatRequest {
+	this := CreateWorldAttendantTestChatRequest{}
+	this.Message = message
+	return &this
+}
+
+// NewCreateWorldAttendantTestChatRequestWithDefaults instantiates a new CreateWorldAttendantTestChatRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldAttendantTestChatRequestWithDefaults() *CreateWorldAttendantTestChatRequest {
+	this := CreateWorldAttendantTestChatRequest{}
+	return &this
+}
+
+// GetMessage returns the Message field value
+func (o *CreateWorldAttendantTestChatRequest) GetMessage() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Message
+}
+
+// GetMessageOk returns a tuple with the Message field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldAttendantTestChatRequest) GetMessageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Message, true
+}
+
+// SetMessage sets field value
+func (o *CreateWorldAttendantTestChatRequest) SetMessage(v string) {
+	o.Message = v
+}
+
+// GetSceneId returns the SceneId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorldAttendantTestChatRequest) GetSceneId() string {
+	if o == nil || o.SceneId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SceneId.Get()
+}
+
+// GetSceneIdOk returns a tuple with the SceneId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorldAttendantTestChatRequest) GetSceneIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SceneId.Get(), o.SceneId.IsSet()
+}
+
+// HasSceneId returns a boolean if a field has been set.
+func (o *CreateWorldAttendantTestChatRequest) HasSceneId() bool {
+	if o != nil && o.SceneId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSceneId gets a reference to the given NullableString and assigns it to the SceneId field.
+func (o *CreateWorldAttendantTestChatRequest) SetSceneId(v string) {
+	o.SceneId.Set(&v)
+}
+// SetSceneIdNil sets the value for SceneId to be an explicit nil
+func (o *CreateWorldAttendantTestChatRequest) SetSceneIdNil() {
+	o.SceneId.Set(nil)
+}
+
+// UnsetSceneId ensures that no value is present for SceneId, not even an explicit nil
+func (o *CreateWorldAttendantTestChatRequest) UnsetSceneId() {
+	o.SceneId.Unset()
+}
+
+func (o CreateWorldAttendantTestChatRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["message"] = o.Message
+	}
+	if o.SceneId.IsSet() {
+		toSerialize["sceneId"] = o.SceneId.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldAttendantTestChatRequest struct {
+	value *CreateWorldAttendantTestChatRequest
+	isSet bool
+}
+
+func (v NullableCreateWorldAttendantTestChatRequest) Get() *CreateWorldAttendantTestChatRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorldAttendantTestChatRequest) Set(val *CreateWorldAttendantTestChatRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldAttendantTestChatRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldAttendantTestChatRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldAttendantTestChatRequest(val *CreateWorldAttendantTestChatRequest) *NullableCreateWorldAttendantTestChatRequest {
+	return &NullableCreateWorldAttendantTestChatRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldAttendantTestChatRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldAttendantTestChatRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateWorldAttendantTestChatResponse struct for CreateWorldAttendantTestChatResponse
 type CreateWorldAttendantTestChatResponse struct {
 	Data CreateWorldAttendantTestChatResponseData `json:"data"`
@@ -2020,6 +2157,368 @@ func (v *NullableCreateWorldAvatarUnequipResponseData) UnmarshalJSON(src []byte)
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateWorldAvatarWearableRequest struct for CreateWorldAvatarWearableRequest
+type CreateWorldAvatarWearableRequest struct {
+	Slug string `json:"slug"`
+	Name string `json:"name"`
+	Slot string `json:"slot"`
+	MeshProfile string `json:"meshProfile"`
+	// A STRING on the wire. COSM is a bigint with six decimals, and a JSON number loses precision past about nine billion COSM.
+	PriceBaseUnits string `json:"priceBaseUnits"`
+	MeshParams map[string]interface{} `json:"meshParams,omitempty"`
+	Description *string `json:"description,omitempty"`
+	PreviewImageUrl *string `json:"previewImageUrl,omitempty"`
+	MaxSupply NullableFloat32 `json:"maxSupply,omitempty"`
+}
+
+// NewCreateWorldAvatarWearableRequest instantiates a new CreateWorldAvatarWearableRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldAvatarWearableRequest(slug string, name string, slot string, meshProfile string, priceBaseUnits string) *CreateWorldAvatarWearableRequest {
+	this := CreateWorldAvatarWearableRequest{}
+	this.Slug = slug
+	this.Name = name
+	this.Slot = slot
+	this.MeshProfile = meshProfile
+	this.PriceBaseUnits = priceBaseUnits
+	return &this
+}
+
+// NewCreateWorldAvatarWearableRequestWithDefaults instantiates a new CreateWorldAvatarWearableRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldAvatarWearableRequestWithDefaults() *CreateWorldAvatarWearableRequest {
+	this := CreateWorldAvatarWearableRequest{}
+	return &this
+}
+
+// GetSlug returns the Slug field value
+func (o *CreateWorldAvatarWearableRequest) GetSlug() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Slug
+}
+
+// GetSlugOk returns a tuple with the Slug field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldAvatarWearableRequest) GetSlugOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Slug, true
+}
+
+// SetSlug sets field value
+func (o *CreateWorldAvatarWearableRequest) SetSlug(v string) {
+	o.Slug = v
+}
+
+// GetName returns the Name field value
+func (o *CreateWorldAvatarWearableRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldAvatarWearableRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateWorldAvatarWearableRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetSlot returns the Slot field value
+func (o *CreateWorldAvatarWearableRequest) GetSlot() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Slot
+}
+
+// GetSlotOk returns a tuple with the Slot field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldAvatarWearableRequest) GetSlotOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Slot, true
+}
+
+// SetSlot sets field value
+func (o *CreateWorldAvatarWearableRequest) SetSlot(v string) {
+	o.Slot = v
+}
+
+// GetMeshProfile returns the MeshProfile field value
+func (o *CreateWorldAvatarWearableRequest) GetMeshProfile() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MeshProfile
+}
+
+// GetMeshProfileOk returns a tuple with the MeshProfile field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldAvatarWearableRequest) GetMeshProfileOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MeshProfile, true
+}
+
+// SetMeshProfile sets field value
+func (o *CreateWorldAvatarWearableRequest) SetMeshProfile(v string) {
+	o.MeshProfile = v
+}
+
+// GetPriceBaseUnits returns the PriceBaseUnits field value
+func (o *CreateWorldAvatarWearableRequest) GetPriceBaseUnits() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PriceBaseUnits
+}
+
+// GetPriceBaseUnitsOk returns a tuple with the PriceBaseUnits field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldAvatarWearableRequest) GetPriceBaseUnitsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PriceBaseUnits, true
+}
+
+// SetPriceBaseUnits sets field value
+func (o *CreateWorldAvatarWearableRequest) SetPriceBaseUnits(v string) {
+	o.PriceBaseUnits = v
+}
+
+// GetMeshParams returns the MeshParams field value if set, zero value otherwise.
+func (o *CreateWorldAvatarWearableRequest) GetMeshParams() map[string]interface{} {
+	if o == nil || o.MeshParams == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.MeshParams
+}
+
+// GetMeshParamsOk returns a tuple with the MeshParams field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldAvatarWearableRequest) GetMeshParamsOk() (map[string]interface{}, bool) {
+	if o == nil || o.MeshParams == nil {
+		return nil, false
+	}
+	return o.MeshParams, true
+}
+
+// HasMeshParams returns a boolean if a field has been set.
+func (o *CreateWorldAvatarWearableRequest) HasMeshParams() bool {
+	if o != nil && o.MeshParams != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeshParams gets a reference to the given map[string]interface{} and assigns it to the MeshParams field.
+func (o *CreateWorldAvatarWearableRequest) SetMeshParams(v map[string]interface{}) {
+	o.MeshParams = v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise.
+func (o *CreateWorldAvatarWearableRequest) GetDescription() string {
+	if o == nil || o.Description == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldAvatarWearableRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil || o.Description == nil {
+		return nil, false
+	}
+	return o.Description, true
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateWorldAvatarWearableRequest) HasDescription() bool {
+	if o != nil && o.Description != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given string and assigns it to the Description field.
+func (o *CreateWorldAvatarWearableRequest) SetDescription(v string) {
+	o.Description = &v
+}
+
+// GetPreviewImageUrl returns the PreviewImageUrl field value if set, zero value otherwise.
+func (o *CreateWorldAvatarWearableRequest) GetPreviewImageUrl() string {
+	if o == nil || o.PreviewImageUrl == nil {
+		var ret string
+		return ret
+	}
+	return *o.PreviewImageUrl
+}
+
+// GetPreviewImageUrlOk returns a tuple with the PreviewImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldAvatarWearableRequest) GetPreviewImageUrlOk() (*string, bool) {
+	if o == nil || o.PreviewImageUrl == nil {
+		return nil, false
+	}
+	return o.PreviewImageUrl, true
+}
+
+// HasPreviewImageUrl returns a boolean if a field has been set.
+func (o *CreateWorldAvatarWearableRequest) HasPreviewImageUrl() bool {
+	if o != nil && o.PreviewImageUrl != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPreviewImageUrl gets a reference to the given string and assigns it to the PreviewImageUrl field.
+func (o *CreateWorldAvatarWearableRequest) SetPreviewImageUrl(v string) {
+	o.PreviewImageUrl = &v
+}
+
+// GetMaxSupply returns the MaxSupply field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorldAvatarWearableRequest) GetMaxSupply() float32 {
+	if o == nil || o.MaxSupply.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MaxSupply.Get()
+}
+
+// GetMaxSupplyOk returns a tuple with the MaxSupply field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorldAvatarWearableRequest) GetMaxSupplyOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MaxSupply.Get(), o.MaxSupply.IsSet()
+}
+
+// HasMaxSupply returns a boolean if a field has been set.
+func (o *CreateWorldAvatarWearableRequest) HasMaxSupply() bool {
+	if o != nil && o.MaxSupply.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxSupply gets a reference to the given NullableFloat32 and assigns it to the MaxSupply field.
+func (o *CreateWorldAvatarWearableRequest) SetMaxSupply(v float32) {
+	o.MaxSupply.Set(&v)
+}
+// SetMaxSupplyNil sets the value for MaxSupply to be an explicit nil
+func (o *CreateWorldAvatarWearableRequest) SetMaxSupplyNil() {
+	o.MaxSupply.Set(nil)
+}
+
+// UnsetMaxSupply ensures that no value is present for MaxSupply, not even an explicit nil
+func (o *CreateWorldAvatarWearableRequest) UnsetMaxSupply() {
+	o.MaxSupply.Unset()
+}
+
+func (o CreateWorldAvatarWearableRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["slug"] = o.Slug
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["slot"] = o.Slot
+	}
+	if true {
+		toSerialize["meshProfile"] = o.MeshProfile
+	}
+	if true {
+		toSerialize["priceBaseUnits"] = o.PriceBaseUnits
+	}
+	if o.MeshParams != nil {
+		toSerialize["meshParams"] = o.MeshParams
+	}
+	if o.Description != nil {
+		toSerialize["description"] = o.Description
+	}
+	if o.PreviewImageUrl != nil {
+		toSerialize["previewImageUrl"] = o.PreviewImageUrl
+	}
+	if o.MaxSupply.IsSet() {
+		toSerialize["maxSupply"] = o.MaxSupply.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldAvatarWearableRequest struct {
+	value *CreateWorldAvatarWearableRequest
+	isSet bool
+}
+
+func (v NullableCreateWorldAvatarWearableRequest) Get() *CreateWorldAvatarWearableRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorldAvatarWearableRequest) Set(val *CreateWorldAvatarWearableRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldAvatarWearableRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldAvatarWearableRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldAvatarWearableRequest(val *CreateWorldAvatarWearableRequest) *NullableCreateWorldAvatarWearableRequest {
+	return &NullableCreateWorldAvatarWearableRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldAvatarWearableRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldAvatarWearableRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateWorldAvatarWearableResponse struct for CreateWorldAvatarWearableResponse
 type CreateWorldAvatarWearableResponse struct {
 	Data CreateWorldAvatarWearableResponseData `json:"data"`
@@ -3350,6 +3849,104 @@ func (v *NullableCreateWorldContestResponse) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateWorldConventionAcceptRequest struct for CreateWorldConventionAcceptRequest
+type CreateWorldConventionAcceptRequest struct {
+	Username *string `json:"username,omitempty"`
+}
+
+// NewCreateWorldConventionAcceptRequest instantiates a new CreateWorldConventionAcceptRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldConventionAcceptRequest() *CreateWorldConventionAcceptRequest {
+	this := CreateWorldConventionAcceptRequest{}
+	return &this
+}
+
+// NewCreateWorldConventionAcceptRequestWithDefaults instantiates a new CreateWorldConventionAcceptRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldConventionAcceptRequestWithDefaults() *CreateWorldConventionAcceptRequest {
+	this := CreateWorldConventionAcceptRequest{}
+	return &this
+}
+
+// GetUsername returns the Username field value if set, zero value otherwise.
+func (o *CreateWorldConventionAcceptRequest) GetUsername() string {
+	if o == nil || o.Username == nil {
+		var ret string
+		return ret
+	}
+	return *o.Username
+}
+
+// GetUsernameOk returns a tuple with the Username field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionAcceptRequest) GetUsernameOk() (*string, bool) {
+	if o == nil || o.Username == nil {
+		return nil, false
+	}
+	return o.Username, true
+}
+
+// HasUsername returns a boolean if a field has been set.
+func (o *CreateWorldConventionAcceptRequest) HasUsername() bool {
+	if o != nil && o.Username != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetUsername gets a reference to the given string and assigns it to the Username field.
+func (o *CreateWorldConventionAcceptRequest) SetUsername(v string) {
+	o.Username = &v
+}
+
+func (o CreateWorldConventionAcceptRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Username != nil {
+		toSerialize["username"] = o.Username
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldConventionAcceptRequest struct {
+	value *CreateWorldConventionAcceptRequest
+	isSet bool
+}
+
+func (v NullableCreateWorldConventionAcceptRequest) Get() *CreateWorldConventionAcceptRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorldConventionAcceptRequest) Set(val *CreateWorldConventionAcceptRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldConventionAcceptRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldConventionAcceptRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldConventionAcceptRequest(val *CreateWorldConventionAcceptRequest) *NullableCreateWorldConventionAcceptRequest {
+	return &NullableCreateWorldConventionAcceptRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldConventionAcceptRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldConventionAcceptRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateWorldConventionAcceptResponse struct for CreateWorldConventionAcceptResponse
 type CreateWorldConventionAcceptResponse struct {
 	Data CreateWorldConventionAcceptResponseData `json:"data"`
@@ -3714,6 +4311,179 @@ func (v *NullableCreateWorldConventionApplyResponseData) UnmarshalJSON(src []byt
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateWorldConventionBoothApplyRequest struct for CreateWorldConventionBoothApplyRequest
+type CreateWorldConventionBoothApplyRequest struct {
+	TierId string `json:"tierId"`
+	Note NullableString `json:"note,omitempty"`
+	Categories []string `json:"categories,omitempty"`
+}
+
+// NewCreateWorldConventionBoothApplyRequest instantiates a new CreateWorldConventionBoothApplyRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldConventionBoothApplyRequest(tierId string) *CreateWorldConventionBoothApplyRequest {
+	this := CreateWorldConventionBoothApplyRequest{}
+	this.TierId = tierId
+	return &this
+}
+
+// NewCreateWorldConventionBoothApplyRequestWithDefaults instantiates a new CreateWorldConventionBoothApplyRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldConventionBoothApplyRequestWithDefaults() *CreateWorldConventionBoothApplyRequest {
+	this := CreateWorldConventionBoothApplyRequest{}
+	return &this
+}
+
+// GetTierId returns the TierId field value
+func (o *CreateWorldConventionBoothApplyRequest) GetTierId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TierId
+}
+
+// GetTierIdOk returns a tuple with the TierId field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionBoothApplyRequest) GetTierIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TierId, true
+}
+
+// SetTierId sets field value
+func (o *CreateWorldConventionBoothApplyRequest) SetTierId(v string) {
+	o.TierId = v
+}
+
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorldConventionBoothApplyRequest) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorldConventionBoothApplyRequest) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *CreateWorldConventionBoothApplyRequest) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *CreateWorldConventionBoothApplyRequest) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *CreateWorldConventionBoothApplyRequest) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *CreateWorldConventionBoothApplyRequest) UnsetNote() {
+	o.Note.Unset()
+}
+
+// GetCategories returns the Categories field value if set, zero value otherwise.
+func (o *CreateWorldConventionBoothApplyRequest) GetCategories() []string {
+	if o == nil || o.Categories == nil {
+		var ret []string
+		return ret
+	}
+	return o.Categories
+}
+
+// GetCategoriesOk returns a tuple with the Categories field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionBoothApplyRequest) GetCategoriesOk() ([]string, bool) {
+	if o == nil || o.Categories == nil {
+		return nil, false
+	}
+	return o.Categories, true
+}
+
+// HasCategories returns a boolean if a field has been set.
+func (o *CreateWorldConventionBoothApplyRequest) HasCategories() bool {
+	if o != nil && o.Categories != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCategories gets a reference to the given []string and assigns it to the Categories field.
+func (o *CreateWorldConventionBoothApplyRequest) SetCategories(v []string) {
+	o.Categories = v
+}
+
+func (o CreateWorldConventionBoothApplyRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["tierId"] = o.TierId
+	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
+	if o.Categories != nil {
+		toSerialize["categories"] = o.Categories
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldConventionBoothApplyRequest struct {
+	value *CreateWorldConventionBoothApplyRequest
+	isSet bool
+}
+
+func (v NullableCreateWorldConventionBoothApplyRequest) Get() *CreateWorldConventionBoothApplyRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorldConventionBoothApplyRequest) Set(val *CreateWorldConventionBoothApplyRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldConventionBoothApplyRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldConventionBoothApplyRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldConventionBoothApplyRequest(val *CreateWorldConventionBoothApplyRequest) *NullableCreateWorldConventionBoothApplyRequest {
+	return &NullableCreateWorldConventionBoothApplyRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldConventionBoothApplyRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldConventionBoothApplyRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateWorldConventionBoothApplyResponse struct for CreateWorldConventionBoothApplyResponse
 type CreateWorldConventionBoothApplyResponse struct {
 	ExhibitorId string `json:"exhibitorId"`
@@ -3876,6 +4646,97 @@ func (v NullableCreateWorldConventionBoothApplyResponse) MarshalJSON() ([]byte, 
 }
 
 func (v *NullableCreateWorldConventionBoothApplyResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorldConventionBoothFeeRequest struct for CreateWorldConventionBoothFeeRequest
+type CreateWorldConventionBoothFeeRequest struct {
+	Rail string `json:"rail"`
+}
+
+// NewCreateWorldConventionBoothFeeRequest instantiates a new CreateWorldConventionBoothFeeRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldConventionBoothFeeRequest(rail string) *CreateWorldConventionBoothFeeRequest {
+	this := CreateWorldConventionBoothFeeRequest{}
+	this.Rail = rail
+	return &this
+}
+
+// NewCreateWorldConventionBoothFeeRequestWithDefaults instantiates a new CreateWorldConventionBoothFeeRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldConventionBoothFeeRequestWithDefaults() *CreateWorldConventionBoothFeeRequest {
+	this := CreateWorldConventionBoothFeeRequest{}
+	return &this
+}
+
+// GetRail returns the Rail field value
+func (o *CreateWorldConventionBoothFeeRequest) GetRail() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Rail
+}
+
+// GetRailOk returns a tuple with the Rail field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionBoothFeeRequest) GetRailOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Rail, true
+}
+
+// SetRail sets field value
+func (o *CreateWorldConventionBoothFeeRequest) SetRail(v string) {
+	o.Rail = v
+}
+
+func (o CreateWorldConventionBoothFeeRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["rail"] = o.Rail
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldConventionBoothFeeRequest struct {
+	value *CreateWorldConventionBoothFeeRequest
+	isSet bool
+}
+
+func (v NullableCreateWorldConventionBoothFeeRequest) Get() *CreateWorldConventionBoothFeeRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorldConventionBoothFeeRequest) Set(val *CreateWorldConventionBoothFeeRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldConventionBoothFeeRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldConventionBoothFeeRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldConventionBoothFeeRequest(val *CreateWorldConventionBoothFeeRequest) *NullableCreateWorldConventionBoothFeeRequest {
+	return &NullableCreateWorldConventionBoothFeeRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldConventionBoothFeeRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldConventionBoothFeeRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -4082,6 +4943,114 @@ func (v *NullableCreateWorldConventionBoothFeeResponse) UnmarshalJSON(src []byte
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateWorldConventionCheckInRequest struct for CreateWorldConventionCheckInRequest
+type CreateWorldConventionCheckInRequest struct {
+	ExhibitorId NullableString `json:"exhibitorId,omitempty"`
+}
+
+// NewCreateWorldConventionCheckInRequest instantiates a new CreateWorldConventionCheckInRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldConventionCheckInRequest() *CreateWorldConventionCheckInRequest {
+	this := CreateWorldConventionCheckInRequest{}
+	return &this
+}
+
+// NewCreateWorldConventionCheckInRequestWithDefaults instantiates a new CreateWorldConventionCheckInRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldConventionCheckInRequestWithDefaults() *CreateWorldConventionCheckInRequest {
+	this := CreateWorldConventionCheckInRequest{}
+	return &this
+}
+
+// GetExhibitorId returns the ExhibitorId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorldConventionCheckInRequest) GetExhibitorId() string {
+	if o == nil || o.ExhibitorId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ExhibitorId.Get()
+}
+
+// GetExhibitorIdOk returns a tuple with the ExhibitorId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorldConventionCheckInRequest) GetExhibitorIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ExhibitorId.Get(), o.ExhibitorId.IsSet()
+}
+
+// HasExhibitorId returns a boolean if a field has been set.
+func (o *CreateWorldConventionCheckInRequest) HasExhibitorId() bool {
+	if o != nil && o.ExhibitorId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExhibitorId gets a reference to the given NullableString and assigns it to the ExhibitorId field.
+func (o *CreateWorldConventionCheckInRequest) SetExhibitorId(v string) {
+	o.ExhibitorId.Set(&v)
+}
+// SetExhibitorIdNil sets the value for ExhibitorId to be an explicit nil
+func (o *CreateWorldConventionCheckInRequest) SetExhibitorIdNil() {
+	o.ExhibitorId.Set(nil)
+}
+
+// UnsetExhibitorId ensures that no value is present for ExhibitorId, not even an explicit nil
+func (o *CreateWorldConventionCheckInRequest) UnsetExhibitorId() {
+	o.ExhibitorId.Unset()
+}
+
+func (o CreateWorldConventionCheckInRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ExhibitorId.IsSet() {
+		toSerialize["exhibitorId"] = o.ExhibitorId.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldConventionCheckInRequest struct {
+	value *CreateWorldConventionCheckInRequest
+	isSet bool
+}
+
+func (v NullableCreateWorldConventionCheckInRequest) Get() *CreateWorldConventionCheckInRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorldConventionCheckInRequest) Set(val *CreateWorldConventionCheckInRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldConventionCheckInRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldConventionCheckInRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldConventionCheckInRequest(val *CreateWorldConventionCheckInRequest) *NullableCreateWorldConventionCheckInRequest {
+	return &NullableCreateWorldConventionCheckInRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldConventionCheckInRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldConventionCheckInRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateWorldConventionCheckInResponse struct for CreateWorldConventionCheckInResponse
 type CreateWorldConventionCheckInResponse struct {
 	CheckedInAt string `json:"checkedInAt"`
@@ -4198,6 +5167,1375 @@ func (v NullableCreateWorldConventionCheckInResponse) MarshalJSON() ([]byte, err
 }
 
 func (v *NullableCreateWorldConventionCheckInResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorldConventionFullRequest struct for CreateWorldConventionFullRequest
+type CreateWorldConventionFullRequest struct {
+	Title string `json:"title"`
+	// The venue to rent and its days (inclusive).
+	VenueId string `json:"venueId"`
+	StartsOn string `json:"startsOn"`
+	EndsOn string `json:"endsOn"`
+	Rail string `json:"rail"`
+	Tiers []CreateWorldConventionFullRequestTiers `json:"tiers"`
+	Description NullableString `json:"description,omitempty"`
+	Theme *string `json:"theme,omitempty"`
+	CategorySlug NullableString `json:"categorySlug,omitempty"`
+	// Opening hours each day, in the convention's timezone.
+	OpensHour *float32 `json:"opensHour,omitempty"`
+	ClosesHour *float32 `json:"closesHour,omitempty"`
+	Timezone *string `json:"timezone,omitempty"`
+	BookingMode *string `json:"bookingMode,omitempty"`
+	RevenueShareBps *float32 `json:"revenueShareBps,omitempty"`
+	SellerLimits *CreateWorldConventionFullRequestSellerLimits `json:"sellerLimits,omitempty"`
+	Promotion *CreateWorldConventionFullRequestPromotion `json:"promotion,omitempty"`
+}
+
+// NewCreateWorldConventionFullRequest instantiates a new CreateWorldConventionFullRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldConventionFullRequest(title string, venueId string, startsOn string, endsOn string, rail string, tiers []CreateWorldConventionFullRequestTiers) *CreateWorldConventionFullRequest {
+	this := CreateWorldConventionFullRequest{}
+	this.Title = title
+	this.VenueId = venueId
+	this.StartsOn = startsOn
+	this.EndsOn = endsOn
+	this.Rail = rail
+	this.Tiers = tiers
+	return &this
+}
+
+// NewCreateWorldConventionFullRequestWithDefaults instantiates a new CreateWorldConventionFullRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldConventionFullRequestWithDefaults() *CreateWorldConventionFullRequest {
+	this := CreateWorldConventionFullRequest{}
+	return &this
+}
+
+// GetTitle returns the Title field value
+func (o *CreateWorldConventionFullRequest) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequest) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *CreateWorldConventionFullRequest) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetVenueId returns the VenueId field value
+func (o *CreateWorldConventionFullRequest) GetVenueId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.VenueId
+}
+
+// GetVenueIdOk returns a tuple with the VenueId field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequest) GetVenueIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.VenueId, true
+}
+
+// SetVenueId sets field value
+func (o *CreateWorldConventionFullRequest) SetVenueId(v string) {
+	o.VenueId = v
+}
+
+// GetStartsOn returns the StartsOn field value
+func (o *CreateWorldConventionFullRequest) GetStartsOn() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StartsOn
+}
+
+// GetStartsOnOk returns a tuple with the StartsOn field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequest) GetStartsOnOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StartsOn, true
+}
+
+// SetStartsOn sets field value
+func (o *CreateWorldConventionFullRequest) SetStartsOn(v string) {
+	o.StartsOn = v
+}
+
+// GetEndsOn returns the EndsOn field value
+func (o *CreateWorldConventionFullRequest) GetEndsOn() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.EndsOn
+}
+
+// GetEndsOnOk returns a tuple with the EndsOn field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequest) GetEndsOnOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EndsOn, true
+}
+
+// SetEndsOn sets field value
+func (o *CreateWorldConventionFullRequest) SetEndsOn(v string) {
+	o.EndsOn = v
+}
+
+// GetRail returns the Rail field value
+func (o *CreateWorldConventionFullRequest) GetRail() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Rail
+}
+
+// GetRailOk returns a tuple with the Rail field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequest) GetRailOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Rail, true
+}
+
+// SetRail sets field value
+func (o *CreateWorldConventionFullRequest) SetRail(v string) {
+	o.Rail = v
+}
+
+// GetTiers returns the Tiers field value
+func (o *CreateWorldConventionFullRequest) GetTiers() []CreateWorldConventionFullRequestTiers {
+	if o == nil {
+		var ret []CreateWorldConventionFullRequestTiers
+		return ret
+	}
+
+	return o.Tiers
+}
+
+// GetTiersOk returns a tuple with the Tiers field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequest) GetTiersOk() ([]CreateWorldConventionFullRequestTiers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Tiers, true
+}
+
+// SetTiers sets field value
+func (o *CreateWorldConventionFullRequest) SetTiers(v []CreateWorldConventionFullRequestTiers) {
+	o.Tiers = v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorldConventionFullRequest) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorldConventionFullRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequest) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *CreateWorldConventionFullRequest) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *CreateWorldConventionFullRequest) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *CreateWorldConventionFullRequest) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetTheme returns the Theme field value if set, zero value otherwise.
+func (o *CreateWorldConventionFullRequest) GetTheme() string {
+	if o == nil || o.Theme == nil {
+		var ret string
+		return ret
+	}
+	return *o.Theme
+}
+
+// GetThemeOk returns a tuple with the Theme field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequest) GetThemeOk() (*string, bool) {
+	if o == nil || o.Theme == nil {
+		return nil, false
+	}
+	return o.Theme, true
+}
+
+// HasTheme returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequest) HasTheme() bool {
+	if o != nil && o.Theme != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTheme gets a reference to the given string and assigns it to the Theme field.
+func (o *CreateWorldConventionFullRequest) SetTheme(v string) {
+	o.Theme = &v
+}
+
+// GetCategorySlug returns the CategorySlug field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorldConventionFullRequest) GetCategorySlug() string {
+	if o == nil || o.CategorySlug.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CategorySlug.Get()
+}
+
+// GetCategorySlugOk returns a tuple with the CategorySlug field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorldConventionFullRequest) GetCategorySlugOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CategorySlug.Get(), o.CategorySlug.IsSet()
+}
+
+// HasCategorySlug returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequest) HasCategorySlug() bool {
+	if o != nil && o.CategorySlug.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCategorySlug gets a reference to the given NullableString and assigns it to the CategorySlug field.
+func (o *CreateWorldConventionFullRequest) SetCategorySlug(v string) {
+	o.CategorySlug.Set(&v)
+}
+// SetCategorySlugNil sets the value for CategorySlug to be an explicit nil
+func (o *CreateWorldConventionFullRequest) SetCategorySlugNil() {
+	o.CategorySlug.Set(nil)
+}
+
+// UnsetCategorySlug ensures that no value is present for CategorySlug, not even an explicit nil
+func (o *CreateWorldConventionFullRequest) UnsetCategorySlug() {
+	o.CategorySlug.Unset()
+}
+
+// GetOpensHour returns the OpensHour field value if set, zero value otherwise.
+func (o *CreateWorldConventionFullRequest) GetOpensHour() float32 {
+	if o == nil || o.OpensHour == nil {
+		var ret float32
+		return ret
+	}
+	return *o.OpensHour
+}
+
+// GetOpensHourOk returns a tuple with the OpensHour field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequest) GetOpensHourOk() (*float32, bool) {
+	if o == nil || o.OpensHour == nil {
+		return nil, false
+	}
+	return o.OpensHour, true
+}
+
+// HasOpensHour returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequest) HasOpensHour() bool {
+	if o != nil && o.OpensHour != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetOpensHour gets a reference to the given float32 and assigns it to the OpensHour field.
+func (o *CreateWorldConventionFullRequest) SetOpensHour(v float32) {
+	o.OpensHour = &v
+}
+
+// GetClosesHour returns the ClosesHour field value if set, zero value otherwise.
+func (o *CreateWorldConventionFullRequest) GetClosesHour() float32 {
+	if o == nil || o.ClosesHour == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ClosesHour
+}
+
+// GetClosesHourOk returns a tuple with the ClosesHour field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequest) GetClosesHourOk() (*float32, bool) {
+	if o == nil || o.ClosesHour == nil {
+		return nil, false
+	}
+	return o.ClosesHour, true
+}
+
+// HasClosesHour returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequest) HasClosesHour() bool {
+	if o != nil && o.ClosesHour != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetClosesHour gets a reference to the given float32 and assigns it to the ClosesHour field.
+func (o *CreateWorldConventionFullRequest) SetClosesHour(v float32) {
+	o.ClosesHour = &v
+}
+
+// GetTimezone returns the Timezone field value if set, zero value otherwise.
+func (o *CreateWorldConventionFullRequest) GetTimezone() string {
+	if o == nil || o.Timezone == nil {
+		var ret string
+		return ret
+	}
+	return *o.Timezone
+}
+
+// GetTimezoneOk returns a tuple with the Timezone field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequest) GetTimezoneOk() (*string, bool) {
+	if o == nil || o.Timezone == nil {
+		return nil, false
+	}
+	return o.Timezone, true
+}
+
+// HasTimezone returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequest) HasTimezone() bool {
+	if o != nil && o.Timezone != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTimezone gets a reference to the given string and assigns it to the Timezone field.
+func (o *CreateWorldConventionFullRequest) SetTimezone(v string) {
+	o.Timezone = &v
+}
+
+// GetBookingMode returns the BookingMode field value if set, zero value otherwise.
+func (o *CreateWorldConventionFullRequest) GetBookingMode() string {
+	if o == nil || o.BookingMode == nil {
+		var ret string
+		return ret
+	}
+	return *o.BookingMode
+}
+
+// GetBookingModeOk returns a tuple with the BookingMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequest) GetBookingModeOk() (*string, bool) {
+	if o == nil || o.BookingMode == nil {
+		return nil, false
+	}
+	return o.BookingMode, true
+}
+
+// HasBookingMode returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequest) HasBookingMode() bool {
+	if o != nil && o.BookingMode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBookingMode gets a reference to the given string and assigns it to the BookingMode field.
+func (o *CreateWorldConventionFullRequest) SetBookingMode(v string) {
+	o.BookingMode = &v
+}
+
+// GetRevenueShareBps returns the RevenueShareBps field value if set, zero value otherwise.
+func (o *CreateWorldConventionFullRequest) GetRevenueShareBps() float32 {
+	if o == nil || o.RevenueShareBps == nil {
+		var ret float32
+		return ret
+	}
+	return *o.RevenueShareBps
+}
+
+// GetRevenueShareBpsOk returns a tuple with the RevenueShareBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequest) GetRevenueShareBpsOk() (*float32, bool) {
+	if o == nil || o.RevenueShareBps == nil {
+		return nil, false
+	}
+	return o.RevenueShareBps, true
+}
+
+// HasRevenueShareBps returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequest) HasRevenueShareBps() bool {
+	if o != nil && o.RevenueShareBps != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRevenueShareBps gets a reference to the given float32 and assigns it to the RevenueShareBps field.
+func (o *CreateWorldConventionFullRequest) SetRevenueShareBps(v float32) {
+	o.RevenueShareBps = &v
+}
+
+// GetSellerLimits returns the SellerLimits field value if set, zero value otherwise.
+func (o *CreateWorldConventionFullRequest) GetSellerLimits() CreateWorldConventionFullRequestSellerLimits {
+	if o == nil || o.SellerLimits == nil {
+		var ret CreateWorldConventionFullRequestSellerLimits
+		return ret
+	}
+	return *o.SellerLimits
+}
+
+// GetSellerLimitsOk returns a tuple with the SellerLimits field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequest) GetSellerLimitsOk() (*CreateWorldConventionFullRequestSellerLimits, bool) {
+	if o == nil || o.SellerLimits == nil {
+		return nil, false
+	}
+	return o.SellerLimits, true
+}
+
+// HasSellerLimits returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequest) HasSellerLimits() bool {
+	if o != nil && o.SellerLimits != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSellerLimits gets a reference to the given CreateWorldConventionFullRequestSellerLimits and assigns it to the SellerLimits field.
+func (o *CreateWorldConventionFullRequest) SetSellerLimits(v CreateWorldConventionFullRequestSellerLimits) {
+	o.SellerLimits = &v
+}
+
+// GetPromotion returns the Promotion field value if set, zero value otherwise.
+func (o *CreateWorldConventionFullRequest) GetPromotion() CreateWorldConventionFullRequestPromotion {
+	if o == nil || o.Promotion == nil {
+		var ret CreateWorldConventionFullRequestPromotion
+		return ret
+	}
+	return *o.Promotion
+}
+
+// GetPromotionOk returns a tuple with the Promotion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequest) GetPromotionOk() (*CreateWorldConventionFullRequestPromotion, bool) {
+	if o == nil || o.Promotion == nil {
+		return nil, false
+	}
+	return o.Promotion, true
+}
+
+// HasPromotion returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequest) HasPromotion() bool {
+	if o != nil && o.Promotion != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPromotion gets a reference to the given CreateWorldConventionFullRequestPromotion and assigns it to the Promotion field.
+func (o *CreateWorldConventionFullRequest) SetPromotion(v CreateWorldConventionFullRequestPromotion) {
+	o.Promotion = &v
+}
+
+func (o CreateWorldConventionFullRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if true {
+		toSerialize["venueId"] = o.VenueId
+	}
+	if true {
+		toSerialize["startsOn"] = o.StartsOn
+	}
+	if true {
+		toSerialize["endsOn"] = o.EndsOn
+	}
+	if true {
+		toSerialize["rail"] = o.Rail
+	}
+	if true {
+		toSerialize["tiers"] = o.Tiers
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if o.Theme != nil {
+		toSerialize["theme"] = o.Theme
+	}
+	if o.CategorySlug.IsSet() {
+		toSerialize["categorySlug"] = o.CategorySlug.Get()
+	}
+	if o.OpensHour != nil {
+		toSerialize["opensHour"] = o.OpensHour
+	}
+	if o.ClosesHour != nil {
+		toSerialize["closesHour"] = o.ClosesHour
+	}
+	if o.Timezone != nil {
+		toSerialize["timezone"] = o.Timezone
+	}
+	if o.BookingMode != nil {
+		toSerialize["bookingMode"] = o.BookingMode
+	}
+	if o.RevenueShareBps != nil {
+		toSerialize["revenueShareBps"] = o.RevenueShareBps
+	}
+	if o.SellerLimits != nil {
+		toSerialize["sellerLimits"] = o.SellerLimits
+	}
+	if o.Promotion != nil {
+		toSerialize["promotion"] = o.Promotion
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldConventionFullRequest struct {
+	value *CreateWorldConventionFullRequest
+	isSet bool
+}
+
+func (v NullableCreateWorldConventionFullRequest) Get() *CreateWorldConventionFullRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorldConventionFullRequest) Set(val *CreateWorldConventionFullRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldConventionFullRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldConventionFullRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldConventionFullRequest(val *CreateWorldConventionFullRequest) *NullableCreateWorldConventionFullRequest {
+	return &NullableCreateWorldConventionFullRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldConventionFullRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldConventionFullRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorldConventionFullRequestPromotion struct for CreateWorldConventionFullRequestPromotion
+type CreateWorldConventionFullRequestPromotion struct {
+	// An Ads campaign promoting the convention (Hub > Ads), when the organiser links one.
+	AdsCampaignId NullableString `json:"adsCampaignId,omitempty"`
+	// Listed in Branding > Events (buyers find it there). On by default.
+	BrandingEvent *bool `json:"brandingEvent,omitempty"`
+	// Ask Crossly to feature it on the world's What's on board.
+	FeaturedRequested *bool `json:"featuredRequested,omitempty"`
+}
+
+// NewCreateWorldConventionFullRequestPromotion instantiates a new CreateWorldConventionFullRequestPromotion object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldConventionFullRequestPromotion() *CreateWorldConventionFullRequestPromotion {
+	this := CreateWorldConventionFullRequestPromotion{}
+	return &this
+}
+
+// NewCreateWorldConventionFullRequestPromotionWithDefaults instantiates a new CreateWorldConventionFullRequestPromotion object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldConventionFullRequestPromotionWithDefaults() *CreateWorldConventionFullRequestPromotion {
+	this := CreateWorldConventionFullRequestPromotion{}
+	return &this
+}
+
+// GetAdsCampaignId returns the AdsCampaignId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorldConventionFullRequestPromotion) GetAdsCampaignId() string {
+	if o == nil || o.AdsCampaignId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AdsCampaignId.Get()
+}
+
+// GetAdsCampaignIdOk returns a tuple with the AdsCampaignId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorldConventionFullRequestPromotion) GetAdsCampaignIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AdsCampaignId.Get(), o.AdsCampaignId.IsSet()
+}
+
+// HasAdsCampaignId returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequestPromotion) HasAdsCampaignId() bool {
+	if o != nil && o.AdsCampaignId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAdsCampaignId gets a reference to the given NullableString and assigns it to the AdsCampaignId field.
+func (o *CreateWorldConventionFullRequestPromotion) SetAdsCampaignId(v string) {
+	o.AdsCampaignId.Set(&v)
+}
+// SetAdsCampaignIdNil sets the value for AdsCampaignId to be an explicit nil
+func (o *CreateWorldConventionFullRequestPromotion) SetAdsCampaignIdNil() {
+	o.AdsCampaignId.Set(nil)
+}
+
+// UnsetAdsCampaignId ensures that no value is present for AdsCampaignId, not even an explicit nil
+func (o *CreateWorldConventionFullRequestPromotion) UnsetAdsCampaignId() {
+	o.AdsCampaignId.Unset()
+}
+
+// GetBrandingEvent returns the BrandingEvent field value if set, zero value otherwise.
+func (o *CreateWorldConventionFullRequestPromotion) GetBrandingEvent() bool {
+	if o == nil || o.BrandingEvent == nil {
+		var ret bool
+		return ret
+	}
+	return *o.BrandingEvent
+}
+
+// GetBrandingEventOk returns a tuple with the BrandingEvent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequestPromotion) GetBrandingEventOk() (*bool, bool) {
+	if o == nil || o.BrandingEvent == nil {
+		return nil, false
+	}
+	return o.BrandingEvent, true
+}
+
+// HasBrandingEvent returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequestPromotion) HasBrandingEvent() bool {
+	if o != nil && o.BrandingEvent != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBrandingEvent gets a reference to the given bool and assigns it to the BrandingEvent field.
+func (o *CreateWorldConventionFullRequestPromotion) SetBrandingEvent(v bool) {
+	o.BrandingEvent = &v
+}
+
+// GetFeaturedRequested returns the FeaturedRequested field value if set, zero value otherwise.
+func (o *CreateWorldConventionFullRequestPromotion) GetFeaturedRequested() bool {
+	if o == nil || o.FeaturedRequested == nil {
+		var ret bool
+		return ret
+	}
+	return *o.FeaturedRequested
+}
+
+// GetFeaturedRequestedOk returns a tuple with the FeaturedRequested field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequestPromotion) GetFeaturedRequestedOk() (*bool, bool) {
+	if o == nil || o.FeaturedRequested == nil {
+		return nil, false
+	}
+	return o.FeaturedRequested, true
+}
+
+// HasFeaturedRequested returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequestPromotion) HasFeaturedRequested() bool {
+	if o != nil && o.FeaturedRequested != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFeaturedRequested gets a reference to the given bool and assigns it to the FeaturedRequested field.
+func (o *CreateWorldConventionFullRequestPromotion) SetFeaturedRequested(v bool) {
+	o.FeaturedRequested = &v
+}
+
+func (o CreateWorldConventionFullRequestPromotion) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.AdsCampaignId.IsSet() {
+		toSerialize["adsCampaignId"] = o.AdsCampaignId.Get()
+	}
+	if o.BrandingEvent != nil {
+		toSerialize["brandingEvent"] = o.BrandingEvent
+	}
+	if o.FeaturedRequested != nil {
+		toSerialize["featuredRequested"] = o.FeaturedRequested
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldConventionFullRequestPromotion struct {
+	value *CreateWorldConventionFullRequestPromotion
+	isSet bool
+}
+
+func (v NullableCreateWorldConventionFullRequestPromotion) Get() *CreateWorldConventionFullRequestPromotion {
+	return v.value
+}
+
+func (v *NullableCreateWorldConventionFullRequestPromotion) Set(val *CreateWorldConventionFullRequestPromotion) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldConventionFullRequestPromotion) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldConventionFullRequestPromotion) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldConventionFullRequestPromotion(val *CreateWorldConventionFullRequestPromotion) *NullableCreateWorldConventionFullRequestPromotion {
+	return &NullableCreateWorldConventionFullRequestPromotion{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldConventionFullRequestPromotion) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldConventionFullRequestPromotion) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorldConventionFullRequestSellerLimits struct for CreateWorldConventionFullRequestSellerLimits
+type CreateWorldConventionFullRequestSellerLimits struct {
+	MaxSellers NullableFloat32 `json:"maxSellers,omitempty"`
+	PerSellerBooths *float32 `json:"perSellerBooths,omitempty"`
+	// Market category slugs exhibitors must sell in; empty = any.
+	Categories []string `json:"categories,omitempty"`
+}
+
+// NewCreateWorldConventionFullRequestSellerLimits instantiates a new CreateWorldConventionFullRequestSellerLimits object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldConventionFullRequestSellerLimits() *CreateWorldConventionFullRequestSellerLimits {
+	this := CreateWorldConventionFullRequestSellerLimits{}
+	return &this
+}
+
+// NewCreateWorldConventionFullRequestSellerLimitsWithDefaults instantiates a new CreateWorldConventionFullRequestSellerLimits object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldConventionFullRequestSellerLimitsWithDefaults() *CreateWorldConventionFullRequestSellerLimits {
+	this := CreateWorldConventionFullRequestSellerLimits{}
+	return &this
+}
+
+// GetMaxSellers returns the MaxSellers field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorldConventionFullRequestSellerLimits) GetMaxSellers() float32 {
+	if o == nil || o.MaxSellers.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MaxSellers.Get()
+}
+
+// GetMaxSellersOk returns a tuple with the MaxSellers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorldConventionFullRequestSellerLimits) GetMaxSellersOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MaxSellers.Get(), o.MaxSellers.IsSet()
+}
+
+// HasMaxSellers returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequestSellerLimits) HasMaxSellers() bool {
+	if o != nil && o.MaxSellers.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxSellers gets a reference to the given NullableFloat32 and assigns it to the MaxSellers field.
+func (o *CreateWorldConventionFullRequestSellerLimits) SetMaxSellers(v float32) {
+	o.MaxSellers.Set(&v)
+}
+// SetMaxSellersNil sets the value for MaxSellers to be an explicit nil
+func (o *CreateWorldConventionFullRequestSellerLimits) SetMaxSellersNil() {
+	o.MaxSellers.Set(nil)
+}
+
+// UnsetMaxSellers ensures that no value is present for MaxSellers, not even an explicit nil
+func (o *CreateWorldConventionFullRequestSellerLimits) UnsetMaxSellers() {
+	o.MaxSellers.Unset()
+}
+
+// GetPerSellerBooths returns the PerSellerBooths field value if set, zero value otherwise.
+func (o *CreateWorldConventionFullRequestSellerLimits) GetPerSellerBooths() float32 {
+	if o == nil || o.PerSellerBooths == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PerSellerBooths
+}
+
+// GetPerSellerBoothsOk returns a tuple with the PerSellerBooths field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequestSellerLimits) GetPerSellerBoothsOk() (*float32, bool) {
+	if o == nil || o.PerSellerBooths == nil {
+		return nil, false
+	}
+	return o.PerSellerBooths, true
+}
+
+// HasPerSellerBooths returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequestSellerLimits) HasPerSellerBooths() bool {
+	if o != nil && o.PerSellerBooths != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPerSellerBooths gets a reference to the given float32 and assigns it to the PerSellerBooths field.
+func (o *CreateWorldConventionFullRequestSellerLimits) SetPerSellerBooths(v float32) {
+	o.PerSellerBooths = &v
+}
+
+// GetCategories returns the Categories field value if set, zero value otherwise.
+func (o *CreateWorldConventionFullRequestSellerLimits) GetCategories() []string {
+	if o == nil || o.Categories == nil {
+		var ret []string
+		return ret
+	}
+	return o.Categories
+}
+
+// GetCategoriesOk returns a tuple with the Categories field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequestSellerLimits) GetCategoriesOk() ([]string, bool) {
+	if o == nil || o.Categories == nil {
+		return nil, false
+	}
+	return o.Categories, true
+}
+
+// HasCategories returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequestSellerLimits) HasCategories() bool {
+	if o != nil && o.Categories != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCategories gets a reference to the given []string and assigns it to the Categories field.
+func (o *CreateWorldConventionFullRequestSellerLimits) SetCategories(v []string) {
+	o.Categories = v
+}
+
+func (o CreateWorldConventionFullRequestSellerLimits) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.MaxSellers.IsSet() {
+		toSerialize["maxSellers"] = o.MaxSellers.Get()
+	}
+	if o.PerSellerBooths != nil {
+		toSerialize["perSellerBooths"] = o.PerSellerBooths
+	}
+	if o.Categories != nil {
+		toSerialize["categories"] = o.Categories
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldConventionFullRequestSellerLimits struct {
+	value *CreateWorldConventionFullRequestSellerLimits
+	isSet bool
+}
+
+func (v NullableCreateWorldConventionFullRequestSellerLimits) Get() *CreateWorldConventionFullRequestSellerLimits {
+	return v.value
+}
+
+func (v *NullableCreateWorldConventionFullRequestSellerLimits) Set(val *CreateWorldConventionFullRequestSellerLimits) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldConventionFullRequestSellerLimits) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldConventionFullRequestSellerLimits) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldConventionFullRequestSellerLimits(val *CreateWorldConventionFullRequestSellerLimits) *NullableCreateWorldConventionFullRequestSellerLimits {
+	return &NullableCreateWorldConventionFullRequestSellerLimits{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldConventionFullRequestSellerLimits) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldConventionFullRequestSellerLimits) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorldConventionFullRequestTiers struct for CreateWorldConventionFullRequestTiers
+type CreateWorldConventionFullRequestTiers struct {
+	Name string `json:"name"`
+	Size string `json:"size"`
+	PriceCents float32 `json:"priceCents"`
+	Count float32 `json:"count"`
+	Id *string `json:"id,omitempty"`
+	Perks []string `json:"perks,omitempty"`
+}
+
+// NewCreateWorldConventionFullRequestTiers instantiates a new CreateWorldConventionFullRequestTiers object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldConventionFullRequestTiers(name string, size string, priceCents float32, count float32) *CreateWorldConventionFullRequestTiers {
+	this := CreateWorldConventionFullRequestTiers{}
+	this.Name = name
+	this.Size = size
+	this.PriceCents = priceCents
+	this.Count = count
+	return &this
+}
+
+// NewCreateWorldConventionFullRequestTiersWithDefaults instantiates a new CreateWorldConventionFullRequestTiers object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldConventionFullRequestTiersWithDefaults() *CreateWorldConventionFullRequestTiers {
+	this := CreateWorldConventionFullRequestTiers{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateWorldConventionFullRequestTiers) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequestTiers) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateWorldConventionFullRequestTiers) SetName(v string) {
+	o.Name = v
+}
+
+// GetSize returns the Size field value
+func (o *CreateWorldConventionFullRequestTiers) GetSize() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Size
+}
+
+// GetSizeOk returns a tuple with the Size field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequestTiers) GetSizeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Size, true
+}
+
+// SetSize sets field value
+func (o *CreateWorldConventionFullRequestTiers) SetSize(v string) {
+	o.Size = v
+}
+
+// GetPriceCents returns the PriceCents field value
+func (o *CreateWorldConventionFullRequestTiers) GetPriceCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PriceCents
+}
+
+// GetPriceCentsOk returns a tuple with the PriceCents field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequestTiers) GetPriceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PriceCents, true
+}
+
+// SetPriceCents sets field value
+func (o *CreateWorldConventionFullRequestTiers) SetPriceCents(v float32) {
+	o.PriceCents = v
+}
+
+// GetCount returns the Count field value
+func (o *CreateWorldConventionFullRequestTiers) GetCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Count
+}
+
+// GetCountOk returns a tuple with the Count field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequestTiers) GetCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Count, true
+}
+
+// SetCount sets field value
+func (o *CreateWorldConventionFullRequestTiers) SetCount(v float32) {
+	o.Count = v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *CreateWorldConventionFullRequestTiers) GetId() string {
+	if o == nil || o.Id == nil {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequestTiers) GetIdOk() (*string, bool) {
+	if o == nil || o.Id == nil {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequestTiers) HasId() bool {
+	if o != nil && o.Id != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *CreateWorldConventionFullRequestTiers) SetId(v string) {
+	o.Id = &v
+}
+
+// GetPerks returns the Perks field value if set, zero value otherwise.
+func (o *CreateWorldConventionFullRequestTiers) GetPerks() []string {
+	if o == nil || o.Perks == nil {
+		var ret []string
+		return ret
+	}
+	return o.Perks
+}
+
+// GetPerksOk returns a tuple with the Perks field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionFullRequestTiers) GetPerksOk() ([]string, bool) {
+	if o == nil || o.Perks == nil {
+		return nil, false
+	}
+	return o.Perks, true
+}
+
+// HasPerks returns a boolean if a field has been set.
+func (o *CreateWorldConventionFullRequestTiers) HasPerks() bool {
+	if o != nil && o.Perks != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPerks gets a reference to the given []string and assigns it to the Perks field.
+func (o *CreateWorldConventionFullRequestTiers) SetPerks(v []string) {
+	o.Perks = v
+}
+
+func (o CreateWorldConventionFullRequestTiers) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["size"] = o.Size
+	}
+	if true {
+		toSerialize["priceCents"] = o.PriceCents
+	}
+	if true {
+		toSerialize["count"] = o.Count
+	}
+	if o.Id != nil {
+		toSerialize["id"] = o.Id
+	}
+	if o.Perks != nil {
+		toSerialize["perks"] = o.Perks
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldConventionFullRequestTiers struct {
+	value *CreateWorldConventionFullRequestTiers
+	isSet bool
+}
+
+func (v NullableCreateWorldConventionFullRequestTiers) Get() *CreateWorldConventionFullRequestTiers {
+	return v.value
+}
+
+func (v *NullableCreateWorldConventionFullRequestTiers) Set(val *CreateWorldConventionFullRequestTiers) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldConventionFullRequestTiers) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldConventionFullRequestTiers) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldConventionFullRequestTiers(val *CreateWorldConventionFullRequestTiers) *NullableCreateWorldConventionFullRequestTiers {
+	return &NullableCreateWorldConventionFullRequestTiers{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldConventionFullRequestTiers) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldConventionFullRequestTiers) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorldConventionMessageRequest struct for CreateWorldConventionMessageRequest
+type CreateWorldConventionMessageRequest struct {
+	Body string `json:"body"`
+	ToUserId NullableString `json:"toUserId,omitempty"`
+}
+
+// NewCreateWorldConventionMessageRequest instantiates a new CreateWorldConventionMessageRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldConventionMessageRequest(body string) *CreateWorldConventionMessageRequest {
+	this := CreateWorldConventionMessageRequest{}
+	this.Body = body
+	return &this
+}
+
+// NewCreateWorldConventionMessageRequestWithDefaults instantiates a new CreateWorldConventionMessageRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldConventionMessageRequestWithDefaults() *CreateWorldConventionMessageRequest {
+	this := CreateWorldConventionMessageRequest{}
+	return &this
+}
+
+// GetBody returns the Body field value
+func (o *CreateWorldConventionMessageRequest) GetBody() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Body
+}
+
+// GetBodyOk returns a tuple with the Body field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionMessageRequest) GetBodyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Body, true
+}
+
+// SetBody sets field value
+func (o *CreateWorldConventionMessageRequest) SetBody(v string) {
+	o.Body = v
+}
+
+// GetToUserId returns the ToUserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorldConventionMessageRequest) GetToUserId() string {
+	if o == nil || o.ToUserId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ToUserId.Get()
+}
+
+// GetToUserIdOk returns a tuple with the ToUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorldConventionMessageRequest) GetToUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ToUserId.Get(), o.ToUserId.IsSet()
+}
+
+// HasToUserId returns a boolean if a field has been set.
+func (o *CreateWorldConventionMessageRequest) HasToUserId() bool {
+	if o != nil && o.ToUserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetToUserId gets a reference to the given NullableString and assigns it to the ToUserId field.
+func (o *CreateWorldConventionMessageRequest) SetToUserId(v string) {
+	o.ToUserId.Set(&v)
+}
+// SetToUserIdNil sets the value for ToUserId to be an explicit nil
+func (o *CreateWorldConventionMessageRequest) SetToUserIdNil() {
+	o.ToUserId.Set(nil)
+}
+
+// UnsetToUserId ensures that no value is present for ToUserId, not even an explicit nil
+func (o *CreateWorldConventionMessageRequest) UnsetToUserId() {
+	o.ToUserId.Unset()
+}
+
+func (o CreateWorldConventionMessageRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["body"] = o.Body
+	}
+	if o.ToUserId.IsSet() {
+		toSerialize["toUserId"] = o.ToUserId.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldConventionMessageRequest struct {
+	value *CreateWorldConventionMessageRequest
+	isSet bool
+}
+
+func (v NullableCreateWorldConventionMessageRequest) Get() *CreateWorldConventionMessageRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorldConventionMessageRequest) Set(val *CreateWorldConventionMessageRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldConventionMessageRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldConventionMessageRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldConventionMessageRequest(val *CreateWorldConventionMessageRequest) *NullableCreateWorldConventionMessageRequest {
+	return &NullableCreateWorldConventionMessageRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldConventionMessageRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldConventionMessageRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -4322,6 +6660,482 @@ func (v *NullableCreateWorldConventionMessageResponse) UnmarshalJSON(src []byte)
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateWorldConventionPaidRequest struct for CreateWorldConventionPaidRequest
+type CreateWorldConventionPaidRequest struct {
+	Username string `json:"username"`
+}
+
+// NewCreateWorldConventionPaidRequest instantiates a new CreateWorldConventionPaidRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldConventionPaidRequest(username string) *CreateWorldConventionPaidRequest {
+	this := CreateWorldConventionPaidRequest{}
+	this.Username = username
+	return &this
+}
+
+// NewCreateWorldConventionPaidRequestWithDefaults instantiates a new CreateWorldConventionPaidRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldConventionPaidRequestWithDefaults() *CreateWorldConventionPaidRequest {
+	this := CreateWorldConventionPaidRequest{}
+	return &this
+}
+
+// GetUsername returns the Username field value
+func (o *CreateWorldConventionPaidRequest) GetUsername() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Username
+}
+
+// GetUsernameOk returns a tuple with the Username field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionPaidRequest) GetUsernameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Username, true
+}
+
+// SetUsername sets field value
+func (o *CreateWorldConventionPaidRequest) SetUsername(v string) {
+	o.Username = v
+}
+
+func (o CreateWorldConventionPaidRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["username"] = o.Username
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldConventionPaidRequest struct {
+	value *CreateWorldConventionPaidRequest
+	isSet bool
+}
+
+func (v NullableCreateWorldConventionPaidRequest) Get() *CreateWorldConventionPaidRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorldConventionPaidRequest) Set(val *CreateWorldConventionPaidRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldConventionPaidRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldConventionPaidRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldConventionPaidRequest(val *CreateWorldConventionPaidRequest) *NullableCreateWorldConventionPaidRequest {
+	return &NullableCreateWorldConventionPaidRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldConventionPaidRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldConventionPaidRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorldConventionRequest struct for CreateWorldConventionRequest
+type CreateWorldConventionRequest struct {
+	SceneId string `json:"sceneId"`
+	Title string `json:"title"`
+	StartsAt interface{} `json:"startsAt"`
+	EndsAt interface{} `json:"endsAt"`
+	EntryModel string `json:"entryModel"`
+	CategorySlug NullableString `json:"categorySlug,omitempty"`
+	EntryFeeCents NullableFloat32 `json:"entryFeeCents,omitempty"`
+	RevenueShareBps NullableFloat32 `json:"revenueShareBps,omitempty"`
+	TableCount *float32 `json:"tableCount,omitempty"`
+}
+
+// NewCreateWorldConventionRequest instantiates a new CreateWorldConventionRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldConventionRequest(sceneId string, title string, startsAt interface{}, endsAt interface{}, entryModel string) *CreateWorldConventionRequest {
+	this := CreateWorldConventionRequest{}
+	this.SceneId = sceneId
+	this.Title = title
+	this.StartsAt = startsAt
+	this.EndsAt = endsAt
+	this.EntryModel = entryModel
+	return &this
+}
+
+// NewCreateWorldConventionRequestWithDefaults instantiates a new CreateWorldConventionRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldConventionRequestWithDefaults() *CreateWorldConventionRequest {
+	this := CreateWorldConventionRequest{}
+	return &this
+}
+
+// GetSceneId returns the SceneId field value
+func (o *CreateWorldConventionRequest) GetSceneId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SceneId
+}
+
+// GetSceneIdOk returns a tuple with the SceneId field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionRequest) GetSceneIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SceneId, true
+}
+
+// SetSceneId sets field value
+func (o *CreateWorldConventionRequest) SetSceneId(v string) {
+	o.SceneId = v
+}
+
+// GetTitle returns the Title field value
+func (o *CreateWorldConventionRequest) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionRequest) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *CreateWorldConventionRequest) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetStartsAt returns the StartsAt field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *CreateWorldConventionRequest) GetStartsAt() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+
+	return o.StartsAt
+}
+
+// GetStartsAtOk returns a tuple with the StartsAt field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorldConventionRequest) GetStartsAtOk() (*interface{}, bool) {
+	if o == nil || o.StartsAt == nil {
+		return nil, false
+	}
+	return &o.StartsAt, true
+}
+
+// SetStartsAt sets field value
+func (o *CreateWorldConventionRequest) SetStartsAt(v interface{}) {
+	o.StartsAt = v
+}
+
+// GetEndsAt returns the EndsAt field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *CreateWorldConventionRequest) GetEndsAt() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+
+	return o.EndsAt
+}
+
+// GetEndsAtOk returns a tuple with the EndsAt field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorldConventionRequest) GetEndsAtOk() (*interface{}, bool) {
+	if o == nil || o.EndsAt == nil {
+		return nil, false
+	}
+	return &o.EndsAt, true
+}
+
+// SetEndsAt sets field value
+func (o *CreateWorldConventionRequest) SetEndsAt(v interface{}) {
+	o.EndsAt = v
+}
+
+// GetEntryModel returns the EntryModel field value
+func (o *CreateWorldConventionRequest) GetEntryModel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.EntryModel
+}
+
+// GetEntryModelOk returns a tuple with the EntryModel field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionRequest) GetEntryModelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EntryModel, true
+}
+
+// SetEntryModel sets field value
+func (o *CreateWorldConventionRequest) SetEntryModel(v string) {
+	o.EntryModel = v
+}
+
+// GetCategorySlug returns the CategorySlug field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorldConventionRequest) GetCategorySlug() string {
+	if o == nil || o.CategorySlug.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CategorySlug.Get()
+}
+
+// GetCategorySlugOk returns a tuple with the CategorySlug field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorldConventionRequest) GetCategorySlugOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CategorySlug.Get(), o.CategorySlug.IsSet()
+}
+
+// HasCategorySlug returns a boolean if a field has been set.
+func (o *CreateWorldConventionRequest) HasCategorySlug() bool {
+	if o != nil && o.CategorySlug.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCategorySlug gets a reference to the given NullableString and assigns it to the CategorySlug field.
+func (o *CreateWorldConventionRequest) SetCategorySlug(v string) {
+	o.CategorySlug.Set(&v)
+}
+// SetCategorySlugNil sets the value for CategorySlug to be an explicit nil
+func (o *CreateWorldConventionRequest) SetCategorySlugNil() {
+	o.CategorySlug.Set(nil)
+}
+
+// UnsetCategorySlug ensures that no value is present for CategorySlug, not even an explicit nil
+func (o *CreateWorldConventionRequest) UnsetCategorySlug() {
+	o.CategorySlug.Unset()
+}
+
+// GetEntryFeeCents returns the EntryFeeCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorldConventionRequest) GetEntryFeeCents() float32 {
+	if o == nil || o.EntryFeeCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.EntryFeeCents.Get()
+}
+
+// GetEntryFeeCentsOk returns a tuple with the EntryFeeCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorldConventionRequest) GetEntryFeeCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EntryFeeCents.Get(), o.EntryFeeCents.IsSet()
+}
+
+// HasEntryFeeCents returns a boolean if a field has been set.
+func (o *CreateWorldConventionRequest) HasEntryFeeCents() bool {
+	if o != nil && o.EntryFeeCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEntryFeeCents gets a reference to the given NullableFloat32 and assigns it to the EntryFeeCents field.
+func (o *CreateWorldConventionRequest) SetEntryFeeCents(v float32) {
+	o.EntryFeeCents.Set(&v)
+}
+// SetEntryFeeCentsNil sets the value for EntryFeeCents to be an explicit nil
+func (o *CreateWorldConventionRequest) SetEntryFeeCentsNil() {
+	o.EntryFeeCents.Set(nil)
+}
+
+// UnsetEntryFeeCents ensures that no value is present for EntryFeeCents, not even an explicit nil
+func (o *CreateWorldConventionRequest) UnsetEntryFeeCents() {
+	o.EntryFeeCents.Unset()
+}
+
+// GetRevenueShareBps returns the RevenueShareBps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorldConventionRequest) GetRevenueShareBps() float32 {
+	if o == nil || o.RevenueShareBps.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.RevenueShareBps.Get()
+}
+
+// GetRevenueShareBpsOk returns a tuple with the RevenueShareBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorldConventionRequest) GetRevenueShareBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RevenueShareBps.Get(), o.RevenueShareBps.IsSet()
+}
+
+// HasRevenueShareBps returns a boolean if a field has been set.
+func (o *CreateWorldConventionRequest) HasRevenueShareBps() bool {
+	if o != nil && o.RevenueShareBps.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRevenueShareBps gets a reference to the given NullableFloat32 and assigns it to the RevenueShareBps field.
+func (o *CreateWorldConventionRequest) SetRevenueShareBps(v float32) {
+	o.RevenueShareBps.Set(&v)
+}
+// SetRevenueShareBpsNil sets the value for RevenueShareBps to be an explicit nil
+func (o *CreateWorldConventionRequest) SetRevenueShareBpsNil() {
+	o.RevenueShareBps.Set(nil)
+}
+
+// UnsetRevenueShareBps ensures that no value is present for RevenueShareBps, not even an explicit nil
+func (o *CreateWorldConventionRequest) UnsetRevenueShareBps() {
+	o.RevenueShareBps.Unset()
+}
+
+// GetTableCount returns the TableCount field value if set, zero value otherwise.
+func (o *CreateWorldConventionRequest) GetTableCount() float32 {
+	if o == nil || o.TableCount == nil {
+		var ret float32
+		return ret
+	}
+	return *o.TableCount
+}
+
+// GetTableCountOk returns a tuple with the TableCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionRequest) GetTableCountOk() (*float32, bool) {
+	if o == nil || o.TableCount == nil {
+		return nil, false
+	}
+	return o.TableCount, true
+}
+
+// HasTableCount returns a boolean if a field has been set.
+func (o *CreateWorldConventionRequest) HasTableCount() bool {
+	if o != nil && o.TableCount != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTableCount gets a reference to the given float32 and assigns it to the TableCount field.
+func (o *CreateWorldConventionRequest) SetTableCount(v float32) {
+	o.TableCount = &v
+}
+
+func (o CreateWorldConventionRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["sceneId"] = o.SceneId
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if o.StartsAt != nil {
+		toSerialize["startsAt"] = o.StartsAt
+	}
+	if o.EndsAt != nil {
+		toSerialize["endsAt"] = o.EndsAt
+	}
+	if true {
+		toSerialize["entryModel"] = o.EntryModel
+	}
+	if o.CategorySlug.IsSet() {
+		toSerialize["categorySlug"] = o.CategorySlug.Get()
+	}
+	if o.EntryFeeCents.IsSet() {
+		toSerialize["entryFeeCents"] = o.EntryFeeCents.Get()
+	}
+	if o.RevenueShareBps.IsSet() {
+		toSerialize["revenueShareBps"] = o.RevenueShareBps.Get()
+	}
+	if o.TableCount != nil {
+		toSerialize["tableCount"] = o.TableCount
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldConventionRequest struct {
+	value *CreateWorldConventionRequest
+	isSet bool
+}
+
+func (v NullableCreateWorldConventionRequest) Get() *CreateWorldConventionRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorldConventionRequest) Set(val *CreateWorldConventionRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldConventionRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldConventionRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldConventionRequest(val *CreateWorldConventionRequest) *NullableCreateWorldConventionRequest {
+	return &NullableCreateWorldConventionRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldConventionRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldConventionRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateWorldConventionResponse struct for CreateWorldConventionResponse
 type CreateWorldConventionResponse struct {
 	Data CreateWorldConventionResponseData `json:"data"`
@@ -4420,8 +7234,8 @@ type CreateWorldConventionResponseData struct {
 	UpdatedAt time.Time `json:"updatedAt"`
 	Description NullableString `json:"description,omitempty"`
 	Status string `json:"status"`
-	Title string `json:"title"`
 	StorefrontId NullableString `json:"storefrontId,omitempty"`
+	Title string `json:"title"`
 	EndsAt time.Time `json:"endsAt"`
 	StartsAt time.Time `json:"startsAt"`
 	Timezone string `json:"timezone"`
@@ -4615,30 +7429,6 @@ func (o *CreateWorldConventionResponseData) SetStatus(v string) {
 	o.Status = v
 }
 
-// GetTitle returns the Title field value
-func (o *CreateWorldConventionResponseData) GetTitle() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Title
-}
-
-// GetTitleOk returns a tuple with the Title field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldConventionResponseData) GetTitleOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Title, true
-}
-
-// SetTitle sets field value
-func (o *CreateWorldConventionResponseData) SetTitle(v string) {
-	o.Title = v
-}
-
 // GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateWorldConventionResponseData) GetStorefrontId() string {
 	if o == nil || o.StorefrontId.Get() == nil {
@@ -4679,6 +7469,30 @@ func (o *CreateWorldConventionResponseData) SetStorefrontIdNil() {
 // UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
 func (o *CreateWorldConventionResponseData) UnsetStorefrontId() {
 	o.StorefrontId.Unset()
+}
+
+// GetTitle returns the Title field value
+func (o *CreateWorldConventionResponseData) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionResponseData) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *CreateWorldConventionResponseData) SetTitle(v string) {
+	o.Title = v
 }
 
 // GetEndsAt returns the EndsAt field value
@@ -5220,11 +8034,11 @@ func (o CreateWorldConventionResponseData) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["status"] = o.Status
 	}
-	if true {
-		toSerialize["title"] = o.Title
-	}
 	if o.StorefrontId.IsSet() {
 		toSerialize["storefrontId"] = o.StorefrontId.Get()
+	}
+	if true {
+		toSerialize["title"] = o.Title
 	}
 	if true {
 		toSerialize["endsAt"] = o.EndsAt
@@ -5315,6 +8129,126 @@ func (v NullableCreateWorldConventionResponseData) MarshalJSON() ([]byte, error)
 }
 
 func (v *NullableCreateWorldConventionResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorldConventionSellerAssignRequest struct for CreateWorldConventionSellerAssignRequest
+type CreateWorldConventionSellerAssignRequest struct {
+	ExhibitorId string `json:"exhibitorId"`
+	BoothKey string `json:"boothKey"`
+}
+
+// NewCreateWorldConventionSellerAssignRequest instantiates a new CreateWorldConventionSellerAssignRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldConventionSellerAssignRequest(exhibitorId string, boothKey string) *CreateWorldConventionSellerAssignRequest {
+	this := CreateWorldConventionSellerAssignRequest{}
+	this.ExhibitorId = exhibitorId
+	this.BoothKey = boothKey
+	return &this
+}
+
+// NewCreateWorldConventionSellerAssignRequestWithDefaults instantiates a new CreateWorldConventionSellerAssignRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldConventionSellerAssignRequestWithDefaults() *CreateWorldConventionSellerAssignRequest {
+	this := CreateWorldConventionSellerAssignRequest{}
+	return &this
+}
+
+// GetExhibitorId returns the ExhibitorId field value
+func (o *CreateWorldConventionSellerAssignRequest) GetExhibitorId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ExhibitorId
+}
+
+// GetExhibitorIdOk returns a tuple with the ExhibitorId field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionSellerAssignRequest) GetExhibitorIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ExhibitorId, true
+}
+
+// SetExhibitorId sets field value
+func (o *CreateWorldConventionSellerAssignRequest) SetExhibitorId(v string) {
+	o.ExhibitorId = v
+}
+
+// GetBoothKey returns the BoothKey field value
+func (o *CreateWorldConventionSellerAssignRequest) GetBoothKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BoothKey
+}
+
+// GetBoothKeyOk returns a tuple with the BoothKey field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionSellerAssignRequest) GetBoothKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BoothKey, true
+}
+
+// SetBoothKey sets field value
+func (o *CreateWorldConventionSellerAssignRequest) SetBoothKey(v string) {
+	o.BoothKey = v
+}
+
+func (o CreateWorldConventionSellerAssignRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["exhibitorId"] = o.ExhibitorId
+	}
+	if true {
+		toSerialize["boothKey"] = o.BoothKey
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldConventionSellerAssignRequest struct {
+	value *CreateWorldConventionSellerAssignRequest
+	isSet bool
+}
+
+func (v NullableCreateWorldConventionSellerAssignRequest) Get() *CreateWorldConventionSellerAssignRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorldConventionSellerAssignRequest) Set(val *CreateWorldConventionSellerAssignRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldConventionSellerAssignRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldConventionSellerAssignRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldConventionSellerAssignRequest(val *CreateWorldConventionSellerAssignRequest) *NullableCreateWorldConventionSellerAssignRequest {
+	return &NullableCreateWorldConventionSellerAssignRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldConventionSellerAssignRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldConventionSellerAssignRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -5452,6 +8386,260 @@ func (v NullableCreateWorldConventionSellerAssignResponse) MarshalJSON() ([]byte
 }
 
 func (v *NullableCreateWorldConventionSellerAssignResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorldConventionSellerDecideRequest struct for CreateWorldConventionSellerDecideRequest
+type CreateWorldConventionSellerDecideRequest struct {
+	ExhibitorId string `json:"exhibitorId"`
+	Decision string `json:"decision"`
+}
+
+// NewCreateWorldConventionSellerDecideRequest instantiates a new CreateWorldConventionSellerDecideRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldConventionSellerDecideRequest(exhibitorId string, decision string) *CreateWorldConventionSellerDecideRequest {
+	this := CreateWorldConventionSellerDecideRequest{}
+	this.ExhibitorId = exhibitorId
+	this.Decision = decision
+	return &this
+}
+
+// NewCreateWorldConventionSellerDecideRequestWithDefaults instantiates a new CreateWorldConventionSellerDecideRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldConventionSellerDecideRequestWithDefaults() *CreateWorldConventionSellerDecideRequest {
+	this := CreateWorldConventionSellerDecideRequest{}
+	return &this
+}
+
+// GetExhibitorId returns the ExhibitorId field value
+func (o *CreateWorldConventionSellerDecideRequest) GetExhibitorId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ExhibitorId
+}
+
+// GetExhibitorIdOk returns a tuple with the ExhibitorId field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionSellerDecideRequest) GetExhibitorIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ExhibitorId, true
+}
+
+// SetExhibitorId sets field value
+func (o *CreateWorldConventionSellerDecideRequest) SetExhibitorId(v string) {
+	o.ExhibitorId = v
+}
+
+// GetDecision returns the Decision field value
+func (o *CreateWorldConventionSellerDecideRequest) GetDecision() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Decision
+}
+
+// GetDecisionOk returns a tuple with the Decision field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionSellerDecideRequest) GetDecisionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Decision, true
+}
+
+// SetDecision sets field value
+func (o *CreateWorldConventionSellerDecideRequest) SetDecision(v string) {
+	o.Decision = v
+}
+
+func (o CreateWorldConventionSellerDecideRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["exhibitorId"] = o.ExhibitorId
+	}
+	if true {
+		toSerialize["decision"] = o.Decision
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldConventionSellerDecideRequest struct {
+	value *CreateWorldConventionSellerDecideRequest
+	isSet bool
+}
+
+func (v NullableCreateWorldConventionSellerDecideRequest) Get() *CreateWorldConventionSellerDecideRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorldConventionSellerDecideRequest) Set(val *CreateWorldConventionSellerDecideRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldConventionSellerDecideRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldConventionSellerDecideRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldConventionSellerDecideRequest(val *CreateWorldConventionSellerDecideRequest) *NullableCreateWorldConventionSellerDecideRequest {
+	return &NullableCreateWorldConventionSellerDecideRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldConventionSellerDecideRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldConventionSellerDecideRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorldConventionWithdrawRequest struct for CreateWorldConventionWithdrawRequest
+type CreateWorldConventionWithdrawRequest struct {
+	Username *string `json:"username,omitempty"`
+	Status *string `json:"status,omitempty"`
+}
+
+// NewCreateWorldConventionWithdrawRequest instantiates a new CreateWorldConventionWithdrawRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldConventionWithdrawRequest() *CreateWorldConventionWithdrawRequest {
+	this := CreateWorldConventionWithdrawRequest{}
+	return &this
+}
+
+// NewCreateWorldConventionWithdrawRequestWithDefaults instantiates a new CreateWorldConventionWithdrawRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldConventionWithdrawRequestWithDefaults() *CreateWorldConventionWithdrawRequest {
+	this := CreateWorldConventionWithdrawRequest{}
+	return &this
+}
+
+// GetUsername returns the Username field value if set, zero value otherwise.
+func (o *CreateWorldConventionWithdrawRequest) GetUsername() string {
+	if o == nil || o.Username == nil {
+		var ret string
+		return ret
+	}
+	return *o.Username
+}
+
+// GetUsernameOk returns a tuple with the Username field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionWithdrawRequest) GetUsernameOk() (*string, bool) {
+	if o == nil || o.Username == nil {
+		return nil, false
+	}
+	return o.Username, true
+}
+
+// HasUsername returns a boolean if a field has been set.
+func (o *CreateWorldConventionWithdrawRequest) HasUsername() bool {
+	if o != nil && o.Username != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetUsername gets a reference to the given string and assigns it to the Username field.
+func (o *CreateWorldConventionWithdrawRequest) SetUsername(v string) {
+	o.Username = &v
+}
+
+// GetStatus returns the Status field value if set, zero value otherwise.
+func (o *CreateWorldConventionWithdrawRequest) GetStatus() string {
+	if o == nil || o.Status == nil {
+		var ret string
+		return ret
+	}
+	return *o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldConventionWithdrawRequest) GetStatusOk() (*string, bool) {
+	if o == nil || o.Status == nil {
+		return nil, false
+	}
+	return o.Status, true
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *CreateWorldConventionWithdrawRequest) HasStatus() bool {
+	if o != nil && o.Status != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given string and assigns it to the Status field.
+func (o *CreateWorldConventionWithdrawRequest) SetStatus(v string) {
+	o.Status = &v
+}
+
+func (o CreateWorldConventionWithdrawRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Username != nil {
+		toSerialize["username"] = o.Username
+	}
+	if o.Status != nil {
+		toSerialize["status"] = o.Status
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldConventionWithdrawRequest struct {
+	value *CreateWorldConventionWithdrawRequest
+	isSet bool
+}
+
+func (v NullableCreateWorldConventionWithdrawRequest) Get() *CreateWorldConventionWithdrawRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorldConventionWithdrawRequest) Set(val *CreateWorldConventionWithdrawRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldConventionWithdrawRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldConventionWithdrawRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldConventionWithdrawRequest(val *CreateWorldConventionWithdrawRequest) *NullableCreateWorldConventionWithdrawRequest {
+	return &NullableCreateWorldConventionWithdrawRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldConventionWithdrawRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldConventionWithdrawRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -6242,6 +9430,368 @@ func (v *NullableCreateWorldCrewResponseData) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateWorldDecorDesignRequest struct for CreateWorldDecorDesignRequest
+type CreateWorldDecorDesignRequest struct {
+	UnlocksKey string `json:"unlocksKey"`
+	Slug string `json:"slug"`
+	Name string `json:"name"`
+	MeshProfile string `json:"meshProfile"`
+	// COSM base units as a STRING (bigint with six decimals).
+	PriceBaseUnits string `json:"priceBaseUnits"`
+	MeshParams map[string]interface{} `json:"meshParams,omitempty"`
+	Description *string `json:"description,omitempty"`
+	PreviewImageUrl *string `json:"previewImageUrl,omitempty"`
+	MaxSupply NullableFloat32 `json:"maxSupply,omitempty"`
+}
+
+// NewCreateWorldDecorDesignRequest instantiates a new CreateWorldDecorDesignRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldDecorDesignRequest(unlocksKey string, slug string, name string, meshProfile string, priceBaseUnits string) *CreateWorldDecorDesignRequest {
+	this := CreateWorldDecorDesignRequest{}
+	this.UnlocksKey = unlocksKey
+	this.Slug = slug
+	this.Name = name
+	this.MeshProfile = meshProfile
+	this.PriceBaseUnits = priceBaseUnits
+	return &this
+}
+
+// NewCreateWorldDecorDesignRequestWithDefaults instantiates a new CreateWorldDecorDesignRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldDecorDesignRequestWithDefaults() *CreateWorldDecorDesignRequest {
+	this := CreateWorldDecorDesignRequest{}
+	return &this
+}
+
+// GetUnlocksKey returns the UnlocksKey field value
+func (o *CreateWorldDecorDesignRequest) GetUnlocksKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UnlocksKey
+}
+
+// GetUnlocksKeyOk returns a tuple with the UnlocksKey field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldDecorDesignRequest) GetUnlocksKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UnlocksKey, true
+}
+
+// SetUnlocksKey sets field value
+func (o *CreateWorldDecorDesignRequest) SetUnlocksKey(v string) {
+	o.UnlocksKey = v
+}
+
+// GetSlug returns the Slug field value
+func (o *CreateWorldDecorDesignRequest) GetSlug() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Slug
+}
+
+// GetSlugOk returns a tuple with the Slug field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldDecorDesignRequest) GetSlugOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Slug, true
+}
+
+// SetSlug sets field value
+func (o *CreateWorldDecorDesignRequest) SetSlug(v string) {
+	o.Slug = v
+}
+
+// GetName returns the Name field value
+func (o *CreateWorldDecorDesignRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldDecorDesignRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateWorldDecorDesignRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetMeshProfile returns the MeshProfile field value
+func (o *CreateWorldDecorDesignRequest) GetMeshProfile() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MeshProfile
+}
+
+// GetMeshProfileOk returns a tuple with the MeshProfile field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldDecorDesignRequest) GetMeshProfileOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MeshProfile, true
+}
+
+// SetMeshProfile sets field value
+func (o *CreateWorldDecorDesignRequest) SetMeshProfile(v string) {
+	o.MeshProfile = v
+}
+
+// GetPriceBaseUnits returns the PriceBaseUnits field value
+func (o *CreateWorldDecorDesignRequest) GetPriceBaseUnits() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PriceBaseUnits
+}
+
+// GetPriceBaseUnitsOk returns a tuple with the PriceBaseUnits field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldDecorDesignRequest) GetPriceBaseUnitsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PriceBaseUnits, true
+}
+
+// SetPriceBaseUnits sets field value
+func (o *CreateWorldDecorDesignRequest) SetPriceBaseUnits(v string) {
+	o.PriceBaseUnits = v
+}
+
+// GetMeshParams returns the MeshParams field value if set, zero value otherwise.
+func (o *CreateWorldDecorDesignRequest) GetMeshParams() map[string]interface{} {
+	if o == nil || o.MeshParams == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.MeshParams
+}
+
+// GetMeshParamsOk returns a tuple with the MeshParams field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldDecorDesignRequest) GetMeshParamsOk() (map[string]interface{}, bool) {
+	if o == nil || o.MeshParams == nil {
+		return nil, false
+	}
+	return o.MeshParams, true
+}
+
+// HasMeshParams returns a boolean if a field has been set.
+func (o *CreateWorldDecorDesignRequest) HasMeshParams() bool {
+	if o != nil && o.MeshParams != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeshParams gets a reference to the given map[string]interface{} and assigns it to the MeshParams field.
+func (o *CreateWorldDecorDesignRequest) SetMeshParams(v map[string]interface{}) {
+	o.MeshParams = v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise.
+func (o *CreateWorldDecorDesignRequest) GetDescription() string {
+	if o == nil || o.Description == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldDecorDesignRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil || o.Description == nil {
+		return nil, false
+	}
+	return o.Description, true
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateWorldDecorDesignRequest) HasDescription() bool {
+	if o != nil && o.Description != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given string and assigns it to the Description field.
+func (o *CreateWorldDecorDesignRequest) SetDescription(v string) {
+	o.Description = &v
+}
+
+// GetPreviewImageUrl returns the PreviewImageUrl field value if set, zero value otherwise.
+func (o *CreateWorldDecorDesignRequest) GetPreviewImageUrl() string {
+	if o == nil || o.PreviewImageUrl == nil {
+		var ret string
+		return ret
+	}
+	return *o.PreviewImageUrl
+}
+
+// GetPreviewImageUrlOk returns a tuple with the PreviewImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateWorldDecorDesignRequest) GetPreviewImageUrlOk() (*string, bool) {
+	if o == nil || o.PreviewImageUrl == nil {
+		return nil, false
+	}
+	return o.PreviewImageUrl, true
+}
+
+// HasPreviewImageUrl returns a boolean if a field has been set.
+func (o *CreateWorldDecorDesignRequest) HasPreviewImageUrl() bool {
+	if o != nil && o.PreviewImageUrl != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPreviewImageUrl gets a reference to the given string and assigns it to the PreviewImageUrl field.
+func (o *CreateWorldDecorDesignRequest) SetPreviewImageUrl(v string) {
+	o.PreviewImageUrl = &v
+}
+
+// GetMaxSupply returns the MaxSupply field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateWorldDecorDesignRequest) GetMaxSupply() float32 {
+	if o == nil || o.MaxSupply.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MaxSupply.Get()
+}
+
+// GetMaxSupplyOk returns a tuple with the MaxSupply field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateWorldDecorDesignRequest) GetMaxSupplyOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MaxSupply.Get(), o.MaxSupply.IsSet()
+}
+
+// HasMaxSupply returns a boolean if a field has been set.
+func (o *CreateWorldDecorDesignRequest) HasMaxSupply() bool {
+	if o != nil && o.MaxSupply.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxSupply gets a reference to the given NullableFloat32 and assigns it to the MaxSupply field.
+func (o *CreateWorldDecorDesignRequest) SetMaxSupply(v float32) {
+	o.MaxSupply.Set(&v)
+}
+// SetMaxSupplyNil sets the value for MaxSupply to be an explicit nil
+func (o *CreateWorldDecorDesignRequest) SetMaxSupplyNil() {
+	o.MaxSupply.Set(nil)
+}
+
+// UnsetMaxSupply ensures that no value is present for MaxSupply, not even an explicit nil
+func (o *CreateWorldDecorDesignRequest) UnsetMaxSupply() {
+	o.MaxSupply.Unset()
+}
+
+func (o CreateWorldDecorDesignRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["unlocksKey"] = o.UnlocksKey
+	}
+	if true {
+		toSerialize["slug"] = o.Slug
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["meshProfile"] = o.MeshProfile
+	}
+	if true {
+		toSerialize["priceBaseUnits"] = o.PriceBaseUnits
+	}
+	if o.MeshParams != nil {
+		toSerialize["meshParams"] = o.MeshParams
+	}
+	if o.Description != nil {
+		toSerialize["description"] = o.Description
+	}
+	if o.PreviewImageUrl != nil {
+		toSerialize["previewImageUrl"] = o.PreviewImageUrl
+	}
+	if o.MaxSupply.IsSet() {
+		toSerialize["maxSupply"] = o.MaxSupply.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldDecorDesignRequest struct {
+	value *CreateWorldDecorDesignRequest
+	isSet bool
+}
+
+func (v NullableCreateWorldDecorDesignRequest) Get() *CreateWorldDecorDesignRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorldDecorDesignRequest) Set(val *CreateWorldDecorDesignRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldDecorDesignRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldDecorDesignRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldDecorDesignRequest(val *CreateWorldDecorDesignRequest) *NullableCreateWorldDecorDesignRequest {
+	return &NullableCreateWorldDecorDesignRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldDecorDesignRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldDecorDesignRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateWorldDecorDesignResponse struct for CreateWorldDecorDesignResponse
 type CreateWorldDecorDesignResponse struct {
 	Data CreateWorldDecorDesignResponseData `json:"data"`
@@ -6960,6 +10510,275 @@ func (v NullableCreateWorldDecorDesignSubmitResponseData) MarshalJSON() ([]byte,
 }
 
 func (v *NullableCreateWorldDecorDesignSubmitResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorldDecorRetractRequest struct for CreateWorldDecorRetractRequest
+type CreateWorldDecorRetractRequest struct {
+	Space CreateWorldDecorRetractRequestSpace `json:"space"`
+	Key string `json:"key"`
+	Value string `json:"value"`
+}
+
+// NewCreateWorldDecorRetractRequest instantiates a new CreateWorldDecorRetractRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldDecorRetractRequest(space CreateWorldDecorRetractRequestSpace, key string, value string) *CreateWorldDecorRetractRequest {
+	this := CreateWorldDecorRetractRequest{}
+	this.Space = space
+	this.Key = key
+	this.Value = value
+	return &this
+}
+
+// NewCreateWorldDecorRetractRequestWithDefaults instantiates a new CreateWorldDecorRetractRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldDecorRetractRequestWithDefaults() *CreateWorldDecorRetractRequest {
+	this := CreateWorldDecorRetractRequest{}
+	return &this
+}
+
+// GetSpace returns the Space field value
+func (o *CreateWorldDecorRetractRequest) GetSpace() CreateWorldDecorRetractRequestSpace {
+	if o == nil {
+		var ret CreateWorldDecorRetractRequestSpace
+		return ret
+	}
+
+	return o.Space
+}
+
+// GetSpaceOk returns a tuple with the Space field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldDecorRetractRequest) GetSpaceOk() (*CreateWorldDecorRetractRequestSpace, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Space, true
+}
+
+// SetSpace sets field value
+func (o *CreateWorldDecorRetractRequest) SetSpace(v CreateWorldDecorRetractRequestSpace) {
+	o.Space = v
+}
+
+// GetKey returns the Key field value
+func (o *CreateWorldDecorRetractRequest) GetKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Key
+}
+
+// GetKeyOk returns a tuple with the Key field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldDecorRetractRequest) GetKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Key, true
+}
+
+// SetKey sets field value
+func (o *CreateWorldDecorRetractRequest) SetKey(v string) {
+	o.Key = v
+}
+
+// GetValue returns the Value field value
+func (o *CreateWorldDecorRetractRequest) GetValue() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Value
+}
+
+// GetValueOk returns a tuple with the Value field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldDecorRetractRequest) GetValueOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Value, true
+}
+
+// SetValue sets field value
+func (o *CreateWorldDecorRetractRequest) SetValue(v string) {
+	o.Value = v
+}
+
+func (o CreateWorldDecorRetractRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["space"] = o.Space
+	}
+	if true {
+		toSerialize["key"] = o.Key
+	}
+	if true {
+		toSerialize["value"] = o.Value
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldDecorRetractRequest struct {
+	value *CreateWorldDecorRetractRequest
+	isSet bool
+}
+
+func (v NullableCreateWorldDecorRetractRequest) Get() *CreateWorldDecorRetractRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorldDecorRetractRequest) Set(val *CreateWorldDecorRetractRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldDecorRetractRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldDecorRetractRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldDecorRetractRequest(val *CreateWorldDecorRetractRequest) *NullableCreateWorldDecorRetractRequest {
+	return &NullableCreateWorldDecorRetractRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldDecorRetractRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldDecorRetractRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateWorldDecorRetractRequestSpace struct for CreateWorldDecorRetractRequestSpace
+type CreateWorldDecorRetractRequestSpace struct {
+	Kind string `json:"kind"`
+	Id string `json:"id"`
+}
+
+// NewCreateWorldDecorRetractRequestSpace instantiates a new CreateWorldDecorRetractRequestSpace object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldDecorRetractRequestSpace(kind string, id string) *CreateWorldDecorRetractRequestSpace {
+	this := CreateWorldDecorRetractRequestSpace{}
+	this.Kind = kind
+	this.Id = id
+	return &this
+}
+
+// NewCreateWorldDecorRetractRequestSpaceWithDefaults instantiates a new CreateWorldDecorRetractRequestSpace object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldDecorRetractRequestSpaceWithDefaults() *CreateWorldDecorRetractRequestSpace {
+	this := CreateWorldDecorRetractRequestSpace{}
+	return &this
+}
+
+// GetKind returns the Kind field value
+func (o *CreateWorldDecorRetractRequestSpace) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldDecorRetractRequestSpace) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *CreateWorldDecorRetractRequestSpace) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetId returns the Id field value
+func (o *CreateWorldDecorRetractRequestSpace) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldDecorRetractRequestSpace) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *CreateWorldDecorRetractRequestSpace) SetId(v string) {
+	o.Id = v
+}
+
+func (o CreateWorldDecorRetractRequestSpace) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldDecorRetractRequestSpace struct {
+	value *CreateWorldDecorRetractRequestSpace
+	isSet bool
+}
+
+func (v NullableCreateWorldDecorRetractRequestSpace) Get() *CreateWorldDecorRetractRequestSpace {
+	return v.value
+}
+
+func (v *NullableCreateWorldDecorRetractRequestSpace) Set(val *CreateWorldDecorRetractRequestSpace) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldDecorRetractRequestSpace) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldDecorRetractRequestSpace) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldDecorRetractRequestSpace(val *CreateWorldDecorRetractRequestSpace) *NullableCreateWorldDecorRetractRequestSpace {
+	return &NullableCreateWorldDecorRetractRequestSpace{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldDecorRetractRequestSpace) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldDecorRetractRequestSpace) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -8435,6 +12254,97 @@ func (v *NullableCreateWorldEarningPayoutAccountOnboardResponseData) UnmarshalJS
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateWorldExperienceAccessRequest struct for CreateWorldExperienceAccessRequest
+type CreateWorldExperienceAccessRequest struct {
+	Visibility string `json:"visibility"`
+}
+
+// NewCreateWorldExperienceAccessRequest instantiates a new CreateWorldExperienceAccessRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateWorldExperienceAccessRequest(visibility string) *CreateWorldExperienceAccessRequest {
+	this := CreateWorldExperienceAccessRequest{}
+	this.Visibility = visibility
+	return &this
+}
+
+// NewCreateWorldExperienceAccessRequestWithDefaults instantiates a new CreateWorldExperienceAccessRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateWorldExperienceAccessRequestWithDefaults() *CreateWorldExperienceAccessRequest {
+	this := CreateWorldExperienceAccessRequest{}
+	return &this
+}
+
+// GetVisibility returns the Visibility field value
+func (o *CreateWorldExperienceAccessRequest) GetVisibility() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Visibility
+}
+
+// GetVisibilityOk returns a tuple with the Visibility field value
+// and a boolean to check if the value has been set.
+func (o *CreateWorldExperienceAccessRequest) GetVisibilityOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Visibility, true
+}
+
+// SetVisibility sets field value
+func (o *CreateWorldExperienceAccessRequest) SetVisibility(v string) {
+	o.Visibility = v
+}
+
+func (o CreateWorldExperienceAccessRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["visibility"] = o.Visibility
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateWorldExperienceAccessRequest struct {
+	value *CreateWorldExperienceAccessRequest
+	isSet bool
+}
+
+func (v NullableCreateWorldExperienceAccessRequest) Get() *CreateWorldExperienceAccessRequest {
+	return v.value
+}
+
+func (v *NullableCreateWorldExperienceAccessRequest) Set(val *CreateWorldExperienceAccessRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateWorldExperienceAccessRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateWorldExperienceAccessRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateWorldExperienceAccessRequest(val *CreateWorldExperienceAccessRequest) *NullableCreateWorldExperienceAccessRequest {
+	return &NullableCreateWorldExperienceAccessRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateWorldExperienceAccessRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateWorldExperienceAccessRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateWorldExperienceActivityRevertResponse struct for CreateWorldExperienceActivityRevertResponse
 type CreateWorldExperienceActivityRevertResponse struct {
 	Data CreateWorldExperienceActivityRevertResponseData `json:"data"`
@@ -8820,3671 +12730,6 @@ func (v NullableCreateWorldExperienceActivityRevertResponseDataRejected) Marshal
 }
 
 func (v *NullableCreateWorldExperienceActivityRevertResponseDataRejected) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldExperienceAlertAckResponse struct for CreateWorldExperienceAlertAckResponse
-type CreateWorldExperienceAlertAckResponse struct {
-	Data CreateWorldExperienceAlertAckResponseData `json:"data"`
-}
-
-// NewCreateWorldExperienceAlertAckResponse instantiates a new CreateWorldExperienceAlertAckResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldExperienceAlertAckResponse(data CreateWorldExperienceAlertAckResponseData) *CreateWorldExperienceAlertAckResponse {
-	this := CreateWorldExperienceAlertAckResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewCreateWorldExperienceAlertAckResponseWithDefaults instantiates a new CreateWorldExperienceAlertAckResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldExperienceAlertAckResponseWithDefaults() *CreateWorldExperienceAlertAckResponse {
-	this := CreateWorldExperienceAlertAckResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *CreateWorldExperienceAlertAckResponse) GetData() CreateWorldExperienceAlertAckResponseData {
-	if o == nil {
-		var ret CreateWorldExperienceAlertAckResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAlertAckResponse) GetDataOk() (*CreateWorldExperienceAlertAckResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *CreateWorldExperienceAlertAckResponse) SetData(v CreateWorldExperienceAlertAckResponseData) {
-	o.Data = v
-}
-
-func (o CreateWorldExperienceAlertAckResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldExperienceAlertAckResponse struct {
-	value *CreateWorldExperienceAlertAckResponse
-	isSet bool
-}
-
-func (v NullableCreateWorldExperienceAlertAckResponse) Get() *CreateWorldExperienceAlertAckResponse {
-	return v.value
-}
-
-func (v *NullableCreateWorldExperienceAlertAckResponse) Set(val *CreateWorldExperienceAlertAckResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldExperienceAlertAckResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldExperienceAlertAckResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldExperienceAlertAckResponse(val *CreateWorldExperienceAlertAckResponse) *NullableCreateWorldExperienceAlertAckResponse {
-	return &NullableCreateWorldExperienceAlertAckResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldExperienceAlertAckResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldExperienceAlertAckResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldExperienceAlertAckResponseData struct for CreateWorldExperienceAlertAckResponseData
-type CreateWorldExperienceAlertAckResponseData struct {
-	Id string `json:"id"`
-	AcknowledgedAt string `json:"acknowledgedAt"`
-}
-
-// NewCreateWorldExperienceAlertAckResponseData instantiates a new CreateWorldExperienceAlertAckResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldExperienceAlertAckResponseData(id string, acknowledgedAt string) *CreateWorldExperienceAlertAckResponseData {
-	this := CreateWorldExperienceAlertAckResponseData{}
-	this.Id = id
-	this.AcknowledgedAt = acknowledgedAt
-	return &this
-}
-
-// NewCreateWorldExperienceAlertAckResponseDataWithDefaults instantiates a new CreateWorldExperienceAlertAckResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldExperienceAlertAckResponseDataWithDefaults() *CreateWorldExperienceAlertAckResponseData {
-	this := CreateWorldExperienceAlertAckResponseData{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *CreateWorldExperienceAlertAckResponseData) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAlertAckResponseData) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *CreateWorldExperienceAlertAckResponseData) SetId(v string) {
-	o.Id = v
-}
-
-// GetAcknowledgedAt returns the AcknowledgedAt field value
-func (o *CreateWorldExperienceAlertAckResponseData) GetAcknowledgedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.AcknowledgedAt
-}
-
-// GetAcknowledgedAtOk returns a tuple with the AcknowledgedAt field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAlertAckResponseData) GetAcknowledgedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.AcknowledgedAt, true
-}
-
-// SetAcknowledgedAt sets field value
-func (o *CreateWorldExperienceAlertAckResponseData) SetAcknowledgedAt(v string) {
-	o.AcknowledgedAt = v
-}
-
-func (o CreateWorldExperienceAlertAckResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["acknowledgedAt"] = o.AcknowledgedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldExperienceAlertAckResponseData struct {
-	value *CreateWorldExperienceAlertAckResponseData
-	isSet bool
-}
-
-func (v NullableCreateWorldExperienceAlertAckResponseData) Get() *CreateWorldExperienceAlertAckResponseData {
-	return v.value
-}
-
-func (v *NullableCreateWorldExperienceAlertAckResponseData) Set(val *CreateWorldExperienceAlertAckResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldExperienceAlertAckResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldExperienceAlertAckResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldExperienceAlertAckResponseData(val *CreateWorldExperienceAlertAckResponseData) *NullableCreateWorldExperienceAlertAckResponseData {
-	return &NullableCreateWorldExperienceAlertAckResponseData{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldExperienceAlertAckResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldExperienceAlertAckResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldExperienceAnalyticQueryResponse struct for CreateWorldExperienceAnalyticQueryResponse
-type CreateWorldExperienceAnalyticQueryResponse struct {
-	Data CreateWorldExperienceAnalyticQueryResponseData `json:"data"`
-}
-
-// NewCreateWorldExperienceAnalyticQueryResponse instantiates a new CreateWorldExperienceAnalyticQueryResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldExperienceAnalyticQueryResponse(data CreateWorldExperienceAnalyticQueryResponseData) *CreateWorldExperienceAnalyticQueryResponse {
-	this := CreateWorldExperienceAnalyticQueryResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewCreateWorldExperienceAnalyticQueryResponseWithDefaults instantiates a new CreateWorldExperienceAnalyticQueryResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldExperienceAnalyticQueryResponseWithDefaults() *CreateWorldExperienceAnalyticQueryResponse {
-	this := CreateWorldExperienceAnalyticQueryResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *CreateWorldExperienceAnalyticQueryResponse) GetData() CreateWorldExperienceAnalyticQueryResponseData {
-	if o == nil {
-		var ret CreateWorldExperienceAnalyticQueryResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAnalyticQueryResponse) GetDataOk() (*CreateWorldExperienceAnalyticQueryResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *CreateWorldExperienceAnalyticQueryResponse) SetData(v CreateWorldExperienceAnalyticQueryResponseData) {
-	o.Data = v
-}
-
-func (o CreateWorldExperienceAnalyticQueryResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldExperienceAnalyticQueryResponse struct {
-	value *CreateWorldExperienceAnalyticQueryResponse
-	isSet bool
-}
-
-func (v NullableCreateWorldExperienceAnalyticQueryResponse) Get() *CreateWorldExperienceAnalyticQueryResponse {
-	return v.value
-}
-
-func (v *NullableCreateWorldExperienceAnalyticQueryResponse) Set(val *CreateWorldExperienceAnalyticQueryResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldExperienceAnalyticQueryResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldExperienceAnalyticQueryResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldExperienceAnalyticQueryResponse(val *CreateWorldExperienceAnalyticQueryResponse) *NullableCreateWorldExperienceAnalyticQueryResponse {
-	return &NullableCreateWorldExperienceAnalyticQueryResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldExperienceAnalyticQueryResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldExperienceAnalyticQueryResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldExperienceAnalyticQueryResponseData struct for CreateWorldExperienceAnalyticQueryResponseData
-type CreateWorldExperienceAnalyticQueryResponseData struct {
-	Range FromTo2 `json:"range"`
-	Name string `json:"name"`
-	Agg string `json:"agg"`
-	Interval string `json:"interval"`
-	GroupBy NullableString `json:"groupBy,omitempty"`
-	Series []CreateWorldExperienceAnalyticQueryResponseDataSeries `json:"series"`
-}
-
-// NewCreateWorldExperienceAnalyticQueryResponseData instantiates a new CreateWorldExperienceAnalyticQueryResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldExperienceAnalyticQueryResponseData(range_ FromTo2, name string, agg string, interval string, series []CreateWorldExperienceAnalyticQueryResponseDataSeries) *CreateWorldExperienceAnalyticQueryResponseData {
-	this := CreateWorldExperienceAnalyticQueryResponseData{}
-	this.Range = range_
-	this.Name = name
-	this.Agg = agg
-	this.Interval = interval
-	this.Series = series
-	return &this
-}
-
-// NewCreateWorldExperienceAnalyticQueryResponseDataWithDefaults instantiates a new CreateWorldExperienceAnalyticQueryResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldExperienceAnalyticQueryResponseDataWithDefaults() *CreateWorldExperienceAnalyticQueryResponseData {
-	this := CreateWorldExperienceAnalyticQueryResponseData{}
-	return &this
-}
-
-// GetRange returns the Range field value
-func (o *CreateWorldExperienceAnalyticQueryResponseData) GetRange() FromTo2 {
-	if o == nil {
-		var ret FromTo2
-		return ret
-	}
-
-	return o.Range
-}
-
-// GetRangeOk returns a tuple with the Range field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAnalyticQueryResponseData) GetRangeOk() (*FromTo2, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Range, true
-}
-
-// SetRange sets field value
-func (o *CreateWorldExperienceAnalyticQueryResponseData) SetRange(v FromTo2) {
-	o.Range = v
-}
-
-// GetName returns the Name field value
-func (o *CreateWorldExperienceAnalyticQueryResponseData) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAnalyticQueryResponseData) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *CreateWorldExperienceAnalyticQueryResponseData) SetName(v string) {
-	o.Name = v
-}
-
-// GetAgg returns the Agg field value
-func (o *CreateWorldExperienceAnalyticQueryResponseData) GetAgg() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Agg
-}
-
-// GetAggOk returns a tuple with the Agg field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAnalyticQueryResponseData) GetAggOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Agg, true
-}
-
-// SetAgg sets field value
-func (o *CreateWorldExperienceAnalyticQueryResponseData) SetAgg(v string) {
-	o.Agg = v
-}
-
-// GetInterval returns the Interval field value
-func (o *CreateWorldExperienceAnalyticQueryResponseData) GetInterval() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Interval
-}
-
-// GetIntervalOk returns a tuple with the Interval field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAnalyticQueryResponseData) GetIntervalOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Interval, true
-}
-
-// SetInterval sets field value
-func (o *CreateWorldExperienceAnalyticQueryResponseData) SetInterval(v string) {
-	o.Interval = v
-}
-
-// GetGroupBy returns the GroupBy field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWorldExperienceAnalyticQueryResponseData) GetGroupBy() string {
-	if o == nil || o.GroupBy.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.GroupBy.Get()
-}
-
-// GetGroupByOk returns a tuple with the GroupBy field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWorldExperienceAnalyticQueryResponseData) GetGroupByOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.GroupBy.Get(), o.GroupBy.IsSet()
-}
-
-// HasGroupBy returns a boolean if a field has been set.
-func (o *CreateWorldExperienceAnalyticQueryResponseData) HasGroupBy() bool {
-	if o != nil && o.GroupBy.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetGroupBy gets a reference to the given NullableString and assigns it to the GroupBy field.
-func (o *CreateWorldExperienceAnalyticQueryResponseData) SetGroupBy(v string) {
-	o.GroupBy.Set(&v)
-}
-// SetGroupByNil sets the value for GroupBy to be an explicit nil
-func (o *CreateWorldExperienceAnalyticQueryResponseData) SetGroupByNil() {
-	o.GroupBy.Set(nil)
-}
-
-// UnsetGroupBy ensures that no value is present for GroupBy, not even an explicit nil
-func (o *CreateWorldExperienceAnalyticQueryResponseData) UnsetGroupBy() {
-	o.GroupBy.Unset()
-}
-
-// GetSeries returns the Series field value
-func (o *CreateWorldExperienceAnalyticQueryResponseData) GetSeries() []CreateWorldExperienceAnalyticQueryResponseDataSeries {
-	if o == nil {
-		var ret []CreateWorldExperienceAnalyticQueryResponseDataSeries
-		return ret
-	}
-
-	return o.Series
-}
-
-// GetSeriesOk returns a tuple with the Series field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAnalyticQueryResponseData) GetSeriesOk() ([]CreateWorldExperienceAnalyticQueryResponseDataSeries, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Series, true
-}
-
-// SetSeries sets field value
-func (o *CreateWorldExperienceAnalyticQueryResponseData) SetSeries(v []CreateWorldExperienceAnalyticQueryResponseDataSeries) {
-	o.Series = v
-}
-
-func (o CreateWorldExperienceAnalyticQueryResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["range"] = o.Range
-	}
-	if true {
-		toSerialize["name"] = o.Name
-	}
-	if true {
-		toSerialize["agg"] = o.Agg
-	}
-	if true {
-		toSerialize["interval"] = o.Interval
-	}
-	if o.GroupBy.IsSet() {
-		toSerialize["groupBy"] = o.GroupBy.Get()
-	}
-	if true {
-		toSerialize["series"] = o.Series
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldExperienceAnalyticQueryResponseData struct {
-	value *CreateWorldExperienceAnalyticQueryResponseData
-	isSet bool
-}
-
-func (v NullableCreateWorldExperienceAnalyticQueryResponseData) Get() *CreateWorldExperienceAnalyticQueryResponseData {
-	return v.value
-}
-
-func (v *NullableCreateWorldExperienceAnalyticQueryResponseData) Set(val *CreateWorldExperienceAnalyticQueryResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldExperienceAnalyticQueryResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldExperienceAnalyticQueryResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldExperienceAnalyticQueryResponseData(val *CreateWorldExperienceAnalyticQueryResponseData) *NullableCreateWorldExperienceAnalyticQueryResponseData {
-	return &NullableCreateWorldExperienceAnalyticQueryResponseData{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldExperienceAnalyticQueryResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldExperienceAnalyticQueryResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldExperienceAnalyticQueryResponseDataSeries struct for CreateWorldExperienceAnalyticQueryResponseDataSeries
-type CreateWorldExperienceAnalyticQueryResponseDataSeries struct {
-	At string `json:"at"`
-	Group string `json:"group"`
-	Value NullableFloat32 `json:"value,omitempty"`
-}
-
-// NewCreateWorldExperienceAnalyticQueryResponseDataSeries instantiates a new CreateWorldExperienceAnalyticQueryResponseDataSeries object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldExperienceAnalyticQueryResponseDataSeries(at string, group string) *CreateWorldExperienceAnalyticQueryResponseDataSeries {
-	this := CreateWorldExperienceAnalyticQueryResponseDataSeries{}
-	this.At = at
-	this.Group = group
-	return &this
-}
-
-// NewCreateWorldExperienceAnalyticQueryResponseDataSeriesWithDefaults instantiates a new CreateWorldExperienceAnalyticQueryResponseDataSeries object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldExperienceAnalyticQueryResponseDataSeriesWithDefaults() *CreateWorldExperienceAnalyticQueryResponseDataSeries {
-	this := CreateWorldExperienceAnalyticQueryResponseDataSeries{}
-	return &this
-}
-
-// GetAt returns the At field value
-func (o *CreateWorldExperienceAnalyticQueryResponseDataSeries) GetAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.At
-}
-
-// GetAtOk returns a tuple with the At field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAnalyticQueryResponseDataSeries) GetAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.At, true
-}
-
-// SetAt sets field value
-func (o *CreateWorldExperienceAnalyticQueryResponseDataSeries) SetAt(v string) {
-	o.At = v
-}
-
-// GetGroup returns the Group field value
-func (o *CreateWorldExperienceAnalyticQueryResponseDataSeries) GetGroup() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Group
-}
-
-// GetGroupOk returns a tuple with the Group field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAnalyticQueryResponseDataSeries) GetGroupOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Group, true
-}
-
-// SetGroup sets field value
-func (o *CreateWorldExperienceAnalyticQueryResponseDataSeries) SetGroup(v string) {
-	o.Group = v
-}
-
-// GetValue returns the Value field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWorldExperienceAnalyticQueryResponseDataSeries) GetValue() float32 {
-	if o == nil || o.Value.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.Value.Get()
-}
-
-// GetValueOk returns a tuple with the Value field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWorldExperienceAnalyticQueryResponseDataSeries) GetValueOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Value.Get(), o.Value.IsSet()
-}
-
-// HasValue returns a boolean if a field has been set.
-func (o *CreateWorldExperienceAnalyticQueryResponseDataSeries) HasValue() bool {
-	if o != nil && o.Value.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetValue gets a reference to the given NullableFloat32 and assigns it to the Value field.
-func (o *CreateWorldExperienceAnalyticQueryResponseDataSeries) SetValue(v float32) {
-	o.Value.Set(&v)
-}
-// SetValueNil sets the value for Value to be an explicit nil
-func (o *CreateWorldExperienceAnalyticQueryResponseDataSeries) SetValueNil() {
-	o.Value.Set(nil)
-}
-
-// UnsetValue ensures that no value is present for Value, not even an explicit nil
-func (o *CreateWorldExperienceAnalyticQueryResponseDataSeries) UnsetValue() {
-	o.Value.Unset()
-}
-
-func (o CreateWorldExperienceAnalyticQueryResponseDataSeries) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["at"] = o.At
-	}
-	if true {
-		toSerialize["group"] = o.Group
-	}
-	if o.Value.IsSet() {
-		toSerialize["value"] = o.Value.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldExperienceAnalyticQueryResponseDataSeries struct {
-	value *CreateWorldExperienceAnalyticQueryResponseDataSeries
-	isSet bool
-}
-
-func (v NullableCreateWorldExperienceAnalyticQueryResponseDataSeries) Get() *CreateWorldExperienceAnalyticQueryResponseDataSeries {
-	return v.value
-}
-
-func (v *NullableCreateWorldExperienceAnalyticQueryResponseDataSeries) Set(val *CreateWorldExperienceAnalyticQueryResponseDataSeries) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldExperienceAnalyticQueryResponseDataSeries) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldExperienceAnalyticQueryResponseDataSeries) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldExperienceAnalyticQueryResponseDataSeries(val *CreateWorldExperienceAnalyticQueryResponseDataSeries) *NullableCreateWorldExperienceAnalyticQueryResponseDataSeries {
-	return &NullableCreateWorldExperienceAnalyticQueryResponseDataSeries{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldExperienceAnalyticQueryResponseDataSeries) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldExperienceAnalyticQueryResponseDataSeries) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldExperienceAssetMeshCheckResponse struct for CreateWorldExperienceAssetMeshCheckResponse
-type CreateWorldExperienceAssetMeshCheckResponse struct {
-	Data CreateWorldExperienceAssetMeshCheckResponseData `json:"data"`
-}
-
-// NewCreateWorldExperienceAssetMeshCheckResponse instantiates a new CreateWorldExperienceAssetMeshCheckResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldExperienceAssetMeshCheckResponse(data CreateWorldExperienceAssetMeshCheckResponseData) *CreateWorldExperienceAssetMeshCheckResponse {
-	this := CreateWorldExperienceAssetMeshCheckResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewCreateWorldExperienceAssetMeshCheckResponseWithDefaults instantiates a new CreateWorldExperienceAssetMeshCheckResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldExperienceAssetMeshCheckResponseWithDefaults() *CreateWorldExperienceAssetMeshCheckResponse {
-	this := CreateWorldExperienceAssetMeshCheckResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *CreateWorldExperienceAssetMeshCheckResponse) GetData() CreateWorldExperienceAssetMeshCheckResponseData {
-	if o == nil {
-		var ret CreateWorldExperienceAssetMeshCheckResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshCheckResponse) GetDataOk() (*CreateWorldExperienceAssetMeshCheckResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *CreateWorldExperienceAssetMeshCheckResponse) SetData(v CreateWorldExperienceAssetMeshCheckResponseData) {
-	o.Data = v
-}
-
-func (o CreateWorldExperienceAssetMeshCheckResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldExperienceAssetMeshCheckResponse struct {
-	value *CreateWorldExperienceAssetMeshCheckResponse
-	isSet bool
-}
-
-func (v NullableCreateWorldExperienceAssetMeshCheckResponse) Get() *CreateWorldExperienceAssetMeshCheckResponse {
-	return v.value
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshCheckResponse) Set(val *CreateWorldExperienceAssetMeshCheckResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldExperienceAssetMeshCheckResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshCheckResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldExperienceAssetMeshCheckResponse(val *CreateWorldExperienceAssetMeshCheckResponse) *NullableCreateWorldExperienceAssetMeshCheckResponse {
-	return &NullableCreateWorldExperienceAssetMeshCheckResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldExperienceAssetMeshCheckResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshCheckResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldExperienceAssetMeshCheckResponseData struct for CreateWorldExperienceAssetMeshCheckResponseData
-type CreateWorldExperienceAssetMeshCheckResponseData struct {
-	Report ListCreatorItemModelsItemReport `json:"report"`
-	Ok bool `json:"ok"`
-	Errors []string `json:"errors"`
-	Fixes []string `json:"fixes"`
-	MakesLod bool `json:"makesLod"`
-	MeshSize []float32 `json:"meshSize,omitempty"`
-	HullPoints float32 `json:"hullPoints"`
-}
-
-// NewCreateWorldExperienceAssetMeshCheckResponseData instantiates a new CreateWorldExperienceAssetMeshCheckResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldExperienceAssetMeshCheckResponseData(report ListCreatorItemModelsItemReport, ok bool, errors []string, fixes []string, makesLod bool, hullPoints float32) *CreateWorldExperienceAssetMeshCheckResponseData {
-	this := CreateWorldExperienceAssetMeshCheckResponseData{}
-	this.Report = report
-	this.Ok = ok
-	this.Errors = errors
-	this.Fixes = fixes
-	this.MakesLod = makesLod
-	this.HullPoints = hullPoints
-	return &this
-}
-
-// NewCreateWorldExperienceAssetMeshCheckResponseDataWithDefaults instantiates a new CreateWorldExperienceAssetMeshCheckResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldExperienceAssetMeshCheckResponseDataWithDefaults() *CreateWorldExperienceAssetMeshCheckResponseData {
-	this := CreateWorldExperienceAssetMeshCheckResponseData{}
-	return &this
-}
-
-// GetReport returns the Report field value
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) GetReport() ListCreatorItemModelsItemReport {
-	if o == nil {
-		var ret ListCreatorItemModelsItemReport
-		return ret
-	}
-
-	return o.Report
-}
-
-// GetReportOk returns a tuple with the Report field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) GetReportOk() (*ListCreatorItemModelsItemReport, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Report, true
-}
-
-// SetReport sets field value
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) SetReport(v ListCreatorItemModelsItemReport) {
-	o.Report = v
-}
-
-// GetOk returns the Ok field value
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) GetOk() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Ok
-}
-
-// GetOkOk returns a tuple with the Ok field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) GetOkOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Ok, true
-}
-
-// SetOk sets field value
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) SetOk(v bool) {
-	o.Ok = v
-}
-
-// GetErrors returns the Errors field value
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) GetErrors() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Errors
-}
-
-// GetErrorsOk returns a tuple with the Errors field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) GetErrorsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Errors, true
-}
-
-// SetErrors sets field value
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) SetErrors(v []string) {
-	o.Errors = v
-}
-
-// GetFixes returns the Fixes field value
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) GetFixes() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Fixes
-}
-
-// GetFixesOk returns a tuple with the Fixes field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) GetFixesOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Fixes, true
-}
-
-// SetFixes sets field value
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) SetFixes(v []string) {
-	o.Fixes = v
-}
-
-// GetMakesLod returns the MakesLod field value
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) GetMakesLod() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.MakesLod
-}
-
-// GetMakesLodOk returns a tuple with the MakesLod field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) GetMakesLodOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MakesLod, true
-}
-
-// SetMakesLod sets field value
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) SetMakesLod(v bool) {
-	o.MakesLod = v
-}
-
-// GetMeshSize returns the MeshSize field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) GetMeshSize() []float32 {
-	if o == nil  {
-		var ret []float32
-		return ret
-	}
-	return o.MeshSize
-}
-
-// GetMeshSizeOk returns a tuple with the MeshSize field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) GetMeshSizeOk() ([]float32, bool) {
-	if o == nil || o.MeshSize == nil {
-		return nil, false
-	}
-	return o.MeshSize, true
-}
-
-// HasMeshSize returns a boolean if a field has been set.
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) HasMeshSize() bool {
-	if o != nil && o.MeshSize != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeshSize gets a reference to the given []float32 and assigns it to the MeshSize field.
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) SetMeshSize(v []float32) {
-	o.MeshSize = v
-}
-
-// GetHullPoints returns the HullPoints field value
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) GetHullPoints() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.HullPoints
-}
-
-// GetHullPointsOk returns a tuple with the HullPoints field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) GetHullPointsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.HullPoints, true
-}
-
-// SetHullPoints sets field value
-func (o *CreateWorldExperienceAssetMeshCheckResponseData) SetHullPoints(v float32) {
-	o.HullPoints = v
-}
-
-func (o CreateWorldExperienceAssetMeshCheckResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["report"] = o.Report
-	}
-	if true {
-		toSerialize["ok"] = o.Ok
-	}
-	if true {
-		toSerialize["errors"] = o.Errors
-	}
-	if true {
-		toSerialize["fixes"] = o.Fixes
-	}
-	if true {
-		toSerialize["makesLod"] = o.MakesLod
-	}
-	if o.MeshSize != nil {
-		toSerialize["meshSize"] = o.MeshSize
-	}
-	if true {
-		toSerialize["hullPoints"] = o.HullPoints
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldExperienceAssetMeshCheckResponseData struct {
-	value *CreateWorldExperienceAssetMeshCheckResponseData
-	isSet bool
-}
-
-func (v NullableCreateWorldExperienceAssetMeshCheckResponseData) Get() *CreateWorldExperienceAssetMeshCheckResponseData {
-	return v.value
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshCheckResponseData) Set(val *CreateWorldExperienceAssetMeshCheckResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldExperienceAssetMeshCheckResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshCheckResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldExperienceAssetMeshCheckResponseData(val *CreateWorldExperienceAssetMeshCheckResponseData) *NullableCreateWorldExperienceAssetMeshCheckResponseData {
-	return &NullableCreateWorldExperienceAssetMeshCheckResponseData{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldExperienceAssetMeshCheckResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshCheckResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldExperienceAssetMeshResponse struct for CreateWorldExperienceAssetMeshResponse
-type CreateWorldExperienceAssetMeshResponse struct {
-	Data CreateWorldExperienceAssetMeshResponseData `json:"data"`
-}
-
-// NewCreateWorldExperienceAssetMeshResponse instantiates a new CreateWorldExperienceAssetMeshResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldExperienceAssetMeshResponse(data CreateWorldExperienceAssetMeshResponseData) *CreateWorldExperienceAssetMeshResponse {
-	this := CreateWorldExperienceAssetMeshResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewCreateWorldExperienceAssetMeshResponseWithDefaults instantiates a new CreateWorldExperienceAssetMeshResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldExperienceAssetMeshResponseWithDefaults() *CreateWorldExperienceAssetMeshResponse {
-	this := CreateWorldExperienceAssetMeshResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *CreateWorldExperienceAssetMeshResponse) GetData() CreateWorldExperienceAssetMeshResponseData {
-	if o == nil {
-		var ret CreateWorldExperienceAssetMeshResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponse) GetDataOk() (*CreateWorldExperienceAssetMeshResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *CreateWorldExperienceAssetMeshResponse) SetData(v CreateWorldExperienceAssetMeshResponseData) {
-	o.Data = v
-}
-
-func (o CreateWorldExperienceAssetMeshResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldExperienceAssetMeshResponse struct {
-	value *CreateWorldExperienceAssetMeshResponse
-	isSet bool
-}
-
-func (v NullableCreateWorldExperienceAssetMeshResponse) Get() *CreateWorldExperienceAssetMeshResponse {
-	return v.value
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshResponse) Set(val *CreateWorldExperienceAssetMeshResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldExperienceAssetMeshResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldExperienceAssetMeshResponse(val *CreateWorldExperienceAssetMeshResponse) *NullableCreateWorldExperienceAssetMeshResponse {
-	return &NullableCreateWorldExperienceAssetMeshResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldExperienceAssetMeshResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldExperienceAssetMeshResponseData struct for CreateWorldExperienceAssetMeshResponseData
-type CreateWorldExperienceAssetMeshResponseData struct {
-	Asset CreateWorldExperienceAssetMeshResponseDataAsset `json:"asset"`
-	Node CreateToolboxAssetUseResponseDataNodes `json:"node"`
-	Check CreateWorldExperienceAssetMeshResponseDataCheck `json:"check"`
-	Inserted NullableCreateToolboxAssetUseResponseDataInserted `json:"inserted,omitempty"`
-}
-
-// NewCreateWorldExperienceAssetMeshResponseData instantiates a new CreateWorldExperienceAssetMeshResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldExperienceAssetMeshResponseData(asset CreateWorldExperienceAssetMeshResponseDataAsset, node CreateToolboxAssetUseResponseDataNodes, check CreateWorldExperienceAssetMeshResponseDataCheck) *CreateWorldExperienceAssetMeshResponseData {
-	this := CreateWorldExperienceAssetMeshResponseData{}
-	this.Asset = asset
-	this.Node = node
-	this.Check = check
-	return &this
-}
-
-// NewCreateWorldExperienceAssetMeshResponseDataWithDefaults instantiates a new CreateWorldExperienceAssetMeshResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldExperienceAssetMeshResponseDataWithDefaults() *CreateWorldExperienceAssetMeshResponseData {
-	this := CreateWorldExperienceAssetMeshResponseData{}
-	return &this
-}
-
-// GetAsset returns the Asset field value
-func (o *CreateWorldExperienceAssetMeshResponseData) GetAsset() CreateWorldExperienceAssetMeshResponseDataAsset {
-	if o == nil {
-		var ret CreateWorldExperienceAssetMeshResponseDataAsset
-		return ret
-	}
-
-	return o.Asset
-}
-
-// GetAssetOk returns a tuple with the Asset field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseData) GetAssetOk() (*CreateWorldExperienceAssetMeshResponseDataAsset, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Asset, true
-}
-
-// SetAsset sets field value
-func (o *CreateWorldExperienceAssetMeshResponseData) SetAsset(v CreateWorldExperienceAssetMeshResponseDataAsset) {
-	o.Asset = v
-}
-
-// GetNode returns the Node field value
-func (o *CreateWorldExperienceAssetMeshResponseData) GetNode() CreateToolboxAssetUseResponseDataNodes {
-	if o == nil {
-		var ret CreateToolboxAssetUseResponseDataNodes
-		return ret
-	}
-
-	return o.Node
-}
-
-// GetNodeOk returns a tuple with the Node field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseData) GetNodeOk() (*CreateToolboxAssetUseResponseDataNodes, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Node, true
-}
-
-// SetNode sets field value
-func (o *CreateWorldExperienceAssetMeshResponseData) SetNode(v CreateToolboxAssetUseResponseDataNodes) {
-	o.Node = v
-}
-
-// GetCheck returns the Check field value
-func (o *CreateWorldExperienceAssetMeshResponseData) GetCheck() CreateWorldExperienceAssetMeshResponseDataCheck {
-	if o == nil {
-		var ret CreateWorldExperienceAssetMeshResponseDataCheck
-		return ret
-	}
-
-	return o.Check
-}
-
-// GetCheckOk returns a tuple with the Check field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseData) GetCheckOk() (*CreateWorldExperienceAssetMeshResponseDataCheck, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Check, true
-}
-
-// SetCheck sets field value
-func (o *CreateWorldExperienceAssetMeshResponseData) SetCheck(v CreateWorldExperienceAssetMeshResponseDataCheck) {
-	o.Check = v
-}
-
-// GetInserted returns the Inserted field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWorldExperienceAssetMeshResponseData) GetInserted() CreateToolboxAssetUseResponseDataInserted {
-	if o == nil || o.Inserted.Get() == nil {
-		var ret CreateToolboxAssetUseResponseDataInserted
-		return ret
-	}
-	return *o.Inserted.Get()
-}
-
-// GetInsertedOk returns a tuple with the Inserted field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWorldExperienceAssetMeshResponseData) GetInsertedOk() (*CreateToolboxAssetUseResponseDataInserted, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Inserted.Get(), o.Inserted.IsSet()
-}
-
-// HasInserted returns a boolean if a field has been set.
-func (o *CreateWorldExperienceAssetMeshResponseData) HasInserted() bool {
-	if o != nil && o.Inserted.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetInserted gets a reference to the given NullableCreateToolboxAssetUseResponseDataInserted and assigns it to the Inserted field.
-func (o *CreateWorldExperienceAssetMeshResponseData) SetInserted(v CreateToolboxAssetUseResponseDataInserted) {
-	o.Inserted.Set(&v)
-}
-// SetInsertedNil sets the value for Inserted to be an explicit nil
-func (o *CreateWorldExperienceAssetMeshResponseData) SetInsertedNil() {
-	o.Inserted.Set(nil)
-}
-
-// UnsetInserted ensures that no value is present for Inserted, not even an explicit nil
-func (o *CreateWorldExperienceAssetMeshResponseData) UnsetInserted() {
-	o.Inserted.Unset()
-}
-
-func (o CreateWorldExperienceAssetMeshResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["asset"] = o.Asset
-	}
-	if true {
-		toSerialize["node"] = o.Node
-	}
-	if true {
-		toSerialize["check"] = o.Check
-	}
-	if o.Inserted.IsSet() {
-		toSerialize["inserted"] = o.Inserted.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldExperienceAssetMeshResponseData struct {
-	value *CreateWorldExperienceAssetMeshResponseData
-	isSet bool
-}
-
-func (v NullableCreateWorldExperienceAssetMeshResponseData) Get() *CreateWorldExperienceAssetMeshResponseData {
-	return v.value
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshResponseData) Set(val *CreateWorldExperienceAssetMeshResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldExperienceAssetMeshResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldExperienceAssetMeshResponseData(val *CreateWorldExperienceAssetMeshResponseData) *NullableCreateWorldExperienceAssetMeshResponseData {
-	return &NullableCreateWorldExperienceAssetMeshResponseData{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldExperienceAssetMeshResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldExperienceAssetMeshResponseDataAsset struct for CreateWorldExperienceAssetMeshResponseDataAsset
-type CreateWorldExperienceAssetMeshResponseDataAsset struct {
-	Id string `json:"id"`
-	Name string `json:"name"`
-	Sha256 string `json:"sha256"`
-	MeshPath string `json:"meshPath"`
-	LodPath NullableString `json:"lodPath,omitempty"`
-	// A URL the caller can load now: the plain path once reviewed, else a short-lived signed one.
-	PreviewUrl string `json:"previewUrl"`
-	LodPreviewUrl NullableString `json:"lodPreviewUrl,omitempty"`
-	Bytes float32 `json:"bytes"`
-	Triangles float32 `json:"triangles"`
-	LodTriangles NullableFloat32 `json:"lodTriangles,omitempty"`
-	MeshSize []float32 `json:"meshSize"`
-	HullPoints float32 `json:"hullPoints"`
-	// pending = only you and your team see it until a reviewed publish uses it.
-	Moderation string `json:"moderation"`
-	Report CreateWorldExperienceAssetMeshResponseDataAssetReport `json:"report"`
-	CreatedAt string `json:"createdAt"`
-}
-
-// NewCreateWorldExperienceAssetMeshResponseDataAsset instantiates a new CreateWorldExperienceAssetMeshResponseDataAsset object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldExperienceAssetMeshResponseDataAsset(id string, name string, sha256 string, meshPath string, previewUrl string, bytes float32, triangles float32, meshSize []float32, hullPoints float32, moderation string, report CreateWorldExperienceAssetMeshResponseDataAssetReport, createdAt string) *CreateWorldExperienceAssetMeshResponseDataAsset {
-	this := CreateWorldExperienceAssetMeshResponseDataAsset{}
-	this.Id = id
-	this.Name = name
-	this.Sha256 = sha256
-	this.MeshPath = meshPath
-	this.PreviewUrl = previewUrl
-	this.Bytes = bytes
-	this.Triangles = triangles
-	this.MeshSize = meshSize
-	this.HullPoints = hullPoints
-	this.Moderation = moderation
-	this.Report = report
-	this.CreatedAt = createdAt
-	return &this
-}
-
-// NewCreateWorldExperienceAssetMeshResponseDataAssetWithDefaults instantiates a new CreateWorldExperienceAssetMeshResponseDataAsset object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldExperienceAssetMeshResponseDataAssetWithDefaults() *CreateWorldExperienceAssetMeshResponseDataAsset {
-	this := CreateWorldExperienceAssetMeshResponseDataAsset{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetId(v string) {
-	o.Id = v
-}
-
-// GetName returns the Name field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetName(v string) {
-	o.Name = v
-}
-
-// GetSha256 returns the Sha256 field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetSha256() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Sha256
-}
-
-// GetSha256Ok returns a tuple with the Sha256 field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetSha256Ok() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Sha256, true
-}
-
-// SetSha256 sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetSha256(v string) {
-	o.Sha256 = v
-}
-
-// GetMeshPath returns the MeshPath field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetMeshPath() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.MeshPath
-}
-
-// GetMeshPathOk returns a tuple with the MeshPath field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetMeshPathOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MeshPath, true
-}
-
-// SetMeshPath sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetMeshPath(v string) {
-	o.MeshPath = v
-}
-
-// GetLodPath returns the LodPath field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetLodPath() string {
-	if o == nil || o.LodPath.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.LodPath.Get()
-}
-
-// GetLodPathOk returns a tuple with the LodPath field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetLodPathOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LodPath.Get(), o.LodPath.IsSet()
-}
-
-// HasLodPath returns a boolean if a field has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) HasLodPath() bool {
-	if o != nil && o.LodPath.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLodPath gets a reference to the given NullableString and assigns it to the LodPath field.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetLodPath(v string) {
-	o.LodPath.Set(&v)
-}
-// SetLodPathNil sets the value for LodPath to be an explicit nil
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetLodPathNil() {
-	o.LodPath.Set(nil)
-}
-
-// UnsetLodPath ensures that no value is present for LodPath, not even an explicit nil
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) UnsetLodPath() {
-	o.LodPath.Unset()
-}
-
-// GetPreviewUrl returns the PreviewUrl field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetPreviewUrl() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.PreviewUrl
-}
-
-// GetPreviewUrlOk returns a tuple with the PreviewUrl field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetPreviewUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PreviewUrl, true
-}
-
-// SetPreviewUrl sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetPreviewUrl(v string) {
-	o.PreviewUrl = v
-}
-
-// GetLodPreviewUrl returns the LodPreviewUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetLodPreviewUrl() string {
-	if o == nil || o.LodPreviewUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.LodPreviewUrl.Get()
-}
-
-// GetLodPreviewUrlOk returns a tuple with the LodPreviewUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetLodPreviewUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LodPreviewUrl.Get(), o.LodPreviewUrl.IsSet()
-}
-
-// HasLodPreviewUrl returns a boolean if a field has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) HasLodPreviewUrl() bool {
-	if o != nil && o.LodPreviewUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLodPreviewUrl gets a reference to the given NullableString and assigns it to the LodPreviewUrl field.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetLodPreviewUrl(v string) {
-	o.LodPreviewUrl.Set(&v)
-}
-// SetLodPreviewUrlNil sets the value for LodPreviewUrl to be an explicit nil
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetLodPreviewUrlNil() {
-	o.LodPreviewUrl.Set(nil)
-}
-
-// UnsetLodPreviewUrl ensures that no value is present for LodPreviewUrl, not even an explicit nil
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) UnsetLodPreviewUrl() {
-	o.LodPreviewUrl.Unset()
-}
-
-// GetBytes returns the Bytes field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetBytes() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Bytes
-}
-
-// GetBytesOk returns a tuple with the Bytes field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetBytesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Bytes, true
-}
-
-// SetBytes sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetBytes(v float32) {
-	o.Bytes = v
-}
-
-// GetTriangles returns the Triangles field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetTriangles() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Triangles
-}
-
-// GetTrianglesOk returns a tuple with the Triangles field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetTrianglesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Triangles, true
-}
-
-// SetTriangles sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetTriangles(v float32) {
-	o.Triangles = v
-}
-
-// GetLodTriangles returns the LodTriangles field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetLodTriangles() float32 {
-	if o == nil || o.LodTriangles.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.LodTriangles.Get()
-}
-
-// GetLodTrianglesOk returns a tuple with the LodTriangles field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetLodTrianglesOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LodTriangles.Get(), o.LodTriangles.IsSet()
-}
-
-// HasLodTriangles returns a boolean if a field has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) HasLodTriangles() bool {
-	if o != nil && o.LodTriangles.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLodTriangles gets a reference to the given NullableFloat32 and assigns it to the LodTriangles field.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetLodTriangles(v float32) {
-	o.LodTriangles.Set(&v)
-}
-// SetLodTrianglesNil sets the value for LodTriangles to be an explicit nil
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetLodTrianglesNil() {
-	o.LodTriangles.Set(nil)
-}
-
-// UnsetLodTriangles ensures that no value is present for LodTriangles, not even an explicit nil
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) UnsetLodTriangles() {
-	o.LodTriangles.Unset()
-}
-
-// GetMeshSize returns the MeshSize field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetMeshSize() []float32 {
-	if o == nil {
-		var ret []float32
-		return ret
-	}
-
-	return o.MeshSize
-}
-
-// GetMeshSizeOk returns a tuple with the MeshSize field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetMeshSizeOk() ([]float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.MeshSize, true
-}
-
-// SetMeshSize sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetMeshSize(v []float32) {
-	o.MeshSize = v
-}
-
-// GetHullPoints returns the HullPoints field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetHullPoints() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.HullPoints
-}
-
-// GetHullPointsOk returns a tuple with the HullPoints field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetHullPointsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.HullPoints, true
-}
-
-// SetHullPoints sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetHullPoints(v float32) {
-	o.HullPoints = v
-}
-
-// GetModeration returns the Moderation field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetModeration() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Moderation
-}
-
-// GetModerationOk returns a tuple with the Moderation field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetModerationOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Moderation, true
-}
-
-// SetModeration sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetModeration(v string) {
-	o.Moderation = v
-}
-
-// GetReport returns the Report field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetReport() CreateWorldExperienceAssetMeshResponseDataAssetReport {
-	if o == nil {
-		var ret CreateWorldExperienceAssetMeshResponseDataAssetReport
-		return ret
-	}
-
-	return o.Report
-}
-
-// GetReportOk returns a tuple with the Report field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetReportOk() (*CreateWorldExperienceAssetMeshResponseDataAssetReport, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Report, true
-}
-
-// SetReport sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetReport(v CreateWorldExperienceAssetMeshResponseDataAssetReport) {
-	o.Report = v
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetCreatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) GetCreatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAsset) SetCreatedAt(v string) {
-	o.CreatedAt = v
-}
-
-func (o CreateWorldExperienceAssetMeshResponseDataAsset) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["name"] = o.Name
-	}
-	if true {
-		toSerialize["sha256"] = o.Sha256
-	}
-	if true {
-		toSerialize["meshPath"] = o.MeshPath
-	}
-	if o.LodPath.IsSet() {
-		toSerialize["lodPath"] = o.LodPath.Get()
-	}
-	if true {
-		toSerialize["previewUrl"] = o.PreviewUrl
-	}
-	if o.LodPreviewUrl.IsSet() {
-		toSerialize["lodPreviewUrl"] = o.LodPreviewUrl.Get()
-	}
-	if true {
-		toSerialize["bytes"] = o.Bytes
-	}
-	if true {
-		toSerialize["triangles"] = o.Triangles
-	}
-	if o.LodTriangles.IsSet() {
-		toSerialize["lodTriangles"] = o.LodTriangles.Get()
-	}
-	if true {
-		toSerialize["meshSize"] = o.MeshSize
-	}
-	if true {
-		toSerialize["hullPoints"] = o.HullPoints
-	}
-	if true {
-		toSerialize["moderation"] = o.Moderation
-	}
-	if true {
-		toSerialize["report"] = o.Report
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldExperienceAssetMeshResponseDataAsset struct {
-	value *CreateWorldExperienceAssetMeshResponseDataAsset
-	isSet bool
-}
-
-func (v NullableCreateWorldExperienceAssetMeshResponseDataAsset) Get() *CreateWorldExperienceAssetMeshResponseDataAsset {
-	return v.value
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshResponseDataAsset) Set(val *CreateWorldExperienceAssetMeshResponseDataAsset) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldExperienceAssetMeshResponseDataAsset) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshResponseDataAsset) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldExperienceAssetMeshResponseDataAsset(val *CreateWorldExperienceAssetMeshResponseDataAsset) *NullableCreateWorldExperienceAssetMeshResponseDataAsset {
-	return &NullableCreateWorldExperienceAssetMeshResponseDataAsset{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldExperienceAssetMeshResponseDataAsset) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshResponseDataAsset) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldExperienceAssetMeshResponseDataAssetReport struct for CreateWorldExperienceAssetMeshResponseDataAssetReport
-type CreateWorldExperienceAssetMeshResponseDataAssetReport struct {
-	Use string `json:"use"`
-	Summary ListCreatorItemModelsItemReportSummary `json:"summary"`
-	// Per-mesh triangles, heaviest first (top 10).
-	Meshes []map[string]interface{} `json:"meshes"`
-	Joints float32 `json:"joints"`
-	Lines []map[string]interface{} `json:"lines"`
-	// Hard problems that are not a number against a limit (external URIs, rig).
-	Problems []string `json:"problems"`
-	Suggestions []map[string]interface{} `json:"suggestions"`
-	// Fits phone AND desktop and has no problems: can be submitted.
-	Ok bool `json:"ok"`
-	FitsPhone bool `json:"fitsPhone"`
-	FitsDesktop bool `json:"fitsDesktop"`
-}
-
-// NewCreateWorldExperienceAssetMeshResponseDataAssetReport instantiates a new CreateWorldExperienceAssetMeshResponseDataAssetReport object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldExperienceAssetMeshResponseDataAssetReport(use string, summary ListCreatorItemModelsItemReportSummary, meshes []map[string]interface{}, joints float32, lines []map[string]interface{}, problems []string, suggestions []map[string]interface{}, ok bool, fitsPhone bool, fitsDesktop bool) *CreateWorldExperienceAssetMeshResponseDataAssetReport {
-	this := CreateWorldExperienceAssetMeshResponseDataAssetReport{}
-	this.Use = use
-	this.Summary = summary
-	this.Meshes = meshes
-	this.Joints = joints
-	this.Lines = lines
-	this.Problems = problems
-	this.Suggestions = suggestions
-	this.Ok = ok
-	this.FitsPhone = fitsPhone
-	this.FitsDesktop = fitsDesktop
-	return &this
-}
-
-// NewCreateWorldExperienceAssetMeshResponseDataAssetReportWithDefaults instantiates a new CreateWorldExperienceAssetMeshResponseDataAssetReport object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldExperienceAssetMeshResponseDataAssetReportWithDefaults() *CreateWorldExperienceAssetMeshResponseDataAssetReport {
-	this := CreateWorldExperienceAssetMeshResponseDataAssetReport{}
-	return &this
-}
-
-// GetUse returns the Use field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetUse() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Use
-}
-
-// GetUseOk returns a tuple with the Use field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetUseOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Use, true
-}
-
-// SetUse sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) SetUse(v string) {
-	o.Use = v
-}
-
-// GetSummary returns the Summary field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetSummary() ListCreatorItemModelsItemReportSummary {
-	if o == nil {
-		var ret ListCreatorItemModelsItemReportSummary
-		return ret
-	}
-
-	return o.Summary
-}
-
-// GetSummaryOk returns a tuple with the Summary field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetSummaryOk() (*ListCreatorItemModelsItemReportSummary, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Summary, true
-}
-
-// SetSummary sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) SetSummary(v ListCreatorItemModelsItemReportSummary) {
-	o.Summary = v
-}
-
-// GetMeshes returns the Meshes field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetMeshes() []map[string]interface{} {
-	if o == nil {
-		var ret []map[string]interface{}
-		return ret
-	}
-
-	return o.Meshes
-}
-
-// GetMeshesOk returns a tuple with the Meshes field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetMeshesOk() ([]map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Meshes, true
-}
-
-// SetMeshes sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) SetMeshes(v []map[string]interface{}) {
-	o.Meshes = v
-}
-
-// GetJoints returns the Joints field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetJoints() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Joints
-}
-
-// GetJointsOk returns a tuple with the Joints field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetJointsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Joints, true
-}
-
-// SetJoints sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) SetJoints(v float32) {
-	o.Joints = v
-}
-
-// GetLines returns the Lines field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetLines() []map[string]interface{} {
-	if o == nil {
-		var ret []map[string]interface{}
-		return ret
-	}
-
-	return o.Lines
-}
-
-// GetLinesOk returns a tuple with the Lines field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetLinesOk() ([]map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Lines, true
-}
-
-// SetLines sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) SetLines(v []map[string]interface{}) {
-	o.Lines = v
-}
-
-// GetProblems returns the Problems field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetProblems() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Problems
-}
-
-// GetProblemsOk returns a tuple with the Problems field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetProblemsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Problems, true
-}
-
-// SetProblems sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) SetProblems(v []string) {
-	o.Problems = v
-}
-
-// GetSuggestions returns the Suggestions field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetSuggestions() []map[string]interface{} {
-	if o == nil {
-		var ret []map[string]interface{}
-		return ret
-	}
-
-	return o.Suggestions
-}
-
-// GetSuggestionsOk returns a tuple with the Suggestions field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetSuggestionsOk() ([]map[string]interface{}, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Suggestions, true
-}
-
-// SetSuggestions sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) SetSuggestions(v []map[string]interface{}) {
-	o.Suggestions = v
-}
-
-// GetOk returns the Ok field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetOk() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Ok
-}
-
-// GetOkOk returns a tuple with the Ok field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetOkOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Ok, true
-}
-
-// SetOk sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) SetOk(v bool) {
-	o.Ok = v
-}
-
-// GetFitsPhone returns the FitsPhone field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetFitsPhone() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.FitsPhone
-}
-
-// GetFitsPhoneOk returns a tuple with the FitsPhone field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetFitsPhoneOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.FitsPhone, true
-}
-
-// SetFitsPhone sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) SetFitsPhone(v bool) {
-	o.FitsPhone = v
-}
-
-// GetFitsDesktop returns the FitsDesktop field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetFitsDesktop() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.FitsDesktop
-}
-
-// GetFitsDesktopOk returns a tuple with the FitsDesktop field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) GetFitsDesktopOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.FitsDesktop, true
-}
-
-// SetFitsDesktop sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataAssetReport) SetFitsDesktop(v bool) {
-	o.FitsDesktop = v
-}
-
-func (o CreateWorldExperienceAssetMeshResponseDataAssetReport) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["use"] = o.Use
-	}
-	if true {
-		toSerialize["summary"] = o.Summary
-	}
-	if true {
-		toSerialize["meshes"] = o.Meshes
-	}
-	if true {
-		toSerialize["joints"] = o.Joints
-	}
-	if true {
-		toSerialize["lines"] = o.Lines
-	}
-	if true {
-		toSerialize["problems"] = o.Problems
-	}
-	if true {
-		toSerialize["suggestions"] = o.Suggestions
-	}
-	if true {
-		toSerialize["ok"] = o.Ok
-	}
-	if true {
-		toSerialize["fitsPhone"] = o.FitsPhone
-	}
-	if true {
-		toSerialize["fitsDesktop"] = o.FitsDesktop
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldExperienceAssetMeshResponseDataAssetReport struct {
-	value *CreateWorldExperienceAssetMeshResponseDataAssetReport
-	isSet bool
-}
-
-func (v NullableCreateWorldExperienceAssetMeshResponseDataAssetReport) Get() *CreateWorldExperienceAssetMeshResponseDataAssetReport {
-	return v.value
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshResponseDataAssetReport) Set(val *CreateWorldExperienceAssetMeshResponseDataAssetReport) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldExperienceAssetMeshResponseDataAssetReport) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshResponseDataAssetReport) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldExperienceAssetMeshResponseDataAssetReport(val *CreateWorldExperienceAssetMeshResponseDataAssetReport) *NullableCreateWorldExperienceAssetMeshResponseDataAssetReport {
-	return &NullableCreateWorldExperienceAssetMeshResponseDataAssetReport{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldExperienceAssetMeshResponseDataAssetReport) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshResponseDataAssetReport) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldExperienceAssetMeshResponseDataCheck struct for CreateWorldExperienceAssetMeshResponseDataCheck
-type CreateWorldExperienceAssetMeshResponseDataCheck struct {
-	Report CreateWorldExperienceAssetMeshResponseDataAssetReport `json:"report"`
-	Ok bool `json:"ok"`
-	Errors []string `json:"errors"`
-	Fixes []string `json:"fixes"`
-	MakesLod bool `json:"makesLod"`
-	MeshSize []float32 `json:"meshSize,omitempty"`
-	HullPoints float32 `json:"hullPoints"`
-}
-
-// NewCreateWorldExperienceAssetMeshResponseDataCheck instantiates a new CreateWorldExperienceAssetMeshResponseDataCheck object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldExperienceAssetMeshResponseDataCheck(report CreateWorldExperienceAssetMeshResponseDataAssetReport, ok bool, errors []string, fixes []string, makesLod bool, hullPoints float32) *CreateWorldExperienceAssetMeshResponseDataCheck {
-	this := CreateWorldExperienceAssetMeshResponseDataCheck{}
-	this.Report = report
-	this.Ok = ok
-	this.Errors = errors
-	this.Fixes = fixes
-	this.MakesLod = makesLod
-	this.HullPoints = hullPoints
-	return &this
-}
-
-// NewCreateWorldExperienceAssetMeshResponseDataCheckWithDefaults instantiates a new CreateWorldExperienceAssetMeshResponseDataCheck object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldExperienceAssetMeshResponseDataCheckWithDefaults() *CreateWorldExperienceAssetMeshResponseDataCheck {
-	this := CreateWorldExperienceAssetMeshResponseDataCheck{}
-	return &this
-}
-
-// GetReport returns the Report field value
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) GetReport() CreateWorldExperienceAssetMeshResponseDataAssetReport {
-	if o == nil {
-		var ret CreateWorldExperienceAssetMeshResponseDataAssetReport
-		return ret
-	}
-
-	return o.Report
-}
-
-// GetReportOk returns a tuple with the Report field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) GetReportOk() (*CreateWorldExperienceAssetMeshResponseDataAssetReport, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Report, true
-}
-
-// SetReport sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) SetReport(v CreateWorldExperienceAssetMeshResponseDataAssetReport) {
-	o.Report = v
-}
-
-// GetOk returns the Ok field value
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) GetOk() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Ok
-}
-
-// GetOkOk returns a tuple with the Ok field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) GetOkOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Ok, true
-}
-
-// SetOk sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) SetOk(v bool) {
-	o.Ok = v
-}
-
-// GetErrors returns the Errors field value
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) GetErrors() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Errors
-}
-
-// GetErrorsOk returns a tuple with the Errors field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) GetErrorsOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Errors, true
-}
-
-// SetErrors sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) SetErrors(v []string) {
-	o.Errors = v
-}
-
-// GetFixes returns the Fixes field value
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) GetFixes() []string {
-	if o == nil {
-		var ret []string
-		return ret
-	}
-
-	return o.Fixes
-}
-
-// GetFixesOk returns a tuple with the Fixes field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) GetFixesOk() ([]string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Fixes, true
-}
-
-// SetFixes sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) SetFixes(v []string) {
-	o.Fixes = v
-}
-
-// GetMakesLod returns the MakesLod field value
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) GetMakesLod() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.MakesLod
-}
-
-// GetMakesLodOk returns a tuple with the MakesLod field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) GetMakesLodOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MakesLod, true
-}
-
-// SetMakesLod sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) SetMakesLod(v bool) {
-	o.MakesLod = v
-}
-
-// GetMeshSize returns the MeshSize field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) GetMeshSize() []float32 {
-	if o == nil  {
-		var ret []float32
-		return ret
-	}
-	return o.MeshSize
-}
-
-// GetMeshSizeOk returns a tuple with the MeshSize field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) GetMeshSizeOk() ([]float32, bool) {
-	if o == nil || o.MeshSize == nil {
-		return nil, false
-	}
-	return o.MeshSize, true
-}
-
-// HasMeshSize returns a boolean if a field has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) HasMeshSize() bool {
-	if o != nil && o.MeshSize != nil {
-		return true
-	}
-
-	return false
-}
-
-// SetMeshSize gets a reference to the given []float32 and assigns it to the MeshSize field.
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) SetMeshSize(v []float32) {
-	o.MeshSize = v
-}
-
-// GetHullPoints returns the HullPoints field value
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) GetHullPoints() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.HullPoints
-}
-
-// GetHullPointsOk returns a tuple with the HullPoints field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) GetHullPointsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.HullPoints, true
-}
-
-// SetHullPoints sets field value
-func (o *CreateWorldExperienceAssetMeshResponseDataCheck) SetHullPoints(v float32) {
-	o.HullPoints = v
-}
-
-func (o CreateWorldExperienceAssetMeshResponseDataCheck) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["report"] = o.Report
-	}
-	if true {
-		toSerialize["ok"] = o.Ok
-	}
-	if true {
-		toSerialize["errors"] = o.Errors
-	}
-	if true {
-		toSerialize["fixes"] = o.Fixes
-	}
-	if true {
-		toSerialize["makesLod"] = o.MakesLod
-	}
-	if o.MeshSize != nil {
-		toSerialize["meshSize"] = o.MeshSize
-	}
-	if true {
-		toSerialize["hullPoints"] = o.HullPoints
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldExperienceAssetMeshResponseDataCheck struct {
-	value *CreateWorldExperienceAssetMeshResponseDataCheck
-	isSet bool
-}
-
-func (v NullableCreateWorldExperienceAssetMeshResponseDataCheck) Get() *CreateWorldExperienceAssetMeshResponseDataCheck {
-	return v.value
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshResponseDataCheck) Set(val *CreateWorldExperienceAssetMeshResponseDataCheck) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldExperienceAssetMeshResponseDataCheck) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshResponseDataCheck) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldExperienceAssetMeshResponseDataCheck(val *CreateWorldExperienceAssetMeshResponseDataCheck) *NullableCreateWorldExperienceAssetMeshResponseDataCheck {
-	return &NullableCreateWorldExperienceAssetMeshResponseDataCheck{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldExperienceAssetMeshResponseDataCheck) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldExperienceAssetMeshResponseDataCheck) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldExperienceBadgeResponse struct for CreateWorldExperienceBadgeResponse
-type CreateWorldExperienceBadgeResponse struct {
-	Data CreateWorldExperienceBadgeResponseData `json:"data"`
-}
-
-// NewCreateWorldExperienceBadgeResponse instantiates a new CreateWorldExperienceBadgeResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldExperienceBadgeResponse(data CreateWorldExperienceBadgeResponseData) *CreateWorldExperienceBadgeResponse {
-	this := CreateWorldExperienceBadgeResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewCreateWorldExperienceBadgeResponseWithDefaults instantiates a new CreateWorldExperienceBadgeResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldExperienceBadgeResponseWithDefaults() *CreateWorldExperienceBadgeResponse {
-	this := CreateWorldExperienceBadgeResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *CreateWorldExperienceBadgeResponse) GetData() CreateWorldExperienceBadgeResponseData {
-	if o == nil {
-		var ret CreateWorldExperienceBadgeResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceBadgeResponse) GetDataOk() (*CreateWorldExperienceBadgeResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *CreateWorldExperienceBadgeResponse) SetData(v CreateWorldExperienceBadgeResponseData) {
-	o.Data = v
-}
-
-func (o CreateWorldExperienceBadgeResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldExperienceBadgeResponse struct {
-	value *CreateWorldExperienceBadgeResponse
-	isSet bool
-}
-
-func (v NullableCreateWorldExperienceBadgeResponse) Get() *CreateWorldExperienceBadgeResponse {
-	return v.value
-}
-
-func (v *NullableCreateWorldExperienceBadgeResponse) Set(val *CreateWorldExperienceBadgeResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldExperienceBadgeResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldExperienceBadgeResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldExperienceBadgeResponse(val *CreateWorldExperienceBadgeResponse) *NullableCreateWorldExperienceBadgeResponse {
-	return &NullableCreateWorldExperienceBadgeResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldExperienceBadgeResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldExperienceBadgeResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldExperienceBadgeResponseData struct for CreateWorldExperienceBadgeResponseData
-type CreateWorldExperienceBadgeResponseData struct {
-	Id string `json:"id"`
-	ExperienceId string `json:"experienceId"`
-	Name string `json:"name"`
-	Description string `json:"description"`
-	// The approved icon (same-origin path), else null.
-	IconUrl NullableString `json:"iconUrl,omitempty"`
-	IconState string `json:"iconState"`
-	// Why an icon was rejected (creator views only).
-	IconNote NullableString `json:"iconNote,omitempty"`
-	// Creator views: a short-lived signed path to the icon while it waits for review.
-	IconPreviewUrl NullableString `json:"iconPreviewUrl,omitempty"`
-	Enabled bool `json:"enabled"`
-	AwardedCount float32 `json:"awardedCount"`
-	CreatedAt string `json:"createdAt"`
-	UpdatedAt string `json:"updatedAt"`
-}
-
-// NewCreateWorldExperienceBadgeResponseData instantiates a new CreateWorldExperienceBadgeResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldExperienceBadgeResponseData(id string, experienceId string, name string, description string, iconState string, enabled bool, awardedCount float32, createdAt string, updatedAt string) *CreateWorldExperienceBadgeResponseData {
-	this := CreateWorldExperienceBadgeResponseData{}
-	this.Id = id
-	this.ExperienceId = experienceId
-	this.Name = name
-	this.Description = description
-	this.IconState = iconState
-	this.Enabled = enabled
-	this.AwardedCount = awardedCount
-	this.CreatedAt = createdAt
-	this.UpdatedAt = updatedAt
-	return &this
-}
-
-// NewCreateWorldExperienceBadgeResponseDataWithDefaults instantiates a new CreateWorldExperienceBadgeResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldExperienceBadgeResponseDataWithDefaults() *CreateWorldExperienceBadgeResponseData {
-	this := CreateWorldExperienceBadgeResponseData{}
-	return &this
-}
-
-// GetId returns the Id field value
-func (o *CreateWorldExperienceBadgeResponseData) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceBadgeResponseData) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *CreateWorldExperienceBadgeResponseData) SetId(v string) {
-	o.Id = v
-}
-
-// GetExperienceId returns the ExperienceId field value
-func (o *CreateWorldExperienceBadgeResponseData) GetExperienceId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.ExperienceId
-}
-
-// GetExperienceIdOk returns a tuple with the ExperienceId field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceBadgeResponseData) GetExperienceIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.ExperienceId, true
-}
-
-// SetExperienceId sets field value
-func (o *CreateWorldExperienceBadgeResponseData) SetExperienceId(v string) {
-	o.ExperienceId = v
-}
-
-// GetName returns the Name field value
-func (o *CreateWorldExperienceBadgeResponseData) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceBadgeResponseData) GetNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *CreateWorldExperienceBadgeResponseData) SetName(v string) {
-	o.Name = v
-}
-
-// GetDescription returns the Description field value
-func (o *CreateWorldExperienceBadgeResponseData) GetDescription() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Description
-}
-
-// GetDescriptionOk returns a tuple with the Description field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceBadgeResponseData) GetDescriptionOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Description, true
-}
-
-// SetDescription sets field value
-func (o *CreateWorldExperienceBadgeResponseData) SetDescription(v string) {
-	o.Description = v
-}
-
-// GetIconUrl returns the IconUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWorldExperienceBadgeResponseData) GetIconUrl() string {
-	if o == nil || o.IconUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.IconUrl.Get()
-}
-
-// GetIconUrlOk returns a tuple with the IconUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWorldExperienceBadgeResponseData) GetIconUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.IconUrl.Get(), o.IconUrl.IsSet()
-}
-
-// HasIconUrl returns a boolean if a field has been set.
-func (o *CreateWorldExperienceBadgeResponseData) HasIconUrl() bool {
-	if o != nil && o.IconUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetIconUrl gets a reference to the given NullableString and assigns it to the IconUrl field.
-func (o *CreateWorldExperienceBadgeResponseData) SetIconUrl(v string) {
-	o.IconUrl.Set(&v)
-}
-// SetIconUrlNil sets the value for IconUrl to be an explicit nil
-func (o *CreateWorldExperienceBadgeResponseData) SetIconUrlNil() {
-	o.IconUrl.Set(nil)
-}
-
-// UnsetIconUrl ensures that no value is present for IconUrl, not even an explicit nil
-func (o *CreateWorldExperienceBadgeResponseData) UnsetIconUrl() {
-	o.IconUrl.Unset()
-}
-
-// GetIconState returns the IconState field value
-func (o *CreateWorldExperienceBadgeResponseData) GetIconState() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.IconState
-}
-
-// GetIconStateOk returns a tuple with the IconState field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceBadgeResponseData) GetIconStateOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.IconState, true
-}
-
-// SetIconState sets field value
-func (o *CreateWorldExperienceBadgeResponseData) SetIconState(v string) {
-	o.IconState = v
-}
-
-// GetIconNote returns the IconNote field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWorldExperienceBadgeResponseData) GetIconNote() string {
-	if o == nil || o.IconNote.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.IconNote.Get()
-}
-
-// GetIconNoteOk returns a tuple with the IconNote field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWorldExperienceBadgeResponseData) GetIconNoteOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.IconNote.Get(), o.IconNote.IsSet()
-}
-
-// HasIconNote returns a boolean if a field has been set.
-func (o *CreateWorldExperienceBadgeResponseData) HasIconNote() bool {
-	if o != nil && o.IconNote.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetIconNote gets a reference to the given NullableString and assigns it to the IconNote field.
-func (o *CreateWorldExperienceBadgeResponseData) SetIconNote(v string) {
-	o.IconNote.Set(&v)
-}
-// SetIconNoteNil sets the value for IconNote to be an explicit nil
-func (o *CreateWorldExperienceBadgeResponseData) SetIconNoteNil() {
-	o.IconNote.Set(nil)
-}
-
-// UnsetIconNote ensures that no value is present for IconNote, not even an explicit nil
-func (o *CreateWorldExperienceBadgeResponseData) UnsetIconNote() {
-	o.IconNote.Unset()
-}
-
-// GetIconPreviewUrl returns the IconPreviewUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWorldExperienceBadgeResponseData) GetIconPreviewUrl() string {
-	if o == nil || o.IconPreviewUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.IconPreviewUrl.Get()
-}
-
-// GetIconPreviewUrlOk returns a tuple with the IconPreviewUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWorldExperienceBadgeResponseData) GetIconPreviewUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.IconPreviewUrl.Get(), o.IconPreviewUrl.IsSet()
-}
-
-// HasIconPreviewUrl returns a boolean if a field has been set.
-func (o *CreateWorldExperienceBadgeResponseData) HasIconPreviewUrl() bool {
-	if o != nil && o.IconPreviewUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetIconPreviewUrl gets a reference to the given NullableString and assigns it to the IconPreviewUrl field.
-func (o *CreateWorldExperienceBadgeResponseData) SetIconPreviewUrl(v string) {
-	o.IconPreviewUrl.Set(&v)
-}
-// SetIconPreviewUrlNil sets the value for IconPreviewUrl to be an explicit nil
-func (o *CreateWorldExperienceBadgeResponseData) SetIconPreviewUrlNil() {
-	o.IconPreviewUrl.Set(nil)
-}
-
-// UnsetIconPreviewUrl ensures that no value is present for IconPreviewUrl, not even an explicit nil
-func (o *CreateWorldExperienceBadgeResponseData) UnsetIconPreviewUrl() {
-	o.IconPreviewUrl.Unset()
-}
-
-// GetEnabled returns the Enabled field value
-func (o *CreateWorldExperienceBadgeResponseData) GetEnabled() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Enabled
-}
-
-// GetEnabledOk returns a tuple with the Enabled field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceBadgeResponseData) GetEnabledOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Enabled, true
-}
-
-// SetEnabled sets field value
-func (o *CreateWorldExperienceBadgeResponseData) SetEnabled(v bool) {
-	o.Enabled = v
-}
-
-// GetAwardedCount returns the AwardedCount field value
-func (o *CreateWorldExperienceBadgeResponseData) GetAwardedCount() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.AwardedCount
-}
-
-// GetAwardedCountOk returns a tuple with the AwardedCount field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceBadgeResponseData) GetAwardedCountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.AwardedCount, true
-}
-
-// SetAwardedCount sets field value
-func (o *CreateWorldExperienceBadgeResponseData) SetAwardedCount(v float32) {
-	o.AwardedCount = v
-}
-
-// GetCreatedAt returns the CreatedAt field value
-func (o *CreateWorldExperienceBadgeResponseData) GetCreatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CreatedAt
-}
-
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceBadgeResponseData) GetCreatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.CreatedAt, true
-}
-
-// SetCreatedAt sets field value
-func (o *CreateWorldExperienceBadgeResponseData) SetCreatedAt(v string) {
-	o.CreatedAt = v
-}
-
-// GetUpdatedAt returns the UpdatedAt field value
-func (o *CreateWorldExperienceBadgeResponseData) GetUpdatedAt() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.UpdatedAt
-}
-
-// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceBadgeResponseData) GetUpdatedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UpdatedAt, true
-}
-
-// SetUpdatedAt sets field value
-func (o *CreateWorldExperienceBadgeResponseData) SetUpdatedAt(v string) {
-	o.UpdatedAt = v
-}
-
-func (o CreateWorldExperienceBadgeResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	if true {
-		toSerialize["experienceId"] = o.ExperienceId
-	}
-	if true {
-		toSerialize["name"] = o.Name
-	}
-	if true {
-		toSerialize["description"] = o.Description
-	}
-	if o.IconUrl.IsSet() {
-		toSerialize["iconUrl"] = o.IconUrl.Get()
-	}
-	if true {
-		toSerialize["iconState"] = o.IconState
-	}
-	if o.IconNote.IsSet() {
-		toSerialize["iconNote"] = o.IconNote.Get()
-	}
-	if o.IconPreviewUrl.IsSet() {
-		toSerialize["iconPreviewUrl"] = o.IconPreviewUrl.Get()
-	}
-	if true {
-		toSerialize["enabled"] = o.Enabled
-	}
-	if true {
-		toSerialize["awardedCount"] = o.AwardedCount
-	}
-	if true {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	if true {
-		toSerialize["updatedAt"] = o.UpdatedAt
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldExperienceBadgeResponseData struct {
-	value *CreateWorldExperienceBadgeResponseData
-	isSet bool
-}
-
-func (v NullableCreateWorldExperienceBadgeResponseData) Get() *CreateWorldExperienceBadgeResponseData {
-	return v.value
-}
-
-func (v *NullableCreateWorldExperienceBadgeResponseData) Set(val *CreateWorldExperienceBadgeResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldExperienceBadgeResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldExperienceBadgeResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldExperienceBadgeResponseData(val *CreateWorldExperienceBadgeResponseData) *NullableCreateWorldExperienceBadgeResponseData {
-	return &NullableCreateWorldExperienceBadgeResponseData{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldExperienceBadgeResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldExperienceBadgeResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldExperienceCollaboratorResponse struct for CreateWorldExperienceCollaboratorResponse
-type CreateWorldExperienceCollaboratorResponse struct {
-	Data CreateWorldExperienceCollaboratorResponseData `json:"data"`
-}
-
-// NewCreateWorldExperienceCollaboratorResponse instantiates a new CreateWorldExperienceCollaboratorResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldExperienceCollaboratorResponse(data CreateWorldExperienceCollaboratorResponseData) *CreateWorldExperienceCollaboratorResponse {
-	this := CreateWorldExperienceCollaboratorResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewCreateWorldExperienceCollaboratorResponseWithDefaults instantiates a new CreateWorldExperienceCollaboratorResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldExperienceCollaboratorResponseWithDefaults() *CreateWorldExperienceCollaboratorResponse {
-	this := CreateWorldExperienceCollaboratorResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *CreateWorldExperienceCollaboratorResponse) GetData() CreateWorldExperienceCollaboratorResponseData {
-	if o == nil {
-		var ret CreateWorldExperienceCollaboratorResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceCollaboratorResponse) GetDataOk() (*CreateWorldExperienceCollaboratorResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *CreateWorldExperienceCollaboratorResponse) SetData(v CreateWorldExperienceCollaboratorResponseData) {
-	o.Data = v
-}
-
-func (o CreateWorldExperienceCollaboratorResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldExperienceCollaboratorResponse struct {
-	value *CreateWorldExperienceCollaboratorResponse
-	isSet bool
-}
-
-func (v NullableCreateWorldExperienceCollaboratorResponse) Get() *CreateWorldExperienceCollaboratorResponse {
-	return v.value
-}
-
-func (v *NullableCreateWorldExperienceCollaboratorResponse) Set(val *CreateWorldExperienceCollaboratorResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldExperienceCollaboratorResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldExperienceCollaboratorResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldExperienceCollaboratorResponse(val *CreateWorldExperienceCollaboratorResponse) *NullableCreateWorldExperienceCollaboratorResponse {
-	return &NullableCreateWorldExperienceCollaboratorResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldExperienceCollaboratorResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldExperienceCollaboratorResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldExperienceCollaboratorResponseData struct for CreateWorldExperienceCollaboratorResponseData
-type CreateWorldExperienceCollaboratorResponseData struct {
-	UserId string `json:"userId"`
-	Handle NullableString `json:"handle,omitempty"`
-	DisplayName NullableString `json:"displayName,omitempty"`
-	AvatarUrl NullableString `json:"avatarUrl,omitempty"`
-	Role string `json:"role"`
-	Status string `json:"status"`
-	InvitedAt NullableString `json:"invitedAt,omitempty"`
-	AcceptedAt NullableString `json:"acceptedAt,omitempty"`
-}
-
-// NewCreateWorldExperienceCollaboratorResponseData instantiates a new CreateWorldExperienceCollaboratorResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldExperienceCollaboratorResponseData(userId string, role string, status string) *CreateWorldExperienceCollaboratorResponseData {
-	this := CreateWorldExperienceCollaboratorResponseData{}
-	this.UserId = userId
-	this.Role = role
-	this.Status = status
-	return &this
-}
-
-// NewCreateWorldExperienceCollaboratorResponseDataWithDefaults instantiates a new CreateWorldExperienceCollaboratorResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldExperienceCollaboratorResponseDataWithDefaults() *CreateWorldExperienceCollaboratorResponseData {
-	this := CreateWorldExperienceCollaboratorResponseData{}
-	return &this
-}
-
-// GetUserId returns the UserId field value
-func (o *CreateWorldExperienceCollaboratorResponseData) GetUserId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.UserId
-}
-
-// GetUserIdOk returns a tuple with the UserId field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceCollaboratorResponseData) GetUserIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.UserId, true
-}
-
-// SetUserId sets field value
-func (o *CreateWorldExperienceCollaboratorResponseData) SetUserId(v string) {
-	o.UserId = v
-}
-
-// GetHandle returns the Handle field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWorldExperienceCollaboratorResponseData) GetHandle() string {
-	if o == nil || o.Handle.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Handle.Get()
-}
-
-// GetHandleOk returns a tuple with the Handle field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWorldExperienceCollaboratorResponseData) GetHandleOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Handle.Get(), o.Handle.IsSet()
-}
-
-// HasHandle returns a boolean if a field has been set.
-func (o *CreateWorldExperienceCollaboratorResponseData) HasHandle() bool {
-	if o != nil && o.Handle.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetHandle gets a reference to the given NullableString and assigns it to the Handle field.
-func (o *CreateWorldExperienceCollaboratorResponseData) SetHandle(v string) {
-	o.Handle.Set(&v)
-}
-// SetHandleNil sets the value for Handle to be an explicit nil
-func (o *CreateWorldExperienceCollaboratorResponseData) SetHandleNil() {
-	o.Handle.Set(nil)
-}
-
-// UnsetHandle ensures that no value is present for Handle, not even an explicit nil
-func (o *CreateWorldExperienceCollaboratorResponseData) UnsetHandle() {
-	o.Handle.Unset()
-}
-
-// GetDisplayName returns the DisplayName field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWorldExperienceCollaboratorResponseData) GetDisplayName() string {
-	if o == nil || o.DisplayName.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.DisplayName.Get()
-}
-
-// GetDisplayNameOk returns a tuple with the DisplayName field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWorldExperienceCollaboratorResponseData) GetDisplayNameOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.DisplayName.Get(), o.DisplayName.IsSet()
-}
-
-// HasDisplayName returns a boolean if a field has been set.
-func (o *CreateWorldExperienceCollaboratorResponseData) HasDisplayName() bool {
-	if o != nil && o.DisplayName.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDisplayName gets a reference to the given NullableString and assigns it to the DisplayName field.
-func (o *CreateWorldExperienceCollaboratorResponseData) SetDisplayName(v string) {
-	o.DisplayName.Set(&v)
-}
-// SetDisplayNameNil sets the value for DisplayName to be an explicit nil
-func (o *CreateWorldExperienceCollaboratorResponseData) SetDisplayNameNil() {
-	o.DisplayName.Set(nil)
-}
-
-// UnsetDisplayName ensures that no value is present for DisplayName, not even an explicit nil
-func (o *CreateWorldExperienceCollaboratorResponseData) UnsetDisplayName() {
-	o.DisplayName.Unset()
-}
-
-// GetAvatarUrl returns the AvatarUrl field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWorldExperienceCollaboratorResponseData) GetAvatarUrl() string {
-	if o == nil || o.AvatarUrl.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.AvatarUrl.Get()
-}
-
-// GetAvatarUrlOk returns a tuple with the AvatarUrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWorldExperienceCollaboratorResponseData) GetAvatarUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AvatarUrl.Get(), o.AvatarUrl.IsSet()
-}
-
-// HasAvatarUrl returns a boolean if a field has been set.
-func (o *CreateWorldExperienceCollaboratorResponseData) HasAvatarUrl() bool {
-	if o != nil && o.AvatarUrl.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAvatarUrl gets a reference to the given NullableString and assigns it to the AvatarUrl field.
-func (o *CreateWorldExperienceCollaboratorResponseData) SetAvatarUrl(v string) {
-	o.AvatarUrl.Set(&v)
-}
-// SetAvatarUrlNil sets the value for AvatarUrl to be an explicit nil
-func (o *CreateWorldExperienceCollaboratorResponseData) SetAvatarUrlNil() {
-	o.AvatarUrl.Set(nil)
-}
-
-// UnsetAvatarUrl ensures that no value is present for AvatarUrl, not even an explicit nil
-func (o *CreateWorldExperienceCollaboratorResponseData) UnsetAvatarUrl() {
-	o.AvatarUrl.Unset()
-}
-
-// GetRole returns the Role field value
-func (o *CreateWorldExperienceCollaboratorResponseData) GetRole() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Role
-}
-
-// GetRoleOk returns a tuple with the Role field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceCollaboratorResponseData) GetRoleOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Role, true
-}
-
-// SetRole sets field value
-func (o *CreateWorldExperienceCollaboratorResponseData) SetRole(v string) {
-	o.Role = v
-}
-
-// GetStatus returns the Status field value
-func (o *CreateWorldExperienceCollaboratorResponseData) GetStatus() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Status
-}
-
-// GetStatusOk returns a tuple with the Status field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceCollaboratorResponseData) GetStatusOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Status, true
-}
-
-// SetStatus sets field value
-func (o *CreateWorldExperienceCollaboratorResponseData) SetStatus(v string) {
-	o.Status = v
-}
-
-// GetInvitedAt returns the InvitedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWorldExperienceCollaboratorResponseData) GetInvitedAt() string {
-	if o == nil || o.InvitedAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.InvitedAt.Get()
-}
-
-// GetInvitedAtOk returns a tuple with the InvitedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWorldExperienceCollaboratorResponseData) GetInvitedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.InvitedAt.Get(), o.InvitedAt.IsSet()
-}
-
-// HasInvitedAt returns a boolean if a field has been set.
-func (o *CreateWorldExperienceCollaboratorResponseData) HasInvitedAt() bool {
-	if o != nil && o.InvitedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetInvitedAt gets a reference to the given NullableString and assigns it to the InvitedAt field.
-func (o *CreateWorldExperienceCollaboratorResponseData) SetInvitedAt(v string) {
-	o.InvitedAt.Set(&v)
-}
-// SetInvitedAtNil sets the value for InvitedAt to be an explicit nil
-func (o *CreateWorldExperienceCollaboratorResponseData) SetInvitedAtNil() {
-	o.InvitedAt.Set(nil)
-}
-
-// UnsetInvitedAt ensures that no value is present for InvitedAt, not even an explicit nil
-func (o *CreateWorldExperienceCollaboratorResponseData) UnsetInvitedAt() {
-	o.InvitedAt.Unset()
-}
-
-// GetAcceptedAt returns the AcceptedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateWorldExperienceCollaboratorResponseData) GetAcceptedAt() string {
-	if o == nil || o.AcceptedAt.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.AcceptedAt.Get()
-}
-
-// GetAcceptedAtOk returns a tuple with the AcceptedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateWorldExperienceCollaboratorResponseData) GetAcceptedAtOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.AcceptedAt.Get(), o.AcceptedAt.IsSet()
-}
-
-// HasAcceptedAt returns a boolean if a field has been set.
-func (o *CreateWorldExperienceCollaboratorResponseData) HasAcceptedAt() bool {
-	if o != nil && o.AcceptedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAcceptedAt gets a reference to the given NullableString and assigns it to the AcceptedAt field.
-func (o *CreateWorldExperienceCollaboratorResponseData) SetAcceptedAt(v string) {
-	o.AcceptedAt.Set(&v)
-}
-// SetAcceptedAtNil sets the value for AcceptedAt to be an explicit nil
-func (o *CreateWorldExperienceCollaboratorResponseData) SetAcceptedAtNil() {
-	o.AcceptedAt.Set(nil)
-}
-
-// UnsetAcceptedAt ensures that no value is present for AcceptedAt, not even an explicit nil
-func (o *CreateWorldExperienceCollaboratorResponseData) UnsetAcceptedAt() {
-	o.AcceptedAt.Unset()
-}
-
-func (o CreateWorldExperienceCollaboratorResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["userId"] = o.UserId
-	}
-	if o.Handle.IsSet() {
-		toSerialize["handle"] = o.Handle.Get()
-	}
-	if o.DisplayName.IsSet() {
-		toSerialize["displayName"] = o.DisplayName.Get()
-	}
-	if o.AvatarUrl.IsSet() {
-		toSerialize["avatarUrl"] = o.AvatarUrl.Get()
-	}
-	if true {
-		toSerialize["role"] = o.Role
-	}
-	if true {
-		toSerialize["status"] = o.Status
-	}
-	if o.InvitedAt.IsSet() {
-		toSerialize["invitedAt"] = o.InvitedAt.Get()
-	}
-	if o.AcceptedAt.IsSet() {
-		toSerialize["acceptedAt"] = o.AcceptedAt.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldExperienceCollaboratorResponseData struct {
-	value *CreateWorldExperienceCollaboratorResponseData
-	isSet bool
-}
-
-func (v NullableCreateWorldExperienceCollaboratorResponseData) Get() *CreateWorldExperienceCollaboratorResponseData {
-	return v.value
-}
-
-func (v *NullableCreateWorldExperienceCollaboratorResponseData) Set(val *CreateWorldExperienceCollaboratorResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldExperienceCollaboratorResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldExperienceCollaboratorResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldExperienceCollaboratorResponseData(val *CreateWorldExperienceCollaboratorResponseData) *NullableCreateWorldExperienceCollaboratorResponseData {
-	return &NullableCreateWorldExperienceCollaboratorResponseData{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldExperienceCollaboratorResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldExperienceCollaboratorResponseData) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateWorldExperienceDatastoreEntryIncrementResponse struct for CreateWorldExperienceDatastoreEntryIncrementResponse
-type CreateWorldExperienceDatastoreEntryIncrementResponse struct {
-	Data CreateWorldExperienceDatastoreEntryIncrementResponseData `json:"data"`
-}
-
-// NewCreateWorldExperienceDatastoreEntryIncrementResponse instantiates a new CreateWorldExperienceDatastoreEntryIncrementResponse object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateWorldExperienceDatastoreEntryIncrementResponse(data CreateWorldExperienceDatastoreEntryIncrementResponseData) *CreateWorldExperienceDatastoreEntryIncrementResponse {
-	this := CreateWorldExperienceDatastoreEntryIncrementResponse{}
-	this.Data = data
-	return &this
-}
-
-// NewCreateWorldExperienceDatastoreEntryIncrementResponseWithDefaults instantiates a new CreateWorldExperienceDatastoreEntryIncrementResponse object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateWorldExperienceDatastoreEntryIncrementResponseWithDefaults() *CreateWorldExperienceDatastoreEntryIncrementResponse {
-	this := CreateWorldExperienceDatastoreEntryIncrementResponse{}
-	return &this
-}
-
-// GetData returns the Data field value
-func (o *CreateWorldExperienceDatastoreEntryIncrementResponse) GetData() CreateWorldExperienceDatastoreEntryIncrementResponseData {
-	if o == nil {
-		var ret CreateWorldExperienceDatastoreEntryIncrementResponseData
-		return ret
-	}
-
-	return o.Data
-}
-
-// GetDataOk returns a tuple with the Data field value
-// and a boolean to check if the value has been set.
-func (o *CreateWorldExperienceDatastoreEntryIncrementResponse) GetDataOk() (*CreateWorldExperienceDatastoreEntryIncrementResponseData, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Data, true
-}
-
-// SetData sets field value
-func (o *CreateWorldExperienceDatastoreEntryIncrementResponse) SetData(v CreateWorldExperienceDatastoreEntryIncrementResponseData) {
-	o.Data = v
-}
-
-func (o CreateWorldExperienceDatastoreEntryIncrementResponse) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["data"] = o.Data
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateWorldExperienceDatastoreEntryIncrementResponse struct {
-	value *CreateWorldExperienceDatastoreEntryIncrementResponse
-	isSet bool
-}
-
-func (v NullableCreateWorldExperienceDatastoreEntryIncrementResponse) Get() *CreateWorldExperienceDatastoreEntryIncrementResponse {
-	return v.value
-}
-
-func (v *NullableCreateWorldExperienceDatastoreEntryIncrementResponse) Set(val *CreateWorldExperienceDatastoreEntryIncrementResponse) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateWorldExperienceDatastoreEntryIncrementResponse) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateWorldExperienceDatastoreEntryIncrementResponse) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateWorldExperienceDatastoreEntryIncrementResponse(val *CreateWorldExperienceDatastoreEntryIncrementResponse) *NullableCreateWorldExperienceDatastoreEntryIncrementResponse {
-	return &NullableCreateWorldExperienceDatastoreEntryIncrementResponse{value: val, isSet: true}
-}
-
-func (v NullableCreateWorldExperienceDatastoreEntryIncrementResponse) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateWorldExperienceDatastoreEntryIncrementResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

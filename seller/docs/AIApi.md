@@ -6,27 +6,36 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateAiCategorize**](AIApi.md#CreateAiCategorize) | **Post** /v1/ai/categorize | Taxonomy guess from a single image URL.
 [**CreateAiCategorizeFromImage**](AIApi.md#CreateAiCategorizeFromImage) | **Post** /v1/ai/categorize-from-image | Taxonomy guess from a single base64 image.
+[**CreateAiCopy**](AIApi.md#CreateAiCopy) | **Post** /v1/ai/copy | Draft store copy (ads, branding, policy wording, lookbook copy) from the facts you give, on your AI key.
 [**CreateAiEnhanceDescription**](AIApi.md#CreateAiEnhanceDescription) | **Post** /v1/ai/enhance-description | SEO-rewrite a listing description.
 [**CreateAiEnhanceListing**](AIApi.md#CreateAiEnhanceListing) | **Post** /v1/ai/enhance-listing | Rewrite title + description + tags in one call.
 [**CreateAiEnhanceTitle**](AIApi.md#CreateAiEnhanceTitle) | **Post** /v1/ai/enhance-title | SEO-rewrite a listing title.
 [**CreateAiExtractReceipt**](AIApi.md#CreateAiExtractReceipt) | **Post** /v1/ai/extract-receipt | Structured data extraction from a receipt photo.
 [**CreateAiGenerateListing**](AIApi.md#CreateAiGenerateListing) | **Post** /v1/ai/generate-listing | Generate full listing fields from up to 4 image URLs.
 [**CreateAiHelp**](AIApi.md#CreateAiHelp) | **Post** /v1/ai/help | In-app help Q&amp;A grounded in supplied docs.
+[**CreateAiKey**](AIApi.md#CreateAiKey) | **Post** /v1/ai/keys | Connect an AI provider key to the store, with scopes and priority.
+[**CreateAiKeyTest**](AIApi.md#CreateAiKeyTest) | **Post** /v1/ai/keys/test | Test an AI provider key before saving it.
+[**CreateAiKeyTestById**](AIApi.md#CreateAiKeyTestById) | **Post** /v1/ai/keys/{id}/test | Re-test a saved AI key.
 [**CreateAiMagicListing**](AIApi.md#CreateAiMagicListing) | **Post** /v1/ai/magic-listing | Generate full listing fields from base64 photos.
 [**CreateAiTestKey**](AIApi.md#CreateAiTestKey) | **Post** /v1/ai/test-key | Live-ping a candidate BYO-key.
 [**CreateListingAiImage**](AIApi.md#CreateListingAiImage) | **Post** /v1/listings/ai-image | Generate a listing photo with the caller&#39;s own image-provider key; the result is marked AI-generated.
 [**CreateListingAiImagePrompt**](AIApi.md#CreateListingAiImagePrompt) | **Post** /v1/listings/ai-image/prompt | Build the AI product-photo prompt for a listing (no image is generated).
-[**DeleteAiKey**](AIApi.md#DeleteAiKey) | **Delete** /v1/ai/key | Remove the BYO-key for a provider.
+[**DeleteAiKey**](AIApi.md#DeleteAiKey) | **Delete** /v1/ai/key | Remove the store&#39;s BYO-key for a provider.
+[**DeleteAiKeyById**](AIApi.md#DeleteAiKeyById) | **Delete** /v1/ai/keys/{id} | Disconnect an AI provider key.
+[**GetAiKey**](AIApi.md#GetAiKey) | **Get** /v1/ai/keys | The store&#39;s AI provider keys with their scopes and priority (never the key).
 [**GetAiProvider**](AIApi.md#GetAiProvider) | **Get** /v1/ai/providers | Static catalog of supported AI providers.
+[**GetAiRouting**](AIApi.md#GetAiRouting) | **Get** /v1/ai/routing | Which AI provider serves each feature of the store, in order, and whether it is on.
 [**GetAiStatus**](AIApi.md#GetAiStatus) | **Get** /v1/ai/status | BYO-key state for the calling user.
 [**UpdateAiImageConfig**](AIApi.md#UpdateAiImageConfig) | **Put** /v1/ai/image-config | Choose the AI image provider/model, independently of the text provider.
-[**UpdateAiKey**](AIApi.md#UpdateAiKey) | **Put** /v1/ai/key | Save an encrypted BYO-key for an AI provider.
+[**UpdateAiKey**](AIApi.md#UpdateAiKey) | **Put** /v1/ai/key | Save a BYO-key for an AI provider on the store and make it the store&#39;s default.
+[**UpdateAiKeyById**](AIApi.md#UpdateAiKeyById) | **Patch** /v1/ai/keys/{id} | Edit an AI key: replace it, rename it, or change its scopes, priority and models.
+[**UpdateAiRouting**](AIApi.md#UpdateAiRouting) | **Put** /v1/ai/routing/{scope} | Set one AI feature&#39;s provider chain, model or on/off.
 
 
 
 ## CreateAiCategorize
 
-> CreateAiCategorizeResponse CreateAiCategorize(ctx).Execute()
+> CreateAiCategorizeResponse CreateAiCategorize(ctx).CreateAiCategorizeRequest(createAiCategorizeRequest).Execute()
 
 Taxonomy guess from a single image URL.
 
@@ -43,10 +52,11 @@ import (
 )
 
 func main() {
+    createAiCategorizeRequest := *openapiclient.NewCreateAiCategorizeRequest("ImageUrl_example") // CreateAiCategorizeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AIApi.CreateAiCategorize(context.Background()).Execute()
+    resp, r, err := apiClient.AIApi.CreateAiCategorize(context.Background()).CreateAiCategorizeRequest(createAiCategorizeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AIApi.CreateAiCategorize``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -58,12 +68,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateAiCategorizeRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAiCategorizeRequest** | **CreateAiCategorizeRequest** |  | 
 
 ### Return type
 
@@ -75,7 +89,7 @@ Other parameters are passed through a pointer to a apiCreateAiCategorizeRequest 
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -84,7 +98,7 @@ Other parameters are passed through a pointer to a apiCreateAiCategorizeRequest 
 
 ## CreateAiCategorizeFromImage
 
-> CreateAiCategorizeResponse CreateAiCategorizeFromImage(ctx).Execute()
+> CreateAiCategorizeResponse CreateAiCategorizeFromImage(ctx).CreateAiExtractReceiptRequest(createAiExtractReceiptRequest).Execute()
 
 Taxonomy guess from a single base64 image.
 
@@ -101,10 +115,11 @@ import (
 )
 
 func main() {
+    createAiExtractReceiptRequest := *openapiclient.NewCreateAiExtractReceiptRequest("ImageBase64_example") // CreateAiExtractReceiptRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AIApi.CreateAiCategorizeFromImage(context.Background()).Execute()
+    resp, r, err := apiClient.AIApi.CreateAiCategorizeFromImage(context.Background()).CreateAiExtractReceiptRequest(createAiExtractReceiptRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AIApi.CreateAiCategorizeFromImage``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -116,12 +131,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateAiCategorizeFromImageRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAiExtractReceiptRequest** | **CreateAiExtractReceiptRequest** |  | 
 
 ### Return type
 
@@ -133,7 +152,70 @@ Other parameters are passed through a pointer to a apiCreateAiCategorizeFromImag
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateAiCopy
+
+> CreateAiCopyResponse CreateAiCopy(ctx).CreateAiCopyRequest(createAiCopyRequest).Execute()
+
+Draft store copy (ads, branding, policy wording, lookbook copy) from the facts you give, on your AI key.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createAiCopyRequest := *openapiclient.NewCreateAiCopyRequest("Action_example", "Kind_example") // CreateAiCopyRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AIApi.CreateAiCopy(context.Background()).CreateAiCopyRequest(createAiCopyRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AIApi.CreateAiCopy``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateAiCopy`: CreateAiCopyResponse
+    fmt.Fprintf(os.Stdout, "Response from `AIApi.CreateAiCopy`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateAiCopyRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAiCopyRequest** | **CreateAiCopyRequest** |  | 
+
+### Return type
+
+**CreateAiCopyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -142,7 +224,7 @@ Other parameters are passed through a pointer to a apiCreateAiCategorizeFromImag
 
 ## CreateAiEnhanceDescription
 
-> CreateAiEnhanceDescriptionResponse CreateAiEnhanceDescription(ctx).Execute()
+> CreateAiEnhanceDescriptionResponse CreateAiEnhanceDescription(ctx).CreateAiEnhanceDescriptionRequest(createAiEnhanceDescriptionRequest).Execute()
 
 SEO-rewrite a listing description.
 
@@ -159,10 +241,11 @@ import (
 )
 
 func main() {
+    createAiEnhanceDescriptionRequest := *openapiclient.NewCreateAiEnhanceDescriptionRequest("Title_example") // CreateAiEnhanceDescriptionRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AIApi.CreateAiEnhanceDescription(context.Background()).Execute()
+    resp, r, err := apiClient.AIApi.CreateAiEnhanceDescription(context.Background()).CreateAiEnhanceDescriptionRequest(createAiEnhanceDescriptionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AIApi.CreateAiEnhanceDescription``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -174,12 +257,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateAiEnhanceDescriptionRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAiEnhanceDescriptionRequest** | **CreateAiEnhanceDescriptionRequest** |  | 
 
 ### Return type
 
@@ -191,7 +278,7 @@ Other parameters are passed through a pointer to a apiCreateAiEnhanceDescription
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -200,7 +287,7 @@ Other parameters are passed through a pointer to a apiCreateAiEnhanceDescription
 
 ## CreateAiEnhanceListing
 
-> CreateAiEnhanceListingResponse CreateAiEnhanceListing(ctx).Execute()
+> CreateAiEnhanceListingResponse CreateAiEnhanceListing(ctx).CreateAiEnhanceListingRequest(createAiEnhanceListingRequest).Execute()
 
 Rewrite title + description + tags in one call.
 
@@ -217,10 +304,11 @@ import (
 )
 
 func main() {
+    createAiEnhanceListingRequest := *openapiclient.NewCreateAiEnhanceListingRequest("Title_example", "Description_example") // CreateAiEnhanceListingRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AIApi.CreateAiEnhanceListing(context.Background()).Execute()
+    resp, r, err := apiClient.AIApi.CreateAiEnhanceListing(context.Background()).CreateAiEnhanceListingRequest(createAiEnhanceListingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AIApi.CreateAiEnhanceListing``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -232,12 +320,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateAiEnhanceListingRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAiEnhanceListingRequest** | **CreateAiEnhanceListingRequest** |  | 
 
 ### Return type
 
@@ -249,7 +341,7 @@ Other parameters are passed through a pointer to a apiCreateAiEnhanceListingRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -258,7 +350,7 @@ Other parameters are passed through a pointer to a apiCreateAiEnhanceListingRequ
 
 ## CreateAiEnhanceTitle
 
-> CreateAiEnhanceTitleResponse CreateAiEnhanceTitle(ctx).Execute()
+> CreateAiEnhanceTitleResponse CreateAiEnhanceTitle(ctx).CreateAiEnhanceTitleRequest(createAiEnhanceTitleRequest).Execute()
 
 SEO-rewrite a listing title.
 
@@ -275,10 +367,11 @@ import (
 )
 
 func main() {
+    createAiEnhanceTitleRequest := *openapiclient.NewCreateAiEnhanceTitleRequest("Title_example") // CreateAiEnhanceTitleRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AIApi.CreateAiEnhanceTitle(context.Background()).Execute()
+    resp, r, err := apiClient.AIApi.CreateAiEnhanceTitle(context.Background()).CreateAiEnhanceTitleRequest(createAiEnhanceTitleRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AIApi.CreateAiEnhanceTitle``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -290,12 +383,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateAiEnhanceTitleRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAiEnhanceTitleRequest** | **CreateAiEnhanceTitleRequest** |  | 
 
 ### Return type
 
@@ -307,7 +404,7 @@ Other parameters are passed through a pointer to a apiCreateAiEnhanceTitleReques
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -316,7 +413,7 @@ Other parameters are passed through a pointer to a apiCreateAiEnhanceTitleReques
 
 ## CreateAiExtractReceipt
 
-> CreateAiExtractReceiptResponse CreateAiExtractReceipt(ctx).Execute()
+> CreateAiExtractReceiptResponse CreateAiExtractReceipt(ctx).CreateAiExtractReceiptRequest(createAiExtractReceiptRequest).Execute()
 
 Structured data extraction from a receipt photo.
 
@@ -333,10 +430,11 @@ import (
 )
 
 func main() {
+    createAiExtractReceiptRequest := *openapiclient.NewCreateAiExtractReceiptRequest("ImageBase64_example") // CreateAiExtractReceiptRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AIApi.CreateAiExtractReceipt(context.Background()).Execute()
+    resp, r, err := apiClient.AIApi.CreateAiExtractReceipt(context.Background()).CreateAiExtractReceiptRequest(createAiExtractReceiptRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AIApi.CreateAiExtractReceipt``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -348,12 +446,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateAiExtractReceiptRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAiExtractReceiptRequest** | **CreateAiExtractReceiptRequest** |  | 
 
 ### Return type
 
@@ -365,7 +467,7 @@ Other parameters are passed through a pointer to a apiCreateAiExtractReceiptRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -374,7 +476,7 @@ Other parameters are passed through a pointer to a apiCreateAiExtractReceiptRequ
 
 ## CreateAiGenerateListing
 
-> CreateAiMagicListingResponse CreateAiGenerateListing(ctx).Execute()
+> CreateAiMagicListingResponse CreateAiGenerateListing(ctx).CreateAiGenerateListingRequest(createAiGenerateListingRequest).Execute()
 
 Generate full listing fields from up to 4 image URLs.
 
@@ -391,10 +493,11 @@ import (
 )
 
 func main() {
+    createAiGenerateListingRequest := *openapiclient.NewCreateAiGenerateListingRequest([]string{"ImageUrls_example"}) // CreateAiGenerateListingRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AIApi.CreateAiGenerateListing(context.Background()).Execute()
+    resp, r, err := apiClient.AIApi.CreateAiGenerateListing(context.Background()).CreateAiGenerateListingRequest(createAiGenerateListingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AIApi.CreateAiGenerateListing``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -406,12 +509,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateAiGenerateListingRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAiGenerateListingRequest** | **CreateAiGenerateListingRequest** |  | 
 
 ### Return type
 
@@ -423,7 +530,7 @@ Other parameters are passed through a pointer to a apiCreateAiGenerateListingReq
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -432,7 +539,7 @@ Other parameters are passed through a pointer to a apiCreateAiGenerateListingReq
 
 ## CreateAiHelp
 
-> CreateAiHelpResponse CreateAiHelp(ctx).Execute()
+> CreateAiHelpResponse CreateAiHelp(ctx).CreateAiHelpRequest(createAiHelpRequest).Execute()
 
 In-app help Q&A grounded in supplied docs.
 
@@ -449,10 +556,11 @@ import (
 )
 
 func main() {
+    createAiHelpRequest := *openapiclient.NewCreateAiHelpRequest("Question_example", []openapiclient.CreateAiHelpRequestContext{*openapiclient.NewCreateAiHelpRequestContext("Title_example", "Slug_example", "Body_example")}) // CreateAiHelpRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AIApi.CreateAiHelp(context.Background()).Execute()
+    resp, r, err := apiClient.AIApi.CreateAiHelp(context.Background()).CreateAiHelpRequest(createAiHelpRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AIApi.CreateAiHelp``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -464,16 +572,213 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateAiHelpRequest struct via the builder pattern
 
 
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAiHelpRequest** | **CreateAiHelpRequest** |  | 
+
 ### Return type
 
 **CreateAiHelpResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateAiKey
+
+> CreateAiKeyResponse CreateAiKey(ctx).CreateAiKeyRequest(createAiKeyRequest).Execute()
+
+Connect an AI provider key to the store, with scopes and priority.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createAiKeyRequest := *openapiclient.NewCreateAiKeyRequest("Provider_example", "ApiKey_example") // CreateAiKeyRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AIApi.CreateAiKey(context.Background()).CreateAiKeyRequest(createAiKeyRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AIApi.CreateAiKey``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateAiKey`: CreateAiKeyResponse
+    fmt.Fprintf(os.Stdout, "Response from `AIApi.CreateAiKey`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateAiKeyRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAiKeyRequest** | **CreateAiKeyRequest** |  | 
+
+### Return type
+
+**CreateAiKeyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateAiKeyTest
+
+> CreateAiKeyTestResponse CreateAiKeyTest(ctx).CreateAiKeyTestRequest(createAiKeyTestRequest).Execute()
+
+Test an AI provider key before saving it.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createAiKeyTestRequest := *openapiclient.NewCreateAiKeyTestRequest("Provider_example", "ApiKey_example") // CreateAiKeyTestRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AIApi.CreateAiKeyTest(context.Background()).CreateAiKeyTestRequest(createAiKeyTestRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AIApi.CreateAiKeyTest``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateAiKeyTest`: CreateAiKeyTestResponse
+    fmt.Fprintf(os.Stdout, "Response from `AIApi.CreateAiKeyTest`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateAiKeyTestRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAiKeyTestRequest** | **CreateAiKeyTestRequest** |  | 
+
+### Return type
+
+**CreateAiKeyTestResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateAiKeyTestById
+
+> CreateAiKeyTestResponse CreateAiKeyTestById(ctx, id).Execute()
+
+Re-test a saved AI key.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AIApi.CreateAiKeyTestById(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AIApi.CreateAiKeyTestById``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateAiKeyTestById`: CreateAiKeyTestResponse
+    fmt.Fprintf(os.Stdout, "Response from `AIApi.CreateAiKeyTestById`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateAiKeyTestByIdRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**CreateAiKeyTestResponse**
 
 ### Authorization
 
@@ -490,7 +795,7 @@ Other parameters are passed through a pointer to a apiCreateAiHelpRequest struct
 
 ## CreateAiMagicListing
 
-> CreateAiMagicListingResponse CreateAiMagicListing(ctx).Execute()
+> CreateAiMagicListingResponse CreateAiMagicListing(ctx).CreateAiMagicListingRequest(createAiMagicListingRequest).Execute()
 
 Generate full listing fields from base64 photos.
 
@@ -507,10 +812,11 @@ import (
 )
 
 func main() {
+    createAiMagicListingRequest := *openapiclient.NewCreateAiMagicListingRequest([]string{"ImagesBase64_example"}) // CreateAiMagicListingRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AIApi.CreateAiMagicListing(context.Background()).Execute()
+    resp, r, err := apiClient.AIApi.CreateAiMagicListing(context.Background()).CreateAiMagicListingRequest(createAiMagicListingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AIApi.CreateAiMagicListing``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -522,12 +828,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateAiMagicListingRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAiMagicListingRequest** | **CreateAiMagicListingRequest** |  | 
 
 ### Return type
 
@@ -539,7 +849,7 @@ Other parameters are passed through a pointer to a apiCreateAiMagicListingReques
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -548,7 +858,7 @@ Other parameters are passed through a pointer to a apiCreateAiMagicListingReques
 
 ## CreateAiTestKey
 
-> CreateAiTestKeyResponse CreateAiTestKey(ctx).Execute()
+> CreateAiTestKeyResponse CreateAiTestKey(ctx).UpdateAiKeyRequest(updateAiKeyRequest).Execute()
 
 Live-ping a candidate BYO-key.
 
@@ -565,10 +875,11 @@ import (
 )
 
 func main() {
+    updateAiKeyRequest := *openapiclient.NewUpdateAiKeyRequest("ApiKey_example") // UpdateAiKeyRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AIApi.CreateAiTestKey(context.Background()).Execute()
+    resp, r, err := apiClient.AIApi.CreateAiTestKey(context.Background()).UpdateAiKeyRequest(updateAiKeyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AIApi.CreateAiTestKey``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -580,12 +891,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateAiTestKeyRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAiKeyRequest** | **UpdateAiKeyRequest** |  | 
 
 ### Return type
 
@@ -597,7 +912,7 @@ Other parameters are passed through a pointer to a apiCreateAiTestKeyRequest str
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -606,7 +921,7 @@ Other parameters are passed through a pointer to a apiCreateAiTestKeyRequest str
 
 ## CreateListingAiImage
 
-> CreateListingAiImageResponse CreateListingAiImage(ctx).Execute()
+> CreateListingAiImageResponse CreateListingAiImage(ctx).CreateListingAiImageRequest(createListingAiImageRequest).Execute()
 
 Generate a listing photo with the caller's own image-provider key; the result is marked AI-generated.
 
@@ -623,10 +938,11 @@ import (
 )
 
 func main() {
+    createListingAiImageRequest := *openapiclient.NewCreateListingAiImageRequest() // CreateListingAiImageRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AIApi.CreateListingAiImage(context.Background()).Execute()
+    resp, r, err := apiClient.AIApi.CreateListingAiImage(context.Background()).CreateListingAiImageRequest(createListingAiImageRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AIApi.CreateListingAiImage``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -638,12 +954,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateListingAiImageRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingAiImageRequest** | **CreateListingAiImageRequest** |  | 
 
 ### Return type
 
@@ -655,7 +975,7 @@ Other parameters are passed through a pointer to a apiCreateListingAiImageReques
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -664,7 +984,7 @@ Other parameters are passed through a pointer to a apiCreateListingAiImageReques
 
 ## CreateListingAiImagePrompt
 
-> CreateListingAiImagePromptResponse CreateListingAiImagePrompt(ctx).Execute()
+> CreateListingAiImagePromptResponse CreateListingAiImagePrompt(ctx).CreateListingAiImagePromptRequest(createListingAiImagePromptRequest).Execute()
 
 Build the AI product-photo prompt for a listing (no image is generated).
 
@@ -681,10 +1001,11 @@ import (
 )
 
 func main() {
+    createListingAiImagePromptRequest := *openapiclient.NewCreateListingAiImagePromptRequest() // CreateListingAiImagePromptRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AIApi.CreateListingAiImagePrompt(context.Background()).Execute()
+    resp, r, err := apiClient.AIApi.CreateListingAiImagePrompt(context.Background()).CreateListingAiImagePromptRequest(createListingAiImagePromptRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AIApi.CreateListingAiImagePrompt``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -696,16 +1017,83 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateListingAiImagePromptRequest struct via the builder pattern
 
 
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingAiImagePromptRequest** | **CreateListingAiImagePromptRequest** |  | 
+
 ### Return type
 
 **CreateListingAiImagePromptResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## DeleteAiKey
+
+> SuccessResponse DeleteAiKey(ctx).Provider(provider).Execute()
+
+Remove the store's BYO-key for a provider.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    provider := "provider_example" // string |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AIApi.DeleteAiKey(context.Background()).Provider(provider).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AIApi.DeleteAiKey``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `DeleteAiKey`: SuccessResponse
+    fmt.Fprintf(os.Stdout, "Response from `AIApi.DeleteAiKey`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteAiKeyRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **provider** | **string** |  | 
+
+### Return type
+
+**SuccessResponse**
 
 ### Authorization
 
@@ -720,11 +1108,78 @@ Other parameters are passed through a pointer to a apiCreateListingAiImagePrompt
 [[Back to README]](../README.md)
 
 
-## DeleteAiKey
+## DeleteAiKeyById
 
-> SuccessResponse DeleteAiKey(ctx).Execute()
+> SuccessResponse DeleteAiKeyById(ctx, id).Execute()
 
-Remove the BYO-key for a provider.
+Disconnect an AI provider key.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AIApi.DeleteAiKeyById(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AIApi.DeleteAiKeyById``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `DeleteAiKeyById`: SuccessResponse
+    fmt.Fprintf(os.Stdout, "Response from `AIApi.DeleteAiKeyById`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteAiKeyByIdRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**SuccessResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetAiKey
+
+> GetAiKeyResponse GetAiKey(ctx).Execute()
+
+The store's AI provider keys with their scopes and priority (never the key).
 
 ### Example
 
@@ -742,13 +1197,13 @@ func main() {
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AIApi.DeleteAiKey(context.Background()).Execute()
+    resp, r, err := apiClient.AIApi.GetAiKey(context.Background()).Execute()
     if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `AIApi.DeleteAiKey``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Error when calling `AIApi.GetAiKey``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `DeleteAiKey`: SuccessResponse
-    fmt.Fprintf(os.Stdout, "Response from `AIApi.DeleteAiKey`: %v\n", resp)
+    // response from `GetAiKey`: GetAiKeyResponse
+    fmt.Fprintf(os.Stdout, "Response from `AIApi.GetAiKey`: %v\n", resp)
 }
 ```
 
@@ -758,12 +1213,12 @@ This endpoint does not need any parameter.
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiDeleteAiKeyRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetAiKeyRequest struct via the builder pattern
 
 
 ### Return type
 
-**SuccessResponse**
+**GetAiKeyResponse**
 
 ### Authorization
 
@@ -822,6 +1277,64 @@ Other parameters are passed through a pointer to a apiGetAiProviderRequest struc
 ### Return type
 
 **GetAiProviderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetAiRouting
+
+> GetAiRoutingResponse GetAiRouting(ctx).Execute()
+
+Which AI provider serves each feature of the store, in order, and whether it is on.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AIApi.GetAiRouting(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AIApi.GetAiRouting``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetAiRouting`: GetAiRoutingResponse
+    fmt.Fprintf(os.Stdout, "Response from `AIApi.GetAiRouting`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetAiRoutingRequest struct via the builder pattern
+
+
+### Return type
+
+**GetAiRoutingResponse**
 
 ### Authorization
 
@@ -896,7 +1409,7 @@ Other parameters are passed through a pointer to a apiGetAiStatusRequest struct 
 
 ## UpdateAiImageConfig
 
-> UpdateAiImageConfigResponse UpdateAiImageConfig(ctx).Execute()
+> UpdateAiImageConfigResponse UpdateAiImageConfig(ctx).UpdateAiImageConfigRequest(updateAiImageConfigRequest).Execute()
 
 Choose the AI image provider/model, independently of the text provider.
 
@@ -913,10 +1426,11 @@ import (
 )
 
 func main() {
+    updateAiImageConfigRequest := *openapiclient.NewUpdateAiImageConfigRequest("Provider_example") // UpdateAiImageConfigRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AIApi.UpdateAiImageConfig(context.Background()).Execute()
+    resp, r, err := apiClient.AIApi.UpdateAiImageConfig(context.Background()).UpdateAiImageConfigRequest(updateAiImageConfigRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AIApi.UpdateAiImageConfig``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -928,12 +1442,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateAiImageConfigRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAiImageConfigRequest** | **UpdateAiImageConfigRequest** |  | 
 
 ### Return type
 
@@ -945,7 +1463,7 @@ Other parameters are passed through a pointer to a apiUpdateAiImageConfigRequest
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -954,9 +1472,9 @@ Other parameters are passed through a pointer to a apiUpdateAiImageConfigRequest
 
 ## UpdateAiKey
 
-> SuccessResponse UpdateAiKey(ctx).Execute()
+> SuccessResponse UpdateAiKey(ctx).UpdateAiKeyRequest(updateAiKeyRequest).Execute()
 
-Save an encrypted BYO-key for an AI provider.
+Save a BYO-key for an AI provider on the store and make it the store's default.
 
 ### Example
 
@@ -971,10 +1489,11 @@ import (
 )
 
 func main() {
+    updateAiKeyRequest := *openapiclient.NewUpdateAiKeyRequest("ApiKey_example") // UpdateAiKeyRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AIApi.UpdateAiKey(context.Background()).Execute()
+    resp, r, err := apiClient.AIApi.UpdateAiKey(context.Background()).UpdateAiKeyRequest(updateAiKeyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AIApi.UpdateAiKey``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -986,12 +1505,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateAiKeyRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAiKeyRequest** | **UpdateAiKeyRequest** |  | 
 
 ### Return type
 
@@ -1003,7 +1526,145 @@ Other parameters are passed through a pointer to a apiUpdateAiKeyRequest struct 
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateAiKeyById
+
+> CreateAiKeyResponse UpdateAiKeyById(ctx, id).UpdateAiKeyByIdRequest(updateAiKeyByIdRequest).Execute()
+
+Edit an AI key: replace it, rename it, or change its scopes, priority and models.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+    updateAiKeyByIdRequest := *openapiclient.NewUpdateAiKeyByIdRequest() // UpdateAiKeyByIdRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AIApi.UpdateAiKeyById(context.Background(), id).UpdateAiKeyByIdRequest(updateAiKeyByIdRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AIApi.UpdateAiKeyById``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateAiKeyById`: CreateAiKeyResponse
+    fmt.Fprintf(os.Stdout, "Response from `AIApi.UpdateAiKeyById`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateAiKeyByIdRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **updateAiKeyByIdRequest** | **UpdateAiKeyByIdRequest** |  | 
+
+### Return type
+
+**CreateAiKeyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateAiRouting
+
+> UpdateAiRoutingResponse UpdateAiRouting(ctx, scope).UpdateAiRoutingRequest(updateAiRoutingRequest).Execute()
+
+Set one AI feature's provider chain, model or on/off.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    scope := "scope_example" // string | 
+    updateAiRoutingRequest := *openapiclient.NewUpdateAiRoutingRequest() // UpdateAiRoutingRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AIApi.UpdateAiRouting(context.Background(), scope).UpdateAiRoutingRequest(updateAiRoutingRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AIApi.UpdateAiRouting``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateAiRouting`: UpdateAiRoutingResponse
+    fmt.Fprintf(os.Stdout, "Response from `AIApi.UpdateAiRouting`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**scope** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateAiRoutingRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **updateAiRoutingRequest** | **UpdateAiRoutingRequest** |  | 
+
+### Return type
+
+**UpdateAiRoutingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

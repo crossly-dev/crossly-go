@@ -200,7 +200,7 @@ func (r ApiGetAppEarningRequest) Execute() (*GetAppEarningResponse, *http.Respon
 }
 
 /*
-GetAppEarning Your OAuth app's revenue-share earnings: summary + ledger. Owner only.
+GetAppEarning Your store's OAuth app's revenue-share earnings: summary (with the store they pay out to) + ledger. The app's store owner, or a teammate with apps:read on it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id

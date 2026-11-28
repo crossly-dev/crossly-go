@@ -31,8 +31,13 @@ type ApiCreateWorldExperienceBadgeRequest struct {
 	ctx context.Context
 	ApiService *WorldsBadgesApiService
 	experienceId string
+	createWorldExperienceBadgeRequest *CreateWorldExperienceBadgeRequest
 }
 
+func (r ApiCreateWorldExperienceBadgeRequest) CreateWorldExperienceBadgeRequest(createWorldExperienceBadgeRequest CreateWorldExperienceBadgeRequest) ApiCreateWorldExperienceBadgeRequest {
+	r.createWorldExperienceBadgeRequest = &createWorldExperienceBadgeRequest
+	return r
+}
 
 func (r ApiCreateWorldExperienceBadgeRequest) Execute() (*CreateWorldExperienceBadgeResponse, *http.Response, error) {
 	return r.ApiService.CreateWorldExperienceBadgeExecute(r)
@@ -76,7 +81,7 @@ func (a *WorldsBadgesApiService) CreateWorldExperienceBadgeExecute(r ApiCreateWo
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -92,6 +97,8 @@ func (a *WorldsBadgesApiService) CreateWorldExperienceBadgeExecute(r ApiCreateWo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWorldExperienceBadgeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -831,8 +838,13 @@ func (a *WorldsBadgesApiService) GetWorldPlayerBadgeExecute(r ApiGetWorldPlayerB
 type ApiUpdateWorldBadgeProfileRequest struct {
 	ctx context.Context
 	ApiService *WorldsBadgesApiService
+	updateWorldBadgeProfileRequest *UpdateWorldBadgeProfileRequest
 }
 
+func (r ApiUpdateWorldBadgeProfileRequest) UpdateWorldBadgeProfileRequest(updateWorldBadgeProfileRequest UpdateWorldBadgeProfileRequest) ApiUpdateWorldBadgeProfileRequest {
+	r.updateWorldBadgeProfileRequest = &updateWorldBadgeProfileRequest
+	return r
+}
 
 func (r ApiUpdateWorldBadgeProfileRequest) Execute() (*UpdateWorldBadgeProfileResponse, *http.Response, error) {
 	return r.ApiService.UpdateWorldBadgeProfileExecute(r)
@@ -873,7 +885,7 @@ func (a *WorldsBadgesApiService) UpdateWorldBadgeProfileExecute(r ApiUpdateWorld
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -889,6 +901,8 @@ func (a *WorldsBadgesApiService) UpdateWorldBadgeProfileExecute(r ApiUpdateWorld
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWorldBadgeProfileRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -990,8 +1004,13 @@ type ApiUpdateWorldExperienceBadgeRequest struct {
 	ApiService *WorldsBadgesApiService
 	experienceId string
 	badgeId string
+	updateWorldExperienceBadgeRequest *UpdateWorldExperienceBadgeRequest
 }
 
+func (r ApiUpdateWorldExperienceBadgeRequest) UpdateWorldExperienceBadgeRequest(updateWorldExperienceBadgeRequest UpdateWorldExperienceBadgeRequest) ApiUpdateWorldExperienceBadgeRequest {
+	r.updateWorldExperienceBadgeRequest = &updateWorldExperienceBadgeRequest
+	return r
+}
 
 func (r ApiUpdateWorldExperienceBadgeRequest) Execute() (*CreateWorldExperienceBadgeResponse, *http.Response, error) {
 	return r.ApiService.UpdateWorldExperienceBadgeExecute(r)
@@ -1038,7 +1057,7 @@ func (a *WorldsBadgesApiService) UpdateWorldExperienceBadgeExecute(r ApiUpdateWo
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1054,6 +1073,8 @@ func (a *WorldsBadgesApiService) UpdateWorldExperienceBadgeExecute(r ApiUpdateWo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWorldExperienceBadgeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

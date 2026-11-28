@@ -15,6 +15,97 @@ import (
 	"time"
 )
 
+// CreateBuyerRegistryGiftThankedRequest struct for CreateBuyerRegistryGiftThankedRequest
+type CreateBuyerRegistryGiftThankedRequest struct {
+	Thanked bool `json:"thanked"`
+}
+
+// NewCreateBuyerRegistryGiftThankedRequest instantiates a new CreateBuyerRegistryGiftThankedRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerRegistryGiftThankedRequest(thanked bool) *CreateBuyerRegistryGiftThankedRequest {
+	this := CreateBuyerRegistryGiftThankedRequest{}
+	this.Thanked = thanked
+	return &this
+}
+
+// NewCreateBuyerRegistryGiftThankedRequestWithDefaults instantiates a new CreateBuyerRegistryGiftThankedRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerRegistryGiftThankedRequestWithDefaults() *CreateBuyerRegistryGiftThankedRequest {
+	this := CreateBuyerRegistryGiftThankedRequest{}
+	return &this
+}
+
+// GetThanked returns the Thanked field value
+func (o *CreateBuyerRegistryGiftThankedRequest) GetThanked() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Thanked
+}
+
+// GetThankedOk returns a tuple with the Thanked field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerRegistryGiftThankedRequest) GetThankedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Thanked, true
+}
+
+// SetThanked sets field value
+func (o *CreateBuyerRegistryGiftThankedRequest) SetThanked(v bool) {
+	o.Thanked = v
+}
+
+func (o CreateBuyerRegistryGiftThankedRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["thanked"] = o.Thanked
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerRegistryGiftThankedRequest struct {
+	value *CreateBuyerRegistryGiftThankedRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerRegistryGiftThankedRequest) Get() *CreateBuyerRegistryGiftThankedRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerRegistryGiftThankedRequest) Set(val *CreateBuyerRegistryGiftThankedRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerRegistryGiftThankedRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerRegistryGiftThankedRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerRegistryGiftThankedRequest(val *CreateBuyerRegistryGiftThankedRequest) *NullableCreateBuyerRegistryGiftThankedRequest {
+	return &NullableCreateBuyerRegistryGiftThankedRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerRegistryGiftThankedRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerRegistryGiftThankedRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateBuyerRegistryGiftThankedResponse struct for CreateBuyerRegistryGiftThankedResponse
 type CreateBuyerRegistryGiftThankedResponse struct {
 	Data CreateBuyerRegistryGiftThankedResponseData `json:"data"`
@@ -222,6 +313,278 @@ func (v NullableCreateBuyerRegistryGiftThankedResponseData) MarshalJSON() ([]byt
 }
 
 func (v *NullableCreateBuyerRegistryGiftThankedResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateBuyerRegistryRequest struct for CreateBuyerRegistryRequest
+type CreateBuyerRegistryRequest struct {
+	Title *string `json:"title,omitempty"`
+	Kind *string `json:"kind,omitempty"`
+	EventDate NullableString `json:"eventDate,omitempty"`
+	Message NullableString `json:"message,omitempty"`
+	ShipAddressId NullableString `json:"shipAddressId,omitempty"`
+}
+
+// NewCreateBuyerRegistryRequest instantiates a new CreateBuyerRegistryRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerRegistryRequest() *CreateBuyerRegistryRequest {
+	this := CreateBuyerRegistryRequest{}
+	return &this
+}
+
+// NewCreateBuyerRegistryRequestWithDefaults instantiates a new CreateBuyerRegistryRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerRegistryRequestWithDefaults() *CreateBuyerRegistryRequest {
+	this := CreateBuyerRegistryRequest{}
+	return &this
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise.
+func (o *CreateBuyerRegistryRequest) GetTitle() string {
+	if o == nil || o.Title == nil {
+		var ret string
+		return ret
+	}
+	return *o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerRegistryRequest) GetTitleOk() (*string, bool) {
+	if o == nil || o.Title == nil {
+		return nil, false
+	}
+	return o.Title, true
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *CreateBuyerRegistryRequest) HasTitle() bool {
+	if o != nil && o.Title != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given string and assigns it to the Title field.
+func (o *CreateBuyerRegistryRequest) SetTitle(v string) {
+	o.Title = &v
+}
+
+// GetKind returns the Kind field value if set, zero value otherwise.
+func (o *CreateBuyerRegistryRequest) GetKind() string {
+	if o == nil || o.Kind == nil {
+		var ret string
+		return ret
+	}
+	return *o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerRegistryRequest) GetKindOk() (*string, bool) {
+	if o == nil || o.Kind == nil {
+		return nil, false
+	}
+	return o.Kind, true
+}
+
+// HasKind returns a boolean if a field has been set.
+func (o *CreateBuyerRegistryRequest) HasKind() bool {
+	if o != nil && o.Kind != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetKind gets a reference to the given string and assigns it to the Kind field.
+func (o *CreateBuyerRegistryRequest) SetKind(v string) {
+	o.Kind = &v
+}
+
+// GetEventDate returns the EventDate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBuyerRegistryRequest) GetEventDate() string {
+	if o == nil || o.EventDate.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.EventDate.Get()
+}
+
+// GetEventDateOk returns a tuple with the EventDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBuyerRegistryRequest) GetEventDateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EventDate.Get(), o.EventDate.IsSet()
+}
+
+// HasEventDate returns a boolean if a field has been set.
+func (o *CreateBuyerRegistryRequest) HasEventDate() bool {
+	if o != nil && o.EventDate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEventDate gets a reference to the given NullableString and assigns it to the EventDate field.
+func (o *CreateBuyerRegistryRequest) SetEventDate(v string) {
+	o.EventDate.Set(&v)
+}
+// SetEventDateNil sets the value for EventDate to be an explicit nil
+func (o *CreateBuyerRegistryRequest) SetEventDateNil() {
+	o.EventDate.Set(nil)
+}
+
+// UnsetEventDate ensures that no value is present for EventDate, not even an explicit nil
+func (o *CreateBuyerRegistryRequest) UnsetEventDate() {
+	o.EventDate.Unset()
+}
+
+// GetMessage returns the Message field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBuyerRegistryRequest) GetMessage() string {
+	if o == nil || o.Message.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Message.Get()
+}
+
+// GetMessageOk returns a tuple with the Message field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBuyerRegistryRequest) GetMessageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Message.Get(), o.Message.IsSet()
+}
+
+// HasMessage returns a boolean if a field has been set.
+func (o *CreateBuyerRegistryRequest) HasMessage() bool {
+	if o != nil && o.Message.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMessage gets a reference to the given NullableString and assigns it to the Message field.
+func (o *CreateBuyerRegistryRequest) SetMessage(v string) {
+	o.Message.Set(&v)
+}
+// SetMessageNil sets the value for Message to be an explicit nil
+func (o *CreateBuyerRegistryRequest) SetMessageNil() {
+	o.Message.Set(nil)
+}
+
+// UnsetMessage ensures that no value is present for Message, not even an explicit nil
+func (o *CreateBuyerRegistryRequest) UnsetMessage() {
+	o.Message.Unset()
+}
+
+// GetShipAddressId returns the ShipAddressId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBuyerRegistryRequest) GetShipAddressId() string {
+	if o == nil || o.ShipAddressId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ShipAddressId.Get()
+}
+
+// GetShipAddressIdOk returns a tuple with the ShipAddressId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBuyerRegistryRequest) GetShipAddressIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ShipAddressId.Get(), o.ShipAddressId.IsSet()
+}
+
+// HasShipAddressId returns a boolean if a field has been set.
+func (o *CreateBuyerRegistryRequest) HasShipAddressId() bool {
+	if o != nil && o.ShipAddressId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetShipAddressId gets a reference to the given NullableString and assigns it to the ShipAddressId field.
+func (o *CreateBuyerRegistryRequest) SetShipAddressId(v string) {
+	o.ShipAddressId.Set(&v)
+}
+// SetShipAddressIdNil sets the value for ShipAddressId to be an explicit nil
+func (o *CreateBuyerRegistryRequest) SetShipAddressIdNil() {
+	o.ShipAddressId.Set(nil)
+}
+
+// UnsetShipAddressId ensures that no value is present for ShipAddressId, not even an explicit nil
+func (o *CreateBuyerRegistryRequest) UnsetShipAddressId() {
+	o.ShipAddressId.Unset()
+}
+
+func (o CreateBuyerRegistryRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Title != nil {
+		toSerialize["title"] = o.Title
+	}
+	if o.Kind != nil {
+		toSerialize["kind"] = o.Kind
+	}
+	if o.EventDate.IsSet() {
+		toSerialize["eventDate"] = o.EventDate.Get()
+	}
+	if o.Message.IsSet() {
+		toSerialize["message"] = o.Message.Get()
+	}
+	if o.ShipAddressId.IsSet() {
+		toSerialize["shipAddressId"] = o.ShipAddressId.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerRegistryRequest struct {
+	value *CreateBuyerRegistryRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerRegistryRequest) Get() *CreateBuyerRegistryRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerRegistryRequest) Set(val *CreateBuyerRegistryRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerRegistryRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerRegistryRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerRegistryRequest(val *CreateBuyerRegistryRequest) *NullableCreateBuyerRegistryRequest {
+	return &NullableCreateBuyerRegistryRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerRegistryRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerRegistryRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1552,6 +1915,97 @@ func (v NullableListBuyerRegistrySearchResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListBuyerRegistrySearchResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateBuyerRegistryItemRequest struct for UpdateBuyerRegistryItemRequest
+type UpdateBuyerRegistryItemRequest struct {
+	Desired float32 `json:"desired"`
+}
+
+// NewUpdateBuyerRegistryItemRequest instantiates a new UpdateBuyerRegistryItemRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateBuyerRegistryItemRequest(desired float32) *UpdateBuyerRegistryItemRequest {
+	this := UpdateBuyerRegistryItemRequest{}
+	this.Desired = desired
+	return &this
+}
+
+// NewUpdateBuyerRegistryItemRequestWithDefaults instantiates a new UpdateBuyerRegistryItemRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateBuyerRegistryItemRequestWithDefaults() *UpdateBuyerRegistryItemRequest {
+	this := UpdateBuyerRegistryItemRequest{}
+	return &this
+}
+
+// GetDesired returns the Desired field value
+func (o *UpdateBuyerRegistryItemRequest) GetDesired() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Desired
+}
+
+// GetDesiredOk returns a tuple with the Desired field value
+// and a boolean to check if the value has been set.
+func (o *UpdateBuyerRegistryItemRequest) GetDesiredOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Desired, true
+}
+
+// SetDesired sets field value
+func (o *UpdateBuyerRegistryItemRequest) SetDesired(v float32) {
+	o.Desired = v
+}
+
+func (o UpdateBuyerRegistryItemRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["desired"] = o.Desired
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateBuyerRegistryItemRequest struct {
+	value *UpdateBuyerRegistryItemRequest
+	isSet bool
+}
+
+func (v NullableUpdateBuyerRegistryItemRequest) Get() *UpdateBuyerRegistryItemRequest {
+	return v.value
+}
+
+func (v *NullableUpdateBuyerRegistryItemRequest) Set(val *UpdateBuyerRegistryItemRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateBuyerRegistryItemRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateBuyerRegistryItemRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateBuyerRegistryItemRequest(val *UpdateBuyerRegistryItemRequest) *NullableUpdateBuyerRegistryItemRequest {
+	return &NullableUpdateBuyerRegistryItemRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateBuyerRegistryItemRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateBuyerRegistryItemRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

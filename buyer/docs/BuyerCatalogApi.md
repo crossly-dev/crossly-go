@@ -29,7 +29,7 @@ Method | HTTP request | Description
 
 ## CreateBuyerIdentify
 
-> CreateBuyerIdentifyResponse CreateBuyerIdentify(ctx).Execute()
+> CreateBuyerIdentifyResponse CreateBuyerIdentify(ctx).CreateBuyerIdentifyRequest(createBuyerIdentifyRequest).Execute()
 
 Identify a held object and return a HUD-ready answer.
 
@@ -48,10 +48,11 @@ import (
 )
 
 func main() {
+    createBuyerIdentifyRequest := *openapiclient.NewCreateBuyerIdentifyRequest() // CreateBuyerIdentifyRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerCatalogApi.CreateBuyerIdentify(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerCatalogApi.CreateBuyerIdentify(context.Background()).CreateBuyerIdentifyRequest(createBuyerIdentifyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerCatalogApi.CreateBuyerIdentify``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -63,12 +64,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateBuyerIdentifyRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerIdentifyRequest** | **CreateBuyerIdentifyRequest** |  | 
 
 ### Return type
 
@@ -80,7 +85,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerIdentifyRequest
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -89,7 +94,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerIdentifyRequest
 
 ## CreateBuyerLockon
 
-> CreateBuyerLockonResponse CreateBuyerLockon(ctx).Execute()
+> CreateBuyerLockonResponse CreateBuyerLockon(ctx).CreateBuyerLockonRequest(createBuyerLockonRequest).Execute()
 
 Lock on to an object the buyer is holding.
 
@@ -108,10 +113,11 @@ import (
 )
 
 func main() {
+    createBuyerLockonRequest := *openapiclient.NewCreateBuyerLockonRequest("SessionId_example") // CreateBuyerLockonRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerCatalogApi.CreateBuyerLockon(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerCatalogApi.CreateBuyerLockon(context.Background()).CreateBuyerLockonRequest(createBuyerLockonRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerCatalogApi.CreateBuyerLockon``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -123,12 +129,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateBuyerLockonRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerLockonRequest** | **CreateBuyerLockonRequest** |  | 
 
 ### Return type
 
@@ -140,7 +150,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerLockonRequest s
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -149,7 +159,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerLockonRequest s
 
 ## CreateBuyerLockonConfirm
 
-> CreateBuyerLockonConfirmResponse CreateBuyerLockonConfirm(ctx, id).Execute()
+> CreateBuyerLockonConfirmResponse CreateBuyerLockonConfirm(ctx, id).CreateBuyerLockonConfirmRequest(createBuyerLockonConfirmRequest).Execute()
 
 The buyer picked one of the candidates.
 
@@ -169,10 +179,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createBuyerLockonConfirmRequest := *openapiclient.NewCreateBuyerLockonConfirmRequest("Ns_example", "Value_example") // CreateBuyerLockonConfirmRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerCatalogApi.CreateBuyerLockonConfirm(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerCatalogApi.CreateBuyerLockonConfirm(context.Background(), id).CreateBuyerLockonConfirmRequest(createBuyerLockonConfirmRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerCatalogApi.CreateBuyerLockonConfirm``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -198,6 +209,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerLockonConfirmRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerLockonConfirmRequest** | **CreateBuyerLockonConfirmRequest** |  | 
 
 ### Return type
 
@@ -209,7 +221,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -218,7 +230,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerLockonObserve
 
-> CreateBuyerLockonConfirmResponse CreateBuyerLockonObserve(ctx, id).Execute()
+> CreateBuyerLockonConfirmResponse CreateBuyerLockonObserve(ctx, id).CreateBuyerLockonObserveRequest(createBuyerLockonObserveRequest).Execute()
 
 Add what this frame revealed, and get the current best answer.
 
@@ -238,10 +250,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createBuyerLockonObserveRequest := *openapiclient.NewCreateBuyerLockonObserveRequest() // CreateBuyerLockonObserveRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerCatalogApi.CreateBuyerLockonObserve(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerCatalogApi.CreateBuyerLockonObserve(context.Background(), id).CreateBuyerLockonObserveRequest(createBuyerLockonObserveRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerCatalogApi.CreateBuyerLockonObserve``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -267,6 +280,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerLockonObserveRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBuyerLockonObserveRequest** | **CreateBuyerLockonObserveRequest** |  | 
 
 ### Return type
 
@@ -278,7 +292,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -287,7 +301,7 @@ Name | Type | Description  | Notes
 
 ## CreateBuyerScan
 
-> CreateBuyerScanResponse CreateBuyerScan(ctx).Execute()
+> CreateBuyerScanResponse CreateBuyerScan(ctx).CreateBuyerScanRequest(createBuyerScanRequest).Execute()
 
 Identify a physical item and find the cheapest place to buy it.
 
@@ -306,10 +320,11 @@ import (
 )
 
 func main() {
+    createBuyerScanRequest := *openapiclient.NewCreateBuyerScanRequest() // CreateBuyerScanRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerCatalogApi.CreateBuyerScan(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerCatalogApi.CreateBuyerScan(context.Background()).CreateBuyerScanRequest(createBuyerScanRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerCatalogApi.CreateBuyerScan``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -321,12 +336,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateBuyerScanRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerScanRequest** | **CreateBuyerScanRequest** |  | 
 
 ### Return type
 
@@ -338,7 +357,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerScanRequest str
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -347,7 +366,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerScanRequest str
 
 ## CreateBuyerScanSession
 
-> CreateBuyerScanSessionResponse CreateBuyerScanSession(ctx).Execute()
+> CreateBuyerScanSessionResponse CreateBuyerScanSession(ctx).CreateBuyerScanSessionRequest(createBuyerScanSessionRequest).Execute()
 
 Open a Live Shop session.
 
@@ -366,10 +385,11 @@ import (
 )
 
 func main() {
+    createBuyerScanSessionRequest := *openapiclient.NewCreateBuyerScanSessionRequest() // CreateBuyerScanSessionRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerCatalogApi.CreateBuyerScanSession(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerCatalogApi.CreateBuyerScanSession(context.Background()).CreateBuyerScanSessionRequest(createBuyerScanSessionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerCatalogApi.CreateBuyerScanSession``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -381,12 +401,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateBuyerScanSessionRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerScanSessionRequest** | **CreateBuyerScanSessionRequest** |  | 
 
 ### Return type
 
@@ -398,7 +422,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerScanSessionRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -474,7 +498,7 @@ Name | Type | Description  | Notes
 
 ## GetBuyerAnywhere
 
-> GetBuyerAnywhereResponse GetBuyerAnywhere(ctx).Execute()
+> GetBuyerAnywhereResponse GetBuyerAnywhere(ctx).Ns(ns).Value(value).PagePriceCents(pagePriceCents).Currency(currency).Execute()
 
 Cheapest source for an item — Crossly first, then other retailers.
 
@@ -493,10 +517,14 @@ import (
 )
 
 func main() {
+    ns := "ns_example" // string | An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \"cheaper elsewhere\" is a claim about a different product.  The ALLOW-LIST, not a free string. `compare.ts` explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue's provenance. Reusing the same list here keeps the two from drifting.
+    value := "value_example" // string | 
+    pagePriceCents := float32(8.14) // float32 | What the buyer is looking at, so \"cheaper\" means cheaper than THAT. (optional)
+    currency := "currency_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerCatalogApi.GetBuyerAnywhere(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerCatalogApi.GetBuyerAnywhere(context.Background()).Ns(ns).Value(value).PagePriceCents(pagePriceCents).Currency(currency).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerCatalogApi.GetBuyerAnywhere``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -508,12 +536,19 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetBuyerAnywhereRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ns** | **string** | An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. | 
+ **value** | **string** |  | 
+ **pagePriceCents** | **float32** | What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. | 
+ **currency** | **string** |  | 
 
 ### Return type
 
@@ -1011,7 +1046,7 @@ Name | Type | Description  | Notes
 
 ## ListBuyerCatalogBrowse
 
-> ListBuyerCatalogBrowseResponse ListBuyerCatalogBrowse(ctx).Q(q).Format(format).Returns(returns).Sold(sold).Size(size).Color(color).ShipsTo(shipsTo).Sort(sort).MinPriceCents(minPriceCents).MaxPriceCents(maxPriceCents).Page(page).Limit(limit).Execute()
+> ListBuyerCatalogBrowseResponse ListBuyerCatalogBrowse(ctx).Q(q).Format(format).Returns(returns).Sold(sold).Size(size).Color(color).ShipsTo(shipsTo).Sort(sort).MinPriceCents(minPriceCents).MaxPriceCents(maxPriceCents).Page(page).Limit(limit).Brand(brand).Condition(condition).Category(category).Subcategory(subcategory).FreeShipping(freeShipping).LocalPickup(localPickup).Deals(deals).State(state).Zip(zip).Execute()
 
 Browse the way the shop does — buying format, returns, size, color, sold items, Best Match.
 
@@ -1042,10 +1077,19 @@ func main() {
     maxPriceCents := int32(56) // int32 | Highest price, in cents. (optional)
     page := int32(56) // int32 | 1-indexed page. (optional) (default to 1)
     limit := int32(56) // int32 | Rows per page. (optional) (default to 24)
+    brand := "brand_example" // string |  (optional)
+    condition := "condition_example" // string |  (optional)
+    category := "category_example" // string |  (optional)
+    subcategory := "subcategory_example" // string |  (optional)
+    freeShipping := "freeShipping_example" // string |  (optional)
+    localPickup := "localPickup_example" // string |  (optional)
+    deals := "deals_example" // string |  (optional)
+    state := "state_example" // string |  (optional)
+    zip := "zip_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerCatalogApi.ListBuyerCatalogBrowse(context.Background()).Q(q).Format(format).Returns(returns).Sold(sold).Size(size).Color(color).ShipsTo(shipsTo).Sort(sort).MinPriceCents(minPriceCents).MaxPriceCents(maxPriceCents).Page(page).Limit(limit).Execute()
+    resp, r, err := apiClient.BuyerCatalogApi.ListBuyerCatalogBrowse(context.Background()).Q(q).Format(format).Returns(returns).Sold(sold).Size(size).Color(color).ShipsTo(shipsTo).Sort(sort).MinPriceCents(minPriceCents).MaxPriceCents(maxPriceCents).Page(page).Limit(limit).Brand(brand).Condition(condition).Category(category).Subcategory(subcategory).FreeShipping(freeShipping).LocalPickup(localPickup).Deals(deals).State(state).Zip(zip).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerCatalogApi.ListBuyerCatalogBrowse``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1078,6 +1122,15 @@ Name | Type | Description  | Notes
  **maxPriceCents** | **int32** | Highest price, in cents. | 
  **page** | **int32** | 1-indexed page. | [default to 1]
  **limit** | **int32** | Rows per page. | [default to 24]
+ **brand** | **string** |  | 
+ **condition** | **string** |  | 
+ **category** | **string** |  | 
+ **subcategory** | **string** |  | 
+ **freeShipping** | **string** |  | 
+ **localPickup** | **string** |  | 
+ **deals** | **string** |  | 
+ **state** | **string** |  | 
+ **zip** | **string** |  | 
 
 ### Return type
 
@@ -1167,7 +1220,7 @@ Name | Type | Description  | Notes
 
 ## ListBuyerCatalogSearch
 
-> ListBuyerCatalogSearchResponse ListBuyerCatalogSearch(ctx).Execute()
+> ListBuyerCatalogSearchResponse ListBuyerCatalogSearch(ctx).Q(q).Brand(brand).Category(category).Condition(condition).Seller(seller).MinPriceCents(minPriceCents).MaxPriceCents(maxPriceCents).ListedAfter(listedAfter).InStockOnly(inStockOnly).Sort(sort).Limit(limit).Cursor(cursor).Execute()
 
 Search the Crossly catalogue.
 
@@ -1186,10 +1239,22 @@ import (
 )
 
 func main() {
+    q := "q_example" // string |  (optional)
+    brand := "brand_example" // string |  (optional)
+    category := "category_example" // string |  (optional)
+    condition := "condition_example" // string |  (optional)
+    seller := "seller_example" // string |  (optional)
+    minPriceCents := float32(8.14) // float32 |  (optional)
+    maxPriceCents := float32(8.14) // float32 |  (optional)
+    listedAfter := "listedAfter_example" // string |  (optional)
+    inStockOnly := "inStockOnly_example" // string |  (optional)
+    sort := "sort_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
+    cursor := "cursor_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerCatalogApi.ListBuyerCatalogSearch(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerCatalogApi.ListBuyerCatalogSearch(context.Background()).Q(q).Brand(brand).Category(category).Condition(condition).Seller(seller).MinPriceCents(minPriceCents).MaxPriceCents(maxPriceCents).ListedAfter(listedAfter).InStockOnly(inStockOnly).Sort(sort).Limit(limit).Cursor(cursor).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerCatalogApi.ListBuyerCatalogSearch``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1201,12 +1266,27 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListBuyerCatalogSearchRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string** |  | 
+ **brand** | **string** |  | 
+ **category** | **string** |  | 
+ **condition** | **string** |  | 
+ **seller** | **string** |  | 
+ **minPriceCents** | **float32** |  | 
+ **maxPriceCents** | **float32** |  | 
+ **listedAfter** | **string** |  | 
+ **inStockOnly** | **string** |  | 
+ **sort** | **string** |  | 
+ **limit** | **float32** |  | 
+ **cursor** | **string** |  | 
 
 ### Return type
 

@@ -30,8 +30,13 @@ type NFTMarketApiService service
 type ApiCreateNftMarketExternalResaleRequest struct {
 	ctx context.Context
 	ApiService *NFTMarketApiService
+	createNftMarketExternalResaleRequest *CreateNftMarketExternalResaleRequest
 }
 
+func (r ApiCreateNftMarketExternalResaleRequest) CreateNftMarketExternalResaleRequest(createNftMarketExternalResaleRequest CreateNftMarketExternalResaleRequest) ApiCreateNftMarketExternalResaleRequest {
+	r.createNftMarketExternalResaleRequest = &createNftMarketExternalResaleRequest
+	return r
+}
 
 func (r ApiCreateNftMarketExternalResaleRequest) Execute() (*CreateNftMarketExternalResaleResponse, *http.Response, error) {
 	return r.ApiService.CreateNftMarketExternalResaleExecute(r)
@@ -70,9 +75,12 @@ func (a *NFTMarketApiService) CreateNftMarketExternalResaleExecute(r ApiCreateNf
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createNftMarketExternalResaleRequest == nil {
+		return localVarReturnValue, nil, reportError("createNftMarketExternalResaleRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +96,8 @@ func (a *NFTMarketApiService) CreateNftMarketExternalResaleExecute(r ApiCreateNf
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createNftMarketExternalResaleRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -187,8 +197,13 @@ func (a *NFTMarketApiService) CreateNftMarketExternalResaleExecute(r ApiCreateNf
 type ApiCreateNftMarketListingRequest struct {
 	ctx context.Context
 	ApiService *NFTMarketApiService
+	createNftMarketListingRequest *CreateNftMarketListingRequest
 }
 
+func (r ApiCreateNftMarketListingRequest) CreateNftMarketListingRequest(createNftMarketListingRequest CreateNftMarketListingRequest) ApiCreateNftMarketListingRequest {
+	r.createNftMarketListingRequest = &createNftMarketListingRequest
+	return r
+}
 
 func (r ApiCreateNftMarketListingRequest) Execute() (*CreateNftMarketListingResponse, *http.Response, error) {
 	return r.ApiService.CreateNftMarketListingExecute(r)
@@ -227,9 +242,12 @@ func (a *NFTMarketApiService) CreateNftMarketListingExecute(r ApiCreateNftMarket
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createNftMarketListingRequest == nil {
+		return localVarReturnValue, nil, reportError("createNftMarketListingRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -245,6 +263,8 @@ func (a *NFTMarketApiService) CreateNftMarketListingExecute(r ApiCreateNftMarket
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createNftMarketListingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -506,8 +526,13 @@ type ApiCreateNftMarketListingConfirmSaleRequest struct {
 	ctx context.Context
 	ApiService *NFTMarketApiService
 	id string
+	createNftMarketListingConfirmSaleRequest *CreateNftMarketListingConfirmSaleRequest
 }
 
+func (r ApiCreateNftMarketListingConfirmSaleRequest) CreateNftMarketListingConfirmSaleRequest(createNftMarketListingConfirmSaleRequest CreateNftMarketListingConfirmSaleRequest) ApiCreateNftMarketListingConfirmSaleRequest {
+	r.createNftMarketListingConfirmSaleRequest = &createNftMarketListingConfirmSaleRequest
+	return r
+}
 
 func (r ApiCreateNftMarketListingConfirmSaleRequest) Execute() (*OkResponse, *http.Response, error) {
 	return r.ApiService.CreateNftMarketListingConfirmSaleExecute(r)
@@ -549,9 +574,12 @@ func (a *NFTMarketApiService) CreateNftMarketListingConfirmSaleExecute(r ApiCrea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createNftMarketListingConfirmSaleRequest == nil {
+		return localVarReturnValue, nil, reportError("createNftMarketListingConfirmSaleRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -567,6 +595,8 @@ func (a *NFTMarketApiService) CreateNftMarketListingConfirmSaleExecute(r ApiCrea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createNftMarketListingConfirmSaleRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

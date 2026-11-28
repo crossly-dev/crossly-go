@@ -14,6 +14,2247 @@ import (
 	"encoding/json"
 )
 
+// ListCosmInventoryResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListCosmInventoryResponse struct {
+	// The rows.
+	Data []ListCosmInventoryItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListCosmInventoryResponse instantiates a new ListCosmInventoryResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListCosmInventoryResponse(data []ListCosmInventoryItem) *ListCosmInventoryResponse {
+	this := ListCosmInventoryResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListCosmInventoryResponseWithDefaults instantiates a new ListCosmInventoryResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListCosmInventoryResponseWithDefaults() *ListCosmInventoryResponse {
+	this := ListCosmInventoryResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListCosmInventoryResponse) GetData() []ListCosmInventoryItem {
+	if o == nil {
+		var ret []ListCosmInventoryItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmInventoryResponse) GetDataOk() ([]ListCosmInventoryItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListCosmInventoryResponse) SetData(v []ListCosmInventoryItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListCosmInventoryResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListCosmInventoryResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListCosmInventoryResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListCosmInventoryResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListCosmInventoryResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListCosmInventoryResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListCosmInventoryResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListCosmInventoryResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListCosmInventoryResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListCosmInventoryResponse struct {
+	value *ListCosmInventoryResponse
+	isSet bool
+}
+
+func (v NullableListCosmInventoryResponse) Get() *ListCosmInventoryResponse {
+	return v.value
+}
+
+func (v *NullableListCosmInventoryResponse) Set(val *ListCosmInventoryResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListCosmInventoryResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListCosmInventoryResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListCosmInventoryResponse(val *ListCosmInventoryResponse) *NullableListCosmInventoryResponse {
+	return &NullableListCosmInventoryResponse{value: val, isSet: true}
+}
+
+func (v NullableListCosmInventoryResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListCosmInventoryResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListCosmPegsItem struct for ListCosmPegsItem
+type ListCosmPegsItem struct {
+	Id string `json:"id"`
+	PlatformListingId string `json:"platformListingId"`
+	Enabled bool `json:"enabled"`
+	TargetCents float32 `json:"targetCents"`
+	CurrentBaseUnits string `json:"currentBaseUnits"`
+	FloorBaseUnits NullableString `json:"floorBaseUnits,omitempty"`
+	CeilingBaseUnits NullableString `json:"ceilingBaseUnits,omitempty"`
+	MaxChangeBps float32 `json:"maxChangeBps"`
+	MinChangeBps float32 `json:"minChangeBps"`
+	LastRepricedAt NullableString `json:"lastRepricedAt,omitempty"`
+	LastReason NullableString `json:"lastReason,omitempty"`
+}
+
+// NewListCosmPegsItem instantiates a new ListCosmPegsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListCosmPegsItem(id string, platformListingId string, enabled bool, targetCents float32, currentBaseUnits string, maxChangeBps float32, minChangeBps float32) *ListCosmPegsItem {
+	this := ListCosmPegsItem{}
+	this.Id = id
+	this.PlatformListingId = platformListingId
+	this.Enabled = enabled
+	this.TargetCents = targetCents
+	this.CurrentBaseUnits = currentBaseUnits
+	this.MaxChangeBps = maxChangeBps
+	this.MinChangeBps = minChangeBps
+	return &this
+}
+
+// NewListCosmPegsItemWithDefaults instantiates a new ListCosmPegsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListCosmPegsItemWithDefaults() *ListCosmPegsItem {
+	this := ListCosmPegsItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListCosmPegsItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmPegsItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListCosmPegsItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetPlatformListingId returns the PlatformListingId field value
+func (o *ListCosmPegsItem) GetPlatformListingId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PlatformListingId
+}
+
+// GetPlatformListingIdOk returns a tuple with the PlatformListingId field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmPegsItem) GetPlatformListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PlatformListingId, true
+}
+
+// SetPlatformListingId sets field value
+func (o *ListCosmPegsItem) SetPlatformListingId(v string) {
+	o.PlatformListingId = v
+}
+
+// GetEnabled returns the Enabled field value
+func (o *ListCosmPegsItem) GetEnabled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmPegsItem) GetEnabledOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Enabled, true
+}
+
+// SetEnabled sets field value
+func (o *ListCosmPegsItem) SetEnabled(v bool) {
+	o.Enabled = v
+}
+
+// GetTargetCents returns the TargetCents field value
+func (o *ListCosmPegsItem) GetTargetCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.TargetCents
+}
+
+// GetTargetCentsOk returns a tuple with the TargetCents field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmPegsItem) GetTargetCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TargetCents, true
+}
+
+// SetTargetCents sets field value
+func (o *ListCosmPegsItem) SetTargetCents(v float32) {
+	o.TargetCents = v
+}
+
+// GetCurrentBaseUnits returns the CurrentBaseUnits field value
+func (o *ListCosmPegsItem) GetCurrentBaseUnits() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CurrentBaseUnits
+}
+
+// GetCurrentBaseUnitsOk returns a tuple with the CurrentBaseUnits field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmPegsItem) GetCurrentBaseUnitsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CurrentBaseUnits, true
+}
+
+// SetCurrentBaseUnits sets field value
+func (o *ListCosmPegsItem) SetCurrentBaseUnits(v string) {
+	o.CurrentBaseUnits = v
+}
+
+// GetFloorBaseUnits returns the FloorBaseUnits field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListCosmPegsItem) GetFloorBaseUnits() string {
+	if o == nil || o.FloorBaseUnits.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FloorBaseUnits.Get()
+}
+
+// GetFloorBaseUnitsOk returns a tuple with the FloorBaseUnits field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListCosmPegsItem) GetFloorBaseUnitsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FloorBaseUnits.Get(), o.FloorBaseUnits.IsSet()
+}
+
+// HasFloorBaseUnits returns a boolean if a field has been set.
+func (o *ListCosmPegsItem) HasFloorBaseUnits() bool {
+	if o != nil && o.FloorBaseUnits.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFloorBaseUnits gets a reference to the given NullableString and assigns it to the FloorBaseUnits field.
+func (o *ListCosmPegsItem) SetFloorBaseUnits(v string) {
+	o.FloorBaseUnits.Set(&v)
+}
+// SetFloorBaseUnitsNil sets the value for FloorBaseUnits to be an explicit nil
+func (o *ListCosmPegsItem) SetFloorBaseUnitsNil() {
+	o.FloorBaseUnits.Set(nil)
+}
+
+// UnsetFloorBaseUnits ensures that no value is present for FloorBaseUnits, not even an explicit nil
+func (o *ListCosmPegsItem) UnsetFloorBaseUnits() {
+	o.FloorBaseUnits.Unset()
+}
+
+// GetCeilingBaseUnits returns the CeilingBaseUnits field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListCosmPegsItem) GetCeilingBaseUnits() string {
+	if o == nil || o.CeilingBaseUnits.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CeilingBaseUnits.Get()
+}
+
+// GetCeilingBaseUnitsOk returns a tuple with the CeilingBaseUnits field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListCosmPegsItem) GetCeilingBaseUnitsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CeilingBaseUnits.Get(), o.CeilingBaseUnits.IsSet()
+}
+
+// HasCeilingBaseUnits returns a boolean if a field has been set.
+func (o *ListCosmPegsItem) HasCeilingBaseUnits() bool {
+	if o != nil && o.CeilingBaseUnits.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCeilingBaseUnits gets a reference to the given NullableString and assigns it to the CeilingBaseUnits field.
+func (o *ListCosmPegsItem) SetCeilingBaseUnits(v string) {
+	o.CeilingBaseUnits.Set(&v)
+}
+// SetCeilingBaseUnitsNil sets the value for CeilingBaseUnits to be an explicit nil
+func (o *ListCosmPegsItem) SetCeilingBaseUnitsNil() {
+	o.CeilingBaseUnits.Set(nil)
+}
+
+// UnsetCeilingBaseUnits ensures that no value is present for CeilingBaseUnits, not even an explicit nil
+func (o *ListCosmPegsItem) UnsetCeilingBaseUnits() {
+	o.CeilingBaseUnits.Unset()
+}
+
+// GetMaxChangeBps returns the MaxChangeBps field value
+func (o *ListCosmPegsItem) GetMaxChangeBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.MaxChangeBps
+}
+
+// GetMaxChangeBpsOk returns a tuple with the MaxChangeBps field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmPegsItem) GetMaxChangeBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MaxChangeBps, true
+}
+
+// SetMaxChangeBps sets field value
+func (o *ListCosmPegsItem) SetMaxChangeBps(v float32) {
+	o.MaxChangeBps = v
+}
+
+// GetMinChangeBps returns the MinChangeBps field value
+func (o *ListCosmPegsItem) GetMinChangeBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.MinChangeBps
+}
+
+// GetMinChangeBpsOk returns a tuple with the MinChangeBps field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmPegsItem) GetMinChangeBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MinChangeBps, true
+}
+
+// SetMinChangeBps sets field value
+func (o *ListCosmPegsItem) SetMinChangeBps(v float32) {
+	o.MinChangeBps = v
+}
+
+// GetLastRepricedAt returns the LastRepricedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListCosmPegsItem) GetLastRepricedAt() string {
+	if o == nil || o.LastRepricedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LastRepricedAt.Get()
+}
+
+// GetLastRepricedAtOk returns a tuple with the LastRepricedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListCosmPegsItem) GetLastRepricedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastRepricedAt.Get(), o.LastRepricedAt.IsSet()
+}
+
+// HasLastRepricedAt returns a boolean if a field has been set.
+func (o *ListCosmPegsItem) HasLastRepricedAt() bool {
+	if o != nil && o.LastRepricedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastRepricedAt gets a reference to the given NullableString and assigns it to the LastRepricedAt field.
+func (o *ListCosmPegsItem) SetLastRepricedAt(v string) {
+	o.LastRepricedAt.Set(&v)
+}
+// SetLastRepricedAtNil sets the value for LastRepricedAt to be an explicit nil
+func (o *ListCosmPegsItem) SetLastRepricedAtNil() {
+	o.LastRepricedAt.Set(nil)
+}
+
+// UnsetLastRepricedAt ensures that no value is present for LastRepricedAt, not even an explicit nil
+func (o *ListCosmPegsItem) UnsetLastRepricedAt() {
+	o.LastRepricedAt.Unset()
+}
+
+// GetLastReason returns the LastReason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListCosmPegsItem) GetLastReason() string {
+	if o == nil || o.LastReason.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LastReason.Get()
+}
+
+// GetLastReasonOk returns a tuple with the LastReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListCosmPegsItem) GetLastReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastReason.Get(), o.LastReason.IsSet()
+}
+
+// HasLastReason returns a boolean if a field has been set.
+func (o *ListCosmPegsItem) HasLastReason() bool {
+	if o != nil && o.LastReason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastReason gets a reference to the given NullableString and assigns it to the LastReason field.
+func (o *ListCosmPegsItem) SetLastReason(v string) {
+	o.LastReason.Set(&v)
+}
+// SetLastReasonNil sets the value for LastReason to be an explicit nil
+func (o *ListCosmPegsItem) SetLastReasonNil() {
+	o.LastReason.Set(nil)
+}
+
+// UnsetLastReason ensures that no value is present for LastReason, not even an explicit nil
+func (o *ListCosmPegsItem) UnsetLastReason() {
+	o.LastReason.Unset()
+}
+
+func (o ListCosmPegsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["platformListingId"] = o.PlatformListingId
+	}
+	if true {
+		toSerialize["enabled"] = o.Enabled
+	}
+	if true {
+		toSerialize["targetCents"] = o.TargetCents
+	}
+	if true {
+		toSerialize["currentBaseUnits"] = o.CurrentBaseUnits
+	}
+	if o.FloorBaseUnits.IsSet() {
+		toSerialize["floorBaseUnits"] = o.FloorBaseUnits.Get()
+	}
+	if o.CeilingBaseUnits.IsSet() {
+		toSerialize["ceilingBaseUnits"] = o.CeilingBaseUnits.Get()
+	}
+	if true {
+		toSerialize["maxChangeBps"] = o.MaxChangeBps
+	}
+	if true {
+		toSerialize["minChangeBps"] = o.MinChangeBps
+	}
+	if o.LastRepricedAt.IsSet() {
+		toSerialize["lastRepricedAt"] = o.LastRepricedAt.Get()
+	}
+	if o.LastReason.IsSet() {
+		toSerialize["lastReason"] = o.LastReason.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListCosmPegsItem struct {
+	value *ListCosmPegsItem
+	isSet bool
+}
+
+func (v NullableListCosmPegsItem) Get() *ListCosmPegsItem {
+	return v.value
+}
+
+func (v *NullableListCosmPegsItem) Set(val *ListCosmPegsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListCosmPegsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListCosmPegsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListCosmPegsItem(val *ListCosmPegsItem) *NullableListCosmPegsItem {
+	return &NullableListCosmPegsItem{value: val, isSet: true}
+}
+
+func (v NullableListCosmPegsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListCosmPegsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListCosmPegsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListCosmPegsResponse struct {
+	// The rows.
+	Data []ListCosmPegsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListCosmPegsResponse instantiates a new ListCosmPegsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListCosmPegsResponse(data []ListCosmPegsItem) *ListCosmPegsResponse {
+	this := ListCosmPegsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListCosmPegsResponseWithDefaults instantiates a new ListCosmPegsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListCosmPegsResponseWithDefaults() *ListCosmPegsResponse {
+	this := ListCosmPegsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListCosmPegsResponse) GetData() []ListCosmPegsItem {
+	if o == nil {
+		var ret []ListCosmPegsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmPegsResponse) GetDataOk() ([]ListCosmPegsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListCosmPegsResponse) SetData(v []ListCosmPegsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListCosmPegsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListCosmPegsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListCosmPegsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListCosmPegsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListCosmPegsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListCosmPegsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListCosmPegsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListCosmPegsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListCosmPegsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListCosmPegsResponse struct {
+	value *ListCosmPegsResponse
+	isSet bool
+}
+
+func (v NullableListCosmPegsResponse) Get() *ListCosmPegsResponse {
+	return v.value
+}
+
+func (v *NullableListCosmPegsResponse) Set(val *ListCosmPegsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListCosmPegsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListCosmPegsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListCosmPegsResponse(val *ListCosmPegsResponse) *NullableListCosmPegsResponse {
+	return &NullableListCosmPegsResponse{value: val, isSet: true}
+}
+
+func (v NullableListCosmPegsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListCosmPegsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListCosmSupplyEpochsItem struct for ListCosmSupplyEpochsItem
+type ListCosmSupplyEpochsItem struct {
+	EpochIndex float32 `json:"epochIndex"`
+	StartsAt string `json:"startsAt"`
+	EndsAt string `json:"endsAt"`
+	Demanded string `json:"demanded"`
+	Emitted string `json:"emitted"`
+	Ceiling string `json:"ceiling"`
+	TrailingBurn string `json:"trailingBurn"`
+	// True when the backstop actually bound. Should be rare.
+	CeilingBound bool `json:"ceilingBound"`
+}
+
+// NewListCosmSupplyEpochsItem instantiates a new ListCosmSupplyEpochsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListCosmSupplyEpochsItem(epochIndex float32, startsAt string, endsAt string, demanded string, emitted string, ceiling string, trailingBurn string, ceilingBound bool) *ListCosmSupplyEpochsItem {
+	this := ListCosmSupplyEpochsItem{}
+	this.EpochIndex = epochIndex
+	this.StartsAt = startsAt
+	this.EndsAt = endsAt
+	this.Demanded = demanded
+	this.Emitted = emitted
+	this.Ceiling = ceiling
+	this.TrailingBurn = trailingBurn
+	this.CeilingBound = ceilingBound
+	return &this
+}
+
+// NewListCosmSupplyEpochsItemWithDefaults instantiates a new ListCosmSupplyEpochsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListCosmSupplyEpochsItemWithDefaults() *ListCosmSupplyEpochsItem {
+	this := ListCosmSupplyEpochsItem{}
+	return &this
+}
+
+// GetEpochIndex returns the EpochIndex field value
+func (o *ListCosmSupplyEpochsItem) GetEpochIndex() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.EpochIndex
+}
+
+// GetEpochIndexOk returns a tuple with the EpochIndex field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmSupplyEpochsItem) GetEpochIndexOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EpochIndex, true
+}
+
+// SetEpochIndex sets field value
+func (o *ListCosmSupplyEpochsItem) SetEpochIndex(v float32) {
+	o.EpochIndex = v
+}
+
+// GetStartsAt returns the StartsAt field value
+func (o *ListCosmSupplyEpochsItem) GetStartsAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StartsAt
+}
+
+// GetStartsAtOk returns a tuple with the StartsAt field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmSupplyEpochsItem) GetStartsAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StartsAt, true
+}
+
+// SetStartsAt sets field value
+func (o *ListCosmSupplyEpochsItem) SetStartsAt(v string) {
+	o.StartsAt = v
+}
+
+// GetEndsAt returns the EndsAt field value
+func (o *ListCosmSupplyEpochsItem) GetEndsAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.EndsAt
+}
+
+// GetEndsAtOk returns a tuple with the EndsAt field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmSupplyEpochsItem) GetEndsAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EndsAt, true
+}
+
+// SetEndsAt sets field value
+func (o *ListCosmSupplyEpochsItem) SetEndsAt(v string) {
+	o.EndsAt = v
+}
+
+// GetDemanded returns the Demanded field value
+func (o *ListCosmSupplyEpochsItem) GetDemanded() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Demanded
+}
+
+// GetDemandedOk returns a tuple with the Demanded field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmSupplyEpochsItem) GetDemandedOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Demanded, true
+}
+
+// SetDemanded sets field value
+func (o *ListCosmSupplyEpochsItem) SetDemanded(v string) {
+	o.Demanded = v
+}
+
+// GetEmitted returns the Emitted field value
+func (o *ListCosmSupplyEpochsItem) GetEmitted() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Emitted
+}
+
+// GetEmittedOk returns a tuple with the Emitted field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmSupplyEpochsItem) GetEmittedOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Emitted, true
+}
+
+// SetEmitted sets field value
+func (o *ListCosmSupplyEpochsItem) SetEmitted(v string) {
+	o.Emitted = v
+}
+
+// GetCeiling returns the Ceiling field value
+func (o *ListCosmSupplyEpochsItem) GetCeiling() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Ceiling
+}
+
+// GetCeilingOk returns a tuple with the Ceiling field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmSupplyEpochsItem) GetCeilingOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Ceiling, true
+}
+
+// SetCeiling sets field value
+func (o *ListCosmSupplyEpochsItem) SetCeiling(v string) {
+	o.Ceiling = v
+}
+
+// GetTrailingBurn returns the TrailingBurn field value
+func (o *ListCosmSupplyEpochsItem) GetTrailingBurn() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TrailingBurn
+}
+
+// GetTrailingBurnOk returns a tuple with the TrailingBurn field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmSupplyEpochsItem) GetTrailingBurnOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TrailingBurn, true
+}
+
+// SetTrailingBurn sets field value
+func (o *ListCosmSupplyEpochsItem) SetTrailingBurn(v string) {
+	o.TrailingBurn = v
+}
+
+// GetCeilingBound returns the CeilingBound field value
+func (o *ListCosmSupplyEpochsItem) GetCeilingBound() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.CeilingBound
+}
+
+// GetCeilingBoundOk returns a tuple with the CeilingBound field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmSupplyEpochsItem) GetCeilingBoundOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CeilingBound, true
+}
+
+// SetCeilingBound sets field value
+func (o *ListCosmSupplyEpochsItem) SetCeilingBound(v bool) {
+	o.CeilingBound = v
+}
+
+func (o ListCosmSupplyEpochsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["epochIndex"] = o.EpochIndex
+	}
+	if true {
+		toSerialize["startsAt"] = o.StartsAt
+	}
+	if true {
+		toSerialize["endsAt"] = o.EndsAt
+	}
+	if true {
+		toSerialize["demanded"] = o.Demanded
+	}
+	if true {
+		toSerialize["emitted"] = o.Emitted
+	}
+	if true {
+		toSerialize["ceiling"] = o.Ceiling
+	}
+	if true {
+		toSerialize["trailingBurn"] = o.TrailingBurn
+	}
+	if true {
+		toSerialize["ceilingBound"] = o.CeilingBound
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListCosmSupplyEpochsItem struct {
+	value *ListCosmSupplyEpochsItem
+	isSet bool
+}
+
+func (v NullableListCosmSupplyEpochsItem) Get() *ListCosmSupplyEpochsItem {
+	return v.value
+}
+
+func (v *NullableListCosmSupplyEpochsItem) Set(val *ListCosmSupplyEpochsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListCosmSupplyEpochsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListCosmSupplyEpochsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListCosmSupplyEpochsItem(val *ListCosmSupplyEpochsItem) *NullableListCosmSupplyEpochsItem {
+	return &NullableListCosmSupplyEpochsItem{value: val, isSet: true}
+}
+
+func (v NullableListCosmSupplyEpochsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListCosmSupplyEpochsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListCosmSupplyEpochsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListCosmSupplyEpochsResponse struct {
+	// The rows.
+	Data []ListCosmSupplyEpochsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListCosmSupplyEpochsResponse instantiates a new ListCosmSupplyEpochsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListCosmSupplyEpochsResponse(data []ListCosmSupplyEpochsItem) *ListCosmSupplyEpochsResponse {
+	this := ListCosmSupplyEpochsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListCosmSupplyEpochsResponseWithDefaults instantiates a new ListCosmSupplyEpochsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListCosmSupplyEpochsResponseWithDefaults() *ListCosmSupplyEpochsResponse {
+	this := ListCosmSupplyEpochsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListCosmSupplyEpochsResponse) GetData() []ListCosmSupplyEpochsItem {
+	if o == nil {
+		var ret []ListCosmSupplyEpochsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmSupplyEpochsResponse) GetDataOk() ([]ListCosmSupplyEpochsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListCosmSupplyEpochsResponse) SetData(v []ListCosmSupplyEpochsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListCosmSupplyEpochsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListCosmSupplyEpochsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListCosmSupplyEpochsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListCosmSupplyEpochsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListCosmSupplyEpochsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListCosmSupplyEpochsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListCosmSupplyEpochsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListCosmSupplyEpochsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListCosmSupplyEpochsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListCosmSupplyEpochsResponse struct {
+	value *ListCosmSupplyEpochsResponse
+	isSet bool
+}
+
+func (v NullableListCosmSupplyEpochsResponse) Get() *ListCosmSupplyEpochsResponse {
+	return v.value
+}
+
+func (v *NullableListCosmSupplyEpochsResponse) Set(val *ListCosmSupplyEpochsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListCosmSupplyEpochsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListCosmSupplyEpochsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListCosmSupplyEpochsResponse(val *ListCosmSupplyEpochsResponse) *NullableListCosmSupplyEpochsResponse {
+	return &NullableListCosmSupplyEpochsResponse{value: val, isSet: true}
+}
+
+func (v NullableListCosmSupplyEpochsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListCosmSupplyEpochsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListCosmSupplyScheduleItem struct for ListCosmSupplyScheduleItem
+type ListCosmSupplyScheduleItem struct {
+	CumulativeMintedAtLeast string `json:"cumulativeMintedAtLeast"`
+	RateMultiplierBps float32 `json:"rateMultiplierBps"`
+	Label string `json:"label"`
+}
+
+// NewListCosmSupplyScheduleItem instantiates a new ListCosmSupplyScheduleItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListCosmSupplyScheduleItem(cumulativeMintedAtLeast string, rateMultiplierBps float32, label string) *ListCosmSupplyScheduleItem {
+	this := ListCosmSupplyScheduleItem{}
+	this.CumulativeMintedAtLeast = cumulativeMintedAtLeast
+	this.RateMultiplierBps = rateMultiplierBps
+	this.Label = label
+	return &this
+}
+
+// NewListCosmSupplyScheduleItemWithDefaults instantiates a new ListCosmSupplyScheduleItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListCosmSupplyScheduleItemWithDefaults() *ListCosmSupplyScheduleItem {
+	this := ListCosmSupplyScheduleItem{}
+	return &this
+}
+
+// GetCumulativeMintedAtLeast returns the CumulativeMintedAtLeast field value
+func (o *ListCosmSupplyScheduleItem) GetCumulativeMintedAtLeast() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CumulativeMintedAtLeast
+}
+
+// GetCumulativeMintedAtLeastOk returns a tuple with the CumulativeMintedAtLeast field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmSupplyScheduleItem) GetCumulativeMintedAtLeastOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CumulativeMintedAtLeast, true
+}
+
+// SetCumulativeMintedAtLeast sets field value
+func (o *ListCosmSupplyScheduleItem) SetCumulativeMintedAtLeast(v string) {
+	o.CumulativeMintedAtLeast = v
+}
+
+// GetRateMultiplierBps returns the RateMultiplierBps field value
+func (o *ListCosmSupplyScheduleItem) GetRateMultiplierBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.RateMultiplierBps
+}
+
+// GetRateMultiplierBpsOk returns a tuple with the RateMultiplierBps field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmSupplyScheduleItem) GetRateMultiplierBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.RateMultiplierBps, true
+}
+
+// SetRateMultiplierBps sets field value
+func (o *ListCosmSupplyScheduleItem) SetRateMultiplierBps(v float32) {
+	o.RateMultiplierBps = v
+}
+
+// GetLabel returns the Label field value
+func (o *ListCosmSupplyScheduleItem) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmSupplyScheduleItem) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *ListCosmSupplyScheduleItem) SetLabel(v string) {
+	o.Label = v
+}
+
+func (o ListCosmSupplyScheduleItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["cumulativeMintedAtLeast"] = o.CumulativeMintedAtLeast
+	}
+	if true {
+		toSerialize["rateMultiplierBps"] = o.RateMultiplierBps
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListCosmSupplyScheduleItem struct {
+	value *ListCosmSupplyScheduleItem
+	isSet bool
+}
+
+func (v NullableListCosmSupplyScheduleItem) Get() *ListCosmSupplyScheduleItem {
+	return v.value
+}
+
+func (v *NullableListCosmSupplyScheduleItem) Set(val *ListCosmSupplyScheduleItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListCosmSupplyScheduleItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListCosmSupplyScheduleItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListCosmSupplyScheduleItem(val *ListCosmSupplyScheduleItem) *NullableListCosmSupplyScheduleItem {
+	return &NullableListCosmSupplyScheduleItem{value: val, isSet: true}
+}
+
+func (v NullableListCosmSupplyScheduleItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListCosmSupplyScheduleItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListCosmSupplyScheduleResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListCosmSupplyScheduleResponse struct {
+	// The rows.
+	Data []ListCosmSupplyScheduleItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListCosmSupplyScheduleResponse instantiates a new ListCosmSupplyScheduleResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListCosmSupplyScheduleResponse(data []ListCosmSupplyScheduleItem) *ListCosmSupplyScheduleResponse {
+	this := ListCosmSupplyScheduleResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListCosmSupplyScheduleResponseWithDefaults instantiates a new ListCosmSupplyScheduleResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListCosmSupplyScheduleResponseWithDefaults() *ListCosmSupplyScheduleResponse {
+	this := ListCosmSupplyScheduleResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListCosmSupplyScheduleResponse) GetData() []ListCosmSupplyScheduleItem {
+	if o == nil {
+		var ret []ListCosmSupplyScheduleItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmSupplyScheduleResponse) GetDataOk() ([]ListCosmSupplyScheduleItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListCosmSupplyScheduleResponse) SetData(v []ListCosmSupplyScheduleItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListCosmSupplyScheduleResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListCosmSupplyScheduleResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListCosmSupplyScheduleResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListCosmSupplyScheduleResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListCosmSupplyScheduleResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListCosmSupplyScheduleResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListCosmSupplyScheduleResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListCosmSupplyScheduleResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListCosmSupplyScheduleResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListCosmSupplyScheduleResponse struct {
+	value *ListCosmSupplyScheduleResponse
+	isSet bool
+}
+
+func (v NullableListCosmSupplyScheduleResponse) Get() *ListCosmSupplyScheduleResponse {
+	return v.value
+}
+
+func (v *NullableListCosmSupplyScheduleResponse) Set(val *ListCosmSupplyScheduleResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListCosmSupplyScheduleResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListCosmSupplyScheduleResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListCosmSupplyScheduleResponse(val *ListCosmSupplyScheduleResponse) *NullableListCosmSupplyScheduleResponse {
+	return &NullableListCosmSupplyScheduleResponse{value: val, isSet: true}
+}
+
+func (v NullableListCosmSupplyScheduleResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListCosmSupplyScheduleResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListCosmUnlocksItem struct for ListCosmUnlocksItem
+type ListCosmUnlocksItem struct {
+	Key string `json:"key"`
+	Value string `json:"value"`
+	Sku string `json:"sku"`
+	Name string `json:"name"`
+}
+
+// NewListCosmUnlocksItem instantiates a new ListCosmUnlocksItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListCosmUnlocksItem(key string, value string, sku string, name string) *ListCosmUnlocksItem {
+	this := ListCosmUnlocksItem{}
+	this.Key = key
+	this.Value = value
+	this.Sku = sku
+	this.Name = name
+	return &this
+}
+
+// NewListCosmUnlocksItemWithDefaults instantiates a new ListCosmUnlocksItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListCosmUnlocksItemWithDefaults() *ListCosmUnlocksItem {
+	this := ListCosmUnlocksItem{}
+	return &this
+}
+
+// GetKey returns the Key field value
+func (o *ListCosmUnlocksItem) GetKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Key
+}
+
+// GetKeyOk returns a tuple with the Key field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmUnlocksItem) GetKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Key, true
+}
+
+// SetKey sets field value
+func (o *ListCosmUnlocksItem) SetKey(v string) {
+	o.Key = v
+}
+
+// GetValue returns the Value field value
+func (o *ListCosmUnlocksItem) GetValue() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Value
+}
+
+// GetValueOk returns a tuple with the Value field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmUnlocksItem) GetValueOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Value, true
+}
+
+// SetValue sets field value
+func (o *ListCosmUnlocksItem) SetValue(v string) {
+	o.Value = v
+}
+
+// GetSku returns the Sku field value
+func (o *ListCosmUnlocksItem) GetSku() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Sku
+}
+
+// GetSkuOk returns a tuple with the Sku field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmUnlocksItem) GetSkuOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Sku, true
+}
+
+// SetSku sets field value
+func (o *ListCosmUnlocksItem) SetSku(v string) {
+	o.Sku = v
+}
+
+// GetName returns the Name field value
+func (o *ListCosmUnlocksItem) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmUnlocksItem) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *ListCosmUnlocksItem) SetName(v string) {
+	o.Name = v
+}
+
+func (o ListCosmUnlocksItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["key"] = o.Key
+	}
+	if true {
+		toSerialize["value"] = o.Value
+	}
+	if true {
+		toSerialize["sku"] = o.Sku
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListCosmUnlocksItem struct {
+	value *ListCosmUnlocksItem
+	isSet bool
+}
+
+func (v NullableListCosmUnlocksItem) Get() *ListCosmUnlocksItem {
+	return v.value
+}
+
+func (v *NullableListCosmUnlocksItem) Set(val *ListCosmUnlocksItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListCosmUnlocksItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListCosmUnlocksItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListCosmUnlocksItem(val *ListCosmUnlocksItem) *NullableListCosmUnlocksItem {
+	return &NullableListCosmUnlocksItem{value: val, isSet: true}
+}
+
+func (v NullableListCosmUnlocksItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListCosmUnlocksItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListCosmUnlocksResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListCosmUnlocksResponse struct {
+	// The rows.
+	Data []ListCosmUnlocksItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListCosmUnlocksResponse instantiates a new ListCosmUnlocksResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListCosmUnlocksResponse(data []ListCosmUnlocksItem) *ListCosmUnlocksResponse {
+	this := ListCosmUnlocksResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListCosmUnlocksResponseWithDefaults instantiates a new ListCosmUnlocksResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListCosmUnlocksResponseWithDefaults() *ListCosmUnlocksResponse {
+	this := ListCosmUnlocksResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListCosmUnlocksResponse) GetData() []ListCosmUnlocksItem {
+	if o == nil {
+		var ret []ListCosmUnlocksItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmUnlocksResponse) GetDataOk() ([]ListCosmUnlocksItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListCosmUnlocksResponse) SetData(v []ListCosmUnlocksItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListCosmUnlocksResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListCosmUnlocksResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListCosmUnlocksResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListCosmUnlocksResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListCosmUnlocksResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListCosmUnlocksResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListCosmUnlocksResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListCosmUnlocksResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListCosmUnlocksResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListCosmUnlocksResponse struct {
+	value *ListCosmUnlocksResponse
+	isSet bool
+}
+
+func (v NullableListCosmUnlocksResponse) Get() *ListCosmUnlocksResponse {
+	return v.value
+}
+
+func (v *NullableListCosmUnlocksResponse) Set(val *ListCosmUnlocksResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListCosmUnlocksResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListCosmUnlocksResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListCosmUnlocksResponse(val *ListCosmUnlocksResponse) *NullableListCosmUnlocksResponse {
+	return &NullableListCosmUnlocksResponse{value: val, isSet: true}
+}
+
+func (v NullableListCosmUnlocksResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListCosmUnlocksResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListCosmWithdrawalsItem struct for ListCosmWithdrawalsItem
+type ListCosmWithdrawalsItem struct {
+	Id string `json:"id"`
+	BaseUnits string `json:"baseUnits"`
+	DestinationAddress string `json:"destinationAddress"`
+	Status string `json:"status"`
+	Signature NullableString `json:"signature,omitempty"`
+	FailureReason NullableString `json:"failureReason,omitempty"`
+	RequestedAt string `json:"requestedAt"`
+	ResolvedAt NullableString `json:"resolvedAt,omitempty"`
+}
+
+// NewListCosmWithdrawalsItem instantiates a new ListCosmWithdrawalsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListCosmWithdrawalsItem(id string, baseUnits string, destinationAddress string, status string, requestedAt string) *ListCosmWithdrawalsItem {
+	this := ListCosmWithdrawalsItem{}
+	this.Id = id
+	this.BaseUnits = baseUnits
+	this.DestinationAddress = destinationAddress
+	this.Status = status
+	this.RequestedAt = requestedAt
+	return &this
+}
+
+// NewListCosmWithdrawalsItemWithDefaults instantiates a new ListCosmWithdrawalsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListCosmWithdrawalsItemWithDefaults() *ListCosmWithdrawalsItem {
+	this := ListCosmWithdrawalsItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListCosmWithdrawalsItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmWithdrawalsItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListCosmWithdrawalsItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetBaseUnits returns the BaseUnits field value
+func (o *ListCosmWithdrawalsItem) GetBaseUnits() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BaseUnits
+}
+
+// GetBaseUnitsOk returns a tuple with the BaseUnits field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmWithdrawalsItem) GetBaseUnitsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BaseUnits, true
+}
+
+// SetBaseUnits sets field value
+func (o *ListCosmWithdrawalsItem) SetBaseUnits(v string) {
+	o.BaseUnits = v
+}
+
+// GetDestinationAddress returns the DestinationAddress field value
+func (o *ListCosmWithdrawalsItem) GetDestinationAddress() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.DestinationAddress
+}
+
+// GetDestinationAddressOk returns a tuple with the DestinationAddress field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmWithdrawalsItem) GetDestinationAddressOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DestinationAddress, true
+}
+
+// SetDestinationAddress sets field value
+func (o *ListCosmWithdrawalsItem) SetDestinationAddress(v string) {
+	o.DestinationAddress = v
+}
+
+// GetStatus returns the Status field value
+func (o *ListCosmWithdrawalsItem) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmWithdrawalsItem) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *ListCosmWithdrawalsItem) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetSignature returns the Signature field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListCosmWithdrawalsItem) GetSignature() string {
+	if o == nil || o.Signature.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Signature.Get()
+}
+
+// GetSignatureOk returns a tuple with the Signature field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListCosmWithdrawalsItem) GetSignatureOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Signature.Get(), o.Signature.IsSet()
+}
+
+// HasSignature returns a boolean if a field has been set.
+func (o *ListCosmWithdrawalsItem) HasSignature() bool {
+	if o != nil && o.Signature.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSignature gets a reference to the given NullableString and assigns it to the Signature field.
+func (o *ListCosmWithdrawalsItem) SetSignature(v string) {
+	o.Signature.Set(&v)
+}
+// SetSignatureNil sets the value for Signature to be an explicit nil
+func (o *ListCosmWithdrawalsItem) SetSignatureNil() {
+	o.Signature.Set(nil)
+}
+
+// UnsetSignature ensures that no value is present for Signature, not even an explicit nil
+func (o *ListCosmWithdrawalsItem) UnsetSignature() {
+	o.Signature.Unset()
+}
+
+// GetFailureReason returns the FailureReason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListCosmWithdrawalsItem) GetFailureReason() string {
+	if o == nil || o.FailureReason.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FailureReason.Get()
+}
+
+// GetFailureReasonOk returns a tuple with the FailureReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListCosmWithdrawalsItem) GetFailureReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FailureReason.Get(), o.FailureReason.IsSet()
+}
+
+// HasFailureReason returns a boolean if a field has been set.
+func (o *ListCosmWithdrawalsItem) HasFailureReason() bool {
+	if o != nil && o.FailureReason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFailureReason gets a reference to the given NullableString and assigns it to the FailureReason field.
+func (o *ListCosmWithdrawalsItem) SetFailureReason(v string) {
+	o.FailureReason.Set(&v)
+}
+// SetFailureReasonNil sets the value for FailureReason to be an explicit nil
+func (o *ListCosmWithdrawalsItem) SetFailureReasonNil() {
+	o.FailureReason.Set(nil)
+}
+
+// UnsetFailureReason ensures that no value is present for FailureReason, not even an explicit nil
+func (o *ListCosmWithdrawalsItem) UnsetFailureReason() {
+	o.FailureReason.Unset()
+}
+
+// GetRequestedAt returns the RequestedAt field value
+func (o *ListCosmWithdrawalsItem) GetRequestedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.RequestedAt
+}
+
+// GetRequestedAtOk returns a tuple with the RequestedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListCosmWithdrawalsItem) GetRequestedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.RequestedAt, true
+}
+
+// SetRequestedAt sets field value
+func (o *ListCosmWithdrawalsItem) SetRequestedAt(v string) {
+	o.RequestedAt = v
+}
+
+// GetResolvedAt returns the ResolvedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListCosmWithdrawalsItem) GetResolvedAt() string {
+	if o == nil || o.ResolvedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ResolvedAt.Get()
+}
+
+// GetResolvedAtOk returns a tuple with the ResolvedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListCosmWithdrawalsItem) GetResolvedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ResolvedAt.Get(), o.ResolvedAt.IsSet()
+}
+
+// HasResolvedAt returns a boolean if a field has been set.
+func (o *ListCosmWithdrawalsItem) HasResolvedAt() bool {
+	if o != nil && o.ResolvedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetResolvedAt gets a reference to the given NullableString and assigns it to the ResolvedAt field.
+func (o *ListCosmWithdrawalsItem) SetResolvedAt(v string) {
+	o.ResolvedAt.Set(&v)
+}
+// SetResolvedAtNil sets the value for ResolvedAt to be an explicit nil
+func (o *ListCosmWithdrawalsItem) SetResolvedAtNil() {
+	o.ResolvedAt.Set(nil)
+}
+
+// UnsetResolvedAt ensures that no value is present for ResolvedAt, not even an explicit nil
+func (o *ListCosmWithdrawalsItem) UnsetResolvedAt() {
+	o.ResolvedAt.Unset()
+}
+
+func (o ListCosmWithdrawalsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["baseUnits"] = o.BaseUnits
+	}
+	if true {
+		toSerialize["destinationAddress"] = o.DestinationAddress
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if o.Signature.IsSet() {
+		toSerialize["signature"] = o.Signature.Get()
+	}
+	if o.FailureReason.IsSet() {
+		toSerialize["failureReason"] = o.FailureReason.Get()
+	}
+	if true {
+		toSerialize["requestedAt"] = o.RequestedAt
+	}
+	if o.ResolvedAt.IsSet() {
+		toSerialize["resolvedAt"] = o.ResolvedAt.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListCosmWithdrawalsItem struct {
+	value *ListCosmWithdrawalsItem
+	isSet bool
+}
+
+func (v NullableListCosmWithdrawalsItem) Get() *ListCosmWithdrawalsItem {
+	return v.value
+}
+
+func (v *NullableListCosmWithdrawalsItem) Set(val *ListCosmWithdrawalsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListCosmWithdrawalsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListCosmWithdrawalsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListCosmWithdrawalsItem(val *ListCosmWithdrawalsItem) *NullableListCosmWithdrawalsItem {
+	return &NullableListCosmWithdrawalsItem{value: val, isSet: true}
+}
+
+func (v NullableListCosmWithdrawalsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListCosmWithdrawalsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // ListCosmWithdrawalsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
 type ListCosmWithdrawalsResponse struct {
 	// The rows.
@@ -175,6 +2416,131 @@ func (v NullableListCosmWithdrawalsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListCosmWithdrawalsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateCosmCosmeticUnlockRequest struct for UpdateCosmCosmeticUnlockRequest
+type UpdateCosmCosmeticUnlockRequest struct {
+	// Both or neither. A key alone would claim every value of that key.
+	UnlocksKey NullableString `json:"unlocksKey"`
+	UnlocksValue NullableString `json:"unlocksValue"`
+}
+
+// NewUpdateCosmCosmeticUnlockRequest instantiates a new UpdateCosmCosmeticUnlockRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateCosmCosmeticUnlockRequest(unlocksKey NullableString, unlocksValue NullableString) *UpdateCosmCosmeticUnlockRequest {
+	this := UpdateCosmCosmeticUnlockRequest{}
+	this.UnlocksKey = unlocksKey
+	this.UnlocksValue = unlocksValue
+	return &this
+}
+
+// NewUpdateCosmCosmeticUnlockRequestWithDefaults instantiates a new UpdateCosmCosmeticUnlockRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateCosmCosmeticUnlockRequestWithDefaults() *UpdateCosmCosmeticUnlockRequest {
+	this := UpdateCosmCosmeticUnlockRequest{}
+	return &this
+}
+
+// GetUnlocksKey returns the UnlocksKey field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *UpdateCosmCosmeticUnlockRequest) GetUnlocksKey() string {
+	if o == nil || o.UnlocksKey.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.UnlocksKey.Get()
+}
+
+// GetUnlocksKeyOk returns a tuple with the UnlocksKey field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateCosmCosmeticUnlockRequest) GetUnlocksKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UnlocksKey.Get(), o.UnlocksKey.IsSet()
+}
+
+// SetUnlocksKey sets field value
+func (o *UpdateCosmCosmeticUnlockRequest) SetUnlocksKey(v string) {
+	o.UnlocksKey.Set(&v)
+}
+
+// GetUnlocksValue returns the UnlocksValue field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *UpdateCosmCosmeticUnlockRequest) GetUnlocksValue() string {
+	if o == nil || o.UnlocksValue.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.UnlocksValue.Get()
+}
+
+// GetUnlocksValueOk returns a tuple with the UnlocksValue field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateCosmCosmeticUnlockRequest) GetUnlocksValueOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UnlocksValue.Get(), o.UnlocksValue.IsSet()
+}
+
+// SetUnlocksValue sets field value
+func (o *UpdateCosmCosmeticUnlockRequest) SetUnlocksValue(v string) {
+	o.UnlocksValue.Set(&v)
+}
+
+func (o UpdateCosmCosmeticUnlockRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["unlocksKey"] = o.UnlocksKey.Get()
+	}
+	if true {
+		toSerialize["unlocksValue"] = o.UnlocksValue.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateCosmCosmeticUnlockRequest struct {
+	value *UpdateCosmCosmeticUnlockRequest
+	isSet bool
+}
+
+func (v NullableUpdateCosmCosmeticUnlockRequest) Get() *UpdateCosmCosmeticUnlockRequest {
+	return v.value
+}
+
+func (v *NullableUpdateCosmCosmeticUnlockRequest) Set(val *UpdateCosmCosmeticUnlockRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateCosmCosmeticUnlockRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateCosmCosmeticUnlockRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateCosmCosmeticUnlockRequest(val *UpdateCosmCosmeticUnlockRequest) *NullableUpdateCosmCosmeticUnlockRequest {
+	return &NullableUpdateCosmCosmeticUnlockRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateCosmCosmeticUnlockRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateCosmCosmeticUnlockRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -390,6 +2756,328 @@ func (v NullableUpdateCosmCosmeticUnlockResponseData) MarshalJSON() ([]byte, err
 }
 
 func (v *NullableUpdateCosmCosmeticUnlockResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateCosmPegRequest struct for UpdateCosmPegRequest
+type UpdateCosmPegRequest struct {
+	PlatformListingId string `json:"platformListingId"`
+	SellerUserId string `json:"sellerUserId"`
+	Enabled bool `json:"enabled"`
+	TargetCents float32 `json:"targetCents"`
+	FloorBaseUnits *string `json:"floorBaseUnits,omitempty"`
+	CeilingBaseUnits *string `json:"ceilingBaseUnits,omitempty"`
+	MaxChangeBps *float32 `json:"maxChangeBps,omitempty"`
+	MinChangeBps *float32 `json:"minChangeBps,omitempty"`
+}
+
+// NewUpdateCosmPegRequest instantiates a new UpdateCosmPegRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateCosmPegRequest(platformListingId string, sellerUserId string, enabled bool, targetCents float32) *UpdateCosmPegRequest {
+	this := UpdateCosmPegRequest{}
+	this.PlatformListingId = platformListingId
+	this.SellerUserId = sellerUserId
+	this.Enabled = enabled
+	this.TargetCents = targetCents
+	return &this
+}
+
+// NewUpdateCosmPegRequestWithDefaults instantiates a new UpdateCosmPegRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateCosmPegRequestWithDefaults() *UpdateCosmPegRequest {
+	this := UpdateCosmPegRequest{}
+	return &this
+}
+
+// GetPlatformListingId returns the PlatformListingId field value
+func (o *UpdateCosmPegRequest) GetPlatformListingId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PlatformListingId
+}
+
+// GetPlatformListingIdOk returns a tuple with the PlatformListingId field value
+// and a boolean to check if the value has been set.
+func (o *UpdateCosmPegRequest) GetPlatformListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PlatformListingId, true
+}
+
+// SetPlatformListingId sets field value
+func (o *UpdateCosmPegRequest) SetPlatformListingId(v string) {
+	o.PlatformListingId = v
+}
+
+// GetSellerUserId returns the SellerUserId field value
+func (o *UpdateCosmPegRequest) GetSellerUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SellerUserId
+}
+
+// GetSellerUserIdOk returns a tuple with the SellerUserId field value
+// and a boolean to check if the value has been set.
+func (o *UpdateCosmPegRequest) GetSellerUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SellerUserId, true
+}
+
+// SetSellerUserId sets field value
+func (o *UpdateCosmPegRequest) SetSellerUserId(v string) {
+	o.SellerUserId = v
+}
+
+// GetEnabled returns the Enabled field value
+func (o *UpdateCosmPegRequest) GetEnabled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value
+// and a boolean to check if the value has been set.
+func (o *UpdateCosmPegRequest) GetEnabledOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Enabled, true
+}
+
+// SetEnabled sets field value
+func (o *UpdateCosmPegRequest) SetEnabled(v bool) {
+	o.Enabled = v
+}
+
+// GetTargetCents returns the TargetCents field value
+func (o *UpdateCosmPegRequest) GetTargetCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.TargetCents
+}
+
+// GetTargetCentsOk returns a tuple with the TargetCents field value
+// and a boolean to check if the value has been set.
+func (o *UpdateCosmPegRequest) GetTargetCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TargetCents, true
+}
+
+// SetTargetCents sets field value
+func (o *UpdateCosmPegRequest) SetTargetCents(v float32) {
+	o.TargetCents = v
+}
+
+// GetFloorBaseUnits returns the FloorBaseUnits field value if set, zero value otherwise.
+func (o *UpdateCosmPegRequest) GetFloorBaseUnits() string {
+	if o == nil || o.FloorBaseUnits == nil {
+		var ret string
+		return ret
+	}
+	return *o.FloorBaseUnits
+}
+
+// GetFloorBaseUnitsOk returns a tuple with the FloorBaseUnits field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateCosmPegRequest) GetFloorBaseUnitsOk() (*string, bool) {
+	if o == nil || o.FloorBaseUnits == nil {
+		return nil, false
+	}
+	return o.FloorBaseUnits, true
+}
+
+// HasFloorBaseUnits returns a boolean if a field has been set.
+func (o *UpdateCosmPegRequest) HasFloorBaseUnits() bool {
+	if o != nil && o.FloorBaseUnits != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFloorBaseUnits gets a reference to the given string and assigns it to the FloorBaseUnits field.
+func (o *UpdateCosmPegRequest) SetFloorBaseUnits(v string) {
+	o.FloorBaseUnits = &v
+}
+
+// GetCeilingBaseUnits returns the CeilingBaseUnits field value if set, zero value otherwise.
+func (o *UpdateCosmPegRequest) GetCeilingBaseUnits() string {
+	if o == nil || o.CeilingBaseUnits == nil {
+		var ret string
+		return ret
+	}
+	return *o.CeilingBaseUnits
+}
+
+// GetCeilingBaseUnitsOk returns a tuple with the CeilingBaseUnits field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateCosmPegRequest) GetCeilingBaseUnitsOk() (*string, bool) {
+	if o == nil || o.CeilingBaseUnits == nil {
+		return nil, false
+	}
+	return o.CeilingBaseUnits, true
+}
+
+// HasCeilingBaseUnits returns a boolean if a field has been set.
+func (o *UpdateCosmPegRequest) HasCeilingBaseUnits() bool {
+	if o != nil && o.CeilingBaseUnits != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCeilingBaseUnits gets a reference to the given string and assigns it to the CeilingBaseUnits field.
+func (o *UpdateCosmPegRequest) SetCeilingBaseUnits(v string) {
+	o.CeilingBaseUnits = &v
+}
+
+// GetMaxChangeBps returns the MaxChangeBps field value if set, zero value otherwise.
+func (o *UpdateCosmPegRequest) GetMaxChangeBps() float32 {
+	if o == nil || o.MaxChangeBps == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MaxChangeBps
+}
+
+// GetMaxChangeBpsOk returns a tuple with the MaxChangeBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateCosmPegRequest) GetMaxChangeBpsOk() (*float32, bool) {
+	if o == nil || o.MaxChangeBps == nil {
+		return nil, false
+	}
+	return o.MaxChangeBps, true
+}
+
+// HasMaxChangeBps returns a boolean if a field has been set.
+func (o *UpdateCosmPegRequest) HasMaxChangeBps() bool {
+	if o != nil && o.MaxChangeBps != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxChangeBps gets a reference to the given float32 and assigns it to the MaxChangeBps field.
+func (o *UpdateCosmPegRequest) SetMaxChangeBps(v float32) {
+	o.MaxChangeBps = &v
+}
+
+// GetMinChangeBps returns the MinChangeBps field value if set, zero value otherwise.
+func (o *UpdateCosmPegRequest) GetMinChangeBps() float32 {
+	if o == nil || o.MinChangeBps == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MinChangeBps
+}
+
+// GetMinChangeBpsOk returns a tuple with the MinChangeBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateCosmPegRequest) GetMinChangeBpsOk() (*float32, bool) {
+	if o == nil || o.MinChangeBps == nil {
+		return nil, false
+	}
+	return o.MinChangeBps, true
+}
+
+// HasMinChangeBps returns a boolean if a field has been set.
+func (o *UpdateCosmPegRequest) HasMinChangeBps() bool {
+	if o != nil && o.MinChangeBps != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMinChangeBps gets a reference to the given float32 and assigns it to the MinChangeBps field.
+func (o *UpdateCosmPegRequest) SetMinChangeBps(v float32) {
+	o.MinChangeBps = &v
+}
+
+func (o UpdateCosmPegRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platformListingId"] = o.PlatformListingId
+	}
+	if true {
+		toSerialize["sellerUserId"] = o.SellerUserId
+	}
+	if true {
+		toSerialize["enabled"] = o.Enabled
+	}
+	if true {
+		toSerialize["targetCents"] = o.TargetCents
+	}
+	if o.FloorBaseUnits != nil {
+		toSerialize["floorBaseUnits"] = o.FloorBaseUnits
+	}
+	if o.CeilingBaseUnits != nil {
+		toSerialize["ceilingBaseUnits"] = o.CeilingBaseUnits
+	}
+	if o.MaxChangeBps != nil {
+		toSerialize["maxChangeBps"] = o.MaxChangeBps
+	}
+	if o.MinChangeBps != nil {
+		toSerialize["minChangeBps"] = o.MinChangeBps
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateCosmPegRequest struct {
+	value *UpdateCosmPegRequest
+	isSet bool
+}
+
+func (v NullableUpdateCosmPegRequest) Get() *UpdateCosmPegRequest {
+	return v.value
+}
+
+func (v *NullableUpdateCosmPegRequest) Set(val *UpdateCosmPegRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateCosmPegRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateCosmPegRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateCosmPegRequest(val *UpdateCosmPegRequest) *NullableUpdateCosmPegRequest {
+	return &NullableUpdateCosmPegRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateCosmPegRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateCosmPegRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

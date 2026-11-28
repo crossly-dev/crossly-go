@@ -30,8 +30,13 @@ type DAOApiService service
 type ApiCreateDaoProposalRequest struct {
 	ctx context.Context
 	ApiService *DAOApiService
+	createDaoProposalRequest *CreateDaoProposalRequest
 }
 
+func (r ApiCreateDaoProposalRequest) CreateDaoProposalRequest(createDaoProposalRequest CreateDaoProposalRequest) ApiCreateDaoProposalRequest {
+	r.createDaoProposalRequest = &createDaoProposalRequest
+	return r
+}
 
 func (r ApiCreateDaoProposalRequest) Execute() (*CreateDaoProposalResponse, *http.Response, error) {
 	return r.ApiService.CreateDaoProposalExecute(r)
@@ -72,9 +77,12 @@ func (a *DAOApiService) CreateDaoProposalExecute(r ApiCreateDaoProposalRequest) 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createDaoProposalRequest == nil {
+		return localVarReturnValue, nil, reportError("createDaoProposalRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -90,6 +98,8 @@ func (a *DAOApiService) CreateDaoProposalExecute(r ApiCreateDaoProposalRequest) 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createDaoProposalRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -353,8 +363,13 @@ type ApiCreateDaoProposalOpenRequest struct {
 	ctx context.Context
 	ApiService *DAOApiService
 	id string
+	createDaoProposalOpenRequest *CreateDaoProposalOpenRequest
 }
 
+func (r ApiCreateDaoProposalOpenRequest) CreateDaoProposalOpenRequest(createDaoProposalOpenRequest CreateDaoProposalOpenRequest) ApiCreateDaoProposalOpenRequest {
+	r.createDaoProposalOpenRequest = &createDaoProposalOpenRequest
+	return r
+}
 
 func (r ApiCreateDaoProposalOpenRequest) Execute() (*CreateDaoProposalOpenResponse, *http.Response, error) {
 	return r.ApiService.CreateDaoProposalOpenExecute(r)
@@ -398,9 +413,12 @@ func (a *DAOApiService) CreateDaoProposalOpenExecute(r ApiCreateDaoProposalOpenR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createDaoProposalOpenRequest == nil {
+		return localVarReturnValue, nil, reportError("createDaoProposalOpenRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -416,6 +434,8 @@ func (a *DAOApiService) CreateDaoProposalOpenExecute(r ApiCreateDaoProposalOpenR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createDaoProposalOpenRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -516,8 +536,13 @@ type ApiCreateDaoProposalVetoRequest struct {
 	ctx context.Context
 	ApiService *DAOApiService
 	id string
+	createDaoProposalVetoRequest *CreateDaoProposalVetoRequest
 }
 
+func (r ApiCreateDaoProposalVetoRequest) CreateDaoProposalVetoRequest(createDaoProposalVetoRequest CreateDaoProposalVetoRequest) ApiCreateDaoProposalVetoRequest {
+	r.createDaoProposalVetoRequest = &createDaoProposalVetoRequest
+	return r
+}
 
 func (r ApiCreateDaoProposalVetoRequest) Execute() (*CreateDaoProposalVetoResponse, *http.Response, error) {
 	return r.ApiService.CreateDaoProposalVetoExecute(r)
@@ -561,9 +586,12 @@ func (a *DAOApiService) CreateDaoProposalVetoExecute(r ApiCreateDaoProposalVetoR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createDaoProposalVetoRequest == nil {
+		return localVarReturnValue, nil, reportError("createDaoProposalVetoRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -579,6 +607,8 @@ func (a *DAOApiService) CreateDaoProposalVetoExecute(r ApiCreateDaoProposalVetoR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createDaoProposalVetoRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -679,8 +709,13 @@ type ApiCreateDaoProposalVoteRequest struct {
 	ctx context.Context
 	ApiService *DAOApiService
 	id string
+	createDaoProposalVoteRequest *CreateDaoProposalVoteRequest
 }
 
+func (r ApiCreateDaoProposalVoteRequest) CreateDaoProposalVoteRequest(createDaoProposalVoteRequest CreateDaoProposalVoteRequest) ApiCreateDaoProposalVoteRequest {
+	r.createDaoProposalVoteRequest = &createDaoProposalVoteRequest
+	return r
+}
 
 func (r ApiCreateDaoProposalVoteRequest) Execute() (*CreateDaoProposalVoteResponse, *http.Response, error) {
 	return r.ApiService.CreateDaoProposalVoteExecute(r)
@@ -724,9 +759,12 @@ func (a *DAOApiService) CreateDaoProposalVoteExecute(r ApiCreateDaoProposalVoteR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createDaoProposalVoteRequest == nil {
+		return localVarReturnValue, nil, reportError("createDaoProposalVoteRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -742,6 +780,8 @@ func (a *DAOApiService) CreateDaoProposalVoteExecute(r ApiCreateDaoProposalVoteR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createDaoProposalVoteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -842,8 +882,13 @@ type ApiDeleteDaoProposalRequest struct {
 	ctx context.Context
 	ApiService *DAOApiService
 	id string
+	subjectIdRequest *SubjectIdRequest
 }
 
+func (r ApiDeleteDaoProposalRequest) SubjectIdRequest(subjectIdRequest SubjectIdRequest) ApiDeleteDaoProposalRequest {
+	r.subjectIdRequest = &subjectIdRequest
+	return r
+}
 
 func (r ApiDeleteDaoProposalRequest) Execute() (*DeleteDaoProposalResponse, *http.Response, error) {
 	return r.ApiService.DeleteDaoProposalExecute(r)
@@ -889,7 +934,7 @@ func (a *DAOApiService) DeleteDaoProposalExecute(r ApiDeleteDaoProposalRequest) 
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -905,6 +950,8 @@ func (a *DAOApiService) DeleteDaoProposalExecute(r ApiDeleteDaoProposalRequest) 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.subjectIdRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1164,11 +1211,184 @@ func (a *DAOApiService) GetDaoProposalTallyExecute(r ApiGetDaoProposalTallyReque
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiGetDaoSubjectParticipationRequest struct {
+	ctx context.Context
+	ApiService *DAOApiService
+	subjectId string
+}
+
+
+func (r ApiGetDaoSubjectParticipationRequest) Execute() (*GetDaoSubjectParticipationResponse, *http.Response, error) {
+	return r.ApiService.GetDaoSubjectParticipationExecute(r)
+}
+
+/*
+GetDaoSubjectParticipation One holder's participation: votes, voting power over time, share.
+
+Every vote the subject cast (with the frozen weight it carried), the voting power snapshotted for it at each proposal open (oldest first) with that proposal total, and the latest snapshot share of the total in bps. Amounts are strings of base units. Read-only; the subject must belong to the calling merchant.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param subjectId
+ @return ApiGetDaoSubjectParticipationRequest
+*/
+func (a *DAOApiService) GetDaoSubjectParticipation(ctx context.Context, subjectId string) ApiGetDaoSubjectParticipationRequest {
+	return ApiGetDaoSubjectParticipationRequest{
+		ApiService: a,
+		ctx: ctx,
+		subjectId: subjectId,
+	}
+}
+
+// Execute executes the request
+//  @return GetDaoSubjectParticipationResponse
+func (a *DAOApiService) GetDaoSubjectParticipationExecute(r ApiGetDaoSubjectParticipationRequest) (*GetDaoSubjectParticipationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetDaoSubjectParticipationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DAOApiService.GetDaoSubjectParticipation")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/dao/subjects/{subjectId}/participation"
+	localVarPath = strings.Replace(localVarPath, "{"+"subjectId"+"}", url.PathEscape(parameterToString(r.subjectId, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiListDaoProposalsRequest struct {
 	ctx context.Context
 	ApiService *DAOApiService
+	status *string
+	limit *float32
 }
 
+func (r ApiListDaoProposalsRequest) Status(status string) ApiListDaoProposalsRequest {
+	r.status = &status
+	return r
+}
+func (r ApiListDaoProposalsRequest) Limit(limit float32) ApiListDaoProposalsRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListDaoProposalsRequest) Execute() (*ListDaoProposalsResponse, *http.Response, error) {
 	return r.ApiService.ListDaoProposalsExecute(r)
@@ -1210,6 +1430,12 @@ func (a *DAOApiService) ListDaoProposalsExecute(r ApiListDaoProposalsRequest) (*
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.status != nil {
+		localVarQueryParams.Add("status", parameterToString(*r.status, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

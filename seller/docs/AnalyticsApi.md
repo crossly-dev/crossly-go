@@ -293,7 +293,7 @@ Name | Type | Description  | Notes
 
 ## GetAnalyticBookkeeping
 
-> GetAnalyticBookkeepingResponse GetAnalyticBookkeeping(ctx).Execute()
+> GetAnalyticBookkeepingResponse GetAnalyticBookkeeping(ctx).Year(year).Execute()
 
 Monthly P&L + per-platform breakdown for a calendar year.
 
@@ -310,10 +310,11 @@ import (
 )
 
 func main() {
+    year := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AnalyticsApi.GetAnalyticBookkeeping(context.Background()).Execute()
+    resp, r, err := apiClient.AnalyticsApi.GetAnalyticBookkeeping(context.Background()).Year(year).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AnalyticsApi.GetAnalyticBookkeeping``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -325,12 +326,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetAnalyticBookkeepingRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **year** | **float32** |  | 
 
 ### Return type
 
@@ -485,7 +490,7 @@ Name | Type | Description  | Notes
 
 ## GetAnalyticDashboard
 
-> GetAnalyticDashboardResponse GetAnalyticDashboard(ctx).Execute()
+> GetAnalyticDashboardResponse GetAnalyticDashboard(ctx).Range_(range_).StartDate(startDate).EndDate(endDate).Labels(labels).Tz(tz).Execute()
 
 Composite dashboard: KPIs + breakdowns + recent activity.
 
@@ -502,10 +507,15 @@ import (
 )
 
 func main() {
+    range_ := "range__example" // string |  (optional)
+    startDate := "startDate_example" // string |  (optional)
+    endDate := "endDate_example" // string |  (optional)
+    labels := "labels_example" // string |  (optional)
+    tz := "tz_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AnalyticsApi.GetAnalyticDashboard(context.Background()).Execute()
+    resp, r, err := apiClient.AnalyticsApi.GetAnalyticDashboard(context.Background()).Range_(range_).StartDate(startDate).EndDate(endDate).Labels(labels).Tz(tz).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AnalyticsApi.GetAnalyticDashboard``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -517,12 +527,20 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetAnalyticDashboardRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **range_** | **string** |  | 
+ **startDate** | **string** |  | 
+ **endDate** | **string** |  | 
+ **labels** | **string** |  | 
+ **tz** | **string** |  | 
 
 ### Return type
 
@@ -762,7 +780,7 @@ Name | Type | Description  | Notes
 
 ## GetAnalyticItem
 
-> GetAnalyticItemResponse GetAnalyticItem(ctx).Execute()
+> GetAnalyticItemResponse GetAnalyticItem(ctx).Page(page).Limit(limit).SortBy(sortBy).SortOrder(sortOrder).Execute()
 
 Per-item P&L for sold inventory.
 
@@ -779,10 +797,14 @@ import (
 )
 
 func main() {
+    page := float32(8.14) // float32 |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
+    sortBy := "sortBy_example" // string |  (optional)
+    sortOrder := "sortOrder_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AnalyticsApi.GetAnalyticItem(context.Background()).Execute()
+    resp, r, err := apiClient.AnalyticsApi.GetAnalyticItem(context.Background()).Page(page).Limit(limit).SortBy(sortBy).SortOrder(sortOrder).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AnalyticsApi.GetAnalyticItem``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -794,12 +816,19 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetAnalyticItemRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **float32** |  | 
+ **limit** | **float32** |  | 
+ **sortBy** | **string** |  | 
+ **sortOrder** | **string** |  | 
 
 ### Return type
 

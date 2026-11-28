@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 ## CreateCompWatchlist
 
-> ListCompWatchlistsItem CreateCompWatchlist(ctx).Execute()
+> ListCompWatchlistsItem CreateCompWatchlist(ctx).CreateCompWatchlistRequest(createCompWatchlistRequest).Execute()
 
 Create a sold-comp watchlist.
 
@@ -31,10 +31,11 @@ import (
 )
 
 func main() {
+    createCompWatchlistRequest := *openapiclient.NewCreateCompWatchlistRequest("Name_example") // CreateCompWatchlistRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CompWatchlistsApi.CreateCompWatchlist(context.Background()).Execute()
+    resp, r, err := apiClient.CompWatchlistsApi.CreateCompWatchlist(context.Background()).CreateCompWatchlistRequest(createCompWatchlistRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CompWatchlistsApi.CreateCompWatchlist``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -46,12 +47,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCompWatchlistRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCompWatchlistRequest** | **CreateCompWatchlistRequest** |  | 
 
 ### Return type
 
@@ -63,7 +68,7 @@ Other parameters are passed through a pointer to a apiCreateCompWatchlistRequest
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

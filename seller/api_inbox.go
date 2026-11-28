@@ -30,8 +30,13 @@ type InboxApiService service
 type ApiCreateInboxAiSuggestRequest struct {
 	ctx context.Context
 	ApiService *InboxApiService
+	createInboxAiSuggestRequest *CreateInboxAiSuggestRequest
 }
 
+func (r ApiCreateInboxAiSuggestRequest) CreateInboxAiSuggestRequest(createInboxAiSuggestRequest CreateInboxAiSuggestRequest) ApiCreateInboxAiSuggestRequest {
+	r.createInboxAiSuggestRequest = &createInboxAiSuggestRequest
+	return r
+}
 
 func (r ApiCreateInboxAiSuggestRequest) Execute() (*CreateInboxAiSuggestResponse, *http.Response, error) {
 	return r.ApiService.CreateInboxAiSuggestExecute(r)
@@ -70,9 +75,12 @@ func (a *InboxApiService) CreateInboxAiSuggestExecute(r ApiCreateInboxAiSuggestR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createInboxAiSuggestRequest == nil {
+		return localVarReturnValue, nil, reportError("createInboxAiSuggestRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +96,8 @@ func (a *InboxApiService) CreateInboxAiSuggestExecute(r ApiCreateInboxAiSuggestR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createInboxAiSuggestRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -187,8 +197,13 @@ func (a *InboxApiService) CreateInboxAiSuggestExecute(r ApiCreateInboxAiSuggestR
 type ApiCreateInboxCannedResponseRequest struct {
 	ctx context.Context
 	ApiService *InboxApiService
+	createInboxCannedResponseRequest *CreateInboxCannedResponseRequest
 }
 
+func (r ApiCreateInboxCannedResponseRequest) CreateInboxCannedResponseRequest(createInboxCannedResponseRequest CreateInboxCannedResponseRequest) ApiCreateInboxCannedResponseRequest {
+	r.createInboxCannedResponseRequest = &createInboxCannedResponseRequest
+	return r
+}
 
 func (r ApiCreateInboxCannedResponseRequest) Execute() (*CreateInboxCannedResponseResponse, *http.Response, error) {
 	return r.ApiService.CreateInboxCannedResponseExecute(r)
@@ -227,9 +242,12 @@ func (a *InboxApiService) CreateInboxCannedResponseExecute(r ApiCreateInboxCanne
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createInboxCannedResponseRequest == nil {
+		return localVarReturnValue, nil, reportError("createInboxCannedResponseRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -245,6 +263,8 @@ func (a *InboxApiService) CreateInboxCannedResponseExecute(r ApiCreateInboxCanne
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createInboxCannedResponseRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -344,8 +364,13 @@ func (a *InboxApiService) CreateInboxCannedResponseExecute(r ApiCreateInboxCanne
 type ApiCreateInboxConversationBulkRequest struct {
 	ctx context.Context
 	ApiService *InboxApiService
+	createInboxConversationBulkRequest *CreateInboxConversationBulkRequest
 }
 
+func (r ApiCreateInboxConversationBulkRequest) CreateInboxConversationBulkRequest(createInboxConversationBulkRequest CreateInboxConversationBulkRequest) ApiCreateInboxConversationBulkRequest {
+	r.createInboxConversationBulkRequest = &createInboxConversationBulkRequest
+	return r
+}
 
 func (r ApiCreateInboxConversationBulkRequest) Execute() (*CreateInboxConversationBulkResponse, *http.Response, error) {
 	return r.ApiService.CreateInboxConversationBulkExecute(r)
@@ -384,9 +409,12 @@ func (a *InboxApiService) CreateInboxConversationBulkExecute(r ApiCreateInboxCon
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createInboxConversationBulkRequest == nil {
+		return localVarReturnValue, nil, reportError("createInboxConversationBulkRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -402,6 +430,8 @@ func (a *InboxApiService) CreateInboxConversationBulkExecute(r ApiCreateInboxCon
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createInboxConversationBulkRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -501,8 +531,13 @@ func (a *InboxApiService) CreateInboxConversationBulkExecute(r ApiCreateInboxCon
 type ApiCreateInboxConversationBulkAiRespondRequest struct {
 	ctx context.Context
 	ApiService *InboxApiService
+	createInboxConversationBulkAiRespondRequest *CreateInboxConversationBulkAiRespondRequest
 }
 
+func (r ApiCreateInboxConversationBulkAiRespondRequest) CreateInboxConversationBulkAiRespondRequest(createInboxConversationBulkAiRespondRequest CreateInboxConversationBulkAiRespondRequest) ApiCreateInboxConversationBulkAiRespondRequest {
+	r.createInboxConversationBulkAiRespondRequest = &createInboxConversationBulkAiRespondRequest
+	return r
+}
 
 func (r ApiCreateInboxConversationBulkAiRespondRequest) Execute() (*CreateInboxConversationBulkAiRespondResponse, *http.Response, error) {
 	return r.ApiService.CreateInboxConversationBulkAiRespondExecute(r)
@@ -541,9 +576,12 @@ func (a *InboxApiService) CreateInboxConversationBulkAiRespondExecute(r ApiCreat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createInboxConversationBulkAiRespondRequest == nil {
+		return localVarReturnValue, nil, reportError("createInboxConversationBulkAiRespondRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -559,6 +597,8 @@ func (a *InboxApiService) CreateInboxConversationBulkAiRespondExecute(r ApiCreat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createInboxConversationBulkAiRespondRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -659,8 +699,13 @@ type ApiCreateInboxConversationOfferActionRequest struct {
 	ctx context.Context
 	ApiService *InboxApiService
 	id string
+	createInboxConversationOfferActionRequest *CreateInboxConversationOfferActionRequest
 }
 
+func (r ApiCreateInboxConversationOfferActionRequest) CreateInboxConversationOfferActionRequest(createInboxConversationOfferActionRequest CreateInboxConversationOfferActionRequest) ApiCreateInboxConversationOfferActionRequest {
+	r.createInboxConversationOfferActionRequest = &createInboxConversationOfferActionRequest
+	return r
+}
 
 func (r ApiCreateInboxConversationOfferActionRequest) Execute() (*UpdateInboxConversationResponse, *http.Response, error) {
 	return r.ApiService.CreateInboxConversationOfferActionExecute(r)
@@ -702,9 +747,12 @@ func (a *InboxApiService) CreateInboxConversationOfferActionExecute(r ApiCreateI
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createInboxConversationOfferActionRequest == nil {
+		return localVarReturnValue, nil, reportError("createInboxConversationOfferActionRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -720,6 +768,8 @@ func (a *InboxApiService) CreateInboxConversationOfferActionExecute(r ApiCreateI
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createInboxConversationOfferActionRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -981,8 +1031,13 @@ type ApiCreateInboxOfferRequest struct {
 	ctx context.Context
 	ApiService *InboxApiService
 	id string
+	createInboxOfferRequest *CreateInboxOfferRequest
 }
 
+func (r ApiCreateInboxOfferRequest) CreateInboxOfferRequest(createInboxOfferRequest CreateInboxOfferRequest) ApiCreateInboxOfferRequest {
+	r.createInboxOfferRequest = &createInboxOfferRequest
+	return r
+}
 
 func (r ApiCreateInboxOfferRequest) Execute() (*CreateInboxOfferResponse, *http.Response, error) {
 	return r.ApiService.CreateInboxOfferExecute(r)
@@ -1024,9 +1079,12 @@ func (a *InboxApiService) CreateInboxOfferExecute(r ApiCreateInboxOfferRequest) 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createInboxOfferRequest == nil {
+		return localVarReturnValue, nil, reportError("createInboxOfferRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1042,6 +1100,8 @@ func (a *InboxApiService) CreateInboxOfferExecute(r ApiCreateInboxOfferRequest) 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createInboxOfferRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1142,8 +1202,13 @@ type ApiCreateInboxReplyRequest struct {
 	ctx context.Context
 	ApiService *InboxApiService
 	id string
+	bodyRequest *BodyRequest
 }
 
+func (r ApiCreateInboxReplyRequest) BodyRequest(bodyRequest BodyRequest) ApiCreateInboxReplyRequest {
+	r.bodyRequest = &bodyRequest
+	return r
+}
 
 func (r ApiCreateInboxReplyRequest) Execute() (*CreateInboxReplyResponse, *http.Response, error) {
 	return r.ApiService.CreateInboxReplyExecute(r)
@@ -1185,9 +1250,12 @@ func (a *InboxApiService) CreateInboxReplyExecute(r ApiCreateInboxReplyRequest) 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.bodyRequest == nil {
+		return localVarReturnValue, nil, reportError("bodyRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1203,6 +1271,8 @@ func (a *InboxApiService) CreateInboxReplyExecute(r ApiCreateInboxReplyRequest) 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.bodyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1474,8 +1544,13 @@ type ApiCreateVideoRequestAnswerRequest struct {
 	ctx context.Context
 	ApiService *InboxApiService
 	id string
+	createVideoRequestAnswerRequest *CreateVideoRequestAnswerRequest
 }
 
+func (r ApiCreateVideoRequestAnswerRequest) CreateVideoRequestAnswerRequest(createVideoRequestAnswerRequest CreateVideoRequestAnswerRequest) ApiCreateVideoRequestAnswerRequest {
+	r.createVideoRequestAnswerRequest = &createVideoRequestAnswerRequest
+	return r
+}
 
 func (r ApiCreateVideoRequestAnswerRequest) Execute() (*CreateVideoRequestAnswerResponse, *http.Response, error) {
 	return r.ApiService.CreateVideoRequestAnswerExecute(r)
@@ -1517,9 +1592,12 @@ func (a *InboxApiService) CreateVideoRequestAnswerExecute(r ApiCreateVideoReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVideoRequestAnswerRequest == nil {
+		return localVarReturnValue, nil, reportError("createVideoRequestAnswerRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1535,6 +1613,8 @@ func (a *InboxApiService) CreateVideoRequestAnswerExecute(r ApiCreateVideoReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVideoRequestAnswerRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1635,8 +1715,13 @@ type ApiCreateVideoRequestDeclineRequest struct {
 	ctx context.Context
 	ApiService *InboxApiService
 	id string
+	createVideoRequestDeclineRequest *CreateVideoRequestDeclineRequest
 }
 
+func (r ApiCreateVideoRequestDeclineRequest) CreateVideoRequestDeclineRequest(createVideoRequestDeclineRequest CreateVideoRequestDeclineRequest) ApiCreateVideoRequestDeclineRequest {
+	r.createVideoRequestDeclineRequest = &createVideoRequestDeclineRequest
+	return r
+}
 
 func (r ApiCreateVideoRequestDeclineRequest) Execute() (*CreateVideoRequestAnswerResponse, *http.Response, error) {
 	return r.ApiService.CreateVideoRequestDeclineExecute(r)
@@ -1680,7 +1765,7 @@ func (a *InboxApiService) CreateVideoRequestDeclineExecute(r ApiCreateVideoReque
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1696,6 +1781,8 @@ func (a *InboxApiService) CreateVideoRequestDeclineExecute(r ApiCreateVideoReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVideoRequestDeclineRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1795,8 +1882,13 @@ func (a *InboxApiService) CreateVideoRequestDeclineExecute(r ApiCreateVideoReque
 type ApiCreateVideoRequestUploadUrlRequest struct {
 	ctx context.Context
 	ApiService *InboxApiService
+	createFundingInvoiceFileRequest *CreateFundingInvoiceFileRequest
 }
 
+func (r ApiCreateVideoRequestUploadUrlRequest) CreateFundingInvoiceFileRequest(createFundingInvoiceFileRequest CreateFundingInvoiceFileRequest) ApiCreateVideoRequestUploadUrlRequest {
+	r.createFundingInvoiceFileRequest = &createFundingInvoiceFileRequest
+	return r
+}
 
 func (r ApiCreateVideoRequestUploadUrlRequest) Execute() (*CreateVideoRequestUploadUrlResponse, *http.Response, error) {
 	return r.ApiService.CreateVideoRequestUploadUrlExecute(r)
@@ -1835,9 +1927,12 @@ func (a *InboxApiService) CreateVideoRequestUploadUrlExecute(r ApiCreateVideoReq
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createFundingInvoiceFileRequest == nil {
+		return localVarReturnValue, nil, reportError("createFundingInvoiceFileRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1853,6 +1948,8 @@ func (a *InboxApiService) CreateVideoRequestUploadUrlExecute(r ApiCreateVideoReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createFundingInvoiceFileRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3077,8 +3174,13 @@ func (a *InboxApiService) ListInboxExecute(r ApiListInboxRequest) (*ListInboxRes
 type ApiListVideoRequestsRequest struct {
 	ctx context.Context
 	ApiService *InboxApiService
+	status *string
 }
 
+func (r ApiListVideoRequestsRequest) Status(status string) ApiListVideoRequestsRequest {
+	r.status = &status
+	return r
+}
 
 func (r ApiListVideoRequestsRequest) Execute() (*ListVideoRequestsResponse, *http.Response, error) {
 	return r.ApiService.ListVideoRequestsExecute(r)
@@ -3118,6 +3220,9 @@ func (a *InboxApiService) ListVideoRequestsExecute(r ApiListVideoRequestsRequest
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.status != nil {
+		localVarQueryParams.Add("status", parameterToString(*r.status, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3235,8 +3340,13 @@ type ApiUpdateInboxCannedResponseRequest struct {
 	ctx context.Context
 	ApiService *InboxApiService
 	id string
+	updateInboxCannedResponseRequest *UpdateInboxCannedResponseRequest
 }
 
+func (r ApiUpdateInboxCannedResponseRequest) UpdateInboxCannedResponseRequest(updateInboxCannedResponseRequest UpdateInboxCannedResponseRequest) ApiUpdateInboxCannedResponseRequest {
+	r.updateInboxCannedResponseRequest = &updateInboxCannedResponseRequest
+	return r
+}
 
 func (r ApiUpdateInboxCannedResponseRequest) Execute() (*CreateInboxCannedResponseResponse, *http.Response, error) {
 	return r.ApiService.UpdateInboxCannedResponseExecute(r)
@@ -3278,9 +3388,12 @@ func (a *InboxApiService) UpdateInboxCannedResponseExecute(r ApiUpdateInboxCanne
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateInboxCannedResponseRequest == nil {
+		return localVarReturnValue, nil, reportError("updateInboxCannedResponseRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3296,6 +3409,8 @@ func (a *InboxApiService) UpdateInboxCannedResponseExecute(r ApiUpdateInboxCanne
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateInboxCannedResponseRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3565,8 +3680,13 @@ type ApiUpdateInboxConversationRequest struct {
 	ctx context.Context
 	ApiService *InboxApiService
 	id string
+	updateInboxConversationRequest *UpdateInboxConversationRequest
 }
 
+func (r ApiUpdateInboxConversationRequest) UpdateInboxConversationRequest(updateInboxConversationRequest UpdateInboxConversationRequest) ApiUpdateInboxConversationRequest {
+	r.updateInboxConversationRequest = &updateInboxConversationRequest
+	return r
+}
 
 func (r ApiUpdateInboxConversationRequest) Execute() (*UpdateInboxConversationResponse, *http.Response, error) {
 	return r.ApiService.UpdateInboxConversationExecute(r)
@@ -3608,9 +3728,12 @@ func (a *InboxApiService) UpdateInboxConversationExecute(r ApiUpdateInboxConvers
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateInboxConversationRequest == nil {
+		return localVarReturnValue, nil, reportError("updateInboxConversationRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3626,6 +3749,8 @@ func (a *InboxApiService) UpdateInboxConversationExecute(r ApiUpdateInboxConvers
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateInboxConversationRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

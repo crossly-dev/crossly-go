@@ -135,6 +135,613 @@ func (v *NullableCreateTradeBlockEvolutionClaimResponse) UnmarshalJSON(src []byt
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateTradeBlockEvolutionRecipeRequest struct for CreateTradeBlockEvolutionRecipeRequest
+type CreateTradeBlockEvolutionRecipeRequest struct {
+	Name string `json:"name"`
+	InputA CreateTradeBlockEvolutionRecipeRequestInputA `json:"inputA"`
+	OutputCosmeticId string `json:"outputCosmeticId"`
+	Note NullableString `json:"note,omitempty"`
+	InputB NullableCreateTradeBlockEvolutionRecipeRequestInputB `json:"inputB,omitempty"`
+}
+
+// NewCreateTradeBlockEvolutionRecipeRequest instantiates a new CreateTradeBlockEvolutionRecipeRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTradeBlockEvolutionRecipeRequest(name string, inputA CreateTradeBlockEvolutionRecipeRequestInputA, outputCosmeticId string) *CreateTradeBlockEvolutionRecipeRequest {
+	this := CreateTradeBlockEvolutionRecipeRequest{}
+	this.Name = name
+	this.InputA = inputA
+	this.OutputCosmeticId = outputCosmeticId
+	return &this
+}
+
+// NewCreateTradeBlockEvolutionRecipeRequestWithDefaults instantiates a new CreateTradeBlockEvolutionRecipeRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTradeBlockEvolutionRecipeRequestWithDefaults() *CreateTradeBlockEvolutionRecipeRequest {
+	this := CreateTradeBlockEvolutionRecipeRequest{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateTradeBlockEvolutionRecipeRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateTradeBlockEvolutionRecipeRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateTradeBlockEvolutionRecipeRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetInputA returns the InputA field value
+func (o *CreateTradeBlockEvolutionRecipeRequest) GetInputA() CreateTradeBlockEvolutionRecipeRequestInputA {
+	if o == nil {
+		var ret CreateTradeBlockEvolutionRecipeRequestInputA
+		return ret
+	}
+
+	return o.InputA
+}
+
+// GetInputAOk returns a tuple with the InputA field value
+// and a boolean to check if the value has been set.
+func (o *CreateTradeBlockEvolutionRecipeRequest) GetInputAOk() (*CreateTradeBlockEvolutionRecipeRequestInputA, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.InputA, true
+}
+
+// SetInputA sets field value
+func (o *CreateTradeBlockEvolutionRecipeRequest) SetInputA(v CreateTradeBlockEvolutionRecipeRequestInputA) {
+	o.InputA = v
+}
+
+// GetOutputCosmeticId returns the OutputCosmeticId field value
+func (o *CreateTradeBlockEvolutionRecipeRequest) GetOutputCosmeticId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.OutputCosmeticId
+}
+
+// GetOutputCosmeticIdOk returns a tuple with the OutputCosmeticId field value
+// and a boolean to check if the value has been set.
+func (o *CreateTradeBlockEvolutionRecipeRequest) GetOutputCosmeticIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OutputCosmeticId, true
+}
+
+// SetOutputCosmeticId sets field value
+func (o *CreateTradeBlockEvolutionRecipeRequest) SetOutputCosmeticId(v string) {
+	o.OutputCosmeticId = v
+}
+
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockEvolutionRecipeRequest) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockEvolutionRecipeRequest) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *CreateTradeBlockEvolutionRecipeRequest) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *CreateTradeBlockEvolutionRecipeRequest) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *CreateTradeBlockEvolutionRecipeRequest) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *CreateTradeBlockEvolutionRecipeRequest) UnsetNote() {
+	o.Note.Unset()
+}
+
+// GetInputB returns the InputB field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockEvolutionRecipeRequest) GetInputB() CreateTradeBlockEvolutionRecipeRequestInputB {
+	if o == nil || o.InputB.Get() == nil {
+		var ret CreateTradeBlockEvolutionRecipeRequestInputB
+		return ret
+	}
+	return *o.InputB.Get()
+}
+
+// GetInputBOk returns a tuple with the InputB field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockEvolutionRecipeRequest) GetInputBOk() (*CreateTradeBlockEvolutionRecipeRequestInputB, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.InputB.Get(), o.InputB.IsSet()
+}
+
+// HasInputB returns a boolean if a field has been set.
+func (o *CreateTradeBlockEvolutionRecipeRequest) HasInputB() bool {
+	if o != nil && o.InputB.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInputB gets a reference to the given NullableCreateTradeBlockEvolutionRecipeRequestInputB and assigns it to the InputB field.
+func (o *CreateTradeBlockEvolutionRecipeRequest) SetInputB(v CreateTradeBlockEvolutionRecipeRequestInputB) {
+	o.InputB.Set(&v)
+}
+// SetInputBNil sets the value for InputB to be an explicit nil
+func (o *CreateTradeBlockEvolutionRecipeRequest) SetInputBNil() {
+	o.InputB.Set(nil)
+}
+
+// UnsetInputB ensures that no value is present for InputB, not even an explicit nil
+func (o *CreateTradeBlockEvolutionRecipeRequest) UnsetInputB() {
+	o.InputB.Unset()
+}
+
+func (o CreateTradeBlockEvolutionRecipeRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["inputA"] = o.InputA
+	}
+	if true {
+		toSerialize["outputCosmeticId"] = o.OutputCosmeticId
+	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
+	if o.InputB.IsSet() {
+		toSerialize["inputB"] = o.InputB.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTradeBlockEvolutionRecipeRequest struct {
+	value *CreateTradeBlockEvolutionRecipeRequest
+	isSet bool
+}
+
+func (v NullableCreateTradeBlockEvolutionRecipeRequest) Get() *CreateTradeBlockEvolutionRecipeRequest {
+	return v.value
+}
+
+func (v *NullableCreateTradeBlockEvolutionRecipeRequest) Set(val *CreateTradeBlockEvolutionRecipeRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTradeBlockEvolutionRecipeRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTradeBlockEvolutionRecipeRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTradeBlockEvolutionRecipeRequest(val *CreateTradeBlockEvolutionRecipeRequest) *NullableCreateTradeBlockEvolutionRecipeRequest {
+	return &NullableCreateTradeBlockEvolutionRecipeRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateTradeBlockEvolutionRecipeRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTradeBlockEvolutionRecipeRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateTradeBlockEvolutionRecipeRequestInputA struct for CreateTradeBlockEvolutionRecipeRequestInputA
+type CreateTradeBlockEvolutionRecipeRequestInputA struct {
+	VariantId string `json:"variantId"`
+	Condition NullableString `json:"condition,omitempty"`
+	GradeKey NullableString `json:"gradeKey,omitempty"`
+}
+
+// NewCreateTradeBlockEvolutionRecipeRequestInputA instantiates a new CreateTradeBlockEvolutionRecipeRequestInputA object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTradeBlockEvolutionRecipeRequestInputA(variantId string) *CreateTradeBlockEvolutionRecipeRequestInputA {
+	this := CreateTradeBlockEvolutionRecipeRequestInputA{}
+	this.VariantId = variantId
+	return &this
+}
+
+// NewCreateTradeBlockEvolutionRecipeRequestInputAWithDefaults instantiates a new CreateTradeBlockEvolutionRecipeRequestInputA object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTradeBlockEvolutionRecipeRequestInputAWithDefaults() *CreateTradeBlockEvolutionRecipeRequestInputA {
+	this := CreateTradeBlockEvolutionRecipeRequestInputA{}
+	return &this
+}
+
+// GetVariantId returns the VariantId field value
+func (o *CreateTradeBlockEvolutionRecipeRequestInputA) GetVariantId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.VariantId
+}
+
+// GetVariantIdOk returns a tuple with the VariantId field value
+// and a boolean to check if the value has been set.
+func (o *CreateTradeBlockEvolutionRecipeRequestInputA) GetVariantIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.VariantId, true
+}
+
+// SetVariantId sets field value
+func (o *CreateTradeBlockEvolutionRecipeRequestInputA) SetVariantId(v string) {
+	o.VariantId = v
+}
+
+// GetCondition returns the Condition field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockEvolutionRecipeRequestInputA) GetCondition() string {
+	if o == nil || o.Condition.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Condition.Get()
+}
+
+// GetConditionOk returns a tuple with the Condition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockEvolutionRecipeRequestInputA) GetConditionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Condition.Get(), o.Condition.IsSet()
+}
+
+// HasCondition returns a boolean if a field has been set.
+func (o *CreateTradeBlockEvolutionRecipeRequestInputA) HasCondition() bool {
+	if o != nil && o.Condition.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCondition gets a reference to the given NullableString and assigns it to the Condition field.
+func (o *CreateTradeBlockEvolutionRecipeRequestInputA) SetCondition(v string) {
+	o.Condition.Set(&v)
+}
+// SetConditionNil sets the value for Condition to be an explicit nil
+func (o *CreateTradeBlockEvolutionRecipeRequestInputA) SetConditionNil() {
+	o.Condition.Set(nil)
+}
+
+// UnsetCondition ensures that no value is present for Condition, not even an explicit nil
+func (o *CreateTradeBlockEvolutionRecipeRequestInputA) UnsetCondition() {
+	o.Condition.Unset()
+}
+
+// GetGradeKey returns the GradeKey field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockEvolutionRecipeRequestInputA) GetGradeKey() string {
+	if o == nil || o.GradeKey.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.GradeKey.Get()
+}
+
+// GetGradeKeyOk returns a tuple with the GradeKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockEvolutionRecipeRequestInputA) GetGradeKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.GradeKey.Get(), o.GradeKey.IsSet()
+}
+
+// HasGradeKey returns a boolean if a field has been set.
+func (o *CreateTradeBlockEvolutionRecipeRequestInputA) HasGradeKey() bool {
+	if o != nil && o.GradeKey.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGradeKey gets a reference to the given NullableString and assigns it to the GradeKey field.
+func (o *CreateTradeBlockEvolutionRecipeRequestInputA) SetGradeKey(v string) {
+	o.GradeKey.Set(&v)
+}
+// SetGradeKeyNil sets the value for GradeKey to be an explicit nil
+func (o *CreateTradeBlockEvolutionRecipeRequestInputA) SetGradeKeyNil() {
+	o.GradeKey.Set(nil)
+}
+
+// UnsetGradeKey ensures that no value is present for GradeKey, not even an explicit nil
+func (o *CreateTradeBlockEvolutionRecipeRequestInputA) UnsetGradeKey() {
+	o.GradeKey.Unset()
+}
+
+func (o CreateTradeBlockEvolutionRecipeRequestInputA) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["variantId"] = o.VariantId
+	}
+	if o.Condition.IsSet() {
+		toSerialize["condition"] = o.Condition.Get()
+	}
+	if o.GradeKey.IsSet() {
+		toSerialize["gradeKey"] = o.GradeKey.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTradeBlockEvolutionRecipeRequestInputA struct {
+	value *CreateTradeBlockEvolutionRecipeRequestInputA
+	isSet bool
+}
+
+func (v NullableCreateTradeBlockEvolutionRecipeRequestInputA) Get() *CreateTradeBlockEvolutionRecipeRequestInputA {
+	return v.value
+}
+
+func (v *NullableCreateTradeBlockEvolutionRecipeRequestInputA) Set(val *CreateTradeBlockEvolutionRecipeRequestInputA) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTradeBlockEvolutionRecipeRequestInputA) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTradeBlockEvolutionRecipeRequestInputA) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTradeBlockEvolutionRecipeRequestInputA(val *CreateTradeBlockEvolutionRecipeRequestInputA) *NullableCreateTradeBlockEvolutionRecipeRequestInputA {
+	return &NullableCreateTradeBlockEvolutionRecipeRequestInputA{value: val, isSet: true}
+}
+
+func (v NullableCreateTradeBlockEvolutionRecipeRequestInputA) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTradeBlockEvolutionRecipeRequestInputA) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateTradeBlockEvolutionRecipeRequestInputB struct for CreateTradeBlockEvolutionRecipeRequestInputB
+type CreateTradeBlockEvolutionRecipeRequestInputB struct {
+	VariantId string `json:"variantId"`
+	Condition NullableString `json:"condition,omitempty"`
+	GradeKey NullableString `json:"gradeKey,omitempty"`
+}
+
+// NewCreateTradeBlockEvolutionRecipeRequestInputB instantiates a new CreateTradeBlockEvolutionRecipeRequestInputB object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTradeBlockEvolutionRecipeRequestInputB(variantId string) *CreateTradeBlockEvolutionRecipeRequestInputB {
+	this := CreateTradeBlockEvolutionRecipeRequestInputB{}
+	this.VariantId = variantId
+	return &this
+}
+
+// NewCreateTradeBlockEvolutionRecipeRequestInputBWithDefaults instantiates a new CreateTradeBlockEvolutionRecipeRequestInputB object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTradeBlockEvolutionRecipeRequestInputBWithDefaults() *CreateTradeBlockEvolutionRecipeRequestInputB {
+	this := CreateTradeBlockEvolutionRecipeRequestInputB{}
+	return &this
+}
+
+// GetVariantId returns the VariantId field value
+func (o *CreateTradeBlockEvolutionRecipeRequestInputB) GetVariantId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.VariantId
+}
+
+// GetVariantIdOk returns a tuple with the VariantId field value
+// and a boolean to check if the value has been set.
+func (o *CreateTradeBlockEvolutionRecipeRequestInputB) GetVariantIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.VariantId, true
+}
+
+// SetVariantId sets field value
+func (o *CreateTradeBlockEvolutionRecipeRequestInputB) SetVariantId(v string) {
+	o.VariantId = v
+}
+
+// GetCondition returns the Condition field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockEvolutionRecipeRequestInputB) GetCondition() string {
+	if o == nil || o.Condition.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Condition.Get()
+}
+
+// GetConditionOk returns a tuple with the Condition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockEvolutionRecipeRequestInputB) GetConditionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Condition.Get(), o.Condition.IsSet()
+}
+
+// HasCondition returns a boolean if a field has been set.
+func (o *CreateTradeBlockEvolutionRecipeRequestInputB) HasCondition() bool {
+	if o != nil && o.Condition.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCondition gets a reference to the given NullableString and assigns it to the Condition field.
+func (o *CreateTradeBlockEvolutionRecipeRequestInputB) SetCondition(v string) {
+	o.Condition.Set(&v)
+}
+// SetConditionNil sets the value for Condition to be an explicit nil
+func (o *CreateTradeBlockEvolutionRecipeRequestInputB) SetConditionNil() {
+	o.Condition.Set(nil)
+}
+
+// UnsetCondition ensures that no value is present for Condition, not even an explicit nil
+func (o *CreateTradeBlockEvolutionRecipeRequestInputB) UnsetCondition() {
+	o.Condition.Unset()
+}
+
+// GetGradeKey returns the GradeKey field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockEvolutionRecipeRequestInputB) GetGradeKey() string {
+	if o == nil || o.GradeKey.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.GradeKey.Get()
+}
+
+// GetGradeKeyOk returns a tuple with the GradeKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockEvolutionRecipeRequestInputB) GetGradeKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.GradeKey.Get(), o.GradeKey.IsSet()
+}
+
+// HasGradeKey returns a boolean if a field has been set.
+func (o *CreateTradeBlockEvolutionRecipeRequestInputB) HasGradeKey() bool {
+	if o != nil && o.GradeKey.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGradeKey gets a reference to the given NullableString and assigns it to the GradeKey field.
+func (o *CreateTradeBlockEvolutionRecipeRequestInputB) SetGradeKey(v string) {
+	o.GradeKey.Set(&v)
+}
+// SetGradeKeyNil sets the value for GradeKey to be an explicit nil
+func (o *CreateTradeBlockEvolutionRecipeRequestInputB) SetGradeKeyNil() {
+	o.GradeKey.Set(nil)
+}
+
+// UnsetGradeKey ensures that no value is present for GradeKey, not even an explicit nil
+func (o *CreateTradeBlockEvolutionRecipeRequestInputB) UnsetGradeKey() {
+	o.GradeKey.Unset()
+}
+
+func (o CreateTradeBlockEvolutionRecipeRequestInputB) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["variantId"] = o.VariantId
+	}
+	if o.Condition.IsSet() {
+		toSerialize["condition"] = o.Condition.Get()
+	}
+	if o.GradeKey.IsSet() {
+		toSerialize["gradeKey"] = o.GradeKey.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTradeBlockEvolutionRecipeRequestInputB struct {
+	value *CreateTradeBlockEvolutionRecipeRequestInputB
+	isSet bool
+}
+
+func (v NullableCreateTradeBlockEvolutionRecipeRequestInputB) Get() *CreateTradeBlockEvolutionRecipeRequestInputB {
+	return v.value
+}
+
+func (v *NullableCreateTradeBlockEvolutionRecipeRequestInputB) Set(val *CreateTradeBlockEvolutionRecipeRequestInputB) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTradeBlockEvolutionRecipeRequestInputB) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTradeBlockEvolutionRecipeRequestInputB) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTradeBlockEvolutionRecipeRequestInputB(val *CreateTradeBlockEvolutionRecipeRequestInputB) *NullableCreateTradeBlockEvolutionRecipeRequestInputB {
+	return &NullableCreateTradeBlockEvolutionRecipeRequestInputB{value: val, isSet: true}
+}
+
+func (v NullableCreateTradeBlockEvolutionRecipeRequestInputB) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTradeBlockEvolutionRecipeRequestInputB) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateTradeBlockEvolutionRecipeResponse struct for CreateTradeBlockEvolutionRecipeResponse
 type CreateTradeBlockEvolutionRecipeResponse struct {
 	Recipe CreateTradeBlockEvolutionRecipeResponseRecipe `json:"recipe"`
@@ -233,9 +840,9 @@ type CreateTradeBlockEvolutionRecipeResponseRecipe struct {
 	Active bool `json:"active"`
 	CreatedAt time.Time `json:"createdAt"`
 	UpdatedAt time.Time `json:"updatedAt"`
+	Note NullableString `json:"note,omitempty"`
 	Version float32 `json:"version"`
 	ReviewedAt NullableTime `json:"reviewedAt,omitempty"`
-	Note NullableString `json:"note,omitempty"`
 	MerchantId string `json:"merchantId"`
 	CreatorSubjectId string `json:"creatorSubjectId"`
 	OutputCosmeticId string `json:"outputCosmeticId"`
@@ -395,6 +1002,48 @@ func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) SetUpdatedAt(v time.Time
 	o.UpdatedAt = v
 }
 
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) UnsetNote() {
+	o.Note.Unset()
+}
+
 // GetVersion returns the Version field value
 func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) GetVersion() float32 {
 	if o == nil {
@@ -459,48 +1108,6 @@ func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) SetReviewedAtNil() {
 // UnsetReviewedAt ensures that no value is present for ReviewedAt, not even an explicit nil
 func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) UnsetReviewedAt() {
 	o.ReviewedAt.Unset()
-}
-
-// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) GetNote() string {
-	if o == nil || o.Note.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Note.Get()
-}
-
-// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) GetNoteOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Note.Get(), o.Note.IsSet()
-}
-
-// HasNote returns a boolean if a field has been set.
-func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) HasNote() bool {
-	if o != nil && o.Note.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetNote gets a reference to the given NullableString and assigns it to the Note field.
-func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) SetNote(v string) {
-	o.Note.Set(&v)
-}
-// SetNoteNil sets the value for Note to be an explicit nil
-func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) SetNoteNil() {
-	o.Note.Set(nil)
-}
-
-// UnsetNote ensures that no value is present for Note, not even an explicit nil
-func (o *CreateTradeBlockEvolutionRecipeResponseRecipe) UnsetNote() {
-	o.Note.Unset()
 }
 
 // GetMerchantId returns the MerchantId field value
@@ -868,14 +1475,14 @@ func (o CreateTradeBlockEvolutionRecipeResponseRecipe) MarshalJSON() ([]byte, er
 	if true {
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
 	if true {
 		toSerialize["version"] = o.Version
 	}
 	if o.ReviewedAt.IsSet() {
 		toSerialize["reviewedAt"] = o.ReviewedAt.Get()
-	}
-	if o.Note.IsSet() {
-		toSerialize["note"] = o.Note.Get()
 	}
 	if true {
 		toSerialize["merchantId"] = o.MerchantId
@@ -942,6 +1549,272 @@ func (v NullableCreateTradeBlockEvolutionRecipeResponseRecipe) MarshalJSON() ([]
 }
 
 func (v *NullableCreateTradeBlockEvolutionRecipeResponseRecipe) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateTradeBlockOfferRespondRequest struct for CreateTradeBlockOfferRespondRequest
+type CreateTradeBlockOfferRespondRequest struct {
+	Action string `json:"action"`
+	StripePaymentMethodId NullableString `json:"stripePaymentMethodId,omitempty"`
+	CashCents interface{} `json:"cashCents,omitempty"`
+	CashPayer NullableString `json:"cashPayer,omitempty"`
+	Note NullableString `json:"note,omitempty"`
+}
+
+// NewCreateTradeBlockOfferRespondRequest instantiates a new CreateTradeBlockOfferRespondRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTradeBlockOfferRespondRequest(action string) *CreateTradeBlockOfferRespondRequest {
+	this := CreateTradeBlockOfferRespondRequest{}
+	this.Action = action
+	return &this
+}
+
+// NewCreateTradeBlockOfferRespondRequestWithDefaults instantiates a new CreateTradeBlockOfferRespondRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTradeBlockOfferRespondRequestWithDefaults() *CreateTradeBlockOfferRespondRequest {
+	this := CreateTradeBlockOfferRespondRequest{}
+	return &this
+}
+
+// GetAction returns the Action field value
+func (o *CreateTradeBlockOfferRespondRequest) GetAction() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Action
+}
+
+// GetActionOk returns a tuple with the Action field value
+// and a boolean to check if the value has been set.
+func (o *CreateTradeBlockOfferRespondRequest) GetActionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Action, true
+}
+
+// SetAction sets field value
+func (o *CreateTradeBlockOfferRespondRequest) SetAction(v string) {
+	o.Action = v
+}
+
+// GetStripePaymentMethodId returns the StripePaymentMethodId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockOfferRespondRequest) GetStripePaymentMethodId() string {
+	if o == nil || o.StripePaymentMethodId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StripePaymentMethodId.Get()
+}
+
+// GetStripePaymentMethodIdOk returns a tuple with the StripePaymentMethodId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockOfferRespondRequest) GetStripePaymentMethodIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StripePaymentMethodId.Get(), o.StripePaymentMethodId.IsSet()
+}
+
+// HasStripePaymentMethodId returns a boolean if a field has been set.
+func (o *CreateTradeBlockOfferRespondRequest) HasStripePaymentMethodId() bool {
+	if o != nil && o.StripePaymentMethodId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStripePaymentMethodId gets a reference to the given NullableString and assigns it to the StripePaymentMethodId field.
+func (o *CreateTradeBlockOfferRespondRequest) SetStripePaymentMethodId(v string) {
+	o.StripePaymentMethodId.Set(&v)
+}
+// SetStripePaymentMethodIdNil sets the value for StripePaymentMethodId to be an explicit nil
+func (o *CreateTradeBlockOfferRespondRequest) SetStripePaymentMethodIdNil() {
+	o.StripePaymentMethodId.Set(nil)
+}
+
+// UnsetStripePaymentMethodId ensures that no value is present for StripePaymentMethodId, not even an explicit nil
+func (o *CreateTradeBlockOfferRespondRequest) UnsetStripePaymentMethodId() {
+	o.StripePaymentMethodId.Unset()
+}
+
+// GetCashCents returns the CashCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockOfferRespondRequest) GetCashCents() interface{} {
+	if o == nil  {
+		var ret interface{}
+		return ret
+	}
+	return o.CashCents
+}
+
+// GetCashCentsOk returns a tuple with the CashCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockOfferRespondRequest) GetCashCentsOk() (*interface{}, bool) {
+	if o == nil || o.CashCents == nil {
+		return nil, false
+	}
+	return &o.CashCents, true
+}
+
+// HasCashCents returns a boolean if a field has been set.
+func (o *CreateTradeBlockOfferRespondRequest) HasCashCents() bool {
+	if o != nil && o.CashCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCashCents gets a reference to the given interface{} and assigns it to the CashCents field.
+func (o *CreateTradeBlockOfferRespondRequest) SetCashCents(v interface{}) {
+	o.CashCents = v
+}
+
+// GetCashPayer returns the CashPayer field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockOfferRespondRequest) GetCashPayer() string {
+	if o == nil || o.CashPayer.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CashPayer.Get()
+}
+
+// GetCashPayerOk returns a tuple with the CashPayer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockOfferRespondRequest) GetCashPayerOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CashPayer.Get(), o.CashPayer.IsSet()
+}
+
+// HasCashPayer returns a boolean if a field has been set.
+func (o *CreateTradeBlockOfferRespondRequest) HasCashPayer() bool {
+	if o != nil && o.CashPayer.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCashPayer gets a reference to the given NullableString and assigns it to the CashPayer field.
+func (o *CreateTradeBlockOfferRespondRequest) SetCashPayer(v string) {
+	o.CashPayer.Set(&v)
+}
+// SetCashPayerNil sets the value for CashPayer to be an explicit nil
+func (o *CreateTradeBlockOfferRespondRequest) SetCashPayerNil() {
+	o.CashPayer.Set(nil)
+}
+
+// UnsetCashPayer ensures that no value is present for CashPayer, not even an explicit nil
+func (o *CreateTradeBlockOfferRespondRequest) UnsetCashPayer() {
+	o.CashPayer.Unset()
+}
+
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockOfferRespondRequest) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockOfferRespondRequest) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *CreateTradeBlockOfferRespondRequest) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *CreateTradeBlockOfferRespondRequest) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *CreateTradeBlockOfferRespondRequest) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *CreateTradeBlockOfferRespondRequest) UnsetNote() {
+	o.Note.Unset()
+}
+
+func (o CreateTradeBlockOfferRespondRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["action"] = o.Action
+	}
+	if o.StripePaymentMethodId.IsSet() {
+		toSerialize["stripePaymentMethodId"] = o.StripePaymentMethodId.Get()
+	}
+	if o.CashCents != nil {
+		toSerialize["cashCents"] = o.CashCents
+	}
+	if o.CashPayer.IsSet() {
+		toSerialize["cashPayer"] = o.CashPayer.Get()
+	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTradeBlockOfferRespondRequest struct {
+	value *CreateTradeBlockOfferRespondRequest
+	isSet bool
+}
+
+func (v NullableCreateTradeBlockOfferRespondRequest) Get() *CreateTradeBlockOfferRespondRequest {
+	return v.value
+}
+
+func (v *NullableCreateTradeBlockOfferRespondRequest) Set(val *CreateTradeBlockOfferRespondRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTradeBlockOfferRespondRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTradeBlockOfferRespondRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTradeBlockOfferRespondRequest(val *CreateTradeBlockOfferRespondRequest) *NullableCreateTradeBlockOfferRespondRequest {
+	return &NullableCreateTradeBlockOfferRespondRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateTradeBlockOfferRespondRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTradeBlockOfferRespondRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1176,6 +2049,729 @@ func (v *NullableCreateTradeBlockOfferRespondResponse) UnmarshalJSON(src []byte)
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateTradeBlockPostOfferRequest struct for CreateTradeBlockPostOfferRequest
+type CreateTradeBlockPostOfferRequest struct {
+	ProposerStripePaymentMethodId NullableString `json:"proposerStripePaymentMethodId,omitempty"`
+	CashCents interface{} `json:"cashCents,omitempty"`
+	CashPayer NullableString `json:"cashPayer,omitempty"`
+	Note NullableString `json:"note,omitempty"`
+	FromItems []CreateTradeBlockPostOfferRequestFromItems `json:"fromItems,omitempty"`
+	ToItems []CreateTradeBlockPostOfferRequestFromItems `json:"toItems,omitempty"`
+}
+
+// NewCreateTradeBlockPostOfferRequest instantiates a new CreateTradeBlockPostOfferRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTradeBlockPostOfferRequest() *CreateTradeBlockPostOfferRequest {
+	this := CreateTradeBlockPostOfferRequest{}
+	return &this
+}
+
+// NewCreateTradeBlockPostOfferRequestWithDefaults instantiates a new CreateTradeBlockPostOfferRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTradeBlockPostOfferRequestWithDefaults() *CreateTradeBlockPostOfferRequest {
+	this := CreateTradeBlockPostOfferRequest{}
+	return &this
+}
+
+// GetProposerStripePaymentMethodId returns the ProposerStripePaymentMethodId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockPostOfferRequest) GetProposerStripePaymentMethodId() string {
+	if o == nil || o.ProposerStripePaymentMethodId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ProposerStripePaymentMethodId.Get()
+}
+
+// GetProposerStripePaymentMethodIdOk returns a tuple with the ProposerStripePaymentMethodId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockPostOfferRequest) GetProposerStripePaymentMethodIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ProposerStripePaymentMethodId.Get(), o.ProposerStripePaymentMethodId.IsSet()
+}
+
+// HasProposerStripePaymentMethodId returns a boolean if a field has been set.
+func (o *CreateTradeBlockPostOfferRequest) HasProposerStripePaymentMethodId() bool {
+	if o != nil && o.ProposerStripePaymentMethodId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProposerStripePaymentMethodId gets a reference to the given NullableString and assigns it to the ProposerStripePaymentMethodId field.
+func (o *CreateTradeBlockPostOfferRequest) SetProposerStripePaymentMethodId(v string) {
+	o.ProposerStripePaymentMethodId.Set(&v)
+}
+// SetProposerStripePaymentMethodIdNil sets the value for ProposerStripePaymentMethodId to be an explicit nil
+func (o *CreateTradeBlockPostOfferRequest) SetProposerStripePaymentMethodIdNil() {
+	o.ProposerStripePaymentMethodId.Set(nil)
+}
+
+// UnsetProposerStripePaymentMethodId ensures that no value is present for ProposerStripePaymentMethodId, not even an explicit nil
+func (o *CreateTradeBlockPostOfferRequest) UnsetProposerStripePaymentMethodId() {
+	o.ProposerStripePaymentMethodId.Unset()
+}
+
+// GetCashCents returns the CashCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockPostOfferRequest) GetCashCents() interface{} {
+	if o == nil  {
+		var ret interface{}
+		return ret
+	}
+	return o.CashCents
+}
+
+// GetCashCentsOk returns a tuple with the CashCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockPostOfferRequest) GetCashCentsOk() (*interface{}, bool) {
+	if o == nil || o.CashCents == nil {
+		return nil, false
+	}
+	return &o.CashCents, true
+}
+
+// HasCashCents returns a boolean if a field has been set.
+func (o *CreateTradeBlockPostOfferRequest) HasCashCents() bool {
+	if o != nil && o.CashCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCashCents gets a reference to the given interface{} and assigns it to the CashCents field.
+func (o *CreateTradeBlockPostOfferRequest) SetCashCents(v interface{}) {
+	o.CashCents = v
+}
+
+// GetCashPayer returns the CashPayer field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockPostOfferRequest) GetCashPayer() string {
+	if o == nil || o.CashPayer.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CashPayer.Get()
+}
+
+// GetCashPayerOk returns a tuple with the CashPayer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockPostOfferRequest) GetCashPayerOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CashPayer.Get(), o.CashPayer.IsSet()
+}
+
+// HasCashPayer returns a boolean if a field has been set.
+func (o *CreateTradeBlockPostOfferRequest) HasCashPayer() bool {
+	if o != nil && o.CashPayer.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCashPayer gets a reference to the given NullableString and assigns it to the CashPayer field.
+func (o *CreateTradeBlockPostOfferRequest) SetCashPayer(v string) {
+	o.CashPayer.Set(&v)
+}
+// SetCashPayerNil sets the value for CashPayer to be an explicit nil
+func (o *CreateTradeBlockPostOfferRequest) SetCashPayerNil() {
+	o.CashPayer.Set(nil)
+}
+
+// UnsetCashPayer ensures that no value is present for CashPayer, not even an explicit nil
+func (o *CreateTradeBlockPostOfferRequest) UnsetCashPayer() {
+	o.CashPayer.Unset()
+}
+
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockPostOfferRequest) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockPostOfferRequest) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *CreateTradeBlockPostOfferRequest) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *CreateTradeBlockPostOfferRequest) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *CreateTradeBlockPostOfferRequest) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *CreateTradeBlockPostOfferRequest) UnsetNote() {
+	o.Note.Unset()
+}
+
+// GetFromItems returns the FromItems field value if set, zero value otherwise.
+func (o *CreateTradeBlockPostOfferRequest) GetFromItems() []CreateTradeBlockPostOfferRequestFromItems {
+	if o == nil || o.FromItems == nil {
+		var ret []CreateTradeBlockPostOfferRequestFromItems
+		return ret
+	}
+	return o.FromItems
+}
+
+// GetFromItemsOk returns a tuple with the FromItems field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateTradeBlockPostOfferRequest) GetFromItemsOk() ([]CreateTradeBlockPostOfferRequestFromItems, bool) {
+	if o == nil || o.FromItems == nil {
+		return nil, false
+	}
+	return o.FromItems, true
+}
+
+// HasFromItems returns a boolean if a field has been set.
+func (o *CreateTradeBlockPostOfferRequest) HasFromItems() bool {
+	if o != nil && o.FromItems != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFromItems gets a reference to the given []CreateTradeBlockPostOfferRequestFromItems and assigns it to the FromItems field.
+func (o *CreateTradeBlockPostOfferRequest) SetFromItems(v []CreateTradeBlockPostOfferRequestFromItems) {
+	o.FromItems = v
+}
+
+// GetToItems returns the ToItems field value if set, zero value otherwise.
+func (o *CreateTradeBlockPostOfferRequest) GetToItems() []CreateTradeBlockPostOfferRequestFromItems {
+	if o == nil || o.ToItems == nil {
+		var ret []CreateTradeBlockPostOfferRequestFromItems
+		return ret
+	}
+	return o.ToItems
+}
+
+// GetToItemsOk returns a tuple with the ToItems field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateTradeBlockPostOfferRequest) GetToItemsOk() ([]CreateTradeBlockPostOfferRequestFromItems, bool) {
+	if o == nil || o.ToItems == nil {
+		return nil, false
+	}
+	return o.ToItems, true
+}
+
+// HasToItems returns a boolean if a field has been set.
+func (o *CreateTradeBlockPostOfferRequest) HasToItems() bool {
+	if o != nil && o.ToItems != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetToItems gets a reference to the given []CreateTradeBlockPostOfferRequestFromItems and assigns it to the ToItems field.
+func (o *CreateTradeBlockPostOfferRequest) SetToItems(v []CreateTradeBlockPostOfferRequestFromItems) {
+	o.ToItems = v
+}
+
+func (o CreateTradeBlockPostOfferRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ProposerStripePaymentMethodId.IsSet() {
+		toSerialize["proposerStripePaymentMethodId"] = o.ProposerStripePaymentMethodId.Get()
+	}
+	if o.CashCents != nil {
+		toSerialize["cashCents"] = o.CashCents
+	}
+	if o.CashPayer.IsSet() {
+		toSerialize["cashPayer"] = o.CashPayer.Get()
+	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
+	if o.FromItems != nil {
+		toSerialize["fromItems"] = o.FromItems
+	}
+	if o.ToItems != nil {
+		toSerialize["toItems"] = o.ToItems
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTradeBlockPostOfferRequest struct {
+	value *CreateTradeBlockPostOfferRequest
+	isSet bool
+}
+
+func (v NullableCreateTradeBlockPostOfferRequest) Get() *CreateTradeBlockPostOfferRequest {
+	return v.value
+}
+
+func (v *NullableCreateTradeBlockPostOfferRequest) Set(val *CreateTradeBlockPostOfferRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTradeBlockPostOfferRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTradeBlockPostOfferRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTradeBlockPostOfferRequest(val *CreateTradeBlockPostOfferRequest) *NullableCreateTradeBlockPostOfferRequest {
+	return &NullableCreateTradeBlockPostOfferRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateTradeBlockPostOfferRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTradeBlockPostOfferRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateTradeBlockPostOfferRequestFromItems struct for CreateTradeBlockPostOfferRequestFromItems
+type CreateTradeBlockPostOfferRequestFromItems struct {
+	VariantId string `json:"variantId"`
+	Condition *string `json:"condition,omitempty"`
+	GradeKey NullableString `json:"gradeKey,omitempty"`
+	PortfolioId NullableString `json:"portfolioId,omitempty"`
+}
+
+// NewCreateTradeBlockPostOfferRequestFromItems instantiates a new CreateTradeBlockPostOfferRequestFromItems object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTradeBlockPostOfferRequestFromItems(variantId string) *CreateTradeBlockPostOfferRequestFromItems {
+	this := CreateTradeBlockPostOfferRequestFromItems{}
+	this.VariantId = variantId
+	return &this
+}
+
+// NewCreateTradeBlockPostOfferRequestFromItemsWithDefaults instantiates a new CreateTradeBlockPostOfferRequestFromItems object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTradeBlockPostOfferRequestFromItemsWithDefaults() *CreateTradeBlockPostOfferRequestFromItems {
+	this := CreateTradeBlockPostOfferRequestFromItems{}
+	return &this
+}
+
+// GetVariantId returns the VariantId field value
+func (o *CreateTradeBlockPostOfferRequestFromItems) GetVariantId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.VariantId
+}
+
+// GetVariantIdOk returns a tuple with the VariantId field value
+// and a boolean to check if the value has been set.
+func (o *CreateTradeBlockPostOfferRequestFromItems) GetVariantIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.VariantId, true
+}
+
+// SetVariantId sets field value
+func (o *CreateTradeBlockPostOfferRequestFromItems) SetVariantId(v string) {
+	o.VariantId = v
+}
+
+// GetCondition returns the Condition field value if set, zero value otherwise.
+func (o *CreateTradeBlockPostOfferRequestFromItems) GetCondition() string {
+	if o == nil || o.Condition == nil {
+		var ret string
+		return ret
+	}
+	return *o.Condition
+}
+
+// GetConditionOk returns a tuple with the Condition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateTradeBlockPostOfferRequestFromItems) GetConditionOk() (*string, bool) {
+	if o == nil || o.Condition == nil {
+		return nil, false
+	}
+	return o.Condition, true
+}
+
+// HasCondition returns a boolean if a field has been set.
+func (o *CreateTradeBlockPostOfferRequestFromItems) HasCondition() bool {
+	if o != nil && o.Condition != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCondition gets a reference to the given string and assigns it to the Condition field.
+func (o *CreateTradeBlockPostOfferRequestFromItems) SetCondition(v string) {
+	o.Condition = &v
+}
+
+// GetGradeKey returns the GradeKey field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockPostOfferRequestFromItems) GetGradeKey() string {
+	if o == nil || o.GradeKey.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.GradeKey.Get()
+}
+
+// GetGradeKeyOk returns a tuple with the GradeKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockPostOfferRequestFromItems) GetGradeKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.GradeKey.Get(), o.GradeKey.IsSet()
+}
+
+// HasGradeKey returns a boolean if a field has been set.
+func (o *CreateTradeBlockPostOfferRequestFromItems) HasGradeKey() bool {
+	if o != nil && o.GradeKey.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGradeKey gets a reference to the given NullableString and assigns it to the GradeKey field.
+func (o *CreateTradeBlockPostOfferRequestFromItems) SetGradeKey(v string) {
+	o.GradeKey.Set(&v)
+}
+// SetGradeKeyNil sets the value for GradeKey to be an explicit nil
+func (o *CreateTradeBlockPostOfferRequestFromItems) SetGradeKeyNil() {
+	o.GradeKey.Set(nil)
+}
+
+// UnsetGradeKey ensures that no value is present for GradeKey, not even an explicit nil
+func (o *CreateTradeBlockPostOfferRequestFromItems) UnsetGradeKey() {
+	o.GradeKey.Unset()
+}
+
+// GetPortfolioId returns the PortfolioId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockPostOfferRequestFromItems) GetPortfolioId() string {
+	if o == nil || o.PortfolioId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PortfolioId.Get()
+}
+
+// GetPortfolioIdOk returns a tuple with the PortfolioId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockPostOfferRequestFromItems) GetPortfolioIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PortfolioId.Get(), o.PortfolioId.IsSet()
+}
+
+// HasPortfolioId returns a boolean if a field has been set.
+func (o *CreateTradeBlockPostOfferRequestFromItems) HasPortfolioId() bool {
+	if o != nil && o.PortfolioId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPortfolioId gets a reference to the given NullableString and assigns it to the PortfolioId field.
+func (o *CreateTradeBlockPostOfferRequestFromItems) SetPortfolioId(v string) {
+	o.PortfolioId.Set(&v)
+}
+// SetPortfolioIdNil sets the value for PortfolioId to be an explicit nil
+func (o *CreateTradeBlockPostOfferRequestFromItems) SetPortfolioIdNil() {
+	o.PortfolioId.Set(nil)
+}
+
+// UnsetPortfolioId ensures that no value is present for PortfolioId, not even an explicit nil
+func (o *CreateTradeBlockPostOfferRequestFromItems) UnsetPortfolioId() {
+	o.PortfolioId.Unset()
+}
+
+func (o CreateTradeBlockPostOfferRequestFromItems) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["variantId"] = o.VariantId
+	}
+	if o.Condition != nil {
+		toSerialize["condition"] = o.Condition
+	}
+	if o.GradeKey.IsSet() {
+		toSerialize["gradeKey"] = o.GradeKey.Get()
+	}
+	if o.PortfolioId.IsSet() {
+		toSerialize["portfolioId"] = o.PortfolioId.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTradeBlockPostOfferRequestFromItems struct {
+	value *CreateTradeBlockPostOfferRequestFromItems
+	isSet bool
+}
+
+func (v NullableCreateTradeBlockPostOfferRequestFromItems) Get() *CreateTradeBlockPostOfferRequestFromItems {
+	return v.value
+}
+
+func (v *NullableCreateTradeBlockPostOfferRequestFromItems) Set(val *CreateTradeBlockPostOfferRequestFromItems) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTradeBlockPostOfferRequestFromItems) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTradeBlockPostOfferRequestFromItems) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTradeBlockPostOfferRequestFromItems(val *CreateTradeBlockPostOfferRequestFromItems) *NullableCreateTradeBlockPostOfferRequestFromItems {
+	return &NullableCreateTradeBlockPostOfferRequestFromItems{value: val, isSet: true}
+}
+
+func (v NullableCreateTradeBlockPostOfferRequestFromItems) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTradeBlockPostOfferRequestFromItems) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateTradeBlockSetRecipeRequest struct for CreateTradeBlockSetRecipeRequest
+type CreateTradeBlockSetRecipeRequest struct {
+	Name string `json:"name"`
+	Members []CreateTradeBlockEvolutionRecipeRequestInputA `json:"members"`
+	OutputCosmeticId string `json:"outputCosmeticId"`
+	Note NullableString `json:"note,omitempty"`
+}
+
+// NewCreateTradeBlockSetRecipeRequest instantiates a new CreateTradeBlockSetRecipeRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTradeBlockSetRecipeRequest(name string, members []CreateTradeBlockEvolutionRecipeRequestInputA, outputCosmeticId string) *CreateTradeBlockSetRecipeRequest {
+	this := CreateTradeBlockSetRecipeRequest{}
+	this.Name = name
+	this.Members = members
+	this.OutputCosmeticId = outputCosmeticId
+	return &this
+}
+
+// NewCreateTradeBlockSetRecipeRequestWithDefaults instantiates a new CreateTradeBlockSetRecipeRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTradeBlockSetRecipeRequestWithDefaults() *CreateTradeBlockSetRecipeRequest {
+	this := CreateTradeBlockSetRecipeRequest{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateTradeBlockSetRecipeRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateTradeBlockSetRecipeRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateTradeBlockSetRecipeRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetMembers returns the Members field value
+func (o *CreateTradeBlockSetRecipeRequest) GetMembers() []CreateTradeBlockEvolutionRecipeRequestInputA {
+	if o == nil {
+		var ret []CreateTradeBlockEvolutionRecipeRequestInputA
+		return ret
+	}
+
+	return o.Members
+}
+
+// GetMembersOk returns a tuple with the Members field value
+// and a boolean to check if the value has been set.
+func (o *CreateTradeBlockSetRecipeRequest) GetMembersOk() ([]CreateTradeBlockEvolutionRecipeRequestInputA, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Members, true
+}
+
+// SetMembers sets field value
+func (o *CreateTradeBlockSetRecipeRequest) SetMembers(v []CreateTradeBlockEvolutionRecipeRequestInputA) {
+	o.Members = v
+}
+
+// GetOutputCosmeticId returns the OutputCosmeticId field value
+func (o *CreateTradeBlockSetRecipeRequest) GetOutputCosmeticId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.OutputCosmeticId
+}
+
+// GetOutputCosmeticIdOk returns a tuple with the OutputCosmeticId field value
+// and a boolean to check if the value has been set.
+func (o *CreateTradeBlockSetRecipeRequest) GetOutputCosmeticIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OutputCosmeticId, true
+}
+
+// SetOutputCosmeticId sets field value
+func (o *CreateTradeBlockSetRecipeRequest) SetOutputCosmeticId(v string) {
+	o.OutputCosmeticId = v
+}
+
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockSetRecipeRequest) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockSetRecipeRequest) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *CreateTradeBlockSetRecipeRequest) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *CreateTradeBlockSetRecipeRequest) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *CreateTradeBlockSetRecipeRequest) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *CreateTradeBlockSetRecipeRequest) UnsetNote() {
+	o.Note.Unset()
+}
+
+func (o CreateTradeBlockSetRecipeRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["members"] = o.Members
+	}
+	if true {
+		toSerialize["outputCosmeticId"] = o.OutputCosmeticId
+	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTradeBlockSetRecipeRequest struct {
+	value *CreateTradeBlockSetRecipeRequest
+	isSet bool
+}
+
+func (v NullableCreateTradeBlockSetRecipeRequest) Get() *CreateTradeBlockSetRecipeRequest {
+	return v.value
+}
+
+func (v *NullableCreateTradeBlockSetRecipeRequest) Set(val *CreateTradeBlockSetRecipeRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTradeBlockSetRecipeRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTradeBlockSetRecipeRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTradeBlockSetRecipeRequest(val *CreateTradeBlockSetRecipeRequest) *NullableCreateTradeBlockSetRecipeRequest {
+	return &NullableCreateTradeBlockSetRecipeRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateTradeBlockSetRecipeRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTradeBlockSetRecipeRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateTradeBlockSetRecipeResponse struct for CreateTradeBlockSetRecipeResponse
 type CreateTradeBlockSetRecipeResponse struct {
 	Recipe CreateTradeBlockSetRecipeResponseRecipe `json:"recipe"`
@@ -1274,10 +2870,10 @@ type CreateTradeBlockSetRecipeResponseRecipe struct {
 	Active bool `json:"active"`
 	CreatedAt time.Time `json:"createdAt"`
 	UpdatedAt time.Time `json:"updatedAt"`
+	Note NullableString `json:"note,omitempty"`
 	Version float32 `json:"version"`
 	ReviewedAt NullableTime `json:"reviewedAt,omitempty"`
-	Note NullableString `json:"note,omitempty"`
-	Members []CreateTradeBlockSetRecipeResponseRecipeMembers `json:"members"`
+	Members []CreateTradeBlockEvolutionRecipeRequestInputA `json:"members"`
 	MerchantId string `json:"merchantId"`
 	CreatorSubjectId string `json:"creatorSubjectId"`
 	OutputCosmeticId string `json:"outputCosmeticId"`
@@ -1288,7 +2884,7 @@ type CreateTradeBlockSetRecipeResponseRecipe struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateTradeBlockSetRecipeResponseRecipe(id string, name string, active bool, createdAt time.Time, updatedAt time.Time, version float32, members []CreateTradeBlockSetRecipeResponseRecipeMembers, merchantId string, creatorSubjectId string, outputCosmeticId string) *CreateTradeBlockSetRecipeResponseRecipe {
+func NewCreateTradeBlockSetRecipeResponseRecipe(id string, name string, active bool, createdAt time.Time, updatedAt time.Time, version float32, members []CreateTradeBlockEvolutionRecipeRequestInputA, merchantId string, creatorSubjectId string, outputCosmeticId string) *CreateTradeBlockSetRecipeResponseRecipe {
 	this := CreateTradeBlockSetRecipeResponseRecipe{}
 	this.Id = id
 	this.Name = name
@@ -1431,6 +3027,48 @@ func (o *CreateTradeBlockSetRecipeResponseRecipe) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt = v
 }
 
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTradeBlockSetRecipeResponseRecipe) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTradeBlockSetRecipeResponseRecipe) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *CreateTradeBlockSetRecipeResponseRecipe) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *CreateTradeBlockSetRecipeResponseRecipe) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *CreateTradeBlockSetRecipeResponseRecipe) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *CreateTradeBlockSetRecipeResponseRecipe) UnsetNote() {
+	o.Note.Unset()
+}
+
 // GetVersion returns the Version field value
 func (o *CreateTradeBlockSetRecipeResponseRecipe) GetVersion() float32 {
 	if o == nil {
@@ -1497,52 +3135,10 @@ func (o *CreateTradeBlockSetRecipeResponseRecipe) UnsetReviewedAt() {
 	o.ReviewedAt.Unset()
 }
 
-// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateTradeBlockSetRecipeResponseRecipe) GetNote() string {
-	if o == nil || o.Note.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Note.Get()
-}
-
-// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateTradeBlockSetRecipeResponseRecipe) GetNoteOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Note.Get(), o.Note.IsSet()
-}
-
-// HasNote returns a boolean if a field has been set.
-func (o *CreateTradeBlockSetRecipeResponseRecipe) HasNote() bool {
-	if o != nil && o.Note.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetNote gets a reference to the given NullableString and assigns it to the Note field.
-func (o *CreateTradeBlockSetRecipeResponseRecipe) SetNote(v string) {
-	o.Note.Set(&v)
-}
-// SetNoteNil sets the value for Note to be an explicit nil
-func (o *CreateTradeBlockSetRecipeResponseRecipe) SetNoteNil() {
-	o.Note.Set(nil)
-}
-
-// UnsetNote ensures that no value is present for Note, not even an explicit nil
-func (o *CreateTradeBlockSetRecipeResponseRecipe) UnsetNote() {
-	o.Note.Unset()
-}
-
 // GetMembers returns the Members field value
-func (o *CreateTradeBlockSetRecipeResponseRecipe) GetMembers() []CreateTradeBlockSetRecipeResponseRecipeMembers {
+func (o *CreateTradeBlockSetRecipeResponseRecipe) GetMembers() []CreateTradeBlockEvolutionRecipeRequestInputA {
 	if o == nil {
-		var ret []CreateTradeBlockSetRecipeResponseRecipeMembers
+		var ret []CreateTradeBlockEvolutionRecipeRequestInputA
 		return ret
 	}
 
@@ -1551,7 +3147,7 @@ func (o *CreateTradeBlockSetRecipeResponseRecipe) GetMembers() []CreateTradeBloc
 
 // GetMembersOk returns a tuple with the Members field value
 // and a boolean to check if the value has been set.
-func (o *CreateTradeBlockSetRecipeResponseRecipe) GetMembersOk() ([]CreateTradeBlockSetRecipeResponseRecipeMembers, bool) {
+func (o *CreateTradeBlockSetRecipeResponseRecipe) GetMembersOk() ([]CreateTradeBlockEvolutionRecipeRequestInputA, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1559,7 +3155,7 @@ func (o *CreateTradeBlockSetRecipeResponseRecipe) GetMembersOk() ([]CreateTradeB
 }
 
 // SetMembers sets field value
-func (o *CreateTradeBlockSetRecipeResponseRecipe) SetMembers(v []CreateTradeBlockSetRecipeResponseRecipeMembers) {
+func (o *CreateTradeBlockSetRecipeResponseRecipe) SetMembers(v []CreateTradeBlockEvolutionRecipeRequestInputA) {
 	o.Members = v
 }
 
@@ -1694,14 +3290,14 @@ func (o CreateTradeBlockSetRecipeResponseRecipe) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
 	if true {
 		toSerialize["version"] = o.Version
 	}
 	if o.ReviewedAt.IsSet() {
 		toSerialize["reviewedAt"] = o.ReviewedAt.Get()
-	}
-	if o.Note.IsSet() {
-		toSerialize["note"] = o.Note.Get()
 	}
 	if true {
 		toSerialize["members"] = o.Members
@@ -1753,189 +3349,6 @@ func (v NullableCreateTradeBlockSetRecipeResponseRecipe) MarshalJSON() ([]byte, 
 }
 
 func (v *NullableCreateTradeBlockSetRecipeResponseRecipe) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateTradeBlockSetRecipeResponseRecipeMembers struct for CreateTradeBlockSetRecipeResponseRecipeMembers
-type CreateTradeBlockSetRecipeResponseRecipeMembers struct {
-	VariantId string `json:"variantId"`
-	Condition NullableString `json:"condition,omitempty"`
-	GradeKey NullableString `json:"gradeKey,omitempty"`
-}
-
-// NewCreateTradeBlockSetRecipeResponseRecipeMembers instantiates a new CreateTradeBlockSetRecipeResponseRecipeMembers object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateTradeBlockSetRecipeResponseRecipeMembers(variantId string) *CreateTradeBlockSetRecipeResponseRecipeMembers {
-	this := CreateTradeBlockSetRecipeResponseRecipeMembers{}
-	this.VariantId = variantId
-	return &this
-}
-
-// NewCreateTradeBlockSetRecipeResponseRecipeMembersWithDefaults instantiates a new CreateTradeBlockSetRecipeResponseRecipeMembers object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateTradeBlockSetRecipeResponseRecipeMembersWithDefaults() *CreateTradeBlockSetRecipeResponseRecipeMembers {
-	this := CreateTradeBlockSetRecipeResponseRecipeMembers{}
-	return &this
-}
-
-// GetVariantId returns the VariantId field value
-func (o *CreateTradeBlockSetRecipeResponseRecipeMembers) GetVariantId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.VariantId
-}
-
-// GetVariantIdOk returns a tuple with the VariantId field value
-// and a boolean to check if the value has been set.
-func (o *CreateTradeBlockSetRecipeResponseRecipeMembers) GetVariantIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.VariantId, true
-}
-
-// SetVariantId sets field value
-func (o *CreateTradeBlockSetRecipeResponseRecipeMembers) SetVariantId(v string) {
-	o.VariantId = v
-}
-
-// GetCondition returns the Condition field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateTradeBlockSetRecipeResponseRecipeMembers) GetCondition() string {
-	if o == nil || o.Condition.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Condition.Get()
-}
-
-// GetConditionOk returns a tuple with the Condition field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateTradeBlockSetRecipeResponseRecipeMembers) GetConditionOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Condition.Get(), o.Condition.IsSet()
-}
-
-// HasCondition returns a boolean if a field has been set.
-func (o *CreateTradeBlockSetRecipeResponseRecipeMembers) HasCondition() bool {
-	if o != nil && o.Condition.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCondition gets a reference to the given NullableString and assigns it to the Condition field.
-func (o *CreateTradeBlockSetRecipeResponseRecipeMembers) SetCondition(v string) {
-	o.Condition.Set(&v)
-}
-// SetConditionNil sets the value for Condition to be an explicit nil
-func (o *CreateTradeBlockSetRecipeResponseRecipeMembers) SetConditionNil() {
-	o.Condition.Set(nil)
-}
-
-// UnsetCondition ensures that no value is present for Condition, not even an explicit nil
-func (o *CreateTradeBlockSetRecipeResponseRecipeMembers) UnsetCondition() {
-	o.Condition.Unset()
-}
-
-// GetGradeKey returns the GradeKey field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateTradeBlockSetRecipeResponseRecipeMembers) GetGradeKey() string {
-	if o == nil || o.GradeKey.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.GradeKey.Get()
-}
-
-// GetGradeKeyOk returns a tuple with the GradeKey field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateTradeBlockSetRecipeResponseRecipeMembers) GetGradeKeyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.GradeKey.Get(), o.GradeKey.IsSet()
-}
-
-// HasGradeKey returns a boolean if a field has been set.
-func (o *CreateTradeBlockSetRecipeResponseRecipeMembers) HasGradeKey() bool {
-	if o != nil && o.GradeKey.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetGradeKey gets a reference to the given NullableString and assigns it to the GradeKey field.
-func (o *CreateTradeBlockSetRecipeResponseRecipeMembers) SetGradeKey(v string) {
-	o.GradeKey.Set(&v)
-}
-// SetGradeKeyNil sets the value for GradeKey to be an explicit nil
-func (o *CreateTradeBlockSetRecipeResponseRecipeMembers) SetGradeKeyNil() {
-	o.GradeKey.Set(nil)
-}
-
-// UnsetGradeKey ensures that no value is present for GradeKey, not even an explicit nil
-func (o *CreateTradeBlockSetRecipeResponseRecipeMembers) UnsetGradeKey() {
-	o.GradeKey.Unset()
-}
-
-func (o CreateTradeBlockSetRecipeResponseRecipeMembers) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["variantId"] = o.VariantId
-	}
-	if o.Condition.IsSet() {
-		toSerialize["condition"] = o.Condition.Get()
-	}
-	if o.GradeKey.IsSet() {
-		toSerialize["gradeKey"] = o.GradeKey.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateTradeBlockSetRecipeResponseRecipeMembers struct {
-	value *CreateTradeBlockSetRecipeResponseRecipeMembers
-	isSet bool
-}
-
-func (v NullableCreateTradeBlockSetRecipeResponseRecipeMembers) Get() *CreateTradeBlockSetRecipeResponseRecipeMembers {
-	return v.value
-}
-
-func (v *NullableCreateTradeBlockSetRecipeResponseRecipeMembers) Set(val *CreateTradeBlockSetRecipeResponseRecipeMembers) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateTradeBlockSetRecipeResponseRecipeMembers) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateTradeBlockSetRecipeResponseRecipeMembers) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateTradeBlockSetRecipeResponseRecipeMembers(val *CreateTradeBlockSetRecipeResponseRecipeMembers) *NullableCreateTradeBlockSetRecipeResponseRecipeMembers {
-	return &NullableCreateTradeBlockSetRecipeResponseRecipeMembers{value: val, isSet: true}
-}
-
-func (v NullableCreateTradeBlockSetRecipeResponseRecipeMembers) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateTradeBlockSetRecipeResponseRecipeMembers) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

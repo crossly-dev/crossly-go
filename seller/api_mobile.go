@@ -186,8 +186,13 @@ func (a *MobileApiService) CreateMobilePushTestExecute(r ApiCreateMobilePushTest
 type ApiCreateMobilePushTokenRequest struct {
 	ctx context.Context
 	ApiService *MobileApiService
+	createMobilePushTokenRequest *CreateMobilePushTokenRequest
 }
 
+func (r ApiCreateMobilePushTokenRequest) CreateMobilePushTokenRequest(createMobilePushTokenRequest CreateMobilePushTokenRequest) ApiCreateMobilePushTokenRequest {
+	r.createMobilePushTokenRequest = &createMobilePushTokenRequest
+	return r
+}
 
 func (r ApiCreateMobilePushTokenRequest) Execute() (*OkResponse, *http.Response, error) {
 	return r.ApiService.CreateMobilePushTokenExecute(r)
@@ -226,9 +231,12 @@ func (a *MobileApiService) CreateMobilePushTokenExecute(r ApiCreateMobilePushTok
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createMobilePushTokenRequest == nil {
+		return localVarReturnValue, nil, reportError("createMobilePushTokenRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -244,6 +252,8 @@ func (a *MobileApiService) CreateMobilePushTokenExecute(r ApiCreateMobilePushTok
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createMobilePushTokenRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

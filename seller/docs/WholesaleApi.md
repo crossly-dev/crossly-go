@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**CreateWholesaleBuyerInvite**](WholesaleApi.md#CreateWholesaleBuyerInvite) | **Post** /v1/wholesale/buyers/invite | Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
 [**CreateWholesaleBuyerRemove**](WholesaleApi.md#CreateWholesaleBuyerRemove) | **Post** /v1/wholesale/buyers/remove | Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
 [**CreateWholesaleCatalog**](WholesaleApi.md#CreateWholesaleCatalog) | **Post** /v1/wholesale/catalogs | Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \&quot;private\&quot; is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
+[**CreateWholesaleCatalogAccessResend**](WholesaleApi.md#CreateWholesaleCatalogAccessResend) | **Post** /v1/wholesale/catalogs/{id}/access/{grantId}/resend | Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
 [**CreateWholesaleCatalogItem**](WholesaleApi.md#CreateWholesaleCatalogItem) | **Post** /v1/wholesale/catalogs/{id}/items | Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
 [**CreateWholesaleDrop**](WholesaleApi.md#CreateWholesaleDrop) | **Post** /v1/wholesale/drops | Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \&quot;scheduled\&quot;.
 [**CreateWholesaleDropRelease**](WholesaleApi.md#CreateWholesaleDropRelease) | **Post** /v1/wholesale/drops/{id}/release | Release a live pre-book: every reserved balance becomes an invoice on account to its buyer (due in the drop balanceNetDays), emailed, and the drop ends. Safe to retry: only balances not yet invoiced are invoiced. Returns { invoiced, balanceCents, invoiceIds }.
@@ -26,6 +27,7 @@ Method | HTTP request | Description
 [**CreateWholesaleTierBulk**](WholesaleApi.md#CreateWholesaleTierBulk) | **Post** /v1/wholesale/tiers/bulk | One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing&#39;s own price. Returns how many were updated and which were skipped and why.
 [**DeleteWholesaleBuyerTerm**](WholesaleApi.md#DeleteWholesaleBuyerTerm) | **Delete** /v1/wholesale/buyers/{buyerUserId}/terms | Switch a buyer&#39;s account terms off. Invoices already issued are unaffected.
 [**DeleteWholesaleCatalog**](WholesaleApi.md#DeleteWholesaleCatalog) | **Delete** /v1/wholesale/catalogs/{id} | Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
+[**DeleteWholesaleCatalogAccess**](WholesaleApi.md#DeleteWholesaleCatalogAccess) | **Delete** /v1/wholesale/catalogs/{id}/access/{grantId} | Revoke one buyer&#39;s (or invited address&#39;s) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
 [**DeleteWholesaleCatalogItem**](WholesaleApi.md#DeleteWholesaleCatalogItem) | **Delete** /v1/wholesale/catalogs/{id}/items/{platformListingId} | Take an item out of a catalog. The listing itself is untouched.
 [**DeleteWholesaleGroup**](WholesaleApi.md#DeleteWholesaleGroup) | **Delete** /v1/wholesale/groups/{id} | Delete a customer group. Its members keep any other group or account rate.
 [**DeleteWholesaleGroupMember**](WholesaleApi.md#DeleteWholesaleGroupMember) | **Delete** /v1/wholesale/groups/{id}/members/{buyerUserId} | Take a buyer out of a group.
@@ -65,7 +67,7 @@ Method | HTTP request | Description
 
 ## CreateWholesaleBuyerInvite
 
-> CreateWholesaleBuyerInviteResponse CreateWholesaleBuyerInvite(ctx).Execute()
+> CreateWholesaleBuyerInviteResponse CreateWholesaleBuyerInvite(ctx).CreateWholesaleBuyerInviteRequest(createWholesaleBuyerInviteRequest).Execute()
 
 Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
 
@@ -82,10 +84,11 @@ import (
 )
 
 func main() {
+    createWholesaleBuyerInviteRequest := *openapiclient.NewCreateWholesaleBuyerInviteRequest("Email_example", []string{"CatalogIds_example"}) // CreateWholesaleBuyerInviteRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.CreateWholesaleBuyerInvite(context.Background()).Execute()
+    resp, r, err := apiClient.WholesaleApi.CreateWholesaleBuyerInvite(context.Background()).CreateWholesaleBuyerInviteRequest(createWholesaleBuyerInviteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.CreateWholesaleBuyerInvite``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -97,12 +100,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWholesaleBuyerInviteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleBuyerInviteRequest** | **CreateWholesaleBuyerInviteRequest** |  | 
 
 ### Return type
 
@@ -114,7 +121,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleBuyerInvite
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -123,7 +130,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleBuyerInvite
 
 ## CreateWholesaleBuyerRemove
 
-> CreateWholesaleBuyerRemoveResponse CreateWholesaleBuyerRemove(ctx).Execute()
+> CreateWholesaleBuyerRemoveResponse CreateWholesaleBuyerRemove(ctx).CreateWholesaleBuyerRemoveRequest(createWholesaleBuyerRemoveRequest).Execute()
 
 Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
 
@@ -140,10 +147,11 @@ import (
 )
 
 func main() {
+    createWholesaleBuyerRemoveRequest := *openapiclient.NewCreateWholesaleBuyerRemoveRequest() // CreateWholesaleBuyerRemoveRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.CreateWholesaleBuyerRemove(context.Background()).Execute()
+    resp, r, err := apiClient.WholesaleApi.CreateWholesaleBuyerRemove(context.Background()).CreateWholesaleBuyerRemoveRequest(createWholesaleBuyerRemoveRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.CreateWholesaleBuyerRemove``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -155,12 +163,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWholesaleBuyerRemoveRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleBuyerRemoveRequest** | **CreateWholesaleBuyerRemoveRequest** |  | 
 
 ### Return type
 
@@ -172,7 +184,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleBuyerRemove
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -181,7 +193,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleBuyerRemove
 
 ## CreateWholesaleCatalog
 
-> CreateWholesaleCatalogResponse CreateWholesaleCatalog(ctx).Execute()
+> CreateWholesaleCatalogResponse CreateWholesaleCatalog(ctx).CreateWholesaleCatalogRequest(createWholesaleCatalogRequest).Execute()
 
 Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \"private\" is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
 
@@ -198,10 +210,11 @@ import (
 )
 
 func main() {
+    createWholesaleCatalogRequest := *openapiclient.NewCreateWholesaleCatalogRequest("Name_example") // CreateWholesaleCatalogRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.CreateWholesaleCatalog(context.Background()).Execute()
+    resp, r, err := apiClient.WholesaleApi.CreateWholesaleCatalog(context.Background()).CreateWholesaleCatalogRequest(createWholesaleCatalogRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.CreateWholesaleCatalog``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -213,16 +226,90 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWholesaleCatalogRequest struct via the builder pattern
 
 
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleCatalogRequest** | **CreateWholesaleCatalogRequest** |  | 
+
 ### Return type
 
 **CreateWholesaleCatalogResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateWholesaleCatalogAccessResend
+
+> CreateWholesaleCatalogAccessResendResponse CreateWholesaleCatalogAccessResend(ctx, id, grantId).Execute()
+
+Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+    grantId := "grantId_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.WholesaleApi.CreateWholesaleCatalogAccessResend(context.Background(), id, grantId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.CreateWholesaleCatalogAccessResend``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateWholesaleCatalogAccessResend`: CreateWholesaleCatalogAccessResendResponse
+    fmt.Fprintf(os.Stdout, "Response from `WholesaleApi.CreateWholesaleCatalogAccessResend`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+**grantId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateWholesaleCatalogAccessResendRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+**CreateWholesaleCatalogAccessResendResponse**
 
 ### Authorization
 
@@ -239,7 +326,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleCatalogRequ
 
 ## CreateWholesaleCatalogItem
 
-> CreateWholesaleCatalogItemResponse CreateWholesaleCatalogItem(ctx, id).Execute()
+> CreateWholesaleCatalogItemResponse CreateWholesaleCatalogItem(ctx, id).CreateWholesaleCatalogItemRequest(createWholesaleCatalogItemRequest).Execute()
 
 Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
 
@@ -257,10 +344,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWholesaleCatalogItemRequest := *openapiclient.NewCreateWholesaleCatalogItemRequest([]openapiclient.CreateWholesaleCatalogItemRequestItems{*openapiclient.NewCreateWholesaleCatalogItemRequestItems("PlatformListingId_example")}) // CreateWholesaleCatalogItemRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.CreateWholesaleCatalogItem(context.Background(), id).Execute()
+    resp, r, err := apiClient.WholesaleApi.CreateWholesaleCatalogItem(context.Background(), id).CreateWholesaleCatalogItemRequest(createWholesaleCatalogItemRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.CreateWholesaleCatalogItem``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -286,6 +374,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleCatalogItem
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWholesaleCatalogItemRequest** | **CreateWholesaleCatalogItemRequest** |  | 
 
 ### Return type
 
@@ -297,7 +386,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -306,7 +395,7 @@ Name | Type | Description  | Notes
 
 ## CreateWholesaleDrop
 
-> CreateWholesaleDropResponse CreateWholesaleDrop(ctx).Execute()
+> CreateWholesaleDropResponse CreateWholesaleDrop(ctx).CreateWholesaleDropRequest(createWholesaleDropRequest).Execute()
 
 Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \"scheduled\".
 
@@ -323,10 +412,11 @@ import (
 )
 
 func main() {
+    createWholesaleDropRequest := *openapiclient.NewCreateWholesaleDropRequest("Name_example", "DropAt_example", "Audience_example") // CreateWholesaleDropRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.CreateWholesaleDrop(context.Background()).Execute()
+    resp, r, err := apiClient.WholesaleApi.CreateWholesaleDrop(context.Background()).CreateWholesaleDropRequest(createWholesaleDropRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.CreateWholesaleDrop``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -338,12 +428,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWholesaleDropRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleDropRequest** | **CreateWholesaleDropRequest** |  | 
 
 ### Return type
 
@@ -355,7 +449,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleDropRequest
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -431,7 +525,7 @@ Name | Type | Description  | Notes
 
 ## CreateWholesaleFreightRequestAnswer
 
-> CreateWholesaleFreightRequestAnswerResponse CreateWholesaleFreightRequestAnswer(ctx, id).Execute()
+> CreateWholesaleFreightRequestAnswerResponse CreateWholesaleFreightRequestAnswer(ctx, id).CreateWholesaleFreightRequestAnswerRequest(createWholesaleFreightRequestAnswerRequest).Execute()
 
 Answer an open freight request with a figure in CENTS (and an optional note).
 
@@ -449,10 +543,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWholesaleFreightRequestAnswerRequest := *openapiclient.NewCreateWholesaleFreightRequestAnswerRequest(float32(123)) // CreateWholesaleFreightRequestAnswerRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.CreateWholesaleFreightRequestAnswer(context.Background(), id).Execute()
+    resp, r, err := apiClient.WholesaleApi.CreateWholesaleFreightRequestAnswer(context.Background(), id).CreateWholesaleFreightRequestAnswerRequest(createWholesaleFreightRequestAnswerRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.CreateWholesaleFreightRequestAnswer``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -478,6 +573,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleFreightRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWholesaleFreightRequestAnswerRequest** | **CreateWholesaleFreightRequestAnswerRequest** |  | 
 
 ### Return type
 
@@ -489,7 +585,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -498,7 +594,7 @@ Name | Type | Description  | Notes
 
 ## CreateWholesaleGroup
 
-> CreateWholesaleGroupResponse CreateWholesaleGroup(ctx).Execute()
+> CreateWholesaleGroupResponse CreateWholesaleGroup(ctx).CreateWholesaleGroupRequest(createWholesaleGroupRequest).Execute()
 
 Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one.
 
@@ -515,10 +611,11 @@ import (
 )
 
 func main() {
+    createWholesaleGroupRequest := *openapiclient.NewCreateWholesaleGroupRequest("Name_example", float32(123)) // CreateWholesaleGroupRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.CreateWholesaleGroup(context.Background()).Execute()
+    resp, r, err := apiClient.WholesaleApi.CreateWholesaleGroup(context.Background()).CreateWholesaleGroupRequest(createWholesaleGroupRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.CreateWholesaleGroup``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -530,12 +627,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWholesaleGroupRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleGroupRequest** | **CreateWholesaleGroupRequest** |  | 
 
 ### Return type
 
@@ -547,7 +648,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleGroupReques
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -556,7 +657,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleGroupReques
 
 ## CreateWholesaleGroupMember
 
-> CreateWholesaleGroupMemberResponse CreateWholesaleGroupMember(ctx, id).Execute()
+> CreateWholesaleGroupMemberResponse CreateWholesaleGroupMember(ctx, id).CreateWholesaleBuyerRemoveRequest(createWholesaleBuyerRemoveRequest).Execute()
 
 Add a buyer to a group by account id or by the email of an existing Crossly account.
 
@@ -574,10 +675,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWholesaleBuyerRemoveRequest := *openapiclient.NewCreateWholesaleBuyerRemoveRequest() // CreateWholesaleBuyerRemoveRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.CreateWholesaleGroupMember(context.Background(), id).Execute()
+    resp, r, err := apiClient.WholesaleApi.CreateWholesaleGroupMember(context.Background(), id).CreateWholesaleBuyerRemoveRequest(createWholesaleBuyerRemoveRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.CreateWholesaleGroupMember``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -603,6 +705,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleGroupMember
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWholesaleBuyerRemoveRequest** | **CreateWholesaleBuyerRemoveRequest** |  | 
 
 ### Return type
 
@@ -614,7 +717,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -623,7 +726,7 @@ Name | Type | Description  | Notes
 
 ## CreateWholesaleInvoiceCreditNote
 
-> CreateWholesaleInvoiceCreditNoteResponse CreateWholesaleInvoiceCreditNote(ctx, id).Execute()
+> CreateWholesaleInvoiceCreditNoteResponse CreateWholesaleInvoiceCreditNote(ctx, id).CreateWholesaleInvoiceCreditNoteRequest(createWholesaleInvoiceCreditNoteRequest).Execute()
 
 Issue a credit note on an on-account invoice (short shipment, damaged, pricing error, returned, goodwill, other): at most the balance due. Numbered <invoice>-CN<n>; settling the rest closes the invoice paid. Not a refund.
 
@@ -641,10 +744,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWholesaleInvoiceCreditNoteRequest := *openapiclient.NewCreateWholesaleInvoiceCreditNoteRequest(float32(123), "Reason_example") // CreateWholesaleInvoiceCreditNoteRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.CreateWholesaleInvoiceCreditNote(context.Background(), id).Execute()
+    resp, r, err := apiClient.WholesaleApi.CreateWholesaleInvoiceCreditNote(context.Background(), id).CreateWholesaleInvoiceCreditNoteRequest(createWholesaleInvoiceCreditNoteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.CreateWholesaleInvoiceCreditNote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -670,6 +774,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleInvoiceCred
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWholesaleInvoiceCreditNoteRequest** | **CreateWholesaleInvoiceCreditNoteRequest** |  | 
 
 ### Return type
 
@@ -681,7 +786,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -757,7 +862,7 @@ Name | Type | Description  | Notes
 
 ## CreateWholesaleInvoiceMarkPaid
 
-> WholesaleInvoiceResponse CreateWholesaleInvoiceMarkPaid(ctx, id).Execute()
+> WholesaleInvoiceResponse CreateWholesaleInvoiceMarkPaid(ctx, id).CreateWholesaleInvoiceMarkPaidRequest(createWholesaleInvoiceMarkPaidRequest).Execute()
 
 Record a payment the buyer made to you directly: method ach | check | wire | card | other, a reference, and amountCents (omit for the whole balance). When the invoice is settled, Crossly's fee and the tax it remits are charged to your billing card.
 
@@ -775,10 +880,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWholesaleInvoiceMarkPaidRequest := *openapiclient.NewCreateWholesaleInvoiceMarkPaidRequest("Method_example") // CreateWholesaleInvoiceMarkPaidRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.CreateWholesaleInvoiceMarkPaid(context.Background(), id).Execute()
+    resp, r, err := apiClient.WholesaleApi.CreateWholesaleInvoiceMarkPaid(context.Background(), id).CreateWholesaleInvoiceMarkPaidRequest(createWholesaleInvoiceMarkPaidRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.CreateWholesaleInvoiceMarkPaid``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -804,6 +910,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleInvoiceMark
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWholesaleInvoiceMarkPaidRequest** | **CreateWholesaleInvoiceMarkPaidRequest** |  | 
 
 ### Return type
 
@@ -815,7 +922,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -958,7 +1065,7 @@ Name | Type | Description  | Notes
 
 ## CreateWholesaleInvoiceWriteOff
 
-> WholesaleInvoiceResponse CreateWholesaleInvoiceWriteOff(ctx, id).Execute()
+> WholesaleInvoiceResponse CreateWholesaleInvoiceWriteOff(ctx, id).NoteRequest(noteRequest).Execute()
 
 Write off what is left on an invoice (bad debt): it closes as written_off and stops counting against the buyer's credit.
 
@@ -976,10 +1083,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    noteRequest := *openapiclient.NewNoteRequest() // NoteRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.CreateWholesaleInvoiceWriteOff(context.Background(), id).Execute()
+    resp, r, err := apiClient.WholesaleApi.CreateWholesaleInvoiceWriteOff(context.Background(), id).NoteRequest(noteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.CreateWholesaleInvoiceWriteOff``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1005,6 +1113,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleInvoiceWrit
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **noteRequest** | **NoteRequest** |  | 
 
 ### Return type
 
@@ -1016,7 +1125,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1025,7 +1134,7 @@ Name | Type | Description  | Notes
 
 ## CreateWholesaleProfileShipsFromValidate
 
-> CreateWholesaleProfileShipsFromValidateResponse CreateWholesaleProfileShipsFromValidate(ctx).Execute()
+> CreateWholesaleProfileShipsFromValidateResponse CreateWholesaleProfileShipsFromValidate(ctx).CreateWholesaleProfileShipsFromValidateRequest(createWholesaleProfileShipsFromValidateRequest).Execute()
 
 Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin.
 
@@ -1042,10 +1151,11 @@ import (
 )
 
 func main() {
+    createWholesaleProfileShipsFromValidateRequest := *openapiclient.NewCreateWholesaleProfileShipsFromValidateRequest("PostalCode_example", "Country_example") // CreateWholesaleProfileShipsFromValidateRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.CreateWholesaleProfileShipsFromValidate(context.Background()).Execute()
+    resp, r, err := apiClient.WholesaleApi.CreateWholesaleProfileShipsFromValidate(context.Background()).CreateWholesaleProfileShipsFromValidateRequest(createWholesaleProfileShipsFromValidateRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.CreateWholesaleProfileShipsFromValidate``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1057,12 +1167,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWholesaleProfileShipsFromValidateRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleProfileShipsFromValidateRequest** | **CreateWholesaleProfileShipsFromValidateRequest** |  | 
 
 ### Return type
 
@@ -1074,7 +1188,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleProfileShip
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1083,7 +1197,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleProfileShip
 
 ## CreateWholesaleQuoteAnswer
 
-> WholesaleQuoteResponse CreateWholesaleQuoteAnswer(ctx, id).Execute()
+> WholesaleQuoteResponse CreateWholesaleQuoteAnswer(ctx, id).CreateWholesaleQuoteAnswerRequest(createWholesaleQuoteAnswerRequest).Execute()
 
 Answer (or revise) a quote: a unit price in CENTS per item you quote, an expiresAt (ISO, at most 90 days out) and an optional note. Items left out are not quoted. The buyer is notified and can accept until expiry.
 
@@ -1101,10 +1215,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWholesaleQuoteAnswerRequest := *openapiclient.NewCreateWholesaleQuoteAnswerRequest([]openapiclient.CreateWholesaleQuoteAnswerRequestItems{*openapiclient.NewCreateWholesaleQuoteAnswerRequestItems("ItemId_example", float32(123))}, "ExpiresAt_example") // CreateWholesaleQuoteAnswerRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.CreateWholesaleQuoteAnswer(context.Background(), id).Execute()
+    resp, r, err := apiClient.WholesaleApi.CreateWholesaleQuoteAnswer(context.Background(), id).CreateWholesaleQuoteAnswerRequest(createWholesaleQuoteAnswerRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.CreateWholesaleQuoteAnswer``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1130,6 +1245,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleQuoteAnswer
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWholesaleQuoteAnswerRequest** | **CreateWholesaleQuoteAnswerRequest** |  | 
 
 ### Return type
 
@@ -1141,7 +1257,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1150,7 +1266,7 @@ Name | Type | Description  | Notes
 
 ## CreateWholesaleQuoteDecline
 
-> WholesaleQuoteResponse CreateWholesaleQuoteDecline(ctx, id).Execute()
+> WholesaleQuoteResponse CreateWholesaleQuoteDecline(ctx, id).ReasonRequest2(reasonRequest2).Execute()
 
 Decline a quote request, with an optional reason the buyer sees.
 
@@ -1168,10 +1284,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    reasonRequest2 := *openapiclient.NewReasonRequest2() // ReasonRequest2 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.CreateWholesaleQuoteDecline(context.Background(), id).Execute()
+    resp, r, err := apiClient.WholesaleApi.CreateWholesaleQuoteDecline(context.Background(), id).ReasonRequest2(reasonRequest2).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.CreateWholesaleQuoteDecline``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1197,6 +1314,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleQuoteDeclin
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **reasonRequest2** | **ReasonRequest2** |  | 
 
 ### Return type
 
@@ -1208,7 +1326,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1217,7 +1335,7 @@ Name | Type | Description  | Notes
 
 ## CreateWholesaleRequestDecide
 
-> CreateWholesaleRequestDecideResponse CreateWholesaleRequestDecide(ctx, id).Execute()
+> CreateWholesaleRequestDecideResponse CreateWholesaleRequestDecide(ctx, id).CreateWholesaleRequestDecideRequest(createWholesaleRequestDecideRequest).Execute()
 
 Approve (grants access to that catalog; optional groupId adds the buyer to a customer group) or decline (optional reason) an access request.
 
@@ -1235,10 +1353,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWholesaleRequestDecideRequest := *openapiclient.NewCreateWholesaleRequestDecideRequest("Decision_example") // CreateWholesaleRequestDecideRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.CreateWholesaleRequestDecide(context.Background(), id).Execute()
+    resp, r, err := apiClient.WholesaleApi.CreateWholesaleRequestDecide(context.Background(), id).CreateWholesaleRequestDecideRequest(createWholesaleRequestDecideRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.CreateWholesaleRequestDecide``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1264,6 +1383,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleRequestDeci
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWholesaleRequestDecideRequest** | **CreateWholesaleRequestDecideRequest** |  | 
 
 ### Return type
 
@@ -1275,7 +1395,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1284,7 +1404,7 @@ Name | Type | Description  | Notes
 
 ## CreateWholesaleTierBulk
 
-> CreateWholesaleTierBulkResponse CreateWholesaleTierBulk(ctx).Execute()
+> CreateWholesaleTierBulkResponse CreateWholesaleTierBulk(ctx).CreateWholesaleTierBulkRequest(createWholesaleTierBulkRequest).Execute()
 
 One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing's own price. Returns how many were updated and which were skipped and why.
 
@@ -1301,10 +1421,11 @@ import (
 )
 
 func main() {
+    createWholesaleTierBulkRequest := *openapiclient.NewCreateWholesaleTierBulkRequest([]string{"PlatformListingIds_example"}, []openapiclient.CreateWholesaleTierBulkRequestBreaks{*openapiclient.NewCreateWholesaleTierBulkRequestBreaks(float32(123), float32(123))}) // CreateWholesaleTierBulkRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.CreateWholesaleTierBulk(context.Background()).Execute()
+    resp, r, err := apiClient.WholesaleApi.CreateWholesaleTierBulk(context.Background()).CreateWholesaleTierBulkRequest(createWholesaleTierBulkRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.CreateWholesaleTierBulk``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1316,12 +1437,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWholesaleTierBulkRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWholesaleTierBulkRequest** | **CreateWholesaleTierBulkRequest** |  | 
 
 ### Return type
 
@@ -1333,7 +1458,7 @@ Other parameters are passed through a pointer to a apiCreateWholesaleTierBulkReq
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1460,6 +1585,76 @@ Name | Type | Description  | Notes
 ### Return type
 
 **UpdateGroupBuyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## DeleteWholesaleCatalogAccess
+
+> DeleteWholesaleCatalogAccessResponse DeleteWholesaleCatalogAccess(ctx, id, grantId).Execute()
+
+Revoke one buyer's (or invited address's) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+    grantId := "grantId_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.WholesaleApi.DeleteWholesaleCatalogAccess(context.Background(), id, grantId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.DeleteWholesaleCatalogAccess``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `DeleteWholesaleCatalogAccess`: DeleteWholesaleCatalogAccessResponse
+    fmt.Fprintf(os.Stdout, "Response from `WholesaleApi.DeleteWholesaleCatalogAccess`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+**grantId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteWholesaleCatalogAccessRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+**DeleteWholesaleCatalogAccessResponse**
 
 ### Authorization
 
@@ -2259,7 +2454,7 @@ Name | Type | Description  | Notes
 
 ## GetWholesaleTermPreview
 
-> GetWholesaleTermPreviewResponse GetWholesaleTermPreview(ctx).Execute()
+> GetWholesaleTermPreviewResponse GetWholesaleTermPreview(ctx).CatalogId(catalogId).PlatformListingId(platformListingId).StorefrontId(storefrontId).Execute()
 
 The trade terms that apply to a catalog item (?catalogId&platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to.
 
@@ -2276,10 +2471,13 @@ import (
 )
 
 func main() {
+    catalogId := "catalogId_example" // string |  (optional)
+    platformListingId := "platformListingId_example" // string |  (optional)
+    storefrontId := "storefrontId_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.GetWholesaleTermPreview(context.Background()).Execute()
+    resp, r, err := apiClient.WholesaleApi.GetWholesaleTermPreview(context.Background()).CatalogId(catalogId).PlatformListingId(platformListingId).StorefrontId(storefrontId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.GetWholesaleTermPreview``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2291,12 +2489,18 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetWholesaleTermPreviewRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **catalogId** | **string** |  | 
+ **platformListingId** | **string** |  | 
+ **storefrontId** | **string** |  | 
 
 ### Return type
 
@@ -2500,7 +2704,7 @@ Other parameters are passed through a pointer to a apiListWholesaleCatalogsReque
 
 ## ListWholesaleDrops
 
-> ListWholesaleDropsResponse ListWholesaleDrops(ctx).Execute()
+> ListWholesaleDropsResponse ListWholesaleDrops(ctx).Status(status).Execute()
 
 Your trade drops and pre-books: audience (trade = your approved trade buyers, catalog = whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice).
 
@@ -2517,10 +2721,11 @@ import (
 )
 
 func main() {
+    status := "status_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.ListWholesaleDrops(context.Background()).Execute()
+    resp, r, err := apiClient.WholesaleApi.ListWholesaleDrops(context.Background()).Status(status).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.ListWholesaleDrops``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2532,12 +2737,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWholesaleDropsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string** |  | 
 
 ### Return type
 
@@ -2674,7 +2883,7 @@ Other parameters are passed through a pointer to a apiListWholesaleGroupsRequest
 
 ## ListWholesaleInvoices
 
-> ListWholesaleInvoicesResponse ListWholesaleInvoices(ctx).Execute()
+> ListWholesaleInvoicesResponse ListWholesaleInvoices(ctx).Status(status).BuyerUserId(buyerUserId).Limit(limit).Execute()
 
 On-account invoices, newest first, with balance due. ?status=unpaid for open, partial and overdue together.
 
@@ -2691,10 +2900,13 @@ import (
 )
 
 func main() {
+    status := "status_example" // string |  (optional)
+    buyerUserId := "buyerUserId_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.ListWholesaleInvoices(context.Background()).Execute()
+    resp, r, err := apiClient.WholesaleApi.ListWholesaleInvoices(context.Background()).Status(status).BuyerUserId(buyerUserId).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.ListWholesaleInvoices``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2706,12 +2918,18 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWholesaleInvoicesRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string** |  | 
+ **buyerUserId** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -2790,7 +3008,7 @@ Other parameters are passed through a pointer to a apiListWholesaleOrdersRequest
 
 ## ListWholesaleQuotes
 
-> ListWholesaleQuotesResponse ListWholesaleQuotes(ctx).Execute()
+> ListWholesaleQuotesResponse ListWholesaleQuotes(ctx).Status(status).Execute()
 
 Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status=open lists the ones waiting on you or the buyer.
 
@@ -2807,10 +3025,11 @@ import (
 )
 
 func main() {
+    status := "status_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.ListWholesaleQuotes(context.Background()).Execute()
+    resp, r, err := apiClient.WholesaleApi.ListWholesaleQuotes(context.Background()).Status(status).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.ListWholesaleQuotes``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2822,12 +3041,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWholesaleQuotesRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string** |  | 
 
 ### Return type
 
@@ -2964,7 +3187,7 @@ Other parameters are passed through a pointer to a apiListWholesaleSetupStepsReq
 
 ## UpdateWholesaleBuyerTerm
 
-> UpdateWholesaleBuyerTermResponse UpdateWholesaleBuyerTerm(ctx, buyerUserId).Execute()
+> UpdateWholesaleBuyerTermResponse UpdateWholesaleBuyerTerm(ctx, buyerUserId).UpdateWholesaleBuyerTermRequest(updateWholesaleBuyerTermRequest).Execute()
 
 Set a buyer's account terms: netDays (0-120) for paying on account, creditLimitCents (the most they may owe you at once; null = no limit) and discountPercentBps (their negotiated rate).
 
@@ -2982,10 +3205,11 @@ import (
 
 func main() {
     buyerUserId := "buyerUserId_example" // string | 
+    updateWholesaleBuyerTermRequest := *openapiclient.NewUpdateWholesaleBuyerTermRequest(float32(123)) // UpdateWholesaleBuyerTermRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleBuyerTerm(context.Background(), buyerUserId).Execute()
+    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleBuyerTerm(context.Background(), buyerUserId).UpdateWholesaleBuyerTermRequest(updateWholesaleBuyerTermRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.UpdateWholesaleBuyerTerm``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3011,6 +3235,7 @@ Other parameters are passed through a pointer to a apiUpdateWholesaleBuyerTermRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWholesaleBuyerTermRequest** | **UpdateWholesaleBuyerTermRequest** |  | 
 
 ### Return type
 
@@ -3022,7 +3247,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3031,7 +3256,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWholesaleCatalog
 
-> CreateWholesaleCatalogResponse UpdateWholesaleCatalog(ctx, id).Execute()
+> CreateWholesaleCatalogResponse UpdateWholesaleCatalog(ctx, id).UpdateWholesaleCatalogRequest(updateWholesaleCatalogRequest).Execute()
 
 Edit a catalog: name, slug, description, cover image, visibility, opening-order minimum, trade gate, directory listing, active.
 
@@ -3049,10 +3274,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateWholesaleCatalogRequest := *openapiclient.NewUpdateWholesaleCatalogRequest() // UpdateWholesaleCatalogRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleCatalog(context.Background(), id).Execute()
+    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleCatalog(context.Background(), id).UpdateWholesaleCatalogRequest(updateWholesaleCatalogRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.UpdateWholesaleCatalog``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3078,6 +3304,7 @@ Other parameters are passed through a pointer to a apiUpdateWholesaleCatalogRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWholesaleCatalogRequest** | **UpdateWholesaleCatalogRequest** |  | 
 
 ### Return type
 
@@ -3089,7 +3316,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3098,7 +3325,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWholesaleCatalogItem
 
-> UpdateWholesaleCatalogItemResponse UpdateWholesaleCatalogItem(ctx, id).Execute()
+> UpdateWholesaleCatalogItemResponse UpdateWholesaleCatalogItem(ctx, id).UpdateWholesaleCatalogItemRequest(updateWholesaleCatalogItemRequest).Execute()
 
 Change many catalog items at once: items[] sets each row (trade price, MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids); or platformListingIds + set applies the same values to each, set.pctOffRetailBps pricing each from its retail price.
 
@@ -3116,10 +3343,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateWholesaleCatalogItemRequest := *openapiclient.NewUpdateWholesaleCatalogItemRequest() // UpdateWholesaleCatalogItemRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleCatalogItem(context.Background(), id).Execute()
+    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleCatalogItem(context.Background(), id).UpdateWholesaleCatalogItemRequest(updateWholesaleCatalogItemRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.UpdateWholesaleCatalogItem``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3145,6 +3373,7 @@ Other parameters are passed through a pointer to a apiUpdateWholesaleCatalogItem
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWholesaleCatalogItemRequest** | **UpdateWholesaleCatalogItemRequest** |  | 
 
 ### Return type
 
@@ -3156,7 +3385,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3165,7 +3394,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWholesaleCatalogItemByPlatformListingId
 
-> UpdateGroupBuyResponse UpdateWholesaleCatalogItemByPlatformListingId(ctx, id, platformListingId).Execute()
+> UpdateGroupBuyResponse UpdateWholesaleCatalogItemByPlatformListingId(ctx, id, platformListingId).UpdateWholesaleCatalogItemByPlatformListingIdRequest(updateWholesaleCatalogItemByPlatformListingIdRequest).Execute()
 
 Change one item's trade price and its own trade terms in this catalog (MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids). null clears = inherit from the catalog.
 
@@ -3184,10 +3413,11 @@ import (
 func main() {
     id := "id_example" // string | 
     platformListingId := "platformListingId_example" // string | 
+    updateWholesaleCatalogItemByPlatformListingIdRequest := *openapiclient.NewUpdateWholesaleCatalogItemByPlatformListingIdRequest() // UpdateWholesaleCatalogItemByPlatformListingIdRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleCatalogItemByPlatformListingId(context.Background(), id, platformListingId).Execute()
+    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleCatalogItemByPlatformListingId(context.Background(), id, platformListingId).UpdateWholesaleCatalogItemByPlatformListingIdRequest(updateWholesaleCatalogItemByPlatformListingIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.UpdateWholesaleCatalogItemByPlatformListingId``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3215,6 +3445,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateWholesaleCatalogItemByPlatformListingIdRequest** | **UpdateWholesaleCatalogItemByPlatformListingIdRequest** |  | 
 
 ### Return type
 
@@ -3226,7 +3457,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3235,7 +3466,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWholesaleCatalogItemOrder
 
-> ListWholesaleCatalogItemsResponse UpdateWholesaleCatalogItemOrder(ctx, id).Execute()
+> ListWholesaleCatalogItemsResponse UpdateWholesaleCatalogItemOrder(ctx, id).UpdateLiveStreamLineupRequest(updateLiveStreamLineupRequest).Execute()
 
 Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
 
@@ -3253,10 +3484,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateLiveStreamLineupRequest := *openapiclient.NewUpdateLiveStreamLineupRequest([]string{"PlatformListingIds_example"}) // UpdateLiveStreamLineupRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleCatalogItemOrder(context.Background(), id).Execute()
+    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleCatalogItemOrder(context.Background(), id).UpdateLiveStreamLineupRequest(updateLiveStreamLineupRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.UpdateWholesaleCatalogItemOrder``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3282,6 +3514,7 @@ Other parameters are passed through a pointer to a apiUpdateWholesaleCatalogItem
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateLiveStreamLineupRequest** | **UpdateLiveStreamLineupRequest** |  | 
 
 ### Return type
 
@@ -3293,7 +3526,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3302,7 +3535,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWholesaleDrop
 
-> CreateWholesaleDropResponse UpdateWholesaleDrop(ctx, id).Execute()
+> CreateWholesaleDropResponse UpdateWholesaleDrop(ctx, id).UpdateWholesaleDropRequest(updateWholesaleDropRequest).Execute()
 
 Edit a trade drop (any create field but kind), schedule it (status \"scheduled\", with dropAt in the future) or cancel it. A live drop can only be cancelled or have endsAt / perCustomerLimit changed.
 
@@ -3320,10 +3553,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateWholesaleDropRequest := *openapiclient.NewUpdateWholesaleDropRequest() // UpdateWholesaleDropRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleDrop(context.Background(), id).Execute()
+    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleDrop(context.Background(), id).UpdateWholesaleDropRequest(updateWholesaleDropRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.UpdateWholesaleDrop``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3349,6 +3583,7 @@ Other parameters are passed through a pointer to a apiUpdateWholesaleDropRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWholesaleDropRequest** | **UpdateWholesaleDropRequest** |  | 
 
 ### Return type
 
@@ -3360,7 +3595,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3369,7 +3604,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWholesaleGroup
 
-> CreateWholesaleGroupResponse UpdateWholesaleGroup(ctx, id).Execute()
+> CreateWholesaleGroupResponse UpdateWholesaleGroup(ctx, id).UpdateWholesaleGroupRequest(updateWholesaleGroupRequest).Execute()
 
 Rename a group, change its discount, or pause it (active=false).
 
@@ -3387,10 +3622,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateWholesaleGroupRequest := *openapiclient.NewUpdateWholesaleGroupRequest() // UpdateWholesaleGroupRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleGroup(context.Background(), id).Execute()
+    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleGroup(context.Background(), id).UpdateWholesaleGroupRequest(updateWholesaleGroupRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.UpdateWholesaleGroup``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3416,6 +3652,7 @@ Other parameters are passed through a pointer to a apiUpdateWholesaleGroupReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWholesaleGroupRequest** | **UpdateWholesaleGroupRequest** |  | 
 
 ### Return type
 
@@ -3427,7 +3664,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3436,7 +3673,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWholesaleListingTier
 
-> UpdateWholesaleListingTierResponse UpdateWholesaleListingTier(ctx, platformListingId).Execute()
+> UpdateWholesaleListingTierResponse UpdateWholesaleListingTier(ctx, platformListingId).UpdateWholesaleListingTierRequest(updateWholesaleListingTierRequest).Execute()
 
 Replace one listing's quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], each cheaper than the last and than the list price. An empty list removes them. Applies to every buyer at checkout.
 
@@ -3454,10 +3691,11 @@ import (
 
 func main() {
     platformListingId := "platformListingId_example" // string | 
+    updateWholesaleListingTierRequest := *openapiclient.NewUpdateWholesaleListingTierRequest([]openapiclient.UpdateWholesaleListingTierItem{*openapiclient.NewUpdateWholesaleListingTierItem(float32(123), float32(123))}) // UpdateWholesaleListingTierRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleListingTier(context.Background(), platformListingId).Execute()
+    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleListingTier(context.Background(), platformListingId).UpdateWholesaleListingTierRequest(updateWholesaleListingTierRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.UpdateWholesaleListingTier``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3483,6 +3721,7 @@ Other parameters are passed through a pointer to a apiUpdateWholesaleListingTier
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWholesaleListingTierRequest** | **UpdateWholesaleListingTierRequest** |  | 
 
 ### Return type
 
@@ -3494,7 +3733,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3503,7 +3742,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWholesaleProfile
 
-> UpdateWholesaleProfileResponse UpdateWholesaleProfile(ctx).Execute()
+> UpdateWholesaleProfileResponse UpdateWholesaleProfile(ctx).UpdateWholesaleProfileRequest(updateWholesaleProfileRequest).Execute()
 
 Save a store's trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
 
@@ -3520,10 +3759,11 @@ import (
 )
 
 func main() {
+    updateWholesaleProfileRequest := *openapiclient.NewUpdateWholesaleProfileRequest() // UpdateWholesaleProfileRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleProfile(context.Background()).Execute()
+    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleProfile(context.Background()).UpdateWholesaleProfileRequest(updateWholesaleProfileRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.UpdateWholesaleProfile``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3535,12 +3775,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateWholesaleProfileRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWholesaleProfileRequest** | **UpdateWholesaleProfileRequest** |  | 
 
 ### Return type
 
@@ -3552,7 +3796,7 @@ Other parameters are passed through a pointer to a apiUpdateWholesaleProfileRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3561,7 +3805,7 @@ Other parameters are passed through a pointer to a apiUpdateWholesaleProfileRequ
 
 ## UpdateWholesaleReserve
 
-> GetWholesaleReserveResponse UpdateWholesaleReserve(ctx, inventoryItemId).Execute()
+> GetWholesaleReserveResponse UpdateWholesaleReserve(ctx, inventoryItemId).UpdateWholesaleReserveRequest(updateWholesaleReserveRequest).Execute()
 
 Reserve N units of an inventory item for wholesale: retail channels advertise the rest and come down when only the reserve is left. 0 clears it.
 
@@ -3579,10 +3823,11 @@ import (
 
 func main() {
     inventoryItemId := "inventoryItemId_example" // string | 
+    updateWholesaleReserveRequest := *openapiclient.NewUpdateWholesaleReserveRequest(float32(123)) // UpdateWholesaleReserveRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleReserve(context.Background(), inventoryItemId).Execute()
+    resp, r, err := apiClient.WholesaleApi.UpdateWholesaleReserve(context.Background(), inventoryItemId).UpdateWholesaleReserveRequest(updateWholesaleReserveRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WholesaleApi.UpdateWholesaleReserve``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3608,6 +3853,7 @@ Other parameters are passed through a pointer to a apiUpdateWholesaleReserveRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWholesaleReserveRequest** | **UpdateWholesaleReserveRequest** |  | 
 
 ### Return type
 
@@ -3619,7 +3865,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

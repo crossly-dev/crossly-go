@@ -74,7 +74,7 @@ Method | HTTP request | Description
 
 ## CreateCbxAccrual
 
-> CreateCbxAccrualResponse CreateCbxAccrual(ctx).Execute()
+> CreateCbxAccrualResponse CreateCbxAccrual(ctx).CreateCbxAccrualRequest(createCbxAccrualRequest).Execute()
 
 Record cashback a user earned, in cents.
 
@@ -93,10 +93,11 @@ import (
 )
 
 func main() {
+    createCbxAccrualRequest := *openapiclient.NewCreateCbxAccrualRequest("SubjectId_example", float32(123)) // CreateCbxAccrualRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxAccrual(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxAccrual(context.Background()).CreateCbxAccrualRequest(createCbxAccrualRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxAccrual``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -108,12 +109,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxAccrualRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAccrualRequest** | **CreateCbxAccrualRequest** |  | 
 
 ### Return type
 
@@ -125,7 +130,7 @@ Other parameters are passed through a pointer to a apiCreateCbxAccrualRequest st
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -134,7 +139,7 @@ Other parameters are passed through a pointer to a apiCreateCbxAccrualRequest st
 
 ## CreateCbxAccrualPurchase
 
-> CreateCbxAccrualPurchaseResponse CreateCbxAccrualPurchase(ctx).Execute()
+> CreateCbxAccrualPurchaseResponse CreateCbxAccrualPurchase(ctx).CreateCbxAccrualPurchaseRequest(createCbxAccrualPurchaseRequest).Execute()
 
 Accrue cashback for an order at the resolved rate.
 
@@ -153,10 +158,11 @@ import (
 )
 
 func main() {
+    createCbxAccrualPurchaseRequest := *openapiclient.NewCreateCbxAccrualPurchaseRequest("SubjectId_example", float32(123), "ExternalId_example") // CreateCbxAccrualPurchaseRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxAccrualPurchase(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxAccrualPurchase(context.Background()).CreateCbxAccrualPurchaseRequest(createCbxAccrualPurchaseRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxAccrualPurchase``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -168,12 +174,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxAccrualPurchaseRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAccrualPurchaseRequest** | **CreateCbxAccrualPurchaseRequest** |  | 
 
 ### Return type
 
@@ -185,7 +195,7 @@ Other parameters are passed through a pointer to a apiCreateCbxAccrualPurchaseRe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -194,7 +204,7 @@ Other parameters are passed through a pointer to a apiCreateCbxAccrualPurchaseRe
 
 ## CreateCbxAccrualReverse
 
-> CreateCbxSpendReverseResponse CreateCbxAccrualReverse(ctx, accrualId).Execute()
+> CreateCbxSpendReverseResponse CreateCbxAccrualReverse(ctx, accrualId).ReasonRequest(reasonRequest).Execute()
 
 Claw back a pending accrual — a refund, a cancellation, fraud.
 
@@ -214,10 +224,11 @@ import (
 
 func main() {
     accrualId := "accrualId_example" // string | 
+    reasonRequest := *openapiclient.NewReasonRequest("Reason_example") // ReasonRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxAccrualReverse(context.Background(), accrualId).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxAccrualReverse(context.Background(), accrualId).ReasonRequest(reasonRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxAccrualReverse``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -243,6 +254,7 @@ Other parameters are passed through a pointer to a apiCreateCbxAccrualReverseReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **reasonRequest** | **ReasonRequest** |  | 
 
 ### Return type
 
@@ -254,7 +266,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -263,7 +275,7 @@ Name | Type | Description  | Notes
 
 ## CreateCbxAdCreditPurchase
 
-> CreateCbxAdCreditPurchaseResponse CreateCbxAdCreditPurchase(ctx).Execute()
+> CreateCbxAdCreditPurchaseResponse CreateCbxAdCreditPurchase(ctx).CreateCbxAdCreditPurchaseRequest(createCbxAdCreditPurchaseRequest).Execute()
 
 Claim ad credit against a CBX transfer you sent.
 
@@ -282,10 +294,11 @@ import (
 )
 
 func main() {
+    createCbxAdCreditPurchaseRequest := *openapiclient.NewCreateCbxAdCreditPurchaseRequest("TxSig_example") // CreateCbxAdCreditPurchaseRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxAdCreditPurchase(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxAdCreditPurchase(context.Background()).CreateCbxAdCreditPurchaseRequest(createCbxAdCreditPurchaseRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxAdCreditPurchase``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -297,12 +310,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxAdCreditPurchaseRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAdCreditPurchaseRequest** | **CreateCbxAdCreditPurchaseRequest** |  | 
 
 ### Return type
 
@@ -314,7 +331,7 @@ Other parameters are passed through a pointer to a apiCreateCbxAdCreditPurchaseR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -323,7 +340,7 @@ Other parameters are passed through a pointer to a apiCreateCbxAdCreditPurchaseR
 
 ## CreateCbxAdCreditQuote
 
-> CreateCbxAdCreditQuoteResponse CreateCbxAdCreditQuote(ctx).Execute()
+> CreateCbxAdCreditQuoteResponse CreateCbxAdCreditQuote(ctx).CreateCbxSubjectStakeRequest(createCbxSubjectStakeRequest).Execute()
 
 What a given number of tokens buys in ad credit.
 
@@ -342,10 +359,11 @@ import (
 )
 
 func main() {
+    createCbxSubjectStakeRequest := *openapiclient.NewCreateCbxSubjectStakeRequest(interface{}(123)) // CreateCbxSubjectStakeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxAdCreditQuote(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxAdCreditQuote(context.Background()).CreateCbxSubjectStakeRequest(createCbxSubjectStakeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxAdCreditQuote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -357,12 +375,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxAdCreditQuoteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxSubjectStakeRequest** | **CreateCbxSubjectStakeRequest** |  | 
 
 ### Return type
 
@@ -374,7 +396,7 @@ Other parameters are passed through a pointer to a apiCreateCbxAdCreditQuoteRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -383,7 +405,7 @@ Other parameters are passed through a pointer to a apiCreateCbxAdCreditQuoteRequ
 
 ## CreateCbxAdCreditSpend
 
-> CreateCbxAdCreditSpendResponse CreateCbxAdCreditSpend(ctx).Execute()
+> CreateCbxAdCreditSpendResponse CreateCbxAdCreditSpend(ctx).CreateCbxAdCreditSpendRequest(createCbxAdCreditSpendRequest).Execute()
 
 Consume credit for a billing period.
 
@@ -402,10 +424,11 @@ import (
 )
 
 func main() {
+    createCbxAdCreditSpendRequest := *openapiclient.NewCreateCbxAdCreditSpendRequest(float32(123), "ExternalId_example") // CreateCbxAdCreditSpendRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxAdCreditSpend(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxAdCreditSpend(context.Background()).CreateCbxAdCreditSpendRequest(createCbxAdCreditSpendRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxAdCreditSpend``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -417,12 +440,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxAdCreditSpendRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAdCreditSpendRequest** | **CreateCbxAdCreditSpendRequest** |  | 
 
 ### Return type
 
@@ -434,7 +461,7 @@ Other parameters are passed through a pointer to a apiCreateCbxAdCreditSpendRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -443,7 +470,7 @@ Other parameters are passed through a pointer to a apiCreateCbxAdCreditSpendRequ
 
 ## CreateCbxBoost
 
-> CreateCbxBoostResponse CreateCbxBoost(ctx).Execute()
+> CreateCbxBoostResponse CreateCbxBoost(ctx).CreateCbxBoostRequest(createCbxBoostRequest).Execute()
 
 Fund elevated cashback on matching items.
 
@@ -462,10 +489,11 @@ import (
 )
 
 func main() {
+    createCbxBoostRequest := *openapiclient.NewCreateCbxBoostRequest("Name_example", float32(123), float32(123), "StartsAt_example", "EndsAt_example") // CreateCbxBoostRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxBoost(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxBoost(context.Background()).CreateCbxBoostRequest(createCbxBoostRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxBoost``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -477,12 +505,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxBoostRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxBoostRequest** | **CreateCbxBoostRequest** |  | 
 
 ### Return type
 
@@ -494,7 +526,7 @@ Other parameters are passed through a pointer to a apiCreateCbxBoostRequest stru
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -572,7 +604,7 @@ Name | Type | Description  | Notes
 
 ## CreateCbxCampaign
 
-> CreateCbxCampaignResponse CreateCbxCampaign(ctx).Execute()
+> CreateCbxCampaignResponse CreateCbxCampaign(ctx).CreateCbxCampaignRequest(createCbxCampaignRequest).Execute()
 
 Create a campaign in draft.
 
@@ -591,10 +623,11 @@ import (
 )
 
 func main() {
+    createCbxCampaignRequest := *openapiclient.NewCreateCbxCampaignRequest("Name_example", interface{}(123), "WindowStart_example", "WindowEnd_example", *openapiclient.NewCreateCbxCampaignRequestWeighting("Metric_example")) // CreateCbxCampaignRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxCampaign(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxCampaign(context.Background()).CreateCbxCampaignRequest(createCbxCampaignRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxCampaign``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -606,12 +639,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxCampaignRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCampaignRequest** | **CreateCbxCampaignRequest** |  | 
 
 ### Return type
 
@@ -623,7 +660,7 @@ Other parameters are passed through a pointer to a apiCreateCbxCampaignRequest s
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -699,7 +736,7 @@ Name | Type | Description  | Notes
 
 ## CreateCbxCampaignExecuteByCampaignId
 
-> CreateCbxCampaignExecuteByCampaignIdResponse CreateCbxCampaignExecuteByCampaignId(ctx, campaignId).Execute()
+> CreateCbxCampaignExecuteByCampaignIdResponse CreateCbxCampaignExecuteByCampaignId(ctx, campaignId).CreateCbxCampaignExecuteByCampaignIdRequest(createCbxCampaignExecuteByCampaignIdRequest).Execute()
 
 Pay an approved campaign.
 
@@ -719,10 +756,11 @@ import (
 
 func main() {
     campaignId := "campaignId_example" // string | 
+    createCbxCampaignExecuteByCampaignIdRequest := *openapiclient.NewCreateCbxCampaignExecuteByCampaignIdRequest("ExecutionKey_example") // CreateCbxCampaignExecuteByCampaignIdRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxCampaignExecuteByCampaignId(context.Background(), campaignId).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxCampaignExecuteByCampaignId(context.Background(), campaignId).CreateCbxCampaignExecuteByCampaignIdRequest(createCbxCampaignExecuteByCampaignIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxCampaignExecuteByCampaignId``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -748,6 +786,7 @@ Other parameters are passed through a pointer to a apiCreateCbxCampaignExecuteBy
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createCbxCampaignExecuteByCampaignIdRequest** | **CreateCbxCampaignExecuteByCampaignIdRequest** |  | 
 
 ### Return type
 
@@ -759,7 +798,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -837,7 +876,7 @@ Name | Type | Description  | Notes
 
 ## CreateCbxClaim
 
-> CreateCbxClaimResponse CreateCbxClaim(ctx).Execute()
+> CreateCbxClaimResponse CreateCbxClaim(ctx).CreateCbxClaimRequest(createCbxClaimRequest).Execute()
 
 Reserve a claim. Debits the balance and queues the transfer.
 
@@ -856,10 +895,11 @@ import (
 )
 
 func main() {
+    createCbxClaimRequest := *openapiclient.NewCreateCbxClaimRequest("SubjectId_example", interface{}(123), float32(123), "IdempotencyKey_example") // CreateCbxClaimRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxClaim(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxClaim(context.Background()).CreateCbxClaimRequest(createCbxClaimRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxClaim``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -871,12 +911,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxClaimRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxClaimRequest** | **CreateCbxClaimRequest** |  | 
 
 ### Return type
 
@@ -888,7 +932,7 @@ Other parameters are passed through a pointer to a apiCreateCbxClaimRequest stru
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -897,7 +941,7 @@ Other parameters are passed through a pointer to a apiCreateCbxClaimRequest stru
 
 ## CreateCbxClaimQuote
 
-> CreateCbxClaimQuoteResponse CreateCbxClaimQuote(ctx).Execute()
+> CreateCbxClaimQuoteResponse CreateCbxClaimQuote(ctx).CreateCbxClaimQuoteRequest(createCbxClaimQuoteRequest).Execute()
 
 What a claim would cost, without committing to it.
 
@@ -916,10 +960,11 @@ import (
 )
 
 func main() {
+    createCbxClaimQuoteRequest := *openapiclient.NewCreateCbxClaimQuoteRequest("SubjectId_example", interface{}(123), float32(123)) // CreateCbxClaimQuoteRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxClaimQuote(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxClaimQuote(context.Background()).CreateCbxClaimQuoteRequest(createCbxClaimQuoteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxClaimQuote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -931,12 +976,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxClaimQuoteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxClaimQuoteRequest** | **CreateCbxClaimQuoteRequest** |  | 
 
 ### Return type
 
@@ -948,7 +997,7 @@ Other parameters are passed through a pointer to a apiCreateCbxClaimQuoteRequest
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1026,7 +1075,7 @@ Name | Type | Description  | Notes
 
 ## CreateCbxCreditDraw
 
-> CreateCbxCreditDrawResponse CreateCbxCreditDraw(ctx).Execute()
+> CreateCbxCreditDrawResponse CreateCbxCreditDraw(ctx).CreateCbxCreditDrawRequest(createCbxCreditDrawRequest).Execute()
 
 Draw against a line, receiving grant credit.
 
@@ -1045,10 +1094,11 @@ import (
 )
 
 func main() {
+    createCbxCreditDrawRequest := *openapiclient.NewCreateCbxCreditDrawRequest("SellerUserId_example", float32(123), "Channel_example", "ExternalId_example") // CreateCbxCreditDrawRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxCreditDraw(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxCreditDraw(context.Background()).CreateCbxCreditDrawRequest(createCbxCreditDrawRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxCreditDraw``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1060,12 +1110,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxCreditDrawRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCreditDrawRequest** | **CreateCbxCreditDrawRequest** |  | 
 
 ### Return type
 
@@ -1077,7 +1131,7 @@ Other parameters are passed through a pointer to a apiCreateCbxCreditDrawRequest
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1086,7 +1140,7 @@ Other parameters are passed through a pointer to a apiCreateCbxCreditDrawRequest
 
 ## CreateCbxCreditFreeze
 
-> CreateCbxCreditFreezeResponse CreateCbxCreditFreeze(ctx).Execute()
+> CreateCbxCreditFreezeResponse CreateCbxCreditFreeze(ctx).CreateCbxCreditFreezeRequest(createCbxCreditFreezeRequest).Execute()
 
 Stop new draws. Leaves the drawn balance on its terms.
 
@@ -1105,10 +1159,11 @@ import (
 )
 
 func main() {
+    createCbxCreditFreezeRequest := *openapiclient.NewCreateCbxCreditFreezeRequest("SellerUserId_example", "Reason_example") // CreateCbxCreditFreezeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxCreditFreeze(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxCreditFreeze(context.Background()).CreateCbxCreditFreezeRequest(createCbxCreditFreezeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxCreditFreeze``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1120,12 +1175,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxCreditFreezeRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCreditFreezeRequest** | **CreateCbxCreditFreezeRequest** |  | 
 
 ### Return type
 
@@ -1137,7 +1196,7 @@ Other parameters are passed through a pointer to a apiCreateCbxCreditFreezeReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1206,7 +1265,7 @@ Other parameters are passed through a pointer to a apiCreateCbxCreditRefreshRequ
 
 ## CreateCbxCreditRepay
 
-> CreateCbxCreditRepayResponse CreateCbxCreditRepay(ctx).Execute()
+> CreateCbxCreditRepayResponse CreateCbxCreditRepay(ctx).CreateCbxCreditRepayRequest(createCbxCreditRepayRequest).Execute()
 
 Apply a repayment to a line.
 
@@ -1225,10 +1284,11 @@ import (
 )
 
 func main() {
+    createCbxCreditRepayRequest := *openapiclient.NewCreateCbxCreditRepayRequest("SellerUserId_example", float32(123), "Kind_example", "ExternalId_example") // CreateCbxCreditRepayRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxCreditRepay(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxCreditRepay(context.Background()).CreateCbxCreditRepayRequest(createCbxCreditRepayRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxCreditRepay``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1240,12 +1300,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxCreditRepayRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCreditRepayRequest** | **CreateCbxCreditRepayRequest** |  | 
 
 ### Return type
 
@@ -1257,7 +1321,7 @@ Other parameters are passed through a pointer to a apiCreateCbxCreditRepayReques
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1266,7 +1330,7 @@ Other parameters are passed through a pointer to a apiCreateCbxCreditRepayReques
 
 ## CreateCbxDisbursementRule
 
-> CreateCbxDisbursementRuleResponse CreateCbxDisbursementRule(ctx).Execute()
+> CreateCbxDisbursementRuleResponse CreateCbxDisbursementRule(ctx).CreateCbxDisbursementRuleRequest(createCbxDisbursementRuleRequest).Execute()
 
 Fire a distribution when the events pool crosses a threshold.
 
@@ -1285,10 +1349,11 @@ import (
 )
 
 func main() {
+    createCbxDisbursementRuleRequest := *openapiclient.NewCreateCbxDisbursementRuleRequest("Name_example", interface{}(123)) // CreateCbxDisbursementRuleRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxDisbursementRule(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxDisbursementRule(context.Background()).CreateCbxDisbursementRuleRequest(createCbxDisbursementRuleRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxDisbursementRule``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1300,12 +1365,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxDisbursementRuleRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxDisbursementRuleRequest** | **CreateCbxDisbursementRuleRequest** |  | 
 
 ### Return type
 
@@ -1317,7 +1386,7 @@ Other parameters are passed through a pointer to a apiCreateCbxDisbursementRuleR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1462,7 +1531,7 @@ Name | Type | Description  | Notes
 
 ## CreateCbxEarnTier
 
-> CreateCbxEarnTierResponse CreateCbxEarnTier(ctx).Execute()
+> CreateCbxEarnTierResponse CreateCbxEarnTier(ctx).CreateCbxEarnTierRequest(createCbxEarnTierRequest).Execute()
 
 Define an earn term.
 
@@ -1481,10 +1550,11 @@ import (
 )
 
 func main() {
+    createCbxEarnTierRequest := *openapiclient.NewCreateCbxEarnTierRequest("Slug_example", "Label_example", float32(123), float32(123)) // CreateCbxEarnTierRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxEarnTier(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxEarnTier(context.Background()).CreateCbxEarnTierRequest(createCbxEarnTierRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxEarnTier``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1496,12 +1566,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxEarnTierRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxEarnTierRequest** | **CreateCbxEarnTierRequest** |  | 
 
 ### Return type
 
@@ -1513,7 +1587,7 @@ Other parameters are passed through a pointer to a apiCreateCbxEarnTierRequest s
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1522,7 +1596,7 @@ Other parameters are passed through a pointer to a apiCreateCbxEarnTierRequest s
 
 ## CreateCbxRateQuote
 
-> CreateCbxRateQuoteResponse CreateCbxRateQuote(ctx).Execute()
+> CreateCbxRateQuoteResponse CreateCbxRateQuote(ctx).CreateCbxRateQuoteRequest(createCbxRateQuoteRequest).Execute()
 
 What would this order earn, and why.
 
@@ -1541,10 +1615,11 @@ import (
 )
 
 func main() {
+    createCbxRateQuoteRequest := *openapiclient.NewCreateCbxRateQuoteRequest("SubjectId_example", float32(123)) // CreateCbxRateQuoteRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxRateQuote(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxRateQuote(context.Background()).CreateCbxRateQuoteRequest(createCbxRateQuoteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxRateQuote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1556,12 +1631,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxRateQuoteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRateQuoteRequest** | **CreateCbxRateQuoteRequest** |  | 
 
 ### Return type
 
@@ -1573,7 +1652,7 @@ Other parameters are passed through a pointer to a apiCreateCbxRateQuoteRequest 
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1582,7 +1661,7 @@ Other parameters are passed through a pointer to a apiCreateCbxRateQuoteRequest 
 
 ## CreateCbxRedemption
 
-> CreateCbxRedemptionResponse CreateCbxRedemption(ctx).Execute()
+> CreateCbxRedemptionResponse CreateCbxRedemption(ctx).CreateCbxRedemptionRequest(createCbxRedemptionRequest).Execute()
 
 Pay for a service in CBX.
 
@@ -1601,10 +1680,11 @@ import (
 )
 
 func main() {
+    createCbxRedemptionRequest := *openapiclient.NewCreateCbxRedemptionRequest("ServiceKind_example", float32(123), "SubjectId_example", "ExternalId_example") // CreateCbxRedemptionRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxRedemption(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxRedemption(context.Background()).CreateCbxRedemptionRequest(createCbxRedemptionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxRedemption``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1616,12 +1696,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxRedemptionRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRedemptionRequest** | **CreateCbxRedemptionRequest** |  | 
 
 ### Return type
 
@@ -1633,7 +1717,7 @@ Other parameters are passed through a pointer to a apiCreateCbxRedemptionRequest
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1642,7 +1726,7 @@ Other parameters are passed through a pointer to a apiCreateCbxRedemptionRequest
 
 ## CreateCbxRedemptionQuote
 
-> CreateCbxRedemptionQuoteResponse CreateCbxRedemptionQuote(ctx).Execute()
+> CreateCbxRedemptionQuoteResponse CreateCbxRedemptionQuote(ctx).CreateCbxRedemptionQuoteRequest(createCbxRedemptionQuoteRequest).Execute()
 
 What a service costs in tokens right now.
 
@@ -1661,10 +1745,11 @@ import (
 )
 
 func main() {
+    createCbxRedemptionQuoteRequest := *openapiclient.NewCreateCbxRedemptionQuoteRequest("ServiceKind_example", float32(123)) // CreateCbxRedemptionQuoteRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxRedemptionQuote(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxRedemptionQuote(context.Background()).CreateCbxRedemptionQuoteRequest(createCbxRedemptionQuoteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxRedemptionQuote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1676,12 +1761,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxRedemptionQuoteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRedemptionQuoteRequest** | **CreateCbxRedemptionQuoteRequest** |  | 
 
 ### Return type
 
@@ -1693,7 +1782,7 @@ Other parameters are passed through a pointer to a apiCreateCbxRedemptionQuoteRe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1702,7 +1791,7 @@ Other parameters are passed through a pointer to a apiCreateCbxRedemptionQuoteRe
 
 ## CreateCbxReserve
 
-> CreateCbxReserveResponse CreateCbxReserve(ctx).Execute()
+> CreateCbxReserveResponse CreateCbxReserve(ctx).CreateCbxReserveRequest(createCbxReserveRequest).Execute()
 
 Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
 
@@ -1719,10 +1808,11 @@ import (
 )
 
 func main() {
+    createCbxReserveRequest := *openapiclient.NewCreateCbxReserveRequest("ReserveTokenAccount_example") // CreateCbxReserveRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxReserve(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxReserve(context.Background()).CreateCbxReserveRequest(createCbxReserveRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxReserve``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1734,12 +1824,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxReserveRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxReserveRequest** | **CreateCbxReserveRequest** |  | 
 
 ### Return type
 
@@ -1751,7 +1845,7 @@ Other parameters are passed through a pointer to a apiCreateCbxReserveRequest st
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1760,7 +1854,7 @@ Other parameters are passed through a pointer to a apiCreateCbxReserveRequest st
 
 ## CreateCbxRevenueSweep
 
-> CreateCbxRevenueSweepResponse CreateCbxRevenueSweep(ctx).Execute()
+> CreateCbxRevenueSweepResponse CreateCbxRevenueSweep(ctx).CreateCbxRevenueSweepRequest(createCbxRevenueSweepRequest).Execute()
 
 Move accrued revenue from the reserve to your revenue wallet.
 
@@ -1779,10 +1873,11 @@ import (
 )
 
 func main() {
+    createCbxRevenueSweepRequest := *openapiclient.NewCreateCbxRevenueSweepRequest() // CreateCbxRevenueSweepRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxRevenueSweep(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxRevenueSweep(context.Background()).CreateCbxRevenueSweepRequest(createCbxRevenueSweepRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxRevenueSweep``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1794,12 +1889,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxRevenueSweepRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRevenueSweepRequest** | **CreateCbxRevenueSweepRequest** |  | 
 
 ### Return type
 
@@ -1811,7 +1910,7 @@ Other parameters are passed through a pointer to a apiCreateCbxRevenueSweepReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1820,7 +1919,7 @@ Other parameters are passed through a pointer to a apiCreateCbxRevenueSweepReque
 
 ## CreateCbxSpend
 
-> CreateCbxSpendResponse CreateCbxSpend(ctx).Execute()
+> CreateCbxSpendResponse CreateCbxSpend(ctx).CreateCbxSpendRequest(createCbxSpendRequest).Execute()
 
 Redeem a user's CBX against an order.
 
@@ -1839,10 +1938,11 @@ import (
 )
 
 func main() {
+    createCbxSpendRequest := *openapiclient.NewCreateCbxSpendRequest("SubjectId_example", interface{}(123), float32(123), "ExternalId_example") // CreateCbxSpendRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxSpend(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxSpend(context.Background()).CreateCbxSpendRequest(createCbxSpendRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxSpend``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1854,12 +1954,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxSpendRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxSpendRequest** | **CreateCbxSpendRequest** |  | 
 
 ### Return type
 
@@ -1871,7 +1975,7 @@ Other parameters are passed through a pointer to a apiCreateCbxSpendRequest stru
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1880,7 +1984,7 @@ Other parameters are passed through a pointer to a apiCreateCbxSpendRequest stru
 
 ## CreateCbxSpendReverse
 
-> CreateCbxSpendReverseResponse CreateCbxSpendReverse(ctx, externalId).Execute()
+> CreateCbxSpendReverseResponse CreateCbxSpendReverse(ctx, externalId).ReasonRequest(reasonRequest).Execute()
 
 Refund a spend — give the tokens back and claw the skim back.
 
@@ -1900,10 +2004,11 @@ import (
 
 func main() {
     externalId := "externalId_example" // string | 
+    reasonRequest := *openapiclient.NewReasonRequest("Reason_example") // ReasonRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxSpendReverse(context.Background(), externalId).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxSpendReverse(context.Background(), externalId).ReasonRequest(reasonRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxSpendReverse``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1929,6 +2034,7 @@ Other parameters are passed through a pointer to a apiCreateCbxSpendReverseReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **reasonRequest** | **ReasonRequest** |  | 
 
 ### Return type
 
@@ -1940,7 +2046,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1949,7 +2055,7 @@ Name | Type | Description  | Notes
 
 ## CreateCbxStakeTier
 
-> CreateCbxStakeTierResponse CreateCbxStakeTier(ctx).Execute()
+> CreateCbxStakeTierResponse CreateCbxStakeTier(ctx).CreateCbxStakeTierRequest(createCbxStakeTierRequest).Execute()
 
 Define a staking tier.
 
@@ -1968,10 +2074,11 @@ import (
 )
 
 func main() {
+    createCbxStakeTierRequest := *openapiclient.NewCreateCbxStakeTierRequest("Slug_example", "Label_example", interface{}(123)) // CreateCbxStakeTierRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxStakeTier(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxStakeTier(context.Background()).CreateCbxStakeTierRequest(createCbxStakeTierRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxStakeTier``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1983,12 +2090,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxStakeTierRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxStakeTierRequest** | **CreateCbxStakeTierRequest** |  | 
 
 ### Return type
 
@@ -2000,7 +2111,7 @@ Other parameters are passed through a pointer to a apiCreateCbxStakeTierRequest 
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2009,7 +2120,7 @@ Other parameters are passed through a pointer to a apiCreateCbxStakeTierRequest 
 
 ## CreateCbxSubject
 
-> CreateCbxSubjectResponse CreateCbxSubject(ctx).Execute()
+> CreateCbxSubjectResponse CreateCbxSubject(ctx).CreateCbxSubjectRequest(createCbxSubjectRequest).Execute()
 
 Map one of your user ids to a CBX subject.
 
@@ -2028,10 +2139,11 @@ import (
 )
 
 func main() {
+    createCbxSubjectRequest := *openapiclient.NewCreateCbxSubjectRequest("ExternalUserId_example") // CreateCbxSubjectRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxSubject(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxSubject(context.Background()).CreateCbxSubjectRequest(createCbxSubjectRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxSubject``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2043,12 +2155,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxSubjectRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxSubjectRequest** | **CreateCbxSubjectRequest** |  | 
 
 ### Return type
 
@@ -2060,7 +2176,7 @@ Other parameters are passed through a pointer to a apiCreateCbxSubjectRequest st
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2069,7 +2185,7 @@ Other parameters are passed through a pointer to a apiCreateCbxSubjectRequest st
 
 ## CreateCbxSubjectGrant
 
-> CreateCbxSubjectGrantResponse CreateCbxSubjectGrant(ctx, subjectId).Execute()
+> CreateCbxSubjectGrantResponse CreateCbxSubjectGrant(ctx, subjectId).CreateCbxSubjectGrantRequest(createCbxSubjectGrantRequest).Execute()
 
 Issue grant credit — in-platform, non-withdrawable.
 
@@ -2089,10 +2205,11 @@ import (
 
 func main() {
     subjectId := "subjectId_example" // string | 
+    createCbxSubjectGrantRequest := *openapiclient.NewCreateCbxSubjectGrantRequest(interface{}(123), "Kind_example") // CreateCbxSubjectGrantRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxSubjectGrant(context.Background(), subjectId).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxSubjectGrant(context.Background(), subjectId).CreateCbxSubjectGrantRequest(createCbxSubjectGrantRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxSubjectGrant``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2118,6 +2235,7 @@ Other parameters are passed through a pointer to a apiCreateCbxSubjectGrantReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createCbxSubjectGrantRequest** | **CreateCbxSubjectGrantRequest** |  | 
 
 ### Return type
 
@@ -2129,7 +2247,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2138,7 +2256,7 @@ Name | Type | Description  | Notes
 
 ## CreateCbxSubjectSpendPlan
 
-> CreateCbxSubjectSpendPlanResponse CreateCbxSubjectSpendPlan(ctx, subjectId).Execute()
+> CreateCbxSubjectSpendPlanResponse CreateCbxSubjectSpendPlan(ctx, subjectId).CreateCbxSubjectSpendPlanRequest(createCbxSubjectSpendPlanRequest).Execute()
 
 Which balances would pay for a spend, and in what order.
 
@@ -2158,10 +2276,11 @@ import (
 
 func main() {
     subjectId := "subjectId_example" // string | 
+    createCbxSubjectSpendPlanRequest := *openapiclient.NewCreateCbxSubjectSpendPlanRequest(interface{}(123)) // CreateCbxSubjectSpendPlanRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxSubjectSpendPlan(context.Background(), subjectId).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxSubjectSpendPlan(context.Background(), subjectId).CreateCbxSubjectSpendPlanRequest(createCbxSubjectSpendPlanRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxSubjectSpendPlan``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2187,6 +2306,7 @@ Other parameters are passed through a pointer to a apiCreateCbxSubjectSpendPlanR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createCbxSubjectSpendPlanRequest** | **CreateCbxSubjectSpendPlanRequest** |  | 
 
 ### Return type
 
@@ -2198,7 +2318,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2207,7 +2327,7 @@ Name | Type | Description  | Notes
 
 ## CreateCbxSubjectStake
 
-> CreateCbxSubjectStakeResponse CreateCbxSubjectStake(ctx, subjectId).Execute()
+> CreateCbxSubjectStakeResponse CreateCbxSubjectStake(ctx, subjectId).CreateCbxSubjectStakeRequest(createCbxSubjectStakeRequest).Execute()
 
 Lock a subject's tokens for a tier.
 
@@ -2227,10 +2347,11 @@ import (
 
 func main() {
     subjectId := "subjectId_example" // string | 
+    createCbxSubjectStakeRequest := *openapiclient.NewCreateCbxSubjectStakeRequest(interface{}(123)) // CreateCbxSubjectStakeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxSubjectStake(context.Background(), subjectId).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxSubjectStake(context.Background(), subjectId).CreateCbxSubjectStakeRequest(createCbxSubjectStakeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxSubjectStake``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2256,6 +2377,7 @@ Other parameters are passed through a pointer to a apiCreateCbxSubjectStakeReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createCbxSubjectStakeRequest** | **CreateCbxSubjectStakeRequest** |  | 
 
 ### Return type
 
@@ -2267,7 +2389,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2345,7 +2467,7 @@ Name | Type | Description  | Notes
 
 ## CreateCbxWalletChallenge
 
-> CreateCbxWalletChallengeResponse CreateCbxWalletChallenge(ctx).Execute()
+> CreateCbxWalletChallengeResponse CreateCbxWalletChallenge(ctx).CreateCbxWalletChallengeRequest(createCbxWalletChallengeRequest).Execute()
 
 Start wallet verification. Returns a message for the user to sign.
 
@@ -2364,10 +2486,11 @@ import (
 )
 
 func main() {
+    createCbxWalletChallengeRequest := *openapiclient.NewCreateCbxWalletChallengeRequest("SubjectId_example", "Address_example") // CreateCbxWalletChallengeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxWalletChallenge(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxWalletChallenge(context.Background()).CreateCbxWalletChallengeRequest(createCbxWalletChallengeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxWalletChallenge``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2379,12 +2502,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxWalletChallengeRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletChallengeRequest** | **CreateCbxWalletChallengeRequest** |  | 
 
 ### Return type
 
@@ -2396,7 +2523,7 @@ Other parameters are passed through a pointer to a apiCreateCbxWalletChallengeRe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2405,7 +2532,7 @@ Other parameters are passed through a pointer to a apiCreateCbxWalletChallengeRe
 
 ## CreateCbxWalletPaymentConfirm
 
-> CreateCbxWalletPaymentConfirmResponse CreateCbxWalletPaymentConfirm(ctx).Execute()
+> CreateCbxWalletPaymentConfirmResponse CreateCbxWalletPaymentConfirm(ctx).CreateCbxWalletPaymentConfirmRequest(createCbxWalletPaymentConfirmRequest).Execute()
 
 Present the signature. Returns a ship / do-not-ship decision.
 
@@ -2424,10 +2551,11 @@ import (
 )
 
 func main() {
+    createCbxWalletPaymentConfirmRequest := *openapiclient.NewCreateCbxWalletPaymentConfirmRequest("ExternalId_example", "TxSig_example") // CreateCbxWalletPaymentConfirmRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxWalletPaymentConfirm(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxWalletPaymentConfirm(context.Background()).CreateCbxWalletPaymentConfirmRequest(createCbxWalletPaymentConfirmRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxWalletPaymentConfirm``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2439,12 +2567,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxWalletPaymentConfirmRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletPaymentConfirmRequest** | **CreateCbxWalletPaymentConfirmRequest** |  | 
 
 ### Return type
 
@@ -2456,7 +2588,7 @@ Other parameters are passed through a pointer to a apiCreateCbxWalletPaymentConf
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2465,7 +2597,7 @@ Other parameters are passed through a pointer to a apiCreateCbxWalletPaymentConf
 
 ## CreateCbxWalletPaymentQuote
 
-> CreateCbxWalletPaymentQuoteResponse CreateCbxWalletPaymentQuote(ctx).Execute()
+> CreateCbxWalletPaymentQuoteResponse CreateCbxWalletPaymentQuote(ctx).CreateCbxWalletPaymentQuoteRequest(createCbxWalletPaymentQuoteRequest).Execute()
 
 Build a transfer for the buyer to sign themselves.
 
@@ -2484,10 +2616,11 @@ import (
 )
 
 func main() {
+    createCbxWalletPaymentQuoteRequest := *openapiclient.NewCreateCbxWalletPaymentQuoteRequest("PayerAddress_example", float32(123)) // CreateCbxWalletPaymentQuoteRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxWalletPaymentQuote(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxWalletPaymentQuote(context.Background()).CreateCbxWalletPaymentQuoteRequest(createCbxWalletPaymentQuoteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxWalletPaymentQuote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2499,12 +2632,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxWalletPaymentQuoteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletPaymentQuoteRequest** | **CreateCbxWalletPaymentQuoteRequest** |  | 
 
 ### Return type
 
@@ -2516,7 +2653,7 @@ Other parameters are passed through a pointer to a apiCreateCbxWalletPaymentQuot
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2525,7 +2662,7 @@ Other parameters are passed through a pointer to a apiCreateCbxWalletPaymentQuot
 
 ## CreateCbxWalletPaymentResolve
 
-> CreateCbxWalletPaymentResolveResponse CreateCbxWalletPaymentResolve(ctx, paymentId).Execute()
+> CreateCbxWalletPaymentResolveResponse CreateCbxWalletPaymentResolve(ctx, paymentId).CreateCbxWalletPaymentResolveRequest(createCbxWalletPaymentResolveRequest).Execute()
 
 A human decides on a held payment.
 
@@ -2545,10 +2682,11 @@ import (
 
 func main() {
     paymentId := "paymentId_example" // string | 
+    createCbxWalletPaymentResolveRequest := *openapiclient.NewCreateCbxWalletPaymentResolveRequest("Decision_example", "Note_example", "ReviewedBy_example") // CreateCbxWalletPaymentResolveRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxWalletPaymentResolve(context.Background(), paymentId).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxWalletPaymentResolve(context.Background(), paymentId).CreateCbxWalletPaymentResolveRequest(createCbxWalletPaymentResolveRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxWalletPaymentResolve``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2574,6 +2712,7 @@ Other parameters are passed through a pointer to a apiCreateCbxWalletPaymentReso
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createCbxWalletPaymentResolveRequest** | **CreateCbxWalletPaymentResolveRequest** |  | 
 
 ### Return type
 
@@ -2585,7 +2724,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2594,7 +2733,7 @@ Name | Type | Description  | Notes
 
 ## CreateCbxWalletVerify
 
-> CreateCbxWalletVerifyResponse CreateCbxWalletVerify(ctx).Execute()
+> CreateCbxWalletVerifyResponse CreateCbxWalletVerify(ctx).CreateCbxWalletVerifyRequest(createCbxWalletVerifyRequest).Execute()
 
 Complete wallet verification with the user's signature.
 
@@ -2613,10 +2752,11 @@ import (
 )
 
 func main() {
+    createCbxWalletVerifyRequest := *openapiclient.NewCreateCbxWalletVerifyRequest("SubjectId_example", "WalletId_example", "Signature_example") // CreateCbxWalletVerifyRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CBXApi.CreateCbxWalletVerify(context.Background()).Execute()
+    resp, r, err := apiClient.CBXApi.CreateCbxWalletVerify(context.Background()).CreateCbxWalletVerifyRequest(createCbxWalletVerifyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CBXApi.CreateCbxWalletVerify``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2628,12 +2768,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCbxWalletVerifyRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletVerifyRequest** | **CreateCbxWalletVerifyRequest** |  | 
 
 ### Return type
 
@@ -2645,7 +2789,7 @@ Other parameters are passed through a pointer to a apiCreateCbxWalletVerifyReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

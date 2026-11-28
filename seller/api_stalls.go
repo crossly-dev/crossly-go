@@ -720,8 +720,18 @@ type ApiGetStallStreetAerialRequest struct {
 	ctx context.Context
 	ApiService *StallsApiService
 	slug string
+	from *string
+	days *float32
 }
 
+func (r ApiGetStallStreetAerialRequest) From(from string) ApiGetStallStreetAerialRequest {
+	r.from = &from
+	return r
+}
+func (r ApiGetStallStreetAerialRequest) Days(days float32) ApiGetStallStreetAerialRequest {
+	r.days = &days
+	return r
+}
 
 func (r ApiGetStallStreetAerialRequest) Execute() (*GetStallStreetAerialResponse, *http.Response, error) {
 	return r.ApiService.GetStallStreetAerialExecute(r)
@@ -764,6 +774,12 @@ func (a *StallsApiService) GetStallStreetAerialExecute(r ApiGetStallStreetAerial
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.from != nil {
+		localVarQueryParams.Add("from", parameterToString(*r.from, ""))
+	}
+	if r.days != nil {
+		localVarQueryParams.Add("days", parameterToString(*r.days, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1517,8 +1533,13 @@ type ApiUpdateStallBookingRequest struct {
 	ctx context.Context
 	ApiService *StallsApiService
 	id string
+	updateStallBookingRequest *UpdateStallBookingRequest
 }
 
+func (r ApiUpdateStallBookingRequest) UpdateStallBookingRequest(updateStallBookingRequest UpdateStallBookingRequest) ApiUpdateStallBookingRequest {
+	r.updateStallBookingRequest = &updateStallBookingRequest
+	return r
+}
 
 func (r ApiUpdateStallBookingRequest) Execute() (*CreateStallBookResponse, *http.Response, error) {
 	return r.ApiService.UpdateStallBookingExecute(r)
@@ -1562,7 +1583,7 @@ func (a *StallsApiService) UpdateStallBookingExecute(r ApiUpdateStallBookingRequ
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1578,6 +1599,8 @@ func (a *StallsApiService) UpdateStallBookingExecute(r ApiUpdateStallBookingRequ
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateStallBookingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

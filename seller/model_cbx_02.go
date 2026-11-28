@@ -12,8 +12,5704 @@ package crossly
 
 import (
 	"encoding/json"
+	"fmt"
 	"time"
 )
+
+// CreateCbxSubjectGrantResponseData struct for CreateCbxSubjectGrantResponseData
+type CreateCbxSubjectGrantResponseData struct {
+	GrantId NullableString `json:"grantId,omitempty"`
+	Duplicate bool `json:"duplicate"`
+}
+
+// NewCreateCbxSubjectGrantResponseData instantiates a new CreateCbxSubjectGrantResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxSubjectGrantResponseData(duplicate bool) *CreateCbxSubjectGrantResponseData {
+	this := CreateCbxSubjectGrantResponseData{}
+	this.Duplicate = duplicate
+	return &this
+}
+
+// NewCreateCbxSubjectGrantResponseDataWithDefaults instantiates a new CreateCbxSubjectGrantResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxSubjectGrantResponseDataWithDefaults() *CreateCbxSubjectGrantResponseData {
+	this := CreateCbxSubjectGrantResponseData{}
+	return &this
+}
+
+// GetGrantId returns the GrantId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateCbxSubjectGrantResponseData) GetGrantId() string {
+	if o == nil || o.GrantId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.GrantId.Get()
+}
+
+// GetGrantIdOk returns a tuple with the GrantId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateCbxSubjectGrantResponseData) GetGrantIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.GrantId.Get(), o.GrantId.IsSet()
+}
+
+// HasGrantId returns a boolean if a field has been set.
+func (o *CreateCbxSubjectGrantResponseData) HasGrantId() bool {
+	if o != nil && o.GrantId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGrantId gets a reference to the given NullableString and assigns it to the GrantId field.
+func (o *CreateCbxSubjectGrantResponseData) SetGrantId(v string) {
+	o.GrantId.Set(&v)
+}
+// SetGrantIdNil sets the value for GrantId to be an explicit nil
+func (o *CreateCbxSubjectGrantResponseData) SetGrantIdNil() {
+	o.GrantId.Set(nil)
+}
+
+// UnsetGrantId ensures that no value is present for GrantId, not even an explicit nil
+func (o *CreateCbxSubjectGrantResponseData) UnsetGrantId() {
+	o.GrantId.Unset()
+}
+
+// GetDuplicate returns the Duplicate field value
+func (o *CreateCbxSubjectGrantResponseData) GetDuplicate() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Duplicate
+}
+
+// GetDuplicateOk returns a tuple with the Duplicate field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectGrantResponseData) GetDuplicateOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Duplicate, true
+}
+
+// SetDuplicate sets field value
+func (o *CreateCbxSubjectGrantResponseData) SetDuplicate(v bool) {
+	o.Duplicate = v
+}
+
+func (o CreateCbxSubjectGrantResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.GrantId.IsSet() {
+		toSerialize["grantId"] = o.GrantId.Get()
+	}
+	if true {
+		toSerialize["duplicate"] = o.Duplicate
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxSubjectGrantResponseData struct {
+	value *CreateCbxSubjectGrantResponseData
+	isSet bool
+}
+
+func (v NullableCreateCbxSubjectGrantResponseData) Get() *CreateCbxSubjectGrantResponseData {
+	return v.value
+}
+
+func (v *NullableCreateCbxSubjectGrantResponseData) Set(val *CreateCbxSubjectGrantResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxSubjectGrantResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxSubjectGrantResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxSubjectGrantResponseData(val *CreateCbxSubjectGrantResponseData) *NullableCreateCbxSubjectGrantResponseData {
+	return &NullableCreateCbxSubjectGrantResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxSubjectGrantResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxSubjectGrantResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxSubjectRequest struct for CreateCbxSubjectRequest
+type CreateCbxSubjectRequest struct {
+	ExternalUserId string `json:"externalUserId"`
+}
+
+// NewCreateCbxSubjectRequest instantiates a new CreateCbxSubjectRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxSubjectRequest(externalUserId string) *CreateCbxSubjectRequest {
+	this := CreateCbxSubjectRequest{}
+	this.ExternalUserId = externalUserId
+	return &this
+}
+
+// NewCreateCbxSubjectRequestWithDefaults instantiates a new CreateCbxSubjectRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxSubjectRequestWithDefaults() *CreateCbxSubjectRequest {
+	this := CreateCbxSubjectRequest{}
+	return &this
+}
+
+// GetExternalUserId returns the ExternalUserId field value
+func (o *CreateCbxSubjectRequest) GetExternalUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ExternalUserId
+}
+
+// GetExternalUserIdOk returns a tuple with the ExternalUserId field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectRequest) GetExternalUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ExternalUserId, true
+}
+
+// SetExternalUserId sets field value
+func (o *CreateCbxSubjectRequest) SetExternalUserId(v string) {
+	o.ExternalUserId = v
+}
+
+func (o CreateCbxSubjectRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["externalUserId"] = o.ExternalUserId
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxSubjectRequest struct {
+	value *CreateCbxSubjectRequest
+	isSet bool
+}
+
+func (v NullableCreateCbxSubjectRequest) Get() *CreateCbxSubjectRequest {
+	return v.value
+}
+
+func (v *NullableCreateCbxSubjectRequest) Set(val *CreateCbxSubjectRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxSubjectRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxSubjectRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxSubjectRequest(val *CreateCbxSubjectRequest) *NullableCreateCbxSubjectRequest {
+	return &NullableCreateCbxSubjectRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxSubjectRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxSubjectRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxSubjectResponse struct for CreateCbxSubjectResponse
+type CreateCbxSubjectResponse struct {
+	Data CreateCbxSubjectResponseData `json:"data"`
+}
+
+// NewCreateCbxSubjectResponse instantiates a new CreateCbxSubjectResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxSubjectResponse(data CreateCbxSubjectResponseData) *CreateCbxSubjectResponse {
+	this := CreateCbxSubjectResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateCbxSubjectResponseWithDefaults instantiates a new CreateCbxSubjectResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxSubjectResponseWithDefaults() *CreateCbxSubjectResponse {
+	this := CreateCbxSubjectResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateCbxSubjectResponse) GetData() CreateCbxSubjectResponseData {
+	if o == nil {
+		var ret CreateCbxSubjectResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectResponse) GetDataOk() (*CreateCbxSubjectResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateCbxSubjectResponse) SetData(v CreateCbxSubjectResponseData) {
+	o.Data = v
+}
+
+func (o CreateCbxSubjectResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxSubjectResponse struct {
+	value *CreateCbxSubjectResponse
+	isSet bool
+}
+
+func (v NullableCreateCbxSubjectResponse) Get() *CreateCbxSubjectResponse {
+	return v.value
+}
+
+func (v *NullableCreateCbxSubjectResponse) Set(val *CreateCbxSubjectResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxSubjectResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxSubjectResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxSubjectResponse(val *CreateCbxSubjectResponse) *NullableCreateCbxSubjectResponse {
+	return &NullableCreateCbxSubjectResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxSubjectResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxSubjectResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxSubjectResponseData struct for CreateCbxSubjectResponseData
+type CreateCbxSubjectResponseData struct {
+	SubjectId string `json:"subjectId"`
+	ExternalUserId string `json:"externalUserId"`
+	CreatedAt time.Time `json:"createdAt"`
+}
+
+// NewCreateCbxSubjectResponseData instantiates a new CreateCbxSubjectResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxSubjectResponseData(subjectId string, externalUserId string, createdAt time.Time) *CreateCbxSubjectResponseData {
+	this := CreateCbxSubjectResponseData{}
+	this.SubjectId = subjectId
+	this.ExternalUserId = externalUserId
+	this.CreatedAt = createdAt
+	return &this
+}
+
+// NewCreateCbxSubjectResponseDataWithDefaults instantiates a new CreateCbxSubjectResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxSubjectResponseDataWithDefaults() *CreateCbxSubjectResponseData {
+	this := CreateCbxSubjectResponseData{}
+	return &this
+}
+
+// GetSubjectId returns the SubjectId field value
+func (o *CreateCbxSubjectResponseData) GetSubjectId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SubjectId
+}
+
+// GetSubjectIdOk returns a tuple with the SubjectId field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectResponseData) GetSubjectIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SubjectId, true
+}
+
+// SetSubjectId sets field value
+func (o *CreateCbxSubjectResponseData) SetSubjectId(v string) {
+	o.SubjectId = v
+}
+
+// GetExternalUserId returns the ExternalUserId field value
+func (o *CreateCbxSubjectResponseData) GetExternalUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ExternalUserId
+}
+
+// GetExternalUserIdOk returns a tuple with the ExternalUserId field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectResponseData) GetExternalUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ExternalUserId, true
+}
+
+// SetExternalUserId sets field value
+func (o *CreateCbxSubjectResponseData) SetExternalUserId(v string) {
+	o.ExternalUserId = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *CreateCbxSubjectResponseData) GetCreatedAt() time.Time {
+	if o == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectResponseData) GetCreatedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *CreateCbxSubjectResponseData) SetCreatedAt(v time.Time) {
+	o.CreatedAt = v
+}
+
+func (o CreateCbxSubjectResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["subjectId"] = o.SubjectId
+	}
+	if true {
+		toSerialize["externalUserId"] = o.ExternalUserId
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxSubjectResponseData struct {
+	value *CreateCbxSubjectResponseData
+	isSet bool
+}
+
+func (v NullableCreateCbxSubjectResponseData) Get() *CreateCbxSubjectResponseData {
+	return v.value
+}
+
+func (v *NullableCreateCbxSubjectResponseData) Set(val *CreateCbxSubjectResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxSubjectResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxSubjectResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxSubjectResponseData(val *CreateCbxSubjectResponseData) *NullableCreateCbxSubjectResponseData {
+	return &NullableCreateCbxSubjectResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxSubjectResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxSubjectResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxSubjectSpendPlanRequest struct for CreateCbxSubjectSpendPlanRequest
+type CreateCbxSubjectSpendPlanRequest struct {
+	BaseUnits interface{} `json:"baseUnits"`
+	ExcludeConnected *bool `json:"excludeConnected,omitempty"`
+}
+
+// NewCreateCbxSubjectSpendPlanRequest instantiates a new CreateCbxSubjectSpendPlanRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxSubjectSpendPlanRequest(baseUnits interface{}) *CreateCbxSubjectSpendPlanRequest {
+	this := CreateCbxSubjectSpendPlanRequest{}
+	this.BaseUnits = baseUnits
+	return &this
+}
+
+// NewCreateCbxSubjectSpendPlanRequestWithDefaults instantiates a new CreateCbxSubjectSpendPlanRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxSubjectSpendPlanRequestWithDefaults() *CreateCbxSubjectSpendPlanRequest {
+	this := CreateCbxSubjectSpendPlanRequest{}
+	return &this
+}
+
+// GetBaseUnits returns the BaseUnits field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *CreateCbxSubjectSpendPlanRequest) GetBaseUnits() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+
+	return o.BaseUnits
+}
+
+// GetBaseUnitsOk returns a tuple with the BaseUnits field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateCbxSubjectSpendPlanRequest) GetBaseUnitsOk() (*interface{}, bool) {
+	if o == nil || o.BaseUnits == nil {
+		return nil, false
+	}
+	return &o.BaseUnits, true
+}
+
+// SetBaseUnits sets field value
+func (o *CreateCbxSubjectSpendPlanRequest) SetBaseUnits(v interface{}) {
+	o.BaseUnits = v
+}
+
+// GetExcludeConnected returns the ExcludeConnected field value if set, zero value otherwise.
+func (o *CreateCbxSubjectSpendPlanRequest) GetExcludeConnected() bool {
+	if o == nil || o.ExcludeConnected == nil {
+		var ret bool
+		return ret
+	}
+	return *o.ExcludeConnected
+}
+
+// GetExcludeConnectedOk returns a tuple with the ExcludeConnected field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectSpendPlanRequest) GetExcludeConnectedOk() (*bool, bool) {
+	if o == nil || o.ExcludeConnected == nil {
+		return nil, false
+	}
+	return o.ExcludeConnected, true
+}
+
+// HasExcludeConnected returns a boolean if a field has been set.
+func (o *CreateCbxSubjectSpendPlanRequest) HasExcludeConnected() bool {
+	if o != nil && o.ExcludeConnected != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExcludeConnected gets a reference to the given bool and assigns it to the ExcludeConnected field.
+func (o *CreateCbxSubjectSpendPlanRequest) SetExcludeConnected(v bool) {
+	o.ExcludeConnected = &v
+}
+
+func (o CreateCbxSubjectSpendPlanRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.BaseUnits != nil {
+		toSerialize["baseUnits"] = o.BaseUnits
+	}
+	if o.ExcludeConnected != nil {
+		toSerialize["excludeConnected"] = o.ExcludeConnected
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxSubjectSpendPlanRequest struct {
+	value *CreateCbxSubjectSpendPlanRequest
+	isSet bool
+}
+
+func (v NullableCreateCbxSubjectSpendPlanRequest) Get() *CreateCbxSubjectSpendPlanRequest {
+	return v.value
+}
+
+func (v *NullableCreateCbxSubjectSpendPlanRequest) Set(val *CreateCbxSubjectSpendPlanRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxSubjectSpendPlanRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxSubjectSpendPlanRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxSubjectSpendPlanRequest(val *CreateCbxSubjectSpendPlanRequest) *NullableCreateCbxSubjectSpendPlanRequest {
+	return &NullableCreateCbxSubjectSpendPlanRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxSubjectSpendPlanRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxSubjectSpendPlanRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxSubjectSpendPlanResponse struct for CreateCbxSubjectSpendPlanResponse
+type CreateCbxSubjectSpendPlanResponse struct {
+	Data CreateCbxSubjectSpendPlanResponseData `json:"data"`
+}
+
+// NewCreateCbxSubjectSpendPlanResponse instantiates a new CreateCbxSubjectSpendPlanResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxSubjectSpendPlanResponse(data CreateCbxSubjectSpendPlanResponseData) *CreateCbxSubjectSpendPlanResponse {
+	this := CreateCbxSubjectSpendPlanResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateCbxSubjectSpendPlanResponseWithDefaults instantiates a new CreateCbxSubjectSpendPlanResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxSubjectSpendPlanResponseWithDefaults() *CreateCbxSubjectSpendPlanResponse {
+	this := CreateCbxSubjectSpendPlanResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateCbxSubjectSpendPlanResponse) GetData() CreateCbxSubjectSpendPlanResponseData {
+	if o == nil {
+		var ret CreateCbxSubjectSpendPlanResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectSpendPlanResponse) GetDataOk() (*CreateCbxSubjectSpendPlanResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateCbxSubjectSpendPlanResponse) SetData(v CreateCbxSubjectSpendPlanResponseData) {
+	o.Data = v
+}
+
+func (o CreateCbxSubjectSpendPlanResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxSubjectSpendPlanResponse struct {
+	value *CreateCbxSubjectSpendPlanResponse
+	isSet bool
+}
+
+func (v NullableCreateCbxSubjectSpendPlanResponse) Get() *CreateCbxSubjectSpendPlanResponse {
+	return v.value
+}
+
+func (v *NullableCreateCbxSubjectSpendPlanResponse) Set(val *CreateCbxSubjectSpendPlanResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxSubjectSpendPlanResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxSubjectSpendPlanResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxSubjectSpendPlanResponse(val *CreateCbxSubjectSpendPlanResponse) *NullableCreateCbxSubjectSpendPlanResponse {
+	return &NullableCreateCbxSubjectSpendPlanResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxSubjectSpendPlanResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxSubjectSpendPlanResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxSubjectSpendPlanResponseData struct for CreateCbxSubjectSpendPlanResponseData
+type CreateCbxSubjectSpendPlanResponseData struct {
+	Legs []CreateCbxSubjectSpendPlanResponseDataLegs `json:"legs"`
+	ShortfallBaseUnits string `json:"shortfallBaseUnits"`
+	FullyFunded bool `json:"fullyFunded"`
+}
+
+// NewCreateCbxSubjectSpendPlanResponseData instantiates a new CreateCbxSubjectSpendPlanResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxSubjectSpendPlanResponseData(legs []CreateCbxSubjectSpendPlanResponseDataLegs, shortfallBaseUnits string, fullyFunded bool) *CreateCbxSubjectSpendPlanResponseData {
+	this := CreateCbxSubjectSpendPlanResponseData{}
+	this.Legs = legs
+	this.ShortfallBaseUnits = shortfallBaseUnits
+	this.FullyFunded = fullyFunded
+	return &this
+}
+
+// NewCreateCbxSubjectSpendPlanResponseDataWithDefaults instantiates a new CreateCbxSubjectSpendPlanResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxSubjectSpendPlanResponseDataWithDefaults() *CreateCbxSubjectSpendPlanResponseData {
+	this := CreateCbxSubjectSpendPlanResponseData{}
+	return &this
+}
+
+// GetLegs returns the Legs field value
+func (o *CreateCbxSubjectSpendPlanResponseData) GetLegs() []CreateCbxSubjectSpendPlanResponseDataLegs {
+	if o == nil {
+		var ret []CreateCbxSubjectSpendPlanResponseDataLegs
+		return ret
+	}
+
+	return o.Legs
+}
+
+// GetLegsOk returns a tuple with the Legs field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectSpendPlanResponseData) GetLegsOk() ([]CreateCbxSubjectSpendPlanResponseDataLegs, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Legs, true
+}
+
+// SetLegs sets field value
+func (o *CreateCbxSubjectSpendPlanResponseData) SetLegs(v []CreateCbxSubjectSpendPlanResponseDataLegs) {
+	o.Legs = v
+}
+
+// GetShortfallBaseUnits returns the ShortfallBaseUnits field value
+func (o *CreateCbxSubjectSpendPlanResponseData) GetShortfallBaseUnits() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ShortfallBaseUnits
+}
+
+// GetShortfallBaseUnitsOk returns a tuple with the ShortfallBaseUnits field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectSpendPlanResponseData) GetShortfallBaseUnitsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ShortfallBaseUnits, true
+}
+
+// SetShortfallBaseUnits sets field value
+func (o *CreateCbxSubjectSpendPlanResponseData) SetShortfallBaseUnits(v string) {
+	o.ShortfallBaseUnits = v
+}
+
+// GetFullyFunded returns the FullyFunded field value
+func (o *CreateCbxSubjectSpendPlanResponseData) GetFullyFunded() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.FullyFunded
+}
+
+// GetFullyFundedOk returns a tuple with the FullyFunded field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectSpendPlanResponseData) GetFullyFundedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FullyFunded, true
+}
+
+// SetFullyFunded sets field value
+func (o *CreateCbxSubjectSpendPlanResponseData) SetFullyFunded(v bool) {
+	o.FullyFunded = v
+}
+
+func (o CreateCbxSubjectSpendPlanResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["legs"] = o.Legs
+	}
+	if true {
+		toSerialize["shortfallBaseUnits"] = o.ShortfallBaseUnits
+	}
+	if true {
+		toSerialize["fullyFunded"] = o.FullyFunded
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxSubjectSpendPlanResponseData struct {
+	value *CreateCbxSubjectSpendPlanResponseData
+	isSet bool
+}
+
+func (v NullableCreateCbxSubjectSpendPlanResponseData) Get() *CreateCbxSubjectSpendPlanResponseData {
+	return v.value
+}
+
+func (v *NullableCreateCbxSubjectSpendPlanResponseData) Set(val *CreateCbxSubjectSpendPlanResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxSubjectSpendPlanResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxSubjectSpendPlanResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxSubjectSpendPlanResponseData(val *CreateCbxSubjectSpendPlanResponseData) *NullableCreateCbxSubjectSpendPlanResponseData {
+	return &NullableCreateCbxSubjectSpendPlanResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxSubjectSpendPlanResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxSubjectSpendPlanResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxSubjectSpendPlanResponseDataLegs struct for CreateCbxSubjectSpendPlanResponseDataLegs
+type CreateCbxSubjectSpendPlanResponseDataLegs struct {
+	Source string `json:"source"`
+	BaseUnits string `json:"baseUnits"`
+}
+
+// NewCreateCbxSubjectSpendPlanResponseDataLegs instantiates a new CreateCbxSubjectSpendPlanResponseDataLegs object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxSubjectSpendPlanResponseDataLegs(source string, baseUnits string) *CreateCbxSubjectSpendPlanResponseDataLegs {
+	this := CreateCbxSubjectSpendPlanResponseDataLegs{}
+	this.Source = source
+	this.BaseUnits = baseUnits
+	return &this
+}
+
+// NewCreateCbxSubjectSpendPlanResponseDataLegsWithDefaults instantiates a new CreateCbxSubjectSpendPlanResponseDataLegs object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxSubjectSpendPlanResponseDataLegsWithDefaults() *CreateCbxSubjectSpendPlanResponseDataLegs {
+	this := CreateCbxSubjectSpendPlanResponseDataLegs{}
+	return &this
+}
+
+// GetSource returns the Source field value
+func (o *CreateCbxSubjectSpendPlanResponseDataLegs) GetSource() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectSpendPlanResponseDataLegs) GetSourceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Source, true
+}
+
+// SetSource sets field value
+func (o *CreateCbxSubjectSpendPlanResponseDataLegs) SetSource(v string) {
+	o.Source = v
+}
+
+// GetBaseUnits returns the BaseUnits field value
+func (o *CreateCbxSubjectSpendPlanResponseDataLegs) GetBaseUnits() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BaseUnits
+}
+
+// GetBaseUnitsOk returns a tuple with the BaseUnits field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectSpendPlanResponseDataLegs) GetBaseUnitsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BaseUnits, true
+}
+
+// SetBaseUnits sets field value
+func (o *CreateCbxSubjectSpendPlanResponseDataLegs) SetBaseUnits(v string) {
+	o.BaseUnits = v
+}
+
+func (o CreateCbxSubjectSpendPlanResponseDataLegs) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["source"] = o.Source
+	}
+	if true {
+		toSerialize["baseUnits"] = o.BaseUnits
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxSubjectSpendPlanResponseDataLegs struct {
+	value *CreateCbxSubjectSpendPlanResponseDataLegs
+	isSet bool
+}
+
+func (v NullableCreateCbxSubjectSpendPlanResponseDataLegs) Get() *CreateCbxSubjectSpendPlanResponseDataLegs {
+	return v.value
+}
+
+func (v *NullableCreateCbxSubjectSpendPlanResponseDataLegs) Set(val *CreateCbxSubjectSpendPlanResponseDataLegs) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxSubjectSpendPlanResponseDataLegs) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxSubjectSpendPlanResponseDataLegs) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxSubjectSpendPlanResponseDataLegs(val *CreateCbxSubjectSpendPlanResponseDataLegs) *NullableCreateCbxSubjectSpendPlanResponseDataLegs {
+	return &NullableCreateCbxSubjectSpendPlanResponseDataLegs{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxSubjectSpendPlanResponseDataLegs) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxSubjectSpendPlanResponseDataLegs) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxSubjectStakeRequest struct for CreateCbxSubjectStakeRequest
+type CreateCbxSubjectStakeRequest struct {
+	BaseUnits interface{} `json:"baseUnits"`
+}
+
+// NewCreateCbxSubjectStakeRequest instantiates a new CreateCbxSubjectStakeRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxSubjectStakeRequest(baseUnits interface{}) *CreateCbxSubjectStakeRequest {
+	this := CreateCbxSubjectStakeRequest{}
+	this.BaseUnits = baseUnits
+	return &this
+}
+
+// NewCreateCbxSubjectStakeRequestWithDefaults instantiates a new CreateCbxSubjectStakeRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxSubjectStakeRequestWithDefaults() *CreateCbxSubjectStakeRequest {
+	this := CreateCbxSubjectStakeRequest{}
+	return &this
+}
+
+// GetBaseUnits returns the BaseUnits field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *CreateCbxSubjectStakeRequest) GetBaseUnits() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+
+	return o.BaseUnits
+}
+
+// GetBaseUnitsOk returns a tuple with the BaseUnits field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateCbxSubjectStakeRequest) GetBaseUnitsOk() (*interface{}, bool) {
+	if o == nil || o.BaseUnits == nil {
+		return nil, false
+	}
+	return &o.BaseUnits, true
+}
+
+// SetBaseUnits sets field value
+func (o *CreateCbxSubjectStakeRequest) SetBaseUnits(v interface{}) {
+	o.BaseUnits = v
+}
+
+func (o CreateCbxSubjectStakeRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.BaseUnits != nil {
+		toSerialize["baseUnits"] = o.BaseUnits
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxSubjectStakeRequest struct {
+	value *CreateCbxSubjectStakeRequest
+	isSet bool
+}
+
+func (v NullableCreateCbxSubjectStakeRequest) Get() *CreateCbxSubjectStakeRequest {
+	return v.value
+}
+
+func (v *NullableCreateCbxSubjectStakeRequest) Set(val *CreateCbxSubjectStakeRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxSubjectStakeRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxSubjectStakeRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxSubjectStakeRequest(val *CreateCbxSubjectStakeRequest) *NullableCreateCbxSubjectStakeRequest {
+	return &NullableCreateCbxSubjectStakeRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxSubjectStakeRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxSubjectStakeRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxSubjectStakeResponse struct for CreateCbxSubjectStakeResponse
+type CreateCbxSubjectStakeResponse struct {
+	Data CreateCbxSubjectStakeResponseData `json:"data"`
+}
+
+// NewCreateCbxSubjectStakeResponse instantiates a new CreateCbxSubjectStakeResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxSubjectStakeResponse(data CreateCbxSubjectStakeResponseData) *CreateCbxSubjectStakeResponse {
+	this := CreateCbxSubjectStakeResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateCbxSubjectStakeResponseWithDefaults instantiates a new CreateCbxSubjectStakeResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxSubjectStakeResponseWithDefaults() *CreateCbxSubjectStakeResponse {
+	this := CreateCbxSubjectStakeResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateCbxSubjectStakeResponse) GetData() CreateCbxSubjectStakeResponseData {
+	if o == nil {
+		var ret CreateCbxSubjectStakeResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectStakeResponse) GetDataOk() (*CreateCbxSubjectStakeResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateCbxSubjectStakeResponse) SetData(v CreateCbxSubjectStakeResponseData) {
+	o.Data = v
+}
+
+func (o CreateCbxSubjectStakeResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxSubjectStakeResponse struct {
+	value *CreateCbxSubjectStakeResponse
+	isSet bool
+}
+
+func (v NullableCreateCbxSubjectStakeResponse) Get() *CreateCbxSubjectStakeResponse {
+	return v.value
+}
+
+func (v *NullableCreateCbxSubjectStakeResponse) Set(val *CreateCbxSubjectStakeResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxSubjectStakeResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxSubjectStakeResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxSubjectStakeResponse(val *CreateCbxSubjectStakeResponse) *NullableCreateCbxSubjectStakeResponse {
+	return &NullableCreateCbxSubjectStakeResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxSubjectStakeResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxSubjectStakeResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxSubjectStakeResponseData struct for CreateCbxSubjectStakeResponseData
+type CreateCbxSubjectStakeResponseData struct {
+	StakeId string `json:"stakeId"`
+	TierSlug string `json:"tierSlug"`
+	BaseUnits string `json:"baseUnits"`
+	FeeDiscountBps float32 `json:"feeDiscountBps"`
+	EarnBoostBps float32 `json:"earnBoostBps"`
+}
+
+// NewCreateCbxSubjectStakeResponseData instantiates a new CreateCbxSubjectStakeResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxSubjectStakeResponseData(stakeId string, tierSlug string, baseUnits string, feeDiscountBps float32, earnBoostBps float32) *CreateCbxSubjectStakeResponseData {
+	this := CreateCbxSubjectStakeResponseData{}
+	this.StakeId = stakeId
+	this.TierSlug = tierSlug
+	this.BaseUnits = baseUnits
+	this.FeeDiscountBps = feeDiscountBps
+	this.EarnBoostBps = earnBoostBps
+	return &this
+}
+
+// NewCreateCbxSubjectStakeResponseDataWithDefaults instantiates a new CreateCbxSubjectStakeResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxSubjectStakeResponseDataWithDefaults() *CreateCbxSubjectStakeResponseData {
+	this := CreateCbxSubjectStakeResponseData{}
+	return &this
+}
+
+// GetStakeId returns the StakeId field value
+func (o *CreateCbxSubjectStakeResponseData) GetStakeId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StakeId
+}
+
+// GetStakeIdOk returns a tuple with the StakeId field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectStakeResponseData) GetStakeIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StakeId, true
+}
+
+// SetStakeId sets field value
+func (o *CreateCbxSubjectStakeResponseData) SetStakeId(v string) {
+	o.StakeId = v
+}
+
+// GetTierSlug returns the TierSlug field value
+func (o *CreateCbxSubjectStakeResponseData) GetTierSlug() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TierSlug
+}
+
+// GetTierSlugOk returns a tuple with the TierSlug field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectStakeResponseData) GetTierSlugOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TierSlug, true
+}
+
+// SetTierSlug sets field value
+func (o *CreateCbxSubjectStakeResponseData) SetTierSlug(v string) {
+	o.TierSlug = v
+}
+
+// GetBaseUnits returns the BaseUnits field value
+func (o *CreateCbxSubjectStakeResponseData) GetBaseUnits() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BaseUnits
+}
+
+// GetBaseUnitsOk returns a tuple with the BaseUnits field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectStakeResponseData) GetBaseUnitsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BaseUnits, true
+}
+
+// SetBaseUnits sets field value
+func (o *CreateCbxSubjectStakeResponseData) SetBaseUnits(v string) {
+	o.BaseUnits = v
+}
+
+// GetFeeDiscountBps returns the FeeDiscountBps field value
+func (o *CreateCbxSubjectStakeResponseData) GetFeeDiscountBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.FeeDiscountBps
+}
+
+// GetFeeDiscountBpsOk returns a tuple with the FeeDiscountBps field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectStakeResponseData) GetFeeDiscountBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FeeDiscountBps, true
+}
+
+// SetFeeDiscountBps sets field value
+func (o *CreateCbxSubjectStakeResponseData) SetFeeDiscountBps(v float32) {
+	o.FeeDiscountBps = v
+}
+
+// GetEarnBoostBps returns the EarnBoostBps field value
+func (o *CreateCbxSubjectStakeResponseData) GetEarnBoostBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.EarnBoostBps
+}
+
+// GetEarnBoostBpsOk returns a tuple with the EarnBoostBps field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectStakeResponseData) GetEarnBoostBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EarnBoostBps, true
+}
+
+// SetEarnBoostBps sets field value
+func (o *CreateCbxSubjectStakeResponseData) SetEarnBoostBps(v float32) {
+	o.EarnBoostBps = v
+}
+
+func (o CreateCbxSubjectStakeResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["stakeId"] = o.StakeId
+	}
+	if true {
+		toSerialize["tierSlug"] = o.TierSlug
+	}
+	if true {
+		toSerialize["baseUnits"] = o.BaseUnits
+	}
+	if true {
+		toSerialize["feeDiscountBps"] = o.FeeDiscountBps
+	}
+	if true {
+		toSerialize["earnBoostBps"] = o.EarnBoostBps
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxSubjectStakeResponseData struct {
+	value *CreateCbxSubjectStakeResponseData
+	isSet bool
+}
+
+func (v NullableCreateCbxSubjectStakeResponseData) Get() *CreateCbxSubjectStakeResponseData {
+	return v.value
+}
+
+func (v *NullableCreateCbxSubjectStakeResponseData) Set(val *CreateCbxSubjectStakeResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxSubjectStakeResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxSubjectStakeResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxSubjectStakeResponseData(val *CreateCbxSubjectStakeResponseData) *NullableCreateCbxSubjectStakeResponseData {
+	return &NullableCreateCbxSubjectStakeResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxSubjectStakeResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxSubjectStakeResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxSubjectStakeUnstakeResponse struct for CreateCbxSubjectStakeUnstakeResponse
+type CreateCbxSubjectStakeUnstakeResponse struct {
+	Data CreateCbxSubjectStakeUnstakeResponseData `json:"data"`
+}
+
+// NewCreateCbxSubjectStakeUnstakeResponse instantiates a new CreateCbxSubjectStakeUnstakeResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxSubjectStakeUnstakeResponse(data CreateCbxSubjectStakeUnstakeResponseData) *CreateCbxSubjectStakeUnstakeResponse {
+	this := CreateCbxSubjectStakeUnstakeResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateCbxSubjectStakeUnstakeResponseWithDefaults instantiates a new CreateCbxSubjectStakeUnstakeResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxSubjectStakeUnstakeResponseWithDefaults() *CreateCbxSubjectStakeUnstakeResponse {
+	this := CreateCbxSubjectStakeUnstakeResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateCbxSubjectStakeUnstakeResponse) GetData() CreateCbxSubjectStakeUnstakeResponseData {
+	if o == nil {
+		var ret CreateCbxSubjectStakeUnstakeResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectStakeUnstakeResponse) GetDataOk() (*CreateCbxSubjectStakeUnstakeResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateCbxSubjectStakeUnstakeResponse) SetData(v CreateCbxSubjectStakeUnstakeResponseData) {
+	o.Data = v
+}
+
+func (o CreateCbxSubjectStakeUnstakeResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxSubjectStakeUnstakeResponse struct {
+	value *CreateCbxSubjectStakeUnstakeResponse
+	isSet bool
+}
+
+func (v NullableCreateCbxSubjectStakeUnstakeResponse) Get() *CreateCbxSubjectStakeUnstakeResponse {
+	return v.value
+}
+
+func (v *NullableCreateCbxSubjectStakeUnstakeResponse) Set(val *CreateCbxSubjectStakeUnstakeResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxSubjectStakeUnstakeResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxSubjectStakeUnstakeResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxSubjectStakeUnstakeResponse(val *CreateCbxSubjectStakeUnstakeResponse) *NullableCreateCbxSubjectStakeUnstakeResponse {
+	return &NullableCreateCbxSubjectStakeUnstakeResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxSubjectStakeUnstakeResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxSubjectStakeUnstakeResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxSubjectStakeUnstakeResponseData struct for CreateCbxSubjectStakeUnstakeResponseData
+type CreateCbxSubjectStakeUnstakeResponseData struct {
+	UnlocksAt string `json:"unlocksAt"`
+	CooldownDays float32 `json:"cooldownDays"`
+	BaseUnits string `json:"baseUnits"`
+}
+
+// NewCreateCbxSubjectStakeUnstakeResponseData instantiates a new CreateCbxSubjectStakeUnstakeResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxSubjectStakeUnstakeResponseData(unlocksAt string, cooldownDays float32, baseUnits string) *CreateCbxSubjectStakeUnstakeResponseData {
+	this := CreateCbxSubjectStakeUnstakeResponseData{}
+	this.UnlocksAt = unlocksAt
+	this.CooldownDays = cooldownDays
+	this.BaseUnits = baseUnits
+	return &this
+}
+
+// NewCreateCbxSubjectStakeUnstakeResponseDataWithDefaults instantiates a new CreateCbxSubjectStakeUnstakeResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxSubjectStakeUnstakeResponseDataWithDefaults() *CreateCbxSubjectStakeUnstakeResponseData {
+	this := CreateCbxSubjectStakeUnstakeResponseData{}
+	return &this
+}
+
+// GetUnlocksAt returns the UnlocksAt field value
+func (o *CreateCbxSubjectStakeUnstakeResponseData) GetUnlocksAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.UnlocksAt
+}
+
+// GetUnlocksAtOk returns a tuple with the UnlocksAt field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectStakeUnstakeResponseData) GetUnlocksAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UnlocksAt, true
+}
+
+// SetUnlocksAt sets field value
+func (o *CreateCbxSubjectStakeUnstakeResponseData) SetUnlocksAt(v string) {
+	o.UnlocksAt = v
+}
+
+// GetCooldownDays returns the CooldownDays field value
+func (o *CreateCbxSubjectStakeUnstakeResponseData) GetCooldownDays() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.CooldownDays
+}
+
+// GetCooldownDaysOk returns a tuple with the CooldownDays field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectStakeUnstakeResponseData) GetCooldownDaysOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CooldownDays, true
+}
+
+// SetCooldownDays sets field value
+func (o *CreateCbxSubjectStakeUnstakeResponseData) SetCooldownDays(v float32) {
+	o.CooldownDays = v
+}
+
+// GetBaseUnits returns the BaseUnits field value
+func (o *CreateCbxSubjectStakeUnstakeResponseData) GetBaseUnits() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BaseUnits
+}
+
+// GetBaseUnitsOk returns a tuple with the BaseUnits field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxSubjectStakeUnstakeResponseData) GetBaseUnitsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BaseUnits, true
+}
+
+// SetBaseUnits sets field value
+func (o *CreateCbxSubjectStakeUnstakeResponseData) SetBaseUnits(v string) {
+	o.BaseUnits = v
+}
+
+func (o CreateCbxSubjectStakeUnstakeResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["unlocksAt"] = o.UnlocksAt
+	}
+	if true {
+		toSerialize["cooldownDays"] = o.CooldownDays
+	}
+	if true {
+		toSerialize["baseUnits"] = o.BaseUnits
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxSubjectStakeUnstakeResponseData struct {
+	value *CreateCbxSubjectStakeUnstakeResponseData
+	isSet bool
+}
+
+func (v NullableCreateCbxSubjectStakeUnstakeResponseData) Get() *CreateCbxSubjectStakeUnstakeResponseData {
+	return v.value
+}
+
+func (v *NullableCreateCbxSubjectStakeUnstakeResponseData) Set(val *CreateCbxSubjectStakeUnstakeResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxSubjectStakeUnstakeResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxSubjectStakeUnstakeResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxSubjectStakeUnstakeResponseData(val *CreateCbxSubjectStakeUnstakeResponseData) *NullableCreateCbxSubjectStakeUnstakeResponseData {
+	return &NullableCreateCbxSubjectStakeUnstakeResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxSubjectStakeUnstakeResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxSubjectStakeUnstakeResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxWalletChallengeRequest struct for CreateCbxWalletChallengeRequest
+type CreateCbxWalletChallengeRequest struct {
+	SubjectId string `json:"subjectId"`
+	Address string `json:"address"`
+}
+
+// NewCreateCbxWalletChallengeRequest instantiates a new CreateCbxWalletChallengeRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxWalletChallengeRequest(subjectId string, address string) *CreateCbxWalletChallengeRequest {
+	this := CreateCbxWalletChallengeRequest{}
+	this.SubjectId = subjectId
+	this.Address = address
+	return &this
+}
+
+// NewCreateCbxWalletChallengeRequestWithDefaults instantiates a new CreateCbxWalletChallengeRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxWalletChallengeRequestWithDefaults() *CreateCbxWalletChallengeRequest {
+	this := CreateCbxWalletChallengeRequest{}
+	return &this
+}
+
+// GetSubjectId returns the SubjectId field value
+func (o *CreateCbxWalletChallengeRequest) GetSubjectId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SubjectId
+}
+
+// GetSubjectIdOk returns a tuple with the SubjectId field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletChallengeRequest) GetSubjectIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SubjectId, true
+}
+
+// SetSubjectId sets field value
+func (o *CreateCbxWalletChallengeRequest) SetSubjectId(v string) {
+	o.SubjectId = v
+}
+
+// GetAddress returns the Address field value
+func (o *CreateCbxWalletChallengeRequest) GetAddress() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Address
+}
+
+// GetAddressOk returns a tuple with the Address field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletChallengeRequest) GetAddressOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Address, true
+}
+
+// SetAddress sets field value
+func (o *CreateCbxWalletChallengeRequest) SetAddress(v string) {
+	o.Address = v
+}
+
+func (o CreateCbxWalletChallengeRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["subjectId"] = o.SubjectId
+	}
+	if true {
+		toSerialize["address"] = o.Address
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxWalletChallengeRequest struct {
+	value *CreateCbxWalletChallengeRequest
+	isSet bool
+}
+
+func (v NullableCreateCbxWalletChallengeRequest) Get() *CreateCbxWalletChallengeRequest {
+	return v.value
+}
+
+func (v *NullableCreateCbxWalletChallengeRequest) Set(val *CreateCbxWalletChallengeRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxWalletChallengeRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxWalletChallengeRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxWalletChallengeRequest(val *CreateCbxWalletChallengeRequest) *NullableCreateCbxWalletChallengeRequest {
+	return &NullableCreateCbxWalletChallengeRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxWalletChallengeRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxWalletChallengeRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxWalletChallengeResponse struct for CreateCbxWalletChallengeResponse
+type CreateCbxWalletChallengeResponse struct {
+	Data CreateCbxWalletChallengeResponseData `json:"data"`
+}
+
+// NewCreateCbxWalletChallengeResponse instantiates a new CreateCbxWalletChallengeResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxWalletChallengeResponse(data CreateCbxWalletChallengeResponseData) *CreateCbxWalletChallengeResponse {
+	this := CreateCbxWalletChallengeResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateCbxWalletChallengeResponseWithDefaults instantiates a new CreateCbxWalletChallengeResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxWalletChallengeResponseWithDefaults() *CreateCbxWalletChallengeResponse {
+	this := CreateCbxWalletChallengeResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateCbxWalletChallengeResponse) GetData() CreateCbxWalletChallengeResponseData {
+	if o == nil {
+		var ret CreateCbxWalletChallengeResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletChallengeResponse) GetDataOk() (*CreateCbxWalletChallengeResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateCbxWalletChallengeResponse) SetData(v CreateCbxWalletChallengeResponseData) {
+	o.Data = v
+}
+
+func (o CreateCbxWalletChallengeResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxWalletChallengeResponse struct {
+	value *CreateCbxWalletChallengeResponse
+	isSet bool
+}
+
+func (v NullableCreateCbxWalletChallengeResponse) Get() *CreateCbxWalletChallengeResponse {
+	return v.value
+}
+
+func (v *NullableCreateCbxWalletChallengeResponse) Set(val *CreateCbxWalletChallengeResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxWalletChallengeResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxWalletChallengeResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxWalletChallengeResponse(val *CreateCbxWalletChallengeResponse) *NullableCreateCbxWalletChallengeResponse {
+	return &NullableCreateCbxWalletChallengeResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxWalletChallengeResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxWalletChallengeResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxWalletChallengeResponseData struct for CreateCbxWalletChallengeResponseData
+type CreateCbxWalletChallengeResponseData struct {
+	WalletId string `json:"walletId"`
+	// The exact text to present for signing.
+	Message string `json:"message"`
+	Nonce string `json:"nonce"`
+	ExpiresInMs float32 `json:"expiresInMs"`
+}
+
+// NewCreateCbxWalletChallengeResponseData instantiates a new CreateCbxWalletChallengeResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxWalletChallengeResponseData(walletId string, message string, nonce string, expiresInMs float32) *CreateCbxWalletChallengeResponseData {
+	this := CreateCbxWalletChallengeResponseData{}
+	this.WalletId = walletId
+	this.Message = message
+	this.Nonce = nonce
+	this.ExpiresInMs = expiresInMs
+	return &this
+}
+
+// NewCreateCbxWalletChallengeResponseDataWithDefaults instantiates a new CreateCbxWalletChallengeResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxWalletChallengeResponseDataWithDefaults() *CreateCbxWalletChallengeResponseData {
+	this := CreateCbxWalletChallengeResponseData{}
+	return &this
+}
+
+// GetWalletId returns the WalletId field value
+func (o *CreateCbxWalletChallengeResponseData) GetWalletId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.WalletId
+}
+
+// GetWalletIdOk returns a tuple with the WalletId field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletChallengeResponseData) GetWalletIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.WalletId, true
+}
+
+// SetWalletId sets field value
+func (o *CreateCbxWalletChallengeResponseData) SetWalletId(v string) {
+	o.WalletId = v
+}
+
+// GetMessage returns the Message field value
+func (o *CreateCbxWalletChallengeResponseData) GetMessage() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Message
+}
+
+// GetMessageOk returns a tuple with the Message field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletChallengeResponseData) GetMessageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Message, true
+}
+
+// SetMessage sets field value
+func (o *CreateCbxWalletChallengeResponseData) SetMessage(v string) {
+	o.Message = v
+}
+
+// GetNonce returns the Nonce field value
+func (o *CreateCbxWalletChallengeResponseData) GetNonce() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Nonce
+}
+
+// GetNonceOk returns a tuple with the Nonce field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletChallengeResponseData) GetNonceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Nonce, true
+}
+
+// SetNonce sets field value
+func (o *CreateCbxWalletChallengeResponseData) SetNonce(v string) {
+	o.Nonce = v
+}
+
+// GetExpiresInMs returns the ExpiresInMs field value
+func (o *CreateCbxWalletChallengeResponseData) GetExpiresInMs() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ExpiresInMs
+}
+
+// GetExpiresInMsOk returns a tuple with the ExpiresInMs field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletChallengeResponseData) GetExpiresInMsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ExpiresInMs, true
+}
+
+// SetExpiresInMs sets field value
+func (o *CreateCbxWalletChallengeResponseData) SetExpiresInMs(v float32) {
+	o.ExpiresInMs = v
+}
+
+func (o CreateCbxWalletChallengeResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["walletId"] = o.WalletId
+	}
+	if true {
+		toSerialize["message"] = o.Message
+	}
+	if true {
+		toSerialize["nonce"] = o.Nonce
+	}
+	if true {
+		toSerialize["expiresInMs"] = o.ExpiresInMs
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxWalletChallengeResponseData struct {
+	value *CreateCbxWalletChallengeResponseData
+	isSet bool
+}
+
+func (v NullableCreateCbxWalletChallengeResponseData) Get() *CreateCbxWalletChallengeResponseData {
+	return v.value
+}
+
+func (v *NullableCreateCbxWalletChallengeResponseData) Set(val *CreateCbxWalletChallengeResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxWalletChallengeResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxWalletChallengeResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxWalletChallengeResponseData(val *CreateCbxWalletChallengeResponseData) *NullableCreateCbxWalletChallengeResponseData {
+	return &NullableCreateCbxWalletChallengeResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxWalletChallengeResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxWalletChallengeResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxWalletPaymentConfirmRequest struct for CreateCbxWalletPaymentConfirmRequest
+type CreateCbxWalletPaymentConfirmRequest struct {
+	ExternalId string `json:"externalId"`
+	TxSig string `json:"txSig"`
+	SubjectId *string `json:"subjectId,omitempty"`
+	ValueCents *float32 `json:"valueCents,omitempty"`
+}
+
+// NewCreateCbxWalletPaymentConfirmRequest instantiates a new CreateCbxWalletPaymentConfirmRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxWalletPaymentConfirmRequest(externalId string, txSig string) *CreateCbxWalletPaymentConfirmRequest {
+	this := CreateCbxWalletPaymentConfirmRequest{}
+	this.ExternalId = externalId
+	this.TxSig = txSig
+	return &this
+}
+
+// NewCreateCbxWalletPaymentConfirmRequestWithDefaults instantiates a new CreateCbxWalletPaymentConfirmRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxWalletPaymentConfirmRequestWithDefaults() *CreateCbxWalletPaymentConfirmRequest {
+	this := CreateCbxWalletPaymentConfirmRequest{}
+	return &this
+}
+
+// GetExternalId returns the ExternalId field value
+func (o *CreateCbxWalletPaymentConfirmRequest) GetExternalId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ExternalId
+}
+
+// GetExternalIdOk returns a tuple with the ExternalId field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentConfirmRequest) GetExternalIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ExternalId, true
+}
+
+// SetExternalId sets field value
+func (o *CreateCbxWalletPaymentConfirmRequest) SetExternalId(v string) {
+	o.ExternalId = v
+}
+
+// GetTxSig returns the TxSig field value
+func (o *CreateCbxWalletPaymentConfirmRequest) GetTxSig() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TxSig
+}
+
+// GetTxSigOk returns a tuple with the TxSig field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentConfirmRequest) GetTxSigOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TxSig, true
+}
+
+// SetTxSig sets field value
+func (o *CreateCbxWalletPaymentConfirmRequest) SetTxSig(v string) {
+	o.TxSig = v
+}
+
+// GetSubjectId returns the SubjectId field value if set, zero value otherwise.
+func (o *CreateCbxWalletPaymentConfirmRequest) GetSubjectId() string {
+	if o == nil || o.SubjectId == nil {
+		var ret string
+		return ret
+	}
+	return *o.SubjectId
+}
+
+// GetSubjectIdOk returns a tuple with the SubjectId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentConfirmRequest) GetSubjectIdOk() (*string, bool) {
+	if o == nil || o.SubjectId == nil {
+		return nil, false
+	}
+	return o.SubjectId, true
+}
+
+// HasSubjectId returns a boolean if a field has been set.
+func (o *CreateCbxWalletPaymentConfirmRequest) HasSubjectId() bool {
+	if o != nil && o.SubjectId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSubjectId gets a reference to the given string and assigns it to the SubjectId field.
+func (o *CreateCbxWalletPaymentConfirmRequest) SetSubjectId(v string) {
+	o.SubjectId = &v
+}
+
+// GetValueCents returns the ValueCents field value if set, zero value otherwise.
+func (o *CreateCbxWalletPaymentConfirmRequest) GetValueCents() float32 {
+	if o == nil || o.ValueCents == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ValueCents
+}
+
+// GetValueCentsOk returns a tuple with the ValueCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentConfirmRequest) GetValueCentsOk() (*float32, bool) {
+	if o == nil || o.ValueCents == nil {
+		return nil, false
+	}
+	return o.ValueCents, true
+}
+
+// HasValueCents returns a boolean if a field has been set.
+func (o *CreateCbxWalletPaymentConfirmRequest) HasValueCents() bool {
+	if o != nil && o.ValueCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetValueCents gets a reference to the given float32 and assigns it to the ValueCents field.
+func (o *CreateCbxWalletPaymentConfirmRequest) SetValueCents(v float32) {
+	o.ValueCents = &v
+}
+
+func (o CreateCbxWalletPaymentConfirmRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["externalId"] = o.ExternalId
+	}
+	if true {
+		toSerialize["txSig"] = o.TxSig
+	}
+	if o.SubjectId != nil {
+		toSerialize["subjectId"] = o.SubjectId
+	}
+	if o.ValueCents != nil {
+		toSerialize["valueCents"] = o.ValueCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxWalletPaymentConfirmRequest struct {
+	value *CreateCbxWalletPaymentConfirmRequest
+	isSet bool
+}
+
+func (v NullableCreateCbxWalletPaymentConfirmRequest) Get() *CreateCbxWalletPaymentConfirmRequest {
+	return v.value
+}
+
+func (v *NullableCreateCbxWalletPaymentConfirmRequest) Set(val *CreateCbxWalletPaymentConfirmRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxWalletPaymentConfirmRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxWalletPaymentConfirmRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxWalletPaymentConfirmRequest(val *CreateCbxWalletPaymentConfirmRequest) *NullableCreateCbxWalletPaymentConfirmRequest {
+	return &NullableCreateCbxWalletPaymentConfirmRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxWalletPaymentConfirmRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxWalletPaymentConfirmRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxWalletPaymentConfirmResponse struct for CreateCbxWalletPaymentConfirmResponse
+type CreateCbxWalletPaymentConfirmResponse struct {
+	Data CreateCbxWalletPaymentConfirmResponseData `json:"data"`
+}
+
+// NewCreateCbxWalletPaymentConfirmResponse instantiates a new CreateCbxWalletPaymentConfirmResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxWalletPaymentConfirmResponse(data CreateCbxWalletPaymentConfirmResponseData) *CreateCbxWalletPaymentConfirmResponse {
+	this := CreateCbxWalletPaymentConfirmResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateCbxWalletPaymentConfirmResponseWithDefaults instantiates a new CreateCbxWalletPaymentConfirmResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxWalletPaymentConfirmResponseWithDefaults() *CreateCbxWalletPaymentConfirmResponse {
+	this := CreateCbxWalletPaymentConfirmResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateCbxWalletPaymentConfirmResponse) GetData() CreateCbxWalletPaymentConfirmResponseData {
+	if o == nil {
+		var ret CreateCbxWalletPaymentConfirmResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentConfirmResponse) GetDataOk() (*CreateCbxWalletPaymentConfirmResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateCbxWalletPaymentConfirmResponse) SetData(v CreateCbxWalletPaymentConfirmResponseData) {
+	o.Data = v
+}
+
+func (o CreateCbxWalletPaymentConfirmResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxWalletPaymentConfirmResponse struct {
+	value *CreateCbxWalletPaymentConfirmResponse
+	isSet bool
+}
+
+func (v NullableCreateCbxWalletPaymentConfirmResponse) Get() *CreateCbxWalletPaymentConfirmResponse {
+	return v.value
+}
+
+func (v *NullableCreateCbxWalletPaymentConfirmResponse) Set(val *CreateCbxWalletPaymentConfirmResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxWalletPaymentConfirmResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxWalletPaymentConfirmResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxWalletPaymentConfirmResponse(val *CreateCbxWalletPaymentConfirmResponse) *NullableCreateCbxWalletPaymentConfirmResponse {
+	return &NullableCreateCbxWalletPaymentConfirmResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxWalletPaymentConfirmResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxWalletPaymentConfirmResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxWalletPaymentConfirmResponseData struct for CreateCbxWalletPaymentConfirmResponseData
+type CreateCbxWalletPaymentConfirmResponseData struct {
+	PaymentId string `json:"paymentId"`
+	Duplicate bool `json:"duplicate"`
+	ReleaseDecision string `json:"releaseDecision"`
+	ReleaseReason string `json:"releaseReason"`
+	BaseUnits string `json:"baseUnits"`
+	ValueCents float32 `json:"valueCents"`
+	CentsPerToken float32 `json:"centsPerToken"`
+	PayerAddress string `json:"payerAddress"`
+	RiskLevel NullableString `json:"riskLevel,omitempty"`
+	RiskExposures []string `json:"riskExposures"`
+	ScreeningProvider NullableString `json:"screeningProvider,omitempty"`
+}
+
+// NewCreateCbxWalletPaymentConfirmResponseData instantiates a new CreateCbxWalletPaymentConfirmResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxWalletPaymentConfirmResponseData(paymentId string, duplicate bool, releaseDecision string, releaseReason string, baseUnits string, valueCents float32, centsPerToken float32, payerAddress string, riskExposures []string) *CreateCbxWalletPaymentConfirmResponseData {
+	this := CreateCbxWalletPaymentConfirmResponseData{}
+	this.PaymentId = paymentId
+	this.Duplicate = duplicate
+	this.ReleaseDecision = releaseDecision
+	this.ReleaseReason = releaseReason
+	this.BaseUnits = baseUnits
+	this.ValueCents = valueCents
+	this.CentsPerToken = centsPerToken
+	this.PayerAddress = payerAddress
+	this.RiskExposures = riskExposures
+	return &this
+}
+
+// NewCreateCbxWalletPaymentConfirmResponseDataWithDefaults instantiates a new CreateCbxWalletPaymentConfirmResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxWalletPaymentConfirmResponseDataWithDefaults() *CreateCbxWalletPaymentConfirmResponseData {
+	this := CreateCbxWalletPaymentConfirmResponseData{}
+	return &this
+}
+
+// GetPaymentId returns the PaymentId field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetPaymentId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PaymentId
+}
+
+// GetPaymentIdOk returns a tuple with the PaymentId field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetPaymentIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PaymentId, true
+}
+
+// SetPaymentId sets field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) SetPaymentId(v string) {
+	o.PaymentId = v
+}
+
+// GetDuplicate returns the Duplicate field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetDuplicate() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Duplicate
+}
+
+// GetDuplicateOk returns a tuple with the Duplicate field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetDuplicateOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Duplicate, true
+}
+
+// SetDuplicate sets field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) SetDuplicate(v bool) {
+	o.Duplicate = v
+}
+
+// GetReleaseDecision returns the ReleaseDecision field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetReleaseDecision() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ReleaseDecision
+}
+
+// GetReleaseDecisionOk returns a tuple with the ReleaseDecision field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetReleaseDecisionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ReleaseDecision, true
+}
+
+// SetReleaseDecision sets field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) SetReleaseDecision(v string) {
+	o.ReleaseDecision = v
+}
+
+// GetReleaseReason returns the ReleaseReason field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetReleaseReason() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ReleaseReason
+}
+
+// GetReleaseReasonOk returns a tuple with the ReleaseReason field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetReleaseReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ReleaseReason, true
+}
+
+// SetReleaseReason sets field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) SetReleaseReason(v string) {
+	o.ReleaseReason = v
+}
+
+// GetBaseUnits returns the BaseUnits field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetBaseUnits() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BaseUnits
+}
+
+// GetBaseUnitsOk returns a tuple with the BaseUnits field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetBaseUnitsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BaseUnits, true
+}
+
+// SetBaseUnits sets field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) SetBaseUnits(v string) {
+	o.BaseUnits = v
+}
+
+// GetValueCents returns the ValueCents field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetValueCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ValueCents
+}
+
+// GetValueCentsOk returns a tuple with the ValueCents field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetValueCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ValueCents, true
+}
+
+// SetValueCents sets field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) SetValueCents(v float32) {
+	o.ValueCents = v
+}
+
+// GetCentsPerToken returns the CentsPerToken field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetCentsPerToken() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.CentsPerToken
+}
+
+// GetCentsPerTokenOk returns a tuple with the CentsPerToken field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetCentsPerTokenOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CentsPerToken, true
+}
+
+// SetCentsPerToken sets field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) SetCentsPerToken(v float32) {
+	o.CentsPerToken = v
+}
+
+// GetPayerAddress returns the PayerAddress field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetPayerAddress() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PayerAddress
+}
+
+// GetPayerAddressOk returns a tuple with the PayerAddress field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetPayerAddressOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PayerAddress, true
+}
+
+// SetPayerAddress sets field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) SetPayerAddress(v string) {
+	o.PayerAddress = v
+}
+
+// GetRiskLevel returns the RiskLevel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetRiskLevel() string {
+	if o == nil || o.RiskLevel.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.RiskLevel.Get()
+}
+
+// GetRiskLevelOk returns a tuple with the RiskLevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetRiskLevelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RiskLevel.Get(), o.RiskLevel.IsSet()
+}
+
+// HasRiskLevel returns a boolean if a field has been set.
+func (o *CreateCbxWalletPaymentConfirmResponseData) HasRiskLevel() bool {
+	if o != nil && o.RiskLevel.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRiskLevel gets a reference to the given NullableString and assigns it to the RiskLevel field.
+func (o *CreateCbxWalletPaymentConfirmResponseData) SetRiskLevel(v string) {
+	o.RiskLevel.Set(&v)
+}
+// SetRiskLevelNil sets the value for RiskLevel to be an explicit nil
+func (o *CreateCbxWalletPaymentConfirmResponseData) SetRiskLevelNil() {
+	o.RiskLevel.Set(nil)
+}
+
+// UnsetRiskLevel ensures that no value is present for RiskLevel, not even an explicit nil
+func (o *CreateCbxWalletPaymentConfirmResponseData) UnsetRiskLevel() {
+	o.RiskLevel.Unset()
+}
+
+// GetRiskExposures returns the RiskExposures field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetRiskExposures() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.RiskExposures
+}
+
+// GetRiskExposuresOk returns a tuple with the RiskExposures field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetRiskExposuresOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RiskExposures, true
+}
+
+// SetRiskExposures sets field value
+func (o *CreateCbxWalletPaymentConfirmResponseData) SetRiskExposures(v []string) {
+	o.RiskExposures = v
+}
+
+// GetScreeningProvider returns the ScreeningProvider field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetScreeningProvider() string {
+	if o == nil || o.ScreeningProvider.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ScreeningProvider.Get()
+}
+
+// GetScreeningProviderOk returns a tuple with the ScreeningProvider field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateCbxWalletPaymentConfirmResponseData) GetScreeningProviderOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ScreeningProvider.Get(), o.ScreeningProvider.IsSet()
+}
+
+// HasScreeningProvider returns a boolean if a field has been set.
+func (o *CreateCbxWalletPaymentConfirmResponseData) HasScreeningProvider() bool {
+	if o != nil && o.ScreeningProvider.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetScreeningProvider gets a reference to the given NullableString and assigns it to the ScreeningProvider field.
+func (o *CreateCbxWalletPaymentConfirmResponseData) SetScreeningProvider(v string) {
+	o.ScreeningProvider.Set(&v)
+}
+// SetScreeningProviderNil sets the value for ScreeningProvider to be an explicit nil
+func (o *CreateCbxWalletPaymentConfirmResponseData) SetScreeningProviderNil() {
+	o.ScreeningProvider.Set(nil)
+}
+
+// UnsetScreeningProvider ensures that no value is present for ScreeningProvider, not even an explicit nil
+func (o *CreateCbxWalletPaymentConfirmResponseData) UnsetScreeningProvider() {
+	o.ScreeningProvider.Unset()
+}
+
+func (o CreateCbxWalletPaymentConfirmResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["paymentId"] = o.PaymentId
+	}
+	if true {
+		toSerialize["duplicate"] = o.Duplicate
+	}
+	if true {
+		toSerialize["releaseDecision"] = o.ReleaseDecision
+	}
+	if true {
+		toSerialize["releaseReason"] = o.ReleaseReason
+	}
+	if true {
+		toSerialize["baseUnits"] = o.BaseUnits
+	}
+	if true {
+		toSerialize["valueCents"] = o.ValueCents
+	}
+	if true {
+		toSerialize["centsPerToken"] = o.CentsPerToken
+	}
+	if true {
+		toSerialize["payerAddress"] = o.PayerAddress
+	}
+	if o.RiskLevel.IsSet() {
+		toSerialize["riskLevel"] = o.RiskLevel.Get()
+	}
+	if true {
+		toSerialize["riskExposures"] = o.RiskExposures
+	}
+	if o.ScreeningProvider.IsSet() {
+		toSerialize["screeningProvider"] = o.ScreeningProvider.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxWalletPaymentConfirmResponseData struct {
+	value *CreateCbxWalletPaymentConfirmResponseData
+	isSet bool
+}
+
+func (v NullableCreateCbxWalletPaymentConfirmResponseData) Get() *CreateCbxWalletPaymentConfirmResponseData {
+	return v.value
+}
+
+func (v *NullableCreateCbxWalletPaymentConfirmResponseData) Set(val *CreateCbxWalletPaymentConfirmResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxWalletPaymentConfirmResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxWalletPaymentConfirmResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxWalletPaymentConfirmResponseData(val *CreateCbxWalletPaymentConfirmResponseData) *NullableCreateCbxWalletPaymentConfirmResponseData {
+	return &NullableCreateCbxWalletPaymentConfirmResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxWalletPaymentConfirmResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxWalletPaymentConfirmResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxWalletPaymentQuoteRequest struct for CreateCbxWalletPaymentQuoteRequest
+type CreateCbxWalletPaymentQuoteRequest struct {
+	// The buyer's wallet. They will sign; no prior registration needed.
+	PayerAddress string `json:"payerAddress"`
+	ValueCents float32 `json:"valueCents"`
+}
+
+// NewCreateCbxWalletPaymentQuoteRequest instantiates a new CreateCbxWalletPaymentQuoteRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxWalletPaymentQuoteRequest(payerAddress string, valueCents float32) *CreateCbxWalletPaymentQuoteRequest {
+	this := CreateCbxWalletPaymentQuoteRequest{}
+	this.PayerAddress = payerAddress
+	this.ValueCents = valueCents
+	return &this
+}
+
+// NewCreateCbxWalletPaymentQuoteRequestWithDefaults instantiates a new CreateCbxWalletPaymentQuoteRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxWalletPaymentQuoteRequestWithDefaults() *CreateCbxWalletPaymentQuoteRequest {
+	this := CreateCbxWalletPaymentQuoteRequest{}
+	return &this
+}
+
+// GetPayerAddress returns the PayerAddress field value
+func (o *CreateCbxWalletPaymentQuoteRequest) GetPayerAddress() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PayerAddress
+}
+
+// GetPayerAddressOk returns a tuple with the PayerAddress field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentQuoteRequest) GetPayerAddressOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PayerAddress, true
+}
+
+// SetPayerAddress sets field value
+func (o *CreateCbxWalletPaymentQuoteRequest) SetPayerAddress(v string) {
+	o.PayerAddress = v
+}
+
+// GetValueCents returns the ValueCents field value
+func (o *CreateCbxWalletPaymentQuoteRequest) GetValueCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ValueCents
+}
+
+// GetValueCentsOk returns a tuple with the ValueCents field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentQuoteRequest) GetValueCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ValueCents, true
+}
+
+// SetValueCents sets field value
+func (o *CreateCbxWalletPaymentQuoteRequest) SetValueCents(v float32) {
+	o.ValueCents = v
+}
+
+func (o CreateCbxWalletPaymentQuoteRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["payerAddress"] = o.PayerAddress
+	}
+	if true {
+		toSerialize["valueCents"] = o.ValueCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxWalletPaymentQuoteRequest struct {
+	value *CreateCbxWalletPaymentQuoteRequest
+	isSet bool
+}
+
+func (v NullableCreateCbxWalletPaymentQuoteRequest) Get() *CreateCbxWalletPaymentQuoteRequest {
+	return v.value
+}
+
+func (v *NullableCreateCbxWalletPaymentQuoteRequest) Set(val *CreateCbxWalletPaymentQuoteRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxWalletPaymentQuoteRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxWalletPaymentQuoteRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxWalletPaymentQuoteRequest(val *CreateCbxWalletPaymentQuoteRequest) *NullableCreateCbxWalletPaymentQuoteRequest {
+	return &NullableCreateCbxWalletPaymentQuoteRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxWalletPaymentQuoteRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxWalletPaymentQuoteRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxWalletPaymentQuoteResponse struct for CreateCbxWalletPaymentQuoteResponse
+type CreateCbxWalletPaymentQuoteResponse struct {
+	Data CreateCbxWalletPaymentQuoteResponseData `json:"data"`
+}
+
+// NewCreateCbxWalletPaymentQuoteResponse instantiates a new CreateCbxWalletPaymentQuoteResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxWalletPaymentQuoteResponse(data CreateCbxWalletPaymentQuoteResponseData) *CreateCbxWalletPaymentQuoteResponse {
+	this := CreateCbxWalletPaymentQuoteResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateCbxWalletPaymentQuoteResponseWithDefaults instantiates a new CreateCbxWalletPaymentQuoteResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxWalletPaymentQuoteResponseWithDefaults() *CreateCbxWalletPaymentQuoteResponse {
+	this := CreateCbxWalletPaymentQuoteResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateCbxWalletPaymentQuoteResponse) GetData() CreateCbxWalletPaymentQuoteResponseData {
+	if o == nil {
+		var ret CreateCbxWalletPaymentQuoteResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentQuoteResponse) GetDataOk() (*CreateCbxWalletPaymentQuoteResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateCbxWalletPaymentQuoteResponse) SetData(v CreateCbxWalletPaymentQuoteResponseData) {
+	o.Data = v
+}
+
+func (o CreateCbxWalletPaymentQuoteResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxWalletPaymentQuoteResponse struct {
+	value *CreateCbxWalletPaymentQuoteResponse
+	isSet bool
+}
+
+func (v NullableCreateCbxWalletPaymentQuoteResponse) Get() *CreateCbxWalletPaymentQuoteResponse {
+	return v.value
+}
+
+func (v *NullableCreateCbxWalletPaymentQuoteResponse) Set(val *CreateCbxWalletPaymentQuoteResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxWalletPaymentQuoteResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxWalletPaymentQuoteResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxWalletPaymentQuoteResponse(val *CreateCbxWalletPaymentQuoteResponse) *NullableCreateCbxWalletPaymentQuoteResponse {
+	return &NullableCreateCbxWalletPaymentQuoteResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxWalletPaymentQuoteResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxWalletPaymentQuoteResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxWalletPaymentQuoteResponseData struct for CreateCbxWalletPaymentQuoteResponseData
+type CreateCbxWalletPaymentQuoteResponseData struct {
+	TransactionBase64 string `json:"transactionBase64"`
+	BaseUnits string `json:"baseUnits"`
+	ValueCents float32 `json:"valueCents"`
+	CentsPerToken float32 `json:"centsPerToken"`
+	SourceTokenAccount string `json:"sourceTokenAccount"`
+	DestinationTokenAccount string `json:"destinationTokenAccount"`
+	DestinationOwner string `json:"destinationOwner"`
+	RecentBlockhash string `json:"recentBlockhash"`
+	LastValidBlockHeight float32 `json:"lastValidBlockHeight"`
+	PayerCanCover NullableBool `json:"payerCanCover,omitempty"`
+}
+
+// NewCreateCbxWalletPaymentQuoteResponseData instantiates a new CreateCbxWalletPaymentQuoteResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxWalletPaymentQuoteResponseData(transactionBase64 string, baseUnits string, valueCents float32, centsPerToken float32, sourceTokenAccount string, destinationTokenAccount string, destinationOwner string, recentBlockhash string, lastValidBlockHeight float32) *CreateCbxWalletPaymentQuoteResponseData {
+	this := CreateCbxWalletPaymentQuoteResponseData{}
+	this.TransactionBase64 = transactionBase64
+	this.BaseUnits = baseUnits
+	this.ValueCents = valueCents
+	this.CentsPerToken = centsPerToken
+	this.SourceTokenAccount = sourceTokenAccount
+	this.DestinationTokenAccount = destinationTokenAccount
+	this.DestinationOwner = destinationOwner
+	this.RecentBlockhash = recentBlockhash
+	this.LastValidBlockHeight = lastValidBlockHeight
+	return &this
+}
+
+// NewCreateCbxWalletPaymentQuoteResponseDataWithDefaults instantiates a new CreateCbxWalletPaymentQuoteResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxWalletPaymentQuoteResponseDataWithDefaults() *CreateCbxWalletPaymentQuoteResponseData {
+	this := CreateCbxWalletPaymentQuoteResponseData{}
+	return &this
+}
+
+// GetTransactionBase64 returns the TransactionBase64 field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetTransactionBase64() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TransactionBase64
+}
+
+// GetTransactionBase64Ok returns a tuple with the TransactionBase64 field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetTransactionBase64Ok() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TransactionBase64, true
+}
+
+// SetTransactionBase64 sets field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) SetTransactionBase64(v string) {
+	o.TransactionBase64 = v
+}
+
+// GetBaseUnits returns the BaseUnits field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetBaseUnits() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BaseUnits
+}
+
+// GetBaseUnitsOk returns a tuple with the BaseUnits field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetBaseUnitsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BaseUnits, true
+}
+
+// SetBaseUnits sets field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) SetBaseUnits(v string) {
+	o.BaseUnits = v
+}
+
+// GetValueCents returns the ValueCents field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetValueCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ValueCents
+}
+
+// GetValueCentsOk returns a tuple with the ValueCents field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetValueCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ValueCents, true
+}
+
+// SetValueCents sets field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) SetValueCents(v float32) {
+	o.ValueCents = v
+}
+
+// GetCentsPerToken returns the CentsPerToken field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetCentsPerToken() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.CentsPerToken
+}
+
+// GetCentsPerTokenOk returns a tuple with the CentsPerToken field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetCentsPerTokenOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CentsPerToken, true
+}
+
+// SetCentsPerToken sets field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) SetCentsPerToken(v float32) {
+	o.CentsPerToken = v
+}
+
+// GetSourceTokenAccount returns the SourceTokenAccount field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetSourceTokenAccount() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SourceTokenAccount
+}
+
+// GetSourceTokenAccountOk returns a tuple with the SourceTokenAccount field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetSourceTokenAccountOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SourceTokenAccount, true
+}
+
+// SetSourceTokenAccount sets field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) SetSourceTokenAccount(v string) {
+	o.SourceTokenAccount = v
+}
+
+// GetDestinationTokenAccount returns the DestinationTokenAccount field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetDestinationTokenAccount() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.DestinationTokenAccount
+}
+
+// GetDestinationTokenAccountOk returns a tuple with the DestinationTokenAccount field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetDestinationTokenAccountOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DestinationTokenAccount, true
+}
+
+// SetDestinationTokenAccount sets field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) SetDestinationTokenAccount(v string) {
+	o.DestinationTokenAccount = v
+}
+
+// GetDestinationOwner returns the DestinationOwner field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetDestinationOwner() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.DestinationOwner
+}
+
+// GetDestinationOwnerOk returns a tuple with the DestinationOwner field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetDestinationOwnerOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DestinationOwner, true
+}
+
+// SetDestinationOwner sets field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) SetDestinationOwner(v string) {
+	o.DestinationOwner = v
+}
+
+// GetRecentBlockhash returns the RecentBlockhash field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetRecentBlockhash() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.RecentBlockhash
+}
+
+// GetRecentBlockhashOk returns a tuple with the RecentBlockhash field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetRecentBlockhashOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.RecentBlockhash, true
+}
+
+// SetRecentBlockhash sets field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) SetRecentBlockhash(v string) {
+	o.RecentBlockhash = v
+}
+
+// GetLastValidBlockHeight returns the LastValidBlockHeight field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetLastValidBlockHeight() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.LastValidBlockHeight
+}
+
+// GetLastValidBlockHeightOk returns a tuple with the LastValidBlockHeight field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetLastValidBlockHeightOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LastValidBlockHeight, true
+}
+
+// SetLastValidBlockHeight sets field value
+func (o *CreateCbxWalletPaymentQuoteResponseData) SetLastValidBlockHeight(v float32) {
+	o.LastValidBlockHeight = v
+}
+
+// GetPayerCanCover returns the PayerCanCover field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetPayerCanCover() bool {
+	if o == nil || o.PayerCanCover.Get() == nil {
+		var ret bool
+		return ret
+	}
+	return *o.PayerCanCover.Get()
+}
+
+// GetPayerCanCoverOk returns a tuple with the PayerCanCover field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateCbxWalletPaymentQuoteResponseData) GetPayerCanCoverOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PayerCanCover.Get(), o.PayerCanCover.IsSet()
+}
+
+// HasPayerCanCover returns a boolean if a field has been set.
+func (o *CreateCbxWalletPaymentQuoteResponseData) HasPayerCanCover() bool {
+	if o != nil && o.PayerCanCover.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPayerCanCover gets a reference to the given NullableBool and assigns it to the PayerCanCover field.
+func (o *CreateCbxWalletPaymentQuoteResponseData) SetPayerCanCover(v bool) {
+	o.PayerCanCover.Set(&v)
+}
+// SetPayerCanCoverNil sets the value for PayerCanCover to be an explicit nil
+func (o *CreateCbxWalletPaymentQuoteResponseData) SetPayerCanCoverNil() {
+	o.PayerCanCover.Set(nil)
+}
+
+// UnsetPayerCanCover ensures that no value is present for PayerCanCover, not even an explicit nil
+func (o *CreateCbxWalletPaymentQuoteResponseData) UnsetPayerCanCover() {
+	o.PayerCanCover.Unset()
+}
+
+func (o CreateCbxWalletPaymentQuoteResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["transactionBase64"] = o.TransactionBase64
+	}
+	if true {
+		toSerialize["baseUnits"] = o.BaseUnits
+	}
+	if true {
+		toSerialize["valueCents"] = o.ValueCents
+	}
+	if true {
+		toSerialize["centsPerToken"] = o.CentsPerToken
+	}
+	if true {
+		toSerialize["sourceTokenAccount"] = o.SourceTokenAccount
+	}
+	if true {
+		toSerialize["destinationTokenAccount"] = o.DestinationTokenAccount
+	}
+	if true {
+		toSerialize["destinationOwner"] = o.DestinationOwner
+	}
+	if true {
+		toSerialize["recentBlockhash"] = o.RecentBlockhash
+	}
+	if true {
+		toSerialize["lastValidBlockHeight"] = o.LastValidBlockHeight
+	}
+	if o.PayerCanCover.IsSet() {
+		toSerialize["payerCanCover"] = o.PayerCanCover.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxWalletPaymentQuoteResponseData struct {
+	value *CreateCbxWalletPaymentQuoteResponseData
+	isSet bool
+}
+
+func (v NullableCreateCbxWalletPaymentQuoteResponseData) Get() *CreateCbxWalletPaymentQuoteResponseData {
+	return v.value
+}
+
+func (v *NullableCreateCbxWalletPaymentQuoteResponseData) Set(val *CreateCbxWalletPaymentQuoteResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxWalletPaymentQuoteResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxWalletPaymentQuoteResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxWalletPaymentQuoteResponseData(val *CreateCbxWalletPaymentQuoteResponseData) *NullableCreateCbxWalletPaymentQuoteResponseData {
+	return &NullableCreateCbxWalletPaymentQuoteResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxWalletPaymentQuoteResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxWalletPaymentQuoteResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxWalletPaymentResolveRequest struct for CreateCbxWalletPaymentResolveRequest
+type CreateCbxWalletPaymentResolveRequest struct {
+	Decision string `json:"decision"`
+	Note string `json:"note"`
+	// Who reviewed it, as the MERCHANT identifies them.  Opaque and unverifiable, and it has to be. This surface authenticates a `cbx_` merchant key, not a Crossly user session — there is no person for us to authenticate, because the reviewer works for the merchant. Asking them to name the reviewer and storing it verbatim is honest; inventing an identity from the API key would record a credential as if it were a person.
+	ReviewedBy string `json:"reviewedBy"`
+}
+
+// NewCreateCbxWalletPaymentResolveRequest instantiates a new CreateCbxWalletPaymentResolveRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxWalletPaymentResolveRequest(decision string, note string, reviewedBy string) *CreateCbxWalletPaymentResolveRequest {
+	this := CreateCbxWalletPaymentResolveRequest{}
+	this.Decision = decision
+	this.Note = note
+	this.ReviewedBy = reviewedBy
+	return &this
+}
+
+// NewCreateCbxWalletPaymentResolveRequestWithDefaults instantiates a new CreateCbxWalletPaymentResolveRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxWalletPaymentResolveRequestWithDefaults() *CreateCbxWalletPaymentResolveRequest {
+	this := CreateCbxWalletPaymentResolveRequest{}
+	return &this
+}
+
+// GetDecision returns the Decision field value
+func (o *CreateCbxWalletPaymentResolveRequest) GetDecision() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Decision
+}
+
+// GetDecisionOk returns a tuple with the Decision field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentResolveRequest) GetDecisionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Decision, true
+}
+
+// SetDecision sets field value
+func (o *CreateCbxWalletPaymentResolveRequest) SetDecision(v string) {
+	o.Decision = v
+}
+
+// GetNote returns the Note field value
+func (o *CreateCbxWalletPaymentResolveRequest) GetNote() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Note
+}
+
+// GetNoteOk returns a tuple with the Note field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentResolveRequest) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Note, true
+}
+
+// SetNote sets field value
+func (o *CreateCbxWalletPaymentResolveRequest) SetNote(v string) {
+	o.Note = v
+}
+
+// GetReviewedBy returns the ReviewedBy field value
+func (o *CreateCbxWalletPaymentResolveRequest) GetReviewedBy() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ReviewedBy
+}
+
+// GetReviewedByOk returns a tuple with the ReviewedBy field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentResolveRequest) GetReviewedByOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ReviewedBy, true
+}
+
+// SetReviewedBy sets field value
+func (o *CreateCbxWalletPaymentResolveRequest) SetReviewedBy(v string) {
+	o.ReviewedBy = v
+}
+
+func (o CreateCbxWalletPaymentResolveRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["decision"] = o.Decision
+	}
+	if true {
+		toSerialize["note"] = o.Note
+	}
+	if true {
+		toSerialize["reviewedBy"] = o.ReviewedBy
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxWalletPaymentResolveRequest struct {
+	value *CreateCbxWalletPaymentResolveRequest
+	isSet bool
+}
+
+func (v NullableCreateCbxWalletPaymentResolveRequest) Get() *CreateCbxWalletPaymentResolveRequest {
+	return v.value
+}
+
+func (v *NullableCreateCbxWalletPaymentResolveRequest) Set(val *CreateCbxWalletPaymentResolveRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxWalletPaymentResolveRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxWalletPaymentResolveRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxWalletPaymentResolveRequest(val *CreateCbxWalletPaymentResolveRequest) *NullableCreateCbxWalletPaymentResolveRequest {
+	return &NullableCreateCbxWalletPaymentResolveRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxWalletPaymentResolveRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxWalletPaymentResolveRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxWalletPaymentResolveResponse struct for CreateCbxWalletPaymentResolveResponse
+type CreateCbxWalletPaymentResolveResponse struct {
+	Data CreateCbxWalletPaymentResolveResponseData `json:"data"`
+}
+
+// NewCreateCbxWalletPaymentResolveResponse instantiates a new CreateCbxWalletPaymentResolveResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxWalletPaymentResolveResponse(data CreateCbxWalletPaymentResolveResponseData) *CreateCbxWalletPaymentResolveResponse {
+	this := CreateCbxWalletPaymentResolveResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateCbxWalletPaymentResolveResponseWithDefaults instantiates a new CreateCbxWalletPaymentResolveResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxWalletPaymentResolveResponseWithDefaults() *CreateCbxWalletPaymentResolveResponse {
+	this := CreateCbxWalletPaymentResolveResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateCbxWalletPaymentResolveResponse) GetData() CreateCbxWalletPaymentResolveResponseData {
+	if o == nil {
+		var ret CreateCbxWalletPaymentResolveResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentResolveResponse) GetDataOk() (*CreateCbxWalletPaymentResolveResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateCbxWalletPaymentResolveResponse) SetData(v CreateCbxWalletPaymentResolveResponseData) {
+	o.Data = v
+}
+
+func (o CreateCbxWalletPaymentResolveResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxWalletPaymentResolveResponse struct {
+	value *CreateCbxWalletPaymentResolveResponse
+	isSet bool
+}
+
+func (v NullableCreateCbxWalletPaymentResolveResponse) Get() *CreateCbxWalletPaymentResolveResponse {
+	return v.value
+}
+
+func (v *NullableCreateCbxWalletPaymentResolveResponse) Set(val *CreateCbxWalletPaymentResolveResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxWalletPaymentResolveResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxWalletPaymentResolveResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxWalletPaymentResolveResponse(val *CreateCbxWalletPaymentResolveResponse) *NullableCreateCbxWalletPaymentResolveResponse {
+	return &NullableCreateCbxWalletPaymentResolveResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxWalletPaymentResolveResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxWalletPaymentResolveResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxWalletPaymentResolveResponseData struct for CreateCbxWalletPaymentResolveResponseData
+type CreateCbxWalletPaymentResolveResponseData struct {
+	Resolved bool `json:"resolved"`
+}
+
+// NewCreateCbxWalletPaymentResolveResponseData instantiates a new CreateCbxWalletPaymentResolveResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxWalletPaymentResolveResponseData(resolved bool) *CreateCbxWalletPaymentResolveResponseData {
+	this := CreateCbxWalletPaymentResolveResponseData{}
+	this.Resolved = resolved
+	return &this
+}
+
+// NewCreateCbxWalletPaymentResolveResponseDataWithDefaults instantiates a new CreateCbxWalletPaymentResolveResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxWalletPaymentResolveResponseDataWithDefaults() *CreateCbxWalletPaymentResolveResponseData {
+	this := CreateCbxWalletPaymentResolveResponseData{}
+	return &this
+}
+
+// GetResolved returns the Resolved field value
+func (o *CreateCbxWalletPaymentResolveResponseData) GetResolved() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Resolved
+}
+
+// GetResolvedOk returns a tuple with the Resolved field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletPaymentResolveResponseData) GetResolvedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Resolved, true
+}
+
+// SetResolved sets field value
+func (o *CreateCbxWalletPaymentResolveResponseData) SetResolved(v bool) {
+	o.Resolved = v
+}
+
+func (o CreateCbxWalletPaymentResolveResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["resolved"] = o.Resolved
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxWalletPaymentResolveResponseData struct {
+	value *CreateCbxWalletPaymentResolveResponseData
+	isSet bool
+}
+
+func (v NullableCreateCbxWalletPaymentResolveResponseData) Get() *CreateCbxWalletPaymentResolveResponseData {
+	return v.value
+}
+
+func (v *NullableCreateCbxWalletPaymentResolveResponseData) Set(val *CreateCbxWalletPaymentResolveResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxWalletPaymentResolveResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxWalletPaymentResolveResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxWalletPaymentResolveResponseData(val *CreateCbxWalletPaymentResolveResponseData) *NullableCreateCbxWalletPaymentResolveResponseData {
+	return &NullableCreateCbxWalletPaymentResolveResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxWalletPaymentResolveResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxWalletPaymentResolveResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxWalletVerifyRequest struct for CreateCbxWalletVerifyRequest
+type CreateCbxWalletVerifyRequest struct {
+	SubjectId string `json:"subjectId"`
+	WalletId string `json:"walletId"`
+	Signature string `json:"signature"`
+}
+
+// NewCreateCbxWalletVerifyRequest instantiates a new CreateCbxWalletVerifyRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxWalletVerifyRequest(subjectId string, walletId string, signature string) *CreateCbxWalletVerifyRequest {
+	this := CreateCbxWalletVerifyRequest{}
+	this.SubjectId = subjectId
+	this.WalletId = walletId
+	this.Signature = signature
+	return &this
+}
+
+// NewCreateCbxWalletVerifyRequestWithDefaults instantiates a new CreateCbxWalletVerifyRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxWalletVerifyRequestWithDefaults() *CreateCbxWalletVerifyRequest {
+	this := CreateCbxWalletVerifyRequest{}
+	return &this
+}
+
+// GetSubjectId returns the SubjectId field value
+func (o *CreateCbxWalletVerifyRequest) GetSubjectId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SubjectId
+}
+
+// GetSubjectIdOk returns a tuple with the SubjectId field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletVerifyRequest) GetSubjectIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SubjectId, true
+}
+
+// SetSubjectId sets field value
+func (o *CreateCbxWalletVerifyRequest) SetSubjectId(v string) {
+	o.SubjectId = v
+}
+
+// GetWalletId returns the WalletId field value
+func (o *CreateCbxWalletVerifyRequest) GetWalletId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.WalletId
+}
+
+// GetWalletIdOk returns a tuple with the WalletId field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletVerifyRequest) GetWalletIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.WalletId, true
+}
+
+// SetWalletId sets field value
+func (o *CreateCbxWalletVerifyRequest) SetWalletId(v string) {
+	o.WalletId = v
+}
+
+// GetSignature returns the Signature field value
+func (o *CreateCbxWalletVerifyRequest) GetSignature() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Signature
+}
+
+// GetSignatureOk returns a tuple with the Signature field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletVerifyRequest) GetSignatureOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Signature, true
+}
+
+// SetSignature sets field value
+func (o *CreateCbxWalletVerifyRequest) SetSignature(v string) {
+	o.Signature = v
+}
+
+func (o CreateCbxWalletVerifyRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["subjectId"] = o.SubjectId
+	}
+	if true {
+		toSerialize["walletId"] = o.WalletId
+	}
+	if true {
+		toSerialize["signature"] = o.Signature
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxWalletVerifyRequest struct {
+	value *CreateCbxWalletVerifyRequest
+	isSet bool
+}
+
+func (v NullableCreateCbxWalletVerifyRequest) Get() *CreateCbxWalletVerifyRequest {
+	return v.value
+}
+
+func (v *NullableCreateCbxWalletVerifyRequest) Set(val *CreateCbxWalletVerifyRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxWalletVerifyRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxWalletVerifyRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxWalletVerifyRequest(val *CreateCbxWalletVerifyRequest) *NullableCreateCbxWalletVerifyRequest {
+	return &NullableCreateCbxWalletVerifyRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxWalletVerifyRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxWalletVerifyRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxWalletVerifyResponse struct for CreateCbxWalletVerifyResponse
+type CreateCbxWalletVerifyResponse struct {
+	Data CreateCbxWalletVerifyResponseData `json:"data"`
+}
+
+// NewCreateCbxWalletVerifyResponse instantiates a new CreateCbxWalletVerifyResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxWalletVerifyResponse(data CreateCbxWalletVerifyResponseData) *CreateCbxWalletVerifyResponse {
+	this := CreateCbxWalletVerifyResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateCbxWalletVerifyResponseWithDefaults instantiates a new CreateCbxWalletVerifyResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxWalletVerifyResponseWithDefaults() *CreateCbxWalletVerifyResponse {
+	this := CreateCbxWalletVerifyResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateCbxWalletVerifyResponse) GetData() CreateCbxWalletVerifyResponseData {
+	if o == nil {
+		var ret CreateCbxWalletVerifyResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletVerifyResponse) GetDataOk() (*CreateCbxWalletVerifyResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateCbxWalletVerifyResponse) SetData(v CreateCbxWalletVerifyResponseData) {
+	o.Data = v
+}
+
+func (o CreateCbxWalletVerifyResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxWalletVerifyResponse struct {
+	value *CreateCbxWalletVerifyResponse
+	isSet bool
+}
+
+func (v NullableCreateCbxWalletVerifyResponse) Get() *CreateCbxWalletVerifyResponse {
+	return v.value
+}
+
+func (v *NullableCreateCbxWalletVerifyResponse) Set(val *CreateCbxWalletVerifyResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxWalletVerifyResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxWalletVerifyResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxWalletVerifyResponse(val *CreateCbxWalletVerifyResponse) *NullableCreateCbxWalletVerifyResponse {
+	return &NullableCreateCbxWalletVerifyResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxWalletVerifyResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxWalletVerifyResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateCbxWalletVerifyResponseData struct for CreateCbxWalletVerifyResponseData
+type CreateCbxWalletVerifyResponseData struct {
+	Verified bool `json:"verified"`
+}
+
+// NewCreateCbxWalletVerifyResponseData instantiates a new CreateCbxWalletVerifyResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateCbxWalletVerifyResponseData(verified bool) *CreateCbxWalletVerifyResponseData {
+	this := CreateCbxWalletVerifyResponseData{}
+	this.Verified = verified
+	return &this
+}
+
+// NewCreateCbxWalletVerifyResponseDataWithDefaults instantiates a new CreateCbxWalletVerifyResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateCbxWalletVerifyResponseDataWithDefaults() *CreateCbxWalletVerifyResponseData {
+	this := CreateCbxWalletVerifyResponseData{}
+	return &this
+}
+
+// GetVerified returns the Verified field value
+func (o *CreateCbxWalletVerifyResponseData) GetVerified() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Verified
+}
+
+// GetVerifiedOk returns a tuple with the Verified field value
+// and a boolean to check if the value has been set.
+func (o *CreateCbxWalletVerifyResponseData) GetVerifiedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Verified, true
+}
+
+// SetVerified sets field value
+func (o *CreateCbxWalletVerifyResponseData) SetVerified(v bool) {
+	o.Verified = v
+}
+
+func (o CreateCbxWalletVerifyResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["verified"] = o.Verified
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateCbxWalletVerifyResponseData struct {
+	value *CreateCbxWalletVerifyResponseData
+	isSet bool
+}
+
+func (v NullableCreateCbxWalletVerifyResponseData) Get() *CreateCbxWalletVerifyResponseData {
+	return v.value
+}
+
+func (v *NullableCreateCbxWalletVerifyResponseData) Set(val *CreateCbxWalletVerifyResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateCbxWalletVerifyResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateCbxWalletVerifyResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateCbxWalletVerifyResponseData(val *CreateCbxWalletVerifyResponseData) *NullableCreateCbxWalletVerifyResponseData {
+	return &NullableCreateCbxWalletVerifyResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateCbxWalletVerifyResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateCbxWalletVerifyResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetCbxAdCreditResponse struct for GetCbxAdCreditResponse
+type GetCbxAdCreditResponse struct {
+	Data GetCbxAdCreditResponseData `json:"data"`
+}
+
+// NewGetCbxAdCreditResponse instantiates a new GetCbxAdCreditResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetCbxAdCreditResponse(data GetCbxAdCreditResponseData) *GetCbxAdCreditResponse {
+	this := GetCbxAdCreditResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetCbxAdCreditResponseWithDefaults instantiates a new GetCbxAdCreditResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetCbxAdCreditResponseWithDefaults() *GetCbxAdCreditResponse {
+	this := GetCbxAdCreditResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetCbxAdCreditResponse) GetData() GetCbxAdCreditResponseData {
+	if o == nil {
+		var ret GetCbxAdCreditResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxAdCreditResponse) GetDataOk() (*GetCbxAdCreditResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetCbxAdCreditResponse) SetData(v GetCbxAdCreditResponseData) {
+	o.Data = v
+}
+
+func (o GetCbxAdCreditResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetCbxAdCreditResponse struct {
+	value *GetCbxAdCreditResponse
+	isSet bool
+}
+
+func (v NullableGetCbxAdCreditResponse) Get() *GetCbxAdCreditResponse {
+	return v.value
+}
+
+func (v *NullableGetCbxAdCreditResponse) Set(val *GetCbxAdCreditResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetCbxAdCreditResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetCbxAdCreditResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetCbxAdCreditResponse(val *GetCbxAdCreditResponse) *NullableGetCbxAdCreditResponse {
+	return &NullableGetCbxAdCreditResponse{value: val, isSet: true}
+}
+
+func (v NullableGetCbxAdCreditResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetCbxAdCreditResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetCbxAdCreditResponseData struct for GetCbxAdCreditResponseData
+type GetCbxAdCreditResponseData struct {
+	BalanceCents float32 `json:"balanceCents"`
+	PoolShareBps float32 `json:"poolShareBps"`
+}
+
+// NewGetCbxAdCreditResponseData instantiates a new GetCbxAdCreditResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetCbxAdCreditResponseData(balanceCents float32, poolShareBps float32) *GetCbxAdCreditResponseData {
+	this := GetCbxAdCreditResponseData{}
+	this.BalanceCents = balanceCents
+	this.PoolShareBps = poolShareBps
+	return &this
+}
+
+// NewGetCbxAdCreditResponseDataWithDefaults instantiates a new GetCbxAdCreditResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetCbxAdCreditResponseDataWithDefaults() *GetCbxAdCreditResponseData {
+	this := GetCbxAdCreditResponseData{}
+	return &this
+}
+
+// GetBalanceCents returns the BalanceCents field value
+func (o *GetCbxAdCreditResponseData) GetBalanceCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.BalanceCents
+}
+
+// GetBalanceCentsOk returns a tuple with the BalanceCents field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxAdCreditResponseData) GetBalanceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BalanceCents, true
+}
+
+// SetBalanceCents sets field value
+func (o *GetCbxAdCreditResponseData) SetBalanceCents(v float32) {
+	o.BalanceCents = v
+}
+
+// GetPoolShareBps returns the PoolShareBps field value
+func (o *GetCbxAdCreditResponseData) GetPoolShareBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PoolShareBps
+}
+
+// GetPoolShareBpsOk returns a tuple with the PoolShareBps field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxAdCreditResponseData) GetPoolShareBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PoolShareBps, true
+}
+
+// SetPoolShareBps sets field value
+func (o *GetCbxAdCreditResponseData) SetPoolShareBps(v float32) {
+	o.PoolShareBps = v
+}
+
+func (o GetCbxAdCreditResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["balanceCents"] = o.BalanceCents
+	}
+	if true {
+		toSerialize["poolShareBps"] = o.PoolShareBps
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetCbxAdCreditResponseData struct {
+	value *GetCbxAdCreditResponseData
+	isSet bool
+}
+
+func (v NullableGetCbxAdCreditResponseData) Get() *GetCbxAdCreditResponseData {
+	return v.value
+}
+
+func (v *NullableGetCbxAdCreditResponseData) Set(val *GetCbxAdCreditResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetCbxAdCreditResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetCbxAdCreditResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetCbxAdCreditResponseData(val *GetCbxAdCreditResponseData) *NullableGetCbxAdCreditResponseData {
+	return &NullableGetCbxAdCreditResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetCbxAdCreditResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetCbxAdCreditResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetCbxClaimResponse struct for GetCbxClaimResponse
+type GetCbxClaimResponse struct {
+	Data GetCbxClaimResponseData `json:"data"`
+}
+
+// NewGetCbxClaimResponse instantiates a new GetCbxClaimResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetCbxClaimResponse(data GetCbxClaimResponseData) *GetCbxClaimResponse {
+	this := GetCbxClaimResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetCbxClaimResponseWithDefaults instantiates a new GetCbxClaimResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetCbxClaimResponseWithDefaults() *GetCbxClaimResponse {
+	this := GetCbxClaimResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetCbxClaimResponse) GetData() GetCbxClaimResponseData {
+	if o == nil {
+		var ret GetCbxClaimResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxClaimResponse) GetDataOk() (*GetCbxClaimResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetCbxClaimResponse) SetData(v GetCbxClaimResponseData) {
+	o.Data = v
+}
+
+func (o GetCbxClaimResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetCbxClaimResponse struct {
+	value *GetCbxClaimResponse
+	isSet bool
+}
+
+func (v NullableGetCbxClaimResponse) Get() *GetCbxClaimResponse {
+	return v.value
+}
+
+func (v *NullableGetCbxClaimResponse) Set(val *GetCbxClaimResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetCbxClaimResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetCbxClaimResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetCbxClaimResponse(val *GetCbxClaimResponse) *NullableGetCbxClaimResponse {
+	return &NullableGetCbxClaimResponse{value: val, isSet: true}
+}
+
+func (v NullableGetCbxClaimResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetCbxClaimResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetCbxClaimResponseData struct for GetCbxClaimResponseData
+type GetCbxClaimResponseData struct {
+	ClaimId string `json:"claimId"`
+	Status string `json:"status"`
+	RequestedBaseUnits string `json:"requestedBaseUnits"`
+	NetBaseUnits string `json:"netBaseUnits"`
+	TxSig NullableString `json:"txSig,omitempty"`
+	FailureReason NullableString `json:"failureReason,omitempty"`
+	Attempts float32 `json:"attempts"`
+	CreatedAt time.Time `json:"createdAt"`
+	ConfirmedAt NullableTime `json:"confirmedAt,omitempty"`
+}
+
+// NewGetCbxClaimResponseData instantiates a new GetCbxClaimResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetCbxClaimResponseData(claimId string, status string, requestedBaseUnits string, netBaseUnits string, attempts float32, createdAt time.Time) *GetCbxClaimResponseData {
+	this := GetCbxClaimResponseData{}
+	this.ClaimId = claimId
+	this.Status = status
+	this.RequestedBaseUnits = requestedBaseUnits
+	this.NetBaseUnits = netBaseUnits
+	this.Attempts = attempts
+	this.CreatedAt = createdAt
+	return &this
+}
+
+// NewGetCbxClaimResponseDataWithDefaults instantiates a new GetCbxClaimResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetCbxClaimResponseDataWithDefaults() *GetCbxClaimResponseData {
+	this := GetCbxClaimResponseData{}
+	return &this
+}
+
+// GetClaimId returns the ClaimId field value
+func (o *GetCbxClaimResponseData) GetClaimId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ClaimId
+}
+
+// GetClaimIdOk returns a tuple with the ClaimId field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxClaimResponseData) GetClaimIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ClaimId, true
+}
+
+// SetClaimId sets field value
+func (o *GetCbxClaimResponseData) SetClaimId(v string) {
+	o.ClaimId = v
+}
+
+// GetStatus returns the Status field value
+func (o *GetCbxClaimResponseData) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxClaimResponseData) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *GetCbxClaimResponseData) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetRequestedBaseUnits returns the RequestedBaseUnits field value
+func (o *GetCbxClaimResponseData) GetRequestedBaseUnits() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.RequestedBaseUnits
+}
+
+// GetRequestedBaseUnitsOk returns a tuple with the RequestedBaseUnits field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxClaimResponseData) GetRequestedBaseUnitsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.RequestedBaseUnits, true
+}
+
+// SetRequestedBaseUnits sets field value
+func (o *GetCbxClaimResponseData) SetRequestedBaseUnits(v string) {
+	o.RequestedBaseUnits = v
+}
+
+// GetNetBaseUnits returns the NetBaseUnits field value
+func (o *GetCbxClaimResponseData) GetNetBaseUnits() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.NetBaseUnits
+}
+
+// GetNetBaseUnitsOk returns a tuple with the NetBaseUnits field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxClaimResponseData) GetNetBaseUnitsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NetBaseUnits, true
+}
+
+// SetNetBaseUnits sets field value
+func (o *GetCbxClaimResponseData) SetNetBaseUnits(v string) {
+	o.NetBaseUnits = v
+}
+
+// GetTxSig returns the TxSig field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCbxClaimResponseData) GetTxSig() string {
+	if o == nil || o.TxSig.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.TxSig.Get()
+}
+
+// GetTxSigOk returns a tuple with the TxSig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCbxClaimResponseData) GetTxSigOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TxSig.Get(), o.TxSig.IsSet()
+}
+
+// HasTxSig returns a boolean if a field has been set.
+func (o *GetCbxClaimResponseData) HasTxSig() bool {
+	if o != nil && o.TxSig.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTxSig gets a reference to the given NullableString and assigns it to the TxSig field.
+func (o *GetCbxClaimResponseData) SetTxSig(v string) {
+	o.TxSig.Set(&v)
+}
+// SetTxSigNil sets the value for TxSig to be an explicit nil
+func (o *GetCbxClaimResponseData) SetTxSigNil() {
+	o.TxSig.Set(nil)
+}
+
+// UnsetTxSig ensures that no value is present for TxSig, not even an explicit nil
+func (o *GetCbxClaimResponseData) UnsetTxSig() {
+	o.TxSig.Unset()
+}
+
+// GetFailureReason returns the FailureReason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCbxClaimResponseData) GetFailureReason() string {
+	if o == nil || o.FailureReason.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FailureReason.Get()
+}
+
+// GetFailureReasonOk returns a tuple with the FailureReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCbxClaimResponseData) GetFailureReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FailureReason.Get(), o.FailureReason.IsSet()
+}
+
+// HasFailureReason returns a boolean if a field has been set.
+func (o *GetCbxClaimResponseData) HasFailureReason() bool {
+	if o != nil && o.FailureReason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFailureReason gets a reference to the given NullableString and assigns it to the FailureReason field.
+func (o *GetCbxClaimResponseData) SetFailureReason(v string) {
+	o.FailureReason.Set(&v)
+}
+// SetFailureReasonNil sets the value for FailureReason to be an explicit nil
+func (o *GetCbxClaimResponseData) SetFailureReasonNil() {
+	o.FailureReason.Set(nil)
+}
+
+// UnsetFailureReason ensures that no value is present for FailureReason, not even an explicit nil
+func (o *GetCbxClaimResponseData) UnsetFailureReason() {
+	o.FailureReason.Unset()
+}
+
+// GetAttempts returns the Attempts field value
+func (o *GetCbxClaimResponseData) GetAttempts() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Attempts
+}
+
+// GetAttemptsOk returns a tuple with the Attempts field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxClaimResponseData) GetAttemptsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Attempts, true
+}
+
+// SetAttempts sets field value
+func (o *GetCbxClaimResponseData) SetAttempts(v float32) {
+	o.Attempts = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *GetCbxClaimResponseData) GetCreatedAt() time.Time {
+	if o == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxClaimResponseData) GetCreatedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *GetCbxClaimResponseData) SetCreatedAt(v time.Time) {
+	o.CreatedAt = v
+}
+
+// GetConfirmedAt returns the ConfirmedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCbxClaimResponseData) GetConfirmedAt() time.Time {
+	if o == nil || o.ConfirmedAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.ConfirmedAt.Get()
+}
+
+// GetConfirmedAtOk returns a tuple with the ConfirmedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCbxClaimResponseData) GetConfirmedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ConfirmedAt.Get(), o.ConfirmedAt.IsSet()
+}
+
+// HasConfirmedAt returns a boolean if a field has been set.
+func (o *GetCbxClaimResponseData) HasConfirmedAt() bool {
+	if o != nil && o.ConfirmedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetConfirmedAt gets a reference to the given NullableTime and assigns it to the ConfirmedAt field.
+func (o *GetCbxClaimResponseData) SetConfirmedAt(v time.Time) {
+	o.ConfirmedAt.Set(&v)
+}
+// SetConfirmedAtNil sets the value for ConfirmedAt to be an explicit nil
+func (o *GetCbxClaimResponseData) SetConfirmedAtNil() {
+	o.ConfirmedAt.Set(nil)
+}
+
+// UnsetConfirmedAt ensures that no value is present for ConfirmedAt, not even an explicit nil
+func (o *GetCbxClaimResponseData) UnsetConfirmedAt() {
+	o.ConfirmedAt.Unset()
+}
+
+func (o GetCbxClaimResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["claimId"] = o.ClaimId
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if true {
+		toSerialize["requestedBaseUnits"] = o.RequestedBaseUnits
+	}
+	if true {
+		toSerialize["netBaseUnits"] = o.NetBaseUnits
+	}
+	if o.TxSig.IsSet() {
+		toSerialize["txSig"] = o.TxSig.Get()
+	}
+	if o.FailureReason.IsSet() {
+		toSerialize["failureReason"] = o.FailureReason.Get()
+	}
+	if true {
+		toSerialize["attempts"] = o.Attempts
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if o.ConfirmedAt.IsSet() {
+		toSerialize["confirmedAt"] = o.ConfirmedAt.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetCbxClaimResponseData struct {
+	value *GetCbxClaimResponseData
+	isSet bool
+}
+
+func (v NullableGetCbxClaimResponseData) Get() *GetCbxClaimResponseData {
+	return v.value
+}
+
+func (v *NullableGetCbxClaimResponseData) Set(val *GetCbxClaimResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetCbxClaimResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetCbxClaimResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetCbxClaimResponseData(val *GetCbxClaimResponseData) *NullableGetCbxClaimResponseData {
+	return &NullableGetCbxClaimResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetCbxClaimResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetCbxClaimResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetCbxCreditResponse struct for GetCbxCreditResponse
+type GetCbxCreditResponse struct {
+	Data GetCbxCreditResponseData `json:"data"`
+}
+
+// NewGetCbxCreditResponse instantiates a new GetCbxCreditResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetCbxCreditResponse(data GetCbxCreditResponseData) *GetCbxCreditResponse {
+	this := GetCbxCreditResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetCbxCreditResponseWithDefaults instantiates a new GetCbxCreditResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetCbxCreditResponseWithDefaults() *GetCbxCreditResponse {
+	this := GetCbxCreditResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetCbxCreditResponse) GetData() GetCbxCreditResponseData {
+	if o == nil {
+		var ret GetCbxCreditResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxCreditResponse) GetDataOk() (*GetCbxCreditResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetCbxCreditResponse) SetData(v GetCbxCreditResponseData) {
+	o.Data = v
+}
+
+func (o GetCbxCreditResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetCbxCreditResponse struct {
+	value *GetCbxCreditResponse
+	isSet bool
+}
+
+func (v NullableGetCbxCreditResponse) Get() *GetCbxCreditResponse {
+	return v.value
+}
+
+func (v *NullableGetCbxCreditResponse) Set(val *GetCbxCreditResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetCbxCreditResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetCbxCreditResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetCbxCreditResponse(val *GetCbxCreditResponse) *NullableGetCbxCreditResponse {
+	return &NullableGetCbxCreditResponse{value: val, isSet: true}
+}
+
+func (v NullableGetCbxCreditResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetCbxCreditResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetCbxCreditResponseData struct for GetCbxCreditResponseData
+type GetCbxCreditResponseData struct {
+	TotalLimitCents float32 `json:"totalLimitCents"`
+	DrawnCents float32 `json:"drawnCents"`
+	AvailableCents float32 `json:"availableCents"`
+	RateBps float32 `json:"rateBps"`
+	TermDays float32 `json:"termDays"`
+	Status string `json:"status"`
+}
+
+// NewGetCbxCreditResponseData instantiates a new GetCbxCreditResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetCbxCreditResponseData(totalLimitCents float32, drawnCents float32, availableCents float32, rateBps float32, termDays float32, status string) *GetCbxCreditResponseData {
+	this := GetCbxCreditResponseData{}
+	this.TotalLimitCents = totalLimitCents
+	this.DrawnCents = drawnCents
+	this.AvailableCents = availableCents
+	this.RateBps = rateBps
+	this.TermDays = termDays
+	this.Status = status
+	return &this
+}
+
+// NewGetCbxCreditResponseDataWithDefaults instantiates a new GetCbxCreditResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetCbxCreditResponseDataWithDefaults() *GetCbxCreditResponseData {
+	this := GetCbxCreditResponseData{}
+	return &this
+}
+
+// GetTotalLimitCents returns the TotalLimitCents field value
+func (o *GetCbxCreditResponseData) GetTotalLimitCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.TotalLimitCents
+}
+
+// GetTotalLimitCentsOk returns a tuple with the TotalLimitCents field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxCreditResponseData) GetTotalLimitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TotalLimitCents, true
+}
+
+// SetTotalLimitCents sets field value
+func (o *GetCbxCreditResponseData) SetTotalLimitCents(v float32) {
+	o.TotalLimitCents = v
+}
+
+// GetDrawnCents returns the DrawnCents field value
+func (o *GetCbxCreditResponseData) GetDrawnCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.DrawnCents
+}
+
+// GetDrawnCentsOk returns a tuple with the DrawnCents field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxCreditResponseData) GetDrawnCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DrawnCents, true
+}
+
+// SetDrawnCents sets field value
+func (o *GetCbxCreditResponseData) SetDrawnCents(v float32) {
+	o.DrawnCents = v
+}
+
+// GetAvailableCents returns the AvailableCents field value
+func (o *GetCbxCreditResponseData) GetAvailableCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AvailableCents
+}
+
+// GetAvailableCentsOk returns a tuple with the AvailableCents field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxCreditResponseData) GetAvailableCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AvailableCents, true
+}
+
+// SetAvailableCents sets field value
+func (o *GetCbxCreditResponseData) SetAvailableCents(v float32) {
+	o.AvailableCents = v
+}
+
+// GetRateBps returns the RateBps field value
+func (o *GetCbxCreditResponseData) GetRateBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.RateBps
+}
+
+// GetRateBpsOk returns a tuple with the RateBps field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxCreditResponseData) GetRateBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.RateBps, true
+}
+
+// SetRateBps sets field value
+func (o *GetCbxCreditResponseData) SetRateBps(v float32) {
+	o.RateBps = v
+}
+
+// GetTermDays returns the TermDays field value
+func (o *GetCbxCreditResponseData) GetTermDays() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.TermDays
+}
+
+// GetTermDaysOk returns a tuple with the TermDays field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxCreditResponseData) GetTermDaysOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TermDays, true
+}
+
+// SetTermDays sets field value
+func (o *GetCbxCreditResponseData) SetTermDays(v float32) {
+	o.TermDays = v
+}
+
+// GetStatus returns the Status field value
+func (o *GetCbxCreditResponseData) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxCreditResponseData) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *GetCbxCreditResponseData) SetStatus(v string) {
+	o.Status = v
+}
+
+func (o GetCbxCreditResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["totalLimitCents"] = o.TotalLimitCents
+	}
+	if true {
+		toSerialize["drawnCents"] = o.DrawnCents
+	}
+	if true {
+		toSerialize["availableCents"] = o.AvailableCents
+	}
+	if true {
+		toSerialize["rateBps"] = o.RateBps
+	}
+	if true {
+		toSerialize["termDays"] = o.TermDays
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetCbxCreditResponseData struct {
+	value *GetCbxCreditResponseData
+	isSet bool
+}
+
+func (v NullableGetCbxCreditResponseData) Get() *GetCbxCreditResponseData {
+	return v.value
+}
+
+func (v *NullableGetCbxCreditResponseData) Set(val *GetCbxCreditResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetCbxCreditResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetCbxCreditResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetCbxCreditResponseData(val *GetCbxCreditResponseData) *NullableGetCbxCreditResponseData {
+	return &NullableGetCbxCreditResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetCbxCreditResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetCbxCreditResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetCbxMeResponse struct for GetCbxMeResponse
+type GetCbxMeResponse struct {
+	Data GetCbxMeResponseData `json:"data"`
+}
+
+// NewGetCbxMeResponse instantiates a new GetCbxMeResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetCbxMeResponse(data GetCbxMeResponseData) *GetCbxMeResponse {
+	this := GetCbxMeResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetCbxMeResponseWithDefaults instantiates a new GetCbxMeResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetCbxMeResponseWithDefaults() *GetCbxMeResponse {
+	this := GetCbxMeResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetCbxMeResponse) GetData() GetCbxMeResponseData {
+	if o == nil {
+		var ret GetCbxMeResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxMeResponse) GetDataOk() (*GetCbxMeResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetCbxMeResponse) SetData(v GetCbxMeResponseData) {
+	o.Data = v
+}
+
+func (o GetCbxMeResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetCbxMeResponse struct {
+	value *GetCbxMeResponse
+	isSet bool
+}
+
+func (v NullableGetCbxMeResponse) Get() *GetCbxMeResponse {
+	return v.value
+}
+
+func (v *NullableGetCbxMeResponse) Set(val *GetCbxMeResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetCbxMeResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetCbxMeResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetCbxMeResponse(val *GetCbxMeResponse) *NullableGetCbxMeResponse {
+	return &NullableGetCbxMeResponse{value: val, isSet: true}
+}
+
+func (v NullableGetCbxMeResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetCbxMeResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetCbxMeResponseData struct for GetCbxMeResponseData
+type GetCbxMeResponseData struct {
+	MerchantId string `json:"merchantId"`
+	Slug NullableString `json:"slug,omitempty"`
+	Name NullableString `json:"name,omitempty"`
+	Status NullableString `json:"status,omitempty"`
+	Scopes []GetCbxMeResponseDataScopesItem `json:"scopes"`
+	Terms GetCbxMeResponseDataTerms `json:"terms"`
+}
+
+// NewGetCbxMeResponseData instantiates a new GetCbxMeResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetCbxMeResponseData(merchantId string, scopes []GetCbxMeResponseDataScopesItem, terms GetCbxMeResponseDataTerms) *GetCbxMeResponseData {
+	this := GetCbxMeResponseData{}
+	this.MerchantId = merchantId
+	this.Scopes = scopes
+	this.Terms = terms
+	return &this
+}
+
+// NewGetCbxMeResponseDataWithDefaults instantiates a new GetCbxMeResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetCbxMeResponseDataWithDefaults() *GetCbxMeResponseData {
+	this := GetCbxMeResponseData{}
+	return &this
+}
+
+// GetMerchantId returns the MerchantId field value
+func (o *GetCbxMeResponseData) GetMerchantId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MerchantId
+}
+
+// GetMerchantIdOk returns a tuple with the MerchantId field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxMeResponseData) GetMerchantIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MerchantId, true
+}
+
+// SetMerchantId sets field value
+func (o *GetCbxMeResponseData) SetMerchantId(v string) {
+	o.MerchantId = v
+}
+
+// GetSlug returns the Slug field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCbxMeResponseData) GetSlug() string {
+	if o == nil || o.Slug.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Slug.Get()
+}
+
+// GetSlugOk returns a tuple with the Slug field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCbxMeResponseData) GetSlugOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Slug.Get(), o.Slug.IsSet()
+}
+
+// HasSlug returns a boolean if a field has been set.
+func (o *GetCbxMeResponseData) HasSlug() bool {
+	if o != nil && o.Slug.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSlug gets a reference to the given NullableString and assigns it to the Slug field.
+func (o *GetCbxMeResponseData) SetSlug(v string) {
+	o.Slug.Set(&v)
+}
+// SetSlugNil sets the value for Slug to be an explicit nil
+func (o *GetCbxMeResponseData) SetSlugNil() {
+	o.Slug.Set(nil)
+}
+
+// UnsetSlug ensures that no value is present for Slug, not even an explicit nil
+func (o *GetCbxMeResponseData) UnsetSlug() {
+	o.Slug.Unset()
+}
+
+// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCbxMeResponseData) GetName() string {
+	if o == nil || o.Name.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Name.Get()
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCbxMeResponseData) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Name.Get(), o.Name.IsSet()
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *GetCbxMeResponseData) HasName() bool {
+	if o != nil && o.Name.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given NullableString and assigns it to the Name field.
+func (o *GetCbxMeResponseData) SetName(v string) {
+	o.Name.Set(&v)
+}
+// SetNameNil sets the value for Name to be an explicit nil
+func (o *GetCbxMeResponseData) SetNameNil() {
+	o.Name.Set(nil)
+}
+
+// UnsetName ensures that no value is present for Name, not even an explicit nil
+func (o *GetCbxMeResponseData) UnsetName() {
+	o.Name.Unset()
+}
+
+// GetStatus returns the Status field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCbxMeResponseData) GetStatus() string {
+	if o == nil || o.Status.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Status.Get()
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCbxMeResponseData) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Status.Get(), o.Status.IsSet()
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *GetCbxMeResponseData) HasStatus() bool {
+	if o != nil && o.Status.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given NullableString and assigns it to the Status field.
+func (o *GetCbxMeResponseData) SetStatus(v string) {
+	o.Status.Set(&v)
+}
+// SetStatusNil sets the value for Status to be an explicit nil
+func (o *GetCbxMeResponseData) SetStatusNil() {
+	o.Status.Set(nil)
+}
+
+// UnsetStatus ensures that no value is present for Status, not even an explicit nil
+func (o *GetCbxMeResponseData) UnsetStatus() {
+	o.Status.Unset()
+}
+
+// GetScopes returns the Scopes field value
+func (o *GetCbxMeResponseData) GetScopes() []GetCbxMeResponseDataScopesItem {
+	if o == nil {
+		var ret []GetCbxMeResponseDataScopesItem
+		return ret
+	}
+
+	return o.Scopes
+}
+
+// GetScopesOk returns a tuple with the Scopes field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxMeResponseData) GetScopesOk() ([]GetCbxMeResponseDataScopesItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Scopes, true
+}
+
+// SetScopes sets field value
+func (o *GetCbxMeResponseData) SetScopes(v []GetCbxMeResponseDataScopesItem) {
+	o.Scopes = v
+}
+
+// GetTerms returns the Terms field value
+func (o *GetCbxMeResponseData) GetTerms() GetCbxMeResponseDataTerms {
+	if o == nil {
+		var ret GetCbxMeResponseDataTerms
+		return ret
+	}
+
+	return o.Terms
+}
+
+// GetTermsOk returns a tuple with the Terms field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxMeResponseData) GetTermsOk() (*GetCbxMeResponseDataTerms, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Terms, true
+}
+
+// SetTerms sets field value
+func (o *GetCbxMeResponseData) SetTerms(v GetCbxMeResponseDataTerms) {
+	o.Terms = v
+}
+
+func (o GetCbxMeResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["merchantId"] = o.MerchantId
+	}
+	if o.Slug.IsSet() {
+		toSerialize["slug"] = o.Slug.Get()
+	}
+	if o.Name.IsSet() {
+		toSerialize["name"] = o.Name.Get()
+	}
+	if o.Status.IsSet() {
+		toSerialize["status"] = o.Status.Get()
+	}
+	if true {
+		toSerialize["scopes"] = o.Scopes
+	}
+	if true {
+		toSerialize["terms"] = o.Terms
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetCbxMeResponseData struct {
+	value *GetCbxMeResponseData
+	isSet bool
+}
+
+func (v NullableGetCbxMeResponseData) Get() *GetCbxMeResponseData {
+	return v.value
+}
+
+func (v *NullableGetCbxMeResponseData) Set(val *GetCbxMeResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetCbxMeResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetCbxMeResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetCbxMeResponseData(val *GetCbxMeResponseData) *NullableGetCbxMeResponseData {
+	return &NullableGetCbxMeResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetCbxMeResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetCbxMeResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetCbxMeResponseDataScopesItem the model 'GetCbxMeResponseDataScopesItem'
+type GetCbxMeResponseDataScopesItem string
+
+// List of GetCbxMeResponseDataScopesItem
+const (
+	GETCBXMERESPONSEDATASCOPESITEM_READ GetCbxMeResponseDataScopesItem = "read"
+	GETCBXMERESPONSEDATASCOPESITEM_SPEND GetCbxMeResponseDataScopesItem = "spend"
+	GETCBXMERESPONSEDATASCOPESITEM_CAMPAIGN GetCbxMeResponseDataScopesItem = "campaign"
+	GETCBXMERESPONSEDATASCOPESITEM_ACCRUE GetCbxMeResponseDataScopesItem = "accrue"
+	GETCBXMERESPONSEDATASCOPESITEM_TREASURY GetCbxMeResponseDataScopesItem = "treasury"
+)
+
+// All allowed values of GetCbxMeResponseDataScopesItem enum
+var AllowedGetCbxMeResponseDataScopesItemEnumValues = []GetCbxMeResponseDataScopesItem{
+	"read",
+	"spend",
+	"campaign",
+	"accrue",
+	"treasury",
+}
+
+func (v *GetCbxMeResponseDataScopesItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := GetCbxMeResponseDataScopesItem(value)
+	for _, existing := range AllowedGetCbxMeResponseDataScopesItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid GetCbxMeResponseDataScopesItem", value)
+}
+
+// NewGetCbxMeResponseDataScopesItemFromValue returns a pointer to a valid GetCbxMeResponseDataScopesItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewGetCbxMeResponseDataScopesItemFromValue(v string) (*GetCbxMeResponseDataScopesItem, error) {
+	ev := GetCbxMeResponseDataScopesItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for GetCbxMeResponseDataScopesItem: valid values are %v", v, AllowedGetCbxMeResponseDataScopesItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v GetCbxMeResponseDataScopesItem) IsValid() bool {
+	for _, existing := range AllowedGetCbxMeResponseDataScopesItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to GetCbxMeResponseDataScopesItem value
+func (v GetCbxMeResponseDataScopesItem) Ptr() *GetCbxMeResponseDataScopesItem {
+	return &v
+}
+
+type NullableGetCbxMeResponseDataScopesItem struct {
+	value *GetCbxMeResponseDataScopesItem
+	isSet bool
+}
+
+func (v NullableGetCbxMeResponseDataScopesItem) Get() *GetCbxMeResponseDataScopesItem {
+	return v.value
+}
+
+func (v *NullableGetCbxMeResponseDataScopesItem) Set(val *GetCbxMeResponseDataScopesItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetCbxMeResponseDataScopesItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetCbxMeResponseDataScopesItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetCbxMeResponseDataScopesItem(val *GetCbxMeResponseDataScopesItem) *NullableGetCbxMeResponseDataScopesItem {
+	return &NullableGetCbxMeResponseDataScopesItem{value: val, isSet: true}
+}
+
+func (v NullableGetCbxMeResponseDataScopesItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetCbxMeResponseDataScopesItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetCbxMeResponseDataTerms struct for GetCbxMeResponseDataTerms
+type GetCbxMeResponseDataTerms struct {
+	EarnRateBps float32 `json:"earnRateBps"`
+	PurchaseMaturationDays float32 `json:"purchaseMaturationDays"`
+	ClaimMinCents float32 `json:"claimMinCents"`
+	WithdrawalFeeBps float32 `json:"withdrawalFeeBps"`
+	WithdrawalFeeMinCents float32 `json:"withdrawalFeeMinCents"`
+	WithdrawalFeeMaxCents float32 `json:"withdrawalFeeMaxCents"`
+	InactivityExpiryDays float32 `json:"inactivityExpiryDays"`
+	ClaimsEnabled bool `json:"claimsEnabled"`
+}
+
+// NewGetCbxMeResponseDataTerms instantiates a new GetCbxMeResponseDataTerms object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetCbxMeResponseDataTerms(earnRateBps float32, purchaseMaturationDays float32, claimMinCents float32, withdrawalFeeBps float32, withdrawalFeeMinCents float32, withdrawalFeeMaxCents float32, inactivityExpiryDays float32, claimsEnabled bool) *GetCbxMeResponseDataTerms {
+	this := GetCbxMeResponseDataTerms{}
+	this.EarnRateBps = earnRateBps
+	this.PurchaseMaturationDays = purchaseMaturationDays
+	this.ClaimMinCents = claimMinCents
+	this.WithdrawalFeeBps = withdrawalFeeBps
+	this.WithdrawalFeeMinCents = withdrawalFeeMinCents
+	this.WithdrawalFeeMaxCents = withdrawalFeeMaxCents
+	this.InactivityExpiryDays = inactivityExpiryDays
+	this.ClaimsEnabled = claimsEnabled
+	return &this
+}
+
+// NewGetCbxMeResponseDataTermsWithDefaults instantiates a new GetCbxMeResponseDataTerms object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetCbxMeResponseDataTermsWithDefaults() *GetCbxMeResponseDataTerms {
+	this := GetCbxMeResponseDataTerms{}
+	return &this
+}
+
+// GetEarnRateBps returns the EarnRateBps field value
+func (o *GetCbxMeResponseDataTerms) GetEarnRateBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.EarnRateBps
+}
+
+// GetEarnRateBpsOk returns a tuple with the EarnRateBps field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxMeResponseDataTerms) GetEarnRateBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EarnRateBps, true
+}
+
+// SetEarnRateBps sets field value
+func (o *GetCbxMeResponseDataTerms) SetEarnRateBps(v float32) {
+	o.EarnRateBps = v
+}
+
+// GetPurchaseMaturationDays returns the PurchaseMaturationDays field value
+func (o *GetCbxMeResponseDataTerms) GetPurchaseMaturationDays() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PurchaseMaturationDays
+}
+
+// GetPurchaseMaturationDaysOk returns a tuple with the PurchaseMaturationDays field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxMeResponseDataTerms) GetPurchaseMaturationDaysOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PurchaseMaturationDays, true
+}
+
+// SetPurchaseMaturationDays sets field value
+func (o *GetCbxMeResponseDataTerms) SetPurchaseMaturationDays(v float32) {
+	o.PurchaseMaturationDays = v
+}
+
+// GetClaimMinCents returns the ClaimMinCents field value
+func (o *GetCbxMeResponseDataTerms) GetClaimMinCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ClaimMinCents
+}
+
+// GetClaimMinCentsOk returns a tuple with the ClaimMinCents field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxMeResponseDataTerms) GetClaimMinCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ClaimMinCents, true
+}
+
+// SetClaimMinCents sets field value
+func (o *GetCbxMeResponseDataTerms) SetClaimMinCents(v float32) {
+	o.ClaimMinCents = v
+}
+
+// GetWithdrawalFeeBps returns the WithdrawalFeeBps field value
+func (o *GetCbxMeResponseDataTerms) GetWithdrawalFeeBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.WithdrawalFeeBps
+}
+
+// GetWithdrawalFeeBpsOk returns a tuple with the WithdrawalFeeBps field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxMeResponseDataTerms) GetWithdrawalFeeBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.WithdrawalFeeBps, true
+}
+
+// SetWithdrawalFeeBps sets field value
+func (o *GetCbxMeResponseDataTerms) SetWithdrawalFeeBps(v float32) {
+	o.WithdrawalFeeBps = v
+}
+
+// GetWithdrawalFeeMinCents returns the WithdrawalFeeMinCents field value
+func (o *GetCbxMeResponseDataTerms) GetWithdrawalFeeMinCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.WithdrawalFeeMinCents
+}
+
+// GetWithdrawalFeeMinCentsOk returns a tuple with the WithdrawalFeeMinCents field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxMeResponseDataTerms) GetWithdrawalFeeMinCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.WithdrawalFeeMinCents, true
+}
+
+// SetWithdrawalFeeMinCents sets field value
+func (o *GetCbxMeResponseDataTerms) SetWithdrawalFeeMinCents(v float32) {
+	o.WithdrawalFeeMinCents = v
+}
+
+// GetWithdrawalFeeMaxCents returns the WithdrawalFeeMaxCents field value
+func (o *GetCbxMeResponseDataTerms) GetWithdrawalFeeMaxCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.WithdrawalFeeMaxCents
+}
+
+// GetWithdrawalFeeMaxCentsOk returns a tuple with the WithdrawalFeeMaxCents field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxMeResponseDataTerms) GetWithdrawalFeeMaxCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.WithdrawalFeeMaxCents, true
+}
+
+// SetWithdrawalFeeMaxCents sets field value
+func (o *GetCbxMeResponseDataTerms) SetWithdrawalFeeMaxCents(v float32) {
+	o.WithdrawalFeeMaxCents = v
+}
+
+// GetInactivityExpiryDays returns the InactivityExpiryDays field value
+func (o *GetCbxMeResponseDataTerms) GetInactivityExpiryDays() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.InactivityExpiryDays
+}
+
+// GetInactivityExpiryDaysOk returns a tuple with the InactivityExpiryDays field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxMeResponseDataTerms) GetInactivityExpiryDaysOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.InactivityExpiryDays, true
+}
+
+// SetInactivityExpiryDays sets field value
+func (o *GetCbxMeResponseDataTerms) SetInactivityExpiryDays(v float32) {
+	o.InactivityExpiryDays = v
+}
+
+// GetClaimsEnabled returns the ClaimsEnabled field value
+func (o *GetCbxMeResponseDataTerms) GetClaimsEnabled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ClaimsEnabled
+}
+
+// GetClaimsEnabledOk returns a tuple with the ClaimsEnabled field value
+// and a boolean to check if the value has been set.
+func (o *GetCbxMeResponseDataTerms) GetClaimsEnabledOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ClaimsEnabled, true
+}
+
+// SetClaimsEnabled sets field value
+func (o *GetCbxMeResponseDataTerms) SetClaimsEnabled(v bool) {
+	o.ClaimsEnabled = v
+}
+
+func (o GetCbxMeResponseDataTerms) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["earnRateBps"] = o.EarnRateBps
+	}
+	if true {
+		toSerialize["purchaseMaturationDays"] = o.PurchaseMaturationDays
+	}
+	if true {
+		toSerialize["claimMinCents"] = o.ClaimMinCents
+	}
+	if true {
+		toSerialize["withdrawalFeeBps"] = o.WithdrawalFeeBps
+	}
+	if true {
+		toSerialize["withdrawalFeeMinCents"] = o.WithdrawalFeeMinCents
+	}
+	if true {
+		toSerialize["withdrawalFeeMaxCents"] = o.WithdrawalFeeMaxCents
+	}
+	if true {
+		toSerialize["inactivityExpiryDays"] = o.InactivityExpiryDays
+	}
+	if true {
+		toSerialize["claimsEnabled"] = o.ClaimsEnabled
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetCbxMeResponseDataTerms struct {
+	value *GetCbxMeResponseDataTerms
+	isSet bool
+}
+
+func (v NullableGetCbxMeResponseDataTerms) Get() *GetCbxMeResponseDataTerms {
+	return v.value
+}
+
+func (v *NullableGetCbxMeResponseDataTerms) Set(val *GetCbxMeResponseDataTerms) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetCbxMeResponseDataTerms) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetCbxMeResponseDataTerms) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetCbxMeResponseDataTerms(val *GetCbxMeResponseDataTerms) *NullableGetCbxMeResponseDataTerms {
+	return &NullableGetCbxMeResponseDataTerms{value: val, isSet: true}
+}
+
+func (v NullableGetCbxMeResponseDataTerms) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetCbxMeResponseDataTerms) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
 
 // GetCbxPoolResponse struct for GetCbxPoolResponse
 type GetCbxPoolResponse struct {

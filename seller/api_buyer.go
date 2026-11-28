@@ -31,8 +31,13 @@ type ApiCreateSpatialAuctionRoomBidRequest struct {
 	ctx context.Context
 	ApiService *BuyerApiService
 	sceneId string
+	createSpatialAuctionRoomBidRequest *CreateSpatialAuctionRoomBidRequest
 }
 
+func (r ApiCreateSpatialAuctionRoomBidRequest) CreateSpatialAuctionRoomBidRequest(createSpatialAuctionRoomBidRequest CreateSpatialAuctionRoomBidRequest) ApiCreateSpatialAuctionRoomBidRequest {
+	r.createSpatialAuctionRoomBidRequest = &createSpatialAuctionRoomBidRequest
+	return r
+}
 
 func (r ApiCreateSpatialAuctionRoomBidRequest) Execute() (*CreateSpatialAuctionRoomBidResponse, *http.Response, error) {
 	return r.ApiService.CreateSpatialAuctionRoomBidExecute(r)
@@ -76,9 +81,12 @@ func (a *BuyerApiService) CreateSpatialAuctionRoomBidExecute(r ApiCreateSpatialA
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createSpatialAuctionRoomBidRequest == nil {
+		return localVarReturnValue, nil, reportError("createSpatialAuctionRoomBidRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -94,6 +102,8 @@ func (a *BuyerApiService) CreateSpatialAuctionRoomBidExecute(r ApiCreateSpatialA
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createSpatialAuctionRoomBidRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

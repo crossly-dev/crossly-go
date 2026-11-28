@@ -25,7 +25,7 @@ Method | HTTP request | Description
 
 ## CreateToolboxAsset
 
-> ToolboxAssetResponse CreateToolboxAsset(ctx).Execute()
+> ToolboxAssetResponse CreateToolboxAsset(ctx).CreateToolboxAssetRequest(createToolboxAssetRequest).Execute()
 
 Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
 
@@ -42,10 +42,11 @@ import (
 )
 
 func main() {
+    createToolboxAssetRequest := *openapiclient.NewCreateToolboxAssetRequest("Kind_example", "Name_example", *openapiclient.NewCreateToolboxAssetRequestPayload([]interface{}{nil})) // CreateToolboxAssetRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ToolboxApi.CreateToolboxAsset(context.Background()).Execute()
+    resp, r, err := apiClient.ToolboxApi.CreateToolboxAsset(context.Background()).CreateToolboxAssetRequest(createToolboxAssetRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ToolboxApi.CreateToolboxAsset``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -57,12 +58,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateToolboxAssetRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createToolboxAssetRequest** | **CreateToolboxAssetRequest** |  | 
 
 ### Return type
 
@@ -74,7 +79,7 @@ Other parameters are passed through a pointer to a apiCreateToolboxAssetRequest 
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -217,7 +222,7 @@ Name | Type | Description  | Notes
 
 ## CreateToolboxAssetUse
 
-> CreateToolboxAssetUseResponse CreateToolboxAssetUse(ctx, assetId).Execute()
+> CreateToolboxAssetUseResponse CreateToolboxAssetUse(ctx, assetId).CreateToolboxAssetUseRequest(createToolboxAssetUseRequest).Execute()
 
 Get the asset's nodes stamped with its id for a place you can edit; insert:true also inserts them into the place's live session. Paid assets need the experience owner's licence.
 
@@ -235,10 +240,11 @@ import (
 
 func main() {
     assetId := "assetId_example" // string | 
+    createToolboxAssetUseRequest := *openapiclient.NewCreateToolboxAssetUseRequest("ExperienceId_example", "PlaceId_example") // CreateToolboxAssetUseRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ToolboxApi.CreateToolboxAssetUse(context.Background(), assetId).Execute()
+    resp, r, err := apiClient.ToolboxApi.CreateToolboxAssetUse(context.Background(), assetId).CreateToolboxAssetUseRequest(createToolboxAssetUseRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ToolboxApi.CreateToolboxAssetUse``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -264,6 +270,7 @@ Other parameters are passed through a pointer to a apiCreateToolboxAssetUseReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createToolboxAssetUseRequest** | **CreateToolboxAssetUseRequest** |  | 
 
 ### Return type
 
@@ -275,7 +282,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -284,7 +291,7 @@ Name | Type | Description  | Notes
 
 ## CreateToolboxAssetVersion
 
-> ToolboxAssetResponse CreateToolboxAssetVersion(ctx, assetId).Execute()
+> ToolboxAssetResponse CreateToolboxAssetVersion(ctx, assetId).CreateToolboxAssetVersionRequest(createToolboxAssetVersionRequest).Execute()
 
 A new version (reviewed); the live one keeps serving until it is approved.
 
@@ -302,10 +309,11 @@ import (
 
 func main() {
     assetId := "assetId_example" // string | 
+    createToolboxAssetVersionRequest := *openapiclient.NewCreateToolboxAssetVersionRequest(*openapiclient.NewCreateToolboxAssetRequestPayload([]interface{}{nil})) // CreateToolboxAssetVersionRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ToolboxApi.CreateToolboxAssetVersion(context.Background(), assetId).Execute()
+    resp, r, err := apiClient.ToolboxApi.CreateToolboxAssetVersion(context.Background(), assetId).CreateToolboxAssetVersionRequest(createToolboxAssetVersionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ToolboxApi.CreateToolboxAssetVersion``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -331,6 +339,7 @@ Other parameters are passed through a pointer to a apiCreateToolboxAssetVersionR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createToolboxAssetVersionRequest** | **CreateToolboxAssetVersionRequest** |  | 
 
 ### Return type
 
@@ -342,7 +351,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -351,7 +360,7 @@ Name | Type | Description  | Notes
 
 ## CreateToolboxPurchaseRefund
 
-> CreateWorldMeReceiptRefundResponse CreateToolboxPurchaseRefund(ctx, purchaseId).Execute()
+> CreateWorldMeReceiptRefundResponse CreateToolboxPurchaseRefund(ctx, purchaseId).ReasonRequest2(reasonRequest2).Execute()
 
 Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author's share is reversed.
 
@@ -369,10 +378,11 @@ import (
 
 func main() {
     purchaseId := "purchaseId_example" // string | 
+    reasonRequest2 := *openapiclient.NewReasonRequest2() // ReasonRequest2 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ToolboxApi.CreateToolboxPurchaseRefund(context.Background(), purchaseId).Execute()
+    resp, r, err := apiClient.ToolboxApi.CreateToolboxPurchaseRefund(context.Background(), purchaseId).ReasonRequest2(reasonRequest2).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ToolboxApi.CreateToolboxPurchaseRefund``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -398,6 +408,7 @@ Other parameters are passed through a pointer to a apiCreateToolboxPurchaseRefun
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **reasonRequest2** | **ReasonRequest2** |  | 
 
 ### Return type
 
@@ -409,7 +420,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -686,7 +697,7 @@ Name | Type | Description  | Notes
 
 ## ListToolboxAssets
 
-> ListToolboxAssetsResponse ListToolboxAssets(ctx).Execute()
+> ListToolboxAssetsResponse ListToolboxAssets(ctx).Q(q).Kind(kind).Price(price).Sort(sort).MinRating(minRating).Cursor(cursor).Limit(limit).Execute()
 
 Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; `owned` says whether you may insert it now.
 
@@ -703,10 +714,17 @@ import (
 )
 
 func main() {
+    q := "q_example" // string |  (optional)
+    kind := "kind_example" // string |  (optional)
+    price := "price_example" // string |  (optional)
+    sort := "sort_example" // string |  (optional)
+    minRating := float32(8.14) // float32 |  (optional)
+    cursor := "cursor_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ToolboxApi.ListToolboxAssets(context.Background()).Execute()
+    resp, r, err := apiClient.ToolboxApi.ListToolboxAssets(context.Background()).Q(q).Kind(kind).Price(price).Sort(sort).MinRating(minRating).Cursor(cursor).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ToolboxApi.ListToolboxAssets``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -718,12 +736,22 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListToolboxAssetsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string** |  | 
+ **kind** | **string** |  | 
+ **price** | **string** |  | 
+ **sort** | **string** |  | 
+ **minRating** | **float32** |  | 
+ **cursor** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -860,7 +888,7 @@ Other parameters are passed through a pointer to a apiListToolboxMineRequest str
 
 ## ListToolboxSales
 
-> ListToolboxSalesResponse ListToolboxSales(ctx).Execute()
+> ListToolboxSalesResponse ListToolboxSales(ctx).Cursor(cursor).Limit(limit).Execute()
 
 Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
 
@@ -877,10 +905,12 @@ import (
 )
 
 func main() {
+    cursor := "cursor_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ToolboxApi.ListToolboxSales(context.Background()).Execute()
+    resp, r, err := apiClient.ToolboxApi.ListToolboxSales(context.Background()).Cursor(cursor).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ToolboxApi.ListToolboxSales``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -892,12 +922,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListToolboxSalesRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -918,7 +953,7 @@ Other parameters are passed through a pointer to a apiListToolboxSalesRequest st
 
 ## UpdateToolboxAsset
 
-> ToolboxAssetResponse UpdateToolboxAsset(ctx, assetId).Execute()
+> ToolboxAssetResponse UpdateToolboxAsset(ctx, assetId).UpdateToolboxAssetRequest(updateToolboxAssetRequest).Execute()
 
 Edit name, description, tags, thumbnail or price.
 
@@ -936,10 +971,11 @@ import (
 
 func main() {
     assetId := "assetId_example" // string | 
+    updateToolboxAssetRequest := *openapiclient.NewUpdateToolboxAssetRequest() // UpdateToolboxAssetRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ToolboxApi.UpdateToolboxAsset(context.Background(), assetId).Execute()
+    resp, r, err := apiClient.ToolboxApi.UpdateToolboxAsset(context.Background(), assetId).UpdateToolboxAssetRequest(updateToolboxAssetRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ToolboxApi.UpdateToolboxAsset``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -965,6 +1001,7 @@ Other parameters are passed through a pointer to a apiUpdateToolboxAssetRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateToolboxAssetRequest** | **UpdateToolboxAssetRequest** |  | 
 
 ### Return type
 
@@ -976,7 +1013,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -985,7 +1022,7 @@ Name | Type | Description  | Notes
 
 ## UpdateToolboxAssetRatingMine
 
-> UpdateToolboxAssetRatingMineResponse UpdateToolboxAssetRatingMine(ctx, assetId).Execute()
+> UpdateToolboxAssetRatingMineResponse UpdateToolboxAssetRatingMine(ctx, assetId).UpdateToolboxAssetRatingMineRequest(updateToolboxAssetRatingMineRequest).Execute()
 
 Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
 
@@ -1003,10 +1040,11 @@ import (
 
 func main() {
     assetId := "assetId_example" // string | 
+    updateToolboxAssetRatingMineRequest := *openapiclient.NewUpdateToolboxAssetRatingMineRequest(float32(123)) // UpdateToolboxAssetRatingMineRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ToolboxApi.UpdateToolboxAssetRatingMine(context.Background(), assetId).Execute()
+    resp, r, err := apiClient.ToolboxApi.UpdateToolboxAssetRatingMine(context.Background(), assetId).UpdateToolboxAssetRatingMineRequest(updateToolboxAssetRatingMineRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ToolboxApi.UpdateToolboxAssetRatingMine``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1032,6 +1070,7 @@ Other parameters are passed through a pointer to a apiUpdateToolboxAssetRatingMi
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateToolboxAssetRatingMineRequest** | **UpdateToolboxAssetRatingMineRequest** |  | 
 
 ### Return type
 
@@ -1043,7 +1082,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

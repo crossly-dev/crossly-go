@@ -30,8 +30,13 @@ type Web3ApiService service
 type ApiCreateWeb3AlertRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3AlertRequest *CreateWeb3AlertRequest
 }
 
+func (r ApiCreateWeb3AlertRequest) CreateWeb3AlertRequest(createWeb3AlertRequest CreateWeb3AlertRequest) ApiCreateWeb3AlertRequest {
+	r.createWeb3AlertRequest = &createWeb3AlertRequest
+	return r
+}
 
 func (r ApiCreateWeb3AlertRequest) Execute() (*IdResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3AlertExecute(r)
@@ -70,9 +75,12 @@ func (a *Web3ApiService) CreateWeb3AlertExecute(r ApiCreateWeb3AlertRequest) (*I
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3AlertRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3AlertRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +96,8 @@ func (a *Web3ApiService) CreateWeb3AlertExecute(r ApiCreateWeb3AlertRequest) (*I
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3AlertRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -187,8 +197,13 @@ func (a *Web3ApiService) CreateWeb3AlertExecute(r ApiCreateWeb3AlertRequest) (*I
 type ApiCreateWeb3AuctionRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3AuctionRequest *CreateWeb3AuctionRequest
 }
 
+func (r ApiCreateWeb3AuctionRequest) CreateWeb3AuctionRequest(createWeb3AuctionRequest CreateWeb3AuctionRequest) ApiCreateWeb3AuctionRequest {
+	r.createWeb3AuctionRequest = &createWeb3AuctionRequest
+	return r
+}
 
 func (r ApiCreateWeb3AuctionRequest) Execute() (*CreateWeb3AuctionResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3AuctionExecute(r)
@@ -227,9 +242,12 @@ func (a *Web3ApiService) CreateWeb3AuctionExecute(r ApiCreateWeb3AuctionRequest)
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3AuctionRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3AuctionRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -245,6 +263,8 @@ func (a *Web3ApiService) CreateWeb3AuctionExecute(r ApiCreateWeb3AuctionRequest)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3AuctionRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -505,8 +525,13 @@ func (a *Web3ApiService) CreateWeb3AuctionCancelExecute(r ApiCreateWeb3AuctionCa
 type ApiCreateWeb3CreatorClaimRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3CreatorClaimRequest *CreateWeb3CreatorClaimRequest
 }
 
+func (r ApiCreateWeb3CreatorClaimRequest) CreateWeb3CreatorClaimRequest(createWeb3CreatorClaimRequest CreateWeb3CreatorClaimRequest) ApiCreateWeb3CreatorClaimRequest {
+	r.createWeb3CreatorClaimRequest = &createWeb3CreatorClaimRequest
+	return r
+}
 
 func (r ApiCreateWeb3CreatorClaimRequest) Execute() (*CreateWeb3CreatorClaimResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3CreatorClaimExecute(r)
@@ -545,9 +570,12 @@ func (a *Web3ApiService) CreateWeb3CreatorClaimExecute(r ApiCreateWeb3CreatorCla
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3CreatorClaimRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3CreatorClaimRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -563,6 +591,8 @@ func (a *Web3ApiService) CreateWeb3CreatorClaimExecute(r ApiCreateWeb3CreatorCla
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3CreatorClaimRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -662,8 +692,13 @@ func (a *Web3ApiService) CreateWeb3CreatorClaimExecute(r ApiCreateWeb3CreatorCla
 type ApiCreateWeb3CrosslistRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3CrosslistRequest *CreateWeb3CrosslistRequest
 }
 
+func (r ApiCreateWeb3CrosslistRequest) CreateWeb3CrosslistRequest(createWeb3CrosslistRequest CreateWeb3CrosslistRequest) ApiCreateWeb3CrosslistRequest {
+	r.createWeb3CrosslistRequest = &createWeb3CrosslistRequest
+	return r
+}
 
 func (r ApiCreateWeb3CrosslistRequest) Execute() (*CreateWeb3CrosslistResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3CrosslistExecute(r)
@@ -702,9 +737,12 @@ func (a *Web3ApiService) CreateWeb3CrosslistExecute(r ApiCreateWeb3CrosslistRequ
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3CrosslistRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3CrosslistRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -720,6 +758,8 @@ func (a *Web3ApiService) CreateWeb3CrosslistExecute(r ApiCreateWeb3CrosslistRequ
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3CrosslistRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -980,8 +1020,13 @@ func (a *Web3ApiService) CreateWeb3DropRemindExecute(r ApiCreateWeb3DropRemindRe
 type ApiCreateWeb3FavoriteRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3FavoriteRequest *CreateWeb3FavoriteRequest
 }
 
+func (r ApiCreateWeb3FavoriteRequest) CreateWeb3FavoriteRequest(createWeb3FavoriteRequest CreateWeb3FavoriteRequest) ApiCreateWeb3FavoriteRequest {
+	r.createWeb3FavoriteRequest = &createWeb3FavoriteRequest
+	return r
+}
 
 func (r ApiCreateWeb3FavoriteRequest) Execute() (*CreateWeb3FavoriteResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3FavoriteExecute(r)
@@ -1020,9 +1065,12 @@ func (a *Web3ApiService) CreateWeb3FavoriteExecute(r ApiCreateWeb3FavoriteReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3FavoriteRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3FavoriteRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1038,6 +1086,8 @@ func (a *Web3ApiService) CreateWeb3FavoriteExecute(r ApiCreateWeb3FavoriteReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3FavoriteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1137,8 +1187,13 @@ func (a *Web3ApiService) CreateWeb3FavoriteExecute(r ApiCreateWeb3FavoriteReques
 type ApiCreateWeb3LaunchRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3LaunchRequest *CreateWeb3LaunchRequest
 }
 
+func (r ApiCreateWeb3LaunchRequest) CreateWeb3LaunchRequest(createWeb3LaunchRequest CreateWeb3LaunchRequest) ApiCreateWeb3LaunchRequest {
+	r.createWeb3LaunchRequest = &createWeb3LaunchRequest
+	return r
+}
 
 func (r ApiCreateWeb3LaunchRequest) Execute() (*ListWeb3LaunchesItem, *http.Response, error) {
 	return r.ApiService.CreateWeb3LaunchExecute(r)
@@ -1177,9 +1232,12 @@ func (a *Web3ApiService) CreateWeb3LaunchExecute(r ApiCreateWeb3LaunchRequest) (
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3LaunchRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3LaunchRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1195,6 +1253,8 @@ func (a *Web3ApiService) CreateWeb3LaunchExecute(r ApiCreateWeb3LaunchRequest) (
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3LaunchRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2099,8 +2159,13 @@ func (a *Web3ApiService) CreateWeb3LaunchRevealExecute(r ApiCreateWeb3LaunchReve
 type ApiCreateWeb3OrderRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3OrderRequest *CreateWeb3OrderRequest
 }
 
+func (r ApiCreateWeb3OrderRequest) CreateWeb3OrderRequest(createWeb3OrderRequest CreateWeb3OrderRequest) ApiCreateWeb3OrderRequest {
+	r.createWeb3OrderRequest = &createWeb3OrderRequest
+	return r
+}
 
 func (r ApiCreateWeb3OrderRequest) Execute() (*CreateWeb3OrderResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3OrderExecute(r)
@@ -2139,9 +2204,12 @@ func (a *Web3ApiService) CreateWeb3OrderExecute(r ApiCreateWeb3OrderRequest) (*C
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3OrderRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3OrderRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2157,6 +2225,8 @@ func (a *Web3ApiService) CreateWeb3OrderExecute(r ApiCreateWeb3OrderRequest) (*C
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3OrderRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2421,8 +2491,13 @@ func (a *Web3ApiService) CreateWeb3OrderCancelExecute(r ApiCreateWeb3OrderCancel
 type ApiCreateWeb3OrderFulfillmentBatchRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3OrderFulfillmentBatchRequest *CreateWeb3OrderFulfillmentBatchRequest
 }
 
+func (r ApiCreateWeb3OrderFulfillmentBatchRequest) CreateWeb3OrderFulfillmentBatchRequest(createWeb3OrderFulfillmentBatchRequest CreateWeb3OrderFulfillmentBatchRequest) ApiCreateWeb3OrderFulfillmentBatchRequest {
+	r.createWeb3OrderFulfillmentBatchRequest = &createWeb3OrderFulfillmentBatchRequest
+	return r
+}
 
 func (r ApiCreateWeb3OrderFulfillmentBatchRequest) Execute() (*CreateWeb3OrderFulfillmentBatchResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3OrderFulfillmentBatchExecute(r)
@@ -2461,9 +2536,12 @@ func (a *Web3ApiService) CreateWeb3OrderFulfillmentBatchExecute(r ApiCreateWeb3O
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3OrderFulfillmentBatchRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3OrderFulfillmentBatchRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2479,6 +2557,8 @@ func (a *Web3ApiService) CreateWeb3OrderFulfillmentBatchExecute(r ApiCreateWeb3O
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3OrderFulfillmentBatchRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2578,8 +2658,13 @@ func (a *Web3ApiService) CreateWeb3OrderFulfillmentBatchExecute(r ApiCreateWeb3O
 type ApiCreateWeb3PhygitalRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3PhygitalRequest *CreateWeb3PhygitalRequest
 }
 
+func (r ApiCreateWeb3PhygitalRequest) CreateWeb3PhygitalRequest(createWeb3PhygitalRequest CreateWeb3PhygitalRequest) ApiCreateWeb3PhygitalRequest {
+	r.createWeb3PhygitalRequest = &createWeb3PhygitalRequest
+	return r
+}
 
 func (r ApiCreateWeb3PhygitalRequest) Execute() (*CreateWeb3PhygitalResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3PhygitalExecute(r)
@@ -2618,9 +2703,12 @@ func (a *Web3ApiService) CreateWeb3PhygitalExecute(r ApiCreateWeb3PhygitalReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3PhygitalRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3PhygitalRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2636,6 +2724,8 @@ func (a *Web3ApiService) CreateWeb3PhygitalExecute(r ApiCreateWeb3PhygitalReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3PhygitalRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2736,8 +2826,13 @@ type ApiCreateWeb3PhygitalRedeemRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
 	id string
+	createWeb3PhygitalRedeemRequest *CreateWeb3PhygitalRedeemRequest
 }
 
+func (r ApiCreateWeb3PhygitalRedeemRequest) CreateWeb3PhygitalRedeemRequest(createWeb3PhygitalRedeemRequest CreateWeb3PhygitalRedeemRequest) ApiCreateWeb3PhygitalRedeemRequest {
+	r.createWeb3PhygitalRedeemRequest = &createWeb3PhygitalRedeemRequest
+	return r
+}
 
 func (r ApiCreateWeb3PhygitalRedeemRequest) Execute() (*CreateWeb3PhygitalRedeemResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3PhygitalRedeemExecute(r)
@@ -2779,9 +2874,12 @@ func (a *Web3ApiService) CreateWeb3PhygitalRedeemExecute(r ApiCreateWeb3Phygital
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3PhygitalRedeemRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3PhygitalRedeemRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2797,6 +2895,8 @@ func (a *Web3ApiService) CreateWeb3PhygitalRedeemExecute(r ApiCreateWeb3Phygital
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3PhygitalRedeemRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2897,8 +2997,13 @@ type ApiCreateWeb3PhygitalRedemptionShipRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
 	id string
+	createWeb3PhygitalRedemptionShipRequest *CreateWeb3PhygitalRedemptionShipRequest
 }
 
+func (r ApiCreateWeb3PhygitalRedemptionShipRequest) CreateWeb3PhygitalRedemptionShipRequest(createWeb3PhygitalRedemptionShipRequest CreateWeb3PhygitalRedemptionShipRequest) ApiCreateWeb3PhygitalRedemptionShipRequest {
+	r.createWeb3PhygitalRedemptionShipRequest = &createWeb3PhygitalRedemptionShipRequest
+	return r
+}
 
 func (r ApiCreateWeb3PhygitalRedemptionShipRequest) Execute() (*OkResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3PhygitalRedemptionShipExecute(r)
@@ -2940,9 +3045,12 @@ func (a *Web3ApiService) CreateWeb3PhygitalRedemptionShipExecute(r ApiCreateWeb3
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3PhygitalRedemptionShipRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3PhygitalRedemptionShipRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2958,6 +3066,8 @@ func (a *Web3ApiService) CreateWeb3PhygitalRedemptionShipExecute(r ApiCreateWeb3
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3PhygitalRedemptionShipRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3057,8 +3167,13 @@ func (a *Web3ApiService) CreateWeb3PhygitalRedemptionShipExecute(r ApiCreateWeb3
 type ApiCreateWeb3RaribleDraftRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3RaribleDraftRequest *CreateWeb3RaribleDraftRequest
 }
 
+func (r ApiCreateWeb3RaribleDraftRequest) CreateWeb3RaribleDraftRequest(createWeb3RaribleDraftRequest CreateWeb3RaribleDraftRequest) ApiCreateWeb3RaribleDraftRequest {
+	r.createWeb3RaribleDraftRequest = &createWeb3RaribleDraftRequest
+	return r
+}
 
 func (r ApiCreateWeb3RaribleDraftRequest) Execute() (*CreateWeb3RaribleDraftResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3RaribleDraftExecute(r)
@@ -3097,9 +3212,12 @@ func (a *Web3ApiService) CreateWeb3RaribleDraftExecute(r ApiCreateWeb3RaribleDra
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3RaribleDraftRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3RaribleDraftRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3115,6 +3233,8 @@ func (a *Web3ApiService) CreateWeb3RaribleDraftExecute(r ApiCreateWeb3RaribleDra
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3RaribleDraftRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3214,8 +3334,13 @@ func (a *Web3ApiService) CreateWeb3RaribleDraftExecute(r ApiCreateWeb3RaribleDra
 type ApiCreateWeb3RaribleListingRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3RaribleListingRequest *CreateWeb3RaribleListingRequest
 }
 
+func (r ApiCreateWeb3RaribleListingRequest) CreateWeb3RaribleListingRequest(createWeb3RaribleListingRequest CreateWeb3RaribleListingRequest) ApiCreateWeb3RaribleListingRequest {
+	r.createWeb3RaribleListingRequest = &createWeb3RaribleListingRequest
+	return r
+}
 
 func (r ApiCreateWeb3RaribleListingRequest) Execute() (*OrderHashResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3RaribleListingExecute(r)
@@ -3254,9 +3379,12 @@ func (a *Web3ApiService) CreateWeb3RaribleListingExecute(r ApiCreateWeb3RaribleL
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3RaribleListingRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3RaribleListingRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3272,6 +3400,8 @@ func (a *Web3ApiService) CreateWeb3RaribleListingExecute(r ApiCreateWeb3RaribleL
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3RaribleListingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3372,8 +3502,13 @@ type ApiCreateWeb3SolanaListTxRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
 	marketplace string
+	createWeb3SolanaListTxRequest *CreateWeb3SolanaListTxRequest
 }
 
+func (r ApiCreateWeb3SolanaListTxRequest) CreateWeb3SolanaListTxRequest(createWeb3SolanaListTxRequest CreateWeb3SolanaListTxRequest) ApiCreateWeb3SolanaListTxRequest {
+	r.createWeb3SolanaListTxRequest = &createWeb3SolanaListTxRequest
+	return r
+}
 
 func (r ApiCreateWeb3SolanaListTxRequest) Execute() (*CreateWeb3SolanaListTxResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3SolanaListTxExecute(r)
@@ -3415,9 +3550,12 @@ func (a *Web3ApiService) CreateWeb3SolanaListTxExecute(r ApiCreateWeb3SolanaList
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3SolanaListTxRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3SolanaListTxRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3433,6 +3571,8 @@ func (a *Web3ApiService) CreateWeb3SolanaListTxExecute(r ApiCreateWeb3SolanaList
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3SolanaListTxRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3533,8 +3673,13 @@ type ApiCreateWeb3SolanaListingRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
 	marketplace string
+	createWeb3SolanaListingRequest *CreateWeb3SolanaListingRequest
 }
 
+func (r ApiCreateWeb3SolanaListingRequest) CreateWeb3SolanaListingRequest(createWeb3SolanaListingRequest CreateWeb3SolanaListingRequest) ApiCreateWeb3SolanaListingRequest {
+	r.createWeb3SolanaListingRequest = &createWeb3SolanaListingRequest
+	return r
+}
 
 func (r ApiCreateWeb3SolanaListingRequest) Execute() (*OrderHashResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3SolanaListingExecute(r)
@@ -3576,9 +3721,12 @@ func (a *Web3ApiService) CreateWeb3SolanaListingExecute(r ApiCreateWeb3SolanaLis
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3SolanaListingRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3SolanaListingRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3594,6 +3742,8 @@ func (a *Web3ApiService) CreateWeb3SolanaListingExecute(r ApiCreateWeb3SolanaLis
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3SolanaListingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3693,8 +3843,13 @@ func (a *Web3ApiService) CreateWeb3SolanaListingExecute(r ApiCreateWeb3SolanaLis
 type ApiCreateWeb3SolanaOfferRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3SolanaOfferRequest *CreateWeb3SolanaOfferRequest
 }
 
+func (r ApiCreateWeb3SolanaOfferRequest) CreateWeb3SolanaOfferRequest(createWeb3SolanaOfferRequest CreateWeb3SolanaOfferRequest) ApiCreateWeb3SolanaOfferRequest {
+	r.createWeb3SolanaOfferRequest = &createWeb3SolanaOfferRequest
+	return r
+}
 
 func (r ApiCreateWeb3SolanaOfferRequest) Execute() (*OrderHashResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3SolanaOfferExecute(r)
@@ -3733,9 +3888,12 @@ func (a *Web3ApiService) CreateWeb3SolanaOfferExecute(r ApiCreateWeb3SolanaOffer
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3SolanaOfferRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3SolanaOfferRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3751,6 +3909,8 @@ func (a *Web3ApiService) CreateWeb3SolanaOfferExecute(r ApiCreateWeb3SolanaOffer
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3SolanaOfferRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3851,8 +4011,13 @@ type ApiCreateWeb3SolanaOfferAcceptTxRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
 	hash string
+	createWeb3SolanaOfferAcceptTxRequest *CreateWeb3SolanaOfferAcceptTxRequest
 }
 
+func (r ApiCreateWeb3SolanaOfferAcceptTxRequest) CreateWeb3SolanaOfferAcceptTxRequest(createWeb3SolanaOfferAcceptTxRequest CreateWeb3SolanaOfferAcceptTxRequest) ApiCreateWeb3SolanaOfferAcceptTxRequest {
+	r.createWeb3SolanaOfferAcceptTxRequest = &createWeb3SolanaOfferAcceptTxRequest
+	return r
+}
 
 func (r ApiCreateWeb3SolanaOfferAcceptTxRequest) Execute() (*CreateWeb3SolanaListTxResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3SolanaOfferAcceptTxExecute(r)
@@ -3894,9 +4059,12 @@ func (a *Web3ApiService) CreateWeb3SolanaOfferAcceptTxExecute(r ApiCreateWeb3Sol
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3SolanaOfferAcceptTxRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3SolanaOfferAcceptTxRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3912,6 +4080,8 @@ func (a *Web3ApiService) CreateWeb3SolanaOfferAcceptTxExecute(r ApiCreateWeb3Sol
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3SolanaOfferAcceptTxRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4012,8 +4182,13 @@ type ApiCreateWeb3SolanaOfferCancelTxRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
 	hash string
+	createWeb3SolanaOfferCancelTxRequest *CreateWeb3SolanaOfferCancelTxRequest
 }
 
+func (r ApiCreateWeb3SolanaOfferCancelTxRequest) CreateWeb3SolanaOfferCancelTxRequest(createWeb3SolanaOfferCancelTxRequest CreateWeb3SolanaOfferCancelTxRequest) ApiCreateWeb3SolanaOfferCancelTxRequest {
+	r.createWeb3SolanaOfferCancelTxRequest = &createWeb3SolanaOfferCancelTxRequest
+	return r
+}
 
 func (r ApiCreateWeb3SolanaOfferCancelTxRequest) Execute() (*CreateWeb3SolanaListTxResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3SolanaOfferCancelTxExecute(r)
@@ -4055,9 +4230,12 @@ func (a *Web3ApiService) CreateWeb3SolanaOfferCancelTxExecute(r ApiCreateWeb3Sol
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3SolanaOfferCancelTxRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3SolanaOfferCancelTxRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4073,6 +4251,8 @@ func (a *Web3ApiService) CreateWeb3SolanaOfferCancelTxExecute(r ApiCreateWeb3Sol
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3SolanaOfferCancelTxRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4173,8 +4353,13 @@ type ApiCreateWeb3SolanaOfferConfirmRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
 	hash string
+	createWeb3SolanaOfferConfirmRequest *CreateWeb3SolanaOfferConfirmRequest
 }
 
+func (r ApiCreateWeb3SolanaOfferConfirmRequest) CreateWeb3SolanaOfferConfirmRequest(createWeb3SolanaOfferConfirmRequest CreateWeb3SolanaOfferConfirmRequest) ApiCreateWeb3SolanaOfferConfirmRequest {
+	r.createWeb3SolanaOfferConfirmRequest = &createWeb3SolanaOfferConfirmRequest
+	return r
+}
 
 func (r ApiCreateWeb3SolanaOfferConfirmRequest) Execute() (*CreateWeb3SolanaOfferConfirmResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3SolanaOfferConfirmExecute(r)
@@ -4216,9 +4401,12 @@ func (a *Web3ApiService) CreateWeb3SolanaOfferConfirmExecute(r ApiCreateWeb3Sola
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3SolanaOfferConfirmRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3SolanaOfferConfirmRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4234,6 +4422,8 @@ func (a *Web3ApiService) CreateWeb3SolanaOfferConfirmExecute(r ApiCreateWeb3Sola
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3SolanaOfferConfirmRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4333,8 +4523,13 @@ func (a *Web3ApiService) CreateWeb3SolanaOfferConfirmExecute(r ApiCreateWeb3Sola
 type ApiCreateWeb3SolanaOfferTxRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3SolanaOfferTxRequest *CreateWeb3SolanaOfferTxRequest
 }
 
+func (r ApiCreateWeb3SolanaOfferTxRequest) CreateWeb3SolanaOfferTxRequest(createWeb3SolanaOfferTxRequest CreateWeb3SolanaOfferTxRequest) ApiCreateWeb3SolanaOfferTxRequest {
+	r.createWeb3SolanaOfferTxRequest = &createWeb3SolanaOfferTxRequest
+	return r
+}
 
 func (r ApiCreateWeb3SolanaOfferTxRequest) Execute() (*CreateWeb3SolanaOfferTxResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3SolanaOfferTxExecute(r)
@@ -4373,9 +4568,12 @@ func (a *Web3ApiService) CreateWeb3SolanaOfferTxExecute(r ApiCreateWeb3SolanaOff
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3SolanaOfferTxRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3SolanaOfferTxRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4391,6 +4589,8 @@ func (a *Web3ApiService) CreateWeb3SolanaOfferTxExecute(r ApiCreateWeb3SolanaOff
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3SolanaOfferTxRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4491,8 +4691,13 @@ type ApiCreateWeb3SolanaOrderBuyTxRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
 	hash string
+	createWeb3SolanaOrderBuyTxRequest *CreateWeb3SolanaOrderBuyTxRequest
 }
 
+func (r ApiCreateWeb3SolanaOrderBuyTxRequest) CreateWeb3SolanaOrderBuyTxRequest(createWeb3SolanaOrderBuyTxRequest CreateWeb3SolanaOrderBuyTxRequest) ApiCreateWeb3SolanaOrderBuyTxRequest {
+	r.createWeb3SolanaOrderBuyTxRequest = &createWeb3SolanaOrderBuyTxRequest
+	return r
+}
 
 func (r ApiCreateWeb3SolanaOrderBuyTxRequest) Execute() (*CreateWeb3SolanaOrderBuyTxResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3SolanaOrderBuyTxExecute(r)
@@ -4534,9 +4739,12 @@ func (a *Web3ApiService) CreateWeb3SolanaOrderBuyTxExecute(r ApiCreateWeb3Solana
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3SolanaOrderBuyTxRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3SolanaOrderBuyTxRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4552,6 +4760,8 @@ func (a *Web3ApiService) CreateWeb3SolanaOrderBuyTxExecute(r ApiCreateWeb3Solana
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3SolanaOrderBuyTxRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4652,8 +4862,13 @@ type ApiCreateWeb3SolanaOrderConfirmRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
 	hash string
+	createWeb3SolanaOrderConfirmRequest *CreateWeb3SolanaOrderConfirmRequest
 }
 
+func (r ApiCreateWeb3SolanaOrderConfirmRequest) CreateWeb3SolanaOrderConfirmRequest(createWeb3SolanaOrderConfirmRequest CreateWeb3SolanaOrderConfirmRequest) ApiCreateWeb3SolanaOrderConfirmRequest {
+	r.createWeb3SolanaOrderConfirmRequest = &createWeb3SolanaOrderConfirmRequest
+	return r
+}
 
 func (r ApiCreateWeb3SolanaOrderConfirmRequest) Execute() (*CreateWeb3SolanaOfferConfirmResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3SolanaOrderConfirmExecute(r)
@@ -4695,9 +4910,12 @@ func (a *Web3ApiService) CreateWeb3SolanaOrderConfirmExecute(r ApiCreateWeb3Sola
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3SolanaOrderConfirmRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3SolanaOrderConfirmRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4713,6 +4931,8 @@ func (a *Web3ApiService) CreateWeb3SolanaOrderConfirmExecute(r ApiCreateWeb3Sola
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3SolanaOrderConfirmRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4813,8 +5033,13 @@ type ApiCreateWeb3SolanaOrderDelistTxRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
 	hash string
+	createWeb3SolanaOfferCancelTxRequest *CreateWeb3SolanaOfferCancelTxRequest
 }
 
+func (r ApiCreateWeb3SolanaOrderDelistTxRequest) CreateWeb3SolanaOfferCancelTxRequest(createWeb3SolanaOfferCancelTxRequest CreateWeb3SolanaOfferCancelTxRequest) ApiCreateWeb3SolanaOrderDelistTxRequest {
+	r.createWeb3SolanaOfferCancelTxRequest = &createWeb3SolanaOfferCancelTxRequest
+	return r
+}
 
 func (r ApiCreateWeb3SolanaOrderDelistTxRequest) Execute() (*CreateWeb3SolanaListTxResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3SolanaOrderDelistTxExecute(r)
@@ -4856,9 +5081,12 @@ func (a *Web3ApiService) CreateWeb3SolanaOrderDelistTxExecute(r ApiCreateWeb3Sol
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3SolanaOfferCancelTxRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3SolanaOfferCancelTxRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4874,6 +5102,8 @@ func (a *Web3ApiService) CreateWeb3SolanaOrderDelistTxExecute(r ApiCreateWeb3Sol
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3SolanaOfferCancelTxRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5915,8 +6145,13 @@ func (a *Web3ApiService) CreateWeb3StakingUnstakeExecute(r ApiCreateWeb3StakingU
 type ApiCreateWeb3StoreWalletRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3StoreWalletRequest *CreateWeb3StoreWalletRequest
 }
 
+func (r ApiCreateWeb3StoreWalletRequest) CreateWeb3StoreWalletRequest(createWeb3StoreWalletRequest CreateWeb3StoreWalletRequest) ApiCreateWeb3StoreWalletRequest {
+	r.createWeb3StoreWalletRequest = &createWeb3StoreWalletRequest
+	return r
+}
 
 func (r ApiCreateWeb3StoreWalletRequest) Execute() (*CreateWeb3StoreWalletResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3StoreWalletExecute(r)
@@ -5955,9 +6190,12 @@ func (a *Web3ApiService) CreateWeb3StoreWalletExecute(r ApiCreateWeb3StoreWallet
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3StoreWalletRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3StoreWalletRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5973,6 +6211,8 @@ func (a *Web3ApiService) CreateWeb3StoreWalletExecute(r ApiCreateWeb3StoreWallet
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3StoreWalletRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -6072,8 +6312,13 @@ func (a *Web3ApiService) CreateWeb3StoreWalletExecute(r ApiCreateWeb3StoreWallet
 type ApiCreateWeb3StoreWalletChallengeRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3WalletChallengeRequest *CreateWeb3WalletChallengeRequest
 }
 
+func (r ApiCreateWeb3StoreWalletChallengeRequest) CreateWeb3WalletChallengeRequest(createWeb3WalletChallengeRequest CreateWeb3WalletChallengeRequest) ApiCreateWeb3StoreWalletChallengeRequest {
+	r.createWeb3WalletChallengeRequest = &createWeb3WalletChallengeRequest
+	return r
+}
 
 func (r ApiCreateWeb3StoreWalletChallengeRequest) Execute() (*CreateWeb3WalletChallengeResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3StoreWalletChallengeExecute(r)
@@ -6112,9 +6357,12 @@ func (a *Web3ApiService) CreateWeb3StoreWalletChallengeExecute(r ApiCreateWeb3St
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3WalletChallengeRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3WalletChallengeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -6130,6 +6378,8 @@ func (a *Web3ApiService) CreateWeb3StoreWalletChallengeExecute(r ApiCreateWeb3St
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3WalletChallengeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -6230,8 +6480,13 @@ type ApiCreateWeb3StoreWalletImportRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
 	walletId string
+	createWeb3StoreWalletImportRequest *CreateWeb3StoreWalletImportRequest
 }
 
+func (r ApiCreateWeb3StoreWalletImportRequest) CreateWeb3StoreWalletImportRequest(createWeb3StoreWalletImportRequest CreateWeb3StoreWalletImportRequest) ApiCreateWeb3StoreWalletImportRequest {
+	r.createWeb3StoreWalletImportRequest = &createWeb3StoreWalletImportRequest
+	return r
+}
 
 func (r ApiCreateWeb3StoreWalletImportRequest) Execute() (*CreateWeb3WalletImportResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3StoreWalletImportExecute(r)
@@ -6273,9 +6528,12 @@ func (a *Web3ApiService) CreateWeb3StoreWalletImportExecute(r ApiCreateWeb3Store
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3StoreWalletImportRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3StoreWalletImportRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -6291,6 +6549,8 @@ func (a *Web3ApiService) CreateWeb3StoreWalletImportExecute(r ApiCreateWeb3Store
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3StoreWalletImportRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -6551,8 +6811,13 @@ func (a *Web3ApiService) CreateWeb3StoreWalletSyncExecute(r ApiCreateWeb3StoreWa
 type ApiCreateWeb3StoreWalletVerifyRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3StoreWalletVerifyRequest *CreateWeb3StoreWalletVerifyRequest
 }
 
+func (r ApiCreateWeb3StoreWalletVerifyRequest) CreateWeb3StoreWalletVerifyRequest(createWeb3StoreWalletVerifyRequest CreateWeb3StoreWalletVerifyRequest) ApiCreateWeb3StoreWalletVerifyRequest {
+	r.createWeb3StoreWalletVerifyRequest = &createWeb3StoreWalletVerifyRequest
+	return r
+}
 
 func (r ApiCreateWeb3StoreWalletVerifyRequest) Execute() (*CreateWeb3StoreWalletResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3StoreWalletVerifyExecute(r)
@@ -6591,9 +6856,12 @@ func (a *Web3ApiService) CreateWeb3StoreWalletVerifyExecute(r ApiCreateWeb3Store
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3StoreWalletVerifyRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3StoreWalletVerifyRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -6609,6 +6877,8 @@ func (a *Web3ApiService) CreateWeb3StoreWalletVerifyExecute(r ApiCreateWeb3Store
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3StoreWalletVerifyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -6877,8 +7147,13 @@ func (a *Web3ApiService) CreateWeb3TokenRefreshExecute(r ApiCreateWeb3TokenRefre
 type ApiCreateWeb3TransactionRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3TransactionRequest *CreateWeb3TransactionRequest
 }
 
+func (r ApiCreateWeb3TransactionRequest) CreateWeb3TransactionRequest(createWeb3TransactionRequest CreateWeb3TransactionRequest) ApiCreateWeb3TransactionRequest {
+	r.createWeb3TransactionRequest = &createWeb3TransactionRequest
+	return r
+}
 
 func (r ApiCreateWeb3TransactionRequest) Execute() (*CreateWeb3TransactionResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3TransactionExecute(r)
@@ -6917,9 +7192,12 @@ func (a *Web3ApiService) CreateWeb3TransactionExecute(r ApiCreateWeb3Transaction
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3TransactionRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3TransactionRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -6935,6 +7213,8 @@ func (a *Web3ApiService) CreateWeb3TransactionExecute(r ApiCreateWeb3Transaction
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3TransactionRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -7034,8 +7314,13 @@ func (a *Web3ApiService) CreateWeb3TransactionExecute(r ApiCreateWeb3Transaction
 type ApiCreateWeb3WalletChallengeRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3WalletChallengeRequest *CreateWeb3WalletChallengeRequest
 }
 
+func (r ApiCreateWeb3WalletChallengeRequest) CreateWeb3WalletChallengeRequest(createWeb3WalletChallengeRequest CreateWeb3WalletChallengeRequest) ApiCreateWeb3WalletChallengeRequest {
+	r.createWeb3WalletChallengeRequest = &createWeb3WalletChallengeRequest
+	return r
+}
 
 func (r ApiCreateWeb3WalletChallengeRequest) Execute() (*CreateWeb3WalletChallengeResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3WalletChallengeExecute(r)
@@ -7074,9 +7359,12 @@ func (a *Web3ApiService) CreateWeb3WalletChallengeExecute(r ApiCreateWeb3WalletC
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3WalletChallengeRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3WalletChallengeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -7092,6 +7380,8 @@ func (a *Web3ApiService) CreateWeb3WalletChallengeExecute(r ApiCreateWeb3WalletC
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3WalletChallengeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -7513,8 +7803,13 @@ func (a *Web3ApiService) CreateWeb3WalletSyncExecute(r ApiCreateWeb3WalletSyncRe
 type ApiCreateWeb3WalletVerifyRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	createWeb3WalletVerifyRequest *CreateWeb3WalletVerifyRequest
 }
 
+func (r ApiCreateWeb3WalletVerifyRequest) CreateWeb3WalletVerifyRequest(createWeb3WalletVerifyRequest CreateWeb3WalletVerifyRequest) ApiCreateWeb3WalletVerifyRequest {
+	r.createWeb3WalletVerifyRequest = &createWeb3WalletVerifyRequest
+	return r
+}
 
 func (r ApiCreateWeb3WalletVerifyRequest) Execute() (*CreateWeb3WalletVerifyResponse, *http.Response, error) {
 	return r.ApiService.CreateWeb3WalletVerifyExecute(r)
@@ -7553,9 +7848,12 @@ func (a *Web3ApiService) CreateWeb3WalletVerifyExecute(r ApiCreateWeb3WalletVeri
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWeb3WalletVerifyRequest == nil {
+		return localVarReturnValue, nil, reportError("createWeb3WalletVerifyRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -7571,6 +7869,8 @@ func (a *Web3ApiService) CreateWeb3WalletVerifyExecute(r ApiCreateWeb3WalletVeri
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWeb3WalletVerifyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -9267,8 +9567,18 @@ func (a *Web3ApiService) GetWeb3BalanceExecute(r ApiGetWeb3BalanceRequest) (*Get
 type ApiGetWeb3BrowseRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	chain *string
+	category *string
 }
 
+func (r ApiGetWeb3BrowseRequest) Chain(chain string) ApiGetWeb3BrowseRequest {
+	r.chain = &chain
+	return r
+}
+func (r ApiGetWeb3BrowseRequest) Category(category string) ApiGetWeb3BrowseRequest {
+	r.category = &category
+	return r
+}
 
 func (r ApiGetWeb3BrowseRequest) Execute() (*GetWeb3BrowseResponse, *http.Response, error) {
 	return r.ApiService.GetWeb3BrowseExecute(r)
@@ -9308,6 +9618,12 @@ func (a *Web3ApiService) GetWeb3BrowseExecute(r ApiGetWeb3BrowseRequest) (*GetWe
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.chain != nil {
+		localVarQueryParams.Add("chain", parameterToString(*r.chain, ""))
+	}
+	if r.category != nil {
+		localVarQueryParams.Add("category", parameterToString(*r.category, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -9921,8 +10237,43 @@ type ApiGetWeb3CollectionItemRequest struct {
 	ApiService *Web3ApiService
 	chain string
 	contract string
+	offset *float32
+	limit *float32
+	q *string
+	sort *string
+	trait *string
+	listed *bool
+	pageKey *string
 }
 
+func (r ApiGetWeb3CollectionItemRequest) Offset(offset float32) ApiGetWeb3CollectionItemRequest {
+	r.offset = &offset
+	return r
+}
+func (r ApiGetWeb3CollectionItemRequest) Limit(limit float32) ApiGetWeb3CollectionItemRequest {
+	r.limit = &limit
+	return r
+}
+func (r ApiGetWeb3CollectionItemRequest) Q(q string) ApiGetWeb3CollectionItemRequest {
+	r.q = &q
+	return r
+}
+func (r ApiGetWeb3CollectionItemRequest) Sort(sort string) ApiGetWeb3CollectionItemRequest {
+	r.sort = &sort
+	return r
+}
+func (r ApiGetWeb3CollectionItemRequest) Trait(trait string) ApiGetWeb3CollectionItemRequest {
+	r.trait = &trait
+	return r
+}
+func (r ApiGetWeb3CollectionItemRequest) Listed(listed bool) ApiGetWeb3CollectionItemRequest {
+	r.listed = &listed
+	return r
+}
+func (r ApiGetWeb3CollectionItemRequest) PageKey(pageKey string) ApiGetWeb3CollectionItemRequest {
+	r.pageKey = &pageKey
+	return r
+}
 
 func (r ApiGetWeb3CollectionItemRequest) Execute() (*GetWeb3CollectionItemResponse, *http.Response, error) {
 	return r.ApiService.GetWeb3CollectionItemExecute(r)
@@ -9968,6 +10319,27 @@ func (a *Web3ApiService) GetWeb3CollectionItemExecute(r ApiGetWeb3CollectionItem
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.offset != nil {
+		localVarQueryParams.Add("offset", parameterToString(*r.offset, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
+	if r.q != nil {
+		localVarQueryParams.Add("q", parameterToString(*r.q, ""))
+	}
+	if r.sort != nil {
+		localVarQueryParams.Add("sort", parameterToString(*r.sort, ""))
+	}
+	if r.trait != nil {
+		localVarQueryParams.Add("trait", parameterToString(*r.trait, ""))
+	}
+	if r.listed != nil {
+		localVarQueryParams.Add("listed", parameterToString(*r.listed, ""))
+	}
+	if r.pageKey != nil {
+		localVarQueryParams.Add("pageKey", parameterToString(*r.pageKey, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -10251,8 +10623,18 @@ type ApiGetWeb3CollectionTraitTokenRequest struct {
 	ApiService *Web3ApiService
 	chain string
 	contract string
+	type_ *string
+	value *string
 }
 
+func (r ApiGetWeb3CollectionTraitTokenRequest) Type_(type_ string) ApiGetWeb3CollectionTraitTokenRequest {
+	r.type_ = &type_
+	return r
+}
+func (r ApiGetWeb3CollectionTraitTokenRequest) Value(value string) ApiGetWeb3CollectionTraitTokenRequest {
+	r.value = &value
+	return r
+}
 
 func (r ApiGetWeb3CollectionTraitTokenRequest) Execute() (*GetWeb3CollectionTraitTokenResponse, *http.Response, error) {
 	return r.ApiService.GetWeb3CollectionTraitTokenExecute(r)
@@ -10297,7 +10679,15 @@ func (a *Web3ApiService) GetWeb3CollectionTraitTokenExecute(r ApiGetWeb3Collecti
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.type_ == nil {
+		return localVarReturnValue, nil, reportError("type_ is required and must be specified")
+	}
+	if r.value == nil {
+		return localVarReturnValue, nil, reportError("value is required and must be specified")
+	}
 
+	localVarQueryParams.Add("type", parameterToString(*r.type_, ""))
+	localVarQueryParams.Add("value", parameterToString(*r.value, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -10736,8 +11126,23 @@ func (a *Web3ApiService) GetWeb3CreatorExecute(r ApiGetWeb3CreatorRequest) (*Get
 type ApiGetWeb3CrosslistQuoteRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	chain *string
+	contract *string
+	tokenId *string
 }
 
+func (r ApiGetWeb3CrosslistQuoteRequest) Chain(chain string) ApiGetWeb3CrosslistQuoteRequest {
+	r.chain = &chain
+	return r
+}
+func (r ApiGetWeb3CrosslistQuoteRequest) Contract(contract string) ApiGetWeb3CrosslistQuoteRequest {
+	r.contract = &contract
+	return r
+}
+func (r ApiGetWeb3CrosslistQuoteRequest) TokenId(tokenId string) ApiGetWeb3CrosslistQuoteRequest {
+	r.tokenId = &tokenId
+	return r
+}
 
 func (r ApiGetWeb3CrosslistQuoteRequest) Execute() (*GetWeb3CrosslistQuoteResponse, *http.Response, error) {
 	return r.ApiService.GetWeb3CrosslistQuoteExecute(r)
@@ -10776,7 +11181,19 @@ func (a *Web3ApiService) GetWeb3CrosslistQuoteExecute(r ApiGetWeb3CrosslistQuote
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.chain == nil {
+		return localVarReturnValue, nil, reportError("chain is required and must be specified")
+	}
+	if r.contract == nil {
+		return localVarReturnValue, nil, reportError("contract is required and must be specified")
+	}
+	if r.tokenId == nil {
+		return localVarReturnValue, nil, reportError("tokenId is required and must be specified")
+	}
 
+	localVarQueryParams.Add("chain", parameterToString(*r.chain, ""))
+	localVarQueryParams.Add("contract", parameterToString(*r.contract, ""))
+	localVarQueryParams.Add("tokenId", parameterToString(*r.tokenId, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -11857,8 +12274,13 @@ type ApiGetWeb3OrderFulfillmentRequest struct {
 	ApiService *Web3ApiService
 	chain string
 	hash string
+	tokenId *string
 }
 
+func (r ApiGetWeb3OrderFulfillmentRequest) TokenId(tokenId string) ApiGetWeb3OrderFulfillmentRequest {
+	r.tokenId = &tokenId
+	return r
+}
 
 func (r ApiGetWeb3OrderFulfillmentRequest) Execute() (*GetWeb3OrderFulfillmentResponse, *http.Response, error) {
 	return r.ApiService.GetWeb3OrderFulfillmentExecute(r)
@@ -11904,6 +12326,9 @@ func (a *Web3ApiService) GetWeb3OrderFulfillmentExecute(r ApiGetWeb3OrderFulfill
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.tokenId != nil {
+		localVarQueryParams.Add("tokenId", parameterToString(*r.tokenId, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -12503,8 +12928,13 @@ func (a *Web3ApiService) GetWeb3PortfolioExecute(r ApiGetWeb3PortfolioRequest) (
 type ApiGetWeb3PortfolioTaxRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	year *float32
 }
 
+func (r ApiGetWeb3PortfolioTaxRequest) Year(year float32) ApiGetWeb3PortfolioTaxRequest {
+	r.year = &year
+	return r
+}
 
 func (r ApiGetWeb3PortfolioTaxRequest) Execute() (*GetWeb3PortfolioTaxResponse, *http.Response, error) {
 	return r.ApiService.GetWeb3PortfolioTaxExecute(r)
@@ -12543,7 +12973,11 @@ func (a *Web3ApiService) GetWeb3PortfolioTaxExecute(r ApiGetWeb3PortfolioTaxRequ
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.year == nil {
+		return localVarReturnValue, nil, reportError("year is required and must be specified")
+	}
 
+	localVarQueryParams.Add("year", parameterToString(*r.year, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -13954,8 +14388,28 @@ func (a *Web3ApiService) GetWeb3WalletHoldingExecute(r ApiGetWeb3WalletHoldingRe
 type ApiListWeb3ActivityRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	chain *string
+	contract *string
+	tokenId *string
+	limit *float32
 }
 
+func (r ApiListWeb3ActivityRequest) Chain(chain string) ApiListWeb3ActivityRequest {
+	r.chain = &chain
+	return r
+}
+func (r ApiListWeb3ActivityRequest) Contract(contract string) ApiListWeb3ActivityRequest {
+	r.contract = &contract
+	return r
+}
+func (r ApiListWeb3ActivityRequest) TokenId(tokenId string) ApiListWeb3ActivityRequest {
+	r.tokenId = &tokenId
+	return r
+}
+func (r ApiListWeb3ActivityRequest) Limit(limit float32) ApiListWeb3ActivityRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListWeb3ActivityRequest) Execute() (*ListWeb3ActivityResponse, *http.Response, error) {
 	return r.ApiService.ListWeb3ActivityExecute(r)
@@ -13995,6 +14449,18 @@ func (a *Web3ApiService) ListWeb3ActivityExecute(r ApiListWeb3ActivityRequest) (
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.chain != nil {
+		localVarQueryParams.Add("chain", parameterToString(*r.chain, ""))
+	}
+	if r.contract != nil {
+		localVarQueryParams.Add("contract", parameterToString(*r.contract, ""))
+	}
+	if r.tokenId != nil {
+		localVarQueryParams.Add("tokenId", parameterToString(*r.tokenId, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -14425,8 +14891,18 @@ func (a *Web3ApiService) ListWeb3ApprovalsExecute(r ApiListWeb3ApprovalsRequest)
 type ApiListWeb3AuctionsRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	chain *string
+	limit *float32
 }
 
+func (r ApiListWeb3AuctionsRequest) Chain(chain string) ApiListWeb3AuctionsRequest {
+	r.chain = &chain
+	return r
+}
+func (r ApiListWeb3AuctionsRequest) Limit(limit float32) ApiListWeb3AuctionsRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListWeb3AuctionsRequest) Execute() (*ListWeb3AuctionsResponse, *http.Response, error) {
 	return r.ApiService.ListWeb3AuctionsExecute(r)
@@ -14466,6 +14942,12 @@ func (a *Web3ApiService) ListWeb3AuctionsExecute(r ApiListWeb3AuctionsRequest) (
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.chain != nil {
+		localVarQueryParams.Add("chain", parameterToString(*r.chain, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -14582,8 +15064,59 @@ func (a *Web3ApiService) ListWeb3AuctionsExecute(r ApiListWeb3AuctionsRequest) (
 type ApiListWeb3BrowseCollectionsRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	chain *string
+	category *string
+	q *string
+	sort *string
+	listed *bool
+	verified *bool
+	floorMin *string
+	floorMax *string
+	limit *float32
+	offset *float32
 }
 
+func (r ApiListWeb3BrowseCollectionsRequest) Chain(chain string) ApiListWeb3BrowseCollectionsRequest {
+	r.chain = &chain
+	return r
+}
+func (r ApiListWeb3BrowseCollectionsRequest) Category(category string) ApiListWeb3BrowseCollectionsRequest {
+	r.category = &category
+	return r
+}
+func (r ApiListWeb3BrowseCollectionsRequest) Q(q string) ApiListWeb3BrowseCollectionsRequest {
+	r.q = &q
+	return r
+}
+func (r ApiListWeb3BrowseCollectionsRequest) Sort(sort string) ApiListWeb3BrowseCollectionsRequest {
+	r.sort = &sort
+	return r
+}
+func (r ApiListWeb3BrowseCollectionsRequest) Listed(listed bool) ApiListWeb3BrowseCollectionsRequest {
+	r.listed = &listed
+	return r
+}
+func (r ApiListWeb3BrowseCollectionsRequest) Verified(verified bool) ApiListWeb3BrowseCollectionsRequest {
+	r.verified = &verified
+	return r
+}
+// Floor range in the chosen chain&#39;s native coin, e.g. 0.5 (ETH); ignored without a chain.
+func (r ApiListWeb3BrowseCollectionsRequest) FloorMin(floorMin string) ApiListWeb3BrowseCollectionsRequest {
+	r.floorMin = &floorMin
+	return r
+}
+func (r ApiListWeb3BrowseCollectionsRequest) FloorMax(floorMax string) ApiListWeb3BrowseCollectionsRequest {
+	r.floorMax = &floorMax
+	return r
+}
+func (r ApiListWeb3BrowseCollectionsRequest) Limit(limit float32) ApiListWeb3BrowseCollectionsRequest {
+	r.limit = &limit
+	return r
+}
+func (r ApiListWeb3BrowseCollectionsRequest) Offset(offset float32) ApiListWeb3BrowseCollectionsRequest {
+	r.offset = &offset
+	return r
+}
 
 func (r ApiListWeb3BrowseCollectionsRequest) Execute() (*ListWeb3BrowseCollectionsResponse, *http.Response, error) {
 	return r.ApiService.ListWeb3BrowseCollectionsExecute(r)
@@ -14623,6 +15156,36 @@ func (a *Web3ApiService) ListWeb3BrowseCollectionsExecute(r ApiListWeb3BrowseCol
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.chain != nil {
+		localVarQueryParams.Add("chain", parameterToString(*r.chain, ""))
+	}
+	if r.category != nil {
+		localVarQueryParams.Add("category", parameterToString(*r.category, ""))
+	}
+	if r.q != nil {
+		localVarQueryParams.Add("q", parameterToString(*r.q, ""))
+	}
+	if r.sort != nil {
+		localVarQueryParams.Add("sort", parameterToString(*r.sort, ""))
+	}
+	if r.listed != nil {
+		localVarQueryParams.Add("listed", parameterToString(*r.listed, ""))
+	}
+	if r.verified != nil {
+		localVarQueryParams.Add("verified", parameterToString(*r.verified, ""))
+	}
+	if r.floorMin != nil {
+		localVarQueryParams.Add("floorMin", parameterToString(*r.floorMin, ""))
+	}
+	if r.floorMax != nil {
+		localVarQueryParams.Add("floorMax", parameterToString(*r.floorMax, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
+	if r.offset != nil {
+		localVarQueryParams.Add("offset", parameterToString(*r.offset, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -14739,8 +15302,23 @@ func (a *Web3ApiService) ListWeb3BrowseCollectionsExecute(r ApiListWeb3BrowseCol
 type ApiListWeb3BrowseTokensRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	chain *string
+	category *string
+	limit *float32
 }
 
+func (r ApiListWeb3BrowseTokensRequest) Chain(chain string) ApiListWeb3BrowseTokensRequest {
+	r.chain = &chain
+	return r
+}
+func (r ApiListWeb3BrowseTokensRequest) Category(category string) ApiListWeb3BrowseTokensRequest {
+	r.category = &category
+	return r
+}
+func (r ApiListWeb3BrowseTokensRequest) Limit(limit float32) ApiListWeb3BrowseTokensRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListWeb3BrowseTokensRequest) Execute() (*ListWeb3BrowseTokensResponse, *http.Response, error) {
 	return r.ApiService.ListWeb3BrowseTokensExecute(r)
@@ -14780,6 +15358,15 @@ func (a *Web3ApiService) ListWeb3BrowseTokensExecute(r ApiListWeb3BrowseTokensRe
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.chain != nil {
+		localVarQueryParams.Add("chain", parameterToString(*r.chain, ""))
+	}
+	if r.category != nil {
+		localVarQueryParams.Add("category", parameterToString(*r.category, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -14896,8 +15483,23 @@ func (a *Web3ApiService) ListWeb3BrowseTokensExecute(r ApiListWeb3BrowseTokensRe
 type ApiListWeb3BundlesRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	chain *string
+	contract *string
+	limit *float32
 }
 
+func (r ApiListWeb3BundlesRequest) Chain(chain string) ApiListWeb3BundlesRequest {
+	r.chain = &chain
+	return r
+}
+func (r ApiListWeb3BundlesRequest) Contract(contract string) ApiListWeb3BundlesRequest {
+	r.contract = &contract
+	return r
+}
+func (r ApiListWeb3BundlesRequest) Limit(limit float32) ApiListWeb3BundlesRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListWeb3BundlesRequest) Execute() (*ListWeb3BundlesResponse, *http.Response, error) {
 	return r.ApiService.ListWeb3BundlesExecute(r)
@@ -14937,6 +15539,15 @@ func (a *Web3ApiService) ListWeb3BundlesExecute(r ApiListWeb3BundlesRequest) (*L
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.chain != nil {
+		localVarQueryParams.Add("chain", parameterToString(*r.chain, ""))
+	}
+	if r.contract != nil {
+		localVarQueryParams.Add("contract", parameterToString(*r.contract, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -15055,8 +15666,13 @@ type ApiListWeb3CollectionHistoryRequest struct {
 	ApiService *Web3ApiService
 	chain string
 	contract string
+	days *float32
 }
 
+func (r ApiListWeb3CollectionHistoryRequest) Days(days float32) ApiListWeb3CollectionHistoryRequest {
+	r.days = &days
+	return r
+}
 
 func (r ApiListWeb3CollectionHistoryRequest) Execute() (*ListWeb3CollectionHistoryResponse, *http.Response, error) {
 	return r.ApiService.ListWeb3CollectionHistoryExecute(r)
@@ -15102,6 +15718,9 @@ func (a *Web3ApiService) ListWeb3CollectionHistoryExecute(r ApiListWeb3Collectio
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.days != nil {
+		localVarQueryParams.Add("days", parameterToString(*r.days, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -15218,8 +15837,18 @@ func (a *Web3ApiService) ListWeb3CollectionHistoryExecute(r ApiListWeb3Collectio
 type ApiListWeb3CollectionsRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	chain *string
+	limit *float32
 }
 
+func (r ApiListWeb3CollectionsRequest) Chain(chain string) ApiListWeb3CollectionsRequest {
+	r.chain = &chain
+	return r
+}
+func (r ApiListWeb3CollectionsRequest) Limit(limit float32) ApiListWeb3CollectionsRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListWeb3CollectionsRequest) Execute() (*ListWeb3CollectionsResponse, *http.Response, error) {
 	return r.ApiService.ListWeb3CollectionsExecute(r)
@@ -15259,6 +15888,12 @@ func (a *Web3ApiService) ListWeb3CollectionsExecute(r ApiListWeb3CollectionsRequ
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.chain != nil {
+		localVarQueryParams.Add("chain", parameterToString(*r.chain, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -16167,8 +16802,33 @@ func (a *Web3ApiService) ListWeb3LaunchesExecute(r ApiListWeb3LaunchesRequest) (
 type ApiListWeb3ListingsRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	chain *string
+	contract *string
+	sort *string
+	page *float32
+	limit *float32
 }
 
+func (r ApiListWeb3ListingsRequest) Chain(chain string) ApiListWeb3ListingsRequest {
+	r.chain = &chain
+	return r
+}
+func (r ApiListWeb3ListingsRequest) Contract(contract string) ApiListWeb3ListingsRequest {
+	r.contract = &contract
+	return r
+}
+func (r ApiListWeb3ListingsRequest) Sort(sort string) ApiListWeb3ListingsRequest {
+	r.sort = &sort
+	return r
+}
+func (r ApiListWeb3ListingsRequest) Page(page float32) ApiListWeb3ListingsRequest {
+	r.page = &page
+	return r
+}
+func (r ApiListWeb3ListingsRequest) Limit(limit float32) ApiListWeb3ListingsRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListWeb3ListingsRequest) Execute() (*ListWeb3ListingsResponse, *http.Response, error) {
 	return r.ApiService.ListWeb3ListingsExecute(r)
@@ -16208,6 +16868,21 @@ func (a *Web3ApiService) ListWeb3ListingsExecute(r ApiListWeb3ListingsRequest) (
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.chain != nil {
+		localVarQueryParams.Add("chain", parameterToString(*r.chain, ""))
+	}
+	if r.contract != nil {
+		localVarQueryParams.Add("contract", parameterToString(*r.contract, ""))
+	}
+	if r.sort != nil {
+		localVarQueryParams.Add("sort", parameterToString(*r.sort, ""))
+	}
+	if r.page != nil {
+		localVarQueryParams.Add("page", parameterToString(*r.page, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -16984,8 +17659,28 @@ func (a *Web3ApiService) ListWeb3PurchasesExecute(r ApiListWeb3PurchasesRequest)
 type ApiListWeb3RankingsRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	window *string
+	chain *string
+	category *string
+	limit *float32
 }
 
+func (r ApiListWeb3RankingsRequest) Window(window string) ApiListWeb3RankingsRequest {
+	r.window = &window
+	return r
+}
+func (r ApiListWeb3RankingsRequest) Chain(chain string) ApiListWeb3RankingsRequest {
+	r.chain = &chain
+	return r
+}
+func (r ApiListWeb3RankingsRequest) Category(category string) ApiListWeb3RankingsRequest {
+	r.category = &category
+	return r
+}
+func (r ApiListWeb3RankingsRequest) Limit(limit float32) ApiListWeb3RankingsRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListWeb3RankingsRequest) Execute() (*ListWeb3RankingsResponse, *http.Response, error) {
 	return r.ApiService.ListWeb3RankingsExecute(r)
@@ -17025,6 +17720,18 @@ func (a *Web3ApiService) ListWeb3RankingsExecute(r ApiListWeb3RankingsRequest) (
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.window != nil {
+		localVarQueryParams.Add("window", parameterToString(*r.window, ""))
+	}
+	if r.chain != nil {
+		localVarQueryParams.Add("chain", parameterToString(*r.chain, ""))
+	}
+	if r.category != nil {
+		localVarQueryParams.Add("category", parameterToString(*r.category, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -17298,8 +18005,28 @@ func (a *Web3ApiService) ListWeb3ReservedExecute(r ApiListWeb3ReservedRequest) (
 type ApiListWeb3SalesRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	chain *string
+	category *string
+	limit *float32
+	before *string
 }
 
+func (r ApiListWeb3SalesRequest) Chain(chain string) ApiListWeb3SalesRequest {
+	r.chain = &chain
+	return r
+}
+func (r ApiListWeb3SalesRequest) Category(category string) ApiListWeb3SalesRequest {
+	r.category = &category
+	return r
+}
+func (r ApiListWeb3SalesRequest) Limit(limit float32) ApiListWeb3SalesRequest {
+	r.limit = &limit
+	return r
+}
+func (r ApiListWeb3SalesRequest) Before(before string) ApiListWeb3SalesRequest {
+	r.before = &before
+	return r
+}
 
 func (r ApiListWeb3SalesRequest) Execute() (*ListWeb3SalesResponse, *http.Response, error) {
 	return r.ApiService.ListWeb3SalesExecute(r)
@@ -17339,6 +18066,18 @@ func (a *Web3ApiService) ListWeb3SalesExecute(r ApiListWeb3SalesRequest) (*ListW
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.chain != nil {
+		localVarQueryParams.Add("chain", parameterToString(*r.chain, ""))
+	}
+	if r.category != nil {
+		localVarQueryParams.Add("category", parameterToString(*r.category, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
+	if r.before != nil {
+		localVarQueryParams.Add("before", parameterToString(*r.before, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -17455,8 +18194,13 @@ func (a *Web3ApiService) ListWeb3SalesExecute(r ApiListWeb3SalesRequest) (*ListW
 type ApiListWeb3SearchRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	q *string
 }
 
+func (r ApiListWeb3SearchRequest) Q(q string) ApiListWeb3SearchRequest {
+	r.q = &q
+	return r
+}
 
 func (r ApiListWeb3SearchRequest) Execute() (*ListWeb3SearchResponse, *http.Response, error) {
 	return r.ApiService.ListWeb3SearchExecute(r)
@@ -17495,7 +18239,11 @@ func (a *Web3ApiService) ListWeb3SearchExecute(r ApiListWeb3SearchRequest) (*Lis
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.q == nil {
+		return localVarReturnValue, nil, reportError("q is required and must be specified")
+	}
 
+	localVarQueryParams.Add("q", parameterToString(*r.q, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -17612,8 +18360,13 @@ func (a *Web3ApiService) ListWeb3SearchExecute(r ApiListWeb3SearchRequest) (*Lis
 type ApiListWeb3SearchTokensRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	q *string
 }
 
+func (r ApiListWeb3SearchTokensRequest) Q(q string) ApiListWeb3SearchTokensRequest {
+	r.q = &q
+	return r
+}
 
 func (r ApiListWeb3SearchTokensRequest) Execute() (*ListWeb3SearchTokensResponse, *http.Response, error) {
 	return r.ApiService.ListWeb3SearchTokensExecute(r)
@@ -17652,7 +18405,11 @@ func (a *Web3ApiService) ListWeb3SearchTokensExecute(r ApiListWeb3SearchTokensRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.q == nil {
+		return localVarReturnValue, nil, reportError("q is required and must be specified")
+	}
 
+	localVarQueryParams.Add("q", parameterToString(*r.q, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -17805,6 +18562,163 @@ func (a *Web3ApiService) ListWeb3StoreWalletBalancesExecute(r ApiListWeb3StoreWa
 	}
 
 	localVarPath := localBasePath + "/v1/web3/store-wallets/balances"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiListWeb3StoreWalletMarketplacesRequest struct {
+	ctx context.Context
+	ApiService *Web3ApiService
+}
+
+
+func (r ApiListWeb3StoreWalletMarketplacesRequest) Execute() (*ListWeb3StoreWalletMarketplacesResponse, *http.Response, error) {
+	return r.ApiService.ListWeb3StoreWalletMarketplacesExecute(r)
+}
+
+/*
+ListWeb3StoreWalletMarketplaces Each NFT marketplace's status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. `keyMode` is `crossly` (Crossly's key, nothing to set up) or `own_key` (connect your own key).
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiListWeb3StoreWalletMarketplacesRequest
+*/
+func (a *Web3ApiService) ListWeb3StoreWalletMarketplaces(ctx context.Context) ApiListWeb3StoreWalletMarketplacesRequest {
+	return ApiListWeb3StoreWalletMarketplacesRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return ListWeb3StoreWalletMarketplacesResponse
+func (a *Web3ApiService) ListWeb3StoreWalletMarketplacesExecute(r ApiListWeb3StoreWalletMarketplacesRequest) (*ListWeb3StoreWalletMarketplacesResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListWeb3StoreWalletMarketplacesResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Web3ApiService.ListWeb3StoreWalletMarketplaces")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/web3/store-wallets/marketplaces"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -18397,8 +19311,13 @@ func (a *Web3ApiService) ListWeb3WatchlistExecute(r ApiListWeb3WatchlistRequest)
 type ApiUpdateWeb3HolderPerkRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
+	updateWeb3HolderPerkRequest *UpdateWeb3HolderPerkRequest
 }
 
+func (r ApiUpdateWeb3HolderPerkRequest) UpdateWeb3HolderPerkRequest(updateWeb3HolderPerkRequest UpdateWeb3HolderPerkRequest) ApiUpdateWeb3HolderPerkRequest {
+	r.updateWeb3HolderPerkRequest = &updateWeb3HolderPerkRequest
+	return r
+}
 
 func (r ApiUpdateWeb3HolderPerkRequest) Execute() (*UpdateWeb3HolderPerkResponse, *http.Response, error) {
 	return r.ApiService.UpdateWeb3HolderPerkExecute(r)
@@ -18440,9 +19359,12 @@ func (a *Web3ApiService) UpdateWeb3HolderPerkExecute(r ApiUpdateWeb3HolderPerkRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateWeb3HolderPerkRequest == nil {
+		return localVarReturnValue, nil, reportError("updateWeb3HolderPerkRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -18458,6 +19380,8 @@ func (a *Web3ApiService) UpdateWeb3HolderPerkExecute(r ApiUpdateWeb3HolderPerkRe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWeb3HolderPerkRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -19041,8 +19965,13 @@ type ApiUpdateWeb3MarketplaceKeyRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
 	marketplace string
+	updateWeb3MarketplaceKeyRequest *UpdateWeb3MarketplaceKeyRequest
 }
 
+func (r ApiUpdateWeb3MarketplaceKeyRequest) UpdateWeb3MarketplaceKeyRequest(updateWeb3MarketplaceKeyRequest UpdateWeb3MarketplaceKeyRequest) ApiUpdateWeb3MarketplaceKeyRequest {
+	r.updateWeb3MarketplaceKeyRequest = &updateWeb3MarketplaceKeyRequest
+	return r
+}
 
 func (r ApiUpdateWeb3MarketplaceKeyRequest) Execute() (*ListWeb3MarketplaceKeysItem, *http.Response, error) {
 	return r.ApiService.UpdateWeb3MarketplaceKeyExecute(r)
@@ -19084,9 +20013,12 @@ func (a *Web3ApiService) UpdateWeb3MarketplaceKeyExecute(r ApiUpdateWeb3Marketpl
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateWeb3MarketplaceKeyRequest == nil {
+		return localVarReturnValue, nil, reportError("updateWeb3MarketplaceKeyRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -19102,6 +20034,8 @@ func (a *Web3ApiService) UpdateWeb3MarketplaceKeyExecute(r ApiUpdateWeb3Marketpl
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWeb3MarketplaceKeyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -19202,8 +20136,13 @@ type ApiUpdateWeb3StoreWalletRequest struct {
 	ctx context.Context
 	ApiService *Web3ApiService
 	walletId string
+	updateWeb3StoreWalletRequest *UpdateWeb3StoreWalletRequest
 }
 
+func (r ApiUpdateWeb3StoreWalletRequest) UpdateWeb3StoreWalletRequest(updateWeb3StoreWalletRequest UpdateWeb3StoreWalletRequest) ApiUpdateWeb3StoreWalletRequest {
+	r.updateWeb3StoreWalletRequest = &updateWeb3StoreWalletRequest
+	return r
+}
 
 func (r ApiUpdateWeb3StoreWalletRequest) Execute() (*UpdateWeb3StoreWalletResponse, *http.Response, error) {
 	return r.ApiService.UpdateWeb3StoreWalletExecute(r)
@@ -19245,9 +20184,12 @@ func (a *Web3ApiService) UpdateWeb3StoreWalletExecute(r ApiUpdateWeb3StoreWallet
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateWeb3StoreWalletRequest == nil {
+		return localVarReturnValue, nil, reportError("updateWeb3StoreWalletRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -19263,6 +20205,8 @@ func (a *Web3ApiService) UpdateWeb3StoreWalletExecute(r ApiUpdateWeb3StoreWallet
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWeb3StoreWalletRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -19424,6 +20368,181 @@ func (a *Web3ApiService) UpdateWeb3StoreWalletDefaultExecute(r ApiUpdateWeb3Stor
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUpdateWeb3StoreWalletMarketplaceRequest struct {
+	ctx context.Context
+	ApiService *Web3ApiService
+	walletId string
+	marketplace string
+	enabledRequest *EnabledRequest
+}
+
+func (r ApiUpdateWeb3StoreWalletMarketplaceRequest) EnabledRequest(enabledRequest EnabledRequest) ApiUpdateWeb3StoreWalletMarketplaceRequest {
+	r.enabledRequest = &enabledRequest
+	return r
+}
+
+func (r ApiUpdateWeb3StoreWalletMarketplaceRequest) Execute() (*UpdateWeb3StoreWalletResponse, *http.Response, error) {
+	return r.ApiService.UpdateWeb3StoreWalletMarketplaceExecute(r)
+}
+
+/*
+UpdateWeb3StoreWalletMarketplace Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: `{ enabled }`.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param walletId
+ @param marketplace
+ @return ApiUpdateWeb3StoreWalletMarketplaceRequest
+*/
+func (a *Web3ApiService) UpdateWeb3StoreWalletMarketplace(ctx context.Context, walletId string, marketplace string) ApiUpdateWeb3StoreWalletMarketplaceRequest {
+	return ApiUpdateWeb3StoreWalletMarketplaceRequest{
+		ApiService: a,
+		ctx: ctx,
+		walletId: walletId,
+		marketplace: marketplace,
+	}
+}
+
+// Execute executes the request
+//  @return UpdateWeb3StoreWalletResponse
+func (a *Web3ApiService) UpdateWeb3StoreWalletMarketplaceExecute(r ApiUpdateWeb3StoreWalletMarketplaceRequest) (*UpdateWeb3StoreWalletResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *UpdateWeb3StoreWalletResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Web3ApiService.UpdateWeb3StoreWalletMarketplace")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/web3/store-wallets/{walletId}/marketplaces/{marketplace}"
+	localVarPath = strings.Replace(localVarPath, "{"+"walletId"+"}", url.PathEscape(parameterToString(r.walletId, "")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"marketplace"+"}", url.PathEscape(parameterToString(r.marketplace, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.enabledRequest == nil {
+		return localVarReturnValue, nil, reportError("enabledRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.enabledRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

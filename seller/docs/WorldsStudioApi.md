@@ -31,7 +31,7 @@ Method | HTTP request | Description
 
 ## CreateWorldExperienceAssetMesh
 
-> CreateWorldExperienceAssetMeshResponse CreateWorldExperienceAssetMesh(ctx, experienceId).Execute()
+> CreateWorldExperienceAssetMeshResponse CreateWorldExperienceAssetMesh(ctx, experienceId).CreateWorldExperienceAssetMeshRequest(createWorldExperienceAssetMeshRequest).Execute()
 
 Import a .glb (base64) as a MeshPart: safety parse + budgets, stored on the Crossly CDN, a phone LOD over 5k triangles, collision Box or convex Hull. Returns the asset and the MeshPart node; with placeId it is inserted into that place through its co-editing session.
 
@@ -49,10 +49,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceAssetMeshRequest := *openapiclient.NewCreateWorldExperienceAssetMeshRequest("GlbBase64_example") // CreateWorldExperienceAssetMeshRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.CreateWorldExperienceAssetMesh(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.CreateWorldExperienceAssetMesh(context.Background(), experienceId).CreateWorldExperienceAssetMeshRequest(createWorldExperienceAssetMeshRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.CreateWorldExperienceAssetMesh``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -78,6 +79,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceAsset
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceAssetMeshRequest** | **CreateWorldExperienceAssetMeshRequest** |  | 
 
 ### Return type
 
@@ -89,7 +91,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -98,7 +100,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperienceAssetMeshCheck
 
-> CreateWorldExperienceAssetMeshCheckResponse CreateWorldExperienceAssetMeshCheck(ctx, experienceId).Execute()
+> CreateWorldExperienceAssetMeshCheckResponse CreateWorldExperienceAssetMeshCheck(ctx, experienceId).CreateWorldExperienceAssetMeshCheckRequest(createWorldExperienceAssetMeshCheckRequest).Execute()
 
 Check a .glb (base64) for import without storing it: the budget report per device, plain-English errors with a fix list, whether a phone LOD will be made, mesh bounds and hull points.
 
@@ -116,10 +118,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceAssetMeshCheckRequest := *openapiclient.NewCreateWorldExperienceAssetMeshCheckRequest("GlbBase64_example") // CreateWorldExperienceAssetMeshCheckRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.CreateWorldExperienceAssetMeshCheck(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.CreateWorldExperienceAssetMeshCheck(context.Background(), experienceId).CreateWorldExperienceAssetMeshCheckRequest(createWorldExperienceAssetMeshCheckRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.CreateWorldExperienceAssetMeshCheck``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -145,6 +148,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceAsset
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceAssetMeshCheckRequest** | **CreateWorldExperienceAssetMeshCheckRequest** |  | 
 
 ### Return type
 
@@ -156,7 +160,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -165,7 +169,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperiencePlaceAssistant
 
-> CreateWorldExperiencePlaceAssistantResponse CreateWorldExperiencePlaceAssistant(ctx, experienceId, placeId).Execute()
+> CreateWorldExperiencePlaceAssistantResponse CreateWorldExperiencePlaceAssistant(ctx, experienceId, placeId).CreateWorldExperiencePlaceAssistantRequest(createWorldExperiencePlaceAssistantRequest).Execute()
 
 Ask the Studio Assistant (mode explain | edit | build): returns an explanation and a proposed change set (scripts, inserts, edits) checked against your role and linted. Nothing is applied.
 
@@ -184,10 +188,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    createWorldExperiencePlaceAssistantRequest := *openapiclient.NewCreateWorldExperiencePlaceAssistantRequest() // CreateWorldExperiencePlaceAssistantRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.CreateWorldExperiencePlaceAssistant(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.CreateWorldExperiencePlaceAssistant(context.Background(), experienceId, placeId).CreateWorldExperiencePlaceAssistantRequest(createWorldExperiencePlaceAssistantRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.CreateWorldExperiencePlaceAssistant``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -215,6 +220,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldExperiencePlaceAssistantRequest** | **CreateWorldExperiencePlaceAssistantRequest** |  | 
 
 ### Return type
 
@@ -226,7 +232,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -235,7 +241,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperiencePlaceAssistantApply
 
-> CreateWorldExperiencePlaceAssistantApplyResponse CreateWorldExperiencePlaceAssistantApply(ctx, experienceId, placeId).Execute()
+> CreateWorldExperiencePlaceAssistantApplyResponse CreateWorldExperiencePlaceAssistantApply(ctx, experienceId, placeId).CreateWorldExperiencePlaceAssistantApplyRequest(createWorldExperiencePlaceAssistantApplyRequest).Execute()
 
 Apply accepted Assistant changes to the place as one co-editing batch (activity via assistant, revertible). Re-checked against the place as it is now.
 
@@ -254,10 +260,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    createWorldExperiencePlaceAssistantApplyRequest := *openapiclient.NewCreateWorldExperiencePlaceAssistantApplyRequest([]interface{}{nil}) // CreateWorldExperiencePlaceAssistantApplyRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.CreateWorldExperiencePlaceAssistantApply(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.CreateWorldExperiencePlaceAssistantApply(context.Background(), experienceId, placeId).CreateWorldExperiencePlaceAssistantApplyRequest(createWorldExperiencePlaceAssistantApplyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.CreateWorldExperiencePlaceAssistantApply``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -285,6 +292,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldExperiencePlaceAssistantApplyRequest** | **CreateWorldExperiencePlaceAssistantApplyRequest** |  | 
 
 ### Return type
 
@@ -296,7 +304,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -305,7 +313,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperiencePlaceStudioEdit
 
-> CreateWorldExperiencePlaceStudioEditResponse CreateWorldExperiencePlaceStudioEdit(ctx, experienceId, placeId).Execute()
+> CreateWorldExperiencePlaceStudioEditResponse CreateWorldExperiencePlaceStudioEdit(ctx, experienceId, placeId).CreateWorldExperiencePlaceStudioEditRequest(createWorldExperiencePlaceStudioEditRequest).Execute()
 
 Apply set / insert / move / delete steps by path as ONE batch through Team Create (live in every open Studio, one revertible activity entry). All-or-nothing: any bad step refuses the batch with every problem listed.
 
@@ -324,10 +332,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    createWorldExperiencePlaceStudioEditRequest := *openapiclient.NewCreateWorldExperiencePlaceStudioEditRequest([]interface{}{nil}) // CreateWorldExperiencePlaceStudioEditRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.CreateWorldExperiencePlaceStudioEdit(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.CreateWorldExperiencePlaceStudioEdit(context.Background(), experienceId, placeId).CreateWorldExperiencePlaceStudioEditRequest(createWorldExperiencePlaceStudioEditRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.CreateWorldExperiencePlaceStudioEdit``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -355,6 +364,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldExperiencePlaceStudioEditRequest** | **CreateWorldExperiencePlaceStudioEditRequest** |  | 
 
 ### Return type
 
@@ -366,7 +376,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -375,7 +385,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperiencePlaceStudioInsertAsset
 
-> CreateWorldExperiencePlaceStudioInsertAssetResponse CreateWorldExperiencePlaceStudioInsertAsset(ctx, experienceId, placeId).Execute()
+> CreateWorldExperiencePlaceStudioInsertAssetResponse CreateWorldExperiencePlaceStudioInsertAsset(ctx, experienceId, placeId).CreateWorldExperiencePlaceStudioInsertAssetRequest(createWorldExperiencePlaceStudioInsertAssetRequest).Execute()
 
 Insert a Toolbox asset under a path (default Workspace; ServerScripts for scripts). Paid assets need the experience owner's licence.
 
@@ -394,10 +404,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    createWorldExperiencePlaceStudioInsertAssetRequest := *openapiclient.NewCreateWorldExperiencePlaceStudioInsertAssetRequest("AssetId_example") // CreateWorldExperiencePlaceStudioInsertAssetRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.CreateWorldExperiencePlaceStudioInsertAsset(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.CreateWorldExperiencePlaceStudioInsertAsset(context.Background(), experienceId, placeId).CreateWorldExperiencePlaceStudioInsertAssetRequest(createWorldExperiencePlaceStudioInsertAssetRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.CreateWorldExperiencePlaceStudioInsertAsset``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -425,6 +436,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldExperiencePlaceStudioInsertAssetRequest** | **CreateWorldExperiencePlaceStudioInsertAssetRequest** |  | 
 
 ### Return type
 
@@ -436,7 +448,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -585,7 +597,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperiencePlaceStudioPublish
 
-> CreateWorldExperiencePlaceStudioPublishResponse CreateWorldExperiencePlaceStudioPublish(ctx, experienceId, placeId).Execute()
+> CreateWorldExperiencePlaceStudioPublishResponse CreateWorldExperiencePlaceStudioPublish(ctx, experienceId, placeId).CreateWorldExperiencePlaceStudioPublishRequest(createWorldExperiencePlaceStudioPublishRequest).Execute()
 
 Prepare a publish from the live session: checks, details, rating answers, access. Never submits and never acknowledges the money review — the person does (or submit_worlds_publish).
 
@@ -604,10 +616,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    createWorldExperiencePlaceStudioPublishRequest := *openapiclient.NewCreateWorldExperiencePlaceStudioPublishRequest() // CreateWorldExperiencePlaceStudioPublishRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.CreateWorldExperiencePlaceStudioPublish(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.CreateWorldExperiencePlaceStudioPublish(context.Background(), experienceId, placeId).CreateWorldExperiencePlaceStudioPublishRequest(createWorldExperiencePlaceStudioPublishRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.CreateWorldExperiencePlaceStudioPublish``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -635,6 +648,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldExperiencePlaceStudioPublishRequest** | **CreateWorldExperiencePlaceStudioPublishRequest** |  | 
 
 ### Return type
 
@@ -646,7 +660,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -655,7 +669,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperiencePlaceStudioScriptCommit
 
-> CreateWorldExperiencePlaceStudioScriptCommitResponse CreateWorldExperiencePlaceStudioScriptCommit(ctx, experienceId, placeId).Execute()
+> CreateWorldExperiencePlaceStudioScriptCommitResponse CreateWorldExperiencePlaceStudioScriptCommit(ctx, experienceId, placeId).CreateWorldExperiencePlaceStudioScriptCommitRequest(createWorldExperiencePlaceStudioScriptCommitRequest).Execute()
 
 Commit your draft with a three-way merge onto the script as it is now (collaborators' edits kept). 409 merge_conflict carries merged text with conflict blocks and theirs.
 
@@ -674,10 +688,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    createWorldExperiencePlaceStudioScriptCommitRequest := *openapiclient.NewCreateWorldExperiencePlaceStudioScriptCommitRequest("Path_example") // CreateWorldExperiencePlaceStudioScriptCommitRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.CreateWorldExperiencePlaceStudioScriptCommit(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.CreateWorldExperiencePlaceStudioScriptCommit(context.Background(), experienceId, placeId).CreateWorldExperiencePlaceStudioScriptCommitRequest(createWorldExperiencePlaceStudioScriptCommitRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.CreateWorldExperiencePlaceStudioScriptCommit``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -705,6 +720,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldExperiencePlaceStudioScriptCommitRequest** | **CreateWorldExperiencePlaceStudioScriptCommitRequest** |  | 
 
 ### Return type
 
@@ -716,7 +732,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -725,7 +741,7 @@ Name | Type | Description  | Notes
 
 ## DeleteWorldExperiencePlaceStudioScript
 
-> DeleteWorldExperiencePlaceCollabScriptResponse DeleteWorldExperiencePlaceStudioScript(ctx, experienceId, placeId).Execute()
+> DeleteWorldExperiencePlaceCollabScriptResponse DeleteWorldExperiencePlaceStudioScript(ctx, experienceId, placeId).Path(path).Execute()
 
 Discard your draft of a script.
 
@@ -744,10 +760,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    path := "path_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.DeleteWorldExperiencePlaceStudioScript(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.DeleteWorldExperiencePlaceStudioScript(context.Background(), experienceId, placeId).Path(path).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.DeleteWorldExperiencePlaceStudioScript``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -775,6 +792,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **path** | **string** |  | 
 
 ### Return type
 
@@ -853,7 +871,7 @@ Other parameters are passed through a pointer to a apiGetWorldAssistantStatusReq
 
 ## GetWorldExperiencePlaceStudioFind
 
-> GetWorldExperiencePlaceStudioFindResponse GetWorldExperiencePlaceStudioFind(ctx, experienceId, placeId).Execute()
+> GetWorldExperiencePlaceStudioFindResponse GetWorldExperiencePlaceStudioFind(ctx, experienceId, placeId).Name(name).Class(class).Tag(tag).Limit(limit).Execute()
 
 Find instances by name (contains), exact class and/or tag.
 
@@ -872,10 +890,14 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    name := "name_example" // string |  (optional)
+    class := "class_example" // string |  (optional)
+    tag := "tag_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioFind(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioFind(context.Background(), experienceId, placeId).Name(name).Class(class).Tag(tag).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.GetWorldExperiencePlaceStudioFind``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -903,6 +925,10 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **name** | **string** |  | 
+ **class** | **string** |  | 
+ **tag** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -923,7 +949,7 @@ Name | Type | Description  | Notes
 
 ## GetWorldExperiencePlaceStudioInstance
 
-> GetWorldExperiencePlaceStudioInstanceResponse GetWorldExperiencePlaceStudioInstance(ctx, experienceId, placeId).Execute()
+> GetWorldExperiencePlaceStudioInstanceResponse GetWorldExperiencePlaceStudioInstance(ctx, experienceId, placeId).Path(path).Id(id).Execute()
 
 One instance by path (or session id): class, properties, attributes, tags, children. Script source is read with …/studio/script.
 
@@ -942,10 +968,12 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    path := "path_example" // string |  (optional)
+    id := "id_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioInstance(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioInstance(context.Background(), experienceId, placeId).Path(path).Id(id).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.GetWorldExperiencePlaceStudioInstance``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -973,6 +1001,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **path** | **string** |  | 
+ **id** | **string** |  | 
 
 ### Return type
 
@@ -993,7 +1023,7 @@ Name | Type | Description  | Notes
 
 ## GetWorldExperiencePlaceStudioOutput
 
-> GetWorldExperiencePlaceStudioOutputResponse GetWorldExperiencePlaceStudioOutput(ctx, experienceId, placeId).Execute()
+> GetWorldExperiencePlaceStudioOutputResponse GetWorldExperiencePlaceStudioOutput(ctx, experienceId, placeId).Since(since).ServerId(serverId).Level(level).Scope(scope).Limit(limit).Execute()
 
 Server Output (print, warnings, errors) after a cursor: every line of cloud tests, errors of live servers (scope=all). Kept 24 hours.
 
@@ -1012,10 +1042,15 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    since := float32(8.14) // float32 |  (optional)
+    serverId := "serverId_example" // string |  (optional)
+    level := "level_example" // string |  (optional)
+    scope := "scope_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioOutput(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioOutput(context.Background(), experienceId, placeId).Since(since).ServerId(serverId).Level(level).Scope(scope).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.GetWorldExperiencePlaceStudioOutput``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1043,6 +1078,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **since** | **float32** |  | 
+ **serverId** | **string** |  | 
+ **level** | **string** |  | 
+ **scope** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -1133,7 +1173,7 @@ Name | Type | Description  | Notes
 
 ## GetWorldExperiencePlaceStudioScript
 
-> GetWorldExperiencePlaceStudioScriptResponse GetWorldExperiencePlaceStudioScript(ctx, experienceId, placeId).Execute()
+> GetWorldExperiencePlaceStudioScriptResponse GetWorldExperiencePlaceStudioScript(ctx, experienceId, placeId).Path(path).Execute()
 
 A script's current source, your draft of it (if any, with whether someone committed since) and the lint of each.
 
@@ -1152,10 +1192,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    path := "path_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioScript(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioScript(context.Background(), experienceId, placeId).Path(path).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.GetWorldExperiencePlaceStudioScript``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1183,6 +1224,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **path** | **string** |  | 
 
 ### Return type
 
@@ -1203,7 +1245,7 @@ Name | Type | Description  | Notes
 
 ## GetWorldExperiencePlaceStudioSnapshot
 
-> GetWorldExperiencePlaceStudioSnapshotResponse GetWorldExperiencePlaceStudioSnapshot(ctx, experienceId, placeId).Execute()
+> GetWorldExperiencePlaceStudioSnapshotResponse GetWorldExperiencePlaceStudioSnapshot(ctx, experienceId, placeId).Path(path).View(view).Labels(labels).Execute()
 
 A plan (top) or front drawing of the parts under a path as SVG, with bounds, spawns and unanchored parts that will fall.
 
@@ -1222,10 +1264,13 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    path := "path_example" // string |  (optional)
+    view := "view_example" // string |  (optional)
+    labels := "labels_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioSnapshot(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioSnapshot(context.Background(), experienceId, placeId).Path(path).View(view).Labels(labels).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.GetWorldExperiencePlaceStudioSnapshot``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1253,6 +1298,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **path** | **string** |  | 
+ **view** | **string** |  | 
+ **labels** | **string** |  | 
 
 ### Return type
 
@@ -1273,7 +1321,7 @@ Name | Type | Description  | Notes
 
 ## GetWorldExperiencePlaceStudioTree
 
-> GetWorldExperiencePlaceStudioTreeResponse GetWorldExperiencePlaceStudioTree(ctx, experienceId, placeId).Execute()
+> GetWorldExperiencePlaceStudioTreeResponse GetWorldExperiencePlaceStudioTree(ctx, experienceId, placeId).Path(path).Depth(depth).Execute()
 
 The live instance tree (what every open Studio shows) by dotted path, depth levels down (default 3, max 12).
 
@@ -1292,10 +1340,12 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    path := "path_example" // string |  (optional)
+    depth := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioTree(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.GetWorldExperiencePlaceStudioTree(context.Background(), experienceId, placeId).Path(path).Depth(depth).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.GetWorldExperiencePlaceStudioTree``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1323,6 +1373,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **path** | **string** |  | 
+ **depth** | **float32** |  | 
 
 ### Return type
 
@@ -1343,7 +1395,7 @@ Name | Type | Description  | Notes
 
 ## GetWorldStudioClass
 
-> GetWorldStudioClassResponse GetWorldStudioClass(ctx).Execute()
+> GetWorldStudioClassResponse GetWorldStudioClass(ctx).Name(name).Execute()
 
 The engine's class table: insertable classes, services, and for ?name= one class with every property, its type, default and the exact JSON a place (and a studio edit) takes.
 
@@ -1360,10 +1412,11 @@ import (
 )
 
 func main() {
+    name := "name_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.GetWorldStudioClass(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.GetWorldStudioClass(context.Background()).Name(name).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.GetWorldStudioClass``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1375,12 +1428,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetWorldStudioClassRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **name** | **string** |  | 
 
 ### Return type
 
@@ -1401,7 +1458,7 @@ Other parameters are passed through a pointer to a apiGetWorldStudioClassRequest
 
 ## ListWorldExperienceAssets
 
-> ListWorldExperienceAssetsResponse ListWorldExperienceAssets(ctx, experienceId).Execute()
+> ListWorldExperienceAssetsResponse ListWorldExperienceAssets(ctx, experienceId).Limit(limit).Execute()
 
 Meshes imported into this experience, newest first: paths, phone LOD, bounds, hull size, budget report, moderation (pending until a reviewed publish uses them) and a URL you can load now.
 
@@ -1419,10 +1476,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.ListWorldExperienceAssets(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.ListWorldExperienceAssets(context.Background(), experienceId).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.ListWorldExperienceAssets``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1448,6 +1506,7 @@ Other parameters are passed through a pointer to a apiListWorldExperienceAssetsR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -1468,7 +1527,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperiencePlaceStudioScript
 
-> UpdateWorldExperiencePlaceStudioScriptResponse UpdateWorldExperiencePlaceStudioScript(ctx, experienceId, placeId).Execute()
+> UpdateWorldExperiencePlaceStudioScriptResponse UpdateWorldExperiencePlaceStudioScript(ctx, experienceId, placeId).UpdateWorldExperiencePlaceStudioScriptRequest(updateWorldExperiencePlaceStudioScriptRequest).Execute()
 
 Save your draft of a script (the place does not change until you commit). Returns lint and the diff from the current source.
 
@@ -1487,10 +1546,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    updateWorldExperiencePlaceStudioScriptRequest := *openapiclient.NewUpdateWorldExperiencePlaceStudioScriptRequest("Path_example", "Source_example") // UpdateWorldExperiencePlaceStudioScriptRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsStudioApi.UpdateWorldExperiencePlaceStudioScript(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsStudioApi.UpdateWorldExperiencePlaceStudioScript(context.Background(), experienceId, placeId).UpdateWorldExperiencePlaceStudioScriptRequest(updateWorldExperiencePlaceStudioScriptRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsStudioApi.UpdateWorldExperiencePlaceStudioScript``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1518,6 +1578,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateWorldExperiencePlaceStudioScriptRequest** | **UpdateWorldExperiencePlaceStudioScriptRequest** |  | 
 
 ### Return type
 
@@ -1529,7 +1590,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

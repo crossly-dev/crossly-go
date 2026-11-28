@@ -4,21 +4,25 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**CreateWebhook**](WebhooksApi.md#CreateWebhook) | **Post** /v1/webhooks | Register a webhook endpoint (returns the signing secret once).
+[**CreateWebhook**](WebhooksApi.md#CreateWebhook) | **Post** /v1/webhooks | Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false &#x3D; automation only (notify.* steps). Returns the signing secret once (json).
 [**CreateWebhookDeliveryRedeliver**](WebhooksApi.md#CreateWebhookDeliveryRedeliver) | **Post** /v1/webhooks/{id}/deliveries/{deliveryId}/redeliver | Redeliver one past delivery: a new delivery (new Crossly-Delivery-Id) of the same event id and payload.
-[**CreateWebhookTest**](WebhooksApi.md#CreateWebhookTest) | **Post** /v1/webhooks/{id}/test | Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
+[**CreateWebhookRotateSecret**](WebhooksApi.md#CreateWebhookRotateSecret) | **Post** /v1/webhooks/{id}/rotate-secret | Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+[**CreateWebhookTest**](WebhooksApi.md#CreateWebhookTest) | **Post** /v1/webhooks/{id}/test | Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
 [**DeleteWebhook**](WebhooksApi.md#DeleteWebhook) | **Delete** /v1/webhooks/{id} | Delete a webhook endpoint.
 [**GetWebhookStream**](WebhooksApi.md#GetWebhookStream) | **Get** /v1/webhooks/stream | Stream this account&#39;s webhook events as they happen (SSE).
 [**ListWebhookDeliveries**](WebhooksApi.md#ListWebhookDeliveries) | **Get** /v1/webhooks/{id}/deliveries | List deliveries to one webhook (30 days, newest first): event, status, attempts, last HTTP status and error, payload.
-[**ListWebhooks**](WebhooksApi.md#ListWebhooks) | **Get** /v1/webhooks | List your registered webhook endpoints.
+[**ListWebhookEvents**](WebhooksApi.md#ListWebhookEvents) | **Get** /v1/webhooks/events | List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+[**ListWebhookTypes**](WebhooksApi.md#ListWebhookTypes) | **Get** /v1/webhooks/types | List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+[**ListWebhooks**](WebhooksApi.md#ListWebhooks) | **Get** /v1/webhooks | List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing&#x3D;true, page, pageSize.
+[**UpdateWebhook**](WebhooksApi.md#UpdateWebhook) | **Patch** /v1/webhooks/{id} | Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
 
 
 
 ## CreateWebhook
 
-> CreateWebhookResponse CreateWebhook(ctx).Execute()
+> CreateWebhookResponse CreateWebhook(ctx).CreateWebhookRequest(createWebhookRequest).Execute()
 
-Register a webhook endpoint (returns the signing secret once).
+Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
 
 ### Example
 
@@ -33,10 +37,11 @@ import (
 )
 
 func main() {
+    createWebhookRequest := *openapiclient.NewCreateWebhookRequest() // CreateWebhookRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WebhooksApi.CreateWebhook(context.Background()).Execute()
+    resp, r, err := apiClient.WebhooksApi.CreateWebhook(context.Background()).CreateWebhookRequest(createWebhookRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WebhooksApi.CreateWebhook``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -48,12 +53,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWebhookRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWebhookRequest** | **CreateWebhookRequest** |  | 
 
 ### Return type
 
@@ -65,7 +74,7 @@ Other parameters are passed through a pointer to a apiCreateWebhookRequest struc
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -142,11 +151,13 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateWebhookTest
+## CreateWebhookRotateSecret
 
-> CreateWebhookTestResponse CreateWebhookTest(ctx, id).Execute()
+> CreateWebhookRotateSecretResponse CreateWebhookRotateSecret(ctx, id).Execute()
 
-Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+
+
 
 ### Example
 
@@ -165,7 +176,75 @@ func main() {
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WebhooksApi.CreateWebhookTest(context.Background(), id).Execute()
+    resp, r, err := apiClient.WebhooksApi.CreateWebhookRotateSecret(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `WebhooksApi.CreateWebhookRotateSecret``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateWebhookRotateSecret`: CreateWebhookRotateSecretResponse
+    fmt.Fprintf(os.Stdout, "Response from `WebhooksApi.CreateWebhookRotateSecret`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateWebhookRotateSecretRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**CreateWebhookRotateSecretResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateWebhookTest
+
+> CreateWebhookTestResponse CreateWebhookTest(ctx, id).CreateWebhookTestRequest(createWebhookTestRequest).Execute()
+
+Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createWebhookTestRequest := *openapiclient.NewCreateWebhookTestRequest() // CreateWebhookTestRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.WebhooksApi.CreateWebhookTest(context.Background(), id).CreateWebhookTestRequest(createWebhookTestRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WebhooksApi.CreateWebhookTest``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -191,6 +270,7 @@ Other parameters are passed through a pointer to a apiCreateWebhookTestRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWebhookTestRequest** | **CreateWebhookTestRequest** |  | 
 
 ### Return type
 
@@ -202,7 +282,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -407,11 +487,127 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ListWebhookEvents
+
+> ListWebhookEventsResponse ListWebhookEvents(ctx).Execute()
+
+List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.WebhooksApi.ListWebhookEvents(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `WebhooksApi.ListWebhookEvents``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListWebhookEvents`: ListWebhookEventsResponse
+    fmt.Fprintf(os.Stdout, "Response from `WebhooksApi.ListWebhookEvents`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListWebhookEventsRequest struct via the builder pattern
+
+
+### Return type
+
+**ListWebhookEventsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListWebhookTypes
+
+> ListWebhookTypesResponse ListWebhookTypes(ctx).Execute()
+
+List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.WebhooksApi.ListWebhookTypes(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `WebhooksApi.ListWebhookTypes``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListWebhookTypes`: ListWebhookTypesResponse
+    fmt.Fprintf(os.Stdout, "Response from `WebhooksApi.ListWebhookTypes`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListWebhookTypesRequest struct via the builder pattern
+
+
+### Return type
+
+**ListWebhookTypesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## ListWebhooks
 
 > ListWebhooksResponse ListWebhooks(ctx).Execute()
 
-List your registered webhook endpoints.
+List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing=true, page, pageSize.
 
 ### Example
 
@@ -459,6 +655,75 @@ Other parameters are passed through a pointer to a apiListWebhooksRequest struct
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateWebhook
+
+> UpdateWebhookResponse UpdateWebhook(ctx, id).UpdateWebhookRequest(updateWebhookRequest).Execute()
+
+Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateWebhookRequest := *openapiclient.NewUpdateWebhookRequest() // UpdateWebhookRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.WebhooksApi.UpdateWebhook(context.Background(), id).UpdateWebhookRequest(updateWebhookRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `WebhooksApi.UpdateWebhook``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateWebhook`: UpdateWebhookResponse
+    fmt.Fprintf(os.Stdout, "Response from `WebhooksApi.UpdateWebhook`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateWebhookRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **updateWebhookRequest** | **UpdateWebhookRequest** |  | 
+
+### Return type
+
+**UpdateWebhookResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

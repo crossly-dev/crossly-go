@@ -192,8 +192,13 @@ type ApiCreateListingCommandCompleteRequest struct {
 	ctx context.Context
 	ApiService *AppManagedListingsApiService
 	id string
+	createListingCommandCompleteRequest *CreateListingCommandCompleteRequest
 }
 
+func (r ApiCreateListingCommandCompleteRequest) CreateListingCommandCompleteRequest(createListingCommandCompleteRequest CreateListingCommandCompleteRequest) ApiCreateListingCommandCompleteRequest {
+	r.createListingCommandCompleteRequest = &createListingCommandCompleteRequest
+	return r
+}
 
 func (r ApiCreateListingCommandCompleteRequest) Execute() (*ListListingCommandsItem, *http.Response, error) {
 	return r.ApiService.CreateListingCommandCompleteExecute(r)
@@ -237,7 +242,7 @@ func (a *AppManagedListingsApiService) CreateListingCommandCompleteExecute(r Api
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -253,6 +258,8 @@ func (a *AppManagedListingsApiService) CreateListingCommandCompleteExecute(r Api
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createListingCommandCompleteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -353,8 +360,13 @@ type ApiCreateListingCommandFailRequest struct {
 	ctx context.Context
 	ApiService *AppManagedListingsApiService
 	id string
+	createListingCommandFailRequest *CreateListingCommandFailRequest
 }
 
+func (r ApiCreateListingCommandFailRequest) CreateListingCommandFailRequest(createListingCommandFailRequest CreateListingCommandFailRequest) ApiCreateListingCommandFailRequest {
+	r.createListingCommandFailRequest = &createListingCommandFailRequest
+	return r
+}
 
 func (r ApiCreateListingCommandFailRequest) Execute() (*ListListingCommandsItem, *http.Response, error) {
 	return r.ApiService.CreateListingCommandFailExecute(r)
@@ -396,9 +408,12 @@ func (a *AppManagedListingsApiService) CreateListingCommandFailExecute(r ApiCrea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createListingCommandFailRequest == nil {
+		return localVarReturnValue, nil, reportError("createListingCommandFailRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -414,6 +429,8 @@ func (a *AppManagedListingsApiService) CreateListingCommandFailExecute(r ApiCrea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createListingCommandFailRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -514,8 +531,13 @@ type ApiCreateListingEventRequest struct {
 	ctx context.Context
 	ApiService *AppManagedListingsApiService
 	id string
+	createListingEventRequest *CreateListingEventRequest
 }
 
+func (r ApiCreateListingEventRequest) CreateListingEventRequest(createListingEventRequest CreateListingEventRequest) ApiCreateListingEventRequest {
+	r.createListingEventRequest = &createListingEventRequest
+	return r
+}
 
 func (r ApiCreateListingEventRequest) Execute() (*CreateListingEventResponse, *http.Response, error) {
 	return r.ApiService.CreateListingEventExecute(r)
@@ -559,9 +581,12 @@ func (a *AppManagedListingsApiService) CreateListingEventExecute(r ApiCreateList
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createListingEventRequest == nil {
+		return localVarReturnValue, nil, reportError("createListingEventRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -577,6 +602,8 @@ func (a *AppManagedListingsApiService) CreateListingEventExecute(r ApiCreateList
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createListingEventRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -676,8 +703,13 @@ func (a *AppManagedListingsApiService) CreateListingEventExecute(r ApiCreateList
 type ApiCreateListingEvent2Request struct {
 	ctx context.Context
 	ApiService *AppManagedListingsApiService
+	createListingEvent2Request *CreateListingEvent2Request
 }
 
+func (r ApiCreateListingEvent2Request) CreateListingEvent2Request(createListingEvent2Request CreateListingEvent2Request) ApiCreateListingEvent2Request {
+	r.createListingEvent2Request = &createListingEvent2Request
+	return r
+}
 
 func (r ApiCreateListingEvent2Request) Execute() (*CreateListingEvent2Response, *http.Response, error) {
 	return r.ApiService.CreateListingEvent2Execute(r)
@@ -716,9 +748,12 @@ func (a *AppManagedListingsApiService) CreateListingEvent2Execute(r ApiCreateLis
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createListingEvent2Request == nil {
+		return localVarReturnValue, nil, reportError("createListingEvent2Request is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -734,6 +769,8 @@ func (a *AppManagedListingsApiService) CreateListingEvent2Execute(r ApiCreateLis
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createListingEvent2Request
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -833,8 +870,13 @@ func (a *AppManagedListingsApiService) CreateListingEvent2Execute(r ApiCreateLis
 type ApiCreateListingLinkRequest struct {
 	ctx context.Context
 	ApiService *AppManagedListingsApiService
+	createListingLinkRequest *CreateListingLinkRequest
 }
 
+func (r ApiCreateListingLinkRequest) CreateListingLinkRequest(createListingLinkRequest CreateListingLinkRequest) ApiCreateListingLinkRequest {
+	r.createListingLinkRequest = &createListingLinkRequest
+	return r
+}
 
 func (r ApiCreateListingLinkRequest) Execute() (*CreateListingLinkResponse, *http.Response, error) {
 	return r.ApiService.CreateListingLinkExecute(r)
@@ -875,9 +917,12 @@ func (a *AppManagedListingsApiService) CreateListingLinkExecute(r ApiCreateListi
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createListingLinkRequest == nil {
+		return localVarReturnValue, nil, reportError("createListingLinkRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -893,6 +938,8 @@ func (a *AppManagedListingsApiService) CreateListingLinkExecute(r ApiCreateListi
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createListingLinkRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -992,8 +1039,13 @@ func (a *AppManagedListingsApiService) CreateListingLinkExecute(r ApiCreateListi
 type ApiCreateListingLinkBulkRequest struct {
 	ctx context.Context
 	ApiService *AppManagedListingsApiService
+	createListingLinkBulkRequest *CreateListingLinkBulkRequest
 }
 
+func (r ApiCreateListingLinkBulkRequest) CreateListingLinkBulkRequest(createListingLinkBulkRequest CreateListingLinkBulkRequest) ApiCreateListingLinkBulkRequest {
+	r.createListingLinkBulkRequest = &createListingLinkBulkRequest
+	return r
+}
 
 func (r ApiCreateListingLinkBulkRequest) Execute() (*CreateListingLinkBulkResponse, *http.Response, error) {
 	return r.ApiService.CreateListingLinkBulkExecute(r)
@@ -1032,9 +1084,12 @@ func (a *AppManagedListingsApiService) CreateListingLinkBulkExecute(r ApiCreateL
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createListingLinkBulkRequest == nil {
+		return localVarReturnValue, nil, reportError("createListingLinkBulkRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1050,6 +1105,8 @@ func (a *AppManagedListingsApiService) CreateListingLinkBulkExecute(r ApiCreateL
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createListingLinkBulkRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1151,8 +1208,13 @@ type ApiCreateListingPlatformRecloneRequest struct {
 	ApiService *AppManagedListingsApiService
 	id string
 	platform string
+	createListingPlatformRecloneRequest *CreateListingPlatformRecloneRequest
 }
 
+func (r ApiCreateListingPlatformRecloneRequest) CreateListingPlatformRecloneRequest(createListingPlatformRecloneRequest CreateListingPlatformRecloneRequest) ApiCreateListingPlatformRecloneRequest {
+	r.createListingPlatformRecloneRequest = &createListingPlatformRecloneRequest
+	return r
+}
 
 func (r ApiCreateListingPlatformRecloneRequest) Execute() (*CreateListingPlatformRecloneResponse, *http.Response, error) {
 	return r.ApiService.CreateListingPlatformRecloneExecute(r)
@@ -1201,7 +1263,7 @@ func (a *AppManagedListingsApiService) CreateListingPlatformRecloneExecute(r Api
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1217,6 +1279,8 @@ func (a *AppManagedListingsApiService) CreateListingPlatformRecloneExecute(r Api
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createListingPlatformRecloneRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1648,8 +1712,13 @@ type ApiCreateListingPlatformTakeOverRequest struct {
 	ApiService *AppManagedListingsApiService
 	id string
 	platform string
+	createOrderTakeOverRequest *CreateOrderTakeOverRequest
 }
 
+func (r ApiCreateListingPlatformTakeOverRequest) CreateOrderTakeOverRequest(createOrderTakeOverRequest CreateOrderTakeOverRequest) ApiCreateListingPlatformTakeOverRequest {
+	r.createOrderTakeOverRequest = &createOrderTakeOverRequest
+	return r
+}
 
 func (r ApiCreateListingPlatformTakeOverRequest) Execute() (*CreateListingPlatformTakeOverResponse, *http.Response, error) {
 	return r.ApiService.CreateListingPlatformTakeOverExecute(r)
@@ -1698,7 +1767,7 @@ func (a *AppManagedListingsApiService) CreateListingPlatformTakeOverExecute(r Ap
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1714,6 +1783,8 @@ func (a *AppManagedListingsApiService) CreateListingPlatformTakeOverExecute(r Ap
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderTakeOverRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1974,8 +2045,13 @@ func (a *AppManagedListingsApiService) CreateListingUnlinkExecute(r ApiCreateLis
 type ApiCreateOrderEventRequest struct {
 	ctx context.Context
 	ApiService *AppManagedListingsApiService
+	createOrderEventRequest *CreateOrderEventRequest
 }
 
+func (r ApiCreateOrderEventRequest) CreateOrderEventRequest(createOrderEventRequest CreateOrderEventRequest) ApiCreateOrderEventRequest {
+	r.createOrderEventRequest = &createOrderEventRequest
+	return r
+}
 
 func (r ApiCreateOrderEventRequest) Execute() (*CreateOrderEventResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderEventExecute(r)
@@ -2014,9 +2090,12 @@ func (a *AppManagedListingsApiService) CreateOrderEventExecute(r ApiCreateOrderE
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createOrderEventRequest == nil {
+		return localVarReturnValue, nil, reportError("createOrderEventRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2032,6 +2111,8 @@ func (a *AppManagedListingsApiService) CreateOrderEventExecute(r ApiCreateOrderE
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderEventRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2132,8 +2213,13 @@ type ApiCreateOrderTakeOverRequest struct {
 	ctx context.Context
 	ApiService *AppManagedListingsApiService
 	id string
+	createOrderTakeOverRequest *CreateOrderTakeOverRequest
 }
 
+func (r ApiCreateOrderTakeOverRequest) CreateOrderTakeOverRequest(createOrderTakeOverRequest CreateOrderTakeOverRequest) ApiCreateOrderTakeOverRequest {
+	r.createOrderTakeOverRequest = &createOrderTakeOverRequest
+	return r
+}
 
 func (r ApiCreateOrderTakeOverRequest) Execute() (*CreateOrderTakeOverResponse, *http.Response, error) {
 	return r.ApiService.CreateOrderTakeOverExecute(r)
@@ -2177,7 +2263,7 @@ func (a *AppManagedListingsApiService) CreateOrderTakeOverExecute(r ApiCreateOrd
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2193,6 +2279,8 @@ func (a *AppManagedListingsApiService) CreateOrderTakeOverExecute(r ApiCreateOrd
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createOrderTakeOverRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

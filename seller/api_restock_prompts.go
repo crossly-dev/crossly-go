@@ -192,8 +192,13 @@ type ApiCreateRestockPromptRepublishRequest struct {
 	ctx context.Context
 	ApiService *RestockPromptsApiService
 	id string
+	createRestockPromptRepublishRequest *CreateRestockPromptRepublishRequest
 }
 
+func (r ApiCreateRestockPromptRepublishRequest) CreateRestockPromptRepublishRequest(createRestockPromptRepublishRequest CreateRestockPromptRepublishRequest) ApiCreateRestockPromptRepublishRequest {
+	r.createRestockPromptRepublishRequest = &createRestockPromptRepublishRequest
+	return r
+}
 
 func (r ApiCreateRestockPromptRepublishRequest) Execute() (*CreateRestockPromptRepublishResponse, *http.Response, error) {
 	return r.ApiService.CreateRestockPromptRepublishExecute(r)
@@ -235,9 +240,12 @@ func (a *RestockPromptsApiService) CreateRestockPromptRepublishExecute(r ApiCrea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createRestockPromptRepublishRequest == nil {
+		return localVarReturnValue, nil, reportError("createRestockPromptRepublishRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -253,6 +261,8 @@ func (a *RestockPromptsApiService) CreateRestockPromptRepublishExecute(r ApiCrea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createRestockPromptRepublishRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -360,12 +370,14 @@ func (r ApiGetRestockPromptSettingRequest) Execute() (*GetRestockPromptSettingRe
 }
 
 /*
-GetRestockPromptSetting Whether restocked items are republished automatically.
+GetRestockPromptSetting Deprecated: whether every platform account of the store republishes restocked items automatically.
 
-autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically.
+autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically. The setting is per platform account now (GET /api/v1/channel-accounts/:accountId/settings → restock.autoRepublish); this reads true only while every account of the store has it on. Removed next release.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGetRestockPromptSettingRequest
+
+Deprecated
 */
 func (a *RestockPromptsApiService) GetRestockPromptSetting(ctx context.Context) ApiGetRestockPromptSettingRequest {
 	return ApiGetRestockPromptSettingRequest{
@@ -376,6 +388,7 @@ func (a *RestockPromptsApiService) GetRestockPromptSetting(ctx context.Context) 
 
 // Execute executes the request
 //  @return GetRestockPromptSettingResponse
+// Deprecated
 func (a *RestockPromptsApiService) GetRestockPromptSettingExecute(r ApiGetRestockPromptSettingRequest) (*GetRestockPromptSettingResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -681,10 +694,12 @@ func (r ApiUpdateRestockPromptSettingRequest) Execute() (*GetRestockPromptSettin
 }
 
 /*
-UpdateRestockPromptSetting Turn automatic republish of restocked items on or off.
+UpdateRestockPromptSetting Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiUpdateRestockPromptSettingRequest
+
+Deprecated
 */
 func (a *RestockPromptsApiService) UpdateRestockPromptSetting(ctx context.Context) ApiUpdateRestockPromptSettingRequest {
 	return ApiUpdateRestockPromptSettingRequest{
@@ -695,6 +710,7 @@ func (a *RestockPromptsApiService) UpdateRestockPromptSetting(ctx context.Contex
 
 // Execute executes the request
 //  @return GetRestockPromptSettingResponse
+// Deprecated
 func (a *RestockPromptsApiService) UpdateRestockPromptSettingExecute(r ApiUpdateRestockPromptSettingRequest) (*GetRestockPromptSettingResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut

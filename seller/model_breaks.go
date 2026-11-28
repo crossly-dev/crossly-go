@@ -197,6 +197,258 @@ func (v *NullableCreateBreakDrawResponseData) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateBreakRequest struct for CreateBreakRequest
+type CreateBreakRequest struct {
+	ListingSlug string `json:"listingSlug"`
+	Title string `json:"title"`
+	Format string `json:"format"`
+	Spots interface{} `json:"spots"`
+	Product *string `json:"product,omitempty"`
+	StreamId *string `json:"streamId,omitempty"`
+}
+
+// NewCreateBreakRequest instantiates a new CreateBreakRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBreakRequest(listingSlug string, title string, format string, spots interface{}) *CreateBreakRequest {
+	this := CreateBreakRequest{}
+	this.ListingSlug = listingSlug
+	this.Title = title
+	this.Format = format
+	this.Spots = spots
+	return &this
+}
+
+// NewCreateBreakRequestWithDefaults instantiates a new CreateBreakRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBreakRequestWithDefaults() *CreateBreakRequest {
+	this := CreateBreakRequest{}
+	return &this
+}
+
+// GetListingSlug returns the ListingSlug field value
+func (o *CreateBreakRequest) GetListingSlug() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ListingSlug
+}
+
+// GetListingSlugOk returns a tuple with the ListingSlug field value
+// and a boolean to check if the value has been set.
+func (o *CreateBreakRequest) GetListingSlugOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ListingSlug, true
+}
+
+// SetListingSlug sets field value
+func (o *CreateBreakRequest) SetListingSlug(v string) {
+	o.ListingSlug = v
+}
+
+// GetTitle returns the Title field value
+func (o *CreateBreakRequest) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *CreateBreakRequest) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *CreateBreakRequest) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetFormat returns the Format field value
+func (o *CreateBreakRequest) GetFormat() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Format
+}
+
+// GetFormatOk returns a tuple with the Format field value
+// and a boolean to check if the value has been set.
+func (o *CreateBreakRequest) GetFormatOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Format, true
+}
+
+// SetFormat sets field value
+func (o *CreateBreakRequest) SetFormat(v string) {
+	o.Format = v
+}
+
+// GetSpots returns the Spots field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *CreateBreakRequest) GetSpots() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+
+	return o.Spots
+}
+
+// GetSpotsOk returns a tuple with the Spots field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBreakRequest) GetSpotsOk() (*interface{}, bool) {
+	if o == nil || o.Spots == nil {
+		return nil, false
+	}
+	return &o.Spots, true
+}
+
+// SetSpots sets field value
+func (o *CreateBreakRequest) SetSpots(v interface{}) {
+	o.Spots = v
+}
+
+// GetProduct returns the Product field value if set, zero value otherwise.
+func (o *CreateBreakRequest) GetProduct() string {
+	if o == nil || o.Product == nil {
+		var ret string
+		return ret
+	}
+	return *o.Product
+}
+
+// GetProductOk returns a tuple with the Product field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBreakRequest) GetProductOk() (*string, bool) {
+	if o == nil || o.Product == nil {
+		return nil, false
+	}
+	return o.Product, true
+}
+
+// HasProduct returns a boolean if a field has been set.
+func (o *CreateBreakRequest) HasProduct() bool {
+	if o != nil && o.Product != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetProduct gets a reference to the given string and assigns it to the Product field.
+func (o *CreateBreakRequest) SetProduct(v string) {
+	o.Product = &v
+}
+
+// GetStreamId returns the StreamId field value if set, zero value otherwise.
+func (o *CreateBreakRequest) GetStreamId() string {
+	if o == nil || o.StreamId == nil {
+		var ret string
+		return ret
+	}
+	return *o.StreamId
+}
+
+// GetStreamIdOk returns a tuple with the StreamId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBreakRequest) GetStreamIdOk() (*string, bool) {
+	if o == nil || o.StreamId == nil {
+		return nil, false
+	}
+	return o.StreamId, true
+}
+
+// HasStreamId returns a boolean if a field has been set.
+func (o *CreateBreakRequest) HasStreamId() bool {
+	if o != nil && o.StreamId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStreamId gets a reference to the given string and assigns it to the StreamId field.
+func (o *CreateBreakRequest) SetStreamId(v string) {
+	o.StreamId = &v
+}
+
+func (o CreateBreakRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["listingSlug"] = o.ListingSlug
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if true {
+		toSerialize["format"] = o.Format
+	}
+	if o.Spots != nil {
+		toSerialize["spots"] = o.Spots
+	}
+	if o.Product != nil {
+		toSerialize["product"] = o.Product
+	}
+	if o.StreamId != nil {
+		toSerialize["streamId"] = o.StreamId
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBreakRequest struct {
+	value *CreateBreakRequest
+	isSet bool
+}
+
+func (v NullableCreateBreakRequest) Get() *CreateBreakRequest {
+	return v.value
+}
+
+func (v *NullableCreateBreakRequest) Set(val *CreateBreakRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBreakRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBreakRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBreakRequest(val *CreateBreakRequest) *NullableCreateBreakRequest {
+	return &NullableCreateBreakRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBreakRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBreakRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateBreakResponse struct for CreateBreakResponse
 type CreateBreakResponse struct {
 	Data IdResponse `json:"data"`
@@ -284,6 +536,97 @@ func (v NullableCreateBreakResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableCreateBreakResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateBreakSpotHitRequest struct for CreateBreakSpotHitRequest
+type CreateBreakSpotHitRequest struct {
+	Hits string `json:"hits"`
+}
+
+// NewCreateBreakSpotHitRequest instantiates a new CreateBreakSpotHitRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBreakSpotHitRequest(hits string) *CreateBreakSpotHitRequest {
+	this := CreateBreakSpotHitRequest{}
+	this.Hits = hits
+	return &this
+}
+
+// NewCreateBreakSpotHitRequestWithDefaults instantiates a new CreateBreakSpotHitRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBreakSpotHitRequestWithDefaults() *CreateBreakSpotHitRequest {
+	this := CreateBreakSpotHitRequest{}
+	return &this
+}
+
+// GetHits returns the Hits field value
+func (o *CreateBreakSpotHitRequest) GetHits() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Hits
+}
+
+// GetHitsOk returns a tuple with the Hits field value
+// and a boolean to check if the value has been set.
+func (o *CreateBreakSpotHitRequest) GetHitsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Hits, true
+}
+
+// SetHits sets field value
+func (o *CreateBreakSpotHitRequest) SetHits(v string) {
+	o.Hits = v
+}
+
+func (o CreateBreakSpotHitRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["hits"] = o.Hits
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBreakSpotHitRequest struct {
+	value *CreateBreakSpotHitRequest
+	isSet bool
+}
+
+func (v NullableCreateBreakSpotHitRequest) Get() *CreateBreakSpotHitRequest {
+	return v.value
+}
+
+func (v *NullableCreateBreakSpotHitRequest) Set(val *CreateBreakSpotHitRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBreakSpotHitRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBreakSpotHitRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBreakSpotHitRequest(val *CreateBreakSpotHitRequest) *NullableCreateBreakSpotHitRequest {
+	return &NullableCreateBreakSpotHitRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBreakSpotHitRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBreakSpotHitRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

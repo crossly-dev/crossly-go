@@ -14,6 +14,133 @@ import (
 	"encoding/json"
 )
 
+// CreateLiveShipmentShipRequest struct for CreateLiveShipmentShipRequest
+type CreateLiveShipmentShipRequest struct {
+	TrackingNumber string `json:"trackingNumber"`
+	Carrier *string `json:"carrier,omitempty"`
+}
+
+// NewCreateLiveShipmentShipRequest instantiates a new CreateLiveShipmentShipRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateLiveShipmentShipRequest(trackingNumber string) *CreateLiveShipmentShipRequest {
+	this := CreateLiveShipmentShipRequest{}
+	this.TrackingNumber = trackingNumber
+	return &this
+}
+
+// NewCreateLiveShipmentShipRequestWithDefaults instantiates a new CreateLiveShipmentShipRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateLiveShipmentShipRequestWithDefaults() *CreateLiveShipmentShipRequest {
+	this := CreateLiveShipmentShipRequest{}
+	return &this
+}
+
+// GetTrackingNumber returns the TrackingNumber field value
+func (o *CreateLiveShipmentShipRequest) GetTrackingNumber() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TrackingNumber
+}
+
+// GetTrackingNumberOk returns a tuple with the TrackingNumber field value
+// and a boolean to check if the value has been set.
+func (o *CreateLiveShipmentShipRequest) GetTrackingNumberOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TrackingNumber, true
+}
+
+// SetTrackingNumber sets field value
+func (o *CreateLiveShipmentShipRequest) SetTrackingNumber(v string) {
+	o.TrackingNumber = v
+}
+
+// GetCarrier returns the Carrier field value if set, zero value otherwise.
+func (o *CreateLiveShipmentShipRequest) GetCarrier() string {
+	if o == nil || o.Carrier == nil {
+		var ret string
+		return ret
+	}
+	return *o.Carrier
+}
+
+// GetCarrierOk returns a tuple with the Carrier field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateLiveShipmentShipRequest) GetCarrierOk() (*string, bool) {
+	if o == nil || o.Carrier == nil {
+		return nil, false
+	}
+	return o.Carrier, true
+}
+
+// HasCarrier returns a boolean if a field has been set.
+func (o *CreateLiveShipmentShipRequest) HasCarrier() bool {
+	if o != nil && o.Carrier != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCarrier gets a reference to the given string and assigns it to the Carrier field.
+func (o *CreateLiveShipmentShipRequest) SetCarrier(v string) {
+	o.Carrier = &v
+}
+
+func (o CreateLiveShipmentShipRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["trackingNumber"] = o.TrackingNumber
+	}
+	if o.Carrier != nil {
+		toSerialize["carrier"] = o.Carrier
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateLiveShipmentShipRequest struct {
+	value *CreateLiveShipmentShipRequest
+	isSet bool
+}
+
+func (v NullableCreateLiveShipmentShipRequest) Get() *CreateLiveShipmentShipRequest {
+	return v.value
+}
+
+func (v *NullableCreateLiveShipmentShipRequest) Set(val *CreateLiveShipmentShipRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateLiveShipmentShipRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateLiveShipmentShipRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateLiveShipmentShipRequest(val *CreateLiveShipmentShipRequest) *NullableCreateLiveShipmentShipRequest {
+	return &NullableCreateLiveShipmentShipRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateLiveShipmentShipRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateLiveShipmentShipRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateLiveShipmentShipResponse struct for CreateLiveShipmentShipResponse
 type CreateLiveShipmentShipResponse struct {
 	Data ListLiveShipmentsItem `json:"data"`
@@ -767,6 +894,270 @@ func (v NullableCreateLiveStreamConnectionResponseDataCapabilities) MarshalJSON(
 }
 
 func (v *NullableCreateLiveStreamConnectionResponseDataCapabilities) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateLiveStreamRequest struct for CreateLiveStreamRequest
+type CreateLiveStreamRequest struct {
+	Title string `json:"title"`
+	ScheduledAt string `json:"scheduledAt"`
+	Description *string `json:"description,omitempty"`
+	CoverImageUrl *string `json:"coverImageUrl,omitempty"`
+	Category *string `json:"category,omitempty"`
+	PlatformListingIds []string `json:"platformListingIds,omitempty"`
+}
+
+// NewCreateLiveStreamRequest instantiates a new CreateLiveStreamRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateLiveStreamRequest(title string, scheduledAt string) *CreateLiveStreamRequest {
+	this := CreateLiveStreamRequest{}
+	this.Title = title
+	this.ScheduledAt = scheduledAt
+	return &this
+}
+
+// NewCreateLiveStreamRequestWithDefaults instantiates a new CreateLiveStreamRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateLiveStreamRequestWithDefaults() *CreateLiveStreamRequest {
+	this := CreateLiveStreamRequest{}
+	return &this
+}
+
+// GetTitle returns the Title field value
+func (o *CreateLiveStreamRequest) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *CreateLiveStreamRequest) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *CreateLiveStreamRequest) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetScheduledAt returns the ScheduledAt field value
+func (o *CreateLiveStreamRequest) GetScheduledAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ScheduledAt
+}
+
+// GetScheduledAtOk returns a tuple with the ScheduledAt field value
+// and a boolean to check if the value has been set.
+func (o *CreateLiveStreamRequest) GetScheduledAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ScheduledAt, true
+}
+
+// SetScheduledAt sets field value
+func (o *CreateLiveStreamRequest) SetScheduledAt(v string) {
+	o.ScheduledAt = v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise.
+func (o *CreateLiveStreamRequest) GetDescription() string {
+	if o == nil || o.Description == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateLiveStreamRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil || o.Description == nil {
+		return nil, false
+	}
+	return o.Description, true
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateLiveStreamRequest) HasDescription() bool {
+	if o != nil && o.Description != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given string and assigns it to the Description field.
+func (o *CreateLiveStreamRequest) SetDescription(v string) {
+	o.Description = &v
+}
+
+// GetCoverImageUrl returns the CoverImageUrl field value if set, zero value otherwise.
+func (o *CreateLiveStreamRequest) GetCoverImageUrl() string {
+	if o == nil || o.CoverImageUrl == nil {
+		var ret string
+		return ret
+	}
+	return *o.CoverImageUrl
+}
+
+// GetCoverImageUrlOk returns a tuple with the CoverImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateLiveStreamRequest) GetCoverImageUrlOk() (*string, bool) {
+	if o == nil || o.CoverImageUrl == nil {
+		return nil, false
+	}
+	return o.CoverImageUrl, true
+}
+
+// HasCoverImageUrl returns a boolean if a field has been set.
+func (o *CreateLiveStreamRequest) HasCoverImageUrl() bool {
+	if o != nil && o.CoverImageUrl != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCoverImageUrl gets a reference to the given string and assigns it to the CoverImageUrl field.
+func (o *CreateLiveStreamRequest) SetCoverImageUrl(v string) {
+	o.CoverImageUrl = &v
+}
+
+// GetCategory returns the Category field value if set, zero value otherwise.
+func (o *CreateLiveStreamRequest) GetCategory() string {
+	if o == nil || o.Category == nil {
+		var ret string
+		return ret
+	}
+	return *o.Category
+}
+
+// GetCategoryOk returns a tuple with the Category field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateLiveStreamRequest) GetCategoryOk() (*string, bool) {
+	if o == nil || o.Category == nil {
+		return nil, false
+	}
+	return o.Category, true
+}
+
+// HasCategory returns a boolean if a field has been set.
+func (o *CreateLiveStreamRequest) HasCategory() bool {
+	if o != nil && o.Category != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCategory gets a reference to the given string and assigns it to the Category field.
+func (o *CreateLiveStreamRequest) SetCategory(v string) {
+	o.Category = &v
+}
+
+// GetPlatformListingIds returns the PlatformListingIds field value if set, zero value otherwise.
+func (o *CreateLiveStreamRequest) GetPlatformListingIds() []string {
+	if o == nil || o.PlatformListingIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.PlatformListingIds
+}
+
+// GetPlatformListingIdsOk returns a tuple with the PlatformListingIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateLiveStreamRequest) GetPlatformListingIdsOk() ([]string, bool) {
+	if o == nil || o.PlatformListingIds == nil {
+		return nil, false
+	}
+	return o.PlatformListingIds, true
+}
+
+// HasPlatformListingIds returns a boolean if a field has been set.
+func (o *CreateLiveStreamRequest) HasPlatformListingIds() bool {
+	if o != nil && o.PlatformListingIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPlatformListingIds gets a reference to the given []string and assigns it to the PlatformListingIds field.
+func (o *CreateLiveStreamRequest) SetPlatformListingIds(v []string) {
+	o.PlatformListingIds = v
+}
+
+func (o CreateLiveStreamRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if true {
+		toSerialize["scheduledAt"] = o.ScheduledAt
+	}
+	if o.Description != nil {
+		toSerialize["description"] = o.Description
+	}
+	if o.CoverImageUrl != nil {
+		toSerialize["coverImageUrl"] = o.CoverImageUrl
+	}
+	if o.Category != nil {
+		toSerialize["category"] = o.Category
+	}
+	if o.PlatformListingIds != nil {
+		toSerialize["platformListingIds"] = o.PlatformListingIds
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateLiveStreamRequest struct {
+	value *CreateLiveStreamRequest
+	isSet bool
+}
+
+func (v NullableCreateLiveStreamRequest) Get() *CreateLiveStreamRequest {
+	return v.value
+}
+
+func (v *NullableCreateLiveStreamRequest) Set(val *CreateLiveStreamRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateLiveStreamRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateLiveStreamRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateLiveStreamRequest(val *CreateLiveStreamRequest) *NullableCreateLiveStreamRequest {
+	return &NullableCreateLiveStreamRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateLiveStreamRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateLiveStreamRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -3321,6 +3712,97 @@ func (v *NullableUpdateLiveStreamLineupItem) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// UpdateLiveStreamLineupRequest struct for UpdateLiveStreamLineupRequest
+type UpdateLiveStreamLineupRequest struct {
+	PlatformListingIds []string `json:"platformListingIds"`
+}
+
+// NewUpdateLiveStreamLineupRequest instantiates a new UpdateLiveStreamLineupRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateLiveStreamLineupRequest(platformListingIds []string) *UpdateLiveStreamLineupRequest {
+	this := UpdateLiveStreamLineupRequest{}
+	this.PlatformListingIds = platformListingIds
+	return &this
+}
+
+// NewUpdateLiveStreamLineupRequestWithDefaults instantiates a new UpdateLiveStreamLineupRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateLiveStreamLineupRequestWithDefaults() *UpdateLiveStreamLineupRequest {
+	this := UpdateLiveStreamLineupRequest{}
+	return &this
+}
+
+// GetPlatformListingIds returns the PlatformListingIds field value
+func (o *UpdateLiveStreamLineupRequest) GetPlatformListingIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.PlatformListingIds
+}
+
+// GetPlatformListingIdsOk returns a tuple with the PlatformListingIds field value
+// and a boolean to check if the value has been set.
+func (o *UpdateLiveStreamLineupRequest) GetPlatformListingIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PlatformListingIds, true
+}
+
+// SetPlatformListingIds sets field value
+func (o *UpdateLiveStreamLineupRequest) SetPlatformListingIds(v []string) {
+	o.PlatformListingIds = v
+}
+
+func (o UpdateLiveStreamLineupRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platformListingIds"] = o.PlatformListingIds
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateLiveStreamLineupRequest struct {
+	value *UpdateLiveStreamLineupRequest
+	isSet bool
+}
+
+func (v NullableUpdateLiveStreamLineupRequest) Get() *UpdateLiveStreamLineupRequest {
+	return v.value
+}
+
+func (v *NullableUpdateLiveStreamLineupRequest) Set(val *UpdateLiveStreamLineupRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateLiveStreamLineupRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateLiveStreamLineupRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateLiveStreamLineupRequest(val *UpdateLiveStreamLineupRequest) *NullableUpdateLiveStreamLineupRequest {
+	return &NullableUpdateLiveStreamLineupRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateLiveStreamLineupRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateLiveStreamLineupRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // UpdateLiveStreamLineupResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
 type UpdateLiveStreamLineupResponse struct {
 	// The rows.
@@ -3482,6 +3964,324 @@ func (v NullableUpdateLiveStreamLineupResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableUpdateLiveStreamLineupResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateLiveStreamRequest struct for UpdateLiveStreamRequest
+type UpdateLiveStreamRequest struct {
+	Title *string `json:"title,omitempty"`
+	Description NullableString `json:"description,omitempty"`
+	CoverImageUrl NullableString `json:"coverImageUrl,omitempty"`
+	Category NullableString `json:"category,omitempty"`
+	ScheduledAt *string `json:"scheduledAt,omitempty"`
+	ConnectionMethod NullableString `json:"connectionMethod,omitempty"`
+}
+
+// NewUpdateLiveStreamRequest instantiates a new UpdateLiveStreamRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateLiveStreamRequest() *UpdateLiveStreamRequest {
+	this := UpdateLiveStreamRequest{}
+	return &this
+}
+
+// NewUpdateLiveStreamRequestWithDefaults instantiates a new UpdateLiveStreamRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateLiveStreamRequestWithDefaults() *UpdateLiveStreamRequest {
+	this := UpdateLiveStreamRequest{}
+	return &this
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise.
+func (o *UpdateLiveStreamRequest) GetTitle() string {
+	if o == nil || o.Title == nil {
+		var ret string
+		return ret
+	}
+	return *o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateLiveStreamRequest) GetTitleOk() (*string, bool) {
+	if o == nil || o.Title == nil {
+		return nil, false
+	}
+	return o.Title, true
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *UpdateLiveStreamRequest) HasTitle() bool {
+	if o != nil && o.Title != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given string and assigns it to the Title field.
+func (o *UpdateLiveStreamRequest) SetTitle(v string) {
+	o.Title = &v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateLiveStreamRequest) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateLiveStreamRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *UpdateLiveStreamRequest) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *UpdateLiveStreamRequest) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *UpdateLiveStreamRequest) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *UpdateLiveStreamRequest) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetCoverImageUrl returns the CoverImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateLiveStreamRequest) GetCoverImageUrl() string {
+	if o == nil || o.CoverImageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CoverImageUrl.Get()
+}
+
+// GetCoverImageUrlOk returns a tuple with the CoverImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateLiveStreamRequest) GetCoverImageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CoverImageUrl.Get(), o.CoverImageUrl.IsSet()
+}
+
+// HasCoverImageUrl returns a boolean if a field has been set.
+func (o *UpdateLiveStreamRequest) HasCoverImageUrl() bool {
+	if o != nil && o.CoverImageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCoverImageUrl gets a reference to the given NullableString and assigns it to the CoverImageUrl field.
+func (o *UpdateLiveStreamRequest) SetCoverImageUrl(v string) {
+	o.CoverImageUrl.Set(&v)
+}
+// SetCoverImageUrlNil sets the value for CoverImageUrl to be an explicit nil
+func (o *UpdateLiveStreamRequest) SetCoverImageUrlNil() {
+	o.CoverImageUrl.Set(nil)
+}
+
+// UnsetCoverImageUrl ensures that no value is present for CoverImageUrl, not even an explicit nil
+func (o *UpdateLiveStreamRequest) UnsetCoverImageUrl() {
+	o.CoverImageUrl.Unset()
+}
+
+// GetCategory returns the Category field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateLiveStreamRequest) GetCategory() string {
+	if o == nil || o.Category.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Category.Get()
+}
+
+// GetCategoryOk returns a tuple with the Category field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateLiveStreamRequest) GetCategoryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Category.Get(), o.Category.IsSet()
+}
+
+// HasCategory returns a boolean if a field has been set.
+func (o *UpdateLiveStreamRequest) HasCategory() bool {
+	if o != nil && o.Category.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCategory gets a reference to the given NullableString and assigns it to the Category field.
+func (o *UpdateLiveStreamRequest) SetCategory(v string) {
+	o.Category.Set(&v)
+}
+// SetCategoryNil sets the value for Category to be an explicit nil
+func (o *UpdateLiveStreamRequest) SetCategoryNil() {
+	o.Category.Set(nil)
+}
+
+// UnsetCategory ensures that no value is present for Category, not even an explicit nil
+func (o *UpdateLiveStreamRequest) UnsetCategory() {
+	o.Category.Unset()
+}
+
+// GetScheduledAt returns the ScheduledAt field value if set, zero value otherwise.
+func (o *UpdateLiveStreamRequest) GetScheduledAt() string {
+	if o == nil || o.ScheduledAt == nil {
+		var ret string
+		return ret
+	}
+	return *o.ScheduledAt
+}
+
+// GetScheduledAtOk returns a tuple with the ScheduledAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateLiveStreamRequest) GetScheduledAtOk() (*string, bool) {
+	if o == nil || o.ScheduledAt == nil {
+		return nil, false
+	}
+	return o.ScheduledAt, true
+}
+
+// HasScheduledAt returns a boolean if a field has been set.
+func (o *UpdateLiveStreamRequest) HasScheduledAt() bool {
+	if o != nil && o.ScheduledAt != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetScheduledAt gets a reference to the given string and assigns it to the ScheduledAt field.
+func (o *UpdateLiveStreamRequest) SetScheduledAt(v string) {
+	o.ScheduledAt = &v
+}
+
+// GetConnectionMethod returns the ConnectionMethod field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateLiveStreamRequest) GetConnectionMethod() string {
+	if o == nil || o.ConnectionMethod.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ConnectionMethod.Get()
+}
+
+// GetConnectionMethodOk returns a tuple with the ConnectionMethod field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateLiveStreamRequest) GetConnectionMethodOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ConnectionMethod.Get(), o.ConnectionMethod.IsSet()
+}
+
+// HasConnectionMethod returns a boolean if a field has been set.
+func (o *UpdateLiveStreamRequest) HasConnectionMethod() bool {
+	if o != nil && o.ConnectionMethod.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetConnectionMethod gets a reference to the given NullableString and assigns it to the ConnectionMethod field.
+func (o *UpdateLiveStreamRequest) SetConnectionMethod(v string) {
+	o.ConnectionMethod.Set(&v)
+}
+// SetConnectionMethodNil sets the value for ConnectionMethod to be an explicit nil
+func (o *UpdateLiveStreamRequest) SetConnectionMethodNil() {
+	o.ConnectionMethod.Set(nil)
+}
+
+// UnsetConnectionMethod ensures that no value is present for ConnectionMethod, not even an explicit nil
+func (o *UpdateLiveStreamRequest) UnsetConnectionMethod() {
+	o.ConnectionMethod.Unset()
+}
+
+func (o UpdateLiveStreamRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Title != nil {
+		toSerialize["title"] = o.Title
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if o.CoverImageUrl.IsSet() {
+		toSerialize["coverImageUrl"] = o.CoverImageUrl.Get()
+	}
+	if o.Category.IsSet() {
+		toSerialize["category"] = o.Category.Get()
+	}
+	if o.ScheduledAt != nil {
+		toSerialize["scheduledAt"] = o.ScheduledAt
+	}
+	if o.ConnectionMethod.IsSet() {
+		toSerialize["connectionMethod"] = o.ConnectionMethod.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateLiveStreamRequest struct {
+	value *UpdateLiveStreamRequest
+	isSet bool
+}
+
+func (v NullableUpdateLiveStreamRequest) Get() *UpdateLiveStreamRequest {
+	return v.value
+}
+
+func (v *NullableUpdateLiveStreamRequest) Set(val *UpdateLiveStreamRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateLiveStreamRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateLiveStreamRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateLiveStreamRequest(val *UpdateLiveStreamRequest) *NullableUpdateLiveStreamRequest {
+	return &NullableUpdateLiveStreamRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateLiveStreamRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateLiveStreamRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

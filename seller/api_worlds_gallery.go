@@ -31,8 +31,13 @@ type ApiCreateWorldExperienceGalleryRequest struct {
 	ctx context.Context
 	ApiService *WorldsGalleryApiService
 	experienceId string
+	createWorldExperienceGalleryRequest *CreateWorldExperienceGalleryRequest
 }
 
+func (r ApiCreateWorldExperienceGalleryRequest) CreateWorldExperienceGalleryRequest(createWorldExperienceGalleryRequest CreateWorldExperienceGalleryRequest) ApiCreateWorldExperienceGalleryRequest {
+	r.createWorldExperienceGalleryRequest = &createWorldExperienceGalleryRequest
+	return r
+}
 
 func (r ApiCreateWorldExperienceGalleryRequest) Execute() (*WorldExperienceGalleryResponse, *http.Response, error) {
 	return r.ApiService.CreateWorldExperienceGalleryExecute(r)
@@ -76,7 +81,7 @@ func (a *WorldsGalleryApiService) CreateWorldExperienceGalleryExecute(r ApiCreat
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -92,6 +97,8 @@ func (a *WorldsGalleryApiService) CreateWorldExperienceGalleryExecute(r ApiCreat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWorldExperienceGalleryRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -192,8 +199,13 @@ type ApiCreateWorldExperienceGalleryUploadUrlRequest struct {
 	ctx context.Context
 	ApiService *WorldsGalleryApiService
 	experienceId string
+	createWorldExperienceGalleryUploadUrlRequest *CreateWorldExperienceGalleryUploadUrlRequest
 }
 
+func (r ApiCreateWorldExperienceGalleryUploadUrlRequest) CreateWorldExperienceGalleryUploadUrlRequest(createWorldExperienceGalleryUploadUrlRequest CreateWorldExperienceGalleryUploadUrlRequest) ApiCreateWorldExperienceGalleryUploadUrlRequest {
+	r.createWorldExperienceGalleryUploadUrlRequest = &createWorldExperienceGalleryUploadUrlRequest
+	return r
+}
 
 func (r ApiCreateWorldExperienceGalleryUploadUrlRequest) Execute() (*CreateWorldExperienceGalleryUploadUrlResponse, *http.Response, error) {
 	return r.ApiService.CreateWorldExperienceGalleryUploadUrlExecute(r)
@@ -237,7 +249,7 @@ func (a *WorldsGalleryApiService) CreateWorldExperienceGalleryUploadUrlExecute(r
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -253,6 +265,8 @@ func (a *WorldsGalleryApiService) CreateWorldExperienceGalleryUploadUrlExecute(r
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWorldExperienceGalleryUploadUrlRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -680,8 +694,13 @@ type ApiUpdateWorldExperienceGalleryRequest struct {
 	ApiService *WorldsGalleryApiService
 	experienceId string
 	mediaId string
+	updateWorldExperienceGalleryRequest *UpdateWorldExperienceGalleryRequest
 }
 
+func (r ApiUpdateWorldExperienceGalleryRequest) UpdateWorldExperienceGalleryRequest(updateWorldExperienceGalleryRequest UpdateWorldExperienceGalleryRequest) ApiUpdateWorldExperienceGalleryRequest {
+	r.updateWorldExperienceGalleryRequest = &updateWorldExperienceGalleryRequest
+	return r
+}
 
 func (r ApiUpdateWorldExperienceGalleryRequest) Execute() (*WorldExperienceGalleryResponse, *http.Response, error) {
 	return r.ApiService.UpdateWorldExperienceGalleryExecute(r)
@@ -728,7 +747,7 @@ func (a *WorldsGalleryApiService) UpdateWorldExperienceGalleryExecute(r ApiUpdat
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -744,6 +763,8 @@ func (a *WorldsGalleryApiService) UpdateWorldExperienceGalleryExecute(r ApiUpdat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWorldExperienceGalleryRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -844,8 +865,13 @@ type ApiUpdateWorldExperienceGalleryOrderRequest struct {
 	ctx context.Context
 	ApiService *WorldsGalleryApiService
 	experienceId string
+	createListingByIdRequest *CreateListingByIdRequest
 }
 
+func (r ApiUpdateWorldExperienceGalleryOrderRequest) CreateListingByIdRequest(createListingByIdRequest CreateListingByIdRequest) ApiUpdateWorldExperienceGalleryOrderRequest {
+	r.createListingByIdRequest = &createListingByIdRequest
+	return r
+}
 
 func (r ApiUpdateWorldExperienceGalleryOrderRequest) Execute() (*UpdateWorldExperienceGalleryRoleResponse, *http.Response, error) {
 	return r.ApiService.UpdateWorldExperienceGalleryOrderExecute(r)
@@ -889,7 +915,7 @@ func (a *WorldsGalleryApiService) UpdateWorldExperienceGalleryOrderExecute(r Api
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -905,6 +931,8 @@ func (a *WorldsGalleryApiService) UpdateWorldExperienceGalleryOrderExecute(r Api
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createListingByIdRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1006,8 +1034,13 @@ type ApiUpdateWorldExperienceGalleryRoleRequest struct {
 	ApiService *WorldsGalleryApiService
 	experienceId string
 	mediaId string
+	updateWorldExperienceGalleryRoleRequest *UpdateWorldExperienceGalleryRoleRequest
 }
 
+func (r ApiUpdateWorldExperienceGalleryRoleRequest) UpdateWorldExperienceGalleryRoleRequest(updateWorldExperienceGalleryRoleRequest UpdateWorldExperienceGalleryRoleRequest) ApiUpdateWorldExperienceGalleryRoleRequest {
+	r.updateWorldExperienceGalleryRoleRequest = &updateWorldExperienceGalleryRoleRequest
+	return r
+}
 
 func (r ApiUpdateWorldExperienceGalleryRoleRequest) Execute() (*UpdateWorldExperienceGalleryRoleResponse, *http.Response, error) {
 	return r.ApiService.UpdateWorldExperienceGalleryRoleExecute(r)
@@ -1054,7 +1087,7 @@ func (a *WorldsGalleryApiService) UpdateWorldExperienceGalleryRoleExecute(r ApiU
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1070,6 +1103,8 @@ func (a *WorldsGalleryApiService) UpdateWorldExperienceGalleryRoleExecute(r ApiU
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWorldExperienceGalleryRoleRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1170,8 +1205,13 @@ type ApiUpdateWorldExperienceGalleryTrailerUrlRequest struct {
 	ctx context.Context
 	ApiService *WorldsGalleryApiService
 	experienceId string
+	updateWorldExperienceGalleryTrailerUrlRequest *UpdateWorldExperienceGalleryTrailerUrlRequest
 }
 
+func (r ApiUpdateWorldExperienceGalleryTrailerUrlRequest) UpdateWorldExperienceGalleryTrailerUrlRequest(updateWorldExperienceGalleryTrailerUrlRequest UpdateWorldExperienceGalleryTrailerUrlRequest) ApiUpdateWorldExperienceGalleryTrailerUrlRequest {
+	r.updateWorldExperienceGalleryTrailerUrlRequest = &updateWorldExperienceGalleryTrailerUrlRequest
+	return r
+}
 
 func (r ApiUpdateWorldExperienceGalleryTrailerUrlRequest) Execute() (*WorldExperienceGalleryResponse, *http.Response, error) {
 	return r.ApiService.UpdateWorldExperienceGalleryTrailerUrlExecute(r)
@@ -1215,7 +1255,7 @@ func (a *WorldsGalleryApiService) UpdateWorldExperienceGalleryTrailerUrlExecute(
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1231,6 +1271,8 @@ func (a *WorldsGalleryApiService) UpdateWorldExperienceGalleryTrailerUrlExecute(
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWorldExperienceGalleryTrailerUrlRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

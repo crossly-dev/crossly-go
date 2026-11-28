@@ -29,8 +29,13 @@ type SalesApiService service
 type ApiCreateSaleBulkDeleteRequest struct {
 	ctx context.Context
 	ApiService *SalesApiService
+	createListingByIdRequest *CreateListingByIdRequest
 }
 
+func (r ApiCreateSaleBulkDeleteRequest) CreateListingByIdRequest(createListingByIdRequest CreateListingByIdRequest) ApiCreateSaleBulkDeleteRequest {
+	r.createListingByIdRequest = &createListingByIdRequest
+	return r
+}
 
 func (r ApiCreateSaleBulkDeleteRequest) Execute() (*CreateSaleBulkDeleteResponse, *http.Response, error) {
 	return r.ApiService.CreateSaleBulkDeleteExecute(r)
@@ -69,9 +74,12 @@ func (a *SalesApiService) CreateSaleBulkDeleteExecute(r ApiCreateSaleBulkDeleteR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createListingByIdRequest == nil {
+		return localVarReturnValue, nil, reportError("createListingByIdRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -87,6 +95,8 @@ func (a *SalesApiService) CreateSaleBulkDeleteExecute(r ApiCreateSaleBulkDeleteR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createListingByIdRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -186,8 +196,18 @@ func (a *SalesApiService) CreateSaleBulkDeleteExecute(r ApiCreateSaleBulkDeleteR
 type ApiListSalesRequest struct {
 	ctx context.Context
 	ApiService *SalesApiService
+	page *int32
+	limit *int32
 }
 
+func (r ApiListSalesRequest) Page(page int32) ApiListSalesRequest {
+	r.page = &page
+	return r
+}
+func (r ApiListSalesRequest) Limit(limit int32) ApiListSalesRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListSalesRequest) Execute() (*ListSalesResponse, *http.Response, error) {
 	return r.ApiService.ListSalesExecute(r)
@@ -227,6 +247,12 @@ func (a *SalesApiService) ListSalesExecute(r ApiListSalesRequest) (*ListSalesRes
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		localVarQueryParams.Add("page", parameterToString(*r.page, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

@@ -30,8 +30,13 @@ type BreaksApiService service
 type ApiCreateBreakRequest struct {
 	ctx context.Context
 	ApiService *BreaksApiService
+	createBreakRequest *CreateBreakRequest
 }
 
+func (r ApiCreateBreakRequest) CreateBreakRequest(createBreakRequest CreateBreakRequest) ApiCreateBreakRequest {
+	r.createBreakRequest = &createBreakRequest
+	return r
+}
 
 func (r ApiCreateBreakRequest) Execute() (*CreateBreakResponse, *http.Response, error) {
 	return r.ApiService.CreateBreakExecute(r)
@@ -70,9 +75,12 @@ func (a *BreaksApiService) CreateBreakExecute(r ApiCreateBreakRequest) (*CreateB
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createBreakRequest == nil {
+		return localVarReturnValue, nil, reportError("createBreakRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +96,8 @@ func (a *BreaksApiService) CreateBreakExecute(r ApiCreateBreakRequest) (*CreateB
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBreakRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -672,8 +682,13 @@ type ApiCreateBreakSpotHitRequest struct {
 	ApiService *BreaksApiService
 	id string
 	spotId string
+	createBreakSpotHitRequest *CreateBreakSpotHitRequest
 }
 
+func (r ApiCreateBreakSpotHitRequest) CreateBreakSpotHitRequest(createBreakSpotHitRequest CreateBreakSpotHitRequest) ApiCreateBreakSpotHitRequest {
+	r.createBreakSpotHitRequest = &createBreakSpotHitRequest
+	return r
+}
 
 func (r ApiCreateBreakSpotHitRequest) Execute() (*UpdateGroupBuyResponse, *http.Response, error) {
 	return r.ApiService.CreateBreakSpotHitExecute(r)
@@ -718,9 +733,12 @@ func (a *BreaksApiService) CreateBreakSpotHitExecute(r ApiCreateBreakSpotHitRequ
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createBreakSpotHitRequest == nil {
+		return localVarReturnValue, nil, reportError("createBreakSpotHitRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -736,6 +754,8 @@ func (a *BreaksApiService) CreateBreakSpotHitExecute(r ApiCreateBreakSpotHitRequ
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBreakSpotHitRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

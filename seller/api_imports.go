@@ -30,8 +30,13 @@ type ImportsApiService service
 type ApiCreateImportRequest struct {
 	ctx context.Context
 	ApiService *ImportsApiService
+	createImportRequest *CreateImportRequest
 }
 
+func (r ApiCreateImportRequest) CreateImportRequest(createImportRequest CreateImportRequest) ApiCreateImportRequest {
+	r.createImportRequest = &createImportRequest
+	return r
+}
 
 func (r ApiCreateImportRequest) Execute() (*CreateImportResponse, *http.Response, error) {
 	return r.ApiService.CreateImportExecute(r)
@@ -70,9 +75,12 @@ func (a *ImportsApiService) CreateImportExecute(r ApiCreateImportRequest) (*Crea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createImportRequest == nil {
+		return localVarReturnValue, nil, reportError("createImportRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +96,8 @@ func (a *ImportsApiService) CreateImportExecute(r ApiCreateImportRequest) (*Crea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createImportRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

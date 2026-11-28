@@ -228,6 +228,205 @@ func (v *NullableCreateMagicAutoDecisionUndoResponse) UnmarshalJSON(src []byte) 
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateMagicAutoItemRequest struct for CreateMagicAutoItemRequest
+type CreateMagicAutoItemRequest struct {
+	ImageUrls []string `json:"imageUrls"`
+	Hint *string `json:"hint,omitempty"`
+	ItemRef *string `json:"itemRef,omitempty"`
+	Mode *string `json:"mode,omitempty"`
+}
+
+// NewCreateMagicAutoItemRequest instantiates a new CreateMagicAutoItemRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateMagicAutoItemRequest(imageUrls []string) *CreateMagicAutoItemRequest {
+	this := CreateMagicAutoItemRequest{}
+	this.ImageUrls = imageUrls
+	return &this
+}
+
+// NewCreateMagicAutoItemRequestWithDefaults instantiates a new CreateMagicAutoItemRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateMagicAutoItemRequestWithDefaults() *CreateMagicAutoItemRequest {
+	this := CreateMagicAutoItemRequest{}
+	return &this
+}
+
+// GetImageUrls returns the ImageUrls field value
+func (o *CreateMagicAutoItemRequest) GetImageUrls() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.ImageUrls
+}
+
+// GetImageUrlsOk returns a tuple with the ImageUrls field value
+// and a boolean to check if the value has been set.
+func (o *CreateMagicAutoItemRequest) GetImageUrlsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ImageUrls, true
+}
+
+// SetImageUrls sets field value
+func (o *CreateMagicAutoItemRequest) SetImageUrls(v []string) {
+	o.ImageUrls = v
+}
+
+// GetHint returns the Hint field value if set, zero value otherwise.
+func (o *CreateMagicAutoItemRequest) GetHint() string {
+	if o == nil || o.Hint == nil {
+		var ret string
+		return ret
+	}
+	return *o.Hint
+}
+
+// GetHintOk returns a tuple with the Hint field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMagicAutoItemRequest) GetHintOk() (*string, bool) {
+	if o == nil || o.Hint == nil {
+		return nil, false
+	}
+	return o.Hint, true
+}
+
+// HasHint returns a boolean if a field has been set.
+func (o *CreateMagicAutoItemRequest) HasHint() bool {
+	if o != nil && o.Hint != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetHint gets a reference to the given string and assigns it to the Hint field.
+func (o *CreateMagicAutoItemRequest) SetHint(v string) {
+	o.Hint = &v
+}
+
+// GetItemRef returns the ItemRef field value if set, zero value otherwise.
+func (o *CreateMagicAutoItemRequest) GetItemRef() string {
+	if o == nil || o.ItemRef == nil {
+		var ret string
+		return ret
+	}
+	return *o.ItemRef
+}
+
+// GetItemRefOk returns a tuple with the ItemRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMagicAutoItemRequest) GetItemRefOk() (*string, bool) {
+	if o == nil || o.ItemRef == nil {
+		return nil, false
+	}
+	return o.ItemRef, true
+}
+
+// HasItemRef returns a boolean if a field has been set.
+func (o *CreateMagicAutoItemRequest) HasItemRef() bool {
+	if o != nil && o.ItemRef != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetItemRef gets a reference to the given string and assigns it to the ItemRef field.
+func (o *CreateMagicAutoItemRequest) SetItemRef(v string) {
+	o.ItemRef = &v
+}
+
+// GetMode returns the Mode field value if set, zero value otherwise.
+func (o *CreateMagicAutoItemRequest) GetMode() string {
+	if o == nil || o.Mode == nil {
+		var ret string
+		return ret
+	}
+	return *o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMagicAutoItemRequest) GetModeOk() (*string, bool) {
+	if o == nil || o.Mode == nil {
+		return nil, false
+	}
+	return o.Mode, true
+}
+
+// HasMode returns a boolean if a field has been set.
+func (o *CreateMagicAutoItemRequest) HasMode() bool {
+	if o != nil && o.Mode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given string and assigns it to the Mode field.
+func (o *CreateMagicAutoItemRequest) SetMode(v string) {
+	o.Mode = &v
+}
+
+func (o CreateMagicAutoItemRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["imageUrls"] = o.ImageUrls
+	}
+	if o.Hint != nil {
+		toSerialize["hint"] = o.Hint
+	}
+	if o.ItemRef != nil {
+		toSerialize["itemRef"] = o.ItemRef
+	}
+	if o.Mode != nil {
+		toSerialize["mode"] = o.Mode
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateMagicAutoItemRequest struct {
+	value *CreateMagicAutoItemRequest
+	isSet bool
+}
+
+func (v NullableCreateMagicAutoItemRequest) Get() *CreateMagicAutoItemRequest {
+	return v.value
+}
+
+func (v *NullableCreateMagicAutoItemRequest) Set(val *CreateMagicAutoItemRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateMagicAutoItemRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateMagicAutoItemRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateMagicAutoItemRequest(val *CreateMagicAutoItemRequest) *NullableCreateMagicAutoItemRequest {
+	return &NullableCreateMagicAutoItemRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateMagicAutoItemRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateMagicAutoItemRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateMagicAutoItemResponse struct for CreateMagicAutoItemResponse
 type CreateMagicAutoItemResponse struct {
 	Mode string `json:"mode"`
@@ -523,6 +722,104 @@ func (v NullableCreateMagicAutoItemResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableCreateMagicAutoItemResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateMagicAutoRunRequest struct for CreateMagicAutoRunRequest
+type CreateMagicAutoRunRequest struct {
+	Mode *string `json:"mode,omitempty"`
+}
+
+// NewCreateMagicAutoRunRequest instantiates a new CreateMagicAutoRunRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateMagicAutoRunRequest() *CreateMagicAutoRunRequest {
+	this := CreateMagicAutoRunRequest{}
+	return &this
+}
+
+// NewCreateMagicAutoRunRequestWithDefaults instantiates a new CreateMagicAutoRunRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateMagicAutoRunRequestWithDefaults() *CreateMagicAutoRunRequest {
+	this := CreateMagicAutoRunRequest{}
+	return &this
+}
+
+// GetMode returns the Mode field value if set, zero value otherwise.
+func (o *CreateMagicAutoRunRequest) GetMode() string {
+	if o == nil || o.Mode == nil {
+		var ret string
+		return ret
+	}
+	return *o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMagicAutoRunRequest) GetModeOk() (*string, bool) {
+	if o == nil || o.Mode == nil {
+		return nil, false
+	}
+	return o.Mode, true
+}
+
+// HasMode returns a boolean if a field has been set.
+func (o *CreateMagicAutoRunRequest) HasMode() bool {
+	if o != nil && o.Mode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given string and assigns it to the Mode field.
+func (o *CreateMagicAutoRunRequest) SetMode(v string) {
+	o.Mode = &v
+}
+
+func (o CreateMagicAutoRunRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Mode != nil {
+		toSerialize["mode"] = o.Mode
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateMagicAutoRunRequest struct {
+	value *CreateMagicAutoRunRequest
+	isSet bool
+}
+
+func (v NullableCreateMagicAutoRunRequest) Get() *CreateMagicAutoRunRequest {
+	return v.value
+}
+
+func (v *NullableCreateMagicAutoRunRequest) Set(val *CreateMagicAutoRunRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateMagicAutoRunRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateMagicAutoRunRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateMagicAutoRunRequest(val *CreateMagicAutoRunRequest) *NullableCreateMagicAutoRunRequest {
+	return &NullableCreateMagicAutoRunRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateMagicAutoRunRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateMagicAutoRunRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -902,6 +1199,176 @@ func (v *NullableCreateMagicAutoRunResponse) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateMagicAutoRunSwipeRequest struct for CreateMagicAutoRunSwipeRequest
+type CreateMagicAutoRunSwipeRequest struct {
+	AcceptedKeys []string `json:"acceptedKeys,omitempty"`
+	RejectedKeys []string `json:"rejectedKeys,omitempty"`
+	ItemRef *string `json:"itemRef,omitempty"`
+}
+
+// NewCreateMagicAutoRunSwipeRequest instantiates a new CreateMagicAutoRunSwipeRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateMagicAutoRunSwipeRequest() *CreateMagicAutoRunSwipeRequest {
+	this := CreateMagicAutoRunSwipeRequest{}
+	return &this
+}
+
+// NewCreateMagicAutoRunSwipeRequestWithDefaults instantiates a new CreateMagicAutoRunSwipeRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateMagicAutoRunSwipeRequestWithDefaults() *CreateMagicAutoRunSwipeRequest {
+	this := CreateMagicAutoRunSwipeRequest{}
+	return &this
+}
+
+// GetAcceptedKeys returns the AcceptedKeys field value if set, zero value otherwise.
+func (o *CreateMagicAutoRunSwipeRequest) GetAcceptedKeys() []string {
+	if o == nil || o.AcceptedKeys == nil {
+		var ret []string
+		return ret
+	}
+	return o.AcceptedKeys
+}
+
+// GetAcceptedKeysOk returns a tuple with the AcceptedKeys field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMagicAutoRunSwipeRequest) GetAcceptedKeysOk() ([]string, bool) {
+	if o == nil || o.AcceptedKeys == nil {
+		return nil, false
+	}
+	return o.AcceptedKeys, true
+}
+
+// HasAcceptedKeys returns a boolean if a field has been set.
+func (o *CreateMagicAutoRunSwipeRequest) HasAcceptedKeys() bool {
+	if o != nil && o.AcceptedKeys != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAcceptedKeys gets a reference to the given []string and assigns it to the AcceptedKeys field.
+func (o *CreateMagicAutoRunSwipeRequest) SetAcceptedKeys(v []string) {
+	o.AcceptedKeys = v
+}
+
+// GetRejectedKeys returns the RejectedKeys field value if set, zero value otherwise.
+func (o *CreateMagicAutoRunSwipeRequest) GetRejectedKeys() []string {
+	if o == nil || o.RejectedKeys == nil {
+		var ret []string
+		return ret
+	}
+	return o.RejectedKeys
+}
+
+// GetRejectedKeysOk returns a tuple with the RejectedKeys field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMagicAutoRunSwipeRequest) GetRejectedKeysOk() ([]string, bool) {
+	if o == nil || o.RejectedKeys == nil {
+		return nil, false
+	}
+	return o.RejectedKeys, true
+}
+
+// HasRejectedKeys returns a boolean if a field has been set.
+func (o *CreateMagicAutoRunSwipeRequest) HasRejectedKeys() bool {
+	if o != nil && o.RejectedKeys != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRejectedKeys gets a reference to the given []string and assigns it to the RejectedKeys field.
+func (o *CreateMagicAutoRunSwipeRequest) SetRejectedKeys(v []string) {
+	o.RejectedKeys = v
+}
+
+// GetItemRef returns the ItemRef field value if set, zero value otherwise.
+func (o *CreateMagicAutoRunSwipeRequest) GetItemRef() string {
+	if o == nil || o.ItemRef == nil {
+		var ret string
+		return ret
+	}
+	return *o.ItemRef
+}
+
+// GetItemRefOk returns a tuple with the ItemRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMagicAutoRunSwipeRequest) GetItemRefOk() (*string, bool) {
+	if o == nil || o.ItemRef == nil {
+		return nil, false
+	}
+	return o.ItemRef, true
+}
+
+// HasItemRef returns a boolean if a field has been set.
+func (o *CreateMagicAutoRunSwipeRequest) HasItemRef() bool {
+	if o != nil && o.ItemRef != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetItemRef gets a reference to the given string and assigns it to the ItemRef field.
+func (o *CreateMagicAutoRunSwipeRequest) SetItemRef(v string) {
+	o.ItemRef = &v
+}
+
+func (o CreateMagicAutoRunSwipeRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.AcceptedKeys != nil {
+		toSerialize["acceptedKeys"] = o.AcceptedKeys
+	}
+	if o.RejectedKeys != nil {
+		toSerialize["rejectedKeys"] = o.RejectedKeys
+	}
+	if o.ItemRef != nil {
+		toSerialize["itemRef"] = o.ItemRef
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateMagicAutoRunSwipeRequest struct {
+	value *CreateMagicAutoRunSwipeRequest
+	isSet bool
+}
+
+func (v NullableCreateMagicAutoRunSwipeRequest) Get() *CreateMagicAutoRunSwipeRequest {
+	return v.value
+}
+
+func (v *NullableCreateMagicAutoRunSwipeRequest) Set(val *CreateMagicAutoRunSwipeRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateMagicAutoRunSwipeRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateMagicAutoRunSwipeRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateMagicAutoRunSwipeRequest(val *CreateMagicAutoRunSwipeRequest) *NullableCreateMagicAutoRunSwipeRequest {
+	return &NullableCreateMagicAutoRunSwipeRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateMagicAutoRunSwipeRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateMagicAutoRunSwipeRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateMagicAutoRunSwipeResponse struct for CreateMagicAutoRunSwipeResponse
 type CreateMagicAutoRunSwipeResponse struct {
 	Decision ListMagicAutoRunDecisionsItem `json:"decision"`
@@ -989,6 +1456,212 @@ func (v NullableCreateMagicAutoRunSwipeResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableCreateMagicAutoRunSwipeResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateMagicScanRequest struct for CreateMagicScanRequest
+type CreateMagicScanRequest struct {
+	ImageUrls []string `json:"imageUrls,omitempty"`
+	Hint *string `json:"hint,omitempty"`
+	MatchMode *string `json:"matchMode,omitempty"`
+	ImageUrl *string `json:"imageUrl,omitempty"`
+}
+
+// NewCreateMagicScanRequest instantiates a new CreateMagicScanRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateMagicScanRequest() *CreateMagicScanRequest {
+	this := CreateMagicScanRequest{}
+	return &this
+}
+
+// NewCreateMagicScanRequestWithDefaults instantiates a new CreateMagicScanRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateMagicScanRequestWithDefaults() *CreateMagicScanRequest {
+	this := CreateMagicScanRequest{}
+	return &this
+}
+
+// GetImageUrls returns the ImageUrls field value if set, zero value otherwise.
+func (o *CreateMagicScanRequest) GetImageUrls() []string {
+	if o == nil || o.ImageUrls == nil {
+		var ret []string
+		return ret
+	}
+	return o.ImageUrls
+}
+
+// GetImageUrlsOk returns a tuple with the ImageUrls field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMagicScanRequest) GetImageUrlsOk() ([]string, bool) {
+	if o == nil || o.ImageUrls == nil {
+		return nil, false
+	}
+	return o.ImageUrls, true
+}
+
+// HasImageUrls returns a boolean if a field has been set.
+func (o *CreateMagicScanRequest) HasImageUrls() bool {
+	if o != nil && o.ImageUrls != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetImageUrls gets a reference to the given []string and assigns it to the ImageUrls field.
+func (o *CreateMagicScanRequest) SetImageUrls(v []string) {
+	o.ImageUrls = v
+}
+
+// GetHint returns the Hint field value if set, zero value otherwise.
+func (o *CreateMagicScanRequest) GetHint() string {
+	if o == nil || o.Hint == nil {
+		var ret string
+		return ret
+	}
+	return *o.Hint
+}
+
+// GetHintOk returns a tuple with the Hint field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMagicScanRequest) GetHintOk() (*string, bool) {
+	if o == nil || o.Hint == nil {
+		return nil, false
+	}
+	return o.Hint, true
+}
+
+// HasHint returns a boolean if a field has been set.
+func (o *CreateMagicScanRequest) HasHint() bool {
+	if o != nil && o.Hint != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetHint gets a reference to the given string and assigns it to the Hint field.
+func (o *CreateMagicScanRequest) SetHint(v string) {
+	o.Hint = &v
+}
+
+// GetMatchMode returns the MatchMode field value if set, zero value otherwise.
+func (o *CreateMagicScanRequest) GetMatchMode() string {
+	if o == nil || o.MatchMode == nil {
+		var ret string
+		return ret
+	}
+	return *o.MatchMode
+}
+
+// GetMatchModeOk returns a tuple with the MatchMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMagicScanRequest) GetMatchModeOk() (*string, bool) {
+	if o == nil || o.MatchMode == nil {
+		return nil, false
+	}
+	return o.MatchMode, true
+}
+
+// HasMatchMode returns a boolean if a field has been set.
+func (o *CreateMagicScanRequest) HasMatchMode() bool {
+	if o != nil && o.MatchMode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMatchMode gets a reference to the given string and assigns it to the MatchMode field.
+func (o *CreateMagicScanRequest) SetMatchMode(v string) {
+	o.MatchMode = &v
+}
+
+// GetImageUrl returns the ImageUrl field value if set, zero value otherwise.
+func (o *CreateMagicScanRequest) GetImageUrl() string {
+	if o == nil || o.ImageUrl == nil {
+		var ret string
+		return ret
+	}
+	return *o.ImageUrl
+}
+
+// GetImageUrlOk returns a tuple with the ImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMagicScanRequest) GetImageUrlOk() (*string, bool) {
+	if o == nil || o.ImageUrl == nil {
+		return nil, false
+	}
+	return o.ImageUrl, true
+}
+
+// HasImageUrl returns a boolean if a field has been set.
+func (o *CreateMagicScanRequest) HasImageUrl() bool {
+	if o != nil && o.ImageUrl != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetImageUrl gets a reference to the given string and assigns it to the ImageUrl field.
+func (o *CreateMagicScanRequest) SetImageUrl(v string) {
+	o.ImageUrl = &v
+}
+
+func (o CreateMagicScanRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ImageUrls != nil {
+		toSerialize["imageUrls"] = o.ImageUrls
+	}
+	if o.Hint != nil {
+		toSerialize["hint"] = o.Hint
+	}
+	if o.MatchMode != nil {
+		toSerialize["matchMode"] = o.MatchMode
+	}
+	if o.ImageUrl != nil {
+		toSerialize["imageUrl"] = o.ImageUrl
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateMagicScanRequest struct {
+	value *CreateMagicScanRequest
+	isSet bool
+}
+
+func (v NullableCreateMagicScanRequest) Get() *CreateMagicScanRequest {
+	return v.value
+}
+
+func (v *NullableCreateMagicScanRequest) Set(val *CreateMagicScanRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateMagicScanRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateMagicScanRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateMagicScanRequest(val *CreateMagicScanRequest) *NullableCreateMagicScanRequest {
+	return &NullableCreateMagicScanRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateMagicScanRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateMagicScanRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -4496,6 +5169,178 @@ func (v *NullableCreateMagicScanResponseTopHits) UnmarshalJSON(src []byte) error
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateMagicScanSynthesizeRequest struct for CreateMagicScanSynthesizeRequest
+type CreateMagicScanSynthesizeRequest struct {
+	ConfirmedMatchKeys []string `json:"confirmedMatchKeys,omitempty"`
+	ChosenPriceCents interface{} `json:"chosenPriceCents,omitempty"`
+	// Post-scan correction, applied to the write-up. Overrides the run's pre-scan hint when both exist — see synthesize/seller-note.ts.
+	Note *string `json:"note,omitempty"`
+}
+
+// NewCreateMagicScanSynthesizeRequest instantiates a new CreateMagicScanSynthesizeRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateMagicScanSynthesizeRequest() *CreateMagicScanSynthesizeRequest {
+	this := CreateMagicScanSynthesizeRequest{}
+	return &this
+}
+
+// NewCreateMagicScanSynthesizeRequestWithDefaults instantiates a new CreateMagicScanSynthesizeRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateMagicScanSynthesizeRequestWithDefaults() *CreateMagicScanSynthesizeRequest {
+	this := CreateMagicScanSynthesizeRequest{}
+	return &this
+}
+
+// GetConfirmedMatchKeys returns the ConfirmedMatchKeys field value if set, zero value otherwise.
+func (o *CreateMagicScanSynthesizeRequest) GetConfirmedMatchKeys() []string {
+	if o == nil || o.ConfirmedMatchKeys == nil {
+		var ret []string
+		return ret
+	}
+	return o.ConfirmedMatchKeys
+}
+
+// GetConfirmedMatchKeysOk returns a tuple with the ConfirmedMatchKeys field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMagicScanSynthesizeRequest) GetConfirmedMatchKeysOk() ([]string, bool) {
+	if o == nil || o.ConfirmedMatchKeys == nil {
+		return nil, false
+	}
+	return o.ConfirmedMatchKeys, true
+}
+
+// HasConfirmedMatchKeys returns a boolean if a field has been set.
+func (o *CreateMagicScanSynthesizeRequest) HasConfirmedMatchKeys() bool {
+	if o != nil && o.ConfirmedMatchKeys != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetConfirmedMatchKeys gets a reference to the given []string and assigns it to the ConfirmedMatchKeys field.
+func (o *CreateMagicScanSynthesizeRequest) SetConfirmedMatchKeys(v []string) {
+	o.ConfirmedMatchKeys = v
+}
+
+// GetChosenPriceCents returns the ChosenPriceCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMagicScanSynthesizeRequest) GetChosenPriceCents() interface{} {
+	if o == nil  {
+		var ret interface{}
+		return ret
+	}
+	return o.ChosenPriceCents
+}
+
+// GetChosenPriceCentsOk returns a tuple with the ChosenPriceCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMagicScanSynthesizeRequest) GetChosenPriceCentsOk() (*interface{}, bool) {
+	if o == nil || o.ChosenPriceCents == nil {
+		return nil, false
+	}
+	return &o.ChosenPriceCents, true
+}
+
+// HasChosenPriceCents returns a boolean if a field has been set.
+func (o *CreateMagicScanSynthesizeRequest) HasChosenPriceCents() bool {
+	if o != nil && o.ChosenPriceCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetChosenPriceCents gets a reference to the given interface{} and assigns it to the ChosenPriceCents field.
+func (o *CreateMagicScanSynthesizeRequest) SetChosenPriceCents(v interface{}) {
+	o.ChosenPriceCents = v
+}
+
+// GetNote returns the Note field value if set, zero value otherwise.
+func (o *CreateMagicScanSynthesizeRequest) GetNote() string {
+	if o == nil || o.Note == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMagicScanSynthesizeRequest) GetNoteOk() (*string, bool) {
+	if o == nil || o.Note == nil {
+		return nil, false
+	}
+	return o.Note, true
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *CreateMagicScanSynthesizeRequest) HasNote() bool {
+	if o != nil && o.Note != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given string and assigns it to the Note field.
+func (o *CreateMagicScanSynthesizeRequest) SetNote(v string) {
+	o.Note = &v
+}
+
+func (o CreateMagicScanSynthesizeRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ConfirmedMatchKeys != nil {
+		toSerialize["confirmedMatchKeys"] = o.ConfirmedMatchKeys
+	}
+	if o.ChosenPriceCents != nil {
+		toSerialize["chosenPriceCents"] = o.ChosenPriceCents
+	}
+	if o.Note != nil {
+		toSerialize["note"] = o.Note
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateMagicScanSynthesizeRequest struct {
+	value *CreateMagicScanSynthesizeRequest
+	isSet bool
+}
+
+func (v NullableCreateMagicScanSynthesizeRequest) Get() *CreateMagicScanSynthesizeRequest {
+	return v.value
+}
+
+func (v *NullableCreateMagicScanSynthesizeRequest) Set(val *CreateMagicScanSynthesizeRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateMagicScanSynthesizeRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateMagicScanSynthesizeRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateMagicScanSynthesizeRequest(val *CreateMagicScanSynthesizeRequest) *NullableCreateMagicScanSynthesizeRequest {
+	return &NullableCreateMagicScanSynthesizeRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateMagicScanSynthesizeRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateMagicScanSynthesizeRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateMagicScanSynthesizeResponse struct for CreateMagicScanSynthesizeResponse
 type CreateMagicScanSynthesizeResponse struct {
 	DraftId string `json:"draftId"`
@@ -4630,7 +5475,7 @@ type CreateMagicScanSynthesizeResponsePayload struct {
 	// Poshmark/Vestiaire size system — \"US\", \"EU\", \"UK\", etc.
 	SizeSystem NullableString `json:"sizeSystem,omitempty"`
 	WeightOz NullableFloat32 `json:"weightOz,omitempty"`
-	Dimensions NullableCreateMagicScanSynthesizeResponsePayloadDimensions `json:"dimensions,omitempty"`
+	Dimensions NullableCreateMeTemplateRequestDimensions `json:"dimensions,omitempty"`
 	// Echoed user-selected price (cents). Set on every synthesize call so the master form's defaultPrice input gets populated regardless of which path (AI or heuristic) generated the rest.
 	PriceCents NullableFloat32 `json:"priceCents,omitempty"`
 	// The seller's own words about this item — the pre-scan hint, or the post-scan note that supersedes it (see synthesize/seller-note.ts). Carried on the payload so the TAXONOMY resolvers see it too: category and facet picking happen in their own LLM calls, which never saw the note even after the main synthesis prompt did. A seller correcting the variant was still getting the category of the wrong one.
@@ -4649,10 +5494,10 @@ type CreateMagicScanSynthesizeResponsePayload struct {
 	UnitsPerListing NullableFloat32 `json:"unitsPerListing,omitempty"`
 	// What the seller paid, per physical unit, in cents — the auto-created inventory item's `costBasisCents`. Nothing wrote that column from any create path, so every Magic List item had a NULL cost basis and every sale of one reported its full sale price as profit. Undefined = unknown, which stays NULL (0 would be a claim that the item was free).
 	CostBasisCents NullableFloat32 `json:"costBasisCents,omitempty"`
-	ChosenDimensions NullableCreateMagicScanSynthesizeResponsePayloadDimensions `json:"chosenDimensions,omitempty"`
+	ChosenDimensions NullableCreateMeTemplateRequestDimensions `json:"chosenDimensions,omitempty"`
 	// Every photo the seller uploaded for the source scan, primary first. The NewListingPage hydrator drops these straight into the form's images state so the seller doesn't have to re-upload.
 	ImageUrls []string `json:"imageUrls,omitempty"`
-	Category NullableCreateMagicScanSynthesizeResponsePayloadCategory `json:"category,omitempty"`
+	Category NullableCreateMeTemplateRequestCategoryPath `json:"category,omitempty"`
 	// eBay item-specifics: Department/Gender/Style/Pattern/Type. These drive the eBay-required aspects on the form's Item Details section. Mostly only eBay matches have them.
 	Department NullableString `json:"department,omitempty"`
 	Gender NullableString `json:"gender,omitempty"`
@@ -5084,9 +5929,9 @@ func (o *CreateMagicScanSynthesizeResponsePayload) UnsetWeightOz() {
 }
 
 // GetDimensions returns the Dimensions field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateMagicScanSynthesizeResponsePayload) GetDimensions() CreateMagicScanSynthesizeResponsePayloadDimensions {
+func (o *CreateMagicScanSynthesizeResponsePayload) GetDimensions() CreateMeTemplateRequestDimensions {
 	if o == nil || o.Dimensions.Get() == nil {
-		var ret CreateMagicScanSynthesizeResponsePayloadDimensions
+		var ret CreateMeTemplateRequestDimensions
 		return ret
 	}
 	return *o.Dimensions.Get()
@@ -5095,7 +5940,7 @@ func (o *CreateMagicScanSynthesizeResponsePayload) GetDimensions() CreateMagicSc
 // GetDimensionsOk returns a tuple with the Dimensions field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateMagicScanSynthesizeResponsePayload) GetDimensionsOk() (*CreateMagicScanSynthesizeResponsePayloadDimensions, bool) {
+func (o *CreateMagicScanSynthesizeResponsePayload) GetDimensionsOk() (*CreateMeTemplateRequestDimensions, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -5111,8 +5956,8 @@ func (o *CreateMagicScanSynthesizeResponsePayload) HasDimensions() bool {
 	return false
 }
 
-// SetDimensions gets a reference to the given NullableCreateMagicScanSynthesizeResponsePayloadDimensions and assigns it to the Dimensions field.
-func (o *CreateMagicScanSynthesizeResponsePayload) SetDimensions(v CreateMagicScanSynthesizeResponsePayloadDimensions) {
+// SetDimensions gets a reference to the given NullableCreateMeTemplateRequestDimensions and assigns it to the Dimensions field.
+func (o *CreateMagicScanSynthesizeResponsePayload) SetDimensions(v CreateMeTemplateRequestDimensions) {
 	o.Dimensions.Set(&v)
 }
 // SetDimensionsNil sets the value for Dimensions to be an explicit nil
@@ -5546,9 +6391,9 @@ func (o *CreateMagicScanSynthesizeResponsePayload) UnsetCostBasisCents() {
 }
 
 // GetChosenDimensions returns the ChosenDimensions field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateMagicScanSynthesizeResponsePayload) GetChosenDimensions() CreateMagicScanSynthesizeResponsePayloadDimensions {
+func (o *CreateMagicScanSynthesizeResponsePayload) GetChosenDimensions() CreateMeTemplateRequestDimensions {
 	if o == nil || o.ChosenDimensions.Get() == nil {
-		var ret CreateMagicScanSynthesizeResponsePayloadDimensions
+		var ret CreateMeTemplateRequestDimensions
 		return ret
 	}
 	return *o.ChosenDimensions.Get()
@@ -5557,7 +6402,7 @@ func (o *CreateMagicScanSynthesizeResponsePayload) GetChosenDimensions() CreateM
 // GetChosenDimensionsOk returns a tuple with the ChosenDimensions field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateMagicScanSynthesizeResponsePayload) GetChosenDimensionsOk() (*CreateMagicScanSynthesizeResponsePayloadDimensions, bool) {
+func (o *CreateMagicScanSynthesizeResponsePayload) GetChosenDimensionsOk() (*CreateMeTemplateRequestDimensions, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -5573,8 +6418,8 @@ func (o *CreateMagicScanSynthesizeResponsePayload) HasChosenDimensions() bool {
 	return false
 }
 
-// SetChosenDimensions gets a reference to the given NullableCreateMagicScanSynthesizeResponsePayloadDimensions and assigns it to the ChosenDimensions field.
-func (o *CreateMagicScanSynthesizeResponsePayload) SetChosenDimensions(v CreateMagicScanSynthesizeResponsePayloadDimensions) {
+// SetChosenDimensions gets a reference to the given NullableCreateMeTemplateRequestDimensions and assigns it to the ChosenDimensions field.
+func (o *CreateMagicScanSynthesizeResponsePayload) SetChosenDimensions(v CreateMeTemplateRequestDimensions) {
 	o.ChosenDimensions.Set(&v)
 }
 // SetChosenDimensionsNil sets the value for ChosenDimensions to be an explicit nil
@@ -5621,9 +6466,9 @@ func (o *CreateMagicScanSynthesizeResponsePayload) SetImageUrls(v []string) {
 }
 
 // GetCategory returns the Category field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateMagicScanSynthesizeResponsePayload) GetCategory() CreateMagicScanSynthesizeResponsePayloadCategory {
+func (o *CreateMagicScanSynthesizeResponsePayload) GetCategory() CreateMeTemplateRequestCategoryPath {
 	if o == nil || o.Category.Get() == nil {
-		var ret CreateMagicScanSynthesizeResponsePayloadCategory
+		var ret CreateMeTemplateRequestCategoryPath
 		return ret
 	}
 	return *o.Category.Get()
@@ -5632,7 +6477,7 @@ func (o *CreateMagicScanSynthesizeResponsePayload) GetCategory() CreateMagicScan
 // GetCategoryOk returns a tuple with the Category field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateMagicScanSynthesizeResponsePayload) GetCategoryOk() (*CreateMagicScanSynthesizeResponsePayloadCategory, bool) {
+func (o *CreateMagicScanSynthesizeResponsePayload) GetCategoryOk() (*CreateMeTemplateRequestCategoryPath, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -5648,8 +6493,8 @@ func (o *CreateMagicScanSynthesizeResponsePayload) HasCategory() bool {
 	return false
 }
 
-// SetCategory gets a reference to the given NullableCreateMagicScanSynthesizeResponsePayloadCategory and assigns it to the Category field.
-func (o *CreateMagicScanSynthesizeResponsePayload) SetCategory(v CreateMagicScanSynthesizeResponsePayloadCategory) {
+// SetCategory gets a reference to the given NullableCreateMeTemplateRequestCategoryPath and assigns it to the Category field.
+func (o *CreateMagicScanSynthesizeResponsePayload) SetCategory(v CreateMeTemplateRequestCategoryPath) {
 	o.Category.Set(&v)
 }
 // SetCategoryNil sets the value for Category to be an explicit nil
@@ -6446,406 +7291,6 @@ func (v NullableCreateMagicScanSynthesizeResponsePayload) MarshalJSON() ([]byte,
 }
 
 func (v *NullableCreateMagicScanSynthesizeResponsePayload) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateMagicScanSynthesizeResponsePayloadCategory Category path — split into [main, sub, sub2] when present. eBay categoryPath is the cleanest source.
-type CreateMagicScanSynthesizeResponsePayloadCategory struct {
-	Main NullableString `json:"main,omitempty"`
-	Sub NullableString `json:"sub,omitempty"`
-	Sub2 NullableString `json:"sub2,omitempty"`
-}
-
-// NewCreateMagicScanSynthesizeResponsePayloadCategory instantiates a new CreateMagicScanSynthesizeResponsePayloadCategory object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateMagicScanSynthesizeResponsePayloadCategory() *CreateMagicScanSynthesizeResponsePayloadCategory {
-	this := CreateMagicScanSynthesizeResponsePayloadCategory{}
-	return &this
-}
-
-// NewCreateMagicScanSynthesizeResponsePayloadCategoryWithDefaults instantiates a new CreateMagicScanSynthesizeResponsePayloadCategory object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateMagicScanSynthesizeResponsePayloadCategoryWithDefaults() *CreateMagicScanSynthesizeResponsePayloadCategory {
-	this := CreateMagicScanSynthesizeResponsePayloadCategory{}
-	return &this
-}
-
-// GetMain returns the Main field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) GetMain() string {
-	if o == nil || o.Main.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Main.Get()
-}
-
-// GetMainOk returns a tuple with the Main field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) GetMainOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Main.Get(), o.Main.IsSet()
-}
-
-// HasMain returns a boolean if a field has been set.
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) HasMain() bool {
-	if o != nil && o.Main.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetMain gets a reference to the given NullableString and assigns it to the Main field.
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) SetMain(v string) {
-	o.Main.Set(&v)
-}
-// SetMainNil sets the value for Main to be an explicit nil
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) SetMainNil() {
-	o.Main.Set(nil)
-}
-
-// UnsetMain ensures that no value is present for Main, not even an explicit nil
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) UnsetMain() {
-	o.Main.Unset()
-}
-
-// GetSub returns the Sub field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) GetSub() string {
-	if o == nil || o.Sub.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Sub.Get()
-}
-
-// GetSubOk returns a tuple with the Sub field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) GetSubOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Sub.Get(), o.Sub.IsSet()
-}
-
-// HasSub returns a boolean if a field has been set.
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) HasSub() bool {
-	if o != nil && o.Sub.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSub gets a reference to the given NullableString and assigns it to the Sub field.
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) SetSub(v string) {
-	o.Sub.Set(&v)
-}
-// SetSubNil sets the value for Sub to be an explicit nil
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) SetSubNil() {
-	o.Sub.Set(nil)
-}
-
-// UnsetSub ensures that no value is present for Sub, not even an explicit nil
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) UnsetSub() {
-	o.Sub.Unset()
-}
-
-// GetSub2 returns the Sub2 field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) GetSub2() string {
-	if o == nil || o.Sub2.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Sub2.Get()
-}
-
-// GetSub2Ok returns a tuple with the Sub2 field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) GetSub2Ok() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Sub2.Get(), o.Sub2.IsSet()
-}
-
-// HasSub2 returns a boolean if a field has been set.
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) HasSub2() bool {
-	if o != nil && o.Sub2.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetSub2 gets a reference to the given NullableString and assigns it to the Sub2 field.
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) SetSub2(v string) {
-	o.Sub2.Set(&v)
-}
-// SetSub2Nil sets the value for Sub2 to be an explicit nil
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) SetSub2Nil() {
-	o.Sub2.Set(nil)
-}
-
-// UnsetSub2 ensures that no value is present for Sub2, not even an explicit nil
-func (o *CreateMagicScanSynthesizeResponsePayloadCategory) UnsetSub2() {
-	o.Sub2.Unset()
-}
-
-func (o CreateMagicScanSynthesizeResponsePayloadCategory) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if o.Main.IsSet() {
-		toSerialize["main"] = o.Main.Get()
-	}
-	if o.Sub.IsSet() {
-		toSerialize["sub"] = o.Sub.Get()
-	}
-	if o.Sub2.IsSet() {
-		toSerialize["sub2"] = o.Sub2.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateMagicScanSynthesizeResponsePayloadCategory struct {
-	value *CreateMagicScanSynthesizeResponsePayloadCategory
-	isSet bool
-}
-
-func (v NullableCreateMagicScanSynthesizeResponsePayloadCategory) Get() *CreateMagicScanSynthesizeResponsePayloadCategory {
-	return v.value
-}
-
-func (v *NullableCreateMagicScanSynthesizeResponsePayloadCategory) Set(val *CreateMagicScanSynthesizeResponsePayloadCategory) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateMagicScanSynthesizeResponsePayloadCategory) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateMagicScanSynthesizeResponsePayloadCategory) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateMagicScanSynthesizeResponsePayloadCategory(val *CreateMagicScanSynthesizeResponsePayloadCategory) *NullableCreateMagicScanSynthesizeResponsePayloadCategory {
-	return &NullableCreateMagicScanSynthesizeResponsePayloadCategory{value: val, isSet: true}
-}
-
-func (v NullableCreateMagicScanSynthesizeResponsePayloadCategory) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateMagicScanSynthesizeResponsePayloadCategory) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateMagicScanSynthesizeResponsePayloadDimensions struct for CreateMagicScanSynthesizeResponsePayloadDimensions
-type CreateMagicScanSynthesizeResponsePayloadDimensions struct {
-	LengthIn NullableFloat32 `json:"lengthIn,omitempty"`
-	WidthIn NullableFloat32 `json:"widthIn,omitempty"`
-	HeightIn NullableFloat32 `json:"heightIn,omitempty"`
-}
-
-// NewCreateMagicScanSynthesizeResponsePayloadDimensions instantiates a new CreateMagicScanSynthesizeResponsePayloadDimensions object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateMagicScanSynthesizeResponsePayloadDimensions() *CreateMagicScanSynthesizeResponsePayloadDimensions {
-	this := CreateMagicScanSynthesizeResponsePayloadDimensions{}
-	return &this
-}
-
-// NewCreateMagicScanSynthesizeResponsePayloadDimensionsWithDefaults instantiates a new CreateMagicScanSynthesizeResponsePayloadDimensions object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateMagicScanSynthesizeResponsePayloadDimensionsWithDefaults() *CreateMagicScanSynthesizeResponsePayloadDimensions {
-	this := CreateMagicScanSynthesizeResponsePayloadDimensions{}
-	return &this
-}
-
-// GetLengthIn returns the LengthIn field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) GetLengthIn() float32 {
-	if o == nil || o.LengthIn.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.LengthIn.Get()
-}
-
-// GetLengthInOk returns a tuple with the LengthIn field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) GetLengthInOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.LengthIn.Get(), o.LengthIn.IsSet()
-}
-
-// HasLengthIn returns a boolean if a field has been set.
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) HasLengthIn() bool {
-	if o != nil && o.LengthIn.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLengthIn gets a reference to the given NullableFloat32 and assigns it to the LengthIn field.
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) SetLengthIn(v float32) {
-	o.LengthIn.Set(&v)
-}
-// SetLengthInNil sets the value for LengthIn to be an explicit nil
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) SetLengthInNil() {
-	o.LengthIn.Set(nil)
-}
-
-// UnsetLengthIn ensures that no value is present for LengthIn, not even an explicit nil
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) UnsetLengthIn() {
-	o.LengthIn.Unset()
-}
-
-// GetWidthIn returns the WidthIn field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) GetWidthIn() float32 {
-	if o == nil || o.WidthIn.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.WidthIn.Get()
-}
-
-// GetWidthInOk returns a tuple with the WidthIn field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) GetWidthInOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.WidthIn.Get(), o.WidthIn.IsSet()
-}
-
-// HasWidthIn returns a boolean if a field has been set.
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) HasWidthIn() bool {
-	if o != nil && o.WidthIn.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetWidthIn gets a reference to the given NullableFloat32 and assigns it to the WidthIn field.
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) SetWidthIn(v float32) {
-	o.WidthIn.Set(&v)
-}
-// SetWidthInNil sets the value for WidthIn to be an explicit nil
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) SetWidthInNil() {
-	o.WidthIn.Set(nil)
-}
-
-// UnsetWidthIn ensures that no value is present for WidthIn, not even an explicit nil
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) UnsetWidthIn() {
-	o.WidthIn.Unset()
-}
-
-// GetHeightIn returns the HeightIn field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) GetHeightIn() float32 {
-	if o == nil || o.HeightIn.Get() == nil {
-		var ret float32
-		return ret
-	}
-	return *o.HeightIn.Get()
-}
-
-// GetHeightInOk returns a tuple with the HeightIn field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) GetHeightInOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.HeightIn.Get(), o.HeightIn.IsSet()
-}
-
-// HasHeightIn returns a boolean if a field has been set.
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) HasHeightIn() bool {
-	if o != nil && o.HeightIn.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetHeightIn gets a reference to the given NullableFloat32 and assigns it to the HeightIn field.
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) SetHeightIn(v float32) {
-	o.HeightIn.Set(&v)
-}
-// SetHeightInNil sets the value for HeightIn to be an explicit nil
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) SetHeightInNil() {
-	o.HeightIn.Set(nil)
-}
-
-// UnsetHeightIn ensures that no value is present for HeightIn, not even an explicit nil
-func (o *CreateMagicScanSynthesizeResponsePayloadDimensions) UnsetHeightIn() {
-	o.HeightIn.Unset()
-}
-
-func (o CreateMagicScanSynthesizeResponsePayloadDimensions) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if o.LengthIn.IsSet() {
-		toSerialize["lengthIn"] = o.LengthIn.Get()
-	}
-	if o.WidthIn.IsSet() {
-		toSerialize["widthIn"] = o.WidthIn.Get()
-	}
-	if o.HeightIn.IsSet() {
-		toSerialize["heightIn"] = o.HeightIn.Get()
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateMagicScanSynthesizeResponsePayloadDimensions struct {
-	value *CreateMagicScanSynthesizeResponsePayloadDimensions
-	isSet bool
-}
-
-func (v NullableCreateMagicScanSynthesizeResponsePayloadDimensions) Get() *CreateMagicScanSynthesizeResponsePayloadDimensions {
-	return v.value
-}
-
-func (v *NullableCreateMagicScanSynthesizeResponsePayloadDimensions) Set(val *CreateMagicScanSynthesizeResponsePayloadDimensions) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateMagicScanSynthesizeResponsePayloadDimensions) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateMagicScanSynthesizeResponsePayloadDimensions) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateMagicScanSynthesizeResponsePayloadDimensions(val *CreateMagicScanSynthesizeResponsePayloadDimensions) *NullableCreateMagicScanSynthesizeResponsePayloadDimensions {
-	return &NullableCreateMagicScanSynthesizeResponsePayloadDimensions{value: val, isSet: true}
-}
-
-func (v NullableCreateMagicScanSynthesizeResponsePayloadDimensions) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateMagicScanSynthesizeResponsePayloadDimensions) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

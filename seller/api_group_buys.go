@@ -30,8 +30,13 @@ type GroupBuysApiService service
 type ApiCreateGroupBuyRequest struct {
 	ctx context.Context
 	ApiService *GroupBuysApiService
+	createGroupBuyRequest *CreateGroupBuyRequest
 }
 
+func (r ApiCreateGroupBuyRequest) CreateGroupBuyRequest(createGroupBuyRequest CreateGroupBuyRequest) ApiCreateGroupBuyRequest {
+	r.createGroupBuyRequest = &createGroupBuyRequest
+	return r
+}
 
 func (r ApiCreateGroupBuyRequest) Execute() (*CreateBreakResponse, *http.Response, error) {
 	return r.ApiService.CreateGroupBuyExecute(r)
@@ -70,9 +75,12 @@ func (a *GroupBuysApiService) CreateGroupBuyExecute(r ApiCreateGroupBuyRequest) 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createGroupBuyRequest == nil {
+		return localVarReturnValue, nil, reportError("createGroupBuyRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +96,8 @@ func (a *GroupBuysApiService) CreateGroupBuyExecute(r ApiCreateGroupBuyRequest) 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createGroupBuyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -510,8 +520,13 @@ type ApiCreateGroupBuyExtendRequest struct {
 	ctx context.Context
 	ApiService *GroupBuysApiService
 	id string
+	createGroupBuyExtendRequest *CreateGroupBuyExtendRequest
 }
 
+func (r ApiCreateGroupBuyExtendRequest) CreateGroupBuyExtendRequest(createGroupBuyExtendRequest CreateGroupBuyExtendRequest) ApiCreateGroupBuyExtendRequest {
+	r.createGroupBuyExtendRequest = &createGroupBuyExtendRequest
+	return r
+}
 
 func (r ApiCreateGroupBuyExtendRequest) Execute() (*CreateGroupBuyExtendResponse, *http.Response, error) {
 	return r.ApiService.CreateGroupBuyExtendExecute(r)
@@ -555,7 +570,7 @@ func (a *GroupBuysApiService) CreateGroupBuyExtendExecute(r ApiCreateGroupBuyExt
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -571,6 +586,8 @@ func (a *GroupBuysApiService) CreateGroupBuyExtendExecute(r ApiCreateGroupBuyExt
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createGroupBuyExtendRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -671,8 +688,13 @@ type ApiCreateGroupBuyMessageRequest struct {
 	ctx context.Context
 	ApiService *GroupBuysApiService
 	id string
+	createGroupBuyMessageRequest *CreateGroupBuyMessageRequest
 }
 
+func (r ApiCreateGroupBuyMessageRequest) CreateGroupBuyMessageRequest(createGroupBuyMessageRequest CreateGroupBuyMessageRequest) ApiCreateGroupBuyMessageRequest {
+	r.createGroupBuyMessageRequest = &createGroupBuyMessageRequest
+	return r
+}
 
 func (r ApiCreateGroupBuyMessageRequest) Execute() (*CreateGroupBuyMessageResponse, *http.Response, error) {
 	return r.ApiService.CreateGroupBuyMessageExecute(r)
@@ -716,7 +738,7 @@ func (a *GroupBuysApiService) CreateGroupBuyMessageExecute(r ApiCreateGroupBuyMe
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -732,6 +754,8 @@ func (a *GroupBuysApiService) CreateGroupBuyMessageExecute(r ApiCreateGroupBuyMe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createGroupBuyMessageRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1311,8 +1335,13 @@ type ApiUpdateGroupBuyRequest struct {
 	ctx context.Context
 	ApiService *GroupBuysApiService
 	id string
+	updateGroupBuyRequest *UpdateGroupBuyRequest
 }
 
+func (r ApiUpdateGroupBuyRequest) UpdateGroupBuyRequest(updateGroupBuyRequest UpdateGroupBuyRequest) ApiUpdateGroupBuyRequest {
+	r.updateGroupBuyRequest = &updateGroupBuyRequest
+	return r
+}
 
 func (r ApiUpdateGroupBuyRequest) Execute() (*UpdateGroupBuyResponse, *http.Response, error) {
 	return r.ApiService.UpdateGroupBuyExecute(r)
@@ -1356,7 +1385,7 @@ func (a *GroupBuysApiService) UpdateGroupBuyExecute(r ApiUpdateGroupBuyRequest) 
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1372,6 +1401,8 @@ func (a *GroupBuysApiService) UpdateGroupBuyExecute(r ApiUpdateGroupBuyRequest) 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateGroupBuyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

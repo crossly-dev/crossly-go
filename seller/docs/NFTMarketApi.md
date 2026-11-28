@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 ## CreateNftMarketExternalResale
 
-> CreateNftMarketExternalResaleResponse CreateNftMarketExternalResale(ctx).Execute()
+> CreateNftMarketExternalResaleResponse CreateNftMarketExternalResale(ctx).CreateNftMarketExternalResaleRequest(createNftMarketExternalResaleRequest).Execute()
 
 Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
 
@@ -31,10 +31,11 @@ import (
 )
 
 func main() {
+    createNftMarketExternalResaleRequest := *openapiclient.NewCreateNftMarketExternalResaleRequest("MintAddress_example", interface{}(123), "TxSig_example") // CreateNftMarketExternalResaleRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.NFTMarketApi.CreateNftMarketExternalResale(context.Background()).Execute()
+    resp, r, err := apiClient.NFTMarketApi.CreateNftMarketExternalResale(context.Background()).CreateNftMarketExternalResaleRequest(createNftMarketExternalResaleRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `NFTMarketApi.CreateNftMarketExternalResale``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -46,12 +47,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateNftMarketExternalResaleRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createNftMarketExternalResaleRequest** | **CreateNftMarketExternalResaleRequest** |  | 
 
 ### Return type
 
@@ -63,7 +68,7 @@ Other parameters are passed through a pointer to a apiCreateNftMarketExternalRes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -72,7 +77,7 @@ Other parameters are passed through a pointer to a apiCreateNftMarketExternalRes
 
 ## CreateNftMarketListing
 
-> CreateNftMarketListingResponse CreateNftMarketListing(ctx).Execute()
+> CreateNftMarketListingResponse CreateNftMarketListing(ctx).CreateNftMarketListingRequest(createNftMarketListingRequest).Execute()
 
 List an NFT you own for resale on the Crossly marketplace.
 
@@ -89,10 +94,11 @@ import (
 )
 
 func main() {
+    createNftMarketListingRequest := *openapiclient.NewCreateNftMarketListingRequest("OwnershipId_example", interface{}(123)) // CreateNftMarketListingRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.NFTMarketApi.CreateNftMarketListing(context.Background()).Execute()
+    resp, r, err := apiClient.NFTMarketApi.CreateNftMarketListing(context.Background()).CreateNftMarketListingRequest(createNftMarketListingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `NFTMarketApi.CreateNftMarketListing``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -104,12 +110,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateNftMarketListingRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createNftMarketListingRequest** | **CreateNftMarketListingRequest** |  | 
 
 ### Return type
 
@@ -121,7 +131,7 @@ Other parameters are passed through a pointer to a apiCreateNftMarketListingRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -197,7 +207,7 @@ Name | Type | Description  | Notes
 
 ## CreateNftMarketListingConfirmSale
 
-> OkResponse CreateNftMarketListingConfirmSale(ctx, id).Execute()
+> OkResponse CreateNftMarketListingConfirmSale(ctx, id).CreateNftMarketListingConfirmSaleRequest(createNftMarketListingConfirmSaleRequest).Execute()
 
 Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
 
@@ -215,10 +225,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createNftMarketListingConfirmSaleRequest := *openapiclient.NewCreateNftMarketListingConfirmSaleRequest("BuyerUserId_example", "TxSig_example") // CreateNftMarketListingConfirmSaleRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.NFTMarketApi.CreateNftMarketListingConfirmSale(context.Background(), id).Execute()
+    resp, r, err := apiClient.NFTMarketApi.CreateNftMarketListingConfirmSale(context.Background(), id).CreateNftMarketListingConfirmSaleRequest(createNftMarketListingConfirmSaleRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `NFTMarketApi.CreateNftMarketListingConfirmSale``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -244,6 +255,7 @@ Other parameters are passed through a pointer to a apiCreateNftMarketListingConf
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createNftMarketListingConfirmSaleRequest** | **CreateNftMarketListingConfirmSaleRequest** |  | 
 
 ### Return type
 
@@ -255,7 +267,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

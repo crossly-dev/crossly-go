@@ -246,7 +246,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorkflowChain
 
-> IdResponse CreateWorkflowChain(ctx).Execute()
+> IdResponse CreateWorkflowChain(ctx).CreateWorkflowChainRequest(createWorkflowChainRequest).Execute()
 
 Create a multi-step workflow chain.
 
@@ -265,10 +265,11 @@ import (
 )
 
 func main() {
+    createWorkflowChainRequest := *openapiclient.NewCreateWorkflowChainRequest("Name_example", "TriggerId_example", []openapiclient.CreateWorkflowChainRequestSteps{*openapiclient.NewCreateWorkflowChainRequestSteps("StepType_example")}) // CreateWorkflowChainRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorkflowsApi.CreateWorkflowChain(context.Background()).Execute()
+    resp, r, err := apiClient.WorkflowsApi.CreateWorkflowChain(context.Background()).CreateWorkflowChainRequest(createWorkflowChainRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorkflowsApi.CreateWorkflowChain``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -280,12 +281,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWorkflowChainRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorkflowChainRequest** | **CreateWorkflowChainRequest** |  | 
 
 ### Return type
 
@@ -297,7 +302,7 @@ Other parameters are passed through a pointer to a apiCreateWorkflowChainRequest
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -643,7 +648,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorkflowImport
 
-> CreateWorkflowImportResponse CreateWorkflowImport(ctx).RequestBody(requestBody).Execute()
+> CreateWorkflowImportResponse CreateWorkflowImport(ctx).CreateWorkflowImportRequest(createWorkflowImportRequest).Execute()
 
 Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
 
@@ -660,11 +665,11 @@ import (
 )
 
 func main() {
-    requestBody := map[string]interface{}{"key": interface{}(123)} // map[string]interface{} | 
+    createWorkflowImportRequest := *openapiclient.NewCreateWorkflowImportRequest() // CreateWorkflowImportRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorkflowsApi.CreateWorkflowImport(context.Background()).RequestBody(requestBody).Execute()
+    resp, r, err := apiClient.WorkflowsApi.CreateWorkflowImport(context.Background()).CreateWorkflowImportRequest(createWorkflowImportRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorkflowsApi.CreateWorkflowImport``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -685,7 +690,7 @@ Other parameters are passed through a pointer to a apiCreateWorkflowImportReques
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **map[string]interface{}** |  | 
+ **createWorkflowImportRequest** | **CreateWorkflowImportRequest** |  | 
 
 ### Return type
 
@@ -1240,7 +1245,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorkflowVersionRestore
 
-> WorkflowResponse CreateWorkflowVersionRestore(ctx, id, v).Execute()
+> WorkflowResponse CreateWorkflowVersionRestore(ctx, id, v).CreateWorkflowVersionRestoreRequest(createWorkflowVersionRestoreRequest).Execute()
 
 Restore an earlier version's graph as a new version. Pass version (the current one you read) to refuse the restore when someone saved meanwhile (409). Body optional: { version?: integer }.
 
@@ -1259,10 +1264,11 @@ import (
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Workflow id.
     v := int32(56) // int32 | The version number to restore.
+    createWorkflowVersionRestoreRequest := *openapiclient.NewCreateWorkflowVersionRestoreRequest() // CreateWorkflowVersionRestoreRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorkflowsApi.CreateWorkflowVersionRestore(context.Background(), id, v).Execute()
+    resp, r, err := apiClient.WorkflowsApi.CreateWorkflowVersionRestore(context.Background(), id, v).CreateWorkflowVersionRestoreRequest(createWorkflowVersionRestoreRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorkflowsApi.CreateWorkflowVersionRestore``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1290,6 +1296,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorkflowVersionRestoreRequest** | **CreateWorkflowVersionRestoreRequest** |  | 
 
 ### Return type
 
@@ -1301,7 +1308,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2533,7 +2540,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorkflowChain
 
-> OkResponse UpdateWorkflowChain(ctx, id).Execute()
+> OkResponse UpdateWorkflowChain(ctx, id).CreateWorkflowChainRequest(createWorkflowChainRequest).Execute()
 
 Replace a workflow chain wholesale.
 
@@ -2553,10 +2560,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createWorkflowChainRequest := *openapiclient.NewCreateWorkflowChainRequest("Name_example", "TriggerId_example", []openapiclient.CreateWorkflowChainRequestSteps{*openapiclient.NewCreateWorkflowChainRequestSteps("StepType_example")}) // CreateWorkflowChainRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorkflowsApi.UpdateWorkflowChain(context.Background(), id).Execute()
+    resp, r, err := apiClient.WorkflowsApi.UpdateWorkflowChain(context.Background(), id).CreateWorkflowChainRequest(createWorkflowChainRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorkflowsApi.UpdateWorkflowChain``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2582,6 +2590,7 @@ Other parameters are passed through a pointer to a apiUpdateWorkflowChainRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorkflowChainRequest** | **CreateWorkflowChainRequest** |  | 
 
 ### Return type
 
@@ -2593,7 +2602,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

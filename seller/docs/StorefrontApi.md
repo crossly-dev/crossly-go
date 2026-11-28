@@ -24,7 +24,7 @@ Method | HTTP request | Description
 [**GetStorefront**](StorefrontApi.md#GetStorefront) | **Get** /v1/storefront | Your storefront design: banner, logo, tagline, bio, theme, SEO title and description, social links, and whether it is published.
 [**GetStorefrontMerch**](StorefrontApi.md#GetStorefrontMerch) | **Get** /v1/storefront/merch | Your store&#39;s live listings by tag, category, condition and brand, with the price range: what product sources can select.
 [**GetStorefrontProfile**](StorefrontApi.md#GetStorefrontProfile) | **Get** /v1/storefront/profile | Your shop profile (the Crossly Shop page): banner, logo, tagline, bio, accent, announcement, shelves, blocks and All items options.
-[**GetStorefrontShipping**](StorefrontApi.md#GetStorefrontShipping) | **Get** /v1/storefront/shipping | Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
+[**GetStorefrontShipping**](StorefrontApi.md#GetStorefrontShipping) | **Get** /v1/storefront/shipping | Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
 [**GetStorefrontSite**](StorefrontApi.md#GetStorefrontSite) | **Get** /v1/storefront/site | Your store website: the draft design, what is live, when each changed, whether the site is switched on, and its custom domain.
 [**GetStorefrontTradeSite**](StorefrontApi.md#GetStorefrontTradeSite) | **Get** /v1/storefront/trade-site | Your store&#39;s trade (wholesale) site at /site/:slug/trade: the draft, what is live, whether it is on and its gating (public | prices_private | approved_only).
 [**ListStorefrontHighlights**](StorefrontApi.md#ListStorefrontHighlights) | **Get** /v1/storefront/highlights | Your store’s story highlights in display order, each with its saved stories (media, overlays, product tie-in, when posted). Empty highlights included.
@@ -38,7 +38,7 @@ Method | HTTP request | Description
 [**UpdateStorefrontProfile**](StorefrontApi.md#UpdateStorefrontProfile) | **Put** /v1/storefront/profile | Replace your shop profile (a complete ShopProfile). Saved straight away.
 [**UpdateStorefrontSection**](StorefrontApi.md#UpdateStorefrontSection) | **Patch** /v1/storefront/sections/{id} | Rename, show/hide, refill (listings shelves) or reconfigure a section.
 [**UpdateStorefrontSectionReorder**](StorefrontApi.md#UpdateStorefrontSectionReorder) | **Put** /v1/storefront/sections/reorder | Set the section order in one atomic call: every section id, top to bottom.
-[**UpdateStorefrontShipping**](StorefrontApi.md#UpdateStorefrontShipping) | **Put** /v1/storefront/shipping | Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
+[**UpdateStorefrontShipping**](StorefrontApi.md#UpdateStorefrontShipping) | **Put** /v1/storefront/shipping | Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
 [**UpdateStorefrontSiteDraft**](StorefrontApi.md#UpdateStorefrontSiteDraft) | **Put** /v1/storefront/site/draft | Save the website draft (a complete SiteDesign). Validated strictly (a bad field is a 400 naming its path) and sanitized; buyers see nothing until you publish.
 [**UpdateStorefrontSiteEnabled**](StorefrontApi.md#UpdateStorefrontSiteEnabled) | **Put** /v1/storefront/site/enabled | Switch the website on or off. On requires a publish first; off makes /site/:slug 404 and the custom domain show the shop profile.
 [**UpdateStorefrontTradeSiteDraft**](StorefrontApi.md#UpdateStorefrontTradeSiteDraft) | **Put** /v1/storefront/trade-site/draft | Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
@@ -49,7 +49,7 @@ Method | HTTP request | Description
 
 ## CreateStorefrontHighlight
 
-> CreateStorefrontHighlightResponse CreateStorefrontHighlight(ctx).Execute()
+> CreateStorefrontHighlightResponse CreateStorefrontHighlight(ctx).CreateStorefrontHighlightRequest(createStorefrontHighlightRequest).Execute()
 
 Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
 
@@ -66,10 +66,11 @@ import (
 )
 
 func main() {
+    createStorefrontHighlightRequest := *openapiclient.NewCreateStorefrontHighlightRequest("Title_example") // CreateStorefrontHighlightRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontApi.CreateStorefrontHighlight(context.Background()).Execute()
+    resp, r, err := apiClient.StorefrontApi.CreateStorefrontHighlight(context.Background()).CreateStorefrontHighlightRequest(createStorefrontHighlightRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontApi.CreateStorefrontHighlight``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -81,12 +82,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateStorefrontHighlightRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createStorefrontHighlightRequest** | **CreateStorefrontHighlightRequest** |  | 
 
 ### Return type
 
@@ -98,7 +103,7 @@ Other parameters are passed through a pointer to a apiCreateStorefrontHighlightR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -107,7 +112,7 @@ Other parameters are passed through a pointer to a apiCreateStorefrontHighlightR
 
 ## CreateStorefrontHighlightItem
 
-> StorefrontHighlightResponse CreateStorefrontHighlightItem(ctx, id).Execute()
+> StorefrontHighlightResponse CreateStorefrontHighlightItem(ctx, id).CreateStorefrontHighlightItemRequest(createStorefrontHighlightItemRequest).Execute()
 
 Save stories into a highlight (appended in the order given). Each is copied, so it stays after the story expires. A story already in the highlight is skipped.
 
@@ -125,10 +130,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createStorefrontHighlightItemRequest := *openapiclient.NewCreateStorefrontHighlightItemRequest([]string{"StoryIds_example"}) // CreateStorefrontHighlightItemRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontApi.CreateStorefrontHighlightItem(context.Background(), id).Execute()
+    resp, r, err := apiClient.StorefrontApi.CreateStorefrontHighlightItem(context.Background(), id).CreateStorefrontHighlightItemRequest(createStorefrontHighlightItemRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontApi.CreateStorefrontHighlightItem``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -154,6 +160,7 @@ Other parameters are passed through a pointer to a apiCreateStorefrontHighlightI
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createStorefrontHighlightItemRequest** | **CreateStorefrontHighlightItemRequest** |  | 
 
 ### Return type
 
@@ -165,7 +172,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -232,7 +239,7 @@ Other parameters are passed through a pointer to a apiCreateStorefrontProfileSug
 
 ## CreateStorefrontSection
 
-> StorefrontSectionResponse CreateStorefrontSection(ctx).Execute()
+> StorefrontSectionResponse CreateStorefrontSection(ctx).CreateStorefrontSectionRequest(createStorefrontSectionRequest).Execute()
 
 Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
 
@@ -249,10 +256,11 @@ import (
 )
 
 func main() {
+    createStorefrontSectionRequest := *openapiclient.NewCreateStorefrontSectionRequest() // CreateStorefrontSectionRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontApi.CreateStorefrontSection(context.Background()).Execute()
+    resp, r, err := apiClient.StorefrontApi.CreateStorefrontSection(context.Background()).CreateStorefrontSectionRequest(createStorefrontSectionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontApi.CreateStorefrontSection``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -264,12 +272,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateStorefrontSectionRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createStorefrontSectionRequest** | **CreateStorefrontSectionRequest** |  | 
 
 ### Return type
 
@@ -281,7 +293,7 @@ Other parameters are passed through a pointer to a apiCreateStorefrontSectionReq
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -647,7 +659,7 @@ Name | Type | Description  | Notes
 
 ## CreateStorefrontTradeSitePublish
 
-> StorefrontResponse2 CreateStorefrontTradeSitePublish(ctx).Execute()
+> StorefrontResponse2 CreateStorefrontTradeSitePublish(ctx).CreateStorefrontTradeSitePublishRequest(createStorefrontTradeSitePublishRequest).Execute()
 
 Publish the trade site draft (a version is kept).
 
@@ -664,10 +676,11 @@ import (
 )
 
 func main() {
+    createStorefrontTradeSitePublishRequest := *openapiclient.NewCreateStorefrontTradeSitePublishRequest() // CreateStorefrontTradeSitePublishRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontApi.CreateStorefrontTradeSitePublish(context.Background()).Execute()
+    resp, r, err := apiClient.StorefrontApi.CreateStorefrontTradeSitePublish(context.Background()).CreateStorefrontTradeSitePublishRequest(createStorefrontTradeSitePublishRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontApi.CreateStorefrontTradeSitePublish``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -679,12 +692,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateStorefrontTradeSitePublishRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createStorefrontTradeSitePublishRequest** | **CreateStorefrontTradeSitePublishRequest** |  | 
 
 ### Return type
 
@@ -696,7 +713,7 @@ Other parameters are passed through a pointer to a apiCreateStorefrontTradeSiteP
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -705,7 +722,7 @@ Other parameters are passed through a pointer to a apiCreateStorefrontTradeSiteP
 
 ## CreateStorefrontTradeSiteResolve
 
-> CreateStorefrontSiteResolveResponse CreateStorefrontTradeSiteResolve(ctx).Execute()
+> CreateStorefrontSiteResolveResponse CreateStorefrontTradeSiteResolve(ctx).CreateStorefrontTradeSiteResolveRequest(createStorefrontTradeSiteResolveRequest).Execute()
 
 The listings a ListingSource selects on your trade site: only items in your active wholesale catalogs (narrowed further by source.catalogIds), and how many match.
 
@@ -722,10 +739,11 @@ import (
 )
 
 func main() {
+    createStorefrontTradeSiteResolveRequest := *openapiclient.NewCreateStorefrontTradeSiteResolveRequest(interface{}(123)) // CreateStorefrontTradeSiteResolveRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontApi.CreateStorefrontTradeSiteResolve(context.Background()).Execute()
+    resp, r, err := apiClient.StorefrontApi.CreateStorefrontTradeSiteResolve(context.Background()).CreateStorefrontTradeSiteResolveRequest(createStorefrontTradeSiteResolveRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontApi.CreateStorefrontTradeSiteResolve``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -737,12 +755,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateStorefrontTradeSiteResolveRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createStorefrontTradeSiteResolveRequest** | **CreateStorefrontTradeSiteResolveRequest** |  | 
 
 ### Return type
 
@@ -754,7 +776,7 @@ Other parameters are passed through a pointer to a apiCreateStorefrontTradeSiteR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -763,7 +785,7 @@ Other parameters are passed through a pointer to a apiCreateStorefrontTradeSiteR
 
 ## CreateStorefrontTradeSiteStarter
 
-> StorefrontResponse2 CreateStorefrontTradeSiteStarter(ctx).Execute()
+> StorefrontResponse2 CreateStorefrontTradeSiteStarter(ctx).CreateStorefrontTradeSiteStarterRequest(createStorefrontTradeSiteStarterRequest).Execute()
 
 Replace the trade site draft with a trade starter (trade_classic, trade_line_sheet, trade_brand_house, trade_apply_first). The current draft is kept as a version first.
 
@@ -780,10 +802,11 @@ import (
 )
 
 func main() {
+    createStorefrontTradeSiteStarterRequest := *openapiclient.NewCreateStorefrontTradeSiteStarterRequest("StarterId_example") // CreateStorefrontTradeSiteStarterRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontApi.CreateStorefrontTradeSiteStarter(context.Background()).Execute()
+    resp, r, err := apiClient.StorefrontApi.CreateStorefrontTradeSiteStarter(context.Background()).CreateStorefrontTradeSiteStarterRequest(createStorefrontTradeSiteStarterRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontApi.CreateStorefrontTradeSiteStarter``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -795,12 +818,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateStorefrontTradeSiteStarterRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createStorefrontTradeSiteStarterRequest** | **CreateStorefrontTradeSiteStarterRequest** |  | 
 
 ### Return type
 
@@ -812,7 +839,7 @@ Other parameters are passed through a pointer to a apiCreateStorefrontTradeSiteS
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1259,7 +1286,7 @@ Other parameters are passed through a pointer to a apiGetStorefrontProfileReques
 
 > GetStorefrontShippingResponse GetStorefrontShipping(ctx).Execute()
 
-Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
+Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
 
 ### Example
 
@@ -1605,7 +1632,7 @@ Other parameters are passed through a pointer to a apiListStorefrontSiteVersions
 
 ## ListStorefrontStoryArchive
 
-> ListStorefrontStoryArchiveResponse ListStorefrontStoryArchive(ctx).Execute()
+> ListStorefrontStoryArchiveResponse ListStorefrontStoryArchive(ctx).Before(before).Limit(limit).Execute()
 
 Your stories, live and expired, newest first: what can be saved to a highlight. Paginated: pass before = meta.nextCursor of the previous page.
 
@@ -1622,10 +1649,12 @@ import (
 )
 
 func main() {
+    before := "before_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontApi.ListStorefrontStoryArchive(context.Background()).Execute()
+    resp, r, err := apiClient.StorefrontApi.ListStorefrontStoryArchive(context.Background()).Before(before).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontApi.ListStorefrontStoryArchive``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1637,12 +1666,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListStorefrontStoryArchiveRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **before** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -1663,7 +1697,7 @@ Other parameters are passed through a pointer to a apiListStorefrontStoryArchive
 
 ## UpdateStorefront
 
-> GetStorefrontResponse UpdateStorefront(ctx).Execute()
+> GetStorefrontResponse UpdateStorefront(ctx).UpdateStorefrontRequest(updateStorefrontRequest).Execute()
 
 Update your storefront design. Omitted fields are unchanged, null clears. published=false keeps the design as a draft and buyers see the standard storefront.
 
@@ -1680,10 +1714,11 @@ import (
 )
 
 func main() {
+    updateStorefrontRequest := *openapiclient.NewUpdateStorefrontRequest() // UpdateStorefrontRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontApi.UpdateStorefront(context.Background()).Execute()
+    resp, r, err := apiClient.StorefrontApi.UpdateStorefront(context.Background()).UpdateStorefrontRequest(updateStorefrontRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontApi.UpdateStorefront``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1695,12 +1730,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateStorefrontRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateStorefrontRequest** | **UpdateStorefrontRequest** |  | 
 
 ### Return type
 
@@ -1712,7 +1751,7 @@ Other parameters are passed through a pointer to a apiUpdateStorefrontRequest st
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1721,7 +1760,7 @@ Other parameters are passed through a pointer to a apiUpdateStorefrontRequest st
 
 ## UpdateStorefrontHighlight
 
-> StorefrontHighlightResponse UpdateStorefrontHighlight(ctx, id).Execute()
+> StorefrontHighlightResponse UpdateStorefrontHighlight(ctx, id).UpdateStorefrontHighlightRequest(updateStorefrontHighlightRequest).Execute()
 
 Rename a highlight or change its cover (coverUrl null = use the first story).
 
@@ -1739,10 +1778,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateStorefrontHighlightRequest := *openapiclient.NewUpdateStorefrontHighlightRequest() // UpdateStorefrontHighlightRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontHighlight(context.Background(), id).Execute()
+    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontHighlight(context.Background(), id).UpdateStorefrontHighlightRequest(updateStorefrontHighlightRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontApi.UpdateStorefrontHighlight``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1768,6 +1808,7 @@ Other parameters are passed through a pointer to a apiUpdateStorefrontHighlightR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateStorefrontHighlightRequest** | **UpdateStorefrontHighlightRequest** |  | 
 
 ### Return type
 
@@ -1779,7 +1820,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1788,7 +1829,7 @@ Name | Type | Description  | Notes
 
 ## UpdateStorefrontHighlightItemOrder
 
-> StorefrontHighlightResponse UpdateStorefrontHighlightItemOrder(ctx, id).Execute()
+> StorefrontHighlightResponse UpdateStorefrontHighlightItemOrder(ctx, id).CreateListingByIdRequest(createListingByIdRequest).Execute()
 
 Set the order of a highlight’s saved stories: every item id, first to last.
 
@@ -1806,10 +1847,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createListingByIdRequest := *openapiclient.NewCreateListingByIdRequest([]string{"Ids_example"}) // CreateListingByIdRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontHighlightItemOrder(context.Background(), id).Execute()
+    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontHighlightItemOrder(context.Background(), id).CreateListingByIdRequest(createListingByIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontApi.UpdateStorefrontHighlightItemOrder``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1835,6 +1877,7 @@ Other parameters are passed through a pointer to a apiUpdateStorefrontHighlightI
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createListingByIdRequest** | **CreateListingByIdRequest** |  | 
 
 ### Return type
 
@@ -1846,7 +1889,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1855,7 +1898,7 @@ Name | Type | Description  | Notes
 
 ## UpdateStorefrontHighlightOrder
 
-> ListStorefrontHighlightsResponse UpdateStorefrontHighlightOrder(ctx).Execute()
+> ListStorefrontHighlightsResponse UpdateStorefrontHighlightOrder(ctx).CreateListingByIdRequest(createListingByIdRequest).Execute()
 
 Set the highlight order in one call: every highlight id, first to last.
 
@@ -1872,10 +1915,11 @@ import (
 )
 
 func main() {
+    createListingByIdRequest := *openapiclient.NewCreateListingByIdRequest([]string{"Ids_example"}) // CreateListingByIdRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontHighlightOrder(context.Background()).Execute()
+    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontHighlightOrder(context.Background()).CreateListingByIdRequest(createListingByIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontApi.UpdateStorefrontHighlightOrder``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1887,12 +1931,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateStorefrontHighlightOrderRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingByIdRequest** | **CreateListingByIdRequest** |  | 
 
 ### Return type
 
@@ -1904,7 +1952,7 @@ Other parameters are passed through a pointer to a apiUpdateStorefrontHighlightO
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1971,7 +2019,7 @@ Other parameters are passed through a pointer to a apiUpdateStorefrontProfileReq
 
 ## UpdateStorefrontSection
 
-> StorefrontSectionResponse UpdateStorefrontSection(ctx, id).Execute()
+> StorefrontSectionResponse UpdateStorefrontSection(ctx, id).UpdateStorefrontSectionRequest(updateStorefrontSectionRequest).Execute()
 
 Rename, show/hide, refill (listings shelves) or reconfigure a section.
 
@@ -1989,10 +2037,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateStorefrontSectionRequest := *openapiclient.NewUpdateStorefrontSectionRequest() // UpdateStorefrontSectionRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontSection(context.Background(), id).Execute()
+    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontSection(context.Background(), id).UpdateStorefrontSectionRequest(updateStorefrontSectionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontApi.UpdateStorefrontSection``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2018,6 +2067,7 @@ Other parameters are passed through a pointer to a apiUpdateStorefrontSectionReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateStorefrontSectionRequest** | **UpdateStorefrontSectionRequest** |  | 
 
 ### Return type
 
@@ -2029,7 +2079,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2038,7 +2088,7 @@ Name | Type | Description  | Notes
 
 ## UpdateStorefrontSectionReorder
 
-> StorefrontResponse4 UpdateStorefrontSectionReorder(ctx).Execute()
+> StorefrontResponse4 UpdateStorefrontSectionReorder(ctx).CreateListingByIdRequest(createListingByIdRequest).Execute()
 
 Set the section order in one atomic call: every section id, top to bottom.
 
@@ -2055,10 +2105,11 @@ import (
 )
 
 func main() {
+    createListingByIdRequest := *openapiclient.NewCreateListingByIdRequest([]string{"Ids_example"}) // CreateListingByIdRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontSectionReorder(context.Background()).Execute()
+    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontSectionReorder(context.Background()).CreateListingByIdRequest(createListingByIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontApi.UpdateStorefrontSectionReorder``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2070,12 +2121,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateStorefrontSectionReorderRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingByIdRequest** | **CreateListingByIdRequest** |  | 
 
 ### Return type
 
@@ -2087,7 +2142,7 @@ Other parameters are passed through a pointer to a apiUpdateStorefrontSectionReo
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2096,9 +2151,9 @@ Other parameters are passed through a pointer to a apiUpdateStorefrontSectionReo
 
 ## UpdateStorefrontShipping
 
-> GetStorefrontShippingResponse UpdateStorefrontShipping(ctx).Execute()
+> GetStorefrontShippingResponse UpdateStorefrontShipping(ctx).UpdateStorefrontShippingRequest(updateStorefrontShippingRequest).Execute()
 
-Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
+Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
 
 ### Example
 
@@ -2113,10 +2168,11 @@ import (
 )
 
 func main() {
+    updateStorefrontShippingRequest := *openapiclient.NewUpdateStorefrontShippingRequest() // UpdateStorefrontShippingRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontShipping(context.Background()).Execute()
+    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontShipping(context.Background()).UpdateStorefrontShippingRequest(updateStorefrontShippingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontApi.UpdateStorefrontShipping``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2128,12 +2184,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateStorefrontShippingRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateStorefrontShippingRequest** | **UpdateStorefrontShippingRequest** |  | 
 
 ### Return type
 
@@ -2145,7 +2205,7 @@ Other parameters are passed through a pointer to a apiUpdateStorefrontShippingRe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2270,7 +2330,7 @@ Other parameters are passed through a pointer to a apiUpdateStorefrontSiteEnable
 
 ## UpdateStorefrontTradeSiteDraft
 
-> StorefrontResponse2 UpdateStorefrontTradeSiteDraft(ctx).Execute()
+> StorefrontResponse2 UpdateStorefrontTradeSiteDraft(ctx).UpdateStorefrontTradeSiteDraftRequest(updateStorefrontTradeSiteDraftRequest).Execute()
 
 Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
 
@@ -2287,10 +2347,11 @@ import (
 )
 
 func main() {
+    updateStorefrontTradeSiteDraftRequest := *openapiclient.NewUpdateStorefrontTradeSiteDraftRequest(interface{}(123)) // UpdateStorefrontTradeSiteDraftRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontTradeSiteDraft(context.Background()).Execute()
+    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontTradeSiteDraft(context.Background()).UpdateStorefrontTradeSiteDraftRequest(updateStorefrontTradeSiteDraftRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontApi.UpdateStorefrontTradeSiteDraft``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2302,12 +2363,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateStorefrontTradeSiteDraftRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateStorefrontTradeSiteDraftRequest** | **UpdateStorefrontTradeSiteDraftRequest** |  | 
 
 ### Return type
 
@@ -2319,7 +2384,7 @@ Other parameters are passed through a pointer to a apiUpdateStorefrontTradeSiteD
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2328,7 +2393,7 @@ Other parameters are passed through a pointer to a apiUpdateStorefrontTradeSiteD
 
 ## UpdateStorefrontTradeSiteEnabled
 
-> StorefrontResponse3 UpdateStorefrontTradeSiteEnabled(ctx).Execute()
+> StorefrontResponse3 UpdateStorefrontTradeSiteEnabled(ctx).EnabledRequest(enabledRequest).Execute()
 
 Switch the trade site on (needs a publish first) or off.
 
@@ -2345,10 +2410,11 @@ import (
 )
 
 func main() {
+    enabledRequest := *openapiclient.NewEnabledRequest(false) // EnabledRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontTradeSiteEnabled(context.Background()).Execute()
+    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontTradeSiteEnabled(context.Background()).EnabledRequest(enabledRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontApi.UpdateStorefrontTradeSiteEnabled``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2360,12 +2426,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateStorefrontTradeSiteEnabledRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **enabledRequest** | **EnabledRequest** |  | 
 
 ### Return type
 
@@ -2377,7 +2447,7 @@ Other parameters are passed through a pointer to a apiUpdateStorefrontTradeSiteE
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2386,7 +2456,7 @@ Other parameters are passed through a pointer to a apiUpdateStorefrontTradeSiteE
 
 ## UpdateStorefrontTradeSiteGating
 
-> StorefrontResponse3 UpdateStorefrontTradeSiteGating(ctx).Execute()
+> StorefrontResponse3 UpdateStorefrontTradeSiteGating(ctx).UpdateStorefrontTradeSiteGatingRequest(updateStorefrontTradeSiteGatingRequest).Execute()
 
 Who sees the trade site: public (everyone, with prices), prices_private (everyone, prices for approved buyers) or approved_only (approved buyers; others get the apply page).
 
@@ -2403,10 +2473,11 @@ import (
 )
 
 func main() {
+    updateStorefrontTradeSiteGatingRequest := *openapiclient.NewUpdateStorefrontTradeSiteGatingRequest("Gating_example") // UpdateStorefrontTradeSiteGatingRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontTradeSiteGating(context.Background()).Execute()
+    resp, r, err := apiClient.StorefrontApi.UpdateStorefrontTradeSiteGating(context.Background()).UpdateStorefrontTradeSiteGatingRequest(updateStorefrontTradeSiteGatingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StorefrontApi.UpdateStorefrontTradeSiteGating``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2418,12 +2489,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateStorefrontTradeSiteGatingRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateStorefrontTradeSiteGatingRequest** | **UpdateStorefrontTradeSiteGatingRequest** |  | 
 
 ### Return type
 
@@ -2435,7 +2510,7 @@ Other parameters are passed through a pointer to a apiUpdateStorefrontTradeSiteG
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

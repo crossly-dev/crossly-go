@@ -6690,3 +6690,678 @@ func (v *NullableListStallMineResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+// UpdateStallBookingRequest struct for UpdateStallBookingRequest
+type UpdateStallBookingRequest struct {
+	ListingIds []string `json:"listingIds,omitempty"`
+	Awning *UpdateStallBookingRequestAwning `json:"awning,omitempty"`
+	Booth NullableUpdateStallBookingRequestBooth `json:"booth,omitempty"`
+	Sign NullableString `json:"sign,omitempty"`
+	Attendant *bool `json:"attendant,omitempty"`
+}
+
+// NewUpdateStallBookingRequest instantiates a new UpdateStallBookingRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateStallBookingRequest() *UpdateStallBookingRequest {
+	this := UpdateStallBookingRequest{}
+	return &this
+}
+
+// NewUpdateStallBookingRequestWithDefaults instantiates a new UpdateStallBookingRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateStallBookingRequestWithDefaults() *UpdateStallBookingRequest {
+	this := UpdateStallBookingRequest{}
+	return &this
+}
+
+// GetListingIds returns the ListingIds field value if set, zero value otherwise.
+func (o *UpdateStallBookingRequest) GetListingIds() []string {
+	if o == nil || o.ListingIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.ListingIds
+}
+
+// GetListingIdsOk returns a tuple with the ListingIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStallBookingRequest) GetListingIdsOk() ([]string, bool) {
+	if o == nil || o.ListingIds == nil {
+		return nil, false
+	}
+	return o.ListingIds, true
+}
+
+// HasListingIds returns a boolean if a field has been set.
+func (o *UpdateStallBookingRequest) HasListingIds() bool {
+	if o != nil && o.ListingIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetListingIds gets a reference to the given []string and assigns it to the ListingIds field.
+func (o *UpdateStallBookingRequest) SetListingIds(v []string) {
+	o.ListingIds = v
+}
+
+// GetAwning returns the Awning field value if set, zero value otherwise.
+func (o *UpdateStallBookingRequest) GetAwning() UpdateStallBookingRequestAwning {
+	if o == nil || o.Awning == nil {
+		var ret UpdateStallBookingRequestAwning
+		return ret
+	}
+	return *o.Awning
+}
+
+// GetAwningOk returns a tuple with the Awning field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStallBookingRequest) GetAwningOk() (*UpdateStallBookingRequestAwning, bool) {
+	if o == nil || o.Awning == nil {
+		return nil, false
+	}
+	return o.Awning, true
+}
+
+// HasAwning returns a boolean if a field has been set.
+func (o *UpdateStallBookingRequest) HasAwning() bool {
+	if o != nil && o.Awning != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAwning gets a reference to the given UpdateStallBookingRequestAwning and assigns it to the Awning field.
+func (o *UpdateStallBookingRequest) SetAwning(v UpdateStallBookingRequestAwning) {
+	o.Awning = &v
+}
+
+// GetBooth returns the Booth field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStallBookingRequest) GetBooth() UpdateStallBookingRequestBooth {
+	if o == nil || o.Booth.Get() == nil {
+		var ret UpdateStallBookingRequestBooth
+		return ret
+	}
+	return *o.Booth.Get()
+}
+
+// GetBoothOk returns a tuple with the Booth field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStallBookingRequest) GetBoothOk() (*UpdateStallBookingRequestBooth, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Booth.Get(), o.Booth.IsSet()
+}
+
+// HasBooth returns a boolean if a field has been set.
+func (o *UpdateStallBookingRequest) HasBooth() bool {
+	if o != nil && o.Booth.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBooth gets a reference to the given NullableUpdateStallBookingRequestBooth and assigns it to the Booth field.
+func (o *UpdateStallBookingRequest) SetBooth(v UpdateStallBookingRequestBooth) {
+	o.Booth.Set(&v)
+}
+// SetBoothNil sets the value for Booth to be an explicit nil
+func (o *UpdateStallBookingRequest) SetBoothNil() {
+	o.Booth.Set(nil)
+}
+
+// UnsetBooth ensures that no value is present for Booth, not even an explicit nil
+func (o *UpdateStallBookingRequest) UnsetBooth() {
+	o.Booth.Unset()
+}
+
+// GetSign returns the Sign field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStallBookingRequest) GetSign() string {
+	if o == nil || o.Sign.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Sign.Get()
+}
+
+// GetSignOk returns a tuple with the Sign field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStallBookingRequest) GetSignOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Sign.Get(), o.Sign.IsSet()
+}
+
+// HasSign returns a boolean if a field has been set.
+func (o *UpdateStallBookingRequest) HasSign() bool {
+	if o != nil && o.Sign.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSign gets a reference to the given NullableString and assigns it to the Sign field.
+func (o *UpdateStallBookingRequest) SetSign(v string) {
+	o.Sign.Set(&v)
+}
+// SetSignNil sets the value for Sign to be an explicit nil
+func (o *UpdateStallBookingRequest) SetSignNil() {
+	o.Sign.Set(nil)
+}
+
+// UnsetSign ensures that no value is present for Sign, not even an explicit nil
+func (o *UpdateStallBookingRequest) UnsetSign() {
+	o.Sign.Unset()
+}
+
+// GetAttendant returns the Attendant field value if set, zero value otherwise.
+func (o *UpdateStallBookingRequest) GetAttendant() bool {
+	if o == nil || o.Attendant == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Attendant
+}
+
+// GetAttendantOk returns a tuple with the Attendant field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStallBookingRequest) GetAttendantOk() (*bool, bool) {
+	if o == nil || o.Attendant == nil {
+		return nil, false
+	}
+	return o.Attendant, true
+}
+
+// HasAttendant returns a boolean if a field has been set.
+func (o *UpdateStallBookingRequest) HasAttendant() bool {
+	if o != nil && o.Attendant != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAttendant gets a reference to the given bool and assigns it to the Attendant field.
+func (o *UpdateStallBookingRequest) SetAttendant(v bool) {
+	o.Attendant = &v
+}
+
+func (o UpdateStallBookingRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ListingIds != nil {
+		toSerialize["listingIds"] = o.ListingIds
+	}
+	if o.Awning != nil {
+		toSerialize["awning"] = o.Awning
+	}
+	if o.Booth.IsSet() {
+		toSerialize["booth"] = o.Booth.Get()
+	}
+	if o.Sign.IsSet() {
+		toSerialize["sign"] = o.Sign.Get()
+	}
+	if o.Attendant != nil {
+		toSerialize["attendant"] = o.Attendant
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateStallBookingRequest struct {
+	value *UpdateStallBookingRequest
+	isSet bool
+}
+
+func (v NullableUpdateStallBookingRequest) Get() *UpdateStallBookingRequest {
+	return v.value
+}
+
+func (v *NullableUpdateStallBookingRequest) Set(val *UpdateStallBookingRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateStallBookingRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateStallBookingRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateStallBookingRequest(val *UpdateStallBookingRequest) *NullableUpdateStallBookingRequest {
+	return &NullableUpdateStallBookingRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateStallBookingRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateStallBookingRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateStallBookingRequestAwning struct for UpdateStallBookingRequestAwning
+type UpdateStallBookingRequestAwning struct {
+	Colour string `json:"colour"`
+	Pattern string `json:"pattern"`
+}
+
+// NewUpdateStallBookingRequestAwning instantiates a new UpdateStallBookingRequestAwning object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateStallBookingRequestAwning(colour string, pattern string) *UpdateStallBookingRequestAwning {
+	this := UpdateStallBookingRequestAwning{}
+	this.Colour = colour
+	this.Pattern = pattern
+	return &this
+}
+
+// NewUpdateStallBookingRequestAwningWithDefaults instantiates a new UpdateStallBookingRequestAwning object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateStallBookingRequestAwningWithDefaults() *UpdateStallBookingRequestAwning {
+	this := UpdateStallBookingRequestAwning{}
+	return &this
+}
+
+// GetColour returns the Colour field value
+func (o *UpdateStallBookingRequestAwning) GetColour() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Colour
+}
+
+// GetColourOk returns a tuple with the Colour field value
+// and a boolean to check if the value has been set.
+func (o *UpdateStallBookingRequestAwning) GetColourOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Colour, true
+}
+
+// SetColour sets field value
+func (o *UpdateStallBookingRequestAwning) SetColour(v string) {
+	o.Colour = v
+}
+
+// GetPattern returns the Pattern field value
+func (o *UpdateStallBookingRequestAwning) GetPattern() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Pattern
+}
+
+// GetPatternOk returns a tuple with the Pattern field value
+// and a boolean to check if the value has been set.
+func (o *UpdateStallBookingRequestAwning) GetPatternOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Pattern, true
+}
+
+// SetPattern sets field value
+func (o *UpdateStallBookingRequestAwning) SetPattern(v string) {
+	o.Pattern = v
+}
+
+func (o UpdateStallBookingRequestAwning) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["colour"] = o.Colour
+	}
+	if true {
+		toSerialize["pattern"] = o.Pattern
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateStallBookingRequestAwning struct {
+	value *UpdateStallBookingRequestAwning
+	isSet bool
+}
+
+func (v NullableUpdateStallBookingRequestAwning) Get() *UpdateStallBookingRequestAwning {
+	return v.value
+}
+
+func (v *NullableUpdateStallBookingRequestAwning) Set(val *UpdateStallBookingRequestAwning) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateStallBookingRequestAwning) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateStallBookingRequestAwning) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateStallBookingRequestAwning(val *UpdateStallBookingRequestAwning) *NullableUpdateStallBookingRequestAwning {
+	return &NullableUpdateStallBookingRequestAwning{value: val, isSet: true}
+}
+
+func (v NullableUpdateStallBookingRequestAwning) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateStallBookingRequestAwning) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateStallBookingRequestBooth struct for UpdateStallBookingRequestBooth
+type UpdateStallBookingRequestBooth struct {
+	Canopy NullableString `json:"canopy,omitempty"`
+	Pattern NullableString `json:"pattern,omitempty"`
+	Lights NullableString `json:"lights,omitempty"`
+	Counter NullableString `json:"counter,omitempty"`
+	// An interactive piece's model key (shared stall-decor.ts isStallPiece); one home_prop copy.
+	Piece NullableString `json:"piece,omitempty"`
+}
+
+// NewUpdateStallBookingRequestBooth instantiates a new UpdateStallBookingRequestBooth object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateStallBookingRequestBooth() *UpdateStallBookingRequestBooth {
+	this := UpdateStallBookingRequestBooth{}
+	return &this
+}
+
+// NewUpdateStallBookingRequestBoothWithDefaults instantiates a new UpdateStallBookingRequestBooth object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateStallBookingRequestBoothWithDefaults() *UpdateStallBookingRequestBooth {
+	this := UpdateStallBookingRequestBooth{}
+	return &this
+}
+
+// GetCanopy returns the Canopy field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStallBookingRequestBooth) GetCanopy() string {
+	if o == nil || o.Canopy.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Canopy.Get()
+}
+
+// GetCanopyOk returns a tuple with the Canopy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStallBookingRequestBooth) GetCanopyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Canopy.Get(), o.Canopy.IsSet()
+}
+
+// HasCanopy returns a boolean if a field has been set.
+func (o *UpdateStallBookingRequestBooth) HasCanopy() bool {
+	if o != nil && o.Canopy.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCanopy gets a reference to the given NullableString and assigns it to the Canopy field.
+func (o *UpdateStallBookingRequestBooth) SetCanopy(v string) {
+	o.Canopy.Set(&v)
+}
+// SetCanopyNil sets the value for Canopy to be an explicit nil
+func (o *UpdateStallBookingRequestBooth) SetCanopyNil() {
+	o.Canopy.Set(nil)
+}
+
+// UnsetCanopy ensures that no value is present for Canopy, not even an explicit nil
+func (o *UpdateStallBookingRequestBooth) UnsetCanopy() {
+	o.Canopy.Unset()
+}
+
+// GetPattern returns the Pattern field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStallBookingRequestBooth) GetPattern() string {
+	if o == nil || o.Pattern.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Pattern.Get()
+}
+
+// GetPatternOk returns a tuple with the Pattern field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStallBookingRequestBooth) GetPatternOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Pattern.Get(), o.Pattern.IsSet()
+}
+
+// HasPattern returns a boolean if a field has been set.
+func (o *UpdateStallBookingRequestBooth) HasPattern() bool {
+	if o != nil && o.Pattern.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPattern gets a reference to the given NullableString and assigns it to the Pattern field.
+func (o *UpdateStallBookingRequestBooth) SetPattern(v string) {
+	o.Pattern.Set(&v)
+}
+// SetPatternNil sets the value for Pattern to be an explicit nil
+func (o *UpdateStallBookingRequestBooth) SetPatternNil() {
+	o.Pattern.Set(nil)
+}
+
+// UnsetPattern ensures that no value is present for Pattern, not even an explicit nil
+func (o *UpdateStallBookingRequestBooth) UnsetPattern() {
+	o.Pattern.Unset()
+}
+
+// GetLights returns the Lights field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStallBookingRequestBooth) GetLights() string {
+	if o == nil || o.Lights.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Lights.Get()
+}
+
+// GetLightsOk returns a tuple with the Lights field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStallBookingRequestBooth) GetLightsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Lights.Get(), o.Lights.IsSet()
+}
+
+// HasLights returns a boolean if a field has been set.
+func (o *UpdateStallBookingRequestBooth) HasLights() bool {
+	if o != nil && o.Lights.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLights gets a reference to the given NullableString and assigns it to the Lights field.
+func (o *UpdateStallBookingRequestBooth) SetLights(v string) {
+	o.Lights.Set(&v)
+}
+// SetLightsNil sets the value for Lights to be an explicit nil
+func (o *UpdateStallBookingRequestBooth) SetLightsNil() {
+	o.Lights.Set(nil)
+}
+
+// UnsetLights ensures that no value is present for Lights, not even an explicit nil
+func (o *UpdateStallBookingRequestBooth) UnsetLights() {
+	o.Lights.Unset()
+}
+
+// GetCounter returns the Counter field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStallBookingRequestBooth) GetCounter() string {
+	if o == nil || o.Counter.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Counter.Get()
+}
+
+// GetCounterOk returns a tuple with the Counter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStallBookingRequestBooth) GetCounterOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Counter.Get(), o.Counter.IsSet()
+}
+
+// HasCounter returns a boolean if a field has been set.
+func (o *UpdateStallBookingRequestBooth) HasCounter() bool {
+	if o != nil && o.Counter.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCounter gets a reference to the given NullableString and assigns it to the Counter field.
+func (o *UpdateStallBookingRequestBooth) SetCounter(v string) {
+	o.Counter.Set(&v)
+}
+// SetCounterNil sets the value for Counter to be an explicit nil
+func (o *UpdateStallBookingRequestBooth) SetCounterNil() {
+	o.Counter.Set(nil)
+}
+
+// UnsetCounter ensures that no value is present for Counter, not even an explicit nil
+func (o *UpdateStallBookingRequestBooth) UnsetCounter() {
+	o.Counter.Unset()
+}
+
+// GetPiece returns the Piece field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStallBookingRequestBooth) GetPiece() string {
+	if o == nil || o.Piece.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Piece.Get()
+}
+
+// GetPieceOk returns a tuple with the Piece field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStallBookingRequestBooth) GetPieceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Piece.Get(), o.Piece.IsSet()
+}
+
+// HasPiece returns a boolean if a field has been set.
+func (o *UpdateStallBookingRequestBooth) HasPiece() bool {
+	if o != nil && o.Piece.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPiece gets a reference to the given NullableString and assigns it to the Piece field.
+func (o *UpdateStallBookingRequestBooth) SetPiece(v string) {
+	o.Piece.Set(&v)
+}
+// SetPieceNil sets the value for Piece to be an explicit nil
+func (o *UpdateStallBookingRequestBooth) SetPieceNil() {
+	o.Piece.Set(nil)
+}
+
+// UnsetPiece ensures that no value is present for Piece, not even an explicit nil
+func (o *UpdateStallBookingRequestBooth) UnsetPiece() {
+	o.Piece.Unset()
+}
+
+func (o UpdateStallBookingRequestBooth) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Canopy.IsSet() {
+		toSerialize["canopy"] = o.Canopy.Get()
+	}
+	if o.Pattern.IsSet() {
+		toSerialize["pattern"] = o.Pattern.Get()
+	}
+	if o.Lights.IsSet() {
+		toSerialize["lights"] = o.Lights.Get()
+	}
+	if o.Counter.IsSet() {
+		toSerialize["counter"] = o.Counter.Get()
+	}
+	if o.Piece.IsSet() {
+		toSerialize["piece"] = o.Piece.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateStallBookingRequestBooth struct {
+	value *UpdateStallBookingRequestBooth
+	isSet bool
+}
+
+func (v NullableUpdateStallBookingRequestBooth) Get() *UpdateStallBookingRequestBooth {
+	return v.value
+}
+
+func (v *NullableUpdateStallBookingRequestBooth) Set(val *UpdateStallBookingRequestBooth) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateStallBookingRequestBooth) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateStallBookingRequestBooth) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateStallBookingRequestBooth(val *UpdateStallBookingRequestBooth) *NullableUpdateStallBookingRequestBooth {
+	return &NullableUpdateStallBookingRequestBooth{value: val, isSet: true}
+}
+
+func (v NullableUpdateStallBookingRequestBooth) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateStallBookingRequestBooth) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}

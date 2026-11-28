@@ -30,8 +30,13 @@ type PATApiService service
 type ApiCreatePatRequest struct {
 	ctx context.Context
 	ApiService *PATApiService
+	createPatRequest *CreatePatRequest
 }
 
+func (r ApiCreatePatRequest) CreatePatRequest(createPatRequest CreatePatRequest) ApiCreatePatRequest {
+	r.createPatRequest = &createPatRequest
+	return r
+}
 
 func (r ApiCreatePatRequest) Execute() (*CreatePatResponse, *http.Response, error) {
 	return r.ApiService.CreatePatExecute(r)
@@ -70,9 +75,12 @@ func (a *PATApiService) CreatePatExecute(r ApiCreatePatRequest) (*CreatePatRespo
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createPatRequest == nil {
+		return localVarReturnValue, nil, reportError("createPatRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +96,8 @@ func (a *PATApiService) CreatePatExecute(r ApiCreatePatRequest) (*CreatePatRespo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createPatRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -513,7 +523,7 @@ func (r ApiListPatRequest) Execute() (*ListPatResponse, *http.Response, error) {
 }
 
 /*
-ListPat List the caller's PATs (preview only).
+ListPat List the caller's PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiListPatRequest

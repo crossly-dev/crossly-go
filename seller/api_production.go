@@ -31,8 +31,13 @@ type ApiCreateProductionCandidateAcceptRequest struct {
 	ctx context.Context
 	ApiService *ProductionApiService
 	id string
+	createProductionCandidateAcceptRequest *CreateProductionCandidateAcceptRequest
 }
 
+func (r ApiCreateProductionCandidateAcceptRequest) CreateProductionCandidateAcceptRequest(createProductionCandidateAcceptRequest CreateProductionCandidateAcceptRequest) ApiCreateProductionCandidateAcceptRequest {
+	r.createProductionCandidateAcceptRequest = &createProductionCandidateAcceptRequest
+	return r
+}
 
 func (r ApiCreateProductionCandidateAcceptRequest) Execute() (*CreateProductionCandidateAcceptResponse, *http.Response, error) {
 	return r.ApiService.CreateProductionCandidateAcceptExecute(r)
@@ -74,9 +79,12 @@ func (a *ProductionApiService) CreateProductionCandidateAcceptExecute(r ApiCreat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createProductionCandidateAcceptRequest == nil {
+		return localVarReturnValue, nil, reportError("createProductionCandidateAcceptRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -92,6 +100,8 @@ func (a *ProductionApiService) CreateProductionCandidateAcceptExecute(r ApiCreat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createProductionCandidateAcceptRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -353,8 +363,13 @@ type ApiCreateProductionCandidateVoteRequest struct {
 	ctx context.Context
 	ApiService *ProductionApiService
 	id string
+	createProductionCandidateVoteRequest *CreateProductionCandidateVoteRequest
 }
 
+func (r ApiCreateProductionCandidateVoteRequest) CreateProductionCandidateVoteRequest(createProductionCandidateVoteRequest CreateProductionCandidateVoteRequest) ApiCreateProductionCandidateVoteRequest {
+	r.createProductionCandidateVoteRequest = &createProductionCandidateVoteRequest
+	return r
+}
 
 func (r ApiCreateProductionCandidateVoteRequest) Execute() (*CreateProductionCandidateVoteResponse, *http.Response, error) {
 	return r.ApiService.CreateProductionCandidateVoteExecute(r)
@@ -398,7 +413,7 @@ func (a *ProductionApiService) CreateProductionCandidateVoteExecute(r ApiCreateP
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -414,6 +429,8 @@ func (a *ProductionApiService) CreateProductionCandidateVoteExecute(r ApiCreateP
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createProductionCandidateVoteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -514,8 +531,13 @@ type ApiCreateProductionDesignBriefRequest struct {
 	ctx context.Context
 	ApiService *ProductionApiService
 	cosmeticId string
+	createProductionDesignBriefRequest *CreateProductionDesignBriefRequest
 }
 
+func (r ApiCreateProductionDesignBriefRequest) CreateProductionDesignBriefRequest(createProductionDesignBriefRequest CreateProductionDesignBriefRequest) ApiCreateProductionDesignBriefRequest {
+	r.createProductionDesignBriefRequest = &createProductionDesignBriefRequest
+	return r
+}
 
 func (r ApiCreateProductionDesignBriefRequest) Execute() (*CreateProductionDesignSpecResponse, *http.Response, error) {
 	return r.ApiService.CreateProductionDesignBriefExecute(r)
@@ -557,9 +579,12 @@ func (a *ProductionApiService) CreateProductionDesignBriefExecute(r ApiCreatePro
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createProductionDesignBriefRequest == nil {
+		return localVarReturnValue, nil, reportError("createProductionDesignBriefRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -575,6 +600,8 @@ func (a *ProductionApiService) CreateProductionDesignBriefExecute(r ApiCreatePro
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createProductionDesignBriefRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -675,8 +702,13 @@ type ApiCreateProductionDesignConsentRequest struct {
 	ctx context.Context
 	ApiService *ProductionApiService
 	cosmeticId string
+	createProductionDesignConsentRequest *CreateProductionDesignConsentRequest
 }
 
+func (r ApiCreateProductionDesignConsentRequest) CreateProductionDesignConsentRequest(createProductionDesignConsentRequest CreateProductionDesignConsentRequest) ApiCreateProductionDesignConsentRequest {
+	r.createProductionDesignConsentRequest = &createProductionDesignConsentRequest
+	return r
+}
 
 func (r ApiCreateProductionDesignConsentRequest) Execute() (*CreateProductionDesignSpecResponse, *http.Response, error) {
 	return r.ApiService.CreateProductionDesignConsentExecute(r)
@@ -718,9 +750,12 @@ func (a *ProductionApiService) CreateProductionDesignConsentExecute(r ApiCreateP
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createProductionDesignConsentRequest == nil {
+		return localVarReturnValue, nil, reportError("createProductionDesignConsentRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -736,6 +771,8 @@ func (a *ProductionApiService) CreateProductionDesignConsentExecute(r ApiCreateP
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createProductionDesignConsentRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -836,8 +873,13 @@ type ApiCreateProductionDesignSpecRequest struct {
 	ctx context.Context
 	ApiService *ProductionApiService
 	cosmeticId string
+	createProductionDesignSpecRequest *CreateProductionDesignSpecRequest
 }
 
+func (r ApiCreateProductionDesignSpecRequest) CreateProductionDesignSpecRequest(createProductionDesignSpecRequest CreateProductionDesignSpecRequest) ApiCreateProductionDesignSpecRequest {
+	r.createProductionDesignSpecRequest = &createProductionDesignSpecRequest
+	return r
+}
 
 func (r ApiCreateProductionDesignSpecRequest) Execute() (*CreateProductionDesignSpecResponse, *http.Response, error) {
 	return r.ApiService.CreateProductionDesignSpecExecute(r)
@@ -879,9 +921,12 @@ func (a *ProductionApiService) CreateProductionDesignSpecExecute(r ApiCreateProd
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createProductionDesignSpecRequest == nil {
+		return localVarReturnValue, nil, reportError("createProductionDesignSpecRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -897,6 +942,8 @@ func (a *ProductionApiService) CreateProductionDesignSpecExecute(r ApiCreateProd
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createProductionDesignSpecRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -996,8 +1043,13 @@ func (a *ProductionApiService) CreateProductionDesignSpecExecute(r ApiCreateProd
 type ApiCreateProductionEstimateRequest struct {
 	ctx context.Context
 	ApiService *ProductionApiService
+	createProductionEstimateRequest *CreateProductionEstimateRequest
 }
 
+func (r ApiCreateProductionEstimateRequest) CreateProductionEstimateRequest(createProductionEstimateRequest CreateProductionEstimateRequest) ApiCreateProductionEstimateRequest {
+	r.createProductionEstimateRequest = &createProductionEstimateRequest
+	return r
+}
 
 func (r ApiCreateProductionEstimateRequest) Execute() (*CreateProductionEstimateResponse, *http.Response, error) {
 	return r.ApiService.CreateProductionEstimateExecute(r)
@@ -1036,9 +1088,12 @@ func (a *ProductionApiService) CreateProductionEstimateExecute(r ApiCreateProduc
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createProductionEstimateRequest == nil {
+		return localVarReturnValue, nil, reportError("createProductionEstimateRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1054,6 +1109,8 @@ func (a *ProductionApiService) CreateProductionEstimateExecute(r ApiCreateProduc
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createProductionEstimateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1154,8 +1211,13 @@ type ApiCreateProductionRunPurchaseRequest struct {
 	ctx context.Context
 	ApiService *ProductionApiService
 	id string
+	createProductionRunPurchaseRequest *CreateProductionRunPurchaseRequest
 }
 
+func (r ApiCreateProductionRunPurchaseRequest) CreateProductionRunPurchaseRequest(createProductionRunPurchaseRequest CreateProductionRunPurchaseRequest) ApiCreateProductionRunPurchaseRequest {
+	r.createProductionRunPurchaseRequest = &createProductionRunPurchaseRequest
+	return r
+}
 
 func (r ApiCreateProductionRunPurchaseRequest) Execute() (*CreateProductionRunPurchaseResponse, *http.Response, error) {
 	return r.ApiService.CreateProductionRunPurchaseExecute(r)
@@ -1199,7 +1261,7 @@ func (a *ProductionApiService) CreateProductionRunPurchaseExecute(r ApiCreatePro
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1215,6 +1277,8 @@ func (a *ProductionApiService) CreateProductionRunPurchaseExecute(r ApiCreatePro
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createProductionRunPurchaseRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3066,8 +3130,13 @@ type ApiUpdateProductionPoRequest struct {
 	ctx context.Context
 	ApiService *ProductionApiService
 	poId string
+	updateProductionPoRequest *UpdateProductionPoRequest
 }
 
+func (r ApiUpdateProductionPoRequest) UpdateProductionPoRequest(updateProductionPoRequest UpdateProductionPoRequest) ApiUpdateProductionPoRequest {
+	r.updateProductionPoRequest = &updateProductionPoRequest
+	return r
+}
 
 func (r ApiUpdateProductionPoRequest) Execute() (*UpdateProductionPoResponse, *http.Response, error) {
 	return r.ApiService.UpdateProductionPoExecute(r)
@@ -3109,9 +3178,12 @@ func (a *ProductionApiService) UpdateProductionPoExecute(r ApiUpdateProductionPo
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateProductionPoRequest == nil {
+		return localVarReturnValue, nil, reportError("updateProductionPoRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3127,6 +3199,8 @@ func (a *ProductionApiService) UpdateProductionPoExecute(r ApiUpdateProductionPo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateProductionPoRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

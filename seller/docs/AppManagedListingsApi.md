@@ -93,7 +93,7 @@ Name | Type | Description  | Notes
 
 ## CreateListingCommandComplete
 
-> ListListingCommandsItem CreateListingCommandComplete(ctx, id).Execute()
+> ListListingCommandsItem CreateListingCommandComplete(ctx, id).CreateListingCommandCompleteRequest(createListingCommandCompleteRequest).Execute()
 
 Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
 
@@ -111,10 +111,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createListingCommandCompleteRequest := *openapiclient.NewCreateListingCommandCompleteRequest() // CreateListingCommandCompleteRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AppManagedListingsApi.CreateListingCommandComplete(context.Background(), id).Execute()
+    resp, r, err := apiClient.AppManagedListingsApi.CreateListingCommandComplete(context.Background(), id).CreateListingCommandCompleteRequest(createListingCommandCompleteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AppManagedListingsApi.CreateListingCommandComplete``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -140,6 +141,7 @@ Other parameters are passed through a pointer to a apiCreateListingCommandComple
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createListingCommandCompleteRequest** | **CreateListingCommandCompleteRequest** |  | 
 
 ### Return type
 
@@ -151,7 +153,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -160,7 +162,7 @@ Name | Type | Description  | Notes
 
 ## CreateListingCommandFail
 
-> ListListingCommandsItem CreateListingCommandFail(ctx, id).Execute()
+> ListListingCommandsItem CreateListingCommandFail(ctx, id).CreateListingCommandFailRequest(createListingCommandFailRequest).Execute()
 
 Report a command failed, with a reason the seller will see.
 
@@ -178,10 +180,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createListingCommandFailRequest := *openapiclient.NewCreateListingCommandFailRequest("Reason_example") // CreateListingCommandFailRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AppManagedListingsApi.CreateListingCommandFail(context.Background(), id).Execute()
+    resp, r, err := apiClient.AppManagedListingsApi.CreateListingCommandFail(context.Background(), id).CreateListingCommandFailRequest(createListingCommandFailRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AppManagedListingsApi.CreateListingCommandFail``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -207,6 +210,7 @@ Other parameters are passed through a pointer to a apiCreateListingCommandFailRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createListingCommandFailRequest** | **CreateListingCommandFailRequest** |  | 
 
 ### Return type
 
@@ -218,7 +222,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -227,7 +231,7 @@ Name | Type | Description  | Notes
 
 ## CreateListingEvent
 
-> CreateListingEventResponse CreateListingEvent(ctx, id).Execute()
+> CreateListingEventResponse CreateListingEvent(ctx, id).CreateListingEventRequest(createListingEventRequest).Execute()
 
 Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
 
@@ -247,10 +251,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createListingEventRequest := *openapiclient.NewCreateListingEventRequest("Type_example", "EventId_example", float32(123)) // CreateListingEventRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AppManagedListingsApi.CreateListingEvent(context.Background(), id).Execute()
+    resp, r, err := apiClient.AppManagedListingsApi.CreateListingEvent(context.Background(), id).CreateListingEventRequest(createListingEventRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AppManagedListingsApi.CreateListingEvent``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -276,6 +281,7 @@ Other parameters are passed through a pointer to a apiCreateListingEventRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createListingEventRequest** | **CreateListingEventRequest** |  | 
 
 ### Return type
 
@@ -287,7 +293,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -296,7 +302,7 @@ Name | Type | Description  | Notes
 
 ## CreateListingEvent2
 
-> CreateListingEvent2Response CreateListingEvent2(ctx).Execute()
+> CreateListingEvent2Response CreateListingEvent2(ctx).CreateListingEvent2Request(createListingEvent2Request).Execute()
 
 Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
 
@@ -313,10 +319,11 @@ import (
 )
 
 func main() {
+    createListingEvent2Request := *openapiclient.NewCreateListingEvent2Request([]interface{}{nil}) // CreateListingEvent2Request | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AppManagedListingsApi.CreateListingEvent2(context.Background()).Execute()
+    resp, r, err := apiClient.AppManagedListingsApi.CreateListingEvent2(context.Background()).CreateListingEvent2Request(createListingEvent2Request).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AppManagedListingsApi.CreateListingEvent2``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -328,12 +335,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateListingEvent2Request struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingEvent2Request** | **CreateListingEvent2Request** |  | 
 
 ### Return type
 
@@ -345,7 +356,7 @@ Other parameters are passed through a pointer to a apiCreateListingEvent2Request
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -354,7 +365,7 @@ Other parameters are passed through a pointer to a apiCreateListingEvent2Request
 
 ## CreateListingLink
 
-> CreateListingLinkResponse CreateListingLink(ctx).Execute()
+> CreateListingLinkResponse CreateListingLink(ctx).CreateListingLinkRequest(createListingLinkRequest).Execute()
 
 Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
 
@@ -373,10 +384,11 @@ import (
 )
 
 func main() {
+    createListingLinkRequest := *openapiclient.NewCreateListingLinkRequest("Platform_example", "ExternalId_example") // CreateListingLinkRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AppManagedListingsApi.CreateListingLink(context.Background()).Execute()
+    resp, r, err := apiClient.AppManagedListingsApi.CreateListingLink(context.Background()).CreateListingLinkRequest(createListingLinkRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AppManagedListingsApi.CreateListingLink``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -388,12 +400,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateListingLinkRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingLinkRequest** | **CreateListingLinkRequest** |  | 
 
 ### Return type
 
@@ -405,7 +421,7 @@ Other parameters are passed through a pointer to a apiCreateListingLinkRequest s
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -414,7 +430,7 @@ Other parameters are passed through a pointer to a apiCreateListingLinkRequest s
 
 ## CreateListingLinkBulk
 
-> CreateListingLinkBulkResponse CreateListingLinkBulk(ctx).Execute()
+> CreateListingLinkBulkResponse CreateListingLinkBulk(ctx).CreateListingLinkBulkRequest(createListingLinkBulkRequest).Execute()
 
 Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
 
@@ -431,10 +447,11 @@ import (
 )
 
 func main() {
+    createListingLinkBulkRequest := *openapiclient.NewCreateListingLinkBulkRequest([]openapiclient.CreateListingLinkRequest{*openapiclient.NewCreateListingLinkRequest("Platform_example", "ExternalId_example")}) // CreateListingLinkBulkRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AppManagedListingsApi.CreateListingLinkBulk(context.Background()).Execute()
+    resp, r, err := apiClient.AppManagedListingsApi.CreateListingLinkBulk(context.Background()).CreateListingLinkBulkRequest(createListingLinkBulkRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AppManagedListingsApi.CreateListingLinkBulk``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -446,12 +463,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateListingLinkBulkRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingLinkBulkRequest** | **CreateListingLinkBulkRequest** |  | 
 
 ### Return type
 
@@ -463,7 +484,7 @@ Other parameters are passed through a pointer to a apiCreateListingLinkBulkReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -472,7 +493,7 @@ Other parameters are passed through a pointer to a apiCreateListingLinkBulkReque
 
 ## CreateListingPlatformReclone
 
-> CreateListingPlatformRecloneResponse CreateListingPlatformReclone(ctx, id, platform).Execute()
+> CreateListingPlatformRecloneResponse CreateListingPlatformReclone(ctx, id, platform).CreateListingPlatformRecloneRequest(createListingPlatformRecloneRequest).Execute()
 
 End this marketplace item and relist it under Crossly. Requires consent: true.
 
@@ -493,10 +514,11 @@ import (
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
     platform := "platform_example" // string | 
+    createListingPlatformRecloneRequest := *openapiclient.NewCreateListingPlatformRecloneRequest(false) // CreateListingPlatformRecloneRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AppManagedListingsApi.CreateListingPlatformReclone(context.Background(), id, platform).Execute()
+    resp, r, err := apiClient.AppManagedListingsApi.CreateListingPlatformReclone(context.Background(), id, platform).CreateListingPlatformRecloneRequest(createListingPlatformRecloneRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AppManagedListingsApi.CreateListingPlatformReclone``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -524,6 +546,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createListingPlatformRecloneRequest** | **CreateListingPlatformRecloneRequest** |  | 
 
 ### Return type
 
@@ -535,7 +558,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -684,7 +707,7 @@ Name | Type | Description  | Notes
 
 ## CreateListingPlatformTakeOver
 
-> CreateListingPlatformTakeOverResponse CreateListingPlatformTakeOver(ctx, id, platform).Execute()
+> CreateListingPlatformTakeOverResponse CreateListingPlatformTakeOver(ctx, id, platform).CreateOrderTakeOverRequest(createOrderTakeOverRequest).Execute()
 
 Take over an app-managed item: Crossly acts on the marketplace itself (needs your own connection).
 
@@ -705,10 +728,11 @@ import (
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
     platform := "platform_example" // string | 
+    createOrderTakeOverRequest := *openapiclient.NewCreateOrderTakeOverRequest() // CreateOrderTakeOverRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AppManagedListingsApi.CreateListingPlatformTakeOver(context.Background(), id, platform).Execute()
+    resp, r, err := apiClient.AppManagedListingsApi.CreateListingPlatformTakeOver(context.Background(), id, platform).CreateOrderTakeOverRequest(createOrderTakeOverRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AppManagedListingsApi.CreateListingPlatformTakeOver``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -736,6 +760,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createOrderTakeOverRequest** | **CreateOrderTakeOverRequest** |  | 
 
 ### Return type
 
@@ -747,7 +772,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -823,7 +848,7 @@ Name | Type | Description  | Notes
 
 ## CreateOrderEvent
 
-> CreateOrderEventResponse CreateOrderEvent(ctx).Execute()
+> CreateOrderEventResponse CreateOrderEvent(ctx).CreateOrderEventRequest(createOrderEventRequest).Execute()
 
 Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
 
@@ -840,10 +865,11 @@ import (
 )
 
 func main() {
+    createOrderEventRequest := *openapiclient.NewCreateOrderEventRequest([]openapiclient.CreateOrderEventRequestEvents{*openapiclient.NewCreateOrderEventRequestEvents("Type_example", "EventId_example", "Platform_example", "PlatformOrderId_example")}) // CreateOrderEventRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AppManagedListingsApi.CreateOrderEvent(context.Background()).Execute()
+    resp, r, err := apiClient.AppManagedListingsApi.CreateOrderEvent(context.Background()).CreateOrderEventRequest(createOrderEventRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AppManagedListingsApi.CreateOrderEvent``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -855,12 +881,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateOrderEventRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderEventRequest** | **CreateOrderEventRequest** |  | 
 
 ### Return type
 
@@ -872,7 +902,7 @@ Other parameters are passed through a pointer to a apiCreateOrderEventRequest st
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -881,7 +911,7 @@ Other parameters are passed through a pointer to a apiCreateOrderEventRequest st
 
 ## CreateOrderTakeOver
 
-> CreateOrderTakeOverResponse CreateOrderTakeOver(ctx, id).Execute()
+> CreateOrderTakeOverResponse CreateOrderTakeOver(ctx, id).CreateOrderTakeOverRequest(createOrderTakeOverRequest).Execute()
 
 Take over the app-managed item behind an order; its actions then go through your own connection.
 
@@ -899,10 +929,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderTakeOverRequest := *openapiclient.NewCreateOrderTakeOverRequest() // CreateOrderTakeOverRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AppManagedListingsApi.CreateOrderTakeOver(context.Background(), id).Execute()
+    resp, r, err := apiClient.AppManagedListingsApi.CreateOrderTakeOver(context.Background(), id).CreateOrderTakeOverRequest(createOrderTakeOverRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AppManagedListingsApi.CreateOrderTakeOver``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -928,6 +959,7 @@ Other parameters are passed through a pointer to a apiCreateOrderTakeOverRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createOrderTakeOverRequest** | **CreateOrderTakeOverRequest** |  | 
 
 ### Return type
 
@@ -939,7 +971,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

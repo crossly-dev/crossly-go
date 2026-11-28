@@ -165,6 +165,141 @@ func (v *NullableCreateMeTemplateImportResponse) UnmarshalJSON(src []byte) error
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateMeTemplateRenderRequest struct for CreateMeTemplateRenderRequest
+type CreateMeTemplateRenderRequest struct {
+	Context map[string]interface{} `json:"context,omitempty"`
+	// 0 = the base title; 1..n index into the stashed A/B variants.
+	VariantIndex *float32 `json:"variantIndex,omitempty"`
+}
+
+// NewCreateMeTemplateRenderRequest instantiates a new CreateMeTemplateRenderRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateMeTemplateRenderRequest() *CreateMeTemplateRenderRequest {
+	this := CreateMeTemplateRenderRequest{}
+	return &this
+}
+
+// NewCreateMeTemplateRenderRequestWithDefaults instantiates a new CreateMeTemplateRenderRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateMeTemplateRenderRequestWithDefaults() *CreateMeTemplateRenderRequest {
+	this := CreateMeTemplateRenderRequest{}
+	return &this
+}
+
+// GetContext returns the Context field value if set, zero value otherwise.
+func (o *CreateMeTemplateRenderRequest) GetContext() map[string]interface{} {
+	if o == nil || o.Context == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Context
+}
+
+// GetContextOk returns a tuple with the Context field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMeTemplateRenderRequest) GetContextOk() (map[string]interface{}, bool) {
+	if o == nil || o.Context == nil {
+		return nil, false
+	}
+	return o.Context, true
+}
+
+// HasContext returns a boolean if a field has been set.
+func (o *CreateMeTemplateRenderRequest) HasContext() bool {
+	if o != nil && o.Context != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetContext gets a reference to the given map[string]interface{} and assigns it to the Context field.
+func (o *CreateMeTemplateRenderRequest) SetContext(v map[string]interface{}) {
+	o.Context = v
+}
+
+// GetVariantIndex returns the VariantIndex field value if set, zero value otherwise.
+func (o *CreateMeTemplateRenderRequest) GetVariantIndex() float32 {
+	if o == nil || o.VariantIndex == nil {
+		var ret float32
+		return ret
+	}
+	return *o.VariantIndex
+}
+
+// GetVariantIndexOk returns a tuple with the VariantIndex field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMeTemplateRenderRequest) GetVariantIndexOk() (*float32, bool) {
+	if o == nil || o.VariantIndex == nil {
+		return nil, false
+	}
+	return o.VariantIndex, true
+}
+
+// HasVariantIndex returns a boolean if a field has been set.
+func (o *CreateMeTemplateRenderRequest) HasVariantIndex() bool {
+	if o != nil && o.VariantIndex != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetVariantIndex gets a reference to the given float32 and assigns it to the VariantIndex field.
+func (o *CreateMeTemplateRenderRequest) SetVariantIndex(v float32) {
+	o.VariantIndex = &v
+}
+
+func (o CreateMeTemplateRenderRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Context != nil {
+		toSerialize["context"] = o.Context
+	}
+	if o.VariantIndex != nil {
+		toSerialize["variantIndex"] = o.VariantIndex
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateMeTemplateRenderRequest struct {
+	value *CreateMeTemplateRenderRequest
+	isSet bool
+}
+
+func (v NullableCreateMeTemplateRenderRequest) Get() *CreateMeTemplateRenderRequest {
+	return v.value
+}
+
+func (v *NullableCreateMeTemplateRenderRequest) Set(val *CreateMeTemplateRenderRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateMeTemplateRenderRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateMeTemplateRenderRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateMeTemplateRenderRequest(val *CreateMeTemplateRenderRequest) *NullableCreateMeTemplateRenderRequest {
+	return &NullableCreateMeTemplateRenderRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateMeTemplateRenderRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateMeTemplateRenderRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateMeTemplateRenderResponse struct for CreateMeTemplateRenderResponse
 type CreateMeTemplateRenderResponse struct {
 	Title string `json:"title"`
@@ -579,93 +714,1621 @@ func (v *NullableCreateMeTemplateRenderResponseTokensUsedItem) UnmarshalJSON(src
 	return json.Unmarshal(src, &v.value)
 }
 
-// CreateMeTemplateShareResponse struct for CreateMeTemplateShareResponse
-type CreateMeTemplateShareResponse struct {
-	Token string `json:"token"`
+// CreateMeTemplateRequest struct for CreateMeTemplateRequest
+type CreateMeTemplateRequest struct {
+	Scope *string `json:"scope,omitempty"`
+	Name *string `json:"name,omitempty"`
+	Notes NullableString `json:"notes,omitempty"`
+	Description NullableString `json:"description,omitempty"`
+	DescriptionVariants []string `json:"descriptionVariants,omitempty"`
+	Title NullableString `json:"title,omitempty"`
+	TitleVariants []string `json:"titleVariants,omitempty"`
+	Brand NullableString `json:"brand,omitempty"`
+	Condition NullableString `json:"condition,omitempty"`
+	Color NullableString `json:"color,omitempty"`
+	Material NullableString `json:"material,omitempty"`
+	Size NullableString `json:"size,omitempty"`
+	SizeSystem NullableString `json:"sizeSystem,omitempty"`
+	WeightOz NullableFloat32 `json:"weightOz,omitempty"`
+	Dimensions NullableCreateMeTemplateRequestDimensions `json:"dimensions,omitempty"`
+	CategoryPath NullableCreateMeTemplateRequestCategoryPath `json:"categoryPath,omitempty"`
+	Department NullableString `json:"department,omitempty"`
+	Gender NullableString `json:"gender,omitempty"`
+	Style NullableString `json:"style,omitempty"`
+	Pattern NullableString `json:"pattern,omitempty"`
+	ItemType NullableString `json:"itemType,omitempty"`
+	Tags []string `json:"tags,omitempty"`
+	PlatformOverrides map[string]interface{} `json:"platformOverrides,omitempty"`
+	DefaultForCategory NullableString `json:"defaultForCategory,omitempty"`
+	IsDefault *bool `json:"isDefault,omitempty"`
+	Extras map[string]interface{} `json:"extras,omitempty"`
+	SortOrder *float32 `json:"sortOrder,omitempty"`
 }
 
-// NewCreateMeTemplateShareResponse instantiates a new CreateMeTemplateShareResponse object
+// NewCreateMeTemplateRequest instantiates a new CreateMeTemplateRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateMeTemplateShareResponse(token string) *CreateMeTemplateShareResponse {
-	this := CreateMeTemplateShareResponse{}
-	this.Token = token
+func NewCreateMeTemplateRequest() *CreateMeTemplateRequest {
+	this := CreateMeTemplateRequest{}
 	return &this
 }
 
-// NewCreateMeTemplateShareResponseWithDefaults instantiates a new CreateMeTemplateShareResponse object
+// NewCreateMeTemplateRequestWithDefaults instantiates a new CreateMeTemplateRequest object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewCreateMeTemplateShareResponseWithDefaults() *CreateMeTemplateShareResponse {
-	this := CreateMeTemplateShareResponse{}
+func NewCreateMeTemplateRequestWithDefaults() *CreateMeTemplateRequest {
+	this := CreateMeTemplateRequest{}
 	return &this
 }
 
-// GetToken returns the Token field value
-func (o *CreateMeTemplateShareResponse) GetToken() string {
-	if o == nil {
+// GetScope returns the Scope field value if set, zero value otherwise.
+func (o *CreateMeTemplateRequest) GetScope() string {
+	if o == nil || o.Scope == nil {
 		var ret string
 		return ret
 	}
-
-	return o.Token
+	return *o.Scope
 }
 
-// GetTokenOk returns a tuple with the Token field value
+// GetScopeOk returns a tuple with the Scope field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateMeTemplateShareResponse) GetTokenOk() (*string, bool) {
+func (o *CreateMeTemplateRequest) GetScopeOk() (*string, bool) {
+	if o == nil || o.Scope == nil {
+		return nil, false
+	}
+	return o.Scope, true
+}
+
+// HasScope returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasScope() bool {
+	if o != nil && o.Scope != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetScope gets a reference to the given string and assigns it to the Scope field.
+func (o *CreateMeTemplateRequest) SetScope(v string) {
+	o.Scope = &v
+}
+
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *CreateMeTemplateRequest) GetName() string {
+	if o == nil || o.Name == nil {
+		var ret string
+		return ret
+	}
+	return *o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMeTemplateRequest) GetNameOk() (*string, bool) {
+	if o == nil || o.Name == nil {
+		return nil, false
+	}
+	return o.Name, true
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasName() bool {
+	if o != nil && o.Name != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *CreateMeTemplateRequest) SetName(v string) {
+	o.Name = &v
+}
+
+// GetNotes returns the Notes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetNotes() string {
+	if o == nil || o.Notes.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Notes.Get()
+}
+
+// GetNotesOk returns a tuple with the Notes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetNotesOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.Token, true
+	return o.Notes.Get(), o.Notes.IsSet()
 }
 
-// SetToken sets field value
-func (o *CreateMeTemplateShareResponse) SetToken(v string) {
-	o.Token = v
+// HasNotes returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasNotes() bool {
+	if o != nil && o.Notes.IsSet() {
+		return true
+	}
+
+	return false
 }
 
-func (o CreateMeTemplateShareResponse) MarshalJSON() ([]byte, error) {
+// SetNotes gets a reference to the given NullableString and assigns it to the Notes field.
+func (o *CreateMeTemplateRequest) SetNotes(v string) {
+	o.Notes.Set(&v)
+}
+// SetNotesNil sets the value for Notes to be an explicit nil
+func (o *CreateMeTemplateRequest) SetNotesNil() {
+	o.Notes.Set(nil)
+}
+
+// UnsetNotes ensures that no value is present for Notes, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetNotes() {
+	o.Notes.Unset()
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *CreateMeTemplateRequest) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *CreateMeTemplateRequest) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetDescriptionVariants returns the DescriptionVariants field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetDescriptionVariants() []string {
+	if o == nil  {
+		var ret []string
+		return ret
+	}
+	return o.DescriptionVariants
+}
+
+// GetDescriptionVariantsOk returns a tuple with the DescriptionVariants field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetDescriptionVariantsOk() ([]string, bool) {
+	if o == nil || o.DescriptionVariants == nil {
+		return nil, false
+	}
+	return o.DescriptionVariants, true
+}
+
+// HasDescriptionVariants returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasDescriptionVariants() bool {
+	if o != nil && o.DescriptionVariants != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDescriptionVariants gets a reference to the given []string and assigns it to the DescriptionVariants field.
+func (o *CreateMeTemplateRequest) SetDescriptionVariants(v []string) {
+	o.DescriptionVariants = v
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetTitle() string {
+	if o == nil || o.Title.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Title.Get()
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Title.Get(), o.Title.IsSet()
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasTitle() bool {
+	if o != nil && o.Title.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given NullableString and assigns it to the Title field.
+func (o *CreateMeTemplateRequest) SetTitle(v string) {
+	o.Title.Set(&v)
+}
+// SetTitleNil sets the value for Title to be an explicit nil
+func (o *CreateMeTemplateRequest) SetTitleNil() {
+	o.Title.Set(nil)
+}
+
+// UnsetTitle ensures that no value is present for Title, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetTitle() {
+	o.Title.Unset()
+}
+
+// GetTitleVariants returns the TitleVariants field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetTitleVariants() []string {
+	if o == nil  {
+		var ret []string
+		return ret
+	}
+	return o.TitleVariants
+}
+
+// GetTitleVariantsOk returns a tuple with the TitleVariants field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetTitleVariantsOk() ([]string, bool) {
+	if o == nil || o.TitleVariants == nil {
+		return nil, false
+	}
+	return o.TitleVariants, true
+}
+
+// HasTitleVariants returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasTitleVariants() bool {
+	if o != nil && o.TitleVariants != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTitleVariants gets a reference to the given []string and assigns it to the TitleVariants field.
+func (o *CreateMeTemplateRequest) SetTitleVariants(v []string) {
+	o.TitleVariants = v
+}
+
+// GetBrand returns the Brand field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetBrand() string {
+	if o == nil || o.Brand.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Brand.Get()
+}
+
+// GetBrandOk returns a tuple with the Brand field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetBrandOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Brand.Get(), o.Brand.IsSet()
+}
+
+// HasBrand returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasBrand() bool {
+	if o != nil && o.Brand.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBrand gets a reference to the given NullableString and assigns it to the Brand field.
+func (o *CreateMeTemplateRequest) SetBrand(v string) {
+	o.Brand.Set(&v)
+}
+// SetBrandNil sets the value for Brand to be an explicit nil
+func (o *CreateMeTemplateRequest) SetBrandNil() {
+	o.Brand.Set(nil)
+}
+
+// UnsetBrand ensures that no value is present for Brand, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetBrand() {
+	o.Brand.Unset()
+}
+
+// GetCondition returns the Condition field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetCondition() string {
+	if o == nil || o.Condition.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Condition.Get()
+}
+
+// GetConditionOk returns a tuple with the Condition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetConditionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Condition.Get(), o.Condition.IsSet()
+}
+
+// HasCondition returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasCondition() bool {
+	if o != nil && o.Condition.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCondition gets a reference to the given NullableString and assigns it to the Condition field.
+func (o *CreateMeTemplateRequest) SetCondition(v string) {
+	o.Condition.Set(&v)
+}
+// SetConditionNil sets the value for Condition to be an explicit nil
+func (o *CreateMeTemplateRequest) SetConditionNil() {
+	o.Condition.Set(nil)
+}
+
+// UnsetCondition ensures that no value is present for Condition, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetCondition() {
+	o.Condition.Unset()
+}
+
+// GetColor returns the Color field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetColor() string {
+	if o == nil || o.Color.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Color.Get()
+}
+
+// GetColorOk returns a tuple with the Color field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetColorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Color.Get(), o.Color.IsSet()
+}
+
+// HasColor returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasColor() bool {
+	if o != nil && o.Color.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetColor gets a reference to the given NullableString and assigns it to the Color field.
+func (o *CreateMeTemplateRequest) SetColor(v string) {
+	o.Color.Set(&v)
+}
+// SetColorNil sets the value for Color to be an explicit nil
+func (o *CreateMeTemplateRequest) SetColorNil() {
+	o.Color.Set(nil)
+}
+
+// UnsetColor ensures that no value is present for Color, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetColor() {
+	o.Color.Unset()
+}
+
+// GetMaterial returns the Material field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetMaterial() string {
+	if o == nil || o.Material.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Material.Get()
+}
+
+// GetMaterialOk returns a tuple with the Material field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetMaterialOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Material.Get(), o.Material.IsSet()
+}
+
+// HasMaterial returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasMaterial() bool {
+	if o != nil && o.Material.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaterial gets a reference to the given NullableString and assigns it to the Material field.
+func (o *CreateMeTemplateRequest) SetMaterial(v string) {
+	o.Material.Set(&v)
+}
+// SetMaterialNil sets the value for Material to be an explicit nil
+func (o *CreateMeTemplateRequest) SetMaterialNil() {
+	o.Material.Set(nil)
+}
+
+// UnsetMaterial ensures that no value is present for Material, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetMaterial() {
+	o.Material.Unset()
+}
+
+// GetSize returns the Size field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetSize() string {
+	if o == nil || o.Size.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Size.Get()
+}
+
+// GetSizeOk returns a tuple with the Size field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetSizeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Size.Get(), o.Size.IsSet()
+}
+
+// HasSize returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasSize() bool {
+	if o != nil && o.Size.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSize gets a reference to the given NullableString and assigns it to the Size field.
+func (o *CreateMeTemplateRequest) SetSize(v string) {
+	o.Size.Set(&v)
+}
+// SetSizeNil sets the value for Size to be an explicit nil
+func (o *CreateMeTemplateRequest) SetSizeNil() {
+	o.Size.Set(nil)
+}
+
+// UnsetSize ensures that no value is present for Size, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetSize() {
+	o.Size.Unset()
+}
+
+// GetSizeSystem returns the SizeSystem field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetSizeSystem() string {
+	if o == nil || o.SizeSystem.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SizeSystem.Get()
+}
+
+// GetSizeSystemOk returns a tuple with the SizeSystem field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetSizeSystemOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SizeSystem.Get(), o.SizeSystem.IsSet()
+}
+
+// HasSizeSystem returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasSizeSystem() bool {
+	if o != nil && o.SizeSystem.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSizeSystem gets a reference to the given NullableString and assigns it to the SizeSystem field.
+func (o *CreateMeTemplateRequest) SetSizeSystem(v string) {
+	o.SizeSystem.Set(&v)
+}
+// SetSizeSystemNil sets the value for SizeSystem to be an explicit nil
+func (o *CreateMeTemplateRequest) SetSizeSystemNil() {
+	o.SizeSystem.Set(nil)
+}
+
+// UnsetSizeSystem ensures that no value is present for SizeSystem, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetSizeSystem() {
+	o.SizeSystem.Unset()
+}
+
+// GetWeightOz returns the WeightOz field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetWeightOz() float32 {
+	if o == nil || o.WeightOz.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.WeightOz.Get()
+}
+
+// GetWeightOzOk returns a tuple with the WeightOz field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetWeightOzOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.WeightOz.Get(), o.WeightOz.IsSet()
+}
+
+// HasWeightOz returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasWeightOz() bool {
+	if o != nil && o.WeightOz.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWeightOz gets a reference to the given NullableFloat32 and assigns it to the WeightOz field.
+func (o *CreateMeTemplateRequest) SetWeightOz(v float32) {
+	o.WeightOz.Set(&v)
+}
+// SetWeightOzNil sets the value for WeightOz to be an explicit nil
+func (o *CreateMeTemplateRequest) SetWeightOzNil() {
+	o.WeightOz.Set(nil)
+}
+
+// UnsetWeightOz ensures that no value is present for WeightOz, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetWeightOz() {
+	o.WeightOz.Unset()
+}
+
+// GetDimensions returns the Dimensions field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetDimensions() CreateMeTemplateRequestDimensions {
+	if o == nil || o.Dimensions.Get() == nil {
+		var ret CreateMeTemplateRequestDimensions
+		return ret
+	}
+	return *o.Dimensions.Get()
+}
+
+// GetDimensionsOk returns a tuple with the Dimensions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetDimensionsOk() (*CreateMeTemplateRequestDimensions, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Dimensions.Get(), o.Dimensions.IsSet()
+}
+
+// HasDimensions returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasDimensions() bool {
+	if o != nil && o.Dimensions.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDimensions gets a reference to the given NullableCreateMeTemplateRequestDimensions and assigns it to the Dimensions field.
+func (o *CreateMeTemplateRequest) SetDimensions(v CreateMeTemplateRequestDimensions) {
+	o.Dimensions.Set(&v)
+}
+// SetDimensionsNil sets the value for Dimensions to be an explicit nil
+func (o *CreateMeTemplateRequest) SetDimensionsNil() {
+	o.Dimensions.Set(nil)
+}
+
+// UnsetDimensions ensures that no value is present for Dimensions, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetDimensions() {
+	o.Dimensions.Unset()
+}
+
+// GetCategoryPath returns the CategoryPath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetCategoryPath() CreateMeTemplateRequestCategoryPath {
+	if o == nil || o.CategoryPath.Get() == nil {
+		var ret CreateMeTemplateRequestCategoryPath
+		return ret
+	}
+	return *o.CategoryPath.Get()
+}
+
+// GetCategoryPathOk returns a tuple with the CategoryPath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetCategoryPathOk() (*CreateMeTemplateRequestCategoryPath, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CategoryPath.Get(), o.CategoryPath.IsSet()
+}
+
+// HasCategoryPath returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasCategoryPath() bool {
+	if o != nil && o.CategoryPath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCategoryPath gets a reference to the given NullableCreateMeTemplateRequestCategoryPath and assigns it to the CategoryPath field.
+func (o *CreateMeTemplateRequest) SetCategoryPath(v CreateMeTemplateRequestCategoryPath) {
+	o.CategoryPath.Set(&v)
+}
+// SetCategoryPathNil sets the value for CategoryPath to be an explicit nil
+func (o *CreateMeTemplateRequest) SetCategoryPathNil() {
+	o.CategoryPath.Set(nil)
+}
+
+// UnsetCategoryPath ensures that no value is present for CategoryPath, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetCategoryPath() {
+	o.CategoryPath.Unset()
+}
+
+// GetDepartment returns the Department field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetDepartment() string {
+	if o == nil || o.Department.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Department.Get()
+}
+
+// GetDepartmentOk returns a tuple with the Department field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetDepartmentOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Department.Get(), o.Department.IsSet()
+}
+
+// HasDepartment returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasDepartment() bool {
+	if o != nil && o.Department.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDepartment gets a reference to the given NullableString and assigns it to the Department field.
+func (o *CreateMeTemplateRequest) SetDepartment(v string) {
+	o.Department.Set(&v)
+}
+// SetDepartmentNil sets the value for Department to be an explicit nil
+func (o *CreateMeTemplateRequest) SetDepartmentNil() {
+	o.Department.Set(nil)
+}
+
+// UnsetDepartment ensures that no value is present for Department, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetDepartment() {
+	o.Department.Unset()
+}
+
+// GetGender returns the Gender field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetGender() string {
+	if o == nil || o.Gender.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Gender.Get()
+}
+
+// GetGenderOk returns a tuple with the Gender field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetGenderOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Gender.Get(), o.Gender.IsSet()
+}
+
+// HasGender returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasGender() bool {
+	if o != nil && o.Gender.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGender gets a reference to the given NullableString and assigns it to the Gender field.
+func (o *CreateMeTemplateRequest) SetGender(v string) {
+	o.Gender.Set(&v)
+}
+// SetGenderNil sets the value for Gender to be an explicit nil
+func (o *CreateMeTemplateRequest) SetGenderNil() {
+	o.Gender.Set(nil)
+}
+
+// UnsetGender ensures that no value is present for Gender, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetGender() {
+	o.Gender.Unset()
+}
+
+// GetStyle returns the Style field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetStyle() string {
+	if o == nil || o.Style.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Style.Get()
+}
+
+// GetStyleOk returns a tuple with the Style field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetStyleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Style.Get(), o.Style.IsSet()
+}
+
+// HasStyle returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasStyle() bool {
+	if o != nil && o.Style.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStyle gets a reference to the given NullableString and assigns it to the Style field.
+func (o *CreateMeTemplateRequest) SetStyle(v string) {
+	o.Style.Set(&v)
+}
+// SetStyleNil sets the value for Style to be an explicit nil
+func (o *CreateMeTemplateRequest) SetStyleNil() {
+	o.Style.Set(nil)
+}
+
+// UnsetStyle ensures that no value is present for Style, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetStyle() {
+	o.Style.Unset()
+}
+
+// GetPattern returns the Pattern field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetPattern() string {
+	if o == nil || o.Pattern.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Pattern.Get()
+}
+
+// GetPatternOk returns a tuple with the Pattern field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetPatternOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Pattern.Get(), o.Pattern.IsSet()
+}
+
+// HasPattern returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasPattern() bool {
+	if o != nil && o.Pattern.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPattern gets a reference to the given NullableString and assigns it to the Pattern field.
+func (o *CreateMeTemplateRequest) SetPattern(v string) {
+	o.Pattern.Set(&v)
+}
+// SetPatternNil sets the value for Pattern to be an explicit nil
+func (o *CreateMeTemplateRequest) SetPatternNil() {
+	o.Pattern.Set(nil)
+}
+
+// UnsetPattern ensures that no value is present for Pattern, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetPattern() {
+	o.Pattern.Unset()
+}
+
+// GetItemType returns the ItemType field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetItemType() string {
+	if o == nil || o.ItemType.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ItemType.Get()
+}
+
+// GetItemTypeOk returns a tuple with the ItemType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetItemTypeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ItemType.Get(), o.ItemType.IsSet()
+}
+
+// HasItemType returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasItemType() bool {
+	if o != nil && o.ItemType.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetItemType gets a reference to the given NullableString and assigns it to the ItemType field.
+func (o *CreateMeTemplateRequest) SetItemType(v string) {
+	o.ItemType.Set(&v)
+}
+// SetItemTypeNil sets the value for ItemType to be an explicit nil
+func (o *CreateMeTemplateRequest) SetItemTypeNil() {
+	o.ItemType.Set(nil)
+}
+
+// UnsetItemType ensures that no value is present for ItemType, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetItemType() {
+	o.ItemType.Unset()
+}
+
+// GetTags returns the Tags field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetTags() []string {
+	if o == nil  {
+		var ret []string
+		return ret
+	}
+	return o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetTagsOk() ([]string, bool) {
+	if o == nil || o.Tags == nil {
+		return nil, false
+	}
+	return o.Tags, true
+}
+
+// HasTags returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasTags() bool {
+	if o != nil && o.Tags != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTags gets a reference to the given []string and assigns it to the Tags field.
+func (o *CreateMeTemplateRequest) SetTags(v []string) {
+	o.Tags = v
+}
+
+// GetPlatformOverrides returns the PlatformOverrides field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetPlatformOverrides() map[string]interface{} {
+	if o == nil  {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.PlatformOverrides
+}
+
+// GetPlatformOverridesOk returns a tuple with the PlatformOverrides field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetPlatformOverridesOk() (map[string]interface{}, bool) {
+	if o == nil || o.PlatformOverrides == nil {
+		return nil, false
+	}
+	return o.PlatformOverrides, true
+}
+
+// HasPlatformOverrides returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasPlatformOverrides() bool {
+	if o != nil && o.PlatformOverrides != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPlatformOverrides gets a reference to the given map[string]interface{} and assigns it to the PlatformOverrides field.
+func (o *CreateMeTemplateRequest) SetPlatformOverrides(v map[string]interface{}) {
+	o.PlatformOverrides = v
+}
+
+// GetDefaultForCategory returns the DefaultForCategory field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetDefaultForCategory() string {
+	if o == nil || o.DefaultForCategory.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DefaultForCategory.Get()
+}
+
+// GetDefaultForCategoryOk returns a tuple with the DefaultForCategory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetDefaultForCategoryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DefaultForCategory.Get(), o.DefaultForCategory.IsSet()
+}
+
+// HasDefaultForCategory returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasDefaultForCategory() bool {
+	if o != nil && o.DefaultForCategory.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultForCategory gets a reference to the given NullableString and assigns it to the DefaultForCategory field.
+func (o *CreateMeTemplateRequest) SetDefaultForCategory(v string) {
+	o.DefaultForCategory.Set(&v)
+}
+// SetDefaultForCategoryNil sets the value for DefaultForCategory to be an explicit nil
+func (o *CreateMeTemplateRequest) SetDefaultForCategoryNil() {
+	o.DefaultForCategory.Set(nil)
+}
+
+// UnsetDefaultForCategory ensures that no value is present for DefaultForCategory, not even an explicit nil
+func (o *CreateMeTemplateRequest) UnsetDefaultForCategory() {
+	o.DefaultForCategory.Unset()
+}
+
+// GetIsDefault returns the IsDefault field value if set, zero value otherwise.
+func (o *CreateMeTemplateRequest) GetIsDefault() bool {
+	if o == nil || o.IsDefault == nil {
+		var ret bool
+		return ret
+	}
+	return *o.IsDefault
+}
+
+// GetIsDefaultOk returns a tuple with the IsDefault field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMeTemplateRequest) GetIsDefaultOk() (*bool, bool) {
+	if o == nil || o.IsDefault == nil {
+		return nil, false
+	}
+	return o.IsDefault, true
+}
+
+// HasIsDefault returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasIsDefault() bool {
+	if o != nil && o.IsDefault != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetIsDefault gets a reference to the given bool and assigns it to the IsDefault field.
+func (o *CreateMeTemplateRequest) SetIsDefault(v bool) {
+	o.IsDefault = &v
+}
+
+// GetExtras returns the Extras field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequest) GetExtras() map[string]interface{} {
+	if o == nil  {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Extras
+}
+
+// GetExtrasOk returns a tuple with the Extras field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequest) GetExtrasOk() (map[string]interface{}, bool) {
+	if o == nil || o.Extras == nil {
+		return nil, false
+	}
+	return o.Extras, true
+}
+
+// HasExtras returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasExtras() bool {
+	if o != nil && o.Extras != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExtras gets a reference to the given map[string]interface{} and assigns it to the Extras field.
+func (o *CreateMeTemplateRequest) SetExtras(v map[string]interface{}) {
+	o.Extras = v
+}
+
+// GetSortOrder returns the SortOrder field value if set, zero value otherwise.
+func (o *CreateMeTemplateRequest) GetSortOrder() float32 {
+	if o == nil || o.SortOrder == nil {
+		var ret float32
+		return ret
+	}
+	return *o.SortOrder
+}
+
+// GetSortOrderOk returns a tuple with the SortOrder field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMeTemplateRequest) GetSortOrderOk() (*float32, bool) {
+	if o == nil || o.SortOrder == nil {
+		return nil, false
+	}
+	return o.SortOrder, true
+}
+
+// HasSortOrder returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequest) HasSortOrder() bool {
+	if o != nil && o.SortOrder != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSortOrder gets a reference to the given float32 and assigns it to the SortOrder field.
+func (o *CreateMeTemplateRequest) SetSortOrder(v float32) {
+	o.SortOrder = &v
+}
+
+func (o CreateMeTemplateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["token"] = o.Token
+	if o.Scope != nil {
+		toSerialize["scope"] = o.Scope
+	}
+	if o.Name != nil {
+		toSerialize["name"] = o.Name
+	}
+	if o.Notes.IsSet() {
+		toSerialize["notes"] = o.Notes.Get()
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if o.DescriptionVariants != nil {
+		toSerialize["descriptionVariants"] = o.DescriptionVariants
+	}
+	if o.Title.IsSet() {
+		toSerialize["title"] = o.Title.Get()
+	}
+	if o.TitleVariants != nil {
+		toSerialize["titleVariants"] = o.TitleVariants
+	}
+	if o.Brand.IsSet() {
+		toSerialize["brand"] = o.Brand.Get()
+	}
+	if o.Condition.IsSet() {
+		toSerialize["condition"] = o.Condition.Get()
+	}
+	if o.Color.IsSet() {
+		toSerialize["color"] = o.Color.Get()
+	}
+	if o.Material.IsSet() {
+		toSerialize["material"] = o.Material.Get()
+	}
+	if o.Size.IsSet() {
+		toSerialize["size"] = o.Size.Get()
+	}
+	if o.SizeSystem.IsSet() {
+		toSerialize["sizeSystem"] = o.SizeSystem.Get()
+	}
+	if o.WeightOz.IsSet() {
+		toSerialize["weightOz"] = o.WeightOz.Get()
+	}
+	if o.Dimensions.IsSet() {
+		toSerialize["dimensions"] = o.Dimensions.Get()
+	}
+	if o.CategoryPath.IsSet() {
+		toSerialize["categoryPath"] = o.CategoryPath.Get()
+	}
+	if o.Department.IsSet() {
+		toSerialize["department"] = o.Department.Get()
+	}
+	if o.Gender.IsSet() {
+		toSerialize["gender"] = o.Gender.Get()
+	}
+	if o.Style.IsSet() {
+		toSerialize["style"] = o.Style.Get()
+	}
+	if o.Pattern.IsSet() {
+		toSerialize["pattern"] = o.Pattern.Get()
+	}
+	if o.ItemType.IsSet() {
+		toSerialize["itemType"] = o.ItemType.Get()
+	}
+	if o.Tags != nil {
+		toSerialize["tags"] = o.Tags
+	}
+	if o.PlatformOverrides != nil {
+		toSerialize["platformOverrides"] = o.PlatformOverrides
+	}
+	if o.DefaultForCategory.IsSet() {
+		toSerialize["defaultForCategory"] = o.DefaultForCategory.Get()
+	}
+	if o.IsDefault != nil {
+		toSerialize["isDefault"] = o.IsDefault
+	}
+	if o.Extras != nil {
+		toSerialize["extras"] = o.Extras
+	}
+	if o.SortOrder != nil {
+		toSerialize["sortOrder"] = o.SortOrder
 	}
 	return json.Marshal(toSerialize)
 }
 
-type NullableCreateMeTemplateShareResponse struct {
-	value *CreateMeTemplateShareResponse
+type NullableCreateMeTemplateRequest struct {
+	value *CreateMeTemplateRequest
 	isSet bool
 }
 
-func (v NullableCreateMeTemplateShareResponse) Get() *CreateMeTemplateShareResponse {
+func (v NullableCreateMeTemplateRequest) Get() *CreateMeTemplateRequest {
 	return v.value
 }
 
-func (v *NullableCreateMeTemplateShareResponse) Set(val *CreateMeTemplateShareResponse) {
+func (v *NullableCreateMeTemplateRequest) Set(val *CreateMeTemplateRequest) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableCreateMeTemplateShareResponse) IsSet() bool {
+func (v NullableCreateMeTemplateRequest) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableCreateMeTemplateShareResponse) Unset() {
+func (v *NullableCreateMeTemplateRequest) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableCreateMeTemplateShareResponse(val *CreateMeTemplateShareResponse) *NullableCreateMeTemplateShareResponse {
-	return &NullableCreateMeTemplateShareResponse{value: val, isSet: true}
+func NewNullableCreateMeTemplateRequest(val *CreateMeTemplateRequest) *NullableCreateMeTemplateRequest {
+	return &NullableCreateMeTemplateRequest{value: val, isSet: true}
 }
 
-func (v NullableCreateMeTemplateShareResponse) MarshalJSON() ([]byte, error) {
+func (v NullableCreateMeTemplateRequest) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableCreateMeTemplateShareResponse) UnmarshalJSON(src []byte) error {
+func (v *NullableCreateMeTemplateRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateMeTemplateRequestCategoryPath Category path — split into [main, sub, sub2] when present. eBay categoryPath is the cleanest source.
+type CreateMeTemplateRequestCategoryPath struct {
+	Main NullableString `json:"main,omitempty"`
+	Sub NullableString `json:"sub,omitempty"`
+	Sub2 NullableString `json:"sub2,omitempty"`
+}
+
+// NewCreateMeTemplateRequestCategoryPath instantiates a new CreateMeTemplateRequestCategoryPath object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateMeTemplateRequestCategoryPath() *CreateMeTemplateRequestCategoryPath {
+	this := CreateMeTemplateRequestCategoryPath{}
+	return &this
+}
+
+// NewCreateMeTemplateRequestCategoryPathWithDefaults instantiates a new CreateMeTemplateRequestCategoryPath object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateMeTemplateRequestCategoryPathWithDefaults() *CreateMeTemplateRequestCategoryPath {
+	this := CreateMeTemplateRequestCategoryPath{}
+	return &this
+}
+
+// GetMain returns the Main field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequestCategoryPath) GetMain() string {
+	if o == nil || o.Main.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Main.Get()
+}
+
+// GetMainOk returns a tuple with the Main field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequestCategoryPath) GetMainOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Main.Get(), o.Main.IsSet()
+}
+
+// HasMain returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequestCategoryPath) HasMain() bool {
+	if o != nil && o.Main.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMain gets a reference to the given NullableString and assigns it to the Main field.
+func (o *CreateMeTemplateRequestCategoryPath) SetMain(v string) {
+	o.Main.Set(&v)
+}
+// SetMainNil sets the value for Main to be an explicit nil
+func (o *CreateMeTemplateRequestCategoryPath) SetMainNil() {
+	o.Main.Set(nil)
+}
+
+// UnsetMain ensures that no value is present for Main, not even an explicit nil
+func (o *CreateMeTemplateRequestCategoryPath) UnsetMain() {
+	o.Main.Unset()
+}
+
+// GetSub returns the Sub field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequestCategoryPath) GetSub() string {
+	if o == nil || o.Sub.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Sub.Get()
+}
+
+// GetSubOk returns a tuple with the Sub field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequestCategoryPath) GetSubOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Sub.Get(), o.Sub.IsSet()
+}
+
+// HasSub returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequestCategoryPath) HasSub() bool {
+	if o != nil && o.Sub.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSub gets a reference to the given NullableString and assigns it to the Sub field.
+func (o *CreateMeTemplateRequestCategoryPath) SetSub(v string) {
+	o.Sub.Set(&v)
+}
+// SetSubNil sets the value for Sub to be an explicit nil
+func (o *CreateMeTemplateRequestCategoryPath) SetSubNil() {
+	o.Sub.Set(nil)
+}
+
+// UnsetSub ensures that no value is present for Sub, not even an explicit nil
+func (o *CreateMeTemplateRequestCategoryPath) UnsetSub() {
+	o.Sub.Unset()
+}
+
+// GetSub2 returns the Sub2 field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequestCategoryPath) GetSub2() string {
+	if o == nil || o.Sub2.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Sub2.Get()
+}
+
+// GetSub2Ok returns a tuple with the Sub2 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequestCategoryPath) GetSub2Ok() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Sub2.Get(), o.Sub2.IsSet()
+}
+
+// HasSub2 returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequestCategoryPath) HasSub2() bool {
+	if o != nil && o.Sub2.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSub2 gets a reference to the given NullableString and assigns it to the Sub2 field.
+func (o *CreateMeTemplateRequestCategoryPath) SetSub2(v string) {
+	o.Sub2.Set(&v)
+}
+// SetSub2Nil sets the value for Sub2 to be an explicit nil
+func (o *CreateMeTemplateRequestCategoryPath) SetSub2Nil() {
+	o.Sub2.Set(nil)
+}
+
+// UnsetSub2 ensures that no value is present for Sub2, not even an explicit nil
+func (o *CreateMeTemplateRequestCategoryPath) UnsetSub2() {
+	o.Sub2.Unset()
+}
+
+func (o CreateMeTemplateRequestCategoryPath) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Main.IsSet() {
+		toSerialize["main"] = o.Main.Get()
+	}
+	if o.Sub.IsSet() {
+		toSerialize["sub"] = o.Sub.Get()
+	}
+	if o.Sub2.IsSet() {
+		toSerialize["sub2"] = o.Sub2.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateMeTemplateRequestCategoryPath struct {
+	value *CreateMeTemplateRequestCategoryPath
+	isSet bool
+}
+
+func (v NullableCreateMeTemplateRequestCategoryPath) Get() *CreateMeTemplateRequestCategoryPath {
+	return v.value
+}
+
+func (v *NullableCreateMeTemplateRequestCategoryPath) Set(val *CreateMeTemplateRequestCategoryPath) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateMeTemplateRequestCategoryPath) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateMeTemplateRequestCategoryPath) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateMeTemplateRequestCategoryPath(val *CreateMeTemplateRequestCategoryPath) *NullableCreateMeTemplateRequestCategoryPath {
+	return &NullableCreateMeTemplateRequestCategoryPath{value: val, isSet: true}
+}
+
+func (v NullableCreateMeTemplateRequestCategoryPath) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateMeTemplateRequestCategoryPath) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateMeTemplateRequestDimensions struct for CreateMeTemplateRequestDimensions
+type CreateMeTemplateRequestDimensions struct {
+	LengthIn NullableFloat32 `json:"lengthIn,omitempty"`
+	WidthIn NullableFloat32 `json:"widthIn,omitempty"`
+	HeightIn NullableFloat32 `json:"heightIn,omitempty"`
+}
+
+// NewCreateMeTemplateRequestDimensions instantiates a new CreateMeTemplateRequestDimensions object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateMeTemplateRequestDimensions() *CreateMeTemplateRequestDimensions {
+	this := CreateMeTemplateRequestDimensions{}
+	return &this
+}
+
+// NewCreateMeTemplateRequestDimensionsWithDefaults instantiates a new CreateMeTemplateRequestDimensions object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateMeTemplateRequestDimensionsWithDefaults() *CreateMeTemplateRequestDimensions {
+	this := CreateMeTemplateRequestDimensions{}
+	return &this
+}
+
+// GetLengthIn returns the LengthIn field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequestDimensions) GetLengthIn() float32 {
+	if o == nil || o.LengthIn.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.LengthIn.Get()
+}
+
+// GetLengthInOk returns a tuple with the LengthIn field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequestDimensions) GetLengthInOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LengthIn.Get(), o.LengthIn.IsSet()
+}
+
+// HasLengthIn returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequestDimensions) HasLengthIn() bool {
+	if o != nil && o.LengthIn.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLengthIn gets a reference to the given NullableFloat32 and assigns it to the LengthIn field.
+func (o *CreateMeTemplateRequestDimensions) SetLengthIn(v float32) {
+	o.LengthIn.Set(&v)
+}
+// SetLengthInNil sets the value for LengthIn to be an explicit nil
+func (o *CreateMeTemplateRequestDimensions) SetLengthInNil() {
+	o.LengthIn.Set(nil)
+}
+
+// UnsetLengthIn ensures that no value is present for LengthIn, not even an explicit nil
+func (o *CreateMeTemplateRequestDimensions) UnsetLengthIn() {
+	o.LengthIn.Unset()
+}
+
+// GetWidthIn returns the WidthIn field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequestDimensions) GetWidthIn() float32 {
+	if o == nil || o.WidthIn.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.WidthIn.Get()
+}
+
+// GetWidthInOk returns a tuple with the WidthIn field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequestDimensions) GetWidthInOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.WidthIn.Get(), o.WidthIn.IsSet()
+}
+
+// HasWidthIn returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequestDimensions) HasWidthIn() bool {
+	if o != nil && o.WidthIn.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWidthIn gets a reference to the given NullableFloat32 and assigns it to the WidthIn field.
+func (o *CreateMeTemplateRequestDimensions) SetWidthIn(v float32) {
+	o.WidthIn.Set(&v)
+}
+// SetWidthInNil sets the value for WidthIn to be an explicit nil
+func (o *CreateMeTemplateRequestDimensions) SetWidthInNil() {
+	o.WidthIn.Set(nil)
+}
+
+// UnsetWidthIn ensures that no value is present for WidthIn, not even an explicit nil
+func (o *CreateMeTemplateRequestDimensions) UnsetWidthIn() {
+	o.WidthIn.Unset()
+}
+
+// GetHeightIn returns the HeightIn field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateMeTemplateRequestDimensions) GetHeightIn() float32 {
+	if o == nil || o.HeightIn.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.HeightIn.Get()
+}
+
+// GetHeightInOk returns a tuple with the HeightIn field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateMeTemplateRequestDimensions) GetHeightInOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.HeightIn.Get(), o.HeightIn.IsSet()
+}
+
+// HasHeightIn returns a boolean if a field has been set.
+func (o *CreateMeTemplateRequestDimensions) HasHeightIn() bool {
+	if o != nil && o.HeightIn.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHeightIn gets a reference to the given NullableFloat32 and assigns it to the HeightIn field.
+func (o *CreateMeTemplateRequestDimensions) SetHeightIn(v float32) {
+	o.HeightIn.Set(&v)
+}
+// SetHeightInNil sets the value for HeightIn to be an explicit nil
+func (o *CreateMeTemplateRequestDimensions) SetHeightInNil() {
+	o.HeightIn.Set(nil)
+}
+
+// UnsetHeightIn ensures that no value is present for HeightIn, not even an explicit nil
+func (o *CreateMeTemplateRequestDimensions) UnsetHeightIn() {
+	o.HeightIn.Unset()
+}
+
+func (o CreateMeTemplateRequestDimensions) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.LengthIn.IsSet() {
+		toSerialize["lengthIn"] = o.LengthIn.Get()
+	}
+	if o.WidthIn.IsSet() {
+		toSerialize["widthIn"] = o.WidthIn.Get()
+	}
+	if o.HeightIn.IsSet() {
+		toSerialize["heightIn"] = o.HeightIn.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateMeTemplateRequestDimensions struct {
+	value *CreateMeTemplateRequestDimensions
+	isSet bool
+}
+
+func (v NullableCreateMeTemplateRequestDimensions) Get() *CreateMeTemplateRequestDimensions {
+	return v.value
+}
+
+func (v *NullableCreateMeTemplateRequestDimensions) Set(val *CreateMeTemplateRequestDimensions) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateMeTemplateRequestDimensions) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateMeTemplateRequestDimensions) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateMeTemplateRequestDimensions(val *CreateMeTemplateRequestDimensions) *NullableCreateMeTemplateRequestDimensions {
+	return &NullableCreateMeTemplateRequestDimensions{value: val, isSet: true}
+}
+
+func (v NullableCreateMeTemplateRequestDimensions) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateMeTemplateRequestDimensions) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -2445,6 +4108,104 @@ func (v NullableListMeTemplatesResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListMeTemplatesResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateMeRequest struct for UpdateMeRequest
+type UpdateMeRequest struct {
+	DisplayName *string `json:"displayName,omitempty"`
+}
+
+// NewUpdateMeRequest instantiates a new UpdateMeRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateMeRequest() *UpdateMeRequest {
+	this := UpdateMeRequest{}
+	return &this
+}
+
+// NewUpdateMeRequestWithDefaults instantiates a new UpdateMeRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateMeRequestWithDefaults() *UpdateMeRequest {
+	this := UpdateMeRequest{}
+	return &this
+}
+
+// GetDisplayName returns the DisplayName field value if set, zero value otherwise.
+func (o *UpdateMeRequest) GetDisplayName() string {
+	if o == nil || o.DisplayName == nil {
+		var ret string
+		return ret
+	}
+	return *o.DisplayName
+}
+
+// GetDisplayNameOk returns a tuple with the DisplayName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateMeRequest) GetDisplayNameOk() (*string, bool) {
+	if o == nil || o.DisplayName == nil {
+		return nil, false
+	}
+	return o.DisplayName, true
+}
+
+// HasDisplayName returns a boolean if a field has been set.
+func (o *UpdateMeRequest) HasDisplayName() bool {
+	if o != nil && o.DisplayName != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDisplayName gets a reference to the given string and assigns it to the DisplayName field.
+func (o *UpdateMeRequest) SetDisplayName(v string) {
+	o.DisplayName = &v
+}
+
+func (o UpdateMeRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.DisplayName != nil {
+		toSerialize["displayName"] = o.DisplayName
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateMeRequest struct {
+	value *UpdateMeRequest
+	isSet bool
+}
+
+func (v NullableUpdateMeRequest) Get() *UpdateMeRequest {
+	return v.value
+}
+
+func (v *NullableUpdateMeRequest) Set(val *UpdateMeRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateMeRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateMeRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateMeRequest(val *UpdateMeRequest) *NullableUpdateMeRequest {
+	return &NullableUpdateMeRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateMeRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateMeRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

@@ -16,10 +16,12 @@ Method | HTTP request | Description
 [**CreateOrderDispute**](OrdersApi.md#CreateOrderDispute) | **Post** /v1/orders/{id}/dispute | Flag an order as disputed.
 [**CreateOrderImport**](OrdersApi.md#CreateOrderImport) | **Post** /v1/orders/import | Manually (re-)pull one or more connected platforms&#39; order history for a day-window.
 [**CreateOrderLabel**](OrdersApi.md#CreateOrderLabel) | **Post** /v1/orders/{id}/label | Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
+[**CreateOrderLabelPrint**](OrdersApi.md#CreateOrderLabelPrint) | **Post** /v1/orders/{id}/label/print | Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
 [**CreateOrderLabelVoid**](OrdersApi.md#CreateOrderLabelVoid) | **Post** /v1/orders/{id}/label/void | Void a Crossly Shipping label and refund it to the shipping wallet.
 [**CreateOrderLinkListing**](OrdersApi.md#CreateOrderLinkListing) | **Post** /v1/orders/{id}/link-listing | Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
 [**CreateOrderMessage**](OrdersApi.md#CreateOrderMessage) | **Post** /v1/orders/{id}/message | Message the order&#39;s buyer on the marketplace.
 [**CreateOrderOrderChat**](OrdersApi.md#CreateOrderOrderChat) | **Post** /v1/orders/{id}/order-chat | Send a message to the order&#39;s buyer chat on the marketplace. Mirrored into the Crossly inbox.
+[**CreateOrderPackScan**](OrdersApi.md#CreateOrderPackScan) | **Post** /v1/orders/{id}/pack-scan | Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
 [**CreateOrderPickup**](OrdersApi.md#CreateOrderPickup) | **Post** /v1/orders/pickups | Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
 [**CreateOrderPickupLabel**](OrdersApi.md#CreateOrderPickupLabel) | **Post** /v1/orders/{id}/pickup-label | Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 [**CreateOrderPlatformLabelPackage**](OrdersApi.md#CreateOrderPlatformLabelPackage) | **Post** /v1/orders/{id}/platform-label/package | Save the package (weight oz, box inches) the marketplace prices the label from.
@@ -49,6 +51,7 @@ Method | HTTP request | Description
 [**CreateRentalReleaseDeposit**](OrdersApi.md#CreateRentalReleaseDeposit) | **Post** /v1/rentals/{id}/release-deposit | Release the deposit now, without a claim.
 [**CreateRentalReturned**](OrdersApi.md#CreateRentalReturned) | **Post** /v1/rentals/{id}/returned | Mark a rental back with you. You then have 3 days to claim damage before the deposit goes back.
 [**CreateRentalShipped**](OrdersApi.md#CreateRentalShipped) | **Post** /v1/rentals/{id}/shipped | Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
+[**GetDeviceScale**](OrdersApi.md#GetDeviceScale) | **Get** /v1/devices/scale | Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
 [**GetOrder**](OrdersApi.md#GetOrder) | **Get** /v1/orders/{id} | Get one order, with its sale price, fees, SKU and line items.
 [**GetOrderCancelEligibility**](OrdersApi.md#GetOrderCancelEligibility) | **Get** /v1/orders/{id}/cancel-eligibility | Whether this order can be cancelled, and which reason codes the marketplace accepts.
 [**GetOrderCount**](OrdersApi.md#GetOrderCount) | **Get** /v1/orders/counts | Tab badge counts by status.
@@ -57,6 +60,7 @@ Method | HTTP request | Description
 [**GetOrderLabelPrint**](OrdersApi.md#GetOrderLabelPrint) | **Get** /v1/orders/{id}/label/print | The order&#39;s shipping label as a PDF sized for printing (cropped, upright, fitted).
 [**GetOrderOrderChat**](OrdersApi.md#GetOrderOrderChat) | **Get** /v1/orders/{id}/order-chat | The order&#39;s buyer chat thread on the marketplace (separate from listing comments): { orderId, platform, messages: [{ id, sender (buyer|seller|platform), body, sentAt, attachments? }], canSend }, oldest message first.
 [**GetOrderPackingSlip**](OrdersApi.md#GetOrderPackingSlip) | **Get** /v1/orders/{id}/packing-slip | Single-order packing slip PDF.
+[**GetOrderPickList**](OrdersApi.md#GetOrderPickList) | **Get** /v1/orders/pick-list | The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format&#x3D;pdf for the printable list.
 [**GetOrderPlatformLabelOption**](OrdersApi.md#GetOrderPlatformLabelOption) | **Get** /v1/orders/{id}/platform-label/options | What buying a marketplace label offers for this order (weight tiers, mailbox state).
 [**GetOrderPlatformLabelPackingSlip**](OrdersApi.md#GetOrderPlatformLabelPackingSlip) | **Get** /v1/orders/{id}/platform-label/packing-slip | A fresh link to the marketplace&#39;s own packing slip PDF.
 [**GetOrderPlatformLabelState**](OrdersApi.md#GetOrderPlatformLabelState) | **Get** /v1/orders/{id}/platform-label/state | The marketplace&#39;s shipment for an order (package, label, tracking). Records a label found on it.
@@ -66,10 +70,12 @@ Method | HTTP request | Description
 [**GetOrderSalesTax**](OrdersApi.md#GetOrderSalesTax) | **Get** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
 [**GetOrderScanForm**](OrdersApi.md#GetOrderScanForm) | **Get** /v1/orders/scan-forms/{id} | One SCAN form; a queued form is re-read from the carrier and its PDF appears once built.
 [**GetOrderShipment**](OrdersApi.md#GetOrderShipment) | **Get** /v1/orders/{id}/shipments | List the parcels an order shipped in.
+[**GetOrderSuggestedParcel**](OrdersApi.md#GetOrderSuggestedParcel) | **Get** /v1/orders/{id}/suggested-parcel | The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
 [**GetOrderWhatnotPackingSlip**](OrdersApi.md#GetOrderWhatnotPackingSlip) | **Get** /v1/orders/{id}/whatnot/packing-slip | A fresh link to Whatnot&#39;s packing slip PDF.
 [**GetOrderWhatnotShipment**](OrdersApi.md#GetOrderWhatnotShipment) | **Get** /v1/orders/{id}/whatnot/shipment | Whatnot shipment for an order (package, label, tracking). Records a label found on it.
 [**GetRental**](OrdersApi.md#GetRental) | **Get** /v1/rentals/{id} | One rental: its timeline, both sides’ condition photos, payments, extensions and what can be done next.
 [**GetRentalCalendar**](OrdersApi.md#GetRentalCalendar) | **Get** /v1/rentals/calendar | Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
+[**GetRentalInventory**](OrdersApi.md#GetRentalInventory) | **Get** /v1/rentals/inventory/{inventoryItemId} | An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
 [**ListLayaways**](OrdersApi.md#ListLayaways) | **Get** /v1/layaways | Your items on layaway (active and paid off). Do not ship an active one: its order moves to needs_fulfillment when paid in full.
 [**ListLiveShipments**](OrdersApi.md#ListLiveShipments) | **Get** /v1/live-shipments | Your show boxes: every buyer’s orders from one live show, to ship together.
 [**ListOrderPickupReady**](OrdersApi.md#ListOrderPickupReady) | **Get** /v1/orders/pickup-ready | Orders with a purchased Crossly Shipping label a courier can collect or a SCAN form can cover, grouped by carrier.
@@ -81,6 +87,8 @@ Method | HTTP request | Description
 [**ListRentalHistory**](OrdersApi.md#ListRentalHistory) | **Get** /v1/rentals/history | Active rentals and history, filtered by view, status, dates, item or a search.
 [**ListRentals**](OrdersApi.md#ListRentals) | **Get** /v1/rentals | Rentals of your items, with the ship-to and the outbound label.
 [**UpdateOrder**](OrdersApi.md#UpdateOrder) | **Patch** /v1/orders/{id} | Update order (status, notes, tracking).
+[**UpdateOrderAssignee**](OrdersApi.md#UpdateOrderAssignee) | **Patch** /v1/orders/assignee | Assign many orders to a teammate, round robin across several, or unassign them (null).
+[**UpdateOrderAssigneeById**](OrdersApi.md#UpdateOrderAssigneeById) | **Patch** /v1/orders/{id}/assignee | Assign one order to a teammate, or unassign it (null).
 
 
 
@@ -153,7 +161,7 @@ Name | Type | Description  | Notes
 
 ## CreateLiveShipmentShip
 
-> CreateLiveShipmentShipResponse CreateLiveShipmentShip(ctx, id).Execute()
+> CreateLiveShipmentShipResponse CreateLiveShipmentShip(ctx, id).CreateLiveShipmentShipRequest(createLiveShipmentShipRequest).Execute()
 
 Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
 
@@ -171,10 +179,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createLiveShipmentShipRequest := *openapiclient.NewCreateLiveShipmentShipRequest("TrackingNumber_example") // CreateLiveShipmentShipRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateLiveShipmentShip(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateLiveShipmentShip(context.Background(), id).CreateLiveShipmentShipRequest(createLiveShipmentShipRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateLiveShipmentShip``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -200,6 +209,7 @@ Other parameters are passed through a pointer to a apiCreateLiveShipmentShipRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createLiveShipmentShipRequest** | **CreateLiveShipmentShipRequest** |  | 
 
 ### Return type
 
@@ -211,7 +221,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -220,7 +230,7 @@ Name | Type | Description  | Notes
 
 ## CreateOrderBulkDelete
 
-> CreateOrderBulkDeleteResponse CreateOrderBulkDelete(ctx).Execute()
+> CreateOrderBulkDeleteResponse CreateOrderBulkDelete(ctx).CreateOrderBulkDeleteRequest(createOrderBulkDeleteRequest).Execute()
 
 Bulk soft- or hard-delete orders by id.
 
@@ -237,10 +247,11 @@ import (
 )
 
 func main() {
+    createOrderBulkDeleteRequest := *openapiclient.NewCreateOrderBulkDeleteRequest([]string{"OrderIds_example"}) // CreateOrderBulkDeleteRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderBulkDelete(context.Background()).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderBulkDelete(context.Background()).CreateOrderBulkDeleteRequest(createOrderBulkDeleteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderBulkDelete``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -252,12 +263,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateOrderBulkDeleteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkDeleteRequest** | **CreateOrderBulkDeleteRequest** |  | 
 
 ### Return type
 
@@ -269,7 +284,7 @@ Other parameters are passed through a pointer to a apiCreateOrderBulkDeleteReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -278,7 +293,7 @@ Other parameters are passed through a pointer to a apiCreateOrderBulkDeleteReque
 
 ## CreateOrderBulkExport
 
-> string CreateOrderBulkExport(ctx).Execute()
+> string CreateOrderBulkExport(ctx).CreateOrderBulkExportRequest(createOrderBulkExportRequest).Execute()
 
 Bulk export selected orders as CSV.
 
@@ -295,10 +310,11 @@ import (
 )
 
 func main() {
+    createOrderBulkExportRequest := *openapiclient.NewCreateOrderBulkExportRequest([]string{"OrderIds_example"}) // CreateOrderBulkExportRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderBulkExport(context.Background()).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderBulkExport(context.Background()).CreateOrderBulkExportRequest(createOrderBulkExportRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderBulkExport``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -310,12 +326,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateOrderBulkExportRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest** |  | 
 
 ### Return type
 
@@ -327,7 +347,7 @@ Other parameters are passed through a pointer to a apiCreateOrderBulkExportReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -336,7 +356,7 @@ Other parameters are passed through a pointer to a apiCreateOrderBulkExportReque
 
 ## CreateOrderBulkMarkDisputed
 
-> UpdatedResponse CreateOrderBulkMarkDisputed(ctx).Execute()
+> UpdatedResponse CreateOrderBulkMarkDisputed(ctx).CreateOrderBulkMarkDisputedRequest(createOrderBulkMarkDisputedRequest).Execute()
 
 Bulk mark orders as disputed with a shared reason.
 
@@ -353,10 +373,11 @@ import (
 )
 
 func main() {
+    createOrderBulkMarkDisputedRequest := *openapiclient.NewCreateOrderBulkMarkDisputedRequest([]string{"OrderIds_example"}, "Reason_example") // CreateOrderBulkMarkDisputedRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderBulkMarkDisputed(context.Background()).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderBulkMarkDisputed(context.Background()).CreateOrderBulkMarkDisputedRequest(createOrderBulkMarkDisputedRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderBulkMarkDisputed``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -368,12 +389,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateOrderBulkMarkDisputedRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkMarkDisputedRequest** | **CreateOrderBulkMarkDisputedRequest** |  | 
 
 ### Return type
 
@@ -385,7 +410,7 @@ Other parameters are passed through a pointer to a apiCreateOrderBulkMarkDispute
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -394,7 +419,7 @@ Other parameters are passed through a pointer to a apiCreateOrderBulkMarkDispute
 
 ## CreateOrderBulkMarkShipped
 
-> CreateOrderBulkMarkShippedResponse CreateOrderBulkMarkShipped(ctx).Execute()
+> CreateOrderBulkMarkShippedResponse CreateOrderBulkMarkShipped(ctx).CreateOrderBulkMarkShippedRequest(createOrderBulkMarkShippedRequest).Execute()
 
 Bulk flip status=shipped, clear the reserved-stock marker, and notify each platform.
 
@@ -411,10 +436,11 @@ import (
 )
 
 func main() {
+    createOrderBulkMarkShippedRequest := *openapiclient.NewCreateOrderBulkMarkShippedRequest([]string{"OrderIds_example"}) // CreateOrderBulkMarkShippedRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderBulkMarkShipped(context.Background()).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderBulkMarkShipped(context.Background()).CreateOrderBulkMarkShippedRequest(createOrderBulkMarkShippedRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderBulkMarkShipped``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -426,12 +452,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateOrderBulkMarkShippedRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkMarkShippedRequest** | **CreateOrderBulkMarkShippedRequest** |  | 
 
 ### Return type
 
@@ -443,7 +473,7 @@ Other parameters are passed through a pointer to a apiCreateOrderBulkMarkShipped
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -452,7 +482,7 @@ Other parameters are passed through a pointer to a apiCreateOrderBulkMarkShipped
 
 ## CreateOrderBulkPackingSlip
 
-> *os.File CreateOrderBulkPackingSlip(ctx).Execute()
+> *os.File CreateOrderBulkPackingSlip(ctx).CreateOrderBulkExportRequest(createOrderBulkExportRequest).Execute()
 
 Bulk packing slips PDF.
 
@@ -469,10 +499,11 @@ import (
 )
 
 func main() {
+    createOrderBulkExportRequest := *openapiclient.NewCreateOrderBulkExportRequest([]string{"OrderIds_example"}) // CreateOrderBulkExportRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderBulkPackingSlip(context.Background()).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderBulkPackingSlip(context.Background()).CreateOrderBulkExportRequest(createOrderBulkExportRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderBulkPackingSlip``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -484,12 +515,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateOrderBulkPackingSlipRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest** |  | 
 
 ### Return type
 
@@ -501,7 +536,7 @@ Other parameters are passed through a pointer to a apiCreateOrderBulkPackingSlip
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/pdf, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -510,7 +545,7 @@ Other parameters are passed through a pointer to a apiCreateOrderBulkPackingSlip
 
 ## CreateOrderCancel
 
-> CreateOrderCancelResponse CreateOrderCancel(ctx, id).Execute()
+> CreateOrderCancelResponse CreateOrderCancel(ctx, id).CreateOrderCancelRequest(createOrderCancelRequest).Execute()
 
 Cancel an order before it ships. Crossly-marketplace orders refund the buyer (also needs orders:refund) and restock; crossposted orders go to the marketplace, or fail not_supported_on_platform (recordOnly: true records a cancel made on the marketplace). Fires order.cancelled.
 
@@ -528,10 +563,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderCancelRequest := *openapiclient.NewCreateOrderCancelRequest() // CreateOrderCancelRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderCancel(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderCancel(context.Background(), id).CreateOrderCancelRequest(createOrderCancelRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderCancel``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -557,6 +593,7 @@ Other parameters are passed through a pointer to a apiCreateOrderCancelRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createOrderCancelRequest** | **CreateOrderCancelRequest** |  | 
 
 ### Return type
 
@@ -568,7 +605,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -577,7 +614,7 @@ Name | Type | Description  | Notes
 
 ## CreateOrderCorrectTracking
 
-> CreateOrderCorrectTrackingResponse CreateOrderCorrectTracking(ctx, id).Execute()
+> CreateOrderCorrectTrackingResponse CreateOrderCorrectTracking(ctx, id).CreateOrderCorrectTrackingRequest(createOrderCorrectTrackingRequest).Execute()
 
 Correct a wrong tracking number the marketplace already holds.
 
@@ -597,10 +634,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderCorrectTrackingRequest := *openapiclient.NewCreateOrderCorrectTrackingRequest("TrackingNumber_example") // CreateOrderCorrectTrackingRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderCorrectTracking(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderCorrectTracking(context.Background(), id).CreateOrderCorrectTrackingRequest(createOrderCorrectTrackingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderCorrectTracking``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -626,6 +664,7 @@ Other parameters are passed through a pointer to a apiCreateOrderCorrectTracking
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createOrderCorrectTrackingRequest** | **CreateOrderCorrectTrackingRequest** |  | 
 
 ### Return type
 
@@ -637,7 +676,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -646,7 +685,7 @@ Name | Type | Description  | Notes
 
 ## CreateOrderDispute
 
-> CreateOrderDisputeResponse CreateOrderDispute(ctx, id).Execute()
+> CreateOrderDisputeResponse CreateOrderDispute(ctx, id).CreateOrderDisputeRequest(createOrderDisputeRequest).Execute()
 
 Flag an order as disputed.
 
@@ -664,10 +703,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderDisputeRequest := *openapiclient.NewCreateOrderDisputeRequest("Reason_example") // CreateOrderDisputeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderDispute(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderDispute(context.Background(), id).CreateOrderDisputeRequest(createOrderDisputeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderDispute``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -693,6 +733,7 @@ Other parameters are passed through a pointer to a apiCreateOrderDisputeRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createOrderDisputeRequest** | **CreateOrderDisputeRequest** |  | 
 
 ### Return type
 
@@ -704,7 +745,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -713,7 +754,7 @@ Name | Type | Description  | Notes
 
 ## CreateOrderImport
 
-> CreateOrderImportResponse CreateOrderImport(ctx).Execute()
+> CreateOrderImportResponse CreateOrderImport(ctx).CreateOrderImportRequest(createOrderImportRequest).Execute()
 
 Manually (re-)pull one or more connected platforms' order history for a day-window.
 
@@ -730,10 +771,11 @@ import (
 )
 
 func main() {
+    createOrderImportRequest := *openapiclient.NewCreateOrderImportRequest(NullableFloat32(123)) // CreateOrderImportRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderImport(context.Background()).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderImport(context.Background()).CreateOrderImportRequest(createOrderImportRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderImport``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -745,12 +787,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateOrderImportRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderImportRequest** | **CreateOrderImportRequest** |  | 
 
 ### Return type
 
@@ -762,7 +808,7 @@ Other parameters are passed through a pointer to a apiCreateOrderImportRequest s
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -771,7 +817,7 @@ Other parameters are passed through a pointer to a apiCreateOrderImportRequest s
 
 ## CreateOrderLabel
 
-> CreateOrderLabelResponse CreateOrderLabel(ctx, id).Execute()
+> CreateOrderLabelResponse CreateOrderLabel(ctx, id).CreateOrderLabelRequest(createOrderLabelRequest).Execute()
 
 Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 
@@ -789,10 +835,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderLabelRequest := *openapiclient.NewCreateOrderLabelRequest("RateId_example") // CreateOrderLabelRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderLabel(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderLabel(context.Background(), id).CreateOrderLabelRequest(createOrderLabelRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderLabel``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -818,6 +865,7 @@ Other parameters are passed through a pointer to a apiCreateOrderLabelRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createOrderLabelRequest** | **CreateOrderLabelRequest** |  | 
 
 ### Return type
 
@@ -829,7 +877,76 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateOrderLabelPrint
+
+> CreateOrderLabelPrintResponse CreateOrderLabelPrint(ctx, id).CreateOrderLabelPrintRequest(createOrderLabelPrintRequest).Execute()
+
+Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderLabelPrintRequest := *openapiclient.NewCreateOrderLabelPrintRequest() // CreateOrderLabelPrintRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.CreateOrderLabelPrint(context.Background(), id).CreateOrderLabelPrintRequest(createOrderLabelPrintRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderLabelPrint``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateOrderLabelPrint`: CreateOrderLabelPrintResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.CreateOrderLabelPrint`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateOrderLabelPrintRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **createOrderLabelPrintRequest** | **CreateOrderLabelPrintRequest** |  | 
+
+### Return type
+
+**CreateOrderLabelPrintResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -907,7 +1024,7 @@ Name | Type | Description  | Notes
 
 ## CreateOrderLinkListing
 
-> CreateOrderLinkListingResponse CreateOrderLinkListing(ctx, id).Execute()
+> CreateOrderLinkListingResponse CreateOrderLinkListing(ctx, id).CreateOrderLinkListingRequest(createOrderLinkListingRequest).Execute()
 
 Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
 
@@ -927,10 +1044,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderLinkListingRequest := *openapiclient.NewCreateOrderLinkListingRequest("ListingId_example") // CreateOrderLinkListingRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderLinkListing(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderLinkListing(context.Background(), id).CreateOrderLinkListingRequest(createOrderLinkListingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderLinkListing``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -956,6 +1074,7 @@ Other parameters are passed through a pointer to a apiCreateOrderLinkListingRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createOrderLinkListingRequest** | **CreateOrderLinkListingRequest** |  | 
 
 ### Return type
 
@@ -967,7 +1086,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -976,7 +1095,7 @@ Name | Type | Description  | Notes
 
 ## CreateOrderMessage
 
-> CreateOrderMessageResponse CreateOrderMessage(ctx, id).Execute()
+> CreateOrderMessageResponse CreateOrderMessage(ctx, id).CreateOrderMessageRequest(createOrderMessageRequest).Execute()
 
 Message the order's buyer on the marketplace.
 
@@ -994,10 +1113,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderMessageRequest := *openapiclient.NewCreateOrderMessageRequest("Body_example") // CreateOrderMessageRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderMessage(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderMessage(context.Background(), id).CreateOrderMessageRequest(createOrderMessageRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderMessage``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1023,6 +1143,7 @@ Other parameters are passed through a pointer to a apiCreateOrderMessageRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createOrderMessageRequest** | **CreateOrderMessageRequest** |  | 
 
 ### Return type
 
@@ -1034,7 +1155,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1110,9 +1231,78 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CreateOrderPackScan
+
+> CreateOrderPackScanResponse CreateOrderPackScan(ctx, id).CreateOrderPackScanRequest(createOrderPackScanRequest).Execute()
+
+Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderPackScanRequest := *openapiclient.NewCreateOrderPackScanRequest("Code_example") // CreateOrderPackScanRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.CreateOrderPackScan(context.Background(), id).CreateOrderPackScanRequest(createOrderPackScanRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderPackScan``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateOrderPackScan`: CreateOrderPackScanResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.CreateOrderPackScan`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateOrderPackScanRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **createOrderPackScanRequest** | **CreateOrderPackScanRequest** |  | 
+
+### Return type
+
+**CreateOrderPackScanResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## CreateOrderPickup
 
-> CreateOrderPickupResponse CreateOrderPickup(ctx).Execute()
+> CreateOrderPickupResponse CreateOrderPickup(ctx).CreateOrderPickupRequest(createOrderPickupRequest).Execute()
 
 Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
 
@@ -1129,10 +1319,11 @@ import (
 )
 
 func main() {
+    createOrderPickupRequest := *openapiclient.NewCreateOrderPickupRequest([]string{"OrderIds_example"}, "Date_example", "MinTime_example", "MaxTime_example") // CreateOrderPickupRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderPickup(context.Background()).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderPickup(context.Background()).CreateOrderPickupRequest(createOrderPickupRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderPickup``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1144,12 +1335,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateOrderPickupRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderPickupRequest** | **CreateOrderPickupRequest** |  | 
 
 ### Return type
 
@@ -1161,7 +1356,7 @@ Other parameters are passed through a pointer to a apiCreateOrderPickupRequest s
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1170,7 +1365,7 @@ Other parameters are passed through a pointer to a apiCreateOrderPickupRequest s
 
 ## CreateOrderPickupLabel
 
-> CreateOrderPickupLabelResponse CreateOrderPickupLabel(ctx, id).Execute()
+> CreateOrderPickupLabelResponse CreateOrderPickupLabel(ctx, id).CreateOrderPickupLabelRequest(createOrderPickupLabelRequest).Execute()
 
 Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 
@@ -1188,10 +1383,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createOrderPickupLabelRequest := *openapiclient.NewCreateOrderPickupLabelRequest() // CreateOrderPickupLabelRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderPickupLabel(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderPickupLabel(context.Background(), id).CreateOrderPickupLabelRequest(createOrderPickupLabelRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderPickupLabel``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1217,6 +1413,7 @@ Other parameters are passed through a pointer to a apiCreateOrderPickupLabelRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createOrderPickupLabelRequest** | **CreateOrderPickupLabelRequest** |  | 
 
 ### Return type
 
@@ -1228,7 +1425,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1639,7 +1836,7 @@ Name | Type | Description  | Notes
 
 ## CreateOrderRate
 
-> CreateOrderRateResponse CreateOrderRate(ctx, id).Execute()
+> CreateOrderRateResponse CreateOrderRate(ctx, id).CreateOrderRateRequest(createOrderRateRequest).Execute()
 
 Crossly Shipping rate quote for an order.
 
@@ -1657,10 +1854,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderRateRequest := *openapiclient.NewCreateOrderRateRequest(float32(123)) // CreateOrderRateRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderRate(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderRate(context.Background(), id).CreateOrderRateRequest(createOrderRateRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderRate``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1686,6 +1884,7 @@ Other parameters are passed through a pointer to a apiCreateOrderRateRequest str
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createOrderRateRequest** | **CreateOrderRateRequest** |  | 
 
 ### Return type
 
@@ -1697,7 +1896,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1706,7 +1905,7 @@ Name | Type | Description  | Notes
 
 ## CreateOrderRefund
 
-> CreateOrderRefundResponse CreateOrderRefund(ctx, id).Execute()
+> CreateOrderRefundResponse CreateOrderRefund(ctx, id).CreateOrderRefundRequest(createOrderRefundRequest).Execute()
 
 DEPRECATED: use POST /v1/orders/{id}/refunds. Full or partial refund (amount in dollars). Same idempotency and cap as /refunds: the same request twice refunds once (Idempotency-Key, else the body), never past what the buyer paid.
 
@@ -1724,10 +1923,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderRefundRequest := *openapiclient.NewCreateOrderRefundRequest() // CreateOrderRefundRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderRefund(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderRefund(context.Background(), id).CreateOrderRefundRequest(createOrderRefundRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderRefund``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1753,6 +1953,7 @@ Other parameters are passed through a pointer to a apiCreateOrderRefundRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createOrderRefundRequest** | **CreateOrderRefundRequest** |  | 
 
 ### Return type
 
@@ -1764,7 +1965,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1773,7 +1974,7 @@ Name | Type | Description  | Notes
 
 ## CreateOrderRefundById
 
-> CreateOrderRefundByIdResponse CreateOrderRefundById(ctx, id).Execute()
+> CreateOrderRefundByIdResponse CreateOrderRefundById(ctx, id).CreateOrderRefundByIdRequest(createOrderRefundByIdRequest).Execute()
 
 Refund an order, in full or in part. `amount` is dollars; omit it for everything left (or the line items' value). Crossly-marketplace orders refund the buyer's card; crossposted orders refund through the marketplace, or fail not_supported_on_platform. Never refunds past the order (refund_exceeds_remaining). The same request twice refunds once: send an Idempotency-Key (without one, the body is the key). A partial refund keeps the order's status. What the platform takes (full/partial, its own reason keys, a comment) is GET /v1/orders/{id}/refund-options; a request outside it fails partial_refund_unsupported, invalid_refund_reason or refund_exceeds_item_amount. Fires order.refunded.
 
@@ -1791,10 +1992,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderRefundByIdRequest := *openapiclient.NewCreateOrderRefundByIdRequest("Reason_example") // CreateOrderRefundByIdRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderRefundById(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderRefundById(context.Background(), id).CreateOrderRefundByIdRequest(createOrderRefundByIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderRefundById``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1820,6 +2022,7 @@ Other parameters are passed through a pointer to a apiCreateOrderRefundByIdReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createOrderRefundByIdRequest** | **CreateOrderRefundByIdRequest** |  | 
 
 ### Return type
 
@@ -1831,7 +2034,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1840,7 +2043,7 @@ Name | Type | Description  | Notes
 
 ## CreateOrderRefundResolve
 
-> ListOrderRefundsItem CreateOrderRefundResolve(ctx, id, refundId).Execute()
+> ListOrderRefundsItem CreateOrderRefundResolve(ctx, id, refundId).CreateOrderRefundResolveRequest(createOrderRefundResolveRequest).Execute()
 
 Settle an `unverified` refund (one Crossly could not confirm with the marketplace after its request was interrupted) once you have checked the marketplace: succeeded (with the amount actually refunded, dollars) or failed (nothing moved; the same Idempotency-Key can then try again). Crossly-marketplace refunds are confirmed by support instead.
 
@@ -1859,10 +2062,11 @@ import (
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
     refundId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderRefundResolveRequest := *openapiclient.NewCreateOrderRefundResolveRequest("Outcome_example") // CreateOrderRefundResolveRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderRefundResolve(context.Background(), id, refundId).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderRefundResolve(context.Background(), id, refundId).CreateOrderRefundResolveRequest(createOrderRefundResolveRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderRefundResolve``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1890,6 +2094,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createOrderRefundResolveRequest** | **CreateOrderRefundResolveRequest** |  | 
 
 ### Return type
 
@@ -1901,7 +2106,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1910,7 +2115,7 @@ Name | Type | Description  | Notes
 
 ## CreateOrderScanForm
 
-> CreateOrderScanFormResponse CreateOrderScanForm(ctx).Execute()
+> CreateOrderScanFormResponse CreateOrderScanForm(ctx).CreateOrderScanFormRequest(createOrderScanFormRequest).Execute()
 
 Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
 
@@ -1927,10 +2132,11 @@ import (
 )
 
 func main() {
+    createOrderScanFormRequest := *openapiclient.NewCreateOrderScanFormRequest() // CreateOrderScanFormRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderScanForm(context.Background()).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderScanForm(context.Background()).CreateOrderScanFormRequest(createOrderScanFormRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderScanForm``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1942,12 +2148,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateOrderScanFormRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderScanFormRequest** | **CreateOrderScanFormRequest** |  | 
 
 ### Return type
 
@@ -1959,7 +2169,7 @@ Other parameters are passed through a pointer to a apiCreateOrderScanFormRequest
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1968,7 +2178,7 @@ Other parameters are passed through a pointer to a apiCreateOrderScanFormRequest
 
 ## CreateOrderTracking
 
-> CreateOrderTrackingResponse CreateOrderTracking(ctx, id).Execute()
+> CreateOrderTrackingResponse CreateOrderTracking(ctx, id).CreateOrderTrackingRequest(createOrderTrackingRequest).Execute()
 
 Submit tracking number + carrier and notify the platform.
 
@@ -1986,10 +2196,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderTrackingRequest := *openapiclient.NewCreateOrderTrackingRequest("TrackingNumber_example", "Carrier_example") // CreateOrderTrackingRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderTracking(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderTracking(context.Background(), id).CreateOrderTrackingRequest(createOrderTrackingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderTracking``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2015,6 +2226,7 @@ Other parameters are passed through a pointer to a apiCreateOrderTrackingRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createOrderTrackingRequest** | **CreateOrderTrackingRequest** |  | 
 
 ### Return type
 
@@ -2026,7 +2238,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2035,7 +2247,7 @@ Name | Type | Description  | Notes
 
 ## CreateOrderWhatnotLabel
 
-> CreateOrderWhatnotLabelResponse CreateOrderWhatnotLabel(ctx, id).Execute()
+> CreateOrderWhatnotLabelResponse CreateOrderWhatnotLabel(ctx, id).CreateOrderWhatnotLabelRequest(createOrderWhatnotLabelRequest).Execute()
 
 Generate the Whatnot shipping label and record it on the order.
 
@@ -2053,10 +2265,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderWhatnotLabelRequest := *openapiclient.NewCreateOrderWhatnotLabelRequest() // CreateOrderWhatnotLabelRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderWhatnotLabel(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderWhatnotLabel(context.Background(), id).CreateOrderWhatnotLabelRequest(createOrderWhatnotLabelRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderWhatnotLabel``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2082,6 +2295,7 @@ Other parameters are passed through a pointer to a apiCreateOrderWhatnotLabelReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createOrderWhatnotLabelRequest** | **CreateOrderWhatnotLabelRequest** |  | 
 
 ### Return type
 
@@ -2093,7 +2307,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2102,7 +2316,7 @@ Name | Type | Description  | Notes
 
 ## CreateOrderWhatnotPackage
 
-> GetOrderWhatnotShipmentResponse CreateOrderWhatnotPackage(ctx, id).Execute()
+> GetOrderWhatnotShipmentResponse CreateOrderWhatnotPackage(ctx, id).CreateOrderWhatnotPackageRequest(createOrderWhatnotPackageRequest).Execute()
 
 Save a Whatnot shipment package (weight oz, box inches).
 
@@ -2120,10 +2334,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderWhatnotPackageRequest := *openapiclient.NewCreateOrderWhatnotPackageRequest(float32(123)) // CreateOrderWhatnotPackageRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderWhatnotPackage(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderWhatnotPackage(context.Background(), id).CreateOrderWhatnotPackageRequest(createOrderWhatnotPackageRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderWhatnotPackage``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2149,6 +2364,7 @@ Other parameters are passed through a pointer to a apiCreateOrderWhatnotPackageR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createOrderWhatnotPackageRequest** | **CreateOrderWhatnotPackageRequest** |  | 
 
 ### Return type
 
@@ -2160,7 +2376,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2169,7 +2385,7 @@ Name | Type | Description  | Notes
 
 ## CreateOrderWhatnotPackageQuote
 
-> CreateOrderWhatnotPackageQuoteResponse CreateOrderWhatnotPackageQuote(ctx, id).Execute()
+> CreateOrderWhatnotPackageQuoteResponse CreateOrderWhatnotPackageQuote(ctx, id).CreateOrderWhatnotPackageRequest(createOrderWhatnotPackageRequest).Execute()
 
 Quote what a Whatnot package change costs (cents).
 
@@ -2187,10 +2403,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createOrderWhatnotPackageRequest := *openapiclient.NewCreateOrderWhatnotPackageRequest(float32(123)) // CreateOrderWhatnotPackageRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateOrderWhatnotPackageQuote(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateOrderWhatnotPackageQuote(context.Background(), id).CreateOrderWhatnotPackageRequest(createOrderWhatnotPackageRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateOrderWhatnotPackageQuote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2216,6 +2433,7 @@ Other parameters are passed through a pointer to a apiCreateOrderWhatnotPackageQ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createOrderWhatnotPackageRequest** | **CreateOrderWhatnotPackageRequest** |  | 
 
 ### Return type
 
@@ -2227,7 +2445,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2370,7 +2588,7 @@ Name | Type | Description  | Notes
 
 ## CreateRentalClaim
 
-> RentalResponse CreateRentalClaim(ctx, id).Execute()
+> RentalResponse CreateRentalClaim(ctx, id).CreateRentalClaimRequest(createRentalClaimRequest).Execute()
 
 Claim part or all of the deposit (cents, a note, photo URLs): within 3 days of the return, or 14 days after the end if it never came back.
 
@@ -2388,10 +2606,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createRentalClaimRequest := *openapiclient.NewCreateRentalClaimRequest(float32(123), "Note_example") // CreateRentalClaimRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateRentalClaim(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateRentalClaim(context.Background(), id).CreateRentalClaimRequest(createRentalClaimRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateRentalClaim``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2417,6 +2636,7 @@ Other parameters are passed through a pointer to a apiCreateRentalClaimRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createRentalClaimRequest** | **CreateRentalClaimRequest** |  | 
 
 ### Return type
 
@@ -2428,7 +2648,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2571,7 +2791,7 @@ Name | Type | Description  | Notes
 
 ## CreateRentalExtensionDecide
 
-> CreateRentalExtensionDecideResponse CreateRentalExtensionDecide(ctx, id, extensionId).Execute()
+> CreateRentalExtensionDecideResponse CreateRentalExtensionDecide(ctx, id, extensionId).CreateRentalExtensionDecideRequest(createRentalExtensionDecideRequest).Execute()
 
 Approve or decline a renter’s request for more days.
 
@@ -2590,10 +2810,11 @@ import (
 func main() {
     id := "id_example" // string | 
     extensionId := "extensionId_example" // string | 
+    createRentalExtensionDecideRequest := *openapiclient.NewCreateRentalExtensionDecideRequest(false) // CreateRentalExtensionDecideRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateRentalExtensionDecide(context.Background(), id, extensionId).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateRentalExtensionDecide(context.Background(), id, extensionId).CreateRentalExtensionDecideRequest(createRentalExtensionDecideRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateRentalExtensionDecide``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2621,6 +2842,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createRentalExtensionDecideRequest** | **CreateRentalExtensionDecideRequest** |  | 
 
 ### Return type
 
@@ -2632,7 +2854,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2641,7 +2863,7 @@ Name | Type | Description  | Notes
 
 ## CreateRentalInspect
 
-> RentalResponse CreateRentalInspect(ctx, id).Execute()
+> RentalResponse CreateRentalInspect(ctx, id).CreateRentalInspectRequest(createRentalInspectRequest).Execute()
 
 Record the return inspection: the checklist, photos, and optionally release the deposit.
 
@@ -2659,10 +2881,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createRentalInspectRequest := *openapiclient.NewCreateRentalInspectRequest() // CreateRentalInspectRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateRentalInspect(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateRentalInspect(context.Background(), id).CreateRentalInspectRequest(createRentalInspectRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateRentalInspect``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2688,6 +2911,7 @@ Other parameters are passed through a pointer to a apiCreateRentalInspectRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createRentalInspectRequest** | **CreateRentalInspectRequest** |  | 
 
 ### Return type
 
@@ -2699,7 +2923,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2976,7 +3200,7 @@ Name | Type | Description  | Notes
 
 ## CreateRentalShipped
 
-> RentalResponse CreateRentalShipped(ctx, id).Execute()
+> RentalResponse CreateRentalShipped(ctx, id).CreateRentalShippedRequest(createRentalShippedRequest).Execute()
 
 Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
 
@@ -2994,10 +3218,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createRentalShippedRequest := *openapiclient.NewCreateRentalShippedRequest() // CreateRentalShippedRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.CreateRentalShipped(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.CreateRentalShipped(context.Background(), id).CreateRentalShippedRequest(createRentalShippedRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.CreateRentalShipped``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3023,10 +3248,76 @@ Other parameters are passed through a pointer to a apiCreateRentalShippedRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createRentalShippedRequest** | **CreateRentalShippedRequest** |  | 
 
 ### Return type
 
 **RentalResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetDeviceScale
+
+> GetDeviceScaleResponse GetDeviceScale(ctx).AgentId(agentId).TimeoutMs(timeoutMs).Execute()
+
+Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    agentId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
+    timeoutMs := int32(56) // int32 |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.GetDeviceScale(context.Background()).AgentId(agentId).TimeoutMs(timeoutMs).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.GetDeviceScale``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetDeviceScale`: GetDeviceScaleResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.GetDeviceScale`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetDeviceScaleRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **agentId** | **string** |  | 
+ **timeoutMs** | **int32** |  | 
+
+### Return type
+
+**GetDeviceScaleResponse**
 
 ### Authorization
 
@@ -3575,6 +3866,73 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: Not defined
 - **Accept**: application/pdf, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetOrderPickList
+
+> GetOrderPickListResponse GetOrderPickList(ctx).OrderIds(orderIds).Format(format).StorefrontId(storefrontId).Execute()
+
+The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format=pdf for the printable list.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    orderIds := "orderIds_example" // string |  (optional)
+    format := "format_example" // string |  (optional)
+    storefrontId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.GetOrderPickList(context.Background()).OrderIds(orderIds).Format(format).StorefrontId(storefrontId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.GetOrderPickList``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetOrderPickList`: GetOrderPickListResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.GetOrderPickList`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetOrderPickListRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orderIds** | **string** |  | 
+ **format** | **string** |  | 
+ **storefrontId** | **string** |  | 
+
+### Return type
+
+**GetOrderPickListResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to README]](../README.md)
@@ -4185,6 +4543,73 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetOrderSuggestedParcel
+
+> GetOrderSuggestedParcelResponse GetOrderSuggestedParcel(ctx, id).Execute()
+
+The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.GetOrderSuggestedParcel(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.GetOrderSuggestedParcel``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetOrderSuggestedParcel`: GetOrderSuggestedParcelResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.GetOrderSuggestedParcel`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetOrderSuggestedParcelRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetOrderSuggestedParcelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## GetOrderWhatnotPackingSlip
 
 > UrlExpiresInSecondsResponse GetOrderWhatnotPackingSlip(ctx, id).Execute()
@@ -4388,7 +4813,7 @@ Name | Type | Description  | Notes
 
 ## GetRentalCalendar
 
-> GetRentalCalendarResponse GetRentalCalendar(ctx).Execute()
+> GetRentalCalendarResponse GetRentalCalendar(ctx).From(from).To(to).PlatformListingId(platformListingId).Execute()
 
 Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
 
@@ -4405,10 +4830,13 @@ import (
 )
 
 func main() {
+    from := "from_example" // string | 
+    to := "to_example" // string | 
+    platformListingId := "platformListingId_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.GetRentalCalendar(context.Background()).Execute()
+    resp, r, err := apiClient.OrdersApi.GetRentalCalendar(context.Background()).From(from).To(to).PlatformListingId(platformListingId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.GetRentalCalendar``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4420,16 +4848,89 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetRentalCalendarRequest struct via the builder pattern
 
 
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **string** |  | 
+ **to** | **string** |  | 
+ **platformListingId** | **string** |  | 
+
 ### Return type
 
 **GetRentalCalendarResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetRentalInventory
+
+> GetRentalInventoryResponse GetRentalInventory(ctx, inventoryItemId).Execute()
+
+An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    inventoryItemId := "inventoryItemId_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.GetRentalInventory(context.Background(), inventoryItemId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.GetRentalInventory``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetRentalInventory`: GetRentalInventoryResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.GetRentalInventory`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**inventoryItemId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetRentalInventoryRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetRentalInventoryResponse**
 
 ### Authorization
 
@@ -4504,7 +5005,7 @@ Other parameters are passed through a pointer to a apiListLayawaysRequest struct
 
 ## ListLiveShipments
 
-> ListLiveShipmentsResponse ListLiveShipments(ctx).Execute()
+> ListLiveShipmentsResponse ListLiveShipments(ctx).StreamId(streamId).Status(status).Execute()
 
 Your show boxes: every buyer’s orders from one live show, to ship together.
 
@@ -4521,10 +5022,12 @@ import (
 )
 
 func main() {
+    streamId := "streamId_example" // string |  (optional)
+    status := "status_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.ListLiveShipments(context.Background()).Execute()
+    resp, r, err := apiClient.OrdersApi.ListLiveShipments(context.Background()).StreamId(streamId).Status(status).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.ListLiveShipments``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4536,12 +5039,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListLiveShipmentsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **streamId** | **string** |  | 
+ **status** | **string** |  | 
 
 ### Return type
 
@@ -4872,7 +5380,7 @@ Name | Type | Description  | Notes
 
 ## ListOrders
 
-> ListOrdersResponse ListOrders(ctx).Page(page).Limit(limit).Status(status).Platform(platform).Channel(channel).Details(details).Unlinked(unlinked).UpdatedSince(updatedSince).Execute()
+> ListOrdersResponse ListOrders(ctx).Page(page).Limit(limit).Status(status).Platform(platform).Channel(channel).Details(details).Unlinked(unlinked).OrderNumber(orderNumber).UpdatedSince(updatedSince).Assignee(assignee).Execute()
 
 List orders, each with its sale price, fees, SKU and line items.
 
@@ -4899,11 +5407,13 @@ func main() {
     channel := "channel_example" // string | Only orders sold through this business channel (e.g. wholesale). (optional)
     details := "details_example" // string | pending = only orders whose sale details (price, buyer) have not loaded yet. (optional)
     unlinked := "unlinked_example" // string | 1 or true = only orders whose sale is not linked to any listing (an orphan sale). (optional)
+    orderNumber := "orderNumber_example" // string | Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). (optional)
     updatedSince := time.Now() // time.Time | Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. (optional)
+    assignee := "assignee_example" // string | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.ListOrders(context.Background()).Page(page).Limit(limit).Status(status).Platform(platform).Channel(channel).Details(details).Unlinked(unlinked).UpdatedSince(updatedSince).Execute()
+    resp, r, err := apiClient.OrdersApi.ListOrders(context.Background()).Page(page).Limit(limit).Status(status).Platform(platform).Channel(channel).Details(details).Unlinked(unlinked).OrderNumber(orderNumber).UpdatedSince(updatedSince).Assignee(assignee).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.ListOrders``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4931,7 +5441,9 @@ Name | Type | Description  | Notes
  **channel** | **string** | Only orders sold through this business channel (e.g. wholesale). | 
  **details** | **string** | pending &#x3D; only orders whose sale details (price, buyer) have not loaded yet. | 
  **unlinked** | **string** | 1 or true &#x3D; only orders whose sale is not linked to any listing (an orphan sale). | 
+ **orderNumber** | **string** | Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). | 
  **updatedSince** | **time.Time** | Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. | 
+ **assignee** | **string** | Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | 
 
 ### Return type
 
@@ -4952,7 +5464,7 @@ Name | Type | Description  | Notes
 
 ## ListRentalHistory
 
-> ListRentalHistoryResponse ListRentalHistory(ctx).Execute()
+> ListRentalHistoryResponse ListRentalHistory(ctx).View(view).Status(status).Q(q).From(from).To(to).PlatformListingId(platformListingId).Limit(limit).Offset(offset).Execute()
 
 Active rentals and history, filtered by view, status, dates, item or a search.
 
@@ -4969,10 +5481,18 @@ import (
 )
 
 func main() {
+    view := "view_example" // string |  (optional)
+    status := []string{"Inner_example"} // []string |  (optional)
+    q := "q_example" // string |  (optional)
+    from := "from_example" // string |  (optional)
+    to := "to_example" // string |  (optional)
+    platformListingId := "platformListingId_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
+    offset := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.ListRentalHistory(context.Background()).Execute()
+    resp, r, err := apiClient.OrdersApi.ListRentalHistory(context.Background()).View(view).Status(status).Q(q).From(from).To(to).PlatformListingId(platformListingId).Limit(limit).Offset(offset).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.ListRentalHistory``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4984,12 +5504,23 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListRentalHistoryRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **view** | **string** |  | 
+ **status** | **[]string** |  | 
+ **q** | **string** |  | 
+ **from** | **string** |  | 
+ **to** | **string** |  | 
+ **platformListingId** | **string** |  | 
+ **limit** | **float32** |  | 
+ **offset** | **float32** |  | 
 
 ### Return type
 
@@ -5068,7 +5599,7 @@ Other parameters are passed through a pointer to a apiListRentalsRequest struct 
 
 ## UpdateOrder
 
-> UpdateOrderResponse UpdateOrder(ctx, id).Execute()
+> UpdateOrderResponse UpdateOrder(ctx, id).UpdateOrderRequest(updateOrderRequest).Execute()
 
 Update order (status, notes, tracking).
 
@@ -5086,10 +5617,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateOrderRequest := *openapiclient.NewUpdateOrderRequest() // UpdateOrderRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.OrdersApi.UpdateOrder(context.Background(), id).Execute()
+    resp, r, err := apiClient.OrdersApi.UpdateOrder(context.Background(), id).UpdateOrderRequest(updateOrderRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.UpdateOrder``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5115,10 +5647,136 @@ Other parameters are passed through a pointer to a apiUpdateOrderRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateOrderRequest** | **UpdateOrderRequest** |  | 
 
 ### Return type
 
 **UpdateOrderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateOrderAssignee
+
+> UpdateOrderAssigneeResponse UpdateOrderAssignee(ctx).Execute()
+
+Assign many orders to a teammate, round robin across several, or unassign them (null).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.UpdateOrderAssignee(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.UpdateOrderAssignee``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateOrderAssignee`: UpdateOrderAssigneeResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.UpdateOrderAssignee`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateOrderAssigneeRequest struct via the builder pattern
+
+
+### Return type
+
+**UpdateOrderAssigneeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateOrderAssigneeById
+
+> UpdateOrderAssigneeByIdResponse UpdateOrderAssigneeById(ctx, id).Execute()
+
+Assign one order to a teammate, or unassign it (null).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.OrdersApi.UpdateOrderAssigneeById(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `OrdersApi.UpdateOrderAssigneeById``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateOrderAssigneeById`: UpdateOrderAssigneeByIdResponse
+    fmt.Fprintf(os.Stdout, "Response from `OrdersApi.UpdateOrderAssigneeById`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateOrderAssigneeByIdRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**UpdateOrderAssigneeByIdResponse**
 
 ### Authorization
 

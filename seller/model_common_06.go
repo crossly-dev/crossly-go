@@ -15,6 +15,143 @@ import (
 	"time"
 )
 
+// ValueSource2 struct for ValueSource2
+type ValueSource2 struct {
+	Value NullableString `json:"value,omitempty"`
+	Source string `json:"source"`
+}
+
+// NewValueSource2 instantiates a new ValueSource2 object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewValueSource2(source string) *ValueSource2 {
+	this := ValueSource2{}
+	this.Source = source
+	return &this
+}
+
+// NewValueSource2WithDefaults instantiates a new ValueSource2 object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewValueSource2WithDefaults() *ValueSource2 {
+	this := ValueSource2{}
+	return &this
+}
+
+// GetValue returns the Value field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ValueSource2) GetValue() string {
+	if o == nil || o.Value.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Value.Get()
+}
+
+// GetValueOk returns a tuple with the Value field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ValueSource2) GetValueOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Value.Get(), o.Value.IsSet()
+}
+
+// HasValue returns a boolean if a field has been set.
+func (o *ValueSource2) HasValue() bool {
+	if o != nil && o.Value.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetValue gets a reference to the given NullableString and assigns it to the Value field.
+func (o *ValueSource2) SetValue(v string) {
+	o.Value.Set(&v)
+}
+// SetValueNil sets the value for Value to be an explicit nil
+func (o *ValueSource2) SetValueNil() {
+	o.Value.Set(nil)
+}
+
+// UnsetValue ensures that no value is present for Value, not even an explicit nil
+func (o *ValueSource2) UnsetValue() {
+	o.Value.Unset()
+}
+
+// GetSource returns the Source field value
+func (o *ValueSource2) GetSource() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value
+// and a boolean to check if the value has been set.
+func (o *ValueSource2) GetSourceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Source, true
+}
+
+// SetSource sets field value
+func (o *ValueSource2) SetSource(v string) {
+	o.Source = v
+}
+
+func (o ValueSource2) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Value.IsSet() {
+		toSerialize["value"] = o.Value.Get()
+	}
+	if true {
+		toSerialize["source"] = o.Source
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableValueSource2 struct {
+	value *ValueSource2
+	isSet bool
+}
+
+func (v NullableValueSource2) Get() *ValueSource2 {
+	return v.value
+}
+
+func (v *NullableValueSource2) Set(val *ValueSource2) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableValueSource2) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableValueSource2) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableValueSource2(val *ValueSource2) *NullableValueSource2 {
+	return &NullableValueSource2{value: val, isSet: true}
+}
+
+func (v NullableValueSource2) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableValueSource2) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // WalletResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
 type WalletResponse struct {
 	// The rows.
@@ -2935,6 +3072,97 @@ func (v *NullableWholesaleQuoteResponse) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// WithdrawnObject struct for WithdrawnObject
+type WithdrawnObject struct {
+	Withdrawn bool `json:"withdrawn"`
+}
+
+// NewWithdrawnObject instantiates a new WithdrawnObject object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewWithdrawnObject(withdrawn bool) *WithdrawnObject {
+	this := WithdrawnObject{}
+	this.Withdrawn = withdrawn
+	return &this
+}
+
+// NewWithdrawnObjectWithDefaults instantiates a new WithdrawnObject object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewWithdrawnObjectWithDefaults() *WithdrawnObject {
+	this := WithdrawnObject{}
+	return &this
+}
+
+// GetWithdrawn returns the Withdrawn field value
+func (o *WithdrawnObject) GetWithdrawn() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Withdrawn
+}
+
+// GetWithdrawnOk returns a tuple with the Withdrawn field value
+// and a boolean to check if the value has been set.
+func (o *WithdrawnObject) GetWithdrawnOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Withdrawn, true
+}
+
+// SetWithdrawn sets field value
+func (o *WithdrawnObject) SetWithdrawn(v bool) {
+	o.Withdrawn = v
+}
+
+func (o WithdrawnObject) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["withdrawn"] = o.Withdrawn
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableWithdrawnObject struct {
+	value *WithdrawnObject
+	isSet bool
+}
+
+func (v NullableWithdrawnObject) Get() *WithdrawnObject {
+	return v.value
+}
+
+func (v *NullableWithdrawnObject) Set(val *WithdrawnObject) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableWithdrawnObject) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableWithdrawnObject) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableWithdrawnObject(val *WithdrawnObject) *NullableWithdrawnObject {
+	return &NullableWithdrawnObject{value: val, isSet: true}
+}
+
+func (v NullableWithdrawnObject) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableWithdrawnObject) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // WorkflowResponse struct for WorkflowResponse
 type WorkflowResponse struct {
 	Data WorkflowResponseData `json:"data"`
@@ -5066,6 +5294,2018 @@ func (v NullableWorldExperienceGalleryResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableWorldExperienceGalleryResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// WorldExperienceLocalizationResponse struct for WorldExperienceLocalizationResponse
+type WorldExperienceLocalizationResponse struct {
+	Data WorldExperienceLocalizationResponseData `json:"data"`
+}
+
+// NewWorldExperienceLocalizationResponse instantiates a new WorldExperienceLocalizationResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewWorldExperienceLocalizationResponse(data WorldExperienceLocalizationResponseData) *WorldExperienceLocalizationResponse {
+	this := WorldExperienceLocalizationResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewWorldExperienceLocalizationResponseWithDefaults instantiates a new WorldExperienceLocalizationResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewWorldExperienceLocalizationResponseWithDefaults() *WorldExperienceLocalizationResponse {
+	this := WorldExperienceLocalizationResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *WorldExperienceLocalizationResponse) GetData() WorldExperienceLocalizationResponseData {
+	if o == nil {
+		var ret WorldExperienceLocalizationResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *WorldExperienceLocalizationResponse) GetDataOk() (*WorldExperienceLocalizationResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *WorldExperienceLocalizationResponse) SetData(v WorldExperienceLocalizationResponseData) {
+	o.Data = v
+}
+
+func (o WorldExperienceLocalizationResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableWorldExperienceLocalizationResponse struct {
+	value *WorldExperienceLocalizationResponse
+	isSet bool
+}
+
+func (v NullableWorldExperienceLocalizationResponse) Get() *WorldExperienceLocalizationResponse {
+	return v.value
+}
+
+func (v *NullableWorldExperienceLocalizationResponse) Set(val *WorldExperienceLocalizationResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableWorldExperienceLocalizationResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableWorldExperienceLocalizationResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableWorldExperienceLocalizationResponse(val *WorldExperienceLocalizationResponse) *NullableWorldExperienceLocalizationResponse {
+	return &NullableWorldExperienceLocalizationResponse{value: val, isSet: true}
+}
+
+func (v NullableWorldExperienceLocalizationResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableWorldExperienceLocalizationResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// WorldExperienceLocalizationResponseData struct for WorldExperienceLocalizationResponseData
+type WorldExperienceLocalizationResponseData struct {
+	// Every language but English, with what it still misses.
+	Coverage []WorldExperienceLocalizationResponseDataCoverage `json:"coverage"`
+	SourceLocale string `json:"sourceLocale"`
+	Source WorldExperienceLocalizationResponseDataSource `json:"source"`
+	Locales WorldExperienceLocalizationResponseDataLocales `json:"locales"`
+	UpdatedAt NullableString `json:"updatedAt,omitempty"`
+}
+
+// NewWorldExperienceLocalizationResponseData instantiates a new WorldExperienceLocalizationResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewWorldExperienceLocalizationResponseData(coverage []WorldExperienceLocalizationResponseDataCoverage, sourceLocale string, source WorldExperienceLocalizationResponseDataSource, locales WorldExperienceLocalizationResponseDataLocales) *WorldExperienceLocalizationResponseData {
+	this := WorldExperienceLocalizationResponseData{}
+	this.Coverage = coverage
+	this.SourceLocale = sourceLocale
+	this.Source = source
+	this.Locales = locales
+	return &this
+}
+
+// NewWorldExperienceLocalizationResponseDataWithDefaults instantiates a new WorldExperienceLocalizationResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewWorldExperienceLocalizationResponseDataWithDefaults() *WorldExperienceLocalizationResponseData {
+	this := WorldExperienceLocalizationResponseData{}
+	return &this
+}
+
+// GetCoverage returns the Coverage field value
+func (o *WorldExperienceLocalizationResponseData) GetCoverage() []WorldExperienceLocalizationResponseDataCoverage {
+	if o == nil {
+		var ret []WorldExperienceLocalizationResponseDataCoverage
+		return ret
+	}
+
+	return o.Coverage
+}
+
+// GetCoverageOk returns a tuple with the Coverage field value
+// and a boolean to check if the value has been set.
+func (o *WorldExperienceLocalizationResponseData) GetCoverageOk() ([]WorldExperienceLocalizationResponseDataCoverage, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Coverage, true
+}
+
+// SetCoverage sets field value
+func (o *WorldExperienceLocalizationResponseData) SetCoverage(v []WorldExperienceLocalizationResponseDataCoverage) {
+	o.Coverage = v
+}
+
+// GetSourceLocale returns the SourceLocale field value
+func (o *WorldExperienceLocalizationResponseData) GetSourceLocale() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SourceLocale
+}
+
+// GetSourceLocaleOk returns a tuple with the SourceLocale field value
+// and a boolean to check if the value has been set.
+func (o *WorldExperienceLocalizationResponseData) GetSourceLocaleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SourceLocale, true
+}
+
+// SetSourceLocale sets field value
+func (o *WorldExperienceLocalizationResponseData) SetSourceLocale(v string) {
+	o.SourceLocale = v
+}
+
+// GetSource returns the Source field value
+func (o *WorldExperienceLocalizationResponseData) GetSource() WorldExperienceLocalizationResponseDataSource {
+	if o == nil {
+		var ret WorldExperienceLocalizationResponseDataSource
+		return ret
+	}
+
+	return o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value
+// and a boolean to check if the value has been set.
+func (o *WorldExperienceLocalizationResponseData) GetSourceOk() (*WorldExperienceLocalizationResponseDataSource, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Source, true
+}
+
+// SetSource sets field value
+func (o *WorldExperienceLocalizationResponseData) SetSource(v WorldExperienceLocalizationResponseDataSource) {
+	o.Source = v
+}
+
+// GetLocales returns the Locales field value
+func (o *WorldExperienceLocalizationResponseData) GetLocales() WorldExperienceLocalizationResponseDataLocales {
+	if o == nil {
+		var ret WorldExperienceLocalizationResponseDataLocales
+		return ret
+	}
+
+	return o.Locales
+}
+
+// GetLocalesOk returns a tuple with the Locales field value
+// and a boolean to check if the value has been set.
+func (o *WorldExperienceLocalizationResponseData) GetLocalesOk() (*WorldExperienceLocalizationResponseDataLocales, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Locales, true
+}
+
+// SetLocales sets field value
+func (o *WorldExperienceLocalizationResponseData) SetLocales(v WorldExperienceLocalizationResponseDataLocales) {
+	o.Locales = v
+}
+
+// GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseData) GetUpdatedAt() string {
+	if o == nil || o.UpdatedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.UpdatedAt.Get()
+}
+
+// GetUpdatedAtOk returns a tuple with the UpdatedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseData) GetUpdatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UpdatedAt.Get(), o.UpdatedAt.IsSet()
+}
+
+// HasUpdatedAt returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseData) HasUpdatedAt() bool {
+	if o != nil && o.UpdatedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUpdatedAt gets a reference to the given NullableString and assigns it to the UpdatedAt field.
+func (o *WorldExperienceLocalizationResponseData) SetUpdatedAt(v string) {
+	o.UpdatedAt.Set(&v)
+}
+// SetUpdatedAtNil sets the value for UpdatedAt to be an explicit nil
+func (o *WorldExperienceLocalizationResponseData) SetUpdatedAtNil() {
+	o.UpdatedAt.Set(nil)
+}
+
+// UnsetUpdatedAt ensures that no value is present for UpdatedAt, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseData) UnsetUpdatedAt() {
+	o.UpdatedAt.Unset()
+}
+
+func (o WorldExperienceLocalizationResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["coverage"] = o.Coverage
+	}
+	if true {
+		toSerialize["sourceLocale"] = o.SourceLocale
+	}
+	if true {
+		toSerialize["source"] = o.Source
+	}
+	if true {
+		toSerialize["locales"] = o.Locales
+	}
+	if o.UpdatedAt.IsSet() {
+		toSerialize["updatedAt"] = o.UpdatedAt.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableWorldExperienceLocalizationResponseData struct {
+	value *WorldExperienceLocalizationResponseData
+	isSet bool
+}
+
+func (v NullableWorldExperienceLocalizationResponseData) Get() *WorldExperienceLocalizationResponseData {
+	return v.value
+}
+
+func (v *NullableWorldExperienceLocalizationResponseData) Set(val *WorldExperienceLocalizationResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableWorldExperienceLocalizationResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableWorldExperienceLocalizationResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableWorldExperienceLocalizationResponseData(val *WorldExperienceLocalizationResponseData) *NullableWorldExperienceLocalizationResponseData {
+	return &NullableWorldExperienceLocalizationResponseData{value: val, isSet: true}
+}
+
+func (v NullableWorldExperienceLocalizationResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableWorldExperienceLocalizationResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// WorldExperienceLocalizationResponseDataCoverage struct for WorldExperienceLocalizationResponseDataCoverage
+type WorldExperienceLocalizationResponseDataCoverage struct {
+	Locale string `json:"locale"`
+	// Translated of the total: name, description (when the game has one) and every English key.
+	Done float32 `json:"done"`
+	Total float32 `json:"total"`
+	Missing []string `json:"missing"`
+}
+
+// NewWorldExperienceLocalizationResponseDataCoverage instantiates a new WorldExperienceLocalizationResponseDataCoverage object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewWorldExperienceLocalizationResponseDataCoverage(locale string, done float32, total float32, missing []string) *WorldExperienceLocalizationResponseDataCoverage {
+	this := WorldExperienceLocalizationResponseDataCoverage{}
+	this.Locale = locale
+	this.Done = done
+	this.Total = total
+	this.Missing = missing
+	return &this
+}
+
+// NewWorldExperienceLocalizationResponseDataCoverageWithDefaults instantiates a new WorldExperienceLocalizationResponseDataCoverage object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewWorldExperienceLocalizationResponseDataCoverageWithDefaults() *WorldExperienceLocalizationResponseDataCoverage {
+	this := WorldExperienceLocalizationResponseDataCoverage{}
+	return &this
+}
+
+// GetLocale returns the Locale field value
+func (o *WorldExperienceLocalizationResponseDataCoverage) GetLocale() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Locale
+}
+
+// GetLocaleOk returns a tuple with the Locale field value
+// and a boolean to check if the value has been set.
+func (o *WorldExperienceLocalizationResponseDataCoverage) GetLocaleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Locale, true
+}
+
+// SetLocale sets field value
+func (o *WorldExperienceLocalizationResponseDataCoverage) SetLocale(v string) {
+	o.Locale = v
+}
+
+// GetDone returns the Done field value
+func (o *WorldExperienceLocalizationResponseDataCoverage) GetDone() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Done
+}
+
+// GetDoneOk returns a tuple with the Done field value
+// and a boolean to check if the value has been set.
+func (o *WorldExperienceLocalizationResponseDataCoverage) GetDoneOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Done, true
+}
+
+// SetDone sets field value
+func (o *WorldExperienceLocalizationResponseDataCoverage) SetDone(v float32) {
+	o.Done = v
+}
+
+// GetTotal returns the Total field value
+func (o *WorldExperienceLocalizationResponseDataCoverage) GetTotal() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Total
+}
+
+// GetTotalOk returns a tuple with the Total field value
+// and a boolean to check if the value has been set.
+func (o *WorldExperienceLocalizationResponseDataCoverage) GetTotalOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Total, true
+}
+
+// SetTotal sets field value
+func (o *WorldExperienceLocalizationResponseDataCoverage) SetTotal(v float32) {
+	o.Total = v
+}
+
+// GetMissing returns the Missing field value
+func (o *WorldExperienceLocalizationResponseDataCoverage) GetMissing() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Missing
+}
+
+// GetMissingOk returns a tuple with the Missing field value
+// and a boolean to check if the value has been set.
+func (o *WorldExperienceLocalizationResponseDataCoverage) GetMissingOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Missing, true
+}
+
+// SetMissing sets field value
+func (o *WorldExperienceLocalizationResponseDataCoverage) SetMissing(v []string) {
+	o.Missing = v
+}
+
+func (o WorldExperienceLocalizationResponseDataCoverage) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["locale"] = o.Locale
+	}
+	if true {
+		toSerialize["done"] = o.Done
+	}
+	if true {
+		toSerialize["total"] = o.Total
+	}
+	if true {
+		toSerialize["missing"] = o.Missing
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableWorldExperienceLocalizationResponseDataCoverage struct {
+	value *WorldExperienceLocalizationResponseDataCoverage
+	isSet bool
+}
+
+func (v NullableWorldExperienceLocalizationResponseDataCoverage) Get() *WorldExperienceLocalizationResponseDataCoverage {
+	return v.value
+}
+
+func (v *NullableWorldExperienceLocalizationResponseDataCoverage) Set(val *WorldExperienceLocalizationResponseDataCoverage) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableWorldExperienceLocalizationResponseDataCoverage) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableWorldExperienceLocalizationResponseDataCoverage) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableWorldExperienceLocalizationResponseDataCoverage(val *WorldExperienceLocalizationResponseDataCoverage) *NullableWorldExperienceLocalizationResponseDataCoverage {
+	return &NullableWorldExperienceLocalizationResponseDataCoverage{value: val, isSet: true}
+}
+
+func (v NullableWorldExperienceLocalizationResponseDataCoverage) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableWorldExperienceLocalizationResponseDataCoverage) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// WorldExperienceLocalizationResponseDataLocales Every language with anything in it, `en` holding the source string table.
+type WorldExperienceLocalizationResponseDataLocales struct {
+	Id NullableWorldExperienceLocalizationResponseDataLocalesId `json:"id,omitempty"`
+	Hi NullableWorldExperienceLocalizationResponseDataLocalesId `json:"hi,omitempty"`
+	Pl NullableWorldExperienceLocalizationResponseDataLocalesId `json:"pl,omitempty"`
+	It NullableWorldExperienceLocalizationResponseDataLocalesId `json:"it,omitempty"`
+	En NullableWorldExperienceLocalizationResponseDataLocalesId `json:"en,omitempty"`
+	Es NullableWorldExperienceLocalizationResponseDataLocalesId `json:"es,omitempty"`
+	Fr NullableWorldExperienceLocalizationResponseDataLocalesId `json:"fr,omitempty"`
+	De NullableWorldExperienceLocalizationResponseDataLocalesId `json:"de,omitempty"`
+	Pt NullableWorldExperienceLocalizationResponseDataLocalesId `json:"pt,omitempty"`
+	Nl NullableWorldExperienceLocalizationResponseDataLocalesId `json:"nl,omitempty"`
+	Ja NullableWorldExperienceLocalizationResponseDataLocalesId `json:"ja,omitempty"`
+	Ko NullableWorldExperienceLocalizationResponseDataLocalesId `json:"ko,omitempty"`
+	EsMX NullableWorldExperienceLocalizationResponseDataLocalesId `json:"es-MX,omitempty"`
+	PtBR NullableWorldExperienceLocalizationResponseDataLocalesId `json:"pt-BR,omitempty"`
+	Sv NullableWorldExperienceLocalizationResponseDataLocalesId `json:"sv,omitempty"`
+	Tr NullableWorldExperienceLocalizationResponseDataLocalesId `json:"tr,omitempty"`
+	Ru NullableWorldExperienceLocalizationResponseDataLocalesId `json:"ru,omitempty"`
+	Uk NullableWorldExperienceLocalizationResponseDataLocalesId `json:"uk,omitempty"`
+	Ar NullableWorldExperienceLocalizationResponseDataLocalesId `json:"ar,omitempty"`
+	Ms NullableWorldExperienceLocalizationResponseDataLocalesId `json:"ms,omitempty"`
+	Th NullableWorldExperienceLocalizationResponseDataLocalesId `json:"th,omitempty"`
+	Vi NullableWorldExperienceLocalizationResponseDataLocalesId `json:"vi,omitempty"`
+	Fil NullableWorldExperienceLocalizationResponseDataLocalesId `json:"fil,omitempty"`
+	ZhCN NullableWorldExperienceLocalizationResponseDataLocalesId `json:"zh-CN,omitempty"`
+	ZhTW NullableWorldExperienceLocalizationResponseDataLocalesId `json:"zh-TW,omitempty"`
+}
+
+// NewWorldExperienceLocalizationResponseDataLocales instantiates a new WorldExperienceLocalizationResponseDataLocales object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewWorldExperienceLocalizationResponseDataLocales() *WorldExperienceLocalizationResponseDataLocales {
+	this := WorldExperienceLocalizationResponseDataLocales{}
+	return &this
+}
+
+// NewWorldExperienceLocalizationResponseDataLocalesWithDefaults instantiates a new WorldExperienceLocalizationResponseDataLocales object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewWorldExperienceLocalizationResponseDataLocalesWithDefaults() *WorldExperienceLocalizationResponseDataLocales {
+	this := WorldExperienceLocalizationResponseDataLocales{}
+	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetId() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Id.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Id.Get()
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetIdOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Id.Get(), o.Id.IsSet()
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasId() bool {
+	if o != nil && o.Id.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Id field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetId(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Id.Set(&v)
+}
+// SetIdNil sets the value for Id to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetIdNil() {
+	o.Id.Set(nil)
+}
+
+// UnsetId ensures that no value is present for Id, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetId() {
+	o.Id.Unset()
+}
+
+// GetHi returns the Hi field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetHi() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Hi.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Hi.Get()
+}
+
+// GetHiOk returns a tuple with the Hi field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetHiOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Hi.Get(), o.Hi.IsSet()
+}
+
+// HasHi returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasHi() bool {
+	if o != nil && o.Hi.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHi gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Hi field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetHi(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Hi.Set(&v)
+}
+// SetHiNil sets the value for Hi to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetHiNil() {
+	o.Hi.Set(nil)
+}
+
+// UnsetHi ensures that no value is present for Hi, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetHi() {
+	o.Hi.Unset()
+}
+
+// GetPl returns the Pl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetPl() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Pl.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Pl.Get()
+}
+
+// GetPlOk returns a tuple with the Pl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetPlOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Pl.Get(), o.Pl.IsSet()
+}
+
+// HasPl returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasPl() bool {
+	if o != nil && o.Pl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPl gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Pl field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetPl(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Pl.Set(&v)
+}
+// SetPlNil sets the value for Pl to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetPlNil() {
+	o.Pl.Set(nil)
+}
+
+// UnsetPl ensures that no value is present for Pl, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetPl() {
+	o.Pl.Unset()
+}
+
+// GetIt returns the It field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetIt() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.It.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.It.Get()
+}
+
+// GetItOk returns a tuple with the It field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetItOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.It.Get(), o.It.IsSet()
+}
+
+// HasIt returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasIt() bool {
+	if o != nil && o.It.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIt gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the It field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetIt(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.It.Set(&v)
+}
+// SetItNil sets the value for It to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetItNil() {
+	o.It.Set(nil)
+}
+
+// UnsetIt ensures that no value is present for It, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetIt() {
+	o.It.Unset()
+}
+
+// GetEn returns the En field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetEn() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.En.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.En.Get()
+}
+
+// GetEnOk returns a tuple with the En field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetEnOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.En.Get(), o.En.IsSet()
+}
+
+// HasEn returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasEn() bool {
+	if o != nil && o.En.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEn gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the En field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetEn(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.En.Set(&v)
+}
+// SetEnNil sets the value for En to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetEnNil() {
+	o.En.Set(nil)
+}
+
+// UnsetEn ensures that no value is present for En, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetEn() {
+	o.En.Unset()
+}
+
+// GetEs returns the Es field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetEs() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Es.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Es.Get()
+}
+
+// GetEsOk returns a tuple with the Es field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetEsOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Es.Get(), o.Es.IsSet()
+}
+
+// HasEs returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasEs() bool {
+	if o != nil && o.Es.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEs gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Es field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetEs(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Es.Set(&v)
+}
+// SetEsNil sets the value for Es to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetEsNil() {
+	o.Es.Set(nil)
+}
+
+// UnsetEs ensures that no value is present for Es, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetEs() {
+	o.Es.Unset()
+}
+
+// GetFr returns the Fr field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetFr() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Fr.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Fr.Get()
+}
+
+// GetFrOk returns a tuple with the Fr field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetFrOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Fr.Get(), o.Fr.IsSet()
+}
+
+// HasFr returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasFr() bool {
+	if o != nil && o.Fr.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFr gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Fr field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetFr(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Fr.Set(&v)
+}
+// SetFrNil sets the value for Fr to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetFrNil() {
+	o.Fr.Set(nil)
+}
+
+// UnsetFr ensures that no value is present for Fr, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetFr() {
+	o.Fr.Unset()
+}
+
+// GetDe returns the De field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetDe() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.De.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.De.Get()
+}
+
+// GetDeOk returns a tuple with the De field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetDeOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.De.Get(), o.De.IsSet()
+}
+
+// HasDe returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasDe() bool {
+	if o != nil && o.De.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDe gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the De field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetDe(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.De.Set(&v)
+}
+// SetDeNil sets the value for De to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetDeNil() {
+	o.De.Set(nil)
+}
+
+// UnsetDe ensures that no value is present for De, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetDe() {
+	o.De.Unset()
+}
+
+// GetPt returns the Pt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetPt() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Pt.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Pt.Get()
+}
+
+// GetPtOk returns a tuple with the Pt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetPtOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Pt.Get(), o.Pt.IsSet()
+}
+
+// HasPt returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasPt() bool {
+	if o != nil && o.Pt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPt gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Pt field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetPt(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Pt.Set(&v)
+}
+// SetPtNil sets the value for Pt to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetPtNil() {
+	o.Pt.Set(nil)
+}
+
+// UnsetPt ensures that no value is present for Pt, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetPt() {
+	o.Pt.Unset()
+}
+
+// GetNl returns the Nl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetNl() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Nl.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Nl.Get()
+}
+
+// GetNlOk returns a tuple with the Nl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetNlOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Nl.Get(), o.Nl.IsSet()
+}
+
+// HasNl returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasNl() bool {
+	if o != nil && o.Nl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNl gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Nl field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetNl(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Nl.Set(&v)
+}
+// SetNlNil sets the value for Nl to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetNlNil() {
+	o.Nl.Set(nil)
+}
+
+// UnsetNl ensures that no value is present for Nl, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetNl() {
+	o.Nl.Unset()
+}
+
+// GetJa returns the Ja field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetJa() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Ja.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Ja.Get()
+}
+
+// GetJaOk returns a tuple with the Ja field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetJaOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Ja.Get(), o.Ja.IsSet()
+}
+
+// HasJa returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasJa() bool {
+	if o != nil && o.Ja.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetJa gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Ja field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetJa(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Ja.Set(&v)
+}
+// SetJaNil sets the value for Ja to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetJaNil() {
+	o.Ja.Set(nil)
+}
+
+// UnsetJa ensures that no value is present for Ja, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetJa() {
+	o.Ja.Unset()
+}
+
+// GetKo returns the Ko field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetKo() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Ko.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Ko.Get()
+}
+
+// GetKoOk returns a tuple with the Ko field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetKoOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Ko.Get(), o.Ko.IsSet()
+}
+
+// HasKo returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasKo() bool {
+	if o != nil && o.Ko.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetKo gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Ko field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetKo(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Ko.Set(&v)
+}
+// SetKoNil sets the value for Ko to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetKoNil() {
+	o.Ko.Set(nil)
+}
+
+// UnsetKo ensures that no value is present for Ko, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetKo() {
+	o.Ko.Unset()
+}
+
+// GetEsMX returns the EsMX field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetEsMX() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.EsMX.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.EsMX.Get()
+}
+
+// GetEsMXOk returns a tuple with the EsMX field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetEsMXOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EsMX.Get(), o.EsMX.IsSet()
+}
+
+// HasEsMX returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasEsMX() bool {
+	if o != nil && o.EsMX.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEsMX gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the EsMX field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetEsMX(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.EsMX.Set(&v)
+}
+// SetEsMXNil sets the value for EsMX to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetEsMXNil() {
+	o.EsMX.Set(nil)
+}
+
+// UnsetEsMX ensures that no value is present for EsMX, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetEsMX() {
+	o.EsMX.Unset()
+}
+
+// GetPtBR returns the PtBR field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetPtBR() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.PtBR.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.PtBR.Get()
+}
+
+// GetPtBROk returns a tuple with the PtBR field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetPtBROk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PtBR.Get(), o.PtBR.IsSet()
+}
+
+// HasPtBR returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasPtBR() bool {
+	if o != nil && o.PtBR.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPtBR gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the PtBR field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetPtBR(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.PtBR.Set(&v)
+}
+// SetPtBRNil sets the value for PtBR to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetPtBRNil() {
+	o.PtBR.Set(nil)
+}
+
+// UnsetPtBR ensures that no value is present for PtBR, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetPtBR() {
+	o.PtBR.Unset()
+}
+
+// GetSv returns the Sv field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetSv() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Sv.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Sv.Get()
+}
+
+// GetSvOk returns a tuple with the Sv field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetSvOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Sv.Get(), o.Sv.IsSet()
+}
+
+// HasSv returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasSv() bool {
+	if o != nil && o.Sv.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSv gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Sv field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetSv(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Sv.Set(&v)
+}
+// SetSvNil sets the value for Sv to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetSvNil() {
+	o.Sv.Set(nil)
+}
+
+// UnsetSv ensures that no value is present for Sv, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetSv() {
+	o.Sv.Unset()
+}
+
+// GetTr returns the Tr field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetTr() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Tr.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Tr.Get()
+}
+
+// GetTrOk returns a tuple with the Tr field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetTrOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Tr.Get(), o.Tr.IsSet()
+}
+
+// HasTr returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasTr() bool {
+	if o != nil && o.Tr.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTr gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Tr field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetTr(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Tr.Set(&v)
+}
+// SetTrNil sets the value for Tr to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetTrNil() {
+	o.Tr.Set(nil)
+}
+
+// UnsetTr ensures that no value is present for Tr, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetTr() {
+	o.Tr.Unset()
+}
+
+// GetRu returns the Ru field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetRu() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Ru.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Ru.Get()
+}
+
+// GetRuOk returns a tuple with the Ru field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetRuOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Ru.Get(), o.Ru.IsSet()
+}
+
+// HasRu returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasRu() bool {
+	if o != nil && o.Ru.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRu gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Ru field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetRu(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Ru.Set(&v)
+}
+// SetRuNil sets the value for Ru to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetRuNil() {
+	o.Ru.Set(nil)
+}
+
+// UnsetRu ensures that no value is present for Ru, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetRu() {
+	o.Ru.Unset()
+}
+
+// GetUk returns the Uk field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetUk() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Uk.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Uk.Get()
+}
+
+// GetUkOk returns a tuple with the Uk field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetUkOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Uk.Get(), o.Uk.IsSet()
+}
+
+// HasUk returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasUk() bool {
+	if o != nil && o.Uk.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUk gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Uk field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetUk(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Uk.Set(&v)
+}
+// SetUkNil sets the value for Uk to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetUkNil() {
+	o.Uk.Set(nil)
+}
+
+// UnsetUk ensures that no value is present for Uk, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetUk() {
+	o.Uk.Unset()
+}
+
+// GetAr returns the Ar field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetAr() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Ar.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Ar.Get()
+}
+
+// GetArOk returns a tuple with the Ar field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetArOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Ar.Get(), o.Ar.IsSet()
+}
+
+// HasAr returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasAr() bool {
+	if o != nil && o.Ar.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAr gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Ar field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetAr(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Ar.Set(&v)
+}
+// SetArNil sets the value for Ar to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetArNil() {
+	o.Ar.Set(nil)
+}
+
+// UnsetAr ensures that no value is present for Ar, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetAr() {
+	o.Ar.Unset()
+}
+
+// GetMs returns the Ms field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetMs() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Ms.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Ms.Get()
+}
+
+// GetMsOk returns a tuple with the Ms field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetMsOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Ms.Get(), o.Ms.IsSet()
+}
+
+// HasMs returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasMs() bool {
+	if o != nil && o.Ms.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMs gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Ms field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetMs(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Ms.Set(&v)
+}
+// SetMsNil sets the value for Ms to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetMsNil() {
+	o.Ms.Set(nil)
+}
+
+// UnsetMs ensures that no value is present for Ms, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetMs() {
+	o.Ms.Unset()
+}
+
+// GetTh returns the Th field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetTh() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Th.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Th.Get()
+}
+
+// GetThOk returns a tuple with the Th field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetThOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Th.Get(), o.Th.IsSet()
+}
+
+// HasTh returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasTh() bool {
+	if o != nil && o.Th.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTh gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Th field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetTh(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Th.Set(&v)
+}
+// SetThNil sets the value for Th to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetThNil() {
+	o.Th.Set(nil)
+}
+
+// UnsetTh ensures that no value is present for Th, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetTh() {
+	o.Th.Unset()
+}
+
+// GetVi returns the Vi field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetVi() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Vi.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Vi.Get()
+}
+
+// GetViOk returns a tuple with the Vi field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetViOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Vi.Get(), o.Vi.IsSet()
+}
+
+// HasVi returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasVi() bool {
+	if o != nil && o.Vi.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVi gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Vi field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetVi(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Vi.Set(&v)
+}
+// SetViNil sets the value for Vi to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetViNil() {
+	o.Vi.Set(nil)
+}
+
+// UnsetVi ensures that no value is present for Vi, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetVi() {
+	o.Vi.Unset()
+}
+
+// GetFil returns the Fil field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetFil() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.Fil.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.Fil.Get()
+}
+
+// GetFilOk returns a tuple with the Fil field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetFilOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Fil.Get(), o.Fil.IsSet()
+}
+
+// HasFil returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasFil() bool {
+	if o != nil && o.Fil.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFil gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the Fil field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetFil(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.Fil.Set(&v)
+}
+// SetFilNil sets the value for Fil to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetFilNil() {
+	o.Fil.Set(nil)
+}
+
+// UnsetFil ensures that no value is present for Fil, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetFil() {
+	o.Fil.Unset()
+}
+
+// GetZhCN returns the ZhCN field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetZhCN() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.ZhCN.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.ZhCN.Get()
+}
+
+// GetZhCNOk returns a tuple with the ZhCN field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetZhCNOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ZhCN.Get(), o.ZhCN.IsSet()
+}
+
+// HasZhCN returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasZhCN() bool {
+	if o != nil && o.ZhCN.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetZhCN gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the ZhCN field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetZhCN(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.ZhCN.Set(&v)
+}
+// SetZhCNNil sets the value for ZhCN to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetZhCNNil() {
+	o.ZhCN.Set(nil)
+}
+
+// UnsetZhCN ensures that no value is present for ZhCN, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetZhCN() {
+	o.ZhCN.Unset()
+}
+
+// GetZhTW returns the ZhTW field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocales) GetZhTW() WorldExperienceLocalizationResponseDataLocalesId {
+	if o == nil || o.ZhTW.Get() == nil {
+		var ret WorldExperienceLocalizationResponseDataLocalesId
+		return ret
+	}
+	return *o.ZhTW.Get()
+}
+
+// GetZhTWOk returns a tuple with the ZhTW field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocales) GetZhTWOk() (*WorldExperienceLocalizationResponseDataLocalesId, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ZhTW.Get(), o.ZhTW.IsSet()
+}
+
+// HasZhTW returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocales) HasZhTW() bool {
+	if o != nil && o.ZhTW.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetZhTW gets a reference to the given NullableWorldExperienceLocalizationResponseDataLocalesId and assigns it to the ZhTW field.
+func (o *WorldExperienceLocalizationResponseDataLocales) SetZhTW(v WorldExperienceLocalizationResponseDataLocalesId) {
+	o.ZhTW.Set(&v)
+}
+// SetZhTWNil sets the value for ZhTW to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) SetZhTWNil() {
+	o.ZhTW.Set(nil)
+}
+
+// UnsetZhTW ensures that no value is present for ZhTW, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocales) UnsetZhTW() {
+	o.ZhTW.Unset()
+}
+
+func (o WorldExperienceLocalizationResponseDataLocales) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Id.IsSet() {
+		toSerialize["id"] = o.Id.Get()
+	}
+	if o.Hi.IsSet() {
+		toSerialize["hi"] = o.Hi.Get()
+	}
+	if o.Pl.IsSet() {
+		toSerialize["pl"] = o.Pl.Get()
+	}
+	if o.It.IsSet() {
+		toSerialize["it"] = o.It.Get()
+	}
+	if o.En.IsSet() {
+		toSerialize["en"] = o.En.Get()
+	}
+	if o.Es.IsSet() {
+		toSerialize["es"] = o.Es.Get()
+	}
+	if o.Fr.IsSet() {
+		toSerialize["fr"] = o.Fr.Get()
+	}
+	if o.De.IsSet() {
+		toSerialize["de"] = o.De.Get()
+	}
+	if o.Pt.IsSet() {
+		toSerialize["pt"] = o.Pt.Get()
+	}
+	if o.Nl.IsSet() {
+		toSerialize["nl"] = o.Nl.Get()
+	}
+	if o.Ja.IsSet() {
+		toSerialize["ja"] = o.Ja.Get()
+	}
+	if o.Ko.IsSet() {
+		toSerialize["ko"] = o.Ko.Get()
+	}
+	if o.EsMX.IsSet() {
+		toSerialize["es-MX"] = o.EsMX.Get()
+	}
+	if o.PtBR.IsSet() {
+		toSerialize["pt-BR"] = o.PtBR.Get()
+	}
+	if o.Sv.IsSet() {
+		toSerialize["sv"] = o.Sv.Get()
+	}
+	if o.Tr.IsSet() {
+		toSerialize["tr"] = o.Tr.Get()
+	}
+	if o.Ru.IsSet() {
+		toSerialize["ru"] = o.Ru.Get()
+	}
+	if o.Uk.IsSet() {
+		toSerialize["uk"] = o.Uk.Get()
+	}
+	if o.Ar.IsSet() {
+		toSerialize["ar"] = o.Ar.Get()
+	}
+	if o.Ms.IsSet() {
+		toSerialize["ms"] = o.Ms.Get()
+	}
+	if o.Th.IsSet() {
+		toSerialize["th"] = o.Th.Get()
+	}
+	if o.Vi.IsSet() {
+		toSerialize["vi"] = o.Vi.Get()
+	}
+	if o.Fil.IsSet() {
+		toSerialize["fil"] = o.Fil.Get()
+	}
+	if o.ZhCN.IsSet() {
+		toSerialize["zh-CN"] = o.ZhCN.Get()
+	}
+	if o.ZhTW.IsSet() {
+		toSerialize["zh-TW"] = o.ZhTW.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableWorldExperienceLocalizationResponseDataLocales struct {
+	value *WorldExperienceLocalizationResponseDataLocales
+	isSet bool
+}
+
+func (v NullableWorldExperienceLocalizationResponseDataLocales) Get() *WorldExperienceLocalizationResponseDataLocales {
+	return v.value
+}
+
+func (v *NullableWorldExperienceLocalizationResponseDataLocales) Set(val *WorldExperienceLocalizationResponseDataLocales) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableWorldExperienceLocalizationResponseDataLocales) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableWorldExperienceLocalizationResponseDataLocales) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableWorldExperienceLocalizationResponseDataLocales(val *WorldExperienceLocalizationResponseDataLocales) *NullableWorldExperienceLocalizationResponseDataLocales {
+	return &NullableWorldExperienceLocalizationResponseDataLocales{value: val, isSet: true}
+}
+
+func (v NullableWorldExperienceLocalizationResponseDataLocales) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableWorldExperienceLocalizationResponseDataLocales) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// WorldExperienceLocalizationResponseDataLocalesId struct for WorldExperienceLocalizationResponseDataLocalesId
+type WorldExperienceLocalizationResponseDataLocalesId struct {
+	// The game's name in this language; null = not translated (English shows). Never set for `en`.
+	Name NullableString `json:"name,omitempty"`
+	Description NullableString `json:"description,omitempty"`
+	// In-game strings: key -> text.
+	Strings map[string]interface{} `json:"strings"`
+}
+
+// NewWorldExperienceLocalizationResponseDataLocalesId instantiates a new WorldExperienceLocalizationResponseDataLocalesId object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewWorldExperienceLocalizationResponseDataLocalesId(strings map[string]interface{}) *WorldExperienceLocalizationResponseDataLocalesId {
+	this := WorldExperienceLocalizationResponseDataLocalesId{}
+	this.Strings = strings
+	return &this
+}
+
+// NewWorldExperienceLocalizationResponseDataLocalesIdWithDefaults instantiates a new WorldExperienceLocalizationResponseDataLocalesId object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewWorldExperienceLocalizationResponseDataLocalesIdWithDefaults() *WorldExperienceLocalizationResponseDataLocalesId {
+	this := WorldExperienceLocalizationResponseDataLocalesId{}
+	return &this
+}
+
+// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocalesId) GetName() string {
+	if o == nil || o.Name.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Name.Get()
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocalesId) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Name.Get(), o.Name.IsSet()
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocalesId) HasName() bool {
+	if o != nil && o.Name.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given NullableString and assigns it to the Name field.
+func (o *WorldExperienceLocalizationResponseDataLocalesId) SetName(v string) {
+	o.Name.Set(&v)
+}
+// SetNameNil sets the value for Name to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocalesId) SetNameNil() {
+	o.Name.Set(nil)
+}
+
+// UnsetName ensures that no value is present for Name, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocalesId) UnsetName() {
+	o.Name.Unset()
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldExperienceLocalizationResponseDataLocalesId) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldExperienceLocalizationResponseDataLocalesId) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *WorldExperienceLocalizationResponseDataLocalesId) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *WorldExperienceLocalizationResponseDataLocalesId) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocalesId) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *WorldExperienceLocalizationResponseDataLocalesId) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetStrings returns the Strings field value
+func (o *WorldExperienceLocalizationResponseDataLocalesId) GetStrings() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Strings
+}
+
+// GetStringsOk returns a tuple with the Strings field value
+// and a boolean to check if the value has been set.
+func (o *WorldExperienceLocalizationResponseDataLocalesId) GetStringsOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Strings, true
+}
+
+// SetStrings sets field value
+func (o *WorldExperienceLocalizationResponseDataLocalesId) SetStrings(v map[string]interface{}) {
+	o.Strings = v
+}
+
+func (o WorldExperienceLocalizationResponseDataLocalesId) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Name.IsSet() {
+		toSerialize["name"] = o.Name.Get()
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if true {
+		toSerialize["strings"] = o.Strings
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableWorldExperienceLocalizationResponseDataLocalesId struct {
+	value *WorldExperienceLocalizationResponseDataLocalesId
+	isSet bool
+}
+
+func (v NullableWorldExperienceLocalizationResponseDataLocalesId) Get() *WorldExperienceLocalizationResponseDataLocalesId {
+	return v.value
+}
+
+func (v *NullableWorldExperienceLocalizationResponseDataLocalesId) Set(val *WorldExperienceLocalizationResponseDataLocalesId) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableWorldExperienceLocalizationResponseDataLocalesId) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableWorldExperienceLocalizationResponseDataLocalesId) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableWorldExperienceLocalizationResponseDataLocalesId(val *WorldExperienceLocalizationResponseDataLocalesId) *NullableWorldExperienceLocalizationResponseDataLocalesId {
+	return &NullableWorldExperienceLocalizationResponseDataLocalesId{value: val, isSet: true}
+}
+
+func (v NullableWorldExperienceLocalizationResponseDataLocalesId) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableWorldExperienceLocalizationResponseDataLocalesId) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// WorldExperienceLocalizationResponseDataSource The game's own name and description (Details): what the translations translate.
+type WorldExperienceLocalizationResponseDataSource struct {
+	Name string `json:"name"`
+	Description string `json:"description"`
+}
+
+// NewWorldExperienceLocalizationResponseDataSource instantiates a new WorldExperienceLocalizationResponseDataSource object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewWorldExperienceLocalizationResponseDataSource(name string, description string) *WorldExperienceLocalizationResponseDataSource {
+	this := WorldExperienceLocalizationResponseDataSource{}
+	this.Name = name
+	this.Description = description
+	return &this
+}
+
+// NewWorldExperienceLocalizationResponseDataSourceWithDefaults instantiates a new WorldExperienceLocalizationResponseDataSource object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewWorldExperienceLocalizationResponseDataSourceWithDefaults() *WorldExperienceLocalizationResponseDataSource {
+	this := WorldExperienceLocalizationResponseDataSource{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *WorldExperienceLocalizationResponseDataSource) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *WorldExperienceLocalizationResponseDataSource) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *WorldExperienceLocalizationResponseDataSource) SetName(v string) {
+	o.Name = v
+}
+
+// GetDescription returns the Description field value
+func (o *WorldExperienceLocalizationResponseDataSource) GetDescription() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value
+// and a boolean to check if the value has been set.
+func (o *WorldExperienceLocalizationResponseDataSource) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Description, true
+}
+
+// SetDescription sets field value
+func (o *WorldExperienceLocalizationResponseDataSource) SetDescription(v string) {
+	o.Description = v
+}
+
+func (o WorldExperienceLocalizationResponseDataSource) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["description"] = o.Description
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableWorldExperienceLocalizationResponseDataSource struct {
+	value *WorldExperienceLocalizationResponseDataSource
+	isSet bool
+}
+
+func (v NullableWorldExperienceLocalizationResponseDataSource) Get() *WorldExperienceLocalizationResponseDataSource {
+	return v.value
+}
+
+func (v *NullableWorldExperienceLocalizationResponseDataSource) Set(val *WorldExperienceLocalizationResponseDataSource) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableWorldExperienceLocalizationResponseDataSource) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableWorldExperienceLocalizationResponseDataSource) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableWorldExperienceLocalizationResponseDataSource(val *WorldExperienceLocalizationResponseDataSource) *NullableWorldExperienceLocalizationResponseDataSource {
+	return &NullableWorldExperienceLocalizationResponseDataSource{value: val, isSet: true}
+}
+
+func (v NullableWorldExperienceLocalizationResponseDataSource) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableWorldExperienceLocalizationResponseDataSource) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -8495,11 +10735,8 @@ func (v *NullableWorldStaffPostingResponseDataBreaks) UnmarshalJSON(src []byte) 
 
 // WorldStaffPostingResponseDataCheckIn struct for WorldStaffPostingResponseDataCheckIn
 type WorldStaffPostingResponseDataCheckIn struct {
-	// How early a worker may check in, and how late before it counts as missed.
 	GraceMinutes float32 `json:"graceMinutes"`
-	// Share of the shift (less unpaid breaks) the server must see the worker in the place.
 	PresenceRatio float32 `json:"presenceRatio"`
-	// In-world: the worker must check in at the place (true), or presence alone counts (false).
 	RequireCheckIn bool `json:"requireCheckIn"`
 }
 

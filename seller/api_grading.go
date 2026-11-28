@@ -31,8 +31,13 @@ type ApiCreateGradingRunReserveRequest struct {
 	ctx context.Context
 	ApiService *GradingApiService
 	id string
+	createGradingRunReserveRequest *CreateGradingRunReserveRequest
 }
 
+func (r ApiCreateGradingRunReserveRequest) CreateGradingRunReserveRequest(createGradingRunReserveRequest CreateGradingRunReserveRequest) ApiCreateGradingRunReserveRequest {
+	r.createGradingRunReserveRequest = &createGradingRunReserveRequest
+	return r
+}
 
 func (r ApiCreateGradingRunReserveRequest) Execute() (*IdResponse, *http.Response, error) {
 	return r.ApiService.CreateGradingRunReserveExecute(r)
@@ -76,7 +81,7 @@ func (a *GradingApiService) CreateGradingRunReserveExecute(r ApiCreateGradingRun
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -92,6 +97,8 @@ func (a *GradingApiService) CreateGradingRunReserveExecute(r ApiCreateGradingRun
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createGradingRunReserveRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -353,8 +360,13 @@ type ApiCreateGradingSubmissionShippedRequest struct {
 	ctx context.Context
 	ApiService *GradingApiService
 	id string
+	createGradingSubmissionShippedRequest *CreateGradingSubmissionShippedRequest
 }
 
+func (r ApiCreateGradingSubmissionShippedRequest) CreateGradingSubmissionShippedRequest(createGradingSubmissionShippedRequest CreateGradingSubmissionShippedRequest) ApiCreateGradingSubmissionShippedRequest {
+	r.createGradingSubmissionShippedRequest = &createGradingSubmissionShippedRequest
+	return r
+}
 
 func (r ApiCreateGradingSubmissionShippedRequest) Execute() (*OkResponse, *http.Response, error) {
 	return r.ApiService.CreateGradingSubmissionShippedExecute(r)
@@ -398,7 +410,7 @@ func (a *GradingApiService) CreateGradingSubmissionShippedExecute(r ApiCreateGra
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -414,6 +426,8 @@ func (a *GradingApiService) CreateGradingSubmissionShippedExecute(r ApiCreateGra
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createGradingSubmissionShippedRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -513,8 +527,13 @@ func (a *GradingApiService) CreateGradingSubmissionShippedExecute(r ApiCreateGra
 type ApiCreateGradingVerifyCertRequest struct {
 	ctx context.Context
 	ApiService *GradingApiService
+	createGradingVerifyCertRequest *CreateGradingVerifyCertRequest
 }
 
+func (r ApiCreateGradingVerifyCertRequest) CreateGradingVerifyCertRequest(createGradingVerifyCertRequest CreateGradingVerifyCertRequest) ApiCreateGradingVerifyCertRequest {
+	r.createGradingVerifyCertRequest = &createGradingVerifyCertRequest
+	return r
+}
 
 func (r ApiCreateGradingVerifyCertRequest) Execute() (*CreateGradingVerifyCertResponse, *http.Response, error) {
 	return r.ApiService.CreateGradingVerifyCertExecute(r)
@@ -555,7 +574,7 @@ func (a *GradingApiService) CreateGradingVerifyCertExecute(r ApiCreateGradingVer
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -571,6 +590,8 @@ func (a *GradingApiService) CreateGradingVerifyCertExecute(r ApiCreateGradingVer
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createGradingVerifyCertRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -670,8 +691,13 @@ func (a *GradingApiService) CreateGradingVerifyCertExecute(r ApiCreateGradingVer
 type ApiCreateVaultMarketGradingOrderRequest struct {
 	ctx context.Context
 	ApiService *GradingApiService
+	createVaultMarketGradingOrderRequest *CreateVaultMarketGradingOrderRequest
 }
 
+func (r ApiCreateVaultMarketGradingOrderRequest) CreateVaultMarketGradingOrderRequest(createVaultMarketGradingOrderRequest CreateVaultMarketGradingOrderRequest) ApiCreateVaultMarketGradingOrderRequest {
+	r.createVaultMarketGradingOrderRequest = &createVaultMarketGradingOrderRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketGradingOrderRequest) Execute() (*CreateVaultMarketGradingOrderResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketGradingOrderExecute(r)
@@ -712,7 +738,7 @@ func (a *GradingApiService) CreateVaultMarketGradingOrderExecute(r ApiCreateVaul
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -728,6 +754,8 @@ func (a *GradingApiService) CreateVaultMarketGradingOrderExecute(r ApiCreateVaul
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketGradingOrderRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -989,8 +1017,13 @@ type ApiCreateVaultMarketGradingOrderPayRequest struct {
 	ctx context.Context
 	ApiService *GradingApiService
 	id string
+	createVaultMarketGradingOrderPayRequest *CreateVaultMarketGradingOrderPayRequest
 }
 
+func (r ApiCreateVaultMarketGradingOrderPayRequest) CreateVaultMarketGradingOrderPayRequest(createVaultMarketGradingOrderPayRequest CreateVaultMarketGradingOrderPayRequest) ApiCreateVaultMarketGradingOrderPayRequest {
+	r.createVaultMarketGradingOrderPayRequest = &createVaultMarketGradingOrderPayRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketGradingOrderPayRequest) Execute() (*CreateVaultMarketGradingOrderPayResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketGradingOrderPayExecute(r)
@@ -1034,7 +1067,7 @@ func (a *GradingApiService) CreateVaultMarketGradingOrderPayExecute(r ApiCreateV
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1050,6 +1083,8 @@ func (a *GradingApiService) CreateVaultMarketGradingOrderPayExecute(r ApiCreateV
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketGradingOrderPayRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1150,8 +1185,13 @@ type ApiCreateVaultMarketGradingOrderPayConfirmRequest struct {
 	ctx context.Context
 	ApiService *GradingApiService
 	id string
+	createVaultMarketGradingOrderPayConfirmRequest *CreateVaultMarketGradingOrderPayConfirmRequest
 }
 
+func (r ApiCreateVaultMarketGradingOrderPayConfirmRequest) CreateVaultMarketGradingOrderPayConfirmRequest(createVaultMarketGradingOrderPayConfirmRequest CreateVaultMarketGradingOrderPayConfirmRequest) ApiCreateVaultMarketGradingOrderPayConfirmRequest {
+	r.createVaultMarketGradingOrderPayConfirmRequest = &createVaultMarketGradingOrderPayConfirmRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketGradingOrderPayConfirmRequest) Execute() (*StatusResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketGradingOrderPayConfirmExecute(r)
@@ -1195,7 +1235,7 @@ func (a *GradingApiService) CreateVaultMarketGradingOrderPayConfirmExecute(r Api
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1211,6 +1251,8 @@ func (a *GradingApiService) CreateVaultMarketGradingOrderPayConfirmExecute(r Api
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketGradingOrderPayConfirmRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1346,6 +1388,163 @@ func (a *GradingApiService) GetGradingPriceBookExecute(r ApiGetGradingPriceBookR
 	}
 
 	localVarPath := localBasePath + "/v1/grading/price-book"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGetGradingSettingRequest struct {
+	ctx context.Context
+	ApiService *GradingApiService
+}
+
+
+func (r ApiGetGradingSettingRequest) Execute() (*GetGradingSettingResponse, *http.Response, error) {
+	return r.ApiService.GetGradingSettingExecute(r)
+}
+
+/*
+GetGradingSetting Your grading defaults: defaultGrader (null = ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGetGradingSettingRequest
+*/
+func (a *GradingApiService) GetGradingSetting(ctx context.Context) ApiGetGradingSettingRequest {
+	return ApiGetGradingSettingRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return GetGradingSettingResponse
+func (a *GradingApiService) GetGradingSettingExecute(r ApiGetGradingSettingRequest) (*GetGradingSettingResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetGradingSettingResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GradingApiService.GetGradingSetting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/grading/settings"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -2269,8 +2468,13 @@ func (a *GradingApiService) ListGradingSubmissionsExecute(r ApiListGradingSubmis
 type ApiListVaultMarketGradingCandidatesRequest struct {
 	ctx context.Context
 	ApiService *GradingApiService
+	q *string
 }
 
+func (r ApiListVaultMarketGradingCandidatesRequest) Q(q string) ApiListVaultMarketGradingCandidatesRequest {
+	r.q = &q
+	return r
+}
 
 func (r ApiListVaultMarketGradingCandidatesRequest) Execute() (*ListVaultMarketGradingCandidatesResponse, *http.Response, error) {
 	return r.ApiService.ListVaultMarketGradingCandidatesExecute(r)
@@ -2310,6 +2514,9 @@ func (a *GradingApiService) ListVaultMarketGradingCandidatesExecute(r ApiListVau
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.q != nil {
+		localVarQueryParams.Add("q", parameterToString(*r.q, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2426,8 +2633,53 @@ func (a *GradingApiService) ListVaultMarketGradingCandidatesExecute(r ApiListVau
 type ApiListVaultMarketGradingOrdersRequest struct {
 	ctx context.Context
 	ApiService *GradingApiService
+	status *string
+	active *string
+	grader *string
+	tier *string
+	q *string
+	from *string
+	to *string
+	limit *float32
+	offset *float32
 }
 
+func (r ApiListVaultMarketGradingOrdersRequest) Status(status string) ApiListVaultMarketGradingOrdersRequest {
+	r.status = &status
+	return r
+}
+func (r ApiListVaultMarketGradingOrdersRequest) Active(active string) ApiListVaultMarketGradingOrdersRequest {
+	r.active = &active
+	return r
+}
+func (r ApiListVaultMarketGradingOrdersRequest) Grader(grader string) ApiListVaultMarketGradingOrdersRequest {
+	r.grader = &grader
+	return r
+}
+func (r ApiListVaultMarketGradingOrdersRequest) Tier(tier string) ApiListVaultMarketGradingOrdersRequest {
+	r.tier = &tier
+	return r
+}
+func (r ApiListVaultMarketGradingOrdersRequest) Q(q string) ApiListVaultMarketGradingOrdersRequest {
+	r.q = &q
+	return r
+}
+func (r ApiListVaultMarketGradingOrdersRequest) From(from string) ApiListVaultMarketGradingOrdersRequest {
+	r.from = &from
+	return r
+}
+func (r ApiListVaultMarketGradingOrdersRequest) To(to string) ApiListVaultMarketGradingOrdersRequest {
+	r.to = &to
+	return r
+}
+func (r ApiListVaultMarketGradingOrdersRequest) Limit(limit float32) ApiListVaultMarketGradingOrdersRequest {
+	r.limit = &limit
+	return r
+}
+func (r ApiListVaultMarketGradingOrdersRequest) Offset(offset float32) ApiListVaultMarketGradingOrdersRequest {
+	r.offset = &offset
+	return r
+}
 
 func (r ApiListVaultMarketGradingOrdersRequest) Execute() (*ListVaultMarketGradingOrdersResponse, *http.Response, error) {
 	return r.ApiService.ListVaultMarketGradingOrdersExecute(r)
@@ -2467,6 +2719,33 @@ func (a *GradingApiService) ListVaultMarketGradingOrdersExecute(r ApiListVaultMa
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.status != nil {
+		localVarQueryParams.Add("status", parameterToString(*r.status, ""))
+	}
+	if r.active != nil {
+		localVarQueryParams.Add("active", parameterToString(*r.active, ""))
+	}
+	if r.grader != nil {
+		localVarQueryParams.Add("grader", parameterToString(*r.grader, ""))
+	}
+	if r.tier != nil {
+		localVarQueryParams.Add("tier", parameterToString(*r.tier, ""))
+	}
+	if r.q != nil {
+		localVarQueryParams.Add("q", parameterToString(*r.q, ""))
+	}
+	if r.from != nil {
+		localVarQueryParams.Add("from", parameterToString(*r.from, ""))
+	}
+	if r.to != nil {
+		localVarQueryParams.Add("to", parameterToString(*r.to, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
+	if r.offset != nil {
+		localVarQueryParams.Add("offset", parameterToString(*r.offset, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2484,6 +2763,170 @@ func (a *GradingApiService) ListVaultMarketGradingOrdersExecute(r ApiListVaultMa
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUpdateGradingSettingRequest struct {
+	ctx context.Context
+	ApiService *GradingApiService
+	updateGradingSettingRequest *UpdateGradingSettingRequest
+}
+
+func (r ApiUpdateGradingSettingRequest) UpdateGradingSettingRequest(updateGradingSettingRequest UpdateGradingSettingRequest) ApiUpdateGradingSettingRequest {
+	r.updateGradingSettingRequest = &updateGradingSettingRequest
+	return r
+}
+
+func (r ApiUpdateGradingSettingRequest) Execute() (*GetGradingSettingResponse, *http.Response, error) {
+	return r.ApiService.UpdateGradingSettingExecute(r)
+}
+
+/*
+UpdateGradingSetting Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \"return\" is saved as vault). Logged to Activity. Returns the saved defaults.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiUpdateGradingSettingRequest
+*/
+func (a *GradingApiService) UpdateGradingSetting(ctx context.Context) ApiUpdateGradingSettingRequest {
+	return ApiUpdateGradingSettingRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return GetGradingSettingResponse
+func (a *GradingApiService) UpdateGradingSettingExecute(r ApiUpdateGradingSettingRequest) (*GetGradingSettingResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetGradingSettingResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GradingApiService.UpdateGradingSetting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/grading/settings"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.updateGradingSettingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

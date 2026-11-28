@@ -16,51 +16,98 @@ import (
 	"time"
 )
 
-// ListChannelInventoryItem struct for ListChannelInventoryItem
-type ListChannelInventoryItem struct {
+// GetChannelAccountHistoryImportResponse struct for GetChannelAccountHistoryImportResponse
+type GetChannelAccountHistoryImportResponse struct {
+	AccountId string `json:"accountId"`
+	Track string `json:"track"`
 	Platform string `json:"platform"`
 	AccountSlot float32 `json:"accountSlot"`
-	// Account name to show, when we know one.
 	Label NullableString `json:"label,omitempty"`
-	// A live connection exists for this channel (false = controls kept for a disconnected account).
-	Connected bool `json:"connected"`
-	Policy ListChannelInventoryItemPolicy `json:"policy"`
-	// What will actually run on sell-out (the requested action, or 'end' where the platform can't).
-	EffectiveOutOfStockAction string `json:"effectiveOutOfStockAction"`
-	Exclusions ListChannelInventoryItemExclusions `json:"exclusions"`
-	Capabilities ListChannelInventoryItemCapabilities `json:"capabilities"`
-	// True when no control is set — the channel behaves exactly as before controls existed.
-	IsDefault bool `json:"isDefault"`
-	UpdatedAt NullableTime `json:"updatedAt,omitempty"`
+	// The effective window: null = All time (or never chosen, see `chosen`), 0 = None, N = the last N days.
+	Days NullableFloat32 `json:"days,omitempty"`
+	// false = never chosen for this account (and no legacy global value): nothing imports until the seller picks.
+	Chosen bool `json:"chosen"`
+	Source string `json:"source"`
+	// When the account's own choice was saved; null = it has none (source is the fallback or unset).
+	SetAt NullableString `json:"setAt,omitempty"`
+	// True while this account's one-time backfill has not run: saving a window now runs it.
+	BackfillPending bool `json:"backfillPending"`
 }
 
-// NewListChannelInventoryItem instantiates a new ListChannelInventoryItem object
+// NewGetChannelAccountHistoryImportResponse instantiates a new GetChannelAccountHistoryImportResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListChannelInventoryItem(platform string, accountSlot float32, connected bool, policy ListChannelInventoryItemPolicy, effectiveOutOfStockAction string, exclusions ListChannelInventoryItemExclusions, capabilities ListChannelInventoryItemCapabilities, isDefault bool) *ListChannelInventoryItem {
-	this := ListChannelInventoryItem{}
+func NewGetChannelAccountHistoryImportResponse(accountId string, track string, platform string, accountSlot float32, chosen bool, source string, backfillPending bool) *GetChannelAccountHistoryImportResponse {
+	this := GetChannelAccountHistoryImportResponse{}
+	this.AccountId = accountId
+	this.Track = track
 	this.Platform = platform
 	this.AccountSlot = accountSlot
-	this.Connected = connected
-	this.Policy = policy
-	this.EffectiveOutOfStockAction = effectiveOutOfStockAction
-	this.Exclusions = exclusions
-	this.Capabilities = capabilities
-	this.IsDefault = isDefault
+	this.Chosen = chosen
+	this.Source = source
+	this.BackfillPending = backfillPending
 	return &this
 }
 
-// NewListChannelInventoryItemWithDefaults instantiates a new ListChannelInventoryItem object
+// NewGetChannelAccountHistoryImportResponseWithDefaults instantiates a new GetChannelAccountHistoryImportResponse object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListChannelInventoryItemWithDefaults() *ListChannelInventoryItem {
-	this := ListChannelInventoryItem{}
+func NewGetChannelAccountHistoryImportResponseWithDefaults() *GetChannelAccountHistoryImportResponse {
+	this := GetChannelAccountHistoryImportResponse{}
 	return &this
+}
+
+// GetAccountId returns the AccountId field value
+func (o *GetChannelAccountHistoryImportResponse) GetAccountId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AccountId
+}
+
+// GetAccountIdOk returns a tuple with the AccountId field value
+// and a boolean to check if the value has been set.
+func (o *GetChannelAccountHistoryImportResponse) GetAccountIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AccountId, true
+}
+
+// SetAccountId sets field value
+func (o *GetChannelAccountHistoryImportResponse) SetAccountId(v string) {
+	o.AccountId = v
+}
+
+// GetTrack returns the Track field value
+func (o *GetChannelAccountHistoryImportResponse) GetTrack() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Track
+}
+
+// GetTrackOk returns a tuple with the Track field value
+// and a boolean to check if the value has been set.
+func (o *GetChannelAccountHistoryImportResponse) GetTrackOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Track, true
+}
+
+// SetTrack sets field value
+func (o *GetChannelAccountHistoryImportResponse) SetTrack(v string) {
+	o.Track = v
 }
 
 // GetPlatform returns the Platform field value
-func (o *ListChannelInventoryItem) GetPlatform() string {
+func (o *GetChannelAccountHistoryImportResponse) GetPlatform() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -71,7 +118,7 @@ func (o *ListChannelInventoryItem) GetPlatform() string {
 
 // GetPlatformOk returns a tuple with the Platform field value
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryItem) GetPlatformOk() (*string, bool) {
+func (o *GetChannelAccountHistoryImportResponse) GetPlatformOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -79,12 +126,12 @@ func (o *ListChannelInventoryItem) GetPlatformOk() (*string, bool) {
 }
 
 // SetPlatform sets field value
-func (o *ListChannelInventoryItem) SetPlatform(v string) {
+func (o *GetChannelAccountHistoryImportResponse) SetPlatform(v string) {
 	o.Platform = v
 }
 
 // GetAccountSlot returns the AccountSlot field value
-func (o *ListChannelInventoryItem) GetAccountSlot() float32 {
+func (o *GetChannelAccountHistoryImportResponse) GetAccountSlot() float32 {
 	if o == nil {
 		var ret float32
 		return ret
@@ -95,7 +142,7 @@ func (o *ListChannelInventoryItem) GetAccountSlot() float32 {
 
 // GetAccountSlotOk returns a tuple with the AccountSlot field value
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryItem) GetAccountSlotOk() (*float32, bool) {
+func (o *GetChannelAccountHistoryImportResponse) GetAccountSlotOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -103,12 +150,12 @@ func (o *ListChannelInventoryItem) GetAccountSlotOk() (*float32, bool) {
 }
 
 // SetAccountSlot sets field value
-func (o *ListChannelInventoryItem) SetAccountSlot(v float32) {
+func (o *GetChannelAccountHistoryImportResponse) SetAccountSlot(v float32) {
 	o.AccountSlot = v
 }
 
 // GetLabel returns the Label field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListChannelInventoryItem) GetLabel() string {
+func (o *GetChannelAccountHistoryImportResponse) GetLabel() string {
 	if o == nil || o.Label.Get() == nil {
 		var ret string
 		return ret
@@ -119,7 +166,7 @@ func (o *ListChannelInventoryItem) GetLabel() string {
 // GetLabelOk returns a tuple with the Label field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListChannelInventoryItem) GetLabelOk() (*string, bool) {
+func (o *GetChannelAccountHistoryImportResponse) GetLabelOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -127,7 +174,7 @@ func (o *ListChannelInventoryItem) GetLabelOk() (*string, bool) {
 }
 
 // HasLabel returns a boolean if a field has been set.
-func (o *ListChannelInventoryItem) HasLabel() bool {
+func (o *GetChannelAccountHistoryImportResponse) HasLabel() bool {
 	if o != nil && o.Label.IsSet() {
 		return true
 	}
@@ -136,21 +183,474 @@ func (o *ListChannelInventoryItem) HasLabel() bool {
 }
 
 // SetLabel gets a reference to the given NullableString and assigns it to the Label field.
-func (o *ListChannelInventoryItem) SetLabel(v string) {
+func (o *GetChannelAccountHistoryImportResponse) SetLabel(v string) {
 	o.Label.Set(&v)
 }
 // SetLabelNil sets the value for Label to be an explicit nil
-func (o *ListChannelInventoryItem) SetLabelNil() {
+func (o *GetChannelAccountHistoryImportResponse) SetLabelNil() {
 	o.Label.Set(nil)
 }
 
 // UnsetLabel ensures that no value is present for Label, not even an explicit nil
-func (o *ListChannelInventoryItem) UnsetLabel() {
+func (o *GetChannelAccountHistoryImportResponse) UnsetLabel() {
+	o.Label.Unset()
+}
+
+// GetDays returns the Days field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetChannelAccountHistoryImportResponse) GetDays() float32 {
+	if o == nil || o.Days.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Days.Get()
+}
+
+// GetDaysOk returns a tuple with the Days field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetChannelAccountHistoryImportResponse) GetDaysOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Days.Get(), o.Days.IsSet()
+}
+
+// HasDays returns a boolean if a field has been set.
+func (o *GetChannelAccountHistoryImportResponse) HasDays() bool {
+	if o != nil && o.Days.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDays gets a reference to the given NullableFloat32 and assigns it to the Days field.
+func (o *GetChannelAccountHistoryImportResponse) SetDays(v float32) {
+	o.Days.Set(&v)
+}
+// SetDaysNil sets the value for Days to be an explicit nil
+func (o *GetChannelAccountHistoryImportResponse) SetDaysNil() {
+	o.Days.Set(nil)
+}
+
+// UnsetDays ensures that no value is present for Days, not even an explicit nil
+func (o *GetChannelAccountHistoryImportResponse) UnsetDays() {
+	o.Days.Unset()
+}
+
+// GetChosen returns the Chosen field value
+func (o *GetChannelAccountHistoryImportResponse) GetChosen() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Chosen
+}
+
+// GetChosenOk returns a tuple with the Chosen field value
+// and a boolean to check if the value has been set.
+func (o *GetChannelAccountHistoryImportResponse) GetChosenOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Chosen, true
+}
+
+// SetChosen sets field value
+func (o *GetChannelAccountHistoryImportResponse) SetChosen(v bool) {
+	o.Chosen = v
+}
+
+// GetSource returns the Source field value
+func (o *GetChannelAccountHistoryImportResponse) GetSource() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value
+// and a boolean to check if the value has been set.
+func (o *GetChannelAccountHistoryImportResponse) GetSourceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Source, true
+}
+
+// SetSource sets field value
+func (o *GetChannelAccountHistoryImportResponse) SetSource(v string) {
+	o.Source = v
+}
+
+// GetSetAt returns the SetAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetChannelAccountHistoryImportResponse) GetSetAt() string {
+	if o == nil || o.SetAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SetAt.Get()
+}
+
+// GetSetAtOk returns a tuple with the SetAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetChannelAccountHistoryImportResponse) GetSetAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SetAt.Get(), o.SetAt.IsSet()
+}
+
+// HasSetAt returns a boolean if a field has been set.
+func (o *GetChannelAccountHistoryImportResponse) HasSetAt() bool {
+	if o != nil && o.SetAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSetAt gets a reference to the given NullableString and assigns it to the SetAt field.
+func (o *GetChannelAccountHistoryImportResponse) SetSetAt(v string) {
+	o.SetAt.Set(&v)
+}
+// SetSetAtNil sets the value for SetAt to be an explicit nil
+func (o *GetChannelAccountHistoryImportResponse) SetSetAtNil() {
+	o.SetAt.Set(nil)
+}
+
+// UnsetSetAt ensures that no value is present for SetAt, not even an explicit nil
+func (o *GetChannelAccountHistoryImportResponse) UnsetSetAt() {
+	o.SetAt.Unset()
+}
+
+// GetBackfillPending returns the BackfillPending field value
+func (o *GetChannelAccountHistoryImportResponse) GetBackfillPending() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.BackfillPending
+}
+
+// GetBackfillPendingOk returns a tuple with the BackfillPending field value
+// and a boolean to check if the value has been set.
+func (o *GetChannelAccountHistoryImportResponse) GetBackfillPendingOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BackfillPending, true
+}
+
+// SetBackfillPending sets field value
+func (o *GetChannelAccountHistoryImportResponse) SetBackfillPending(v bool) {
+	o.BackfillPending = v
+}
+
+func (o GetChannelAccountHistoryImportResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["accountId"] = o.AccountId
+	}
+	if true {
+		toSerialize["track"] = o.Track
+	}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if true {
+		toSerialize["accountSlot"] = o.AccountSlot
+	}
+	if o.Label.IsSet() {
+		toSerialize["label"] = o.Label.Get()
+	}
+	if o.Days.IsSet() {
+		toSerialize["days"] = o.Days.Get()
+	}
+	if true {
+		toSerialize["chosen"] = o.Chosen
+	}
+	if true {
+		toSerialize["source"] = o.Source
+	}
+	if o.SetAt.IsSet() {
+		toSerialize["setAt"] = o.SetAt.Get()
+	}
+	if true {
+		toSerialize["backfillPending"] = o.BackfillPending
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetChannelAccountHistoryImportResponse struct {
+	value *GetChannelAccountHistoryImportResponse
+	isSet bool
+}
+
+func (v NullableGetChannelAccountHistoryImportResponse) Get() *GetChannelAccountHistoryImportResponse {
+	return v.value
+}
+
+func (v *NullableGetChannelAccountHistoryImportResponse) Set(val *GetChannelAccountHistoryImportResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetChannelAccountHistoryImportResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetChannelAccountHistoryImportResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetChannelAccountHistoryImportResponse(val *GetChannelAccountHistoryImportResponse) *NullableGetChannelAccountHistoryImportResponse {
+	return &NullableGetChannelAccountHistoryImportResponse{value: val, isSet: true}
+}
+
+func (v NullableGetChannelAccountHistoryImportResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetChannelAccountHistoryImportResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListChannelAccountsItem struct for ListChannelAccountsItem
+type ListChannelAccountsItem struct {
+	// The account's own id (the cog's id); null for a legacy channel row with no account left.
+	AccountId NullableString `json:"accountId,omitempty"`
+	Platform string `json:"platform"`
+	AccountSlot float32 `json:"accountSlot"`
+	// The store these settings belong to (null = a seller with no store yet).
+	StorefrontId NullableString `json:"storefrontId,omitempty"`
+	// Account name to show, when we know one.
+	Label NullableString `json:"label,omitempty"`
+	// A live connection exists for this account (false = settings kept for a disconnected account).
+	Connected bool `json:"connected"`
+	Policy ListChannelAccountsItemPolicy `json:"policy"`
+	// What will actually run on sell-out (the requested action, or 'end' where the platform can't).
+	EffectiveOutOfStockAction string `json:"effectiveOutOfStockAction"`
+	Exclusions ListChannelAccountsItemExclusions `json:"exclusions"`
+	Capabilities ListChannelAccountsItemCapabilities `json:"capabilities"`
+	Restock ListChannelAccountsItemRestock `json:"restock"`
+	// True when the account has no row of its own (its values are inherited, or the hard defaults).
+	IsDefault bool `json:"isDefault"`
+	// True when, having no row, the account takes the store's existing choice (inherit.ts): the most common settings across the store's accounts of this platform, and the old switch when it was off. Saving writes them as its own.
+	Inherited bool `json:"inherited"`
+	UpdatedAt NullableTime `json:"updatedAt,omitempty"`
+}
+
+// NewListChannelAccountsItem instantiates a new ListChannelAccountsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListChannelAccountsItem(platform string, accountSlot float32, connected bool, policy ListChannelAccountsItemPolicy, effectiveOutOfStockAction string, exclusions ListChannelAccountsItemExclusions, capabilities ListChannelAccountsItemCapabilities, restock ListChannelAccountsItemRestock, isDefault bool, inherited bool) *ListChannelAccountsItem {
+	this := ListChannelAccountsItem{}
+	this.Platform = platform
+	this.AccountSlot = accountSlot
+	this.Connected = connected
+	this.Policy = policy
+	this.EffectiveOutOfStockAction = effectiveOutOfStockAction
+	this.Exclusions = exclusions
+	this.Capabilities = capabilities
+	this.Restock = restock
+	this.IsDefault = isDefault
+	this.Inherited = inherited
+	return &this
+}
+
+// NewListChannelAccountsItemWithDefaults instantiates a new ListChannelAccountsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListChannelAccountsItemWithDefaults() *ListChannelAccountsItem {
+	this := ListChannelAccountsItem{}
+	return &this
+}
+
+// GetAccountId returns the AccountId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListChannelAccountsItem) GetAccountId() string {
+	if o == nil || o.AccountId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AccountId.Get()
+}
+
+// GetAccountIdOk returns a tuple with the AccountId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListChannelAccountsItem) GetAccountIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AccountId.Get(), o.AccountId.IsSet()
+}
+
+// HasAccountId returns a boolean if a field has been set.
+func (o *ListChannelAccountsItem) HasAccountId() bool {
+	if o != nil && o.AccountId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountId gets a reference to the given NullableString and assigns it to the AccountId field.
+func (o *ListChannelAccountsItem) SetAccountId(v string) {
+	o.AccountId.Set(&v)
+}
+// SetAccountIdNil sets the value for AccountId to be an explicit nil
+func (o *ListChannelAccountsItem) SetAccountIdNil() {
+	o.AccountId.Set(nil)
+}
+
+// UnsetAccountId ensures that no value is present for AccountId, not even an explicit nil
+func (o *ListChannelAccountsItem) UnsetAccountId() {
+	o.AccountId.Unset()
+}
+
+// GetPlatform returns the Platform field value
+func (o *ListChannelAccountsItem) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *ListChannelAccountsItem) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *ListChannelAccountsItem) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetAccountSlot returns the AccountSlot field value
+func (o *ListChannelAccountsItem) GetAccountSlot() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AccountSlot
+}
+
+// GetAccountSlotOk returns a tuple with the AccountSlot field value
+// and a boolean to check if the value has been set.
+func (o *ListChannelAccountsItem) GetAccountSlotOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AccountSlot, true
+}
+
+// SetAccountSlot sets field value
+func (o *ListChannelAccountsItem) SetAccountSlot(v float32) {
+	o.AccountSlot = v
+}
+
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListChannelAccountsItem) GetStorefrontId() string {
+	if o == nil || o.StorefrontId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId.Get()
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListChannelAccountsItem) GetStorefrontIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *ListChannelAccountsItem) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
+func (o *ListChannelAccountsItem) SetStorefrontId(v string) {
+	o.StorefrontId.Set(&v)
+}
+// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
+func (o *ListChannelAccountsItem) SetStorefrontIdNil() {
+	o.StorefrontId.Set(nil)
+}
+
+// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
+func (o *ListChannelAccountsItem) UnsetStorefrontId() {
+	o.StorefrontId.Unset()
+}
+
+// GetLabel returns the Label field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListChannelAccountsItem) GetLabel() string {
+	if o == nil || o.Label.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Label.Get()
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListChannelAccountsItem) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Label.Get(), o.Label.IsSet()
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *ListChannelAccountsItem) HasLabel() bool {
+	if o != nil && o.Label.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given NullableString and assigns it to the Label field.
+func (o *ListChannelAccountsItem) SetLabel(v string) {
+	o.Label.Set(&v)
+}
+// SetLabelNil sets the value for Label to be an explicit nil
+func (o *ListChannelAccountsItem) SetLabelNil() {
+	o.Label.Set(nil)
+}
+
+// UnsetLabel ensures that no value is present for Label, not even an explicit nil
+func (o *ListChannelAccountsItem) UnsetLabel() {
 	o.Label.Unset()
 }
 
 // GetConnected returns the Connected field value
-func (o *ListChannelInventoryItem) GetConnected() bool {
+func (o *ListChannelAccountsItem) GetConnected() bool {
 	if o == nil {
 		var ret bool
 		return ret
@@ -161,7 +661,7 @@ func (o *ListChannelInventoryItem) GetConnected() bool {
 
 // GetConnectedOk returns a tuple with the Connected field value
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryItem) GetConnectedOk() (*bool, bool) {
+func (o *ListChannelAccountsItem) GetConnectedOk() (*bool, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -169,14 +669,14 @@ func (o *ListChannelInventoryItem) GetConnectedOk() (*bool, bool) {
 }
 
 // SetConnected sets field value
-func (o *ListChannelInventoryItem) SetConnected(v bool) {
+func (o *ListChannelAccountsItem) SetConnected(v bool) {
 	o.Connected = v
 }
 
 // GetPolicy returns the Policy field value
-func (o *ListChannelInventoryItem) GetPolicy() ListChannelInventoryItemPolicy {
+func (o *ListChannelAccountsItem) GetPolicy() ListChannelAccountsItemPolicy {
 	if o == nil {
-		var ret ListChannelInventoryItemPolicy
+		var ret ListChannelAccountsItemPolicy
 		return ret
 	}
 
@@ -185,7 +685,7 @@ func (o *ListChannelInventoryItem) GetPolicy() ListChannelInventoryItemPolicy {
 
 // GetPolicyOk returns a tuple with the Policy field value
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryItem) GetPolicyOk() (*ListChannelInventoryItemPolicy, bool) {
+func (o *ListChannelAccountsItem) GetPolicyOk() (*ListChannelAccountsItemPolicy, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -193,12 +693,12 @@ func (o *ListChannelInventoryItem) GetPolicyOk() (*ListChannelInventoryItemPolic
 }
 
 // SetPolicy sets field value
-func (o *ListChannelInventoryItem) SetPolicy(v ListChannelInventoryItemPolicy) {
+func (o *ListChannelAccountsItem) SetPolicy(v ListChannelAccountsItemPolicy) {
 	o.Policy = v
 }
 
 // GetEffectiveOutOfStockAction returns the EffectiveOutOfStockAction field value
-func (o *ListChannelInventoryItem) GetEffectiveOutOfStockAction() string {
+func (o *ListChannelAccountsItem) GetEffectiveOutOfStockAction() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -209,7 +709,7 @@ func (o *ListChannelInventoryItem) GetEffectiveOutOfStockAction() string {
 
 // GetEffectiveOutOfStockActionOk returns a tuple with the EffectiveOutOfStockAction field value
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryItem) GetEffectiveOutOfStockActionOk() (*string, bool) {
+func (o *ListChannelAccountsItem) GetEffectiveOutOfStockActionOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -217,14 +717,14 @@ func (o *ListChannelInventoryItem) GetEffectiveOutOfStockActionOk() (*string, bo
 }
 
 // SetEffectiveOutOfStockAction sets field value
-func (o *ListChannelInventoryItem) SetEffectiveOutOfStockAction(v string) {
+func (o *ListChannelAccountsItem) SetEffectiveOutOfStockAction(v string) {
 	o.EffectiveOutOfStockAction = v
 }
 
 // GetExclusions returns the Exclusions field value
-func (o *ListChannelInventoryItem) GetExclusions() ListChannelInventoryItemExclusions {
+func (o *ListChannelAccountsItem) GetExclusions() ListChannelAccountsItemExclusions {
 	if o == nil {
-		var ret ListChannelInventoryItemExclusions
+		var ret ListChannelAccountsItemExclusions
 		return ret
 	}
 
@@ -233,7 +733,7 @@ func (o *ListChannelInventoryItem) GetExclusions() ListChannelInventoryItemExclu
 
 // GetExclusionsOk returns a tuple with the Exclusions field value
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryItem) GetExclusionsOk() (*ListChannelInventoryItemExclusions, bool) {
+func (o *ListChannelAccountsItem) GetExclusionsOk() (*ListChannelAccountsItemExclusions, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -241,14 +741,14 @@ func (o *ListChannelInventoryItem) GetExclusionsOk() (*ListChannelInventoryItemE
 }
 
 // SetExclusions sets field value
-func (o *ListChannelInventoryItem) SetExclusions(v ListChannelInventoryItemExclusions) {
+func (o *ListChannelAccountsItem) SetExclusions(v ListChannelAccountsItemExclusions) {
 	o.Exclusions = v
 }
 
 // GetCapabilities returns the Capabilities field value
-func (o *ListChannelInventoryItem) GetCapabilities() ListChannelInventoryItemCapabilities {
+func (o *ListChannelAccountsItem) GetCapabilities() ListChannelAccountsItemCapabilities {
 	if o == nil {
-		var ret ListChannelInventoryItemCapabilities
+		var ret ListChannelAccountsItemCapabilities
 		return ret
 	}
 
@@ -257,7 +757,7 @@ func (o *ListChannelInventoryItem) GetCapabilities() ListChannelInventoryItemCap
 
 // GetCapabilitiesOk returns a tuple with the Capabilities field value
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryItem) GetCapabilitiesOk() (*ListChannelInventoryItemCapabilities, bool) {
+func (o *ListChannelAccountsItem) GetCapabilitiesOk() (*ListChannelAccountsItemCapabilities, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -265,12 +765,36 @@ func (o *ListChannelInventoryItem) GetCapabilitiesOk() (*ListChannelInventoryIte
 }
 
 // SetCapabilities sets field value
-func (o *ListChannelInventoryItem) SetCapabilities(v ListChannelInventoryItemCapabilities) {
+func (o *ListChannelAccountsItem) SetCapabilities(v ListChannelAccountsItemCapabilities) {
 	o.Capabilities = v
 }
 
+// GetRestock returns the Restock field value
+func (o *ListChannelAccountsItem) GetRestock() ListChannelAccountsItemRestock {
+	if o == nil {
+		var ret ListChannelAccountsItemRestock
+		return ret
+	}
+
+	return o.Restock
+}
+
+// GetRestockOk returns a tuple with the Restock field value
+// and a boolean to check if the value has been set.
+func (o *ListChannelAccountsItem) GetRestockOk() (*ListChannelAccountsItemRestock, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Restock, true
+}
+
+// SetRestock sets field value
+func (o *ListChannelAccountsItem) SetRestock(v ListChannelAccountsItemRestock) {
+	o.Restock = v
+}
+
 // GetIsDefault returns the IsDefault field value
-func (o *ListChannelInventoryItem) GetIsDefault() bool {
+func (o *ListChannelAccountsItem) GetIsDefault() bool {
 	if o == nil {
 		var ret bool
 		return ret
@@ -281,7 +805,7 @@ func (o *ListChannelInventoryItem) GetIsDefault() bool {
 
 // GetIsDefaultOk returns a tuple with the IsDefault field value
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryItem) GetIsDefaultOk() (*bool, bool) {
+func (o *ListChannelAccountsItem) GetIsDefaultOk() (*bool, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -289,12 +813,36 @@ func (o *ListChannelInventoryItem) GetIsDefaultOk() (*bool, bool) {
 }
 
 // SetIsDefault sets field value
-func (o *ListChannelInventoryItem) SetIsDefault(v bool) {
+func (o *ListChannelAccountsItem) SetIsDefault(v bool) {
 	o.IsDefault = v
 }
 
+// GetInherited returns the Inherited field value
+func (o *ListChannelAccountsItem) GetInherited() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Inherited
+}
+
+// GetInheritedOk returns a tuple with the Inherited field value
+// and a boolean to check if the value has been set.
+func (o *ListChannelAccountsItem) GetInheritedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Inherited, true
+}
+
+// SetInherited sets field value
+func (o *ListChannelAccountsItem) SetInherited(v bool) {
+	o.Inherited = v
+}
+
 // GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListChannelInventoryItem) GetUpdatedAt() time.Time {
+func (o *ListChannelAccountsItem) GetUpdatedAt() time.Time {
 	if o == nil || o.UpdatedAt.Get() == nil {
 		var ret time.Time
 		return ret
@@ -305,7 +853,7 @@ func (o *ListChannelInventoryItem) GetUpdatedAt() time.Time {
 // GetUpdatedAtOk returns a tuple with the UpdatedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListChannelInventoryItem) GetUpdatedAtOk() (*time.Time, bool) {
+func (o *ListChannelAccountsItem) GetUpdatedAtOk() (*time.Time, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -313,7 +861,7 @@ func (o *ListChannelInventoryItem) GetUpdatedAtOk() (*time.Time, bool) {
 }
 
 // HasUpdatedAt returns a boolean if a field has been set.
-func (o *ListChannelInventoryItem) HasUpdatedAt() bool {
+func (o *ListChannelAccountsItem) HasUpdatedAt() bool {
 	if o != nil && o.UpdatedAt.IsSet() {
 		return true
 	}
@@ -322,26 +870,32 @@ func (o *ListChannelInventoryItem) HasUpdatedAt() bool {
 }
 
 // SetUpdatedAt gets a reference to the given NullableTime and assigns it to the UpdatedAt field.
-func (o *ListChannelInventoryItem) SetUpdatedAt(v time.Time) {
+func (o *ListChannelAccountsItem) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt.Set(&v)
 }
 // SetUpdatedAtNil sets the value for UpdatedAt to be an explicit nil
-func (o *ListChannelInventoryItem) SetUpdatedAtNil() {
+func (o *ListChannelAccountsItem) SetUpdatedAtNil() {
 	o.UpdatedAt.Set(nil)
 }
 
 // UnsetUpdatedAt ensures that no value is present for UpdatedAt, not even an explicit nil
-func (o *ListChannelInventoryItem) UnsetUpdatedAt() {
+func (o *ListChannelAccountsItem) UnsetUpdatedAt() {
 	o.UpdatedAt.Unset()
 }
 
-func (o ListChannelInventoryItem) MarshalJSON() ([]byte, error) {
+func (o ListChannelAccountsItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
+	if o.AccountId.IsSet() {
+		toSerialize["accountId"] = o.AccountId.Get()
+	}
 	if true {
 		toSerialize["platform"] = o.Platform
 	}
 	if true {
 		toSerialize["accountSlot"] = o.AccountSlot
+	}
+	if o.StorefrontId.IsSet() {
+		toSerialize["storefrontId"] = o.StorefrontId.Get()
 	}
 	if o.Label.IsSet() {
 		toSerialize["label"] = o.Label.Get()
@@ -362,7 +916,13 @@ func (o ListChannelInventoryItem) MarshalJSON() ([]byte, error) {
 		toSerialize["capabilities"] = o.Capabilities
 	}
 	if true {
+		toSerialize["restock"] = o.Restock
+	}
+	if true {
 		toSerialize["isDefault"] = o.IsDefault
+	}
+	if true {
+		toSerialize["inherited"] = o.Inherited
 	}
 	if o.UpdatedAt.IsSet() {
 		toSerialize["updatedAt"] = o.UpdatedAt.Get()
@@ -370,71 +930,71 @@ func (o ListChannelInventoryItem) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-type NullableListChannelInventoryItem struct {
-	value *ListChannelInventoryItem
+type NullableListChannelAccountsItem struct {
+	value *ListChannelAccountsItem
 	isSet bool
 }
 
-func (v NullableListChannelInventoryItem) Get() *ListChannelInventoryItem {
+func (v NullableListChannelAccountsItem) Get() *ListChannelAccountsItem {
 	return v.value
 }
 
-func (v *NullableListChannelInventoryItem) Set(val *ListChannelInventoryItem) {
+func (v *NullableListChannelAccountsItem) Set(val *ListChannelAccountsItem) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListChannelInventoryItem) IsSet() bool {
+func (v NullableListChannelAccountsItem) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListChannelInventoryItem) Unset() {
+func (v *NullableListChannelAccountsItem) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListChannelInventoryItem(val *ListChannelInventoryItem) *NullableListChannelInventoryItem {
-	return &NullableListChannelInventoryItem{value: val, isSet: true}
+func NewNullableListChannelAccountsItem(val *ListChannelAccountsItem) *NullableListChannelAccountsItem {
+	return &NullableListChannelAccountsItem{value: val, isSet: true}
 }
 
-func (v NullableListChannelInventoryItem) MarshalJSON() ([]byte, error) {
+func (v NullableListChannelAccountsItem) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListChannelInventoryItem) UnmarshalJSON(src []byte) error {
+func (v *NullableListChannelAccountsItem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListChannelInventoryItemCapabilities struct for ListChannelInventoryItemCapabilities
-type ListChannelInventoryItemCapabilities struct {
-	OutOfStockActions []ListChannelInventoryItemCapabilitiesOutOfStockActionsItem `json:"outOfStockActions"`
+// ListChannelAccountsItemCapabilities struct for ListChannelAccountsItemCapabilities
+type ListChannelAccountsItemCapabilities struct {
+	OutOfStockActions []ListChannelAccountsItemCapabilitiesOutOfStockActionsItem `json:"outOfStockActions"`
 	NativeQuantity bool `json:"nativeQuantity"`
 }
 
-// NewListChannelInventoryItemCapabilities instantiates a new ListChannelInventoryItemCapabilities object
+// NewListChannelAccountsItemCapabilities instantiates a new ListChannelAccountsItemCapabilities object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListChannelInventoryItemCapabilities(outOfStockActions []ListChannelInventoryItemCapabilitiesOutOfStockActionsItem, nativeQuantity bool) *ListChannelInventoryItemCapabilities {
-	this := ListChannelInventoryItemCapabilities{}
+func NewListChannelAccountsItemCapabilities(outOfStockActions []ListChannelAccountsItemCapabilitiesOutOfStockActionsItem, nativeQuantity bool) *ListChannelAccountsItemCapabilities {
+	this := ListChannelAccountsItemCapabilities{}
 	this.OutOfStockActions = outOfStockActions
 	this.NativeQuantity = nativeQuantity
 	return &this
 }
 
-// NewListChannelInventoryItemCapabilitiesWithDefaults instantiates a new ListChannelInventoryItemCapabilities object
+// NewListChannelAccountsItemCapabilitiesWithDefaults instantiates a new ListChannelAccountsItemCapabilities object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListChannelInventoryItemCapabilitiesWithDefaults() *ListChannelInventoryItemCapabilities {
-	this := ListChannelInventoryItemCapabilities{}
+func NewListChannelAccountsItemCapabilitiesWithDefaults() *ListChannelAccountsItemCapabilities {
+	this := ListChannelAccountsItemCapabilities{}
 	return &this
 }
 
 // GetOutOfStockActions returns the OutOfStockActions field value
-func (o *ListChannelInventoryItemCapabilities) GetOutOfStockActions() []ListChannelInventoryItemCapabilitiesOutOfStockActionsItem {
+func (o *ListChannelAccountsItemCapabilities) GetOutOfStockActions() []ListChannelAccountsItemCapabilitiesOutOfStockActionsItem {
 	if o == nil {
-		var ret []ListChannelInventoryItemCapabilitiesOutOfStockActionsItem
+		var ret []ListChannelAccountsItemCapabilitiesOutOfStockActionsItem
 		return ret
 	}
 
@@ -443,7 +1003,7 @@ func (o *ListChannelInventoryItemCapabilities) GetOutOfStockActions() []ListChan
 
 // GetOutOfStockActionsOk returns a tuple with the OutOfStockActions field value
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryItemCapabilities) GetOutOfStockActionsOk() ([]ListChannelInventoryItemCapabilitiesOutOfStockActionsItem, bool) {
+func (o *ListChannelAccountsItemCapabilities) GetOutOfStockActionsOk() ([]ListChannelAccountsItemCapabilitiesOutOfStockActionsItem, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -451,12 +1011,12 @@ func (o *ListChannelInventoryItemCapabilities) GetOutOfStockActionsOk() ([]ListC
 }
 
 // SetOutOfStockActions sets field value
-func (o *ListChannelInventoryItemCapabilities) SetOutOfStockActions(v []ListChannelInventoryItemCapabilitiesOutOfStockActionsItem) {
+func (o *ListChannelAccountsItemCapabilities) SetOutOfStockActions(v []ListChannelAccountsItemCapabilitiesOutOfStockActionsItem) {
 	o.OutOfStockActions = v
 }
 
 // GetNativeQuantity returns the NativeQuantity field value
-func (o *ListChannelInventoryItemCapabilities) GetNativeQuantity() bool {
+func (o *ListChannelAccountsItemCapabilities) GetNativeQuantity() bool {
 	if o == nil {
 		var ret bool
 		return ret
@@ -467,7 +1027,7 @@ func (o *ListChannelInventoryItemCapabilities) GetNativeQuantity() bool {
 
 // GetNativeQuantityOk returns a tuple with the NativeQuantity field value
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryItemCapabilities) GetNativeQuantityOk() (*bool, bool) {
+func (o *ListChannelAccountsItemCapabilities) GetNativeQuantityOk() (*bool, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -475,11 +1035,11 @@ func (o *ListChannelInventoryItemCapabilities) GetNativeQuantityOk() (*bool, boo
 }
 
 // SetNativeQuantity sets field value
-func (o *ListChannelInventoryItemCapabilities) SetNativeQuantity(v bool) {
+func (o *ListChannelAccountsItemCapabilities) SetNativeQuantity(v bool) {
 	o.NativeQuantity = v
 }
 
-func (o ListChannelInventoryItemCapabilities) MarshalJSON() ([]byte, error) {
+func (o ListChannelAccountsItemCapabilities) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["outOfStockActions"] = o.OutOfStockActions
@@ -490,90 +1050,90 @@ func (o ListChannelInventoryItemCapabilities) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-type NullableListChannelInventoryItemCapabilities struct {
-	value *ListChannelInventoryItemCapabilities
+type NullableListChannelAccountsItemCapabilities struct {
+	value *ListChannelAccountsItemCapabilities
 	isSet bool
 }
 
-func (v NullableListChannelInventoryItemCapabilities) Get() *ListChannelInventoryItemCapabilities {
+func (v NullableListChannelAccountsItemCapabilities) Get() *ListChannelAccountsItemCapabilities {
 	return v.value
 }
 
-func (v *NullableListChannelInventoryItemCapabilities) Set(val *ListChannelInventoryItemCapabilities) {
+func (v *NullableListChannelAccountsItemCapabilities) Set(val *ListChannelAccountsItemCapabilities) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListChannelInventoryItemCapabilities) IsSet() bool {
+func (v NullableListChannelAccountsItemCapabilities) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListChannelInventoryItemCapabilities) Unset() {
+func (v *NullableListChannelAccountsItemCapabilities) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListChannelInventoryItemCapabilities(val *ListChannelInventoryItemCapabilities) *NullableListChannelInventoryItemCapabilities {
-	return &NullableListChannelInventoryItemCapabilities{value: val, isSet: true}
+func NewNullableListChannelAccountsItemCapabilities(val *ListChannelAccountsItemCapabilities) *NullableListChannelAccountsItemCapabilities {
+	return &NullableListChannelAccountsItemCapabilities{value: val, isSet: true}
 }
 
-func (v NullableListChannelInventoryItemCapabilities) MarshalJSON() ([]byte, error) {
+func (v NullableListChannelAccountsItemCapabilities) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListChannelInventoryItemCapabilities) UnmarshalJSON(src []byte) error {
+func (v *NullableListChannelAccountsItemCapabilities) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListChannelInventoryItemCapabilitiesOutOfStockActionsItem the model 'ListChannelInventoryItemCapabilitiesOutOfStockActionsItem'
-type ListChannelInventoryItemCapabilitiesOutOfStockActionsItem string
+// ListChannelAccountsItemCapabilitiesOutOfStockActionsItem the model 'ListChannelAccountsItemCapabilitiesOutOfStockActionsItem'
+type ListChannelAccountsItemCapabilitiesOutOfStockActionsItem string
 
-// List of ListChannelInventoryItemCapabilitiesOutOfStockActionsItem
+// List of ListChannelAccountsItemCapabilitiesOutOfStockActionsItem
 const (
-	LISTCHANNELINVENTORYITEMCAPABILITIESOUTOFSTOCKACTIONSITEM_delete ListChannelInventoryItemCapabilitiesOutOfStockActionsItem = "delete"
-	LISTCHANNELINVENTORYITEMCAPABILITIESOUTOFSTOCKACTIONSITEM_endOption ListChannelInventoryItemCapabilitiesOutOfStockActionsItem = "end"
-	LISTCHANNELINVENTORYITEMCAPABILITIESOUTOFSTOCKACTIONSITEM_zero ListChannelInventoryItemCapabilitiesOutOfStockActionsItem = "zero"
+	LISTCHANNELACCOUNTSITEMCAPABILITIESOUTOFSTOCKACTIONSITEM_delete ListChannelAccountsItemCapabilitiesOutOfStockActionsItem = "delete"
+	LISTCHANNELACCOUNTSITEMCAPABILITIESOUTOFSTOCKACTIONSITEM_endOption ListChannelAccountsItemCapabilitiesOutOfStockActionsItem = "end"
+	LISTCHANNELACCOUNTSITEMCAPABILITIESOUTOFSTOCKACTIONSITEM_zero ListChannelAccountsItemCapabilitiesOutOfStockActionsItem = "zero"
 )
 
-// All allowed values of ListChannelInventoryItemCapabilitiesOutOfStockActionsItem enum
-var AllowedListChannelInventoryItemCapabilitiesOutOfStockActionsItemEnumValues = []ListChannelInventoryItemCapabilitiesOutOfStockActionsItem{
+// All allowed values of ListChannelAccountsItemCapabilitiesOutOfStockActionsItem enum
+var AllowedListChannelAccountsItemCapabilitiesOutOfStockActionsItemEnumValues = []ListChannelAccountsItemCapabilitiesOutOfStockActionsItem{
 	"delete",
 	"end",
 	"zero",
 }
 
-func (v *ListChannelInventoryItemCapabilitiesOutOfStockActionsItem) UnmarshalJSON(src []byte) error {
+func (v *ListChannelAccountsItemCapabilitiesOutOfStockActionsItem) UnmarshalJSON(src []byte) error {
 	var value string
 	err := json.Unmarshal(src, &value)
 	if err != nil {
 		return err
 	}
-	enumTypeValue := ListChannelInventoryItemCapabilitiesOutOfStockActionsItem(value)
-	for _, existing := range AllowedListChannelInventoryItemCapabilitiesOutOfStockActionsItemEnumValues {
+	enumTypeValue := ListChannelAccountsItemCapabilitiesOutOfStockActionsItem(value)
+	for _, existing := range AllowedListChannelAccountsItemCapabilitiesOutOfStockActionsItemEnumValues {
 		if existing == enumTypeValue {
 			*v = enumTypeValue
 			return nil
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid ListChannelInventoryItemCapabilitiesOutOfStockActionsItem", value)
+	return fmt.Errorf("%+v is not a valid ListChannelAccountsItemCapabilitiesOutOfStockActionsItem", value)
 }
 
-// NewListChannelInventoryItemCapabilitiesOutOfStockActionsItemFromValue returns a pointer to a valid ListChannelInventoryItemCapabilitiesOutOfStockActionsItem
+// NewListChannelAccountsItemCapabilitiesOutOfStockActionsItemFromValue returns a pointer to a valid ListChannelAccountsItemCapabilitiesOutOfStockActionsItem
 // for the value passed as argument, or an error if the value passed is not allowed by the enum
-func NewListChannelInventoryItemCapabilitiesOutOfStockActionsItemFromValue(v string) (*ListChannelInventoryItemCapabilitiesOutOfStockActionsItem, error) {
-	ev := ListChannelInventoryItemCapabilitiesOutOfStockActionsItem(v)
+func NewListChannelAccountsItemCapabilitiesOutOfStockActionsItemFromValue(v string) (*ListChannelAccountsItemCapabilitiesOutOfStockActionsItem, error) {
+	ev := ListChannelAccountsItemCapabilitiesOutOfStockActionsItem(v)
 	if ev.IsValid() {
 		return &ev, nil
 	} else {
-		return nil, fmt.Errorf("invalid value '%v' for ListChannelInventoryItemCapabilitiesOutOfStockActionsItem: valid values are %v", v, AllowedListChannelInventoryItemCapabilitiesOutOfStockActionsItemEnumValues)
+		return nil, fmt.Errorf("invalid value '%v' for ListChannelAccountsItemCapabilitiesOutOfStockActionsItem: valid values are %v", v, AllowedListChannelAccountsItemCapabilitiesOutOfStockActionsItemEnumValues)
 	}
 }
 
 // IsValid return true if the value is valid for the enum, false otherwise
-func (v ListChannelInventoryItemCapabilitiesOutOfStockActionsItem) IsValid() bool {
-	for _, existing := range AllowedListChannelInventoryItemCapabilitiesOutOfStockActionsItemEnumValues {
+func (v ListChannelAccountsItemCapabilitiesOutOfStockActionsItem) IsValid() bool {
+	for _, existing := range AllowedListChannelAccountsItemCapabilitiesOutOfStockActionsItemEnumValues {
 		if existing == v {
 			return true
 		}
@@ -581,76 +1141,76 @@ func (v ListChannelInventoryItemCapabilitiesOutOfStockActionsItem) IsValid() boo
 	return false
 }
 
-// Ptr returns reference to ListChannelInventoryItemCapabilitiesOutOfStockActionsItem value
-func (v ListChannelInventoryItemCapabilitiesOutOfStockActionsItem) Ptr() *ListChannelInventoryItemCapabilitiesOutOfStockActionsItem {
+// Ptr returns reference to ListChannelAccountsItemCapabilitiesOutOfStockActionsItem value
+func (v ListChannelAccountsItemCapabilitiesOutOfStockActionsItem) Ptr() *ListChannelAccountsItemCapabilitiesOutOfStockActionsItem {
 	return &v
 }
 
-type NullableListChannelInventoryItemCapabilitiesOutOfStockActionsItem struct {
-	value *ListChannelInventoryItemCapabilitiesOutOfStockActionsItem
+type NullableListChannelAccountsItemCapabilitiesOutOfStockActionsItem struct {
+	value *ListChannelAccountsItemCapabilitiesOutOfStockActionsItem
 	isSet bool
 }
 
-func (v NullableListChannelInventoryItemCapabilitiesOutOfStockActionsItem) Get() *ListChannelInventoryItemCapabilitiesOutOfStockActionsItem {
+func (v NullableListChannelAccountsItemCapabilitiesOutOfStockActionsItem) Get() *ListChannelAccountsItemCapabilitiesOutOfStockActionsItem {
 	return v.value
 }
 
-func (v *NullableListChannelInventoryItemCapabilitiesOutOfStockActionsItem) Set(val *ListChannelInventoryItemCapabilitiesOutOfStockActionsItem) {
+func (v *NullableListChannelAccountsItemCapabilitiesOutOfStockActionsItem) Set(val *ListChannelAccountsItemCapabilitiesOutOfStockActionsItem) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListChannelInventoryItemCapabilitiesOutOfStockActionsItem) IsSet() bool {
+func (v NullableListChannelAccountsItemCapabilitiesOutOfStockActionsItem) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListChannelInventoryItemCapabilitiesOutOfStockActionsItem) Unset() {
+func (v *NullableListChannelAccountsItemCapabilitiesOutOfStockActionsItem) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListChannelInventoryItemCapabilitiesOutOfStockActionsItem(val *ListChannelInventoryItemCapabilitiesOutOfStockActionsItem) *NullableListChannelInventoryItemCapabilitiesOutOfStockActionsItem {
-	return &NullableListChannelInventoryItemCapabilitiesOutOfStockActionsItem{value: val, isSet: true}
+func NewNullableListChannelAccountsItemCapabilitiesOutOfStockActionsItem(val *ListChannelAccountsItemCapabilitiesOutOfStockActionsItem) *NullableListChannelAccountsItemCapabilitiesOutOfStockActionsItem {
+	return &NullableListChannelAccountsItemCapabilitiesOutOfStockActionsItem{value: val, isSet: true}
 }
 
-func (v NullableListChannelInventoryItemCapabilitiesOutOfStockActionsItem) MarshalJSON() ([]byte, error) {
+func (v NullableListChannelAccountsItemCapabilitiesOutOfStockActionsItem) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListChannelInventoryItemCapabilitiesOutOfStockActionsItem) UnmarshalJSON(src []byte) error {
+func (v *NullableListChannelAccountsItemCapabilitiesOutOfStockActionsItem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListChannelInventoryItemExclusions struct for ListChannelInventoryItemExclusions
-type ListChannelInventoryItemExclusions struct {
+// ListChannelAccountsItemExclusions struct for ListChannelAccountsItemExclusions
+type ListChannelAccountsItemExclusions struct {
 	ListingIds []string `json:"listingIds"`
 	Categories []string `json:"categories"`
 	SetIds []string `json:"setIds"`
 }
 
-// NewListChannelInventoryItemExclusions instantiates a new ListChannelInventoryItemExclusions object
+// NewListChannelAccountsItemExclusions instantiates a new ListChannelAccountsItemExclusions object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListChannelInventoryItemExclusions(listingIds []string, categories []string, setIds []string) *ListChannelInventoryItemExclusions {
-	this := ListChannelInventoryItemExclusions{}
+func NewListChannelAccountsItemExclusions(listingIds []string, categories []string, setIds []string) *ListChannelAccountsItemExclusions {
+	this := ListChannelAccountsItemExclusions{}
 	this.ListingIds = listingIds
 	this.Categories = categories
 	this.SetIds = setIds
 	return &this
 }
 
-// NewListChannelInventoryItemExclusionsWithDefaults instantiates a new ListChannelInventoryItemExclusions object
+// NewListChannelAccountsItemExclusionsWithDefaults instantiates a new ListChannelAccountsItemExclusions object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListChannelInventoryItemExclusionsWithDefaults() *ListChannelInventoryItemExclusions {
-	this := ListChannelInventoryItemExclusions{}
+func NewListChannelAccountsItemExclusionsWithDefaults() *ListChannelAccountsItemExclusions {
+	this := ListChannelAccountsItemExclusions{}
 	return &this
 }
 
 // GetListingIds returns the ListingIds field value
-func (o *ListChannelInventoryItemExclusions) GetListingIds() []string {
+func (o *ListChannelAccountsItemExclusions) GetListingIds() []string {
 	if o == nil {
 		var ret []string
 		return ret
@@ -661,7 +1221,7 @@ func (o *ListChannelInventoryItemExclusions) GetListingIds() []string {
 
 // GetListingIdsOk returns a tuple with the ListingIds field value
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryItemExclusions) GetListingIdsOk() ([]string, bool) {
+func (o *ListChannelAccountsItemExclusions) GetListingIdsOk() ([]string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -669,12 +1229,12 @@ func (o *ListChannelInventoryItemExclusions) GetListingIdsOk() ([]string, bool) 
 }
 
 // SetListingIds sets field value
-func (o *ListChannelInventoryItemExclusions) SetListingIds(v []string) {
+func (o *ListChannelAccountsItemExclusions) SetListingIds(v []string) {
 	o.ListingIds = v
 }
 
 // GetCategories returns the Categories field value
-func (o *ListChannelInventoryItemExclusions) GetCategories() []string {
+func (o *ListChannelAccountsItemExclusions) GetCategories() []string {
 	if o == nil {
 		var ret []string
 		return ret
@@ -685,7 +1245,7 @@ func (o *ListChannelInventoryItemExclusions) GetCategories() []string {
 
 // GetCategoriesOk returns a tuple with the Categories field value
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryItemExclusions) GetCategoriesOk() ([]string, bool) {
+func (o *ListChannelAccountsItemExclusions) GetCategoriesOk() ([]string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -693,12 +1253,12 @@ func (o *ListChannelInventoryItemExclusions) GetCategoriesOk() ([]string, bool) 
 }
 
 // SetCategories sets field value
-func (o *ListChannelInventoryItemExclusions) SetCategories(v []string) {
+func (o *ListChannelAccountsItemExclusions) SetCategories(v []string) {
 	o.Categories = v
 }
 
 // GetSetIds returns the SetIds field value
-func (o *ListChannelInventoryItemExclusions) GetSetIds() []string {
+func (o *ListChannelAccountsItemExclusions) GetSetIds() []string {
 	if o == nil {
 		var ret []string
 		return ret
@@ -709,7 +1269,7 @@ func (o *ListChannelInventoryItemExclusions) GetSetIds() []string {
 
 // GetSetIdsOk returns a tuple with the SetIds field value
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryItemExclusions) GetSetIdsOk() ([]string, bool) {
+func (o *ListChannelAccountsItemExclusions) GetSetIdsOk() ([]string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -717,11 +1277,11 @@ func (o *ListChannelInventoryItemExclusions) GetSetIdsOk() ([]string, bool) {
 }
 
 // SetSetIds sets field value
-func (o *ListChannelInventoryItemExclusions) SetSetIds(v []string) {
+func (o *ListChannelAccountsItemExclusions) SetSetIds(v []string) {
 	o.SetIds = v
 }
 
-func (o ListChannelInventoryItemExclusions) MarshalJSON() ([]byte, error) {
+func (o ListChannelAccountsItemExclusions) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["listingIds"] = o.ListingIds
@@ -735,44 +1295,44 @@ func (o ListChannelInventoryItemExclusions) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-type NullableListChannelInventoryItemExclusions struct {
-	value *ListChannelInventoryItemExclusions
+type NullableListChannelAccountsItemExclusions struct {
+	value *ListChannelAccountsItemExclusions
 	isSet bool
 }
 
-func (v NullableListChannelInventoryItemExclusions) Get() *ListChannelInventoryItemExclusions {
+func (v NullableListChannelAccountsItemExclusions) Get() *ListChannelAccountsItemExclusions {
 	return v.value
 }
 
-func (v *NullableListChannelInventoryItemExclusions) Set(val *ListChannelInventoryItemExclusions) {
+func (v *NullableListChannelAccountsItemExclusions) Set(val *ListChannelAccountsItemExclusions) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListChannelInventoryItemExclusions) IsSet() bool {
+func (v NullableListChannelAccountsItemExclusions) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListChannelInventoryItemExclusions) Unset() {
+func (v *NullableListChannelAccountsItemExclusions) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListChannelInventoryItemExclusions(val *ListChannelInventoryItemExclusions) *NullableListChannelInventoryItemExclusions {
-	return &NullableListChannelInventoryItemExclusions{value: val, isSet: true}
+func NewNullableListChannelAccountsItemExclusions(val *ListChannelAccountsItemExclusions) *NullableListChannelAccountsItemExclusions {
+	return &NullableListChannelAccountsItemExclusions{value: val, isSet: true}
 }
 
-func (v NullableListChannelInventoryItemExclusions) MarshalJSON() ([]byte, error) {
+func (v NullableListChannelAccountsItemExclusions) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListChannelInventoryItemExclusions) UnmarshalJSON(src []byte) error {
+func (v *NullableListChannelAccountsItemExclusions) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListChannelInventoryItemPolicy struct for ListChannelInventoryItemPolicy
-type ListChannelInventoryItemPolicy struct {
+// ListChannelAccountsItemPolicy struct for ListChannelAccountsItemPolicy
+type ListChannelAccountsItemPolicy struct {
 	// Show at most this many on the channel. null = no cap.
 	QuantityCap NullableFloat32 `json:"quantityCap,omitempty"`
 	// Units held back from this channel. 0 = none.
@@ -782,28 +1342,28 @@ type ListChannelInventoryItemPolicy struct {
 	OutOfStockAction string `json:"outOfStockAction"`
 }
 
-// NewListChannelInventoryItemPolicy instantiates a new ListChannelInventoryItemPolicy object
+// NewListChannelAccountsItemPolicy instantiates a new ListChannelAccountsItemPolicy object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListChannelInventoryItemPolicy(quantityBuffer float32, syncQuantity bool, outOfStockAction string) *ListChannelInventoryItemPolicy {
-	this := ListChannelInventoryItemPolicy{}
+func NewListChannelAccountsItemPolicy(quantityBuffer float32, syncQuantity bool, outOfStockAction string) *ListChannelAccountsItemPolicy {
+	this := ListChannelAccountsItemPolicy{}
 	this.QuantityBuffer = quantityBuffer
 	this.SyncQuantity = syncQuantity
 	this.OutOfStockAction = outOfStockAction
 	return &this
 }
 
-// NewListChannelInventoryItemPolicyWithDefaults instantiates a new ListChannelInventoryItemPolicy object
+// NewListChannelAccountsItemPolicyWithDefaults instantiates a new ListChannelAccountsItemPolicy object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListChannelInventoryItemPolicyWithDefaults() *ListChannelInventoryItemPolicy {
-	this := ListChannelInventoryItemPolicy{}
+func NewListChannelAccountsItemPolicyWithDefaults() *ListChannelAccountsItemPolicy {
+	this := ListChannelAccountsItemPolicy{}
 	return &this
 }
 
 // GetQuantityCap returns the QuantityCap field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListChannelInventoryItemPolicy) GetQuantityCap() float32 {
+func (o *ListChannelAccountsItemPolicy) GetQuantityCap() float32 {
 	if o == nil || o.QuantityCap.Get() == nil {
 		var ret float32
 		return ret
@@ -814,7 +1374,7 @@ func (o *ListChannelInventoryItemPolicy) GetQuantityCap() float32 {
 // GetQuantityCapOk returns a tuple with the QuantityCap field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListChannelInventoryItemPolicy) GetQuantityCapOk() (*float32, bool) {
+func (o *ListChannelAccountsItemPolicy) GetQuantityCapOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -822,7 +1382,7 @@ func (o *ListChannelInventoryItemPolicy) GetQuantityCapOk() (*float32, bool) {
 }
 
 // HasQuantityCap returns a boolean if a field has been set.
-func (o *ListChannelInventoryItemPolicy) HasQuantityCap() bool {
+func (o *ListChannelAccountsItemPolicy) HasQuantityCap() bool {
 	if o != nil && o.QuantityCap.IsSet() {
 		return true
 	}
@@ -831,21 +1391,21 @@ func (o *ListChannelInventoryItemPolicy) HasQuantityCap() bool {
 }
 
 // SetQuantityCap gets a reference to the given NullableFloat32 and assigns it to the QuantityCap field.
-func (o *ListChannelInventoryItemPolicy) SetQuantityCap(v float32) {
+func (o *ListChannelAccountsItemPolicy) SetQuantityCap(v float32) {
 	o.QuantityCap.Set(&v)
 }
 // SetQuantityCapNil sets the value for QuantityCap to be an explicit nil
-func (o *ListChannelInventoryItemPolicy) SetQuantityCapNil() {
+func (o *ListChannelAccountsItemPolicy) SetQuantityCapNil() {
 	o.QuantityCap.Set(nil)
 }
 
 // UnsetQuantityCap ensures that no value is present for QuantityCap, not even an explicit nil
-func (o *ListChannelInventoryItemPolicy) UnsetQuantityCap() {
+func (o *ListChannelAccountsItemPolicy) UnsetQuantityCap() {
 	o.QuantityCap.Unset()
 }
 
 // GetQuantityBuffer returns the QuantityBuffer field value
-func (o *ListChannelInventoryItemPolicy) GetQuantityBuffer() float32 {
+func (o *ListChannelAccountsItemPolicy) GetQuantityBuffer() float32 {
 	if o == nil {
 		var ret float32
 		return ret
@@ -856,7 +1416,7 @@ func (o *ListChannelInventoryItemPolicy) GetQuantityBuffer() float32 {
 
 // GetQuantityBufferOk returns a tuple with the QuantityBuffer field value
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryItemPolicy) GetQuantityBufferOk() (*float32, bool) {
+func (o *ListChannelAccountsItemPolicy) GetQuantityBufferOk() (*float32, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -864,12 +1424,12 @@ func (o *ListChannelInventoryItemPolicy) GetQuantityBufferOk() (*float32, bool) 
 }
 
 // SetQuantityBuffer sets field value
-func (o *ListChannelInventoryItemPolicy) SetQuantityBuffer(v float32) {
+func (o *ListChannelAccountsItemPolicy) SetQuantityBuffer(v float32) {
 	o.QuantityBuffer = v
 }
 
 // GetSyncQuantity returns the SyncQuantity field value
-func (o *ListChannelInventoryItemPolicy) GetSyncQuantity() bool {
+func (o *ListChannelAccountsItemPolicy) GetSyncQuantity() bool {
 	if o == nil {
 		var ret bool
 		return ret
@@ -880,7 +1440,7 @@ func (o *ListChannelInventoryItemPolicy) GetSyncQuantity() bool {
 
 // GetSyncQuantityOk returns a tuple with the SyncQuantity field value
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryItemPolicy) GetSyncQuantityOk() (*bool, bool) {
+func (o *ListChannelAccountsItemPolicy) GetSyncQuantityOk() (*bool, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -888,12 +1448,12 @@ func (o *ListChannelInventoryItemPolicy) GetSyncQuantityOk() (*bool, bool) {
 }
 
 // SetSyncQuantity sets field value
-func (o *ListChannelInventoryItemPolicy) SetSyncQuantity(v bool) {
+func (o *ListChannelAccountsItemPolicy) SetSyncQuantity(v bool) {
 	o.SyncQuantity = v
 }
 
 // GetOutOfStockAction returns the OutOfStockAction field value
-func (o *ListChannelInventoryItemPolicy) GetOutOfStockAction() string {
+func (o *ListChannelAccountsItemPolicy) GetOutOfStockAction() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -904,7 +1464,7 @@ func (o *ListChannelInventoryItemPolicy) GetOutOfStockAction() string {
 
 // GetOutOfStockActionOk returns a tuple with the OutOfStockAction field value
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryItemPolicy) GetOutOfStockActionOk() (*string, bool) {
+func (o *ListChannelAccountsItemPolicy) GetOutOfStockActionOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -912,11 +1472,11 @@ func (o *ListChannelInventoryItemPolicy) GetOutOfStockActionOk() (*string, bool)
 }
 
 // SetOutOfStockAction sets field value
-func (o *ListChannelInventoryItemPolicy) SetOutOfStockAction(v string) {
+func (o *ListChannelAccountsItemPolicy) SetOutOfStockAction(v string) {
 	o.OutOfStockAction = v
 }
 
-func (o ListChannelInventoryItemPolicy) MarshalJSON() ([]byte, error) {
+func (o ListChannelAccountsItemPolicy) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if o.QuantityCap.IsSet() {
 		toSerialize["quantityCap"] = o.QuantityCap.Get()
@@ -933,73 +1493,195 @@ func (o ListChannelInventoryItemPolicy) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-type NullableListChannelInventoryItemPolicy struct {
-	value *ListChannelInventoryItemPolicy
+type NullableListChannelAccountsItemPolicy struct {
+	value *ListChannelAccountsItemPolicy
 	isSet bool
 }
 
-func (v NullableListChannelInventoryItemPolicy) Get() *ListChannelInventoryItemPolicy {
+func (v NullableListChannelAccountsItemPolicy) Get() *ListChannelAccountsItemPolicy {
 	return v.value
 }
 
-func (v *NullableListChannelInventoryItemPolicy) Set(val *ListChannelInventoryItemPolicy) {
+func (v *NullableListChannelAccountsItemPolicy) Set(val *ListChannelAccountsItemPolicy) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListChannelInventoryItemPolicy) IsSet() bool {
+func (v NullableListChannelAccountsItemPolicy) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListChannelInventoryItemPolicy) Unset() {
+func (v *NullableListChannelAccountsItemPolicy) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListChannelInventoryItemPolicy(val *ListChannelInventoryItemPolicy) *NullableListChannelInventoryItemPolicy {
-	return &NullableListChannelInventoryItemPolicy{value: val, isSet: true}
+func NewNullableListChannelAccountsItemPolicy(val *ListChannelAccountsItemPolicy) *NullableListChannelAccountsItemPolicy {
+	return &NullableListChannelAccountsItemPolicy{value: val, isSet: true}
 }
 
-func (v NullableListChannelInventoryItemPolicy) MarshalJSON() ([]byte, error) {
+func (v NullableListChannelAccountsItemPolicy) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListChannelInventoryItemPolicy) UnmarshalJSON(src []byte) error {
+func (v *NullableListChannelAccountsItemPolicy) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListChannelInventoryResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
-type ListChannelInventoryResponse struct {
+// ListChannelAccountsItemRestock struct for ListChannelAccountsItemRestock
+type ListChannelAccountsItemRestock struct {
+	// Republish automatically when stock returns (default on).
+	AutoRepublish bool `json:"autoRepublish"`
+	// The marketplace brings the same listing back by itself (Etsy, Shopify, Whatnot, eBay): no setting applies.
+	ReactivatesInPlace bool `json:"reactivatesInPlace"`
+}
+
+// NewListChannelAccountsItemRestock instantiates a new ListChannelAccountsItemRestock object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListChannelAccountsItemRestock(autoRepublish bool, reactivatesInPlace bool) *ListChannelAccountsItemRestock {
+	this := ListChannelAccountsItemRestock{}
+	this.AutoRepublish = autoRepublish
+	this.ReactivatesInPlace = reactivatesInPlace
+	return &this
+}
+
+// NewListChannelAccountsItemRestockWithDefaults instantiates a new ListChannelAccountsItemRestock object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListChannelAccountsItemRestockWithDefaults() *ListChannelAccountsItemRestock {
+	this := ListChannelAccountsItemRestock{}
+	return &this
+}
+
+// GetAutoRepublish returns the AutoRepublish field value
+func (o *ListChannelAccountsItemRestock) GetAutoRepublish() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.AutoRepublish
+}
+
+// GetAutoRepublishOk returns a tuple with the AutoRepublish field value
+// and a boolean to check if the value has been set.
+func (o *ListChannelAccountsItemRestock) GetAutoRepublishOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AutoRepublish, true
+}
+
+// SetAutoRepublish sets field value
+func (o *ListChannelAccountsItemRestock) SetAutoRepublish(v bool) {
+	o.AutoRepublish = v
+}
+
+// GetReactivatesInPlace returns the ReactivatesInPlace field value
+func (o *ListChannelAccountsItemRestock) GetReactivatesInPlace() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ReactivatesInPlace
+}
+
+// GetReactivatesInPlaceOk returns a tuple with the ReactivatesInPlace field value
+// and a boolean to check if the value has been set.
+func (o *ListChannelAccountsItemRestock) GetReactivatesInPlaceOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ReactivatesInPlace, true
+}
+
+// SetReactivatesInPlace sets field value
+func (o *ListChannelAccountsItemRestock) SetReactivatesInPlace(v bool) {
+	o.ReactivatesInPlace = v
+}
+
+func (o ListChannelAccountsItemRestock) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["autoRepublish"] = o.AutoRepublish
+	}
+	if true {
+		toSerialize["reactivatesInPlace"] = o.ReactivatesInPlace
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListChannelAccountsItemRestock struct {
+	value *ListChannelAccountsItemRestock
+	isSet bool
+}
+
+func (v NullableListChannelAccountsItemRestock) Get() *ListChannelAccountsItemRestock {
+	return v.value
+}
+
+func (v *NullableListChannelAccountsItemRestock) Set(val *ListChannelAccountsItemRestock) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListChannelAccountsItemRestock) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListChannelAccountsItemRestock) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListChannelAccountsItemRestock(val *ListChannelAccountsItemRestock) *NullableListChannelAccountsItemRestock {
+	return &NullableListChannelAccountsItemRestock{value: val, isSet: true}
+}
+
+func (v NullableListChannelAccountsItemRestock) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListChannelAccountsItemRestock) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListChannelAccountsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListChannelAccountsResponse struct {
 	// The rows.
-	Data []ListChannelInventoryItem `json:"data"`
+	Data []ListChannelAccountsItem `json:"data"`
 	Pagination *Pagination `json:"pagination,omitempty"`
 	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
 	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
 }
 
-// NewListChannelInventoryResponse instantiates a new ListChannelInventoryResponse object
+// NewListChannelAccountsResponse instantiates a new ListChannelAccountsResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListChannelInventoryResponse(data []ListChannelInventoryItem) *ListChannelInventoryResponse {
-	this := ListChannelInventoryResponse{}
+func NewListChannelAccountsResponse(data []ListChannelAccountsItem) *ListChannelAccountsResponse {
+	this := ListChannelAccountsResponse{}
 	this.Data = data
 	return &this
 }
 
-// NewListChannelInventoryResponseWithDefaults instantiates a new ListChannelInventoryResponse object
+// NewListChannelAccountsResponseWithDefaults instantiates a new ListChannelAccountsResponse object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewListChannelInventoryResponseWithDefaults() *ListChannelInventoryResponse {
-	this := ListChannelInventoryResponse{}
+func NewListChannelAccountsResponseWithDefaults() *ListChannelAccountsResponse {
+	this := ListChannelAccountsResponse{}
 	return &this
 }
 
 // GetData returns the Data field value
-func (o *ListChannelInventoryResponse) GetData() []ListChannelInventoryItem {
+func (o *ListChannelAccountsResponse) GetData() []ListChannelAccountsItem {
 	if o == nil {
-		var ret []ListChannelInventoryItem
+		var ret []ListChannelAccountsItem
 		return ret
 	}
 
@@ -1008,7 +1690,7 @@ func (o *ListChannelInventoryResponse) GetData() []ListChannelInventoryItem {
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryResponse) GetDataOk() ([]ListChannelInventoryItem, bool) {
+func (o *ListChannelAccountsResponse) GetDataOk() ([]ListChannelAccountsItem, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1016,12 +1698,12 @@ func (o *ListChannelInventoryResponse) GetDataOk() ([]ListChannelInventoryItem, 
 }
 
 // SetData sets field value
-func (o *ListChannelInventoryResponse) SetData(v []ListChannelInventoryItem) {
+func (o *ListChannelAccountsResponse) SetData(v []ListChannelAccountsItem) {
 	o.Data = v
 }
 
 // GetPagination returns the Pagination field value if set, zero value otherwise.
-func (o *ListChannelInventoryResponse) GetPagination() Pagination {
+func (o *ListChannelAccountsResponse) GetPagination() Pagination {
 	if o == nil || o.Pagination == nil {
 		var ret Pagination
 		return ret
@@ -1031,7 +1713,7 @@ func (o *ListChannelInventoryResponse) GetPagination() Pagination {
 
 // GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryResponse) GetPaginationOk() (*Pagination, bool) {
+func (o *ListChannelAccountsResponse) GetPaginationOk() (*Pagination, bool) {
 	if o == nil || o.Pagination == nil {
 		return nil, false
 	}
@@ -1039,7 +1721,7 @@ func (o *ListChannelInventoryResponse) GetPaginationOk() (*Pagination, bool) {
 }
 
 // HasPagination returns a boolean if a field has been set.
-func (o *ListChannelInventoryResponse) HasPagination() bool {
+func (o *ListChannelAccountsResponse) HasPagination() bool {
 	if o != nil && o.Pagination != nil {
 		return true
 	}
@@ -1048,12 +1730,12 @@ func (o *ListChannelInventoryResponse) HasPagination() bool {
 }
 
 // SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
-func (o *ListChannelInventoryResponse) SetPagination(v Pagination) {
+func (o *ListChannelAccountsResponse) SetPagination(v Pagination) {
 	o.Pagination = &v
 }
 
 // GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *ListChannelInventoryResponse) GetMeta() map[string]map[string]interface{} {
+func (o *ListChannelAccountsResponse) GetMeta() map[string]map[string]interface{} {
 	if o == nil || o.Meta == nil {
 		var ret map[string]map[string]interface{}
 		return ret
@@ -1063,7 +1745,7 @@ func (o *ListChannelInventoryResponse) GetMeta() map[string]map[string]interface
 
 // GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ListChannelInventoryResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+func (o *ListChannelAccountsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
 	if o == nil || o.Meta == nil {
 		return nil, false
 	}
@@ -1071,7 +1753,7 @@ func (o *ListChannelInventoryResponse) GetMetaOk() (map[string]map[string]interf
 }
 
 // HasMeta returns a boolean if a field has been set.
-func (o *ListChannelInventoryResponse) HasMeta() bool {
+func (o *ListChannelAccountsResponse) HasMeta() bool {
 	if o != nil && o.Meta != nil {
 		return true
 	}
@@ -1080,11 +1762,11 @@ func (o *ListChannelInventoryResponse) HasMeta() bool {
 }
 
 // SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
-func (o *ListChannelInventoryResponse) SetMeta(v map[string]map[string]interface{}) {
+func (o *ListChannelAccountsResponse) SetMeta(v map[string]map[string]interface{}) {
 	o.Meta = v
 }
 
-func (o ListChannelInventoryResponse) MarshalJSON() ([]byte, error) {
+func (o ListChannelAccountsResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["data"] = o.Data
@@ -1098,38 +1780,1141 @@ func (o ListChannelInventoryResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-type NullableListChannelInventoryResponse struct {
-	value *ListChannelInventoryResponse
+type NullableListChannelAccountsResponse struct {
+	value *ListChannelAccountsResponse
 	isSet bool
 }
 
-func (v NullableListChannelInventoryResponse) Get() *ListChannelInventoryResponse {
+func (v NullableListChannelAccountsResponse) Get() *ListChannelAccountsResponse {
 	return v.value
 }
 
-func (v *NullableListChannelInventoryResponse) Set(val *ListChannelInventoryResponse) {
+func (v *NullableListChannelAccountsResponse) Set(val *ListChannelAccountsResponse) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableListChannelInventoryResponse) IsSet() bool {
+func (v NullableListChannelAccountsResponse) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableListChannelInventoryResponse) Unset() {
+func (v *NullableListChannelAccountsResponse) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableListChannelInventoryResponse(val *ListChannelInventoryResponse) *NullableListChannelInventoryResponse {
-	return &NullableListChannelInventoryResponse{value: val, isSet: true}
+func NewNullableListChannelAccountsResponse(val *ListChannelAccountsResponse) *NullableListChannelAccountsResponse {
+	return &NullableListChannelAccountsResponse{value: val, isSet: true}
 }
 
-func (v NullableListChannelInventoryResponse) MarshalJSON() ([]byte, error) {
+func (v NullableListChannelAccountsResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableListChannelInventoryResponse) UnmarshalJSON(src []byte) error {
+func (v *NullableListChannelAccountsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateChannelAccountHistoryImportRequest struct for UpdateChannelAccountHistoryImportRequest
+type UpdateChannelAccountHistoryImportRequest struct {
+	// null = All time (no limit); 0 = None; a positive integer = days.
+	Days NullableInt32 `json:"days"`
+}
+
+// NewUpdateChannelAccountHistoryImportRequest instantiates a new UpdateChannelAccountHistoryImportRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateChannelAccountHistoryImportRequest(days NullableInt32) *UpdateChannelAccountHistoryImportRequest {
+	this := UpdateChannelAccountHistoryImportRequest{}
+	this.Days = days
+	return &this
+}
+
+// NewUpdateChannelAccountHistoryImportRequestWithDefaults instantiates a new UpdateChannelAccountHistoryImportRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateChannelAccountHistoryImportRequestWithDefaults() *UpdateChannelAccountHistoryImportRequest {
+	this := UpdateChannelAccountHistoryImportRequest{}
+	return &this
+}
+
+// GetDays returns the Days field value
+// If the value is explicit nil, the zero value for int32 will be returned
+func (o *UpdateChannelAccountHistoryImportRequest) GetDays() int32 {
+	if o == nil || o.Days.Get() == nil {
+		var ret int32
+		return ret
+	}
+
+	return *o.Days.Get()
+}
+
+// GetDaysOk returns a tuple with the Days field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateChannelAccountHistoryImportRequest) GetDaysOk() (*int32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Days.Get(), o.Days.IsSet()
+}
+
+// SetDays sets field value
+func (o *UpdateChannelAccountHistoryImportRequest) SetDays(v int32) {
+	o.Days.Set(&v)
+}
+
+func (o UpdateChannelAccountHistoryImportRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["days"] = o.Days.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateChannelAccountHistoryImportRequest struct {
+	value *UpdateChannelAccountHistoryImportRequest
+	isSet bool
+}
+
+func (v NullableUpdateChannelAccountHistoryImportRequest) Get() *UpdateChannelAccountHistoryImportRequest {
+	return v.value
+}
+
+func (v *NullableUpdateChannelAccountHistoryImportRequest) Set(val *UpdateChannelAccountHistoryImportRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateChannelAccountHistoryImportRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateChannelAccountHistoryImportRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateChannelAccountHistoryImportRequest(val *UpdateChannelAccountHistoryImportRequest) *NullableUpdateChannelAccountHistoryImportRequest {
+	return &NullableUpdateChannelAccountHistoryImportRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateChannelAccountHistoryImportRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateChannelAccountHistoryImportRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateChannelAccountHistoryImportResponse struct for UpdateChannelAccountHistoryImportResponse
+type UpdateChannelAccountHistoryImportResponse struct {
+	Backfill NullableUpdateChannelAccountHistoryImportResponseBackfill `json:"backfill,omitempty"`
+	AccountId string `json:"accountId"`
+	Track string `json:"track"`
+	Platform string `json:"platform"`
+	AccountSlot float32 `json:"accountSlot"`
+	Label NullableString `json:"label,omitempty"`
+	// The effective window: null = All time (or never chosen, see `chosen`), 0 = None, N = the last N days.
+	Days NullableFloat32 `json:"days,omitempty"`
+	// false = never chosen for this account (and no legacy global value): nothing imports until the seller picks.
+	Chosen bool `json:"chosen"`
+	Source string `json:"source"`
+	// When the account's own choice was saved; null = it has none (source is the fallback or unset).
+	SetAt NullableString `json:"setAt,omitempty"`
+	// True while this account's one-time backfill has not run: saving a window now runs it.
+	BackfillPending bool `json:"backfillPending"`
+}
+
+// NewUpdateChannelAccountHistoryImportResponse instantiates a new UpdateChannelAccountHistoryImportResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateChannelAccountHistoryImportResponse(accountId string, track string, platform string, accountSlot float32, chosen bool, source string, backfillPending bool) *UpdateChannelAccountHistoryImportResponse {
+	this := UpdateChannelAccountHistoryImportResponse{}
+	this.AccountId = accountId
+	this.Track = track
+	this.Platform = platform
+	this.AccountSlot = accountSlot
+	this.Chosen = chosen
+	this.Source = source
+	this.BackfillPending = backfillPending
+	return &this
+}
+
+// NewUpdateChannelAccountHistoryImportResponseWithDefaults instantiates a new UpdateChannelAccountHistoryImportResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateChannelAccountHistoryImportResponseWithDefaults() *UpdateChannelAccountHistoryImportResponse {
+	this := UpdateChannelAccountHistoryImportResponse{}
+	return &this
+}
+
+// GetBackfill returns the Backfill field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateChannelAccountHistoryImportResponse) GetBackfill() UpdateChannelAccountHistoryImportResponseBackfill {
+	if o == nil || o.Backfill.Get() == nil {
+		var ret UpdateChannelAccountHistoryImportResponseBackfill
+		return ret
+	}
+	return *o.Backfill.Get()
+}
+
+// GetBackfillOk returns a tuple with the Backfill field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateChannelAccountHistoryImportResponse) GetBackfillOk() (*UpdateChannelAccountHistoryImportResponseBackfill, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Backfill.Get(), o.Backfill.IsSet()
+}
+
+// HasBackfill returns a boolean if a field has been set.
+func (o *UpdateChannelAccountHistoryImportResponse) HasBackfill() bool {
+	if o != nil && o.Backfill.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBackfill gets a reference to the given NullableUpdateChannelAccountHistoryImportResponseBackfill and assigns it to the Backfill field.
+func (o *UpdateChannelAccountHistoryImportResponse) SetBackfill(v UpdateChannelAccountHistoryImportResponseBackfill) {
+	o.Backfill.Set(&v)
+}
+// SetBackfillNil sets the value for Backfill to be an explicit nil
+func (o *UpdateChannelAccountHistoryImportResponse) SetBackfillNil() {
+	o.Backfill.Set(nil)
+}
+
+// UnsetBackfill ensures that no value is present for Backfill, not even an explicit nil
+func (o *UpdateChannelAccountHistoryImportResponse) UnsetBackfill() {
+	o.Backfill.Unset()
+}
+
+// GetAccountId returns the AccountId field value
+func (o *UpdateChannelAccountHistoryImportResponse) GetAccountId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AccountId
+}
+
+// GetAccountIdOk returns a tuple with the AccountId field value
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelAccountHistoryImportResponse) GetAccountIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AccountId, true
+}
+
+// SetAccountId sets field value
+func (o *UpdateChannelAccountHistoryImportResponse) SetAccountId(v string) {
+	o.AccountId = v
+}
+
+// GetTrack returns the Track field value
+func (o *UpdateChannelAccountHistoryImportResponse) GetTrack() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Track
+}
+
+// GetTrackOk returns a tuple with the Track field value
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelAccountHistoryImportResponse) GetTrackOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Track, true
+}
+
+// SetTrack sets field value
+func (o *UpdateChannelAccountHistoryImportResponse) SetTrack(v string) {
+	o.Track = v
+}
+
+// GetPlatform returns the Platform field value
+func (o *UpdateChannelAccountHistoryImportResponse) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelAccountHistoryImportResponse) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *UpdateChannelAccountHistoryImportResponse) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetAccountSlot returns the AccountSlot field value
+func (o *UpdateChannelAccountHistoryImportResponse) GetAccountSlot() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AccountSlot
+}
+
+// GetAccountSlotOk returns a tuple with the AccountSlot field value
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelAccountHistoryImportResponse) GetAccountSlotOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AccountSlot, true
+}
+
+// SetAccountSlot sets field value
+func (o *UpdateChannelAccountHistoryImportResponse) SetAccountSlot(v float32) {
+	o.AccountSlot = v
+}
+
+// GetLabel returns the Label field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateChannelAccountHistoryImportResponse) GetLabel() string {
+	if o == nil || o.Label.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Label.Get()
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateChannelAccountHistoryImportResponse) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Label.Get(), o.Label.IsSet()
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *UpdateChannelAccountHistoryImportResponse) HasLabel() bool {
+	if o != nil && o.Label.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given NullableString and assigns it to the Label field.
+func (o *UpdateChannelAccountHistoryImportResponse) SetLabel(v string) {
+	o.Label.Set(&v)
+}
+// SetLabelNil sets the value for Label to be an explicit nil
+func (o *UpdateChannelAccountHistoryImportResponse) SetLabelNil() {
+	o.Label.Set(nil)
+}
+
+// UnsetLabel ensures that no value is present for Label, not even an explicit nil
+func (o *UpdateChannelAccountHistoryImportResponse) UnsetLabel() {
+	o.Label.Unset()
+}
+
+// GetDays returns the Days field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateChannelAccountHistoryImportResponse) GetDays() float32 {
+	if o == nil || o.Days.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Days.Get()
+}
+
+// GetDaysOk returns a tuple with the Days field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateChannelAccountHistoryImportResponse) GetDaysOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Days.Get(), o.Days.IsSet()
+}
+
+// HasDays returns a boolean if a field has been set.
+func (o *UpdateChannelAccountHistoryImportResponse) HasDays() bool {
+	if o != nil && o.Days.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDays gets a reference to the given NullableFloat32 and assigns it to the Days field.
+func (o *UpdateChannelAccountHistoryImportResponse) SetDays(v float32) {
+	o.Days.Set(&v)
+}
+// SetDaysNil sets the value for Days to be an explicit nil
+func (o *UpdateChannelAccountHistoryImportResponse) SetDaysNil() {
+	o.Days.Set(nil)
+}
+
+// UnsetDays ensures that no value is present for Days, not even an explicit nil
+func (o *UpdateChannelAccountHistoryImportResponse) UnsetDays() {
+	o.Days.Unset()
+}
+
+// GetChosen returns the Chosen field value
+func (o *UpdateChannelAccountHistoryImportResponse) GetChosen() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Chosen
+}
+
+// GetChosenOk returns a tuple with the Chosen field value
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelAccountHistoryImportResponse) GetChosenOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Chosen, true
+}
+
+// SetChosen sets field value
+func (o *UpdateChannelAccountHistoryImportResponse) SetChosen(v bool) {
+	o.Chosen = v
+}
+
+// GetSource returns the Source field value
+func (o *UpdateChannelAccountHistoryImportResponse) GetSource() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelAccountHistoryImportResponse) GetSourceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Source, true
+}
+
+// SetSource sets field value
+func (o *UpdateChannelAccountHistoryImportResponse) SetSource(v string) {
+	o.Source = v
+}
+
+// GetSetAt returns the SetAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateChannelAccountHistoryImportResponse) GetSetAt() string {
+	if o == nil || o.SetAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SetAt.Get()
+}
+
+// GetSetAtOk returns a tuple with the SetAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateChannelAccountHistoryImportResponse) GetSetAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SetAt.Get(), o.SetAt.IsSet()
+}
+
+// HasSetAt returns a boolean if a field has been set.
+func (o *UpdateChannelAccountHistoryImportResponse) HasSetAt() bool {
+	if o != nil && o.SetAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSetAt gets a reference to the given NullableString and assigns it to the SetAt field.
+func (o *UpdateChannelAccountHistoryImportResponse) SetSetAt(v string) {
+	o.SetAt.Set(&v)
+}
+// SetSetAtNil sets the value for SetAt to be an explicit nil
+func (o *UpdateChannelAccountHistoryImportResponse) SetSetAtNil() {
+	o.SetAt.Set(nil)
+}
+
+// UnsetSetAt ensures that no value is present for SetAt, not even an explicit nil
+func (o *UpdateChannelAccountHistoryImportResponse) UnsetSetAt() {
+	o.SetAt.Unset()
+}
+
+// GetBackfillPending returns the BackfillPending field value
+func (o *UpdateChannelAccountHistoryImportResponse) GetBackfillPending() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.BackfillPending
+}
+
+// GetBackfillPendingOk returns a tuple with the BackfillPending field value
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelAccountHistoryImportResponse) GetBackfillPendingOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BackfillPending, true
+}
+
+// SetBackfillPending sets field value
+func (o *UpdateChannelAccountHistoryImportResponse) SetBackfillPending(v bool) {
+	o.BackfillPending = v
+}
+
+func (o UpdateChannelAccountHistoryImportResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Backfill.IsSet() {
+		toSerialize["backfill"] = o.Backfill.Get()
+	}
+	if true {
+		toSerialize["accountId"] = o.AccountId
+	}
+	if true {
+		toSerialize["track"] = o.Track
+	}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if true {
+		toSerialize["accountSlot"] = o.AccountSlot
+	}
+	if o.Label.IsSet() {
+		toSerialize["label"] = o.Label.Get()
+	}
+	if o.Days.IsSet() {
+		toSerialize["days"] = o.Days.Get()
+	}
+	if true {
+		toSerialize["chosen"] = o.Chosen
+	}
+	if true {
+		toSerialize["source"] = o.Source
+	}
+	if o.SetAt.IsSet() {
+		toSerialize["setAt"] = o.SetAt.Get()
+	}
+	if true {
+		toSerialize["backfillPending"] = o.BackfillPending
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateChannelAccountHistoryImportResponse struct {
+	value *UpdateChannelAccountHistoryImportResponse
+	isSet bool
+}
+
+func (v NullableUpdateChannelAccountHistoryImportResponse) Get() *UpdateChannelAccountHistoryImportResponse {
+	return v.value
+}
+
+func (v *NullableUpdateChannelAccountHistoryImportResponse) Set(val *UpdateChannelAccountHistoryImportResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateChannelAccountHistoryImportResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateChannelAccountHistoryImportResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateChannelAccountHistoryImportResponse(val *UpdateChannelAccountHistoryImportResponse) *NullableUpdateChannelAccountHistoryImportResponse {
+	return &NullableUpdateChannelAccountHistoryImportResponse{value: val, isSet: true}
+}
+
+func (v NullableUpdateChannelAccountHistoryImportResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateChannelAccountHistoryImportResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateChannelAccountHistoryImportResponseBackfill struct for UpdateChannelAccountHistoryImportResponseBackfill
+type UpdateChannelAccountHistoryImportResponseBackfill struct {
+	PendingAccounts float32 `json:"pendingAccounts"`
+	LedgerFired bool `json:"ledgerFired"`
+	ListingsFired bool `json:"listingsFired"`
+	MessagesFired NullableBool `json:"messagesFired,omitempty"`
+}
+
+// NewUpdateChannelAccountHistoryImportResponseBackfill instantiates a new UpdateChannelAccountHistoryImportResponseBackfill object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateChannelAccountHistoryImportResponseBackfill(pendingAccounts float32, ledgerFired bool, listingsFired bool) *UpdateChannelAccountHistoryImportResponseBackfill {
+	this := UpdateChannelAccountHistoryImportResponseBackfill{}
+	this.PendingAccounts = pendingAccounts
+	this.LedgerFired = ledgerFired
+	this.ListingsFired = listingsFired
+	return &this
+}
+
+// NewUpdateChannelAccountHistoryImportResponseBackfillWithDefaults instantiates a new UpdateChannelAccountHistoryImportResponseBackfill object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateChannelAccountHistoryImportResponseBackfillWithDefaults() *UpdateChannelAccountHistoryImportResponseBackfill {
+	this := UpdateChannelAccountHistoryImportResponseBackfill{}
+	return &this
+}
+
+// GetPendingAccounts returns the PendingAccounts field value
+func (o *UpdateChannelAccountHistoryImportResponseBackfill) GetPendingAccounts() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PendingAccounts
+}
+
+// GetPendingAccountsOk returns a tuple with the PendingAccounts field value
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelAccountHistoryImportResponseBackfill) GetPendingAccountsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PendingAccounts, true
+}
+
+// SetPendingAccounts sets field value
+func (o *UpdateChannelAccountHistoryImportResponseBackfill) SetPendingAccounts(v float32) {
+	o.PendingAccounts = v
+}
+
+// GetLedgerFired returns the LedgerFired field value
+func (o *UpdateChannelAccountHistoryImportResponseBackfill) GetLedgerFired() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.LedgerFired
+}
+
+// GetLedgerFiredOk returns a tuple with the LedgerFired field value
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelAccountHistoryImportResponseBackfill) GetLedgerFiredOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LedgerFired, true
+}
+
+// SetLedgerFired sets field value
+func (o *UpdateChannelAccountHistoryImportResponseBackfill) SetLedgerFired(v bool) {
+	o.LedgerFired = v
+}
+
+// GetListingsFired returns the ListingsFired field value
+func (o *UpdateChannelAccountHistoryImportResponseBackfill) GetListingsFired() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ListingsFired
+}
+
+// GetListingsFiredOk returns a tuple with the ListingsFired field value
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelAccountHistoryImportResponseBackfill) GetListingsFiredOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ListingsFired, true
+}
+
+// SetListingsFired sets field value
+func (o *UpdateChannelAccountHistoryImportResponseBackfill) SetListingsFired(v bool) {
+	o.ListingsFired = v
+}
+
+// GetMessagesFired returns the MessagesFired field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateChannelAccountHistoryImportResponseBackfill) GetMessagesFired() bool {
+	if o == nil || o.MessagesFired.Get() == nil {
+		var ret bool
+		return ret
+	}
+	return *o.MessagesFired.Get()
+}
+
+// GetMessagesFiredOk returns a tuple with the MessagesFired field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateChannelAccountHistoryImportResponseBackfill) GetMessagesFiredOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MessagesFired.Get(), o.MessagesFired.IsSet()
+}
+
+// HasMessagesFired returns a boolean if a field has been set.
+func (o *UpdateChannelAccountHistoryImportResponseBackfill) HasMessagesFired() bool {
+	if o != nil && o.MessagesFired.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMessagesFired gets a reference to the given NullableBool and assigns it to the MessagesFired field.
+func (o *UpdateChannelAccountHistoryImportResponseBackfill) SetMessagesFired(v bool) {
+	o.MessagesFired.Set(&v)
+}
+// SetMessagesFiredNil sets the value for MessagesFired to be an explicit nil
+func (o *UpdateChannelAccountHistoryImportResponseBackfill) SetMessagesFiredNil() {
+	o.MessagesFired.Set(nil)
+}
+
+// UnsetMessagesFired ensures that no value is present for MessagesFired, not even an explicit nil
+func (o *UpdateChannelAccountHistoryImportResponseBackfill) UnsetMessagesFired() {
+	o.MessagesFired.Unset()
+}
+
+func (o UpdateChannelAccountHistoryImportResponseBackfill) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["pendingAccounts"] = o.PendingAccounts
+	}
+	if true {
+		toSerialize["ledgerFired"] = o.LedgerFired
+	}
+	if true {
+		toSerialize["listingsFired"] = o.ListingsFired
+	}
+	if o.MessagesFired.IsSet() {
+		toSerialize["messagesFired"] = o.MessagesFired.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateChannelAccountHistoryImportResponseBackfill struct {
+	value *UpdateChannelAccountHistoryImportResponseBackfill
+	isSet bool
+}
+
+func (v NullableUpdateChannelAccountHistoryImportResponseBackfill) Get() *UpdateChannelAccountHistoryImportResponseBackfill {
+	return v.value
+}
+
+func (v *NullableUpdateChannelAccountHistoryImportResponseBackfill) Set(val *UpdateChannelAccountHistoryImportResponseBackfill) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateChannelAccountHistoryImportResponseBackfill) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateChannelAccountHistoryImportResponseBackfill) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateChannelAccountHistoryImportResponseBackfill(val *UpdateChannelAccountHistoryImportResponseBackfill) *NullableUpdateChannelAccountHistoryImportResponseBackfill {
+	return &NullableUpdateChannelAccountHistoryImportResponseBackfill{value: val, isSet: true}
+}
+
+func (v NullableUpdateChannelAccountHistoryImportResponseBackfill) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateChannelAccountHistoryImportResponseBackfill) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateChannelInventoryRequest struct for UpdateChannelInventoryRequest
+type UpdateChannelInventoryRequest struct {
+	QuantityCap NullableFloat32 `json:"quantityCap,omitempty"`
+	QuantityBuffer *float32 `json:"quantityBuffer,omitempty"`
+	SyncQuantity *bool `json:"syncQuantity,omitempty"`
+	OutOfStockAction *string `json:"outOfStockAction,omitempty"`
+	ExcludedListingIds []string `json:"excludedListingIds,omitempty"`
+	ExcludedCategories []string `json:"excludedCategories,omitempty"`
+	ExcludedSetIds []string `json:"excludedSetIds,omitempty"`
+	// \"Republish automatically when stock returns\" for this account.
+	AutoRepublish *bool `json:"autoRepublish,omitempty"`
+}
+
+// NewUpdateChannelInventoryRequest instantiates a new UpdateChannelInventoryRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateChannelInventoryRequest() *UpdateChannelInventoryRequest {
+	this := UpdateChannelInventoryRequest{}
+	return &this
+}
+
+// NewUpdateChannelInventoryRequestWithDefaults instantiates a new UpdateChannelInventoryRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateChannelInventoryRequestWithDefaults() *UpdateChannelInventoryRequest {
+	this := UpdateChannelInventoryRequest{}
+	return &this
+}
+
+// GetQuantityCap returns the QuantityCap field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateChannelInventoryRequest) GetQuantityCap() float32 {
+	if o == nil || o.QuantityCap.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.QuantityCap.Get()
+}
+
+// GetQuantityCapOk returns a tuple with the QuantityCap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateChannelInventoryRequest) GetQuantityCapOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.QuantityCap.Get(), o.QuantityCap.IsSet()
+}
+
+// HasQuantityCap returns a boolean if a field has been set.
+func (o *UpdateChannelInventoryRequest) HasQuantityCap() bool {
+	if o != nil && o.QuantityCap.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetQuantityCap gets a reference to the given NullableFloat32 and assigns it to the QuantityCap field.
+func (o *UpdateChannelInventoryRequest) SetQuantityCap(v float32) {
+	o.QuantityCap.Set(&v)
+}
+// SetQuantityCapNil sets the value for QuantityCap to be an explicit nil
+func (o *UpdateChannelInventoryRequest) SetQuantityCapNil() {
+	o.QuantityCap.Set(nil)
+}
+
+// UnsetQuantityCap ensures that no value is present for QuantityCap, not even an explicit nil
+func (o *UpdateChannelInventoryRequest) UnsetQuantityCap() {
+	o.QuantityCap.Unset()
+}
+
+// GetQuantityBuffer returns the QuantityBuffer field value if set, zero value otherwise.
+func (o *UpdateChannelInventoryRequest) GetQuantityBuffer() float32 {
+	if o == nil || o.QuantityBuffer == nil {
+		var ret float32
+		return ret
+	}
+	return *o.QuantityBuffer
+}
+
+// GetQuantityBufferOk returns a tuple with the QuantityBuffer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelInventoryRequest) GetQuantityBufferOk() (*float32, bool) {
+	if o == nil || o.QuantityBuffer == nil {
+		return nil, false
+	}
+	return o.QuantityBuffer, true
+}
+
+// HasQuantityBuffer returns a boolean if a field has been set.
+func (o *UpdateChannelInventoryRequest) HasQuantityBuffer() bool {
+	if o != nil && o.QuantityBuffer != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetQuantityBuffer gets a reference to the given float32 and assigns it to the QuantityBuffer field.
+func (o *UpdateChannelInventoryRequest) SetQuantityBuffer(v float32) {
+	o.QuantityBuffer = &v
+}
+
+// GetSyncQuantity returns the SyncQuantity field value if set, zero value otherwise.
+func (o *UpdateChannelInventoryRequest) GetSyncQuantity() bool {
+	if o == nil || o.SyncQuantity == nil {
+		var ret bool
+		return ret
+	}
+	return *o.SyncQuantity
+}
+
+// GetSyncQuantityOk returns a tuple with the SyncQuantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelInventoryRequest) GetSyncQuantityOk() (*bool, bool) {
+	if o == nil || o.SyncQuantity == nil {
+		return nil, false
+	}
+	return o.SyncQuantity, true
+}
+
+// HasSyncQuantity returns a boolean if a field has been set.
+func (o *UpdateChannelInventoryRequest) HasSyncQuantity() bool {
+	if o != nil && o.SyncQuantity != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSyncQuantity gets a reference to the given bool and assigns it to the SyncQuantity field.
+func (o *UpdateChannelInventoryRequest) SetSyncQuantity(v bool) {
+	o.SyncQuantity = &v
+}
+
+// GetOutOfStockAction returns the OutOfStockAction field value if set, zero value otherwise.
+func (o *UpdateChannelInventoryRequest) GetOutOfStockAction() string {
+	if o == nil || o.OutOfStockAction == nil {
+		var ret string
+		return ret
+	}
+	return *o.OutOfStockAction
+}
+
+// GetOutOfStockActionOk returns a tuple with the OutOfStockAction field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelInventoryRequest) GetOutOfStockActionOk() (*string, bool) {
+	if o == nil || o.OutOfStockAction == nil {
+		return nil, false
+	}
+	return o.OutOfStockAction, true
+}
+
+// HasOutOfStockAction returns a boolean if a field has been set.
+func (o *UpdateChannelInventoryRequest) HasOutOfStockAction() bool {
+	if o != nil && o.OutOfStockAction != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetOutOfStockAction gets a reference to the given string and assigns it to the OutOfStockAction field.
+func (o *UpdateChannelInventoryRequest) SetOutOfStockAction(v string) {
+	o.OutOfStockAction = &v
+}
+
+// GetExcludedListingIds returns the ExcludedListingIds field value if set, zero value otherwise.
+func (o *UpdateChannelInventoryRequest) GetExcludedListingIds() []string {
+	if o == nil || o.ExcludedListingIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.ExcludedListingIds
+}
+
+// GetExcludedListingIdsOk returns a tuple with the ExcludedListingIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelInventoryRequest) GetExcludedListingIdsOk() ([]string, bool) {
+	if o == nil || o.ExcludedListingIds == nil {
+		return nil, false
+	}
+	return o.ExcludedListingIds, true
+}
+
+// HasExcludedListingIds returns a boolean if a field has been set.
+func (o *UpdateChannelInventoryRequest) HasExcludedListingIds() bool {
+	if o != nil && o.ExcludedListingIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExcludedListingIds gets a reference to the given []string and assigns it to the ExcludedListingIds field.
+func (o *UpdateChannelInventoryRequest) SetExcludedListingIds(v []string) {
+	o.ExcludedListingIds = v
+}
+
+// GetExcludedCategories returns the ExcludedCategories field value if set, zero value otherwise.
+func (o *UpdateChannelInventoryRequest) GetExcludedCategories() []string {
+	if o == nil || o.ExcludedCategories == nil {
+		var ret []string
+		return ret
+	}
+	return o.ExcludedCategories
+}
+
+// GetExcludedCategoriesOk returns a tuple with the ExcludedCategories field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelInventoryRequest) GetExcludedCategoriesOk() ([]string, bool) {
+	if o == nil || o.ExcludedCategories == nil {
+		return nil, false
+	}
+	return o.ExcludedCategories, true
+}
+
+// HasExcludedCategories returns a boolean if a field has been set.
+func (o *UpdateChannelInventoryRequest) HasExcludedCategories() bool {
+	if o != nil && o.ExcludedCategories != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExcludedCategories gets a reference to the given []string and assigns it to the ExcludedCategories field.
+func (o *UpdateChannelInventoryRequest) SetExcludedCategories(v []string) {
+	o.ExcludedCategories = v
+}
+
+// GetExcludedSetIds returns the ExcludedSetIds field value if set, zero value otherwise.
+func (o *UpdateChannelInventoryRequest) GetExcludedSetIds() []string {
+	if o == nil || o.ExcludedSetIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.ExcludedSetIds
+}
+
+// GetExcludedSetIdsOk returns a tuple with the ExcludedSetIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelInventoryRequest) GetExcludedSetIdsOk() ([]string, bool) {
+	if o == nil || o.ExcludedSetIds == nil {
+		return nil, false
+	}
+	return o.ExcludedSetIds, true
+}
+
+// HasExcludedSetIds returns a boolean if a field has been set.
+func (o *UpdateChannelInventoryRequest) HasExcludedSetIds() bool {
+	if o != nil && o.ExcludedSetIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExcludedSetIds gets a reference to the given []string and assigns it to the ExcludedSetIds field.
+func (o *UpdateChannelInventoryRequest) SetExcludedSetIds(v []string) {
+	o.ExcludedSetIds = v
+}
+
+// GetAutoRepublish returns the AutoRepublish field value if set, zero value otherwise.
+func (o *UpdateChannelInventoryRequest) GetAutoRepublish() bool {
+	if o == nil || o.AutoRepublish == nil {
+		var ret bool
+		return ret
+	}
+	return *o.AutoRepublish
+}
+
+// GetAutoRepublishOk returns a tuple with the AutoRepublish field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateChannelInventoryRequest) GetAutoRepublishOk() (*bool, bool) {
+	if o == nil || o.AutoRepublish == nil {
+		return nil, false
+	}
+	return o.AutoRepublish, true
+}
+
+// HasAutoRepublish returns a boolean if a field has been set.
+func (o *UpdateChannelInventoryRequest) HasAutoRepublish() bool {
+	if o != nil && o.AutoRepublish != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoRepublish gets a reference to the given bool and assigns it to the AutoRepublish field.
+func (o *UpdateChannelInventoryRequest) SetAutoRepublish(v bool) {
+	o.AutoRepublish = &v
+}
+
+func (o UpdateChannelInventoryRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.QuantityCap.IsSet() {
+		toSerialize["quantityCap"] = o.QuantityCap.Get()
+	}
+	if o.QuantityBuffer != nil {
+		toSerialize["quantityBuffer"] = o.QuantityBuffer
+	}
+	if o.SyncQuantity != nil {
+		toSerialize["syncQuantity"] = o.SyncQuantity
+	}
+	if o.OutOfStockAction != nil {
+		toSerialize["outOfStockAction"] = o.OutOfStockAction
+	}
+	if o.ExcludedListingIds != nil {
+		toSerialize["excludedListingIds"] = o.ExcludedListingIds
+	}
+	if o.ExcludedCategories != nil {
+		toSerialize["excludedCategories"] = o.ExcludedCategories
+	}
+	if o.ExcludedSetIds != nil {
+		toSerialize["excludedSetIds"] = o.ExcludedSetIds
+	}
+	if o.AutoRepublish != nil {
+		toSerialize["autoRepublish"] = o.AutoRepublish
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateChannelInventoryRequest struct {
+	value *UpdateChannelInventoryRequest
+	isSet bool
+}
+
+func (v NullableUpdateChannelInventoryRequest) Get() *UpdateChannelInventoryRequest {
+	return v.value
+}
+
+func (v *NullableUpdateChannelInventoryRequest) Set(val *UpdateChannelInventoryRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateChannelInventoryRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateChannelInventoryRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateChannelInventoryRequest(val *UpdateChannelInventoryRequest) *NullableUpdateChannelInventoryRequest {
+	return &NullableUpdateChannelInventoryRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateChannelInventoryRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateChannelInventoryRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

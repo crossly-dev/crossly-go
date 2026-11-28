@@ -32,7 +32,7 @@ Method | HTTP request | Description
 
 ## CreateInboxAiSuggest
 
-> CreateInboxAiSuggestResponse CreateInboxAiSuggest(ctx).Execute()
+> CreateInboxAiSuggestResponse CreateInboxAiSuggest(ctx).CreateInboxAiSuggestRequest(createInboxAiSuggestRequest).Execute()
 
 AI reply suggestion for a conversation.
 
@@ -49,10 +49,11 @@ import (
 )
 
 func main() {
+    createInboxAiSuggestRequest := *openapiclient.NewCreateInboxAiSuggestRequest("ConversationId_example") // CreateInboxAiSuggestRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InboxApi.CreateInboxAiSuggest(context.Background()).Execute()
+    resp, r, err := apiClient.InboxApi.CreateInboxAiSuggest(context.Background()).CreateInboxAiSuggestRequest(createInboxAiSuggestRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InboxApi.CreateInboxAiSuggest``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -64,12 +65,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateInboxAiSuggestRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInboxAiSuggestRequest** | **CreateInboxAiSuggestRequest** |  | 
 
 ### Return type
 
@@ -81,7 +86,7 @@ Other parameters are passed through a pointer to a apiCreateInboxAiSuggestReques
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -90,7 +95,7 @@ Other parameters are passed through a pointer to a apiCreateInboxAiSuggestReques
 
 ## CreateInboxCannedResponse
 
-> CreateInboxCannedResponseResponse CreateInboxCannedResponse(ctx).Execute()
+> CreateInboxCannedResponseResponse CreateInboxCannedResponse(ctx).CreateInboxCannedResponseRequest(createInboxCannedResponseRequest).Execute()
 
 Create a canned response (added to the end of the list).
 
@@ -107,10 +112,11 @@ import (
 )
 
 func main() {
+    createInboxCannedResponseRequest := *openapiclient.NewCreateInboxCannedResponseRequest("Name_example", "Body_example") // CreateInboxCannedResponseRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InboxApi.CreateInboxCannedResponse(context.Background()).Execute()
+    resp, r, err := apiClient.InboxApi.CreateInboxCannedResponse(context.Background()).CreateInboxCannedResponseRequest(createInboxCannedResponseRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InboxApi.CreateInboxCannedResponse``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -122,12 +128,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateInboxCannedResponseRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInboxCannedResponseRequest** | **CreateInboxCannedResponseRequest** |  | 
 
 ### Return type
 
@@ -139,7 +149,7 @@ Other parameters are passed through a pointer to a apiCreateInboxCannedResponseR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -148,7 +158,7 @@ Other parameters are passed through a pointer to a apiCreateInboxCannedResponseR
 
 ## CreateInboxConversationBulk
 
-> CreateInboxConversationBulkResponse CreateInboxConversationBulk(ctx).Execute()
+> CreateInboxConversationBulkResponse CreateInboxConversationBulk(ctx).CreateInboxConversationBulkRequest(createInboxConversationBulkRequest).Execute()
 
 Bulk mark read / mark unread / soft-delete conversations.
 
@@ -165,10 +175,11 @@ import (
 )
 
 func main() {
+    createInboxConversationBulkRequest := *openapiclient.NewCreateInboxConversationBulkRequest([]string{"ConversationIds_example"}, "Action_example") // CreateInboxConversationBulkRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InboxApi.CreateInboxConversationBulk(context.Background()).Execute()
+    resp, r, err := apiClient.InboxApi.CreateInboxConversationBulk(context.Background()).CreateInboxConversationBulkRequest(createInboxConversationBulkRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InboxApi.CreateInboxConversationBulk``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -180,12 +191,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateInboxConversationBulkRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInboxConversationBulkRequest** | **CreateInboxConversationBulkRequest** |  | 
 
 ### Return type
 
@@ -197,7 +212,7 @@ Other parameters are passed through a pointer to a apiCreateInboxConversationBul
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -206,7 +221,7 @@ Other parameters are passed through a pointer to a apiCreateInboxConversationBul
 
 ## CreateInboxConversationBulkAiRespond
 
-> CreateInboxConversationBulkAiRespondResponse CreateInboxConversationBulkAiRespond(ctx).Execute()
+> CreateInboxConversationBulkAiRespondResponse CreateInboxConversationBulkAiRespond(ctx).CreateInboxConversationBulkAiRespondRequest(createInboxConversationBulkAiRespondRequest).Execute()
 
 AI reply suggestion for multiple conversations — draft or send.
 
@@ -223,10 +238,11 @@ import (
 )
 
 func main() {
+    createInboxConversationBulkAiRespondRequest := *openapiclient.NewCreateInboxConversationBulkAiRespondRequest([]string{"ConversationIds_example"}, "Mode_example") // CreateInboxConversationBulkAiRespondRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InboxApi.CreateInboxConversationBulkAiRespond(context.Background()).Execute()
+    resp, r, err := apiClient.InboxApi.CreateInboxConversationBulkAiRespond(context.Background()).CreateInboxConversationBulkAiRespondRequest(createInboxConversationBulkAiRespondRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InboxApi.CreateInboxConversationBulkAiRespond``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -238,12 +254,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateInboxConversationBulkAiRespondRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInboxConversationBulkAiRespondRequest** | **CreateInboxConversationBulkAiRespondRequest** |  | 
 
 ### Return type
 
@@ -255,7 +275,7 @@ Other parameters are passed through a pointer to a apiCreateInboxConversationBul
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -264,7 +284,7 @@ Other parameters are passed through a pointer to a apiCreateInboxConversationBul
 
 ## CreateInboxConversationOfferAction
 
-> UpdateInboxConversationResponse CreateInboxConversationOfferAction(ctx, id).Execute()
+> UpdateInboxConversationResponse CreateInboxConversationOfferAction(ctx, id).CreateInboxConversationOfferActionRequest(createInboxConversationOfferActionRequest).Execute()
 
 Accept / counter / decline an active offer on a conversation.
 
@@ -282,10 +302,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createInboxConversationOfferActionRequest := *openapiclient.NewCreateInboxConversationOfferActionRequest("Action_example") // CreateInboxConversationOfferActionRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InboxApi.CreateInboxConversationOfferAction(context.Background(), id).Execute()
+    resp, r, err := apiClient.InboxApi.CreateInboxConversationOfferAction(context.Background(), id).CreateInboxConversationOfferActionRequest(createInboxConversationOfferActionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InboxApi.CreateInboxConversationOfferAction``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -311,6 +332,7 @@ Other parameters are passed through a pointer to a apiCreateInboxConversationOff
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createInboxConversationOfferActionRequest** | **CreateInboxConversationOfferActionRequest** |  | 
 
 ### Return type
 
@@ -322,7 +344,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -398,7 +420,7 @@ Name | Type | Description  | Notes
 
 ## CreateInboxOffer
 
-> CreateInboxOfferResponse CreateInboxOffer(ctx, id).Execute()
+> CreateInboxOfferResponse CreateInboxOffer(ctx, id).CreateInboxOfferRequest(createInboxOfferRequest).Execute()
 
 Accept, counter, or decline an offer on a conversation.
 
@@ -416,10 +438,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createInboxOfferRequest := *openapiclient.NewCreateInboxOfferRequest("Action_example") // CreateInboxOfferRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InboxApi.CreateInboxOffer(context.Background(), id).Execute()
+    resp, r, err := apiClient.InboxApi.CreateInboxOffer(context.Background(), id).CreateInboxOfferRequest(createInboxOfferRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InboxApi.CreateInboxOffer``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -445,6 +468,7 @@ Other parameters are passed through a pointer to a apiCreateInboxOfferRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createInboxOfferRequest** | **CreateInboxOfferRequest** |  | 
 
 ### Return type
 
@@ -456,7 +480,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -465,7 +489,7 @@ Name | Type | Description  | Notes
 
 ## CreateInboxReply
 
-> CreateInboxReplyResponse CreateInboxReply(ctx, id).Execute()
+> CreateInboxReplyResponse CreateInboxReply(ctx, id).BodyRequest(bodyRequest).Execute()
 
 Send a reply to a conversation thread.
 
@@ -483,10 +507,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    bodyRequest := *openapiclient.NewBodyRequest("Body_example") // BodyRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InboxApi.CreateInboxReply(context.Background(), id).Execute()
+    resp, r, err := apiClient.InboxApi.CreateInboxReply(context.Background(), id).BodyRequest(bodyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InboxApi.CreateInboxReply``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -512,6 +537,7 @@ Other parameters are passed through a pointer to a apiCreateInboxReplyRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **bodyRequest** | **BodyRequest** |  | 
 
 ### Return type
 
@@ -523,7 +549,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -601,7 +627,7 @@ Name | Type | Description  | Notes
 
 ## CreateVideoRequestAnswer
 
-> CreateVideoRequestAnswerResponse CreateVideoRequestAnswer(ctx, id).Execute()
+> CreateVideoRequestAnswerResponse CreateVideoRequestAnswer(ctx, id).CreateVideoRequestAnswerRequest(createVideoRequestAnswerRequest).Execute()
 
 Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
 
@@ -619,10 +645,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVideoRequestAnswerRequest := *openapiclient.NewCreateVideoRequestAnswerRequest("VideoUrl_example") // CreateVideoRequestAnswerRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InboxApi.CreateVideoRequestAnswer(context.Background(), id).Execute()
+    resp, r, err := apiClient.InboxApi.CreateVideoRequestAnswer(context.Background(), id).CreateVideoRequestAnswerRequest(createVideoRequestAnswerRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InboxApi.CreateVideoRequestAnswer``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -648,6 +675,7 @@ Other parameters are passed through a pointer to a apiCreateVideoRequestAnswerRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVideoRequestAnswerRequest** | **CreateVideoRequestAnswerRequest** |  | 
 
 ### Return type
 
@@ -659,7 +687,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -668,7 +696,7 @@ Name | Type | Description  | Notes
 
 ## CreateVideoRequestDecline
 
-> CreateVideoRequestAnswerResponse CreateVideoRequestDecline(ctx, id).Execute()
+> CreateVideoRequestAnswerResponse CreateVideoRequestDecline(ctx, id).CreateVideoRequestDeclineRequest(createVideoRequestDeclineRequest).Execute()
 
 Decline a video request, with an optional note to the buyer.
 
@@ -686,10 +714,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createVideoRequestDeclineRequest := *openapiclient.NewCreateVideoRequestDeclineRequest() // CreateVideoRequestDeclineRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InboxApi.CreateVideoRequestDecline(context.Background(), id).Execute()
+    resp, r, err := apiClient.InboxApi.CreateVideoRequestDecline(context.Background(), id).CreateVideoRequestDeclineRequest(createVideoRequestDeclineRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InboxApi.CreateVideoRequestDecline``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -715,6 +744,7 @@ Other parameters are passed through a pointer to a apiCreateVideoRequestDeclineR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createVideoRequestDeclineRequest** | **CreateVideoRequestDeclineRequest** |  | 
 
 ### Return type
 
@@ -726,7 +756,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -735,7 +765,7 @@ Name | Type | Description  | Notes
 
 ## CreateVideoRequestUploadUrl
 
-> CreateVideoRequestUploadUrlResponse CreateVideoRequestUploadUrl(ctx).Execute()
+> CreateVideoRequestUploadUrlResponse CreateVideoRequestUploadUrl(ctx).CreateFundingInvoiceFileRequest(createFundingInvoiceFileRequest).Execute()
 
 A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
 
@@ -752,10 +782,11 @@ import (
 )
 
 func main() {
+    createFundingInvoiceFileRequest := *openapiclient.NewCreateFundingInvoiceFileRequest("FileName_example", "ContentType_example", float32(123)) // CreateFundingInvoiceFileRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InboxApi.CreateVideoRequestUploadUrl(context.Background()).Execute()
+    resp, r, err := apiClient.InboxApi.CreateVideoRequestUploadUrl(context.Background()).CreateFundingInvoiceFileRequest(createFundingInvoiceFileRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InboxApi.CreateVideoRequestUploadUrl``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -767,12 +798,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateVideoRequestUploadUrlRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingInvoiceFileRequest** | **CreateFundingInvoiceFileRequest** |  | 
 
 ### Return type
 
@@ -784,7 +819,7 @@ Other parameters are passed through a pointer to a apiCreateVideoRequestUploadUr
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1233,7 +1268,7 @@ Name | Type | Description  | Notes
 
 ## ListVideoRequests
 
-> ListVideoRequestsResponse ListVideoRequests(ctx).Execute()
+> ListVideoRequestsResponse ListVideoRequests(ctx).Status(status).Execute()
 
 Buyers asking for a video of your items. status: open (default), answered, declined or all.
 
@@ -1250,10 +1285,11 @@ import (
 )
 
 func main() {
+    status := "status_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InboxApi.ListVideoRequests(context.Background()).Execute()
+    resp, r, err := apiClient.InboxApi.ListVideoRequests(context.Background()).Status(status).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InboxApi.ListVideoRequests``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1265,12 +1301,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListVideoRequestsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string** |  | 
 
 ### Return type
 
@@ -1291,7 +1331,7 @@ Other parameters are passed through a pointer to a apiListVideoRequestsRequest s
 
 ## UpdateInboxCannedResponse
 
-> CreateInboxCannedResponseResponse UpdateInboxCannedResponse(ctx, id).Execute()
+> CreateInboxCannedResponseResponse UpdateInboxCannedResponse(ctx, id).UpdateInboxCannedResponseRequest(updateInboxCannedResponseRequest).Execute()
 
 Update a canned response.
 
@@ -1309,10 +1349,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateInboxCannedResponseRequest := *openapiclient.NewUpdateInboxCannedResponseRequest() // UpdateInboxCannedResponseRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InboxApi.UpdateInboxCannedResponse(context.Background(), id).Execute()
+    resp, r, err := apiClient.InboxApi.UpdateInboxCannedResponse(context.Background(), id).UpdateInboxCannedResponseRequest(updateInboxCannedResponseRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InboxApi.UpdateInboxCannedResponse``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1338,6 +1379,7 @@ Other parameters are passed through a pointer to a apiUpdateInboxCannedResponseR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateInboxCannedResponseRequest** | **UpdateInboxCannedResponseRequest** |  | 
 
 ### Return type
 
@@ -1349,7 +1391,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1423,7 +1465,7 @@ Name | Type | Description  | Notes
 
 ## UpdateInboxConversation
 
-> UpdateInboxConversationResponse UpdateInboxConversation(ctx, id).Execute()
+> UpdateInboxConversationResponse UpdateInboxConversation(ctx, id).UpdateInboxConversationRequest(updateInboxConversationRequest).Execute()
 
 Mark read / change status / close conversation.
 
@@ -1441,10 +1483,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateInboxConversationRequest := *openapiclient.NewUpdateInboxConversationRequest() // UpdateInboxConversationRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.InboxApi.UpdateInboxConversation(context.Background(), id).Execute()
+    resp, r, err := apiClient.InboxApi.UpdateInboxConversation(context.Background(), id).UpdateInboxConversationRequest(updateInboxConversationRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `InboxApi.UpdateInboxConversation``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1470,6 +1513,7 @@ Other parameters are passed through a pointer to a apiUpdateInboxConversationReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateInboxConversationRequest** | **UpdateInboxConversationRequest** |  | 
 
 ### Return type
 
@@ -1481,7 +1525,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

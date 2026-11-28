@@ -15,6 +15,802 @@ import (
 	"time"
 )
 
+// CreateFieldRulePreviewRequest struct for CreateFieldRulePreviewRequest
+type CreateFieldRulePreviewRequest struct {
+	Platform string `json:"platform"`
+	AccountSlot NullableFloat32 `json:"accountSlot,omitempty"`
+	// Preview against a real listing…
+	ListingId *string `json:"listingId,omitempty"`
+	// …or an inline sample (title/description/brand/price/category/tags/…).
+	Sample map[string]interface{} `json:"sample,omitempty"`
+	// Unsaved draft rules to preview instead of the stored ones.
+	Rules []CreateFieldRulePreviewRequestRules `json:"rules,omitempty"`
+}
+
+// NewCreateFieldRulePreviewRequest instantiates a new CreateFieldRulePreviewRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateFieldRulePreviewRequest(platform string) *CreateFieldRulePreviewRequest {
+	this := CreateFieldRulePreviewRequest{}
+	this.Platform = platform
+	return &this
+}
+
+// NewCreateFieldRulePreviewRequestWithDefaults instantiates a new CreateFieldRulePreviewRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateFieldRulePreviewRequestWithDefaults() *CreateFieldRulePreviewRequest {
+	this := CreateFieldRulePreviewRequest{}
+	return &this
+}
+
+// GetPlatform returns the Platform field value
+func (o *CreateFieldRulePreviewRequest) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRulePreviewRequest) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *CreateFieldRulePreviewRequest) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetAccountSlot returns the AccountSlot field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateFieldRulePreviewRequest) GetAccountSlot() float32 {
+	if o == nil || o.AccountSlot.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AccountSlot.Get()
+}
+
+// GetAccountSlotOk returns a tuple with the AccountSlot field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateFieldRulePreviewRequest) GetAccountSlotOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AccountSlot.Get(), o.AccountSlot.IsSet()
+}
+
+// HasAccountSlot returns a boolean if a field has been set.
+func (o *CreateFieldRulePreviewRequest) HasAccountSlot() bool {
+	if o != nil && o.AccountSlot.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountSlot gets a reference to the given NullableFloat32 and assigns it to the AccountSlot field.
+func (o *CreateFieldRulePreviewRequest) SetAccountSlot(v float32) {
+	o.AccountSlot.Set(&v)
+}
+// SetAccountSlotNil sets the value for AccountSlot to be an explicit nil
+func (o *CreateFieldRulePreviewRequest) SetAccountSlotNil() {
+	o.AccountSlot.Set(nil)
+}
+
+// UnsetAccountSlot ensures that no value is present for AccountSlot, not even an explicit nil
+func (o *CreateFieldRulePreviewRequest) UnsetAccountSlot() {
+	o.AccountSlot.Unset()
+}
+
+// GetListingId returns the ListingId field value if set, zero value otherwise.
+func (o *CreateFieldRulePreviewRequest) GetListingId() string {
+	if o == nil || o.ListingId == nil {
+		var ret string
+		return ret
+	}
+	return *o.ListingId
+}
+
+// GetListingIdOk returns a tuple with the ListingId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRulePreviewRequest) GetListingIdOk() (*string, bool) {
+	if o == nil || o.ListingId == nil {
+		return nil, false
+	}
+	return o.ListingId, true
+}
+
+// HasListingId returns a boolean if a field has been set.
+func (o *CreateFieldRulePreviewRequest) HasListingId() bool {
+	if o != nil && o.ListingId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetListingId gets a reference to the given string and assigns it to the ListingId field.
+func (o *CreateFieldRulePreviewRequest) SetListingId(v string) {
+	o.ListingId = &v
+}
+
+// GetSample returns the Sample field value if set, zero value otherwise.
+func (o *CreateFieldRulePreviewRequest) GetSample() map[string]interface{} {
+	if o == nil || o.Sample == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Sample
+}
+
+// GetSampleOk returns a tuple with the Sample field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRulePreviewRequest) GetSampleOk() (map[string]interface{}, bool) {
+	if o == nil || o.Sample == nil {
+		return nil, false
+	}
+	return o.Sample, true
+}
+
+// HasSample returns a boolean if a field has been set.
+func (o *CreateFieldRulePreviewRequest) HasSample() bool {
+	if o != nil && o.Sample != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSample gets a reference to the given map[string]interface{} and assigns it to the Sample field.
+func (o *CreateFieldRulePreviewRequest) SetSample(v map[string]interface{}) {
+	o.Sample = v
+}
+
+// GetRules returns the Rules field value if set, zero value otherwise.
+func (o *CreateFieldRulePreviewRequest) GetRules() []CreateFieldRulePreviewRequestRules {
+	if o == nil || o.Rules == nil {
+		var ret []CreateFieldRulePreviewRequestRules
+		return ret
+	}
+	return o.Rules
+}
+
+// GetRulesOk returns a tuple with the Rules field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRulePreviewRequest) GetRulesOk() ([]CreateFieldRulePreviewRequestRules, bool) {
+	if o == nil || o.Rules == nil {
+		return nil, false
+	}
+	return o.Rules, true
+}
+
+// HasRules returns a boolean if a field has been set.
+func (o *CreateFieldRulePreviewRequest) HasRules() bool {
+	if o != nil && o.Rules != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRules gets a reference to the given []CreateFieldRulePreviewRequestRules and assigns it to the Rules field.
+func (o *CreateFieldRulePreviewRequest) SetRules(v []CreateFieldRulePreviewRequestRules) {
+	o.Rules = v
+}
+
+func (o CreateFieldRulePreviewRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if o.AccountSlot.IsSet() {
+		toSerialize["accountSlot"] = o.AccountSlot.Get()
+	}
+	if o.ListingId != nil {
+		toSerialize["listingId"] = o.ListingId
+	}
+	if o.Sample != nil {
+		toSerialize["sample"] = o.Sample
+	}
+	if o.Rules != nil {
+		toSerialize["rules"] = o.Rules
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateFieldRulePreviewRequest struct {
+	value *CreateFieldRulePreviewRequest
+	isSet bool
+}
+
+func (v NullableCreateFieldRulePreviewRequest) Get() *CreateFieldRulePreviewRequest {
+	return v.value
+}
+
+func (v *NullableCreateFieldRulePreviewRequest) Set(val *CreateFieldRulePreviewRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateFieldRulePreviewRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateFieldRulePreviewRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateFieldRulePreviewRequest(val *CreateFieldRulePreviewRequest) *NullableCreateFieldRulePreviewRequest {
+	return &NullableCreateFieldRulePreviewRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateFieldRulePreviewRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateFieldRulePreviewRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateFieldRulePreviewRequestRules struct for CreateFieldRulePreviewRequestRules
+type CreateFieldRulePreviewRequestRules struct {
+	Name string `json:"name"`
+	Platform string `json:"platform"`
+	Target string `json:"target"`
+	Actions []interface{} `json:"actions"`
+	AccountSlot NullableFloat32 `json:"accountSlot,omitempty"`
+	Position *float32 `json:"position,omitempty"`
+	Enabled *bool `json:"enabled,omitempty"`
+	TargetKey NullableString `json:"targetKey,omitempty"`
+	Conditions *CreateFieldRulePreviewRequestRulesConditions `json:"conditions,omitempty"`
+	StopAfter *bool `json:"stopAfter,omitempty"`
+}
+
+// NewCreateFieldRulePreviewRequestRules instantiates a new CreateFieldRulePreviewRequestRules object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateFieldRulePreviewRequestRules(name string, platform string, target string, actions []interface{}) *CreateFieldRulePreviewRequestRules {
+	this := CreateFieldRulePreviewRequestRules{}
+	this.Name = name
+	this.Platform = platform
+	this.Target = target
+	this.Actions = actions
+	return &this
+}
+
+// NewCreateFieldRulePreviewRequestRulesWithDefaults instantiates a new CreateFieldRulePreviewRequestRules object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateFieldRulePreviewRequestRulesWithDefaults() *CreateFieldRulePreviewRequestRules {
+	this := CreateFieldRulePreviewRequestRules{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateFieldRulePreviewRequestRules) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRulePreviewRequestRules) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateFieldRulePreviewRequestRules) SetName(v string) {
+	o.Name = v
+}
+
+// GetPlatform returns the Platform field value
+func (o *CreateFieldRulePreviewRequestRules) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRulePreviewRequestRules) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *CreateFieldRulePreviewRequestRules) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetTarget returns the Target field value
+func (o *CreateFieldRulePreviewRequestRules) GetTarget() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Target
+}
+
+// GetTargetOk returns a tuple with the Target field value
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRulePreviewRequestRules) GetTargetOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Target, true
+}
+
+// SetTarget sets field value
+func (o *CreateFieldRulePreviewRequestRules) SetTarget(v string) {
+	o.Target = v
+}
+
+// GetActions returns the Actions field value
+func (o *CreateFieldRulePreviewRequestRules) GetActions() []interface{} {
+	if o == nil {
+		var ret []interface{}
+		return ret
+	}
+
+	return o.Actions
+}
+
+// GetActionsOk returns a tuple with the Actions field value
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRulePreviewRequestRules) GetActionsOk() ([]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Actions, true
+}
+
+// SetActions sets field value
+func (o *CreateFieldRulePreviewRequestRules) SetActions(v []interface{}) {
+	o.Actions = v
+}
+
+// GetAccountSlot returns the AccountSlot field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateFieldRulePreviewRequestRules) GetAccountSlot() float32 {
+	if o == nil || o.AccountSlot.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AccountSlot.Get()
+}
+
+// GetAccountSlotOk returns a tuple with the AccountSlot field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateFieldRulePreviewRequestRules) GetAccountSlotOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AccountSlot.Get(), o.AccountSlot.IsSet()
+}
+
+// HasAccountSlot returns a boolean if a field has been set.
+func (o *CreateFieldRulePreviewRequestRules) HasAccountSlot() bool {
+	if o != nil && o.AccountSlot.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountSlot gets a reference to the given NullableFloat32 and assigns it to the AccountSlot field.
+func (o *CreateFieldRulePreviewRequestRules) SetAccountSlot(v float32) {
+	o.AccountSlot.Set(&v)
+}
+// SetAccountSlotNil sets the value for AccountSlot to be an explicit nil
+func (o *CreateFieldRulePreviewRequestRules) SetAccountSlotNil() {
+	o.AccountSlot.Set(nil)
+}
+
+// UnsetAccountSlot ensures that no value is present for AccountSlot, not even an explicit nil
+func (o *CreateFieldRulePreviewRequestRules) UnsetAccountSlot() {
+	o.AccountSlot.Unset()
+}
+
+// GetPosition returns the Position field value if set, zero value otherwise.
+func (o *CreateFieldRulePreviewRequestRules) GetPosition() float32 {
+	if o == nil || o.Position == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Position
+}
+
+// GetPositionOk returns a tuple with the Position field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRulePreviewRequestRules) GetPositionOk() (*float32, bool) {
+	if o == nil || o.Position == nil {
+		return nil, false
+	}
+	return o.Position, true
+}
+
+// HasPosition returns a boolean if a field has been set.
+func (o *CreateFieldRulePreviewRequestRules) HasPosition() bool {
+	if o != nil && o.Position != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPosition gets a reference to the given float32 and assigns it to the Position field.
+func (o *CreateFieldRulePreviewRequestRules) SetPosition(v float32) {
+	o.Position = &v
+}
+
+// GetEnabled returns the Enabled field value if set, zero value otherwise.
+func (o *CreateFieldRulePreviewRequestRules) GetEnabled() bool {
+	if o == nil || o.Enabled == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRulePreviewRequestRules) GetEnabledOk() (*bool, bool) {
+	if o == nil || o.Enabled == nil {
+		return nil, false
+	}
+	return o.Enabled, true
+}
+
+// HasEnabled returns a boolean if a field has been set.
+func (o *CreateFieldRulePreviewRequestRules) HasEnabled() bool {
+	if o != nil && o.Enabled != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetEnabled gets a reference to the given bool and assigns it to the Enabled field.
+func (o *CreateFieldRulePreviewRequestRules) SetEnabled(v bool) {
+	o.Enabled = &v
+}
+
+// GetTargetKey returns the TargetKey field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateFieldRulePreviewRequestRules) GetTargetKey() string {
+	if o == nil || o.TargetKey.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.TargetKey.Get()
+}
+
+// GetTargetKeyOk returns a tuple with the TargetKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateFieldRulePreviewRequestRules) GetTargetKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TargetKey.Get(), o.TargetKey.IsSet()
+}
+
+// HasTargetKey returns a boolean if a field has been set.
+func (o *CreateFieldRulePreviewRequestRules) HasTargetKey() bool {
+	if o != nil && o.TargetKey.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTargetKey gets a reference to the given NullableString and assigns it to the TargetKey field.
+func (o *CreateFieldRulePreviewRequestRules) SetTargetKey(v string) {
+	o.TargetKey.Set(&v)
+}
+// SetTargetKeyNil sets the value for TargetKey to be an explicit nil
+func (o *CreateFieldRulePreviewRequestRules) SetTargetKeyNil() {
+	o.TargetKey.Set(nil)
+}
+
+// UnsetTargetKey ensures that no value is present for TargetKey, not even an explicit nil
+func (o *CreateFieldRulePreviewRequestRules) UnsetTargetKey() {
+	o.TargetKey.Unset()
+}
+
+// GetConditions returns the Conditions field value if set, zero value otherwise.
+func (o *CreateFieldRulePreviewRequestRules) GetConditions() CreateFieldRulePreviewRequestRulesConditions {
+	if o == nil || o.Conditions == nil {
+		var ret CreateFieldRulePreviewRequestRulesConditions
+		return ret
+	}
+	return *o.Conditions
+}
+
+// GetConditionsOk returns a tuple with the Conditions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRulePreviewRequestRules) GetConditionsOk() (*CreateFieldRulePreviewRequestRulesConditions, bool) {
+	if o == nil || o.Conditions == nil {
+		return nil, false
+	}
+	return o.Conditions, true
+}
+
+// HasConditions returns a boolean if a field has been set.
+func (o *CreateFieldRulePreviewRequestRules) HasConditions() bool {
+	if o != nil && o.Conditions != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetConditions gets a reference to the given CreateFieldRulePreviewRequestRulesConditions and assigns it to the Conditions field.
+func (o *CreateFieldRulePreviewRequestRules) SetConditions(v CreateFieldRulePreviewRequestRulesConditions) {
+	o.Conditions = &v
+}
+
+// GetStopAfter returns the StopAfter field value if set, zero value otherwise.
+func (o *CreateFieldRulePreviewRequestRules) GetStopAfter() bool {
+	if o == nil || o.StopAfter == nil {
+		var ret bool
+		return ret
+	}
+	return *o.StopAfter
+}
+
+// GetStopAfterOk returns a tuple with the StopAfter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRulePreviewRequestRules) GetStopAfterOk() (*bool, bool) {
+	if o == nil || o.StopAfter == nil {
+		return nil, false
+	}
+	return o.StopAfter, true
+}
+
+// HasStopAfter returns a boolean if a field has been set.
+func (o *CreateFieldRulePreviewRequestRules) HasStopAfter() bool {
+	if o != nil && o.StopAfter != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStopAfter gets a reference to the given bool and assigns it to the StopAfter field.
+func (o *CreateFieldRulePreviewRequestRules) SetStopAfter(v bool) {
+	o.StopAfter = &v
+}
+
+func (o CreateFieldRulePreviewRequestRules) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if true {
+		toSerialize["target"] = o.Target
+	}
+	if true {
+		toSerialize["actions"] = o.Actions
+	}
+	if o.AccountSlot.IsSet() {
+		toSerialize["accountSlot"] = o.AccountSlot.Get()
+	}
+	if o.Position != nil {
+		toSerialize["position"] = o.Position
+	}
+	if o.Enabled != nil {
+		toSerialize["enabled"] = o.Enabled
+	}
+	if o.TargetKey.IsSet() {
+		toSerialize["targetKey"] = o.TargetKey.Get()
+	}
+	if o.Conditions != nil {
+		toSerialize["conditions"] = o.Conditions
+	}
+	if o.StopAfter != nil {
+		toSerialize["stopAfter"] = o.StopAfter
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateFieldRulePreviewRequestRules struct {
+	value *CreateFieldRulePreviewRequestRules
+	isSet bool
+}
+
+func (v NullableCreateFieldRulePreviewRequestRules) Get() *CreateFieldRulePreviewRequestRules {
+	return v.value
+}
+
+func (v *NullableCreateFieldRulePreviewRequestRules) Set(val *CreateFieldRulePreviewRequestRules) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateFieldRulePreviewRequestRules) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateFieldRulePreviewRequestRules) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateFieldRulePreviewRequestRules(val *CreateFieldRulePreviewRequestRules) *NullableCreateFieldRulePreviewRequestRules {
+	return &NullableCreateFieldRulePreviewRequestRules{value: val, isSet: true}
+}
+
+func (v NullableCreateFieldRulePreviewRequestRules) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateFieldRulePreviewRequestRules) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateFieldRulePreviewRequestRulesConditions struct for CreateFieldRulePreviewRequestRulesConditions
+type CreateFieldRulePreviewRequestRulesConditions struct {
+	Match *string `json:"match,omitempty"`
+	Items []map[string]interface{} `json:"items,omitempty"`
+}
+
+// NewCreateFieldRulePreviewRequestRulesConditions instantiates a new CreateFieldRulePreviewRequestRulesConditions object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateFieldRulePreviewRequestRulesConditions() *CreateFieldRulePreviewRequestRulesConditions {
+	this := CreateFieldRulePreviewRequestRulesConditions{}
+	return &this
+}
+
+// NewCreateFieldRulePreviewRequestRulesConditionsWithDefaults instantiates a new CreateFieldRulePreviewRequestRulesConditions object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateFieldRulePreviewRequestRulesConditionsWithDefaults() *CreateFieldRulePreviewRequestRulesConditions {
+	this := CreateFieldRulePreviewRequestRulesConditions{}
+	return &this
+}
+
+// GetMatch returns the Match field value if set, zero value otherwise.
+func (o *CreateFieldRulePreviewRequestRulesConditions) GetMatch() string {
+	if o == nil || o.Match == nil {
+		var ret string
+		return ret
+	}
+	return *o.Match
+}
+
+// GetMatchOk returns a tuple with the Match field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRulePreviewRequestRulesConditions) GetMatchOk() (*string, bool) {
+	if o == nil || o.Match == nil {
+		return nil, false
+	}
+	return o.Match, true
+}
+
+// HasMatch returns a boolean if a field has been set.
+func (o *CreateFieldRulePreviewRequestRulesConditions) HasMatch() bool {
+	if o != nil && o.Match != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMatch gets a reference to the given string and assigns it to the Match field.
+func (o *CreateFieldRulePreviewRequestRulesConditions) SetMatch(v string) {
+	o.Match = &v
+}
+
+// GetItems returns the Items field value if set, zero value otherwise.
+func (o *CreateFieldRulePreviewRequestRulesConditions) GetItems() []map[string]interface{} {
+	if o == nil || o.Items == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Items
+}
+
+// GetItemsOk returns a tuple with the Items field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRulePreviewRequestRulesConditions) GetItemsOk() ([]map[string]interface{}, bool) {
+	if o == nil || o.Items == nil {
+		return nil, false
+	}
+	return o.Items, true
+}
+
+// HasItems returns a boolean if a field has been set.
+func (o *CreateFieldRulePreviewRequestRulesConditions) HasItems() bool {
+	if o != nil && o.Items != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetItems gets a reference to the given []map[string]interface{} and assigns it to the Items field.
+func (o *CreateFieldRulePreviewRequestRulesConditions) SetItems(v []map[string]interface{}) {
+	o.Items = v
+}
+
+func (o CreateFieldRulePreviewRequestRulesConditions) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Match != nil {
+		toSerialize["match"] = o.Match
+	}
+	if o.Items != nil {
+		toSerialize["items"] = o.Items
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateFieldRulePreviewRequestRulesConditions struct {
+	value *CreateFieldRulePreviewRequestRulesConditions
+	isSet bool
+}
+
+func (v NullableCreateFieldRulePreviewRequestRulesConditions) Get() *CreateFieldRulePreviewRequestRulesConditions {
+	return v.value
+}
+
+func (v *NullableCreateFieldRulePreviewRequestRulesConditions) Set(val *CreateFieldRulePreviewRequestRulesConditions) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateFieldRulePreviewRequestRulesConditions) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateFieldRulePreviewRequestRulesConditions) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateFieldRulePreviewRequestRulesConditions(val *CreateFieldRulePreviewRequestRulesConditions) *NullableCreateFieldRulePreviewRequestRulesConditions {
+	return &NullableCreateFieldRulePreviewRequestRulesConditions{value: val, isSet: true}
+}
+
+func (v NullableCreateFieldRulePreviewRequestRulesConditions) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateFieldRulePreviewRequestRulesConditions) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateFieldRulePreviewResponse struct for CreateFieldRulePreviewResponse
 type CreateFieldRulePreviewResponse struct {
 	Data CreateFieldRulePreviewResponseData `json:"data"`
@@ -772,6 +1568,1592 @@ func (v *NullableCreateFieldRulePreviewResponseDataTrace) UnmarshalJSON(src []by
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateFieldRuleReorderRequest struct for CreateFieldRuleReorderRequest
+type CreateFieldRuleReorderRequest struct {
+	Order []CreateFieldRuleReorderRequestOrder `json:"order"`
+}
+
+// NewCreateFieldRuleReorderRequest instantiates a new CreateFieldRuleReorderRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateFieldRuleReorderRequest(order []CreateFieldRuleReorderRequestOrder) *CreateFieldRuleReorderRequest {
+	this := CreateFieldRuleReorderRequest{}
+	this.Order = order
+	return &this
+}
+
+// NewCreateFieldRuleReorderRequestWithDefaults instantiates a new CreateFieldRuleReorderRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateFieldRuleReorderRequestWithDefaults() *CreateFieldRuleReorderRequest {
+	this := CreateFieldRuleReorderRequest{}
+	return &this
+}
+
+// GetOrder returns the Order field value
+func (o *CreateFieldRuleReorderRequest) GetOrder() []CreateFieldRuleReorderRequestOrder {
+	if o == nil {
+		var ret []CreateFieldRuleReorderRequestOrder
+		return ret
+	}
+
+	return o.Order
+}
+
+// GetOrderOk returns a tuple with the Order field value
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleReorderRequest) GetOrderOk() ([]CreateFieldRuleReorderRequestOrder, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Order, true
+}
+
+// SetOrder sets field value
+func (o *CreateFieldRuleReorderRequest) SetOrder(v []CreateFieldRuleReorderRequestOrder) {
+	o.Order = v
+}
+
+func (o CreateFieldRuleReorderRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["order"] = o.Order
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateFieldRuleReorderRequest struct {
+	value *CreateFieldRuleReorderRequest
+	isSet bool
+}
+
+func (v NullableCreateFieldRuleReorderRequest) Get() *CreateFieldRuleReorderRequest {
+	return v.value
+}
+
+func (v *NullableCreateFieldRuleReorderRequest) Set(val *CreateFieldRuleReorderRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateFieldRuleReorderRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateFieldRuleReorderRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateFieldRuleReorderRequest(val *CreateFieldRuleReorderRequest) *NullableCreateFieldRuleReorderRequest {
+	return &NullableCreateFieldRuleReorderRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateFieldRuleReorderRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateFieldRuleReorderRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateFieldRuleReorderRequestOrder struct for CreateFieldRuleReorderRequestOrder
+type CreateFieldRuleReorderRequestOrder struct {
+	Id string `json:"id"`
+	Position float32 `json:"position"`
+}
+
+// NewCreateFieldRuleReorderRequestOrder instantiates a new CreateFieldRuleReorderRequestOrder object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateFieldRuleReorderRequestOrder(id string, position float32) *CreateFieldRuleReorderRequestOrder {
+	this := CreateFieldRuleReorderRequestOrder{}
+	this.Id = id
+	this.Position = position
+	return &this
+}
+
+// NewCreateFieldRuleReorderRequestOrderWithDefaults instantiates a new CreateFieldRuleReorderRequestOrder object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateFieldRuleReorderRequestOrderWithDefaults() *CreateFieldRuleReorderRequestOrder {
+	this := CreateFieldRuleReorderRequestOrder{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *CreateFieldRuleReorderRequestOrder) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleReorderRequestOrder) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *CreateFieldRuleReorderRequestOrder) SetId(v string) {
+	o.Id = v
+}
+
+// GetPosition returns the Position field value
+func (o *CreateFieldRuleReorderRequestOrder) GetPosition() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Position
+}
+
+// GetPositionOk returns a tuple with the Position field value
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleReorderRequestOrder) GetPositionOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Position, true
+}
+
+// SetPosition sets field value
+func (o *CreateFieldRuleReorderRequestOrder) SetPosition(v float32) {
+	o.Position = v
+}
+
+func (o CreateFieldRuleReorderRequestOrder) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["position"] = o.Position
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateFieldRuleReorderRequestOrder struct {
+	value *CreateFieldRuleReorderRequestOrder
+	isSet bool
+}
+
+func (v NullableCreateFieldRuleReorderRequestOrder) Get() *CreateFieldRuleReorderRequestOrder {
+	return v.value
+}
+
+func (v *NullableCreateFieldRuleReorderRequestOrder) Set(val *CreateFieldRuleReorderRequestOrder) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateFieldRuleReorderRequestOrder) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateFieldRuleReorderRequestOrder) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateFieldRuleReorderRequestOrder(val *CreateFieldRuleReorderRequestOrder) *NullableCreateFieldRuleReorderRequestOrder {
+	return &NullableCreateFieldRuleReorderRequestOrder{value: val, isSet: true}
+}
+
+func (v NullableCreateFieldRuleReorderRequestOrder) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateFieldRuleReorderRequestOrder) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateFieldRuleRequest struct for CreateFieldRuleRequest
+type CreateFieldRuleRequest struct {
+	Name string `json:"name"`
+	Platform string `json:"platform"`
+	Target string `json:"target"`
+	Actions []CreateFieldRuleRequestActionsItem `json:"actions"`
+	AccountSlot NullableFloat32 `json:"accountSlot,omitempty"`
+	Position *float32 `json:"position,omitempty"`
+	Enabled *bool `json:"enabled,omitempty"`
+	TargetKey NullableString `json:"targetKey,omitempty"`
+	Conditions *CreateFieldRuleRequestConditions `json:"conditions,omitempty"`
+	StopAfter *bool `json:"stopAfter,omitempty"`
+}
+
+// NewCreateFieldRuleRequest instantiates a new CreateFieldRuleRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateFieldRuleRequest(name string, platform string, target string, actions []CreateFieldRuleRequestActionsItem) *CreateFieldRuleRequest {
+	this := CreateFieldRuleRequest{}
+	this.Name = name
+	this.Platform = platform
+	this.Target = target
+	this.Actions = actions
+	return &this
+}
+
+// NewCreateFieldRuleRequestWithDefaults instantiates a new CreateFieldRuleRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateFieldRuleRequestWithDefaults() *CreateFieldRuleRequest {
+	this := CreateFieldRuleRequest{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateFieldRuleRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateFieldRuleRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetPlatform returns the Platform field value
+func (o *CreateFieldRuleRequest) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequest) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *CreateFieldRuleRequest) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetTarget returns the Target field value
+func (o *CreateFieldRuleRequest) GetTarget() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Target
+}
+
+// GetTargetOk returns a tuple with the Target field value
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequest) GetTargetOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Target, true
+}
+
+// SetTarget sets field value
+func (o *CreateFieldRuleRequest) SetTarget(v string) {
+	o.Target = v
+}
+
+// GetActions returns the Actions field value
+func (o *CreateFieldRuleRequest) GetActions() []CreateFieldRuleRequestActionsItem {
+	if o == nil {
+		var ret []CreateFieldRuleRequestActionsItem
+		return ret
+	}
+
+	return o.Actions
+}
+
+// GetActionsOk returns a tuple with the Actions field value
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequest) GetActionsOk() ([]CreateFieldRuleRequestActionsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Actions, true
+}
+
+// SetActions sets field value
+func (o *CreateFieldRuleRequest) SetActions(v []CreateFieldRuleRequestActionsItem) {
+	o.Actions = v
+}
+
+// GetAccountSlot returns the AccountSlot field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateFieldRuleRequest) GetAccountSlot() float32 {
+	if o == nil || o.AccountSlot.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AccountSlot.Get()
+}
+
+// GetAccountSlotOk returns a tuple with the AccountSlot field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateFieldRuleRequest) GetAccountSlotOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AccountSlot.Get(), o.AccountSlot.IsSet()
+}
+
+// HasAccountSlot returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequest) HasAccountSlot() bool {
+	if o != nil && o.AccountSlot.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountSlot gets a reference to the given NullableFloat32 and assigns it to the AccountSlot field.
+func (o *CreateFieldRuleRequest) SetAccountSlot(v float32) {
+	o.AccountSlot.Set(&v)
+}
+// SetAccountSlotNil sets the value for AccountSlot to be an explicit nil
+func (o *CreateFieldRuleRequest) SetAccountSlotNil() {
+	o.AccountSlot.Set(nil)
+}
+
+// UnsetAccountSlot ensures that no value is present for AccountSlot, not even an explicit nil
+func (o *CreateFieldRuleRequest) UnsetAccountSlot() {
+	o.AccountSlot.Unset()
+}
+
+// GetPosition returns the Position field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequest) GetPosition() float32 {
+	if o == nil || o.Position == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Position
+}
+
+// GetPositionOk returns a tuple with the Position field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequest) GetPositionOk() (*float32, bool) {
+	if o == nil || o.Position == nil {
+		return nil, false
+	}
+	return o.Position, true
+}
+
+// HasPosition returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequest) HasPosition() bool {
+	if o != nil && o.Position != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPosition gets a reference to the given float32 and assigns it to the Position field.
+func (o *CreateFieldRuleRequest) SetPosition(v float32) {
+	o.Position = &v
+}
+
+// GetEnabled returns the Enabled field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequest) GetEnabled() bool {
+	if o == nil || o.Enabled == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequest) GetEnabledOk() (*bool, bool) {
+	if o == nil || o.Enabled == nil {
+		return nil, false
+	}
+	return o.Enabled, true
+}
+
+// HasEnabled returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequest) HasEnabled() bool {
+	if o != nil && o.Enabled != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetEnabled gets a reference to the given bool and assigns it to the Enabled field.
+func (o *CreateFieldRuleRequest) SetEnabled(v bool) {
+	o.Enabled = &v
+}
+
+// GetTargetKey returns the TargetKey field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateFieldRuleRequest) GetTargetKey() string {
+	if o == nil || o.TargetKey.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.TargetKey.Get()
+}
+
+// GetTargetKeyOk returns a tuple with the TargetKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateFieldRuleRequest) GetTargetKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TargetKey.Get(), o.TargetKey.IsSet()
+}
+
+// HasTargetKey returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequest) HasTargetKey() bool {
+	if o != nil && o.TargetKey.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTargetKey gets a reference to the given NullableString and assigns it to the TargetKey field.
+func (o *CreateFieldRuleRequest) SetTargetKey(v string) {
+	o.TargetKey.Set(&v)
+}
+// SetTargetKeyNil sets the value for TargetKey to be an explicit nil
+func (o *CreateFieldRuleRequest) SetTargetKeyNil() {
+	o.TargetKey.Set(nil)
+}
+
+// UnsetTargetKey ensures that no value is present for TargetKey, not even an explicit nil
+func (o *CreateFieldRuleRequest) UnsetTargetKey() {
+	o.TargetKey.Unset()
+}
+
+// GetConditions returns the Conditions field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequest) GetConditions() CreateFieldRuleRequestConditions {
+	if o == nil || o.Conditions == nil {
+		var ret CreateFieldRuleRequestConditions
+		return ret
+	}
+	return *o.Conditions
+}
+
+// GetConditionsOk returns a tuple with the Conditions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequest) GetConditionsOk() (*CreateFieldRuleRequestConditions, bool) {
+	if o == nil || o.Conditions == nil {
+		return nil, false
+	}
+	return o.Conditions, true
+}
+
+// HasConditions returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequest) HasConditions() bool {
+	if o != nil && o.Conditions != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetConditions gets a reference to the given CreateFieldRuleRequestConditions and assigns it to the Conditions field.
+func (o *CreateFieldRuleRequest) SetConditions(v CreateFieldRuleRequestConditions) {
+	o.Conditions = &v
+}
+
+// GetStopAfter returns the StopAfter field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequest) GetStopAfter() bool {
+	if o == nil || o.StopAfter == nil {
+		var ret bool
+		return ret
+	}
+	return *o.StopAfter
+}
+
+// GetStopAfterOk returns a tuple with the StopAfter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequest) GetStopAfterOk() (*bool, bool) {
+	if o == nil || o.StopAfter == nil {
+		return nil, false
+	}
+	return o.StopAfter, true
+}
+
+// HasStopAfter returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequest) HasStopAfter() bool {
+	if o != nil && o.StopAfter != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStopAfter gets a reference to the given bool and assigns it to the StopAfter field.
+func (o *CreateFieldRuleRequest) SetStopAfter(v bool) {
+	o.StopAfter = &v
+}
+
+func (o CreateFieldRuleRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if true {
+		toSerialize["target"] = o.Target
+	}
+	if true {
+		toSerialize["actions"] = o.Actions
+	}
+	if o.AccountSlot.IsSet() {
+		toSerialize["accountSlot"] = o.AccountSlot.Get()
+	}
+	if o.Position != nil {
+		toSerialize["position"] = o.Position
+	}
+	if o.Enabled != nil {
+		toSerialize["enabled"] = o.Enabled
+	}
+	if o.TargetKey.IsSet() {
+		toSerialize["targetKey"] = o.TargetKey.Get()
+	}
+	if o.Conditions != nil {
+		toSerialize["conditions"] = o.Conditions
+	}
+	if o.StopAfter != nil {
+		toSerialize["stopAfter"] = o.StopAfter
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateFieldRuleRequest struct {
+	value *CreateFieldRuleRequest
+	isSet bool
+}
+
+func (v NullableCreateFieldRuleRequest) Get() *CreateFieldRuleRequest {
+	return v.value
+}
+
+func (v *NullableCreateFieldRuleRequest) Set(val *CreateFieldRuleRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateFieldRuleRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateFieldRuleRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateFieldRuleRequest(val *CreateFieldRuleRequest) *NullableCreateFieldRuleRequest {
+	return &NullableCreateFieldRuleRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateFieldRuleRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateFieldRuleRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateFieldRuleRequestActionsItem struct for CreateFieldRuleRequestActionsItem
+type CreateFieldRuleRequestActionsItem struct {
+	Type string `json:"type"`
+	Value *string `json:"value,omitempty"`
+	Template *string `json:"template,omitempty"`
+	Separator *string `json:"separator,omitempty"`
+	Find *string `json:"find,omitempty"`
+	Replace *string `json:"replace,omitempty"`
+	Mode *string `json:"mode,omitempty"`
+	CaseSensitive *bool `json:"caseSensitive,omitempty"`
+	Pattern *string `json:"pattern,omitempty"`
+	Group *float32 `json:"group,omitempty"`
+	OnNoMatch *string `json:"onNoMatch,omitempty"`
+	Entries []map[string]interface{} `json:"entries,omitempty"`
+	Match *string `json:"match,omitempty"`
+	// Used when nothing matched; omit to keep the value as it was.
+	Fallback *string `json:"fallback,omitempty"`
+	Max *float32 `json:"max,omitempty"`
+	Ellipsis *bool `json:"ellipsis,omitempty"`
+}
+
+// NewCreateFieldRuleRequestActionsItem instantiates a new CreateFieldRuleRequestActionsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateFieldRuleRequestActionsItem(type_ string) *CreateFieldRuleRequestActionsItem {
+	this := CreateFieldRuleRequestActionsItem{}
+	this.Type = type_
+	return &this
+}
+
+// NewCreateFieldRuleRequestActionsItemWithDefaults instantiates a new CreateFieldRuleRequestActionsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateFieldRuleRequestActionsItemWithDefaults() *CreateFieldRuleRequestActionsItem {
+	this := CreateFieldRuleRequestActionsItem{}
+	return &this
+}
+
+// GetType returns the Type field value
+func (o *CreateFieldRuleRequestActionsItem) GetType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestActionsItem) GetTypeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Type, true
+}
+
+// SetType sets field value
+func (o *CreateFieldRuleRequestActionsItem) SetType(v string) {
+	o.Type = v
+}
+
+// GetValue returns the Value field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestActionsItem) GetValue() string {
+	if o == nil || o.Value == nil {
+		var ret string
+		return ret
+	}
+	return *o.Value
+}
+
+// GetValueOk returns a tuple with the Value field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestActionsItem) GetValueOk() (*string, bool) {
+	if o == nil || o.Value == nil {
+		return nil, false
+	}
+	return o.Value, true
+}
+
+// HasValue returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestActionsItem) HasValue() bool {
+	if o != nil && o.Value != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetValue gets a reference to the given string and assigns it to the Value field.
+func (o *CreateFieldRuleRequestActionsItem) SetValue(v string) {
+	o.Value = &v
+}
+
+// GetTemplate returns the Template field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestActionsItem) GetTemplate() string {
+	if o == nil || o.Template == nil {
+		var ret string
+		return ret
+	}
+	return *o.Template
+}
+
+// GetTemplateOk returns a tuple with the Template field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestActionsItem) GetTemplateOk() (*string, bool) {
+	if o == nil || o.Template == nil {
+		return nil, false
+	}
+	return o.Template, true
+}
+
+// HasTemplate returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestActionsItem) HasTemplate() bool {
+	if o != nil && o.Template != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTemplate gets a reference to the given string and assigns it to the Template field.
+func (o *CreateFieldRuleRequestActionsItem) SetTemplate(v string) {
+	o.Template = &v
+}
+
+// GetSeparator returns the Separator field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestActionsItem) GetSeparator() string {
+	if o == nil || o.Separator == nil {
+		var ret string
+		return ret
+	}
+	return *o.Separator
+}
+
+// GetSeparatorOk returns a tuple with the Separator field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestActionsItem) GetSeparatorOk() (*string, bool) {
+	if o == nil || o.Separator == nil {
+		return nil, false
+	}
+	return o.Separator, true
+}
+
+// HasSeparator returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestActionsItem) HasSeparator() bool {
+	if o != nil && o.Separator != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSeparator gets a reference to the given string and assigns it to the Separator field.
+func (o *CreateFieldRuleRequestActionsItem) SetSeparator(v string) {
+	o.Separator = &v
+}
+
+// GetFind returns the Find field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestActionsItem) GetFind() string {
+	if o == nil || o.Find == nil {
+		var ret string
+		return ret
+	}
+	return *o.Find
+}
+
+// GetFindOk returns a tuple with the Find field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestActionsItem) GetFindOk() (*string, bool) {
+	if o == nil || o.Find == nil {
+		return nil, false
+	}
+	return o.Find, true
+}
+
+// HasFind returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestActionsItem) HasFind() bool {
+	if o != nil && o.Find != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFind gets a reference to the given string and assigns it to the Find field.
+func (o *CreateFieldRuleRequestActionsItem) SetFind(v string) {
+	o.Find = &v
+}
+
+// GetReplace returns the Replace field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestActionsItem) GetReplace() string {
+	if o == nil || o.Replace == nil {
+		var ret string
+		return ret
+	}
+	return *o.Replace
+}
+
+// GetReplaceOk returns a tuple with the Replace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestActionsItem) GetReplaceOk() (*string, bool) {
+	if o == nil || o.Replace == nil {
+		return nil, false
+	}
+	return o.Replace, true
+}
+
+// HasReplace returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestActionsItem) HasReplace() bool {
+	if o != nil && o.Replace != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReplace gets a reference to the given string and assigns it to the Replace field.
+func (o *CreateFieldRuleRequestActionsItem) SetReplace(v string) {
+	o.Replace = &v
+}
+
+// GetMode returns the Mode field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestActionsItem) GetMode() string {
+	if o == nil || o.Mode == nil {
+		var ret string
+		return ret
+	}
+	return *o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestActionsItem) GetModeOk() (*string, bool) {
+	if o == nil || o.Mode == nil {
+		return nil, false
+	}
+	return o.Mode, true
+}
+
+// HasMode returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestActionsItem) HasMode() bool {
+	if o != nil && o.Mode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given string and assigns it to the Mode field.
+func (o *CreateFieldRuleRequestActionsItem) SetMode(v string) {
+	o.Mode = &v
+}
+
+// GetCaseSensitive returns the CaseSensitive field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestActionsItem) GetCaseSensitive() bool {
+	if o == nil || o.CaseSensitive == nil {
+		var ret bool
+		return ret
+	}
+	return *o.CaseSensitive
+}
+
+// GetCaseSensitiveOk returns a tuple with the CaseSensitive field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestActionsItem) GetCaseSensitiveOk() (*bool, bool) {
+	if o == nil || o.CaseSensitive == nil {
+		return nil, false
+	}
+	return o.CaseSensitive, true
+}
+
+// HasCaseSensitive returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestActionsItem) HasCaseSensitive() bool {
+	if o != nil && o.CaseSensitive != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCaseSensitive gets a reference to the given bool and assigns it to the CaseSensitive field.
+func (o *CreateFieldRuleRequestActionsItem) SetCaseSensitive(v bool) {
+	o.CaseSensitive = &v
+}
+
+// GetPattern returns the Pattern field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestActionsItem) GetPattern() string {
+	if o == nil || o.Pattern == nil {
+		var ret string
+		return ret
+	}
+	return *o.Pattern
+}
+
+// GetPatternOk returns a tuple with the Pattern field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestActionsItem) GetPatternOk() (*string, bool) {
+	if o == nil || o.Pattern == nil {
+		return nil, false
+	}
+	return o.Pattern, true
+}
+
+// HasPattern returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestActionsItem) HasPattern() bool {
+	if o != nil && o.Pattern != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPattern gets a reference to the given string and assigns it to the Pattern field.
+func (o *CreateFieldRuleRequestActionsItem) SetPattern(v string) {
+	o.Pattern = &v
+}
+
+// GetGroup returns the Group field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestActionsItem) GetGroup() float32 {
+	if o == nil || o.Group == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Group
+}
+
+// GetGroupOk returns a tuple with the Group field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestActionsItem) GetGroupOk() (*float32, bool) {
+	if o == nil || o.Group == nil {
+		return nil, false
+	}
+	return o.Group, true
+}
+
+// HasGroup returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestActionsItem) HasGroup() bool {
+	if o != nil && o.Group != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetGroup gets a reference to the given float32 and assigns it to the Group field.
+func (o *CreateFieldRuleRequestActionsItem) SetGroup(v float32) {
+	o.Group = &v
+}
+
+// GetOnNoMatch returns the OnNoMatch field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestActionsItem) GetOnNoMatch() string {
+	if o == nil || o.OnNoMatch == nil {
+		var ret string
+		return ret
+	}
+	return *o.OnNoMatch
+}
+
+// GetOnNoMatchOk returns a tuple with the OnNoMatch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestActionsItem) GetOnNoMatchOk() (*string, bool) {
+	if o == nil || o.OnNoMatch == nil {
+		return nil, false
+	}
+	return o.OnNoMatch, true
+}
+
+// HasOnNoMatch returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestActionsItem) HasOnNoMatch() bool {
+	if o != nil && o.OnNoMatch != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetOnNoMatch gets a reference to the given string and assigns it to the OnNoMatch field.
+func (o *CreateFieldRuleRequestActionsItem) SetOnNoMatch(v string) {
+	o.OnNoMatch = &v
+}
+
+// GetEntries returns the Entries field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestActionsItem) GetEntries() []map[string]interface{} {
+	if o == nil || o.Entries == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Entries
+}
+
+// GetEntriesOk returns a tuple with the Entries field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestActionsItem) GetEntriesOk() ([]map[string]interface{}, bool) {
+	if o == nil || o.Entries == nil {
+		return nil, false
+	}
+	return o.Entries, true
+}
+
+// HasEntries returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestActionsItem) HasEntries() bool {
+	if o != nil && o.Entries != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetEntries gets a reference to the given []map[string]interface{} and assigns it to the Entries field.
+func (o *CreateFieldRuleRequestActionsItem) SetEntries(v []map[string]interface{}) {
+	o.Entries = v
+}
+
+// GetMatch returns the Match field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestActionsItem) GetMatch() string {
+	if o == nil || o.Match == nil {
+		var ret string
+		return ret
+	}
+	return *o.Match
+}
+
+// GetMatchOk returns a tuple with the Match field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestActionsItem) GetMatchOk() (*string, bool) {
+	if o == nil || o.Match == nil {
+		return nil, false
+	}
+	return o.Match, true
+}
+
+// HasMatch returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestActionsItem) HasMatch() bool {
+	if o != nil && o.Match != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMatch gets a reference to the given string and assigns it to the Match field.
+func (o *CreateFieldRuleRequestActionsItem) SetMatch(v string) {
+	o.Match = &v
+}
+
+// GetFallback returns the Fallback field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestActionsItem) GetFallback() string {
+	if o == nil || o.Fallback == nil {
+		var ret string
+		return ret
+	}
+	return *o.Fallback
+}
+
+// GetFallbackOk returns a tuple with the Fallback field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestActionsItem) GetFallbackOk() (*string, bool) {
+	if o == nil || o.Fallback == nil {
+		return nil, false
+	}
+	return o.Fallback, true
+}
+
+// HasFallback returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestActionsItem) HasFallback() bool {
+	if o != nil && o.Fallback != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFallback gets a reference to the given string and assigns it to the Fallback field.
+func (o *CreateFieldRuleRequestActionsItem) SetFallback(v string) {
+	o.Fallback = &v
+}
+
+// GetMax returns the Max field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestActionsItem) GetMax() float32 {
+	if o == nil || o.Max == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Max
+}
+
+// GetMaxOk returns a tuple with the Max field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestActionsItem) GetMaxOk() (*float32, bool) {
+	if o == nil || o.Max == nil {
+		return nil, false
+	}
+	return o.Max, true
+}
+
+// HasMax returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestActionsItem) HasMax() bool {
+	if o != nil && o.Max != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMax gets a reference to the given float32 and assigns it to the Max field.
+func (o *CreateFieldRuleRequestActionsItem) SetMax(v float32) {
+	o.Max = &v
+}
+
+// GetEllipsis returns the Ellipsis field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestActionsItem) GetEllipsis() bool {
+	if o == nil || o.Ellipsis == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Ellipsis
+}
+
+// GetEllipsisOk returns a tuple with the Ellipsis field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestActionsItem) GetEllipsisOk() (*bool, bool) {
+	if o == nil || o.Ellipsis == nil {
+		return nil, false
+	}
+	return o.Ellipsis, true
+}
+
+// HasEllipsis returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestActionsItem) HasEllipsis() bool {
+	if o != nil && o.Ellipsis != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetEllipsis gets a reference to the given bool and assigns it to the Ellipsis field.
+func (o *CreateFieldRuleRequestActionsItem) SetEllipsis(v bool) {
+	o.Ellipsis = &v
+}
+
+func (o CreateFieldRuleRequestActionsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["type"] = o.Type
+	}
+	if o.Value != nil {
+		toSerialize["value"] = o.Value
+	}
+	if o.Template != nil {
+		toSerialize["template"] = o.Template
+	}
+	if o.Separator != nil {
+		toSerialize["separator"] = o.Separator
+	}
+	if o.Find != nil {
+		toSerialize["find"] = o.Find
+	}
+	if o.Replace != nil {
+		toSerialize["replace"] = o.Replace
+	}
+	if o.Mode != nil {
+		toSerialize["mode"] = o.Mode
+	}
+	if o.CaseSensitive != nil {
+		toSerialize["caseSensitive"] = o.CaseSensitive
+	}
+	if o.Pattern != nil {
+		toSerialize["pattern"] = o.Pattern
+	}
+	if o.Group != nil {
+		toSerialize["group"] = o.Group
+	}
+	if o.OnNoMatch != nil {
+		toSerialize["onNoMatch"] = o.OnNoMatch
+	}
+	if o.Entries != nil {
+		toSerialize["entries"] = o.Entries
+	}
+	if o.Match != nil {
+		toSerialize["match"] = o.Match
+	}
+	if o.Fallback != nil {
+		toSerialize["fallback"] = o.Fallback
+	}
+	if o.Max != nil {
+		toSerialize["max"] = o.Max
+	}
+	if o.Ellipsis != nil {
+		toSerialize["ellipsis"] = o.Ellipsis
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateFieldRuleRequestActionsItem struct {
+	value *CreateFieldRuleRequestActionsItem
+	isSet bool
+}
+
+func (v NullableCreateFieldRuleRequestActionsItem) Get() *CreateFieldRuleRequestActionsItem {
+	return v.value
+}
+
+func (v *NullableCreateFieldRuleRequestActionsItem) Set(val *CreateFieldRuleRequestActionsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateFieldRuleRequestActionsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateFieldRuleRequestActionsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateFieldRuleRequestActionsItem(val *CreateFieldRuleRequestActionsItem) *NullableCreateFieldRuleRequestActionsItem {
+	return &NullableCreateFieldRuleRequestActionsItem{value: val, isSet: true}
+}
+
+func (v NullableCreateFieldRuleRequestActionsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateFieldRuleRequestActionsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateFieldRuleRequestConditions struct for CreateFieldRuleRequestConditions
+type CreateFieldRuleRequestConditions struct {
+	Match *string `json:"match,omitempty"`
+	Items []CreateFieldRuleRequestConditionsItems `json:"items,omitempty"`
+}
+
+// NewCreateFieldRuleRequestConditions instantiates a new CreateFieldRuleRequestConditions object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateFieldRuleRequestConditions() *CreateFieldRuleRequestConditions {
+	this := CreateFieldRuleRequestConditions{}
+	return &this
+}
+
+// NewCreateFieldRuleRequestConditionsWithDefaults instantiates a new CreateFieldRuleRequestConditions object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateFieldRuleRequestConditionsWithDefaults() *CreateFieldRuleRequestConditions {
+	this := CreateFieldRuleRequestConditions{}
+	return &this
+}
+
+// GetMatch returns the Match field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestConditions) GetMatch() string {
+	if o == nil || o.Match == nil {
+		var ret string
+		return ret
+	}
+	return *o.Match
+}
+
+// GetMatchOk returns a tuple with the Match field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestConditions) GetMatchOk() (*string, bool) {
+	if o == nil || o.Match == nil {
+		return nil, false
+	}
+	return o.Match, true
+}
+
+// HasMatch returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestConditions) HasMatch() bool {
+	if o != nil && o.Match != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMatch gets a reference to the given string and assigns it to the Match field.
+func (o *CreateFieldRuleRequestConditions) SetMatch(v string) {
+	o.Match = &v
+}
+
+// GetItems returns the Items field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestConditions) GetItems() []CreateFieldRuleRequestConditionsItems {
+	if o == nil || o.Items == nil {
+		var ret []CreateFieldRuleRequestConditionsItems
+		return ret
+	}
+	return o.Items
+}
+
+// GetItemsOk returns a tuple with the Items field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestConditions) GetItemsOk() ([]CreateFieldRuleRequestConditionsItems, bool) {
+	if o == nil || o.Items == nil {
+		return nil, false
+	}
+	return o.Items, true
+}
+
+// HasItems returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestConditions) HasItems() bool {
+	if o != nil && o.Items != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetItems gets a reference to the given []CreateFieldRuleRequestConditionsItems and assigns it to the Items field.
+func (o *CreateFieldRuleRequestConditions) SetItems(v []CreateFieldRuleRequestConditionsItems) {
+	o.Items = v
+}
+
+func (o CreateFieldRuleRequestConditions) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Match != nil {
+		toSerialize["match"] = o.Match
+	}
+	if o.Items != nil {
+		toSerialize["items"] = o.Items
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateFieldRuleRequestConditions struct {
+	value *CreateFieldRuleRequestConditions
+	isSet bool
+}
+
+func (v NullableCreateFieldRuleRequestConditions) Get() *CreateFieldRuleRequestConditions {
+	return v.value
+}
+
+func (v *NullableCreateFieldRuleRequestConditions) Set(val *CreateFieldRuleRequestConditions) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateFieldRuleRequestConditions) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateFieldRuleRequestConditions) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateFieldRuleRequestConditions(val *CreateFieldRuleRequestConditions) *NullableCreateFieldRuleRequestConditions {
+	return &NullableCreateFieldRuleRequestConditions{value: val, isSet: true}
+}
+
+func (v NullableCreateFieldRuleRequestConditions) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateFieldRuleRequestConditions) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateFieldRuleRequestConditionsItems struct for CreateFieldRuleRequestConditionsItems
+type CreateFieldRuleRequestConditionsItems struct {
+	Field string `json:"field"`
+	Op string `json:"op"`
+	// Text, a number (price, in DOLLARS), or a list for in / not_in.
+	Value interface{} `json:"value,omitempty"`
+	// Upper bound for `between` (price, DOLLARS, inclusive).
+	ValueMax *float32 `json:"valueMax,omitempty"`
+}
+
+// NewCreateFieldRuleRequestConditionsItems instantiates a new CreateFieldRuleRequestConditionsItems object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateFieldRuleRequestConditionsItems(field string, op string) *CreateFieldRuleRequestConditionsItems {
+	this := CreateFieldRuleRequestConditionsItems{}
+	this.Field = field
+	this.Op = op
+	return &this
+}
+
+// NewCreateFieldRuleRequestConditionsItemsWithDefaults instantiates a new CreateFieldRuleRequestConditionsItems object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateFieldRuleRequestConditionsItemsWithDefaults() *CreateFieldRuleRequestConditionsItems {
+	this := CreateFieldRuleRequestConditionsItems{}
+	return &this
+}
+
+// GetField returns the Field field value
+func (o *CreateFieldRuleRequestConditionsItems) GetField() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Field
+}
+
+// GetFieldOk returns a tuple with the Field field value
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestConditionsItems) GetFieldOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Field, true
+}
+
+// SetField sets field value
+func (o *CreateFieldRuleRequestConditionsItems) SetField(v string) {
+	o.Field = v
+}
+
+// GetOp returns the Op field value
+func (o *CreateFieldRuleRequestConditionsItems) GetOp() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Op
+}
+
+// GetOpOk returns a tuple with the Op field value
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestConditionsItems) GetOpOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Op, true
+}
+
+// SetOp sets field value
+func (o *CreateFieldRuleRequestConditionsItems) SetOp(v string) {
+	o.Op = v
+}
+
+// GetValue returns the Value field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateFieldRuleRequestConditionsItems) GetValue() interface{} {
+	if o == nil  {
+		var ret interface{}
+		return ret
+	}
+	return o.Value
+}
+
+// GetValueOk returns a tuple with the Value field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateFieldRuleRequestConditionsItems) GetValueOk() (*interface{}, bool) {
+	if o == nil || o.Value == nil {
+		return nil, false
+	}
+	return &o.Value, true
+}
+
+// HasValue returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestConditionsItems) HasValue() bool {
+	if o != nil && o.Value != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetValue gets a reference to the given interface{} and assigns it to the Value field.
+func (o *CreateFieldRuleRequestConditionsItems) SetValue(v interface{}) {
+	o.Value = v
+}
+
+// GetValueMax returns the ValueMax field value if set, zero value otherwise.
+func (o *CreateFieldRuleRequestConditionsItems) GetValueMax() float32 {
+	if o == nil || o.ValueMax == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ValueMax
+}
+
+// GetValueMaxOk returns a tuple with the ValueMax field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateFieldRuleRequestConditionsItems) GetValueMaxOk() (*float32, bool) {
+	if o == nil || o.ValueMax == nil {
+		return nil, false
+	}
+	return o.ValueMax, true
+}
+
+// HasValueMax returns a boolean if a field has been set.
+func (o *CreateFieldRuleRequestConditionsItems) HasValueMax() bool {
+	if o != nil && o.ValueMax != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetValueMax gets a reference to the given float32 and assigns it to the ValueMax field.
+func (o *CreateFieldRuleRequestConditionsItems) SetValueMax(v float32) {
+	o.ValueMax = &v
+}
+
+func (o CreateFieldRuleRequestConditionsItems) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["field"] = o.Field
+	}
+	if true {
+		toSerialize["op"] = o.Op
+	}
+	if o.Value != nil {
+		toSerialize["value"] = o.Value
+	}
+	if o.ValueMax != nil {
+		toSerialize["valueMax"] = o.ValueMax
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateFieldRuleRequestConditionsItems struct {
+	value *CreateFieldRuleRequestConditionsItems
+	isSet bool
+}
+
+func (v NullableCreateFieldRuleRequestConditionsItems) Get() *CreateFieldRuleRequestConditionsItems {
+	return v.value
+}
+
+func (v *NullableCreateFieldRuleRequestConditionsItems) Set(val *CreateFieldRuleRequestConditionsItems) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateFieldRuleRequestConditionsItems) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateFieldRuleRequestConditionsItems) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateFieldRuleRequestConditionsItems(val *CreateFieldRuleRequestConditionsItems) *NullableCreateFieldRuleRequestConditionsItems {
+	return &NullableCreateFieldRuleRequestConditionsItems{value: val, isSet: true}
+}
+
+func (v NullableCreateFieldRuleRequestConditionsItems) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateFieldRuleRequestConditionsItems) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // ListFieldRulesItem struct for ListFieldRulesItem
 type ListFieldRulesItem struct {
 	Id string `json:"id"`
@@ -781,9 +3163,9 @@ type ListFieldRulesItem struct {
 	UserId string `json:"userId"`
 	Platform string `json:"platform"`
 	AccountSlot NullableFloat32 `json:"accountSlot,omitempty"`
+	Enabled bool `json:"enabled"`
 	Position float32 `json:"position"`
 	Target string `json:"target"`
-	Enabled bool `json:"enabled"`
 	TargetKey NullableString `json:"targetKey,omitempty"`
 	StopAfter bool `json:"stopAfter"`
 }
@@ -792,7 +3174,7 @@ type ListFieldRulesItem struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListFieldRulesItem(id string, name string, createdAt time.Time, updatedAt time.Time, userId string, platform string, position float32, target string, enabled bool, stopAfter bool) *ListFieldRulesItem {
+func NewListFieldRulesItem(id string, name string, createdAt time.Time, updatedAt time.Time, userId string, platform string, enabled bool, position float32, target string, stopAfter bool) *ListFieldRulesItem {
 	this := ListFieldRulesItem{}
 	this.Id = id
 	this.Name = name
@@ -800,9 +3182,9 @@ func NewListFieldRulesItem(id string, name string, createdAt time.Time, updatedA
 	this.UpdatedAt = updatedAt
 	this.UserId = userId
 	this.Platform = platform
+	this.Enabled = enabled
 	this.Position = position
 	this.Target = target
-	this.Enabled = enabled
 	this.StopAfter = stopAfter
 	return &this
 }
@@ -1001,6 +3383,30 @@ func (o *ListFieldRulesItem) UnsetAccountSlot() {
 	o.AccountSlot.Unset()
 }
 
+// GetEnabled returns the Enabled field value
+func (o *ListFieldRulesItem) GetEnabled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value
+// and a boolean to check if the value has been set.
+func (o *ListFieldRulesItem) GetEnabledOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Enabled, true
+}
+
+// SetEnabled sets field value
+func (o *ListFieldRulesItem) SetEnabled(v bool) {
+	o.Enabled = v
+}
+
 // GetPosition returns the Position field value
 func (o *ListFieldRulesItem) GetPosition() float32 {
 	if o == nil {
@@ -1047,30 +3453,6 @@ func (o *ListFieldRulesItem) GetTargetOk() (*string, bool) {
 // SetTarget sets field value
 func (o *ListFieldRulesItem) SetTarget(v string) {
 	o.Target = v
-}
-
-// GetEnabled returns the Enabled field value
-func (o *ListFieldRulesItem) GetEnabled() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Enabled
-}
-
-// GetEnabledOk returns a tuple with the Enabled field value
-// and a boolean to check if the value has been set.
-func (o *ListFieldRulesItem) GetEnabledOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Enabled, true
-}
-
-// SetEnabled sets field value
-func (o *ListFieldRulesItem) SetEnabled(v bool) {
-	o.Enabled = v
 }
 
 // GetTargetKey returns the TargetKey field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1163,13 +3545,13 @@ func (o ListFieldRulesItem) MarshalJSON() ([]byte, error) {
 		toSerialize["accountSlot"] = o.AccountSlot.Get()
 	}
 	if true {
+		toSerialize["enabled"] = o.Enabled
+	}
+	if true {
 		toSerialize["position"] = o.Position
 	}
 	if true {
 		toSerialize["target"] = o.Target
-	}
-	if true {
-		toSerialize["enabled"] = o.Enabled
 	}
 	if o.TargetKey.IsSet() {
 		toSerialize["targetKey"] = o.TargetKey.Get()
@@ -1377,6 +3759,1044 @@ func (v NullableListFieldRulesResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListFieldRulesResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateFieldRuleRequest struct for UpdateFieldRuleRequest
+type UpdateFieldRuleRequest struct {
+	Name *string `json:"name,omitempty"`
+	AccountSlot NullableFloat32 `json:"accountSlot,omitempty"`
+	Position *float32 `json:"position,omitempty"`
+	Enabled *bool `json:"enabled,omitempty"`
+	Target *string `json:"target,omitempty"`
+	TargetKey NullableString `json:"targetKey,omitempty"`
+	Conditions *CreateFieldRuleRequestConditions `json:"conditions,omitempty"`
+	Actions []UpdateFieldRuleRequestActionsItem `json:"actions,omitempty"`
+	StopAfter *bool `json:"stopAfter,omitempty"`
+}
+
+// NewUpdateFieldRuleRequest instantiates a new UpdateFieldRuleRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateFieldRuleRequest() *UpdateFieldRuleRequest {
+	this := UpdateFieldRuleRequest{}
+	return &this
+}
+
+// NewUpdateFieldRuleRequestWithDefaults instantiates a new UpdateFieldRuleRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateFieldRuleRequestWithDefaults() *UpdateFieldRuleRequest {
+	this := UpdateFieldRuleRequest{}
+	return &this
+}
+
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequest) GetName() string {
+	if o == nil || o.Name == nil {
+		var ret string
+		return ret
+	}
+	return *o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequest) GetNameOk() (*string, bool) {
+	if o == nil || o.Name == nil {
+		return nil, false
+	}
+	return o.Name, true
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequest) HasName() bool {
+	if o != nil && o.Name != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *UpdateFieldRuleRequest) SetName(v string) {
+	o.Name = &v
+}
+
+// GetAccountSlot returns the AccountSlot field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateFieldRuleRequest) GetAccountSlot() float32 {
+	if o == nil || o.AccountSlot.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AccountSlot.Get()
+}
+
+// GetAccountSlotOk returns a tuple with the AccountSlot field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateFieldRuleRequest) GetAccountSlotOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AccountSlot.Get(), o.AccountSlot.IsSet()
+}
+
+// HasAccountSlot returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequest) HasAccountSlot() bool {
+	if o != nil && o.AccountSlot.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountSlot gets a reference to the given NullableFloat32 and assigns it to the AccountSlot field.
+func (o *UpdateFieldRuleRequest) SetAccountSlot(v float32) {
+	o.AccountSlot.Set(&v)
+}
+// SetAccountSlotNil sets the value for AccountSlot to be an explicit nil
+func (o *UpdateFieldRuleRequest) SetAccountSlotNil() {
+	o.AccountSlot.Set(nil)
+}
+
+// UnsetAccountSlot ensures that no value is present for AccountSlot, not even an explicit nil
+func (o *UpdateFieldRuleRequest) UnsetAccountSlot() {
+	o.AccountSlot.Unset()
+}
+
+// GetPosition returns the Position field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequest) GetPosition() float32 {
+	if o == nil || o.Position == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Position
+}
+
+// GetPositionOk returns a tuple with the Position field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequest) GetPositionOk() (*float32, bool) {
+	if o == nil || o.Position == nil {
+		return nil, false
+	}
+	return o.Position, true
+}
+
+// HasPosition returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequest) HasPosition() bool {
+	if o != nil && o.Position != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPosition gets a reference to the given float32 and assigns it to the Position field.
+func (o *UpdateFieldRuleRequest) SetPosition(v float32) {
+	o.Position = &v
+}
+
+// GetEnabled returns the Enabled field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequest) GetEnabled() bool {
+	if o == nil || o.Enabled == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequest) GetEnabledOk() (*bool, bool) {
+	if o == nil || o.Enabled == nil {
+		return nil, false
+	}
+	return o.Enabled, true
+}
+
+// HasEnabled returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequest) HasEnabled() bool {
+	if o != nil && o.Enabled != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetEnabled gets a reference to the given bool and assigns it to the Enabled field.
+func (o *UpdateFieldRuleRequest) SetEnabled(v bool) {
+	o.Enabled = &v
+}
+
+// GetTarget returns the Target field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequest) GetTarget() string {
+	if o == nil || o.Target == nil {
+		var ret string
+		return ret
+	}
+	return *o.Target
+}
+
+// GetTargetOk returns a tuple with the Target field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequest) GetTargetOk() (*string, bool) {
+	if o == nil || o.Target == nil {
+		return nil, false
+	}
+	return o.Target, true
+}
+
+// HasTarget returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequest) HasTarget() bool {
+	if o != nil && o.Target != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTarget gets a reference to the given string and assigns it to the Target field.
+func (o *UpdateFieldRuleRequest) SetTarget(v string) {
+	o.Target = &v
+}
+
+// GetTargetKey returns the TargetKey field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateFieldRuleRequest) GetTargetKey() string {
+	if o == nil || o.TargetKey.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.TargetKey.Get()
+}
+
+// GetTargetKeyOk returns a tuple with the TargetKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateFieldRuleRequest) GetTargetKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TargetKey.Get(), o.TargetKey.IsSet()
+}
+
+// HasTargetKey returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequest) HasTargetKey() bool {
+	if o != nil && o.TargetKey.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTargetKey gets a reference to the given NullableString and assigns it to the TargetKey field.
+func (o *UpdateFieldRuleRequest) SetTargetKey(v string) {
+	o.TargetKey.Set(&v)
+}
+// SetTargetKeyNil sets the value for TargetKey to be an explicit nil
+func (o *UpdateFieldRuleRequest) SetTargetKeyNil() {
+	o.TargetKey.Set(nil)
+}
+
+// UnsetTargetKey ensures that no value is present for TargetKey, not even an explicit nil
+func (o *UpdateFieldRuleRequest) UnsetTargetKey() {
+	o.TargetKey.Unset()
+}
+
+// GetConditions returns the Conditions field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequest) GetConditions() CreateFieldRuleRequestConditions {
+	if o == nil || o.Conditions == nil {
+		var ret CreateFieldRuleRequestConditions
+		return ret
+	}
+	return *o.Conditions
+}
+
+// GetConditionsOk returns a tuple with the Conditions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequest) GetConditionsOk() (*CreateFieldRuleRequestConditions, bool) {
+	if o == nil || o.Conditions == nil {
+		return nil, false
+	}
+	return o.Conditions, true
+}
+
+// HasConditions returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequest) HasConditions() bool {
+	if o != nil && o.Conditions != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetConditions gets a reference to the given CreateFieldRuleRequestConditions and assigns it to the Conditions field.
+func (o *UpdateFieldRuleRequest) SetConditions(v CreateFieldRuleRequestConditions) {
+	o.Conditions = &v
+}
+
+// GetActions returns the Actions field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequest) GetActions() []UpdateFieldRuleRequestActionsItem {
+	if o == nil || o.Actions == nil {
+		var ret []UpdateFieldRuleRequestActionsItem
+		return ret
+	}
+	return o.Actions
+}
+
+// GetActionsOk returns a tuple with the Actions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequest) GetActionsOk() ([]UpdateFieldRuleRequestActionsItem, bool) {
+	if o == nil || o.Actions == nil {
+		return nil, false
+	}
+	return o.Actions, true
+}
+
+// HasActions returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequest) HasActions() bool {
+	if o != nil && o.Actions != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetActions gets a reference to the given []UpdateFieldRuleRequestActionsItem and assigns it to the Actions field.
+func (o *UpdateFieldRuleRequest) SetActions(v []UpdateFieldRuleRequestActionsItem) {
+	o.Actions = v
+}
+
+// GetStopAfter returns the StopAfter field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequest) GetStopAfter() bool {
+	if o == nil || o.StopAfter == nil {
+		var ret bool
+		return ret
+	}
+	return *o.StopAfter
+}
+
+// GetStopAfterOk returns a tuple with the StopAfter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequest) GetStopAfterOk() (*bool, bool) {
+	if o == nil || o.StopAfter == nil {
+		return nil, false
+	}
+	return o.StopAfter, true
+}
+
+// HasStopAfter returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequest) HasStopAfter() bool {
+	if o != nil && o.StopAfter != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStopAfter gets a reference to the given bool and assigns it to the StopAfter field.
+func (o *UpdateFieldRuleRequest) SetStopAfter(v bool) {
+	o.StopAfter = &v
+}
+
+func (o UpdateFieldRuleRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Name != nil {
+		toSerialize["name"] = o.Name
+	}
+	if o.AccountSlot.IsSet() {
+		toSerialize["accountSlot"] = o.AccountSlot.Get()
+	}
+	if o.Position != nil {
+		toSerialize["position"] = o.Position
+	}
+	if o.Enabled != nil {
+		toSerialize["enabled"] = o.Enabled
+	}
+	if o.Target != nil {
+		toSerialize["target"] = o.Target
+	}
+	if o.TargetKey.IsSet() {
+		toSerialize["targetKey"] = o.TargetKey.Get()
+	}
+	if o.Conditions != nil {
+		toSerialize["conditions"] = o.Conditions
+	}
+	if o.Actions != nil {
+		toSerialize["actions"] = o.Actions
+	}
+	if o.StopAfter != nil {
+		toSerialize["stopAfter"] = o.StopAfter
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateFieldRuleRequest struct {
+	value *UpdateFieldRuleRequest
+	isSet bool
+}
+
+func (v NullableUpdateFieldRuleRequest) Get() *UpdateFieldRuleRequest {
+	return v.value
+}
+
+func (v *NullableUpdateFieldRuleRequest) Set(val *UpdateFieldRuleRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateFieldRuleRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateFieldRuleRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateFieldRuleRequest(val *UpdateFieldRuleRequest) *NullableUpdateFieldRuleRequest {
+	return &NullableUpdateFieldRuleRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateFieldRuleRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateFieldRuleRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateFieldRuleRequestActionsItem struct for UpdateFieldRuleRequestActionsItem
+type UpdateFieldRuleRequestActionsItem struct {
+	Type string `json:"type"`
+	Value *string `json:"value,omitempty"`
+	Template *string `json:"template,omitempty"`
+	Separator *string `json:"separator,omitempty"`
+	Find *string `json:"find,omitempty"`
+	Replace *string `json:"replace,omitempty"`
+	Mode *string `json:"mode,omitempty"`
+	CaseSensitive *bool `json:"caseSensitive,omitempty"`
+	Pattern *string `json:"pattern,omitempty"`
+	Group *float32 `json:"group,omitempty"`
+	OnNoMatch *string `json:"onNoMatch,omitempty"`
+	Entries []map[string]interface{} `json:"entries,omitempty"`
+	Match *string `json:"match,omitempty"`
+	// Used when nothing matched; omit to keep the value as it was.
+	Fallback *string `json:"fallback,omitempty"`
+	Max *float32 `json:"max,omitempty"`
+	Ellipsis *bool `json:"ellipsis,omitempty"`
+}
+
+// NewUpdateFieldRuleRequestActionsItem instantiates a new UpdateFieldRuleRequestActionsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateFieldRuleRequestActionsItem(type_ string) *UpdateFieldRuleRequestActionsItem {
+	this := UpdateFieldRuleRequestActionsItem{}
+	this.Type = type_
+	return &this
+}
+
+// NewUpdateFieldRuleRequestActionsItemWithDefaults instantiates a new UpdateFieldRuleRequestActionsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateFieldRuleRequestActionsItemWithDefaults() *UpdateFieldRuleRequestActionsItem {
+	this := UpdateFieldRuleRequestActionsItem{}
+	return &this
+}
+
+// GetType returns the Type field value
+func (o *UpdateFieldRuleRequestActionsItem) GetType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequestActionsItem) GetTypeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Type, true
+}
+
+// SetType sets field value
+func (o *UpdateFieldRuleRequestActionsItem) SetType(v string) {
+	o.Type = v
+}
+
+// GetValue returns the Value field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequestActionsItem) GetValue() string {
+	if o == nil || o.Value == nil {
+		var ret string
+		return ret
+	}
+	return *o.Value
+}
+
+// GetValueOk returns a tuple with the Value field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequestActionsItem) GetValueOk() (*string, bool) {
+	if o == nil || o.Value == nil {
+		return nil, false
+	}
+	return o.Value, true
+}
+
+// HasValue returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequestActionsItem) HasValue() bool {
+	if o != nil && o.Value != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetValue gets a reference to the given string and assigns it to the Value field.
+func (o *UpdateFieldRuleRequestActionsItem) SetValue(v string) {
+	o.Value = &v
+}
+
+// GetTemplate returns the Template field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequestActionsItem) GetTemplate() string {
+	if o == nil || o.Template == nil {
+		var ret string
+		return ret
+	}
+	return *o.Template
+}
+
+// GetTemplateOk returns a tuple with the Template field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequestActionsItem) GetTemplateOk() (*string, bool) {
+	if o == nil || o.Template == nil {
+		return nil, false
+	}
+	return o.Template, true
+}
+
+// HasTemplate returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequestActionsItem) HasTemplate() bool {
+	if o != nil && o.Template != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTemplate gets a reference to the given string and assigns it to the Template field.
+func (o *UpdateFieldRuleRequestActionsItem) SetTemplate(v string) {
+	o.Template = &v
+}
+
+// GetSeparator returns the Separator field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequestActionsItem) GetSeparator() string {
+	if o == nil || o.Separator == nil {
+		var ret string
+		return ret
+	}
+	return *o.Separator
+}
+
+// GetSeparatorOk returns a tuple with the Separator field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequestActionsItem) GetSeparatorOk() (*string, bool) {
+	if o == nil || o.Separator == nil {
+		return nil, false
+	}
+	return o.Separator, true
+}
+
+// HasSeparator returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequestActionsItem) HasSeparator() bool {
+	if o != nil && o.Separator != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSeparator gets a reference to the given string and assigns it to the Separator field.
+func (o *UpdateFieldRuleRequestActionsItem) SetSeparator(v string) {
+	o.Separator = &v
+}
+
+// GetFind returns the Find field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequestActionsItem) GetFind() string {
+	if o == nil || o.Find == nil {
+		var ret string
+		return ret
+	}
+	return *o.Find
+}
+
+// GetFindOk returns a tuple with the Find field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequestActionsItem) GetFindOk() (*string, bool) {
+	if o == nil || o.Find == nil {
+		return nil, false
+	}
+	return o.Find, true
+}
+
+// HasFind returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequestActionsItem) HasFind() bool {
+	if o != nil && o.Find != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFind gets a reference to the given string and assigns it to the Find field.
+func (o *UpdateFieldRuleRequestActionsItem) SetFind(v string) {
+	o.Find = &v
+}
+
+// GetReplace returns the Replace field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequestActionsItem) GetReplace() string {
+	if o == nil || o.Replace == nil {
+		var ret string
+		return ret
+	}
+	return *o.Replace
+}
+
+// GetReplaceOk returns a tuple with the Replace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequestActionsItem) GetReplaceOk() (*string, bool) {
+	if o == nil || o.Replace == nil {
+		return nil, false
+	}
+	return o.Replace, true
+}
+
+// HasReplace returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequestActionsItem) HasReplace() bool {
+	if o != nil && o.Replace != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReplace gets a reference to the given string and assigns it to the Replace field.
+func (o *UpdateFieldRuleRequestActionsItem) SetReplace(v string) {
+	o.Replace = &v
+}
+
+// GetMode returns the Mode field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequestActionsItem) GetMode() string {
+	if o == nil || o.Mode == nil {
+		var ret string
+		return ret
+	}
+	return *o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequestActionsItem) GetModeOk() (*string, bool) {
+	if o == nil || o.Mode == nil {
+		return nil, false
+	}
+	return o.Mode, true
+}
+
+// HasMode returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequestActionsItem) HasMode() bool {
+	if o != nil && o.Mode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given string and assigns it to the Mode field.
+func (o *UpdateFieldRuleRequestActionsItem) SetMode(v string) {
+	o.Mode = &v
+}
+
+// GetCaseSensitive returns the CaseSensitive field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequestActionsItem) GetCaseSensitive() bool {
+	if o == nil || o.CaseSensitive == nil {
+		var ret bool
+		return ret
+	}
+	return *o.CaseSensitive
+}
+
+// GetCaseSensitiveOk returns a tuple with the CaseSensitive field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequestActionsItem) GetCaseSensitiveOk() (*bool, bool) {
+	if o == nil || o.CaseSensitive == nil {
+		return nil, false
+	}
+	return o.CaseSensitive, true
+}
+
+// HasCaseSensitive returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequestActionsItem) HasCaseSensitive() bool {
+	if o != nil && o.CaseSensitive != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCaseSensitive gets a reference to the given bool and assigns it to the CaseSensitive field.
+func (o *UpdateFieldRuleRequestActionsItem) SetCaseSensitive(v bool) {
+	o.CaseSensitive = &v
+}
+
+// GetPattern returns the Pattern field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequestActionsItem) GetPattern() string {
+	if o == nil || o.Pattern == nil {
+		var ret string
+		return ret
+	}
+	return *o.Pattern
+}
+
+// GetPatternOk returns a tuple with the Pattern field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequestActionsItem) GetPatternOk() (*string, bool) {
+	if o == nil || o.Pattern == nil {
+		return nil, false
+	}
+	return o.Pattern, true
+}
+
+// HasPattern returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequestActionsItem) HasPattern() bool {
+	if o != nil && o.Pattern != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPattern gets a reference to the given string and assigns it to the Pattern field.
+func (o *UpdateFieldRuleRequestActionsItem) SetPattern(v string) {
+	o.Pattern = &v
+}
+
+// GetGroup returns the Group field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequestActionsItem) GetGroup() float32 {
+	if o == nil || o.Group == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Group
+}
+
+// GetGroupOk returns a tuple with the Group field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequestActionsItem) GetGroupOk() (*float32, bool) {
+	if o == nil || o.Group == nil {
+		return nil, false
+	}
+	return o.Group, true
+}
+
+// HasGroup returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequestActionsItem) HasGroup() bool {
+	if o != nil && o.Group != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetGroup gets a reference to the given float32 and assigns it to the Group field.
+func (o *UpdateFieldRuleRequestActionsItem) SetGroup(v float32) {
+	o.Group = &v
+}
+
+// GetOnNoMatch returns the OnNoMatch field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequestActionsItem) GetOnNoMatch() string {
+	if o == nil || o.OnNoMatch == nil {
+		var ret string
+		return ret
+	}
+	return *o.OnNoMatch
+}
+
+// GetOnNoMatchOk returns a tuple with the OnNoMatch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequestActionsItem) GetOnNoMatchOk() (*string, bool) {
+	if o == nil || o.OnNoMatch == nil {
+		return nil, false
+	}
+	return o.OnNoMatch, true
+}
+
+// HasOnNoMatch returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequestActionsItem) HasOnNoMatch() bool {
+	if o != nil && o.OnNoMatch != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetOnNoMatch gets a reference to the given string and assigns it to the OnNoMatch field.
+func (o *UpdateFieldRuleRequestActionsItem) SetOnNoMatch(v string) {
+	o.OnNoMatch = &v
+}
+
+// GetEntries returns the Entries field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequestActionsItem) GetEntries() []map[string]interface{} {
+	if o == nil || o.Entries == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Entries
+}
+
+// GetEntriesOk returns a tuple with the Entries field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequestActionsItem) GetEntriesOk() ([]map[string]interface{}, bool) {
+	if o == nil || o.Entries == nil {
+		return nil, false
+	}
+	return o.Entries, true
+}
+
+// HasEntries returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequestActionsItem) HasEntries() bool {
+	if o != nil && o.Entries != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetEntries gets a reference to the given []map[string]interface{} and assigns it to the Entries field.
+func (o *UpdateFieldRuleRequestActionsItem) SetEntries(v []map[string]interface{}) {
+	o.Entries = v
+}
+
+// GetMatch returns the Match field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequestActionsItem) GetMatch() string {
+	if o == nil || o.Match == nil {
+		var ret string
+		return ret
+	}
+	return *o.Match
+}
+
+// GetMatchOk returns a tuple with the Match field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequestActionsItem) GetMatchOk() (*string, bool) {
+	if o == nil || o.Match == nil {
+		return nil, false
+	}
+	return o.Match, true
+}
+
+// HasMatch returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequestActionsItem) HasMatch() bool {
+	if o != nil && o.Match != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMatch gets a reference to the given string and assigns it to the Match field.
+func (o *UpdateFieldRuleRequestActionsItem) SetMatch(v string) {
+	o.Match = &v
+}
+
+// GetFallback returns the Fallback field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequestActionsItem) GetFallback() string {
+	if o == nil || o.Fallback == nil {
+		var ret string
+		return ret
+	}
+	return *o.Fallback
+}
+
+// GetFallbackOk returns a tuple with the Fallback field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequestActionsItem) GetFallbackOk() (*string, bool) {
+	if o == nil || o.Fallback == nil {
+		return nil, false
+	}
+	return o.Fallback, true
+}
+
+// HasFallback returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequestActionsItem) HasFallback() bool {
+	if o != nil && o.Fallback != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFallback gets a reference to the given string and assigns it to the Fallback field.
+func (o *UpdateFieldRuleRequestActionsItem) SetFallback(v string) {
+	o.Fallback = &v
+}
+
+// GetMax returns the Max field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequestActionsItem) GetMax() float32 {
+	if o == nil || o.Max == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Max
+}
+
+// GetMaxOk returns a tuple with the Max field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequestActionsItem) GetMaxOk() (*float32, bool) {
+	if o == nil || o.Max == nil {
+		return nil, false
+	}
+	return o.Max, true
+}
+
+// HasMax returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequestActionsItem) HasMax() bool {
+	if o != nil && o.Max != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMax gets a reference to the given float32 and assigns it to the Max field.
+func (o *UpdateFieldRuleRequestActionsItem) SetMax(v float32) {
+	o.Max = &v
+}
+
+// GetEllipsis returns the Ellipsis field value if set, zero value otherwise.
+func (o *UpdateFieldRuleRequestActionsItem) GetEllipsis() bool {
+	if o == nil || o.Ellipsis == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Ellipsis
+}
+
+// GetEllipsisOk returns a tuple with the Ellipsis field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFieldRuleRequestActionsItem) GetEllipsisOk() (*bool, bool) {
+	if o == nil || o.Ellipsis == nil {
+		return nil, false
+	}
+	return o.Ellipsis, true
+}
+
+// HasEllipsis returns a boolean if a field has been set.
+func (o *UpdateFieldRuleRequestActionsItem) HasEllipsis() bool {
+	if o != nil && o.Ellipsis != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetEllipsis gets a reference to the given bool and assigns it to the Ellipsis field.
+func (o *UpdateFieldRuleRequestActionsItem) SetEllipsis(v bool) {
+	o.Ellipsis = &v
+}
+
+func (o UpdateFieldRuleRequestActionsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["type"] = o.Type
+	}
+	if o.Value != nil {
+		toSerialize["value"] = o.Value
+	}
+	if o.Template != nil {
+		toSerialize["template"] = o.Template
+	}
+	if o.Separator != nil {
+		toSerialize["separator"] = o.Separator
+	}
+	if o.Find != nil {
+		toSerialize["find"] = o.Find
+	}
+	if o.Replace != nil {
+		toSerialize["replace"] = o.Replace
+	}
+	if o.Mode != nil {
+		toSerialize["mode"] = o.Mode
+	}
+	if o.CaseSensitive != nil {
+		toSerialize["caseSensitive"] = o.CaseSensitive
+	}
+	if o.Pattern != nil {
+		toSerialize["pattern"] = o.Pattern
+	}
+	if o.Group != nil {
+		toSerialize["group"] = o.Group
+	}
+	if o.OnNoMatch != nil {
+		toSerialize["onNoMatch"] = o.OnNoMatch
+	}
+	if o.Entries != nil {
+		toSerialize["entries"] = o.Entries
+	}
+	if o.Match != nil {
+		toSerialize["match"] = o.Match
+	}
+	if o.Fallback != nil {
+		toSerialize["fallback"] = o.Fallback
+	}
+	if o.Max != nil {
+		toSerialize["max"] = o.Max
+	}
+	if o.Ellipsis != nil {
+		toSerialize["ellipsis"] = o.Ellipsis
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateFieldRuleRequestActionsItem struct {
+	value *UpdateFieldRuleRequestActionsItem
+	isSet bool
+}
+
+func (v NullableUpdateFieldRuleRequestActionsItem) Get() *UpdateFieldRuleRequestActionsItem {
+	return v.value
+}
+
+func (v *NullableUpdateFieldRuleRequestActionsItem) Set(val *UpdateFieldRuleRequestActionsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateFieldRuleRequestActionsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateFieldRuleRequestActionsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateFieldRuleRequestActionsItem(val *UpdateFieldRuleRequestActionsItem) *NullableUpdateFieldRuleRequestActionsItem {
+	return &NullableUpdateFieldRuleRequestActionsItem{value: val, isSet: true}
+}
+
+func (v NullableUpdateFieldRuleRequestActionsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateFieldRuleRequestActionsItem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

@@ -12,6 +12,7 @@ package crossly
 
 import (
 	"encoding/json"
+	"fmt"
 	"time"
 )
 
@@ -1849,6 +1850,390 @@ func (v NullableUpdateSourceSyncLocationRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableUpdateSourceSyncLocationRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateSourceSyncRequest struct for UpdateSourceSyncRequest
+type UpdateSourceSyncRequest struct {
+	Enabled *bool `json:"enabled,omitempty"`
+	SourceOwnedFields []UpdateSourceSyncRequestSourceOwnedFieldsItem `json:"sourceOwnedFields,omitempty"`
+	ImportNewProducts *bool `json:"importNewProducts,omitempty"`
+	OnSourceDelete *string `json:"onSourceDelete,omitempty"`
+	AutoExportEnabled *bool `json:"autoExportEnabled,omitempty"`
+	AutoExportPlatforms []string `json:"autoExportPlatforms,omitempty"`
+}
+
+// NewUpdateSourceSyncRequest instantiates a new UpdateSourceSyncRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateSourceSyncRequest() *UpdateSourceSyncRequest {
+	this := UpdateSourceSyncRequest{}
+	return &this
+}
+
+// NewUpdateSourceSyncRequestWithDefaults instantiates a new UpdateSourceSyncRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateSourceSyncRequestWithDefaults() *UpdateSourceSyncRequest {
+	this := UpdateSourceSyncRequest{}
+	return &this
+}
+
+// GetEnabled returns the Enabled field value if set, zero value otherwise.
+func (o *UpdateSourceSyncRequest) GetEnabled() bool {
+	if o == nil || o.Enabled == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateSourceSyncRequest) GetEnabledOk() (*bool, bool) {
+	if o == nil || o.Enabled == nil {
+		return nil, false
+	}
+	return o.Enabled, true
+}
+
+// HasEnabled returns a boolean if a field has been set.
+func (o *UpdateSourceSyncRequest) HasEnabled() bool {
+	if o != nil && o.Enabled != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetEnabled gets a reference to the given bool and assigns it to the Enabled field.
+func (o *UpdateSourceSyncRequest) SetEnabled(v bool) {
+	o.Enabled = &v
+}
+
+// GetSourceOwnedFields returns the SourceOwnedFields field value if set, zero value otherwise.
+func (o *UpdateSourceSyncRequest) GetSourceOwnedFields() []UpdateSourceSyncRequestSourceOwnedFieldsItem {
+	if o == nil || o.SourceOwnedFields == nil {
+		var ret []UpdateSourceSyncRequestSourceOwnedFieldsItem
+		return ret
+	}
+	return o.SourceOwnedFields
+}
+
+// GetSourceOwnedFieldsOk returns a tuple with the SourceOwnedFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateSourceSyncRequest) GetSourceOwnedFieldsOk() ([]UpdateSourceSyncRequestSourceOwnedFieldsItem, bool) {
+	if o == nil || o.SourceOwnedFields == nil {
+		return nil, false
+	}
+	return o.SourceOwnedFields, true
+}
+
+// HasSourceOwnedFields returns a boolean if a field has been set.
+func (o *UpdateSourceSyncRequest) HasSourceOwnedFields() bool {
+	if o != nil && o.SourceOwnedFields != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceOwnedFields gets a reference to the given []UpdateSourceSyncRequestSourceOwnedFieldsItem and assigns it to the SourceOwnedFields field.
+func (o *UpdateSourceSyncRequest) SetSourceOwnedFields(v []UpdateSourceSyncRequestSourceOwnedFieldsItem) {
+	o.SourceOwnedFields = v
+}
+
+// GetImportNewProducts returns the ImportNewProducts field value if set, zero value otherwise.
+func (o *UpdateSourceSyncRequest) GetImportNewProducts() bool {
+	if o == nil || o.ImportNewProducts == nil {
+		var ret bool
+		return ret
+	}
+	return *o.ImportNewProducts
+}
+
+// GetImportNewProductsOk returns a tuple with the ImportNewProducts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateSourceSyncRequest) GetImportNewProductsOk() (*bool, bool) {
+	if o == nil || o.ImportNewProducts == nil {
+		return nil, false
+	}
+	return o.ImportNewProducts, true
+}
+
+// HasImportNewProducts returns a boolean if a field has been set.
+func (o *UpdateSourceSyncRequest) HasImportNewProducts() bool {
+	if o != nil && o.ImportNewProducts != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetImportNewProducts gets a reference to the given bool and assigns it to the ImportNewProducts field.
+func (o *UpdateSourceSyncRequest) SetImportNewProducts(v bool) {
+	o.ImportNewProducts = &v
+}
+
+// GetOnSourceDelete returns the OnSourceDelete field value if set, zero value otherwise.
+func (o *UpdateSourceSyncRequest) GetOnSourceDelete() string {
+	if o == nil || o.OnSourceDelete == nil {
+		var ret string
+		return ret
+	}
+	return *o.OnSourceDelete
+}
+
+// GetOnSourceDeleteOk returns a tuple with the OnSourceDelete field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateSourceSyncRequest) GetOnSourceDeleteOk() (*string, bool) {
+	if o == nil || o.OnSourceDelete == nil {
+		return nil, false
+	}
+	return o.OnSourceDelete, true
+}
+
+// HasOnSourceDelete returns a boolean if a field has been set.
+func (o *UpdateSourceSyncRequest) HasOnSourceDelete() bool {
+	if o != nil && o.OnSourceDelete != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetOnSourceDelete gets a reference to the given string and assigns it to the OnSourceDelete field.
+func (o *UpdateSourceSyncRequest) SetOnSourceDelete(v string) {
+	o.OnSourceDelete = &v
+}
+
+// GetAutoExportEnabled returns the AutoExportEnabled field value if set, zero value otherwise.
+func (o *UpdateSourceSyncRequest) GetAutoExportEnabled() bool {
+	if o == nil || o.AutoExportEnabled == nil {
+		var ret bool
+		return ret
+	}
+	return *o.AutoExportEnabled
+}
+
+// GetAutoExportEnabledOk returns a tuple with the AutoExportEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateSourceSyncRequest) GetAutoExportEnabledOk() (*bool, bool) {
+	if o == nil || o.AutoExportEnabled == nil {
+		return nil, false
+	}
+	return o.AutoExportEnabled, true
+}
+
+// HasAutoExportEnabled returns a boolean if a field has been set.
+func (o *UpdateSourceSyncRequest) HasAutoExportEnabled() bool {
+	if o != nil && o.AutoExportEnabled != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoExportEnabled gets a reference to the given bool and assigns it to the AutoExportEnabled field.
+func (o *UpdateSourceSyncRequest) SetAutoExportEnabled(v bool) {
+	o.AutoExportEnabled = &v
+}
+
+// GetAutoExportPlatforms returns the AutoExportPlatforms field value if set, zero value otherwise.
+func (o *UpdateSourceSyncRequest) GetAutoExportPlatforms() []string {
+	if o == nil || o.AutoExportPlatforms == nil {
+		var ret []string
+		return ret
+	}
+	return o.AutoExportPlatforms
+}
+
+// GetAutoExportPlatformsOk returns a tuple with the AutoExportPlatforms field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateSourceSyncRequest) GetAutoExportPlatformsOk() ([]string, bool) {
+	if o == nil || o.AutoExportPlatforms == nil {
+		return nil, false
+	}
+	return o.AutoExportPlatforms, true
+}
+
+// HasAutoExportPlatforms returns a boolean if a field has been set.
+func (o *UpdateSourceSyncRequest) HasAutoExportPlatforms() bool {
+	if o != nil && o.AutoExportPlatforms != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoExportPlatforms gets a reference to the given []string and assigns it to the AutoExportPlatforms field.
+func (o *UpdateSourceSyncRequest) SetAutoExportPlatforms(v []string) {
+	o.AutoExportPlatforms = v
+}
+
+func (o UpdateSourceSyncRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Enabled != nil {
+		toSerialize["enabled"] = o.Enabled
+	}
+	if o.SourceOwnedFields != nil {
+		toSerialize["sourceOwnedFields"] = o.SourceOwnedFields
+	}
+	if o.ImportNewProducts != nil {
+		toSerialize["importNewProducts"] = o.ImportNewProducts
+	}
+	if o.OnSourceDelete != nil {
+		toSerialize["onSourceDelete"] = o.OnSourceDelete
+	}
+	if o.AutoExportEnabled != nil {
+		toSerialize["autoExportEnabled"] = o.AutoExportEnabled
+	}
+	if o.AutoExportPlatforms != nil {
+		toSerialize["autoExportPlatforms"] = o.AutoExportPlatforms
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateSourceSyncRequest struct {
+	value *UpdateSourceSyncRequest
+	isSet bool
+}
+
+func (v NullableUpdateSourceSyncRequest) Get() *UpdateSourceSyncRequest {
+	return v.value
+}
+
+func (v *NullableUpdateSourceSyncRequest) Set(val *UpdateSourceSyncRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateSourceSyncRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateSourceSyncRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateSourceSyncRequest(val *UpdateSourceSyncRequest) *NullableUpdateSourceSyncRequest {
+	return &NullableUpdateSourceSyncRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateSourceSyncRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateSourceSyncRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateSourceSyncRequestSourceOwnedFieldsItem the model 'UpdateSourceSyncRequestSourceOwnedFieldsItem'
+type UpdateSourceSyncRequestSourceOwnedFieldsItem string
+
+// List of UpdateSourceSyncRequestSourceOwnedFieldsItem
+const (
+	UPDATESOURCESYNCREQUESTSOURCEOWNEDFIELDSITEM_BRAND UpdateSourceSyncRequestSourceOwnedFieldsItem = "brand"
+	UPDATESOURCESYNCREQUESTSOURCEOWNEDFIELDSITEM_DESCRIPTION UpdateSourceSyncRequestSourceOwnedFieldsItem = "description"
+	UPDATESOURCESYNCREQUESTSOURCEOWNEDFIELDSITEM_IMAGES UpdateSourceSyncRequestSourceOwnedFieldsItem = "images"
+	UPDATESOURCESYNCREQUESTSOURCEOWNEDFIELDSITEM_SKU UpdateSourceSyncRequestSourceOwnedFieldsItem = "sku"
+	UPDATESOURCESYNCREQUESTSOURCEOWNEDFIELDSITEM_QUANTITY UpdateSourceSyncRequestSourceOwnedFieldsItem = "quantity"
+	UPDATESOURCESYNCREQUESTSOURCEOWNEDFIELDSITEM_TAGS UpdateSourceSyncRequestSourceOwnedFieldsItem = "tags"
+	UPDATESOURCESYNCREQUESTSOURCEOWNEDFIELDSITEM_TITLE UpdateSourceSyncRequestSourceOwnedFieldsItem = "title"
+	UPDATESOURCESYNCREQUESTSOURCEOWNEDFIELDSITEM_PRICE UpdateSourceSyncRequestSourceOwnedFieldsItem = "price"
+)
+
+// All allowed values of UpdateSourceSyncRequestSourceOwnedFieldsItem enum
+var AllowedUpdateSourceSyncRequestSourceOwnedFieldsItemEnumValues = []UpdateSourceSyncRequestSourceOwnedFieldsItem{
+	"brand",
+	"description",
+	"images",
+	"sku",
+	"quantity",
+	"tags",
+	"title",
+	"price",
+}
+
+func (v *UpdateSourceSyncRequestSourceOwnedFieldsItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := UpdateSourceSyncRequestSourceOwnedFieldsItem(value)
+	for _, existing := range AllowedUpdateSourceSyncRequestSourceOwnedFieldsItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid UpdateSourceSyncRequestSourceOwnedFieldsItem", value)
+}
+
+// NewUpdateSourceSyncRequestSourceOwnedFieldsItemFromValue returns a pointer to a valid UpdateSourceSyncRequestSourceOwnedFieldsItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewUpdateSourceSyncRequestSourceOwnedFieldsItemFromValue(v string) (*UpdateSourceSyncRequestSourceOwnedFieldsItem, error) {
+	ev := UpdateSourceSyncRequestSourceOwnedFieldsItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for UpdateSourceSyncRequestSourceOwnedFieldsItem: valid values are %v", v, AllowedUpdateSourceSyncRequestSourceOwnedFieldsItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v UpdateSourceSyncRequestSourceOwnedFieldsItem) IsValid() bool {
+	for _, existing := range AllowedUpdateSourceSyncRequestSourceOwnedFieldsItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to UpdateSourceSyncRequestSourceOwnedFieldsItem value
+func (v UpdateSourceSyncRequestSourceOwnedFieldsItem) Ptr() *UpdateSourceSyncRequestSourceOwnedFieldsItem {
+	return &v
+}
+
+type NullableUpdateSourceSyncRequestSourceOwnedFieldsItem struct {
+	value *UpdateSourceSyncRequestSourceOwnedFieldsItem
+	isSet bool
+}
+
+func (v NullableUpdateSourceSyncRequestSourceOwnedFieldsItem) Get() *UpdateSourceSyncRequestSourceOwnedFieldsItem {
+	return v.value
+}
+
+func (v *NullableUpdateSourceSyncRequestSourceOwnedFieldsItem) Set(val *UpdateSourceSyncRequestSourceOwnedFieldsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateSourceSyncRequestSourceOwnedFieldsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateSourceSyncRequestSourceOwnedFieldsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateSourceSyncRequestSourceOwnedFieldsItem(val *UpdateSourceSyncRequestSourceOwnedFieldsItem) *NullableUpdateSourceSyncRequestSourceOwnedFieldsItem {
+	return &NullableUpdateSourceSyncRequestSourceOwnedFieldsItem{value: val, isSet: true}
+}
+
+func (v NullableUpdateSourceSyncRequestSourceOwnedFieldsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateSourceSyncRequestSourceOwnedFieldsItem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

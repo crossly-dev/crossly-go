@@ -15,6 +15,171 @@ import (
 	"time"
 )
 
+// CreateImportRequest struct for CreateImportRequest
+type CreateImportRequest struct {
+	Platform string `json:"platform"`
+	// eBay sites to import (EBAY_GB, …). Omit for every site. See GET /api/v1/imports/sites.
+	Marketplaces []string `json:"marketplaces,omitempty"`
+	// Also list what the import brings in on Crossly, once its details are filled in.
+	ListOnCrossly *bool `json:"listOnCrossly,omitempty"`
+}
+
+// NewCreateImportRequest instantiates a new CreateImportRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateImportRequest(platform string) *CreateImportRequest {
+	this := CreateImportRequest{}
+	this.Platform = platform
+	return &this
+}
+
+// NewCreateImportRequestWithDefaults instantiates a new CreateImportRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateImportRequestWithDefaults() *CreateImportRequest {
+	this := CreateImportRequest{}
+	return &this
+}
+
+// GetPlatform returns the Platform field value
+func (o *CreateImportRequest) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *CreateImportRequest) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *CreateImportRequest) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetMarketplaces returns the Marketplaces field value if set, zero value otherwise.
+func (o *CreateImportRequest) GetMarketplaces() []string {
+	if o == nil || o.Marketplaces == nil {
+		var ret []string
+		return ret
+	}
+	return o.Marketplaces
+}
+
+// GetMarketplacesOk returns a tuple with the Marketplaces field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateImportRequest) GetMarketplacesOk() ([]string, bool) {
+	if o == nil || o.Marketplaces == nil {
+		return nil, false
+	}
+	return o.Marketplaces, true
+}
+
+// HasMarketplaces returns a boolean if a field has been set.
+func (o *CreateImportRequest) HasMarketplaces() bool {
+	if o != nil && o.Marketplaces != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMarketplaces gets a reference to the given []string and assigns it to the Marketplaces field.
+func (o *CreateImportRequest) SetMarketplaces(v []string) {
+	o.Marketplaces = v
+}
+
+// GetListOnCrossly returns the ListOnCrossly field value if set, zero value otherwise.
+func (o *CreateImportRequest) GetListOnCrossly() bool {
+	if o == nil || o.ListOnCrossly == nil {
+		var ret bool
+		return ret
+	}
+	return *o.ListOnCrossly
+}
+
+// GetListOnCrosslyOk returns a tuple with the ListOnCrossly field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateImportRequest) GetListOnCrosslyOk() (*bool, bool) {
+	if o == nil || o.ListOnCrossly == nil {
+		return nil, false
+	}
+	return o.ListOnCrossly, true
+}
+
+// HasListOnCrossly returns a boolean if a field has been set.
+func (o *CreateImportRequest) HasListOnCrossly() bool {
+	if o != nil && o.ListOnCrossly != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetListOnCrossly gets a reference to the given bool and assigns it to the ListOnCrossly field.
+func (o *CreateImportRequest) SetListOnCrossly(v bool) {
+	o.ListOnCrossly = &v
+}
+
+func (o CreateImportRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if o.Marketplaces != nil {
+		toSerialize["marketplaces"] = o.Marketplaces
+	}
+	if o.ListOnCrossly != nil {
+		toSerialize["listOnCrossly"] = o.ListOnCrossly
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateImportRequest struct {
+	value *CreateImportRequest
+	isSet bool
+}
+
+func (v NullableCreateImportRequest) Get() *CreateImportRequest {
+	return v.value
+}
+
+func (v *NullableCreateImportRequest) Set(val *CreateImportRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateImportRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateImportRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateImportRequest(val *CreateImportRequest) *NullableCreateImportRequest {
+	return &NullableCreateImportRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateImportRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateImportRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateImportResponse struct for CreateImportResponse
 type CreateImportResponse struct {
 	JobId string `json:"jobId"`

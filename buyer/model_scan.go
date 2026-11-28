@@ -14,6 +14,288 @@ import (
 	"encoding/json"
 )
 
+// CreateBuyerScanRequest struct for CreateBuyerScanRequest
+type CreateBuyerScanRequest struct {
+	Identifier *NsValue `json:"identifier,omitempty"`
+	// A photo. Establishes resemblance only — see the file header.
+	ImageBase64 *string `json:"imageBase64,omitempty"`
+	MimeType *string `json:"mimeType,omitempty"`
+	// What the buyer is looking at, so \"cheaper\" means cheaper than that.
+	PagePriceCents interface{} `json:"pagePriceCents,omitempty"`
+	Currency *string `json:"currency,omitempty"`
+	// Live Shop trip this scan belongs to. Omit for a one-off lookup.
+	SessionId *string `json:"sessionId,omitempty"`
+}
+
+// NewCreateBuyerScanRequest instantiates a new CreateBuyerScanRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerScanRequest() *CreateBuyerScanRequest {
+	this := CreateBuyerScanRequest{}
+	return &this
+}
+
+// NewCreateBuyerScanRequestWithDefaults instantiates a new CreateBuyerScanRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerScanRequestWithDefaults() *CreateBuyerScanRequest {
+	this := CreateBuyerScanRequest{}
+	return &this
+}
+
+// GetIdentifier returns the Identifier field value if set, zero value otherwise.
+func (o *CreateBuyerScanRequest) GetIdentifier() NsValue {
+	if o == nil || o.Identifier == nil {
+		var ret NsValue
+		return ret
+	}
+	return *o.Identifier
+}
+
+// GetIdentifierOk returns a tuple with the Identifier field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerScanRequest) GetIdentifierOk() (*NsValue, bool) {
+	if o == nil || o.Identifier == nil {
+		return nil, false
+	}
+	return o.Identifier, true
+}
+
+// HasIdentifier returns a boolean if a field has been set.
+func (o *CreateBuyerScanRequest) HasIdentifier() bool {
+	if o != nil && o.Identifier != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetIdentifier gets a reference to the given NsValue and assigns it to the Identifier field.
+func (o *CreateBuyerScanRequest) SetIdentifier(v NsValue) {
+	o.Identifier = &v
+}
+
+// GetImageBase64 returns the ImageBase64 field value if set, zero value otherwise.
+func (o *CreateBuyerScanRequest) GetImageBase64() string {
+	if o == nil || o.ImageBase64 == nil {
+		var ret string
+		return ret
+	}
+	return *o.ImageBase64
+}
+
+// GetImageBase64Ok returns a tuple with the ImageBase64 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerScanRequest) GetImageBase64Ok() (*string, bool) {
+	if o == nil || o.ImageBase64 == nil {
+		return nil, false
+	}
+	return o.ImageBase64, true
+}
+
+// HasImageBase64 returns a boolean if a field has been set.
+func (o *CreateBuyerScanRequest) HasImageBase64() bool {
+	if o != nil && o.ImageBase64 != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetImageBase64 gets a reference to the given string and assigns it to the ImageBase64 field.
+func (o *CreateBuyerScanRequest) SetImageBase64(v string) {
+	o.ImageBase64 = &v
+}
+
+// GetMimeType returns the MimeType field value if set, zero value otherwise.
+func (o *CreateBuyerScanRequest) GetMimeType() string {
+	if o == nil || o.MimeType == nil {
+		var ret string
+		return ret
+	}
+	return *o.MimeType
+}
+
+// GetMimeTypeOk returns a tuple with the MimeType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerScanRequest) GetMimeTypeOk() (*string, bool) {
+	if o == nil || o.MimeType == nil {
+		return nil, false
+	}
+	return o.MimeType, true
+}
+
+// HasMimeType returns a boolean if a field has been set.
+func (o *CreateBuyerScanRequest) HasMimeType() bool {
+	if o != nil && o.MimeType != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMimeType gets a reference to the given string and assigns it to the MimeType field.
+func (o *CreateBuyerScanRequest) SetMimeType(v string) {
+	o.MimeType = &v
+}
+
+// GetPagePriceCents returns the PagePriceCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBuyerScanRequest) GetPagePriceCents() interface{} {
+	if o == nil  {
+		var ret interface{}
+		return ret
+	}
+	return o.PagePriceCents
+}
+
+// GetPagePriceCentsOk returns a tuple with the PagePriceCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBuyerScanRequest) GetPagePriceCentsOk() (*interface{}, bool) {
+	if o == nil || o.PagePriceCents == nil {
+		return nil, false
+	}
+	return &o.PagePriceCents, true
+}
+
+// HasPagePriceCents returns a boolean if a field has been set.
+func (o *CreateBuyerScanRequest) HasPagePriceCents() bool {
+	if o != nil && o.PagePriceCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagePriceCents gets a reference to the given interface{} and assigns it to the PagePriceCents field.
+func (o *CreateBuyerScanRequest) SetPagePriceCents(v interface{}) {
+	o.PagePriceCents = v
+}
+
+// GetCurrency returns the Currency field value if set, zero value otherwise.
+func (o *CreateBuyerScanRequest) GetCurrency() string {
+	if o == nil || o.Currency == nil {
+		var ret string
+		return ret
+	}
+	return *o.Currency
+}
+
+// GetCurrencyOk returns a tuple with the Currency field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerScanRequest) GetCurrencyOk() (*string, bool) {
+	if o == nil || o.Currency == nil {
+		return nil, false
+	}
+	return o.Currency, true
+}
+
+// HasCurrency returns a boolean if a field has been set.
+func (o *CreateBuyerScanRequest) HasCurrency() bool {
+	if o != nil && o.Currency != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCurrency gets a reference to the given string and assigns it to the Currency field.
+func (o *CreateBuyerScanRequest) SetCurrency(v string) {
+	o.Currency = &v
+}
+
+// GetSessionId returns the SessionId field value if set, zero value otherwise.
+func (o *CreateBuyerScanRequest) GetSessionId() string {
+	if o == nil || o.SessionId == nil {
+		var ret string
+		return ret
+	}
+	return *o.SessionId
+}
+
+// GetSessionIdOk returns a tuple with the SessionId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerScanRequest) GetSessionIdOk() (*string, bool) {
+	if o == nil || o.SessionId == nil {
+		return nil, false
+	}
+	return o.SessionId, true
+}
+
+// HasSessionId returns a boolean if a field has been set.
+func (o *CreateBuyerScanRequest) HasSessionId() bool {
+	if o != nil && o.SessionId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSessionId gets a reference to the given string and assigns it to the SessionId field.
+func (o *CreateBuyerScanRequest) SetSessionId(v string) {
+	o.SessionId = &v
+}
+
+func (o CreateBuyerScanRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Identifier != nil {
+		toSerialize["identifier"] = o.Identifier
+	}
+	if o.ImageBase64 != nil {
+		toSerialize["imageBase64"] = o.ImageBase64
+	}
+	if o.MimeType != nil {
+		toSerialize["mimeType"] = o.MimeType
+	}
+	if o.PagePriceCents != nil {
+		toSerialize["pagePriceCents"] = o.PagePriceCents
+	}
+	if o.Currency != nil {
+		toSerialize["currency"] = o.Currency
+	}
+	if o.SessionId != nil {
+		toSerialize["sessionId"] = o.SessionId
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerScanRequest struct {
+	value *CreateBuyerScanRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerScanRequest) Get() *CreateBuyerScanRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerScanRequest) Set(val *CreateBuyerScanRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerScanRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerScanRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerScanRequest(val *CreateBuyerScanRequest) *NullableCreateBuyerScanRequest {
+	return &NullableCreateBuyerScanRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerScanRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerScanRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateBuyerScanResponse struct for CreateBuyerScanResponse
 type CreateBuyerScanResponse struct {
 	Verdict string `json:"verdict"`
@@ -27,7 +309,7 @@ type CreateBuyerScanResponse struct {
 	MatchMethod string `json:"matchMethod"`
 	Comparable bool `json:"comparable"`
 	Confidence float32 `json:"confidence"`
-	Identifier CreateBuyerScanResponseIdentifier `json:"identifier"`
+	Identifier NsValue `json:"identifier"`
 	VisualMatches []interface{} `json:"visualMatches"`
 }
 
@@ -35,7 +317,7 @@ type CreateBuyerScanResponse struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateBuyerScanResponse(verdict string, alternates []CreateBuyerLockonConfirmResponseAlternates, shippingUnknown bool, matchMethod string, comparable bool, confidence float32, identifier CreateBuyerScanResponseIdentifier, visualMatches []interface{}) *CreateBuyerScanResponse {
+func NewCreateBuyerScanResponse(verdict string, alternates []CreateBuyerLockonConfirmResponseAlternates, shippingUnknown bool, matchMethod string, comparable bool, confidence float32, identifier NsValue, visualMatches []interface{}) *CreateBuyerScanResponse {
 	this := CreateBuyerScanResponse{}
 	this.Verdict = verdict
 	this.Alternates = alternates
@@ -411,9 +693,9 @@ func (o *CreateBuyerScanResponse) SetConfidence(v float32) {
 }
 
 // GetIdentifier returns the Identifier field value
-func (o *CreateBuyerScanResponse) GetIdentifier() CreateBuyerScanResponseIdentifier {
+func (o *CreateBuyerScanResponse) GetIdentifier() NsValue {
 	if o == nil {
-		var ret CreateBuyerScanResponseIdentifier
+		var ret NsValue
 		return ret
 	}
 
@@ -422,7 +704,7 @@ func (o *CreateBuyerScanResponse) GetIdentifier() CreateBuyerScanResponseIdentif
 
 // GetIdentifierOk returns a tuple with the Identifier field value
 // and a boolean to check if the value has been set.
-func (o *CreateBuyerScanResponse) GetIdentifierOk() (*CreateBuyerScanResponseIdentifier, bool) {
+func (o *CreateBuyerScanResponse) GetIdentifierOk() (*NsValue, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -430,7 +712,7 @@ func (o *CreateBuyerScanResponse) GetIdentifierOk() (*CreateBuyerScanResponseIde
 }
 
 // SetIdentifier sets field value
-func (o *CreateBuyerScanResponse) SetIdentifier(v CreateBuyerScanResponseIdentifier) {
+func (o *CreateBuyerScanResponse) SetIdentifier(v NsValue) {
 	o.Identifier = v
 }
 
@@ -534,126 +816,6 @@ func (v NullableCreateBuyerScanResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableCreateBuyerScanResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// CreateBuyerScanResponseIdentifier struct for CreateBuyerScanResponseIdentifier
-type CreateBuyerScanResponseIdentifier struct {
-	Ns string `json:"ns"`
-	Value string `json:"value"`
-}
-
-// NewCreateBuyerScanResponseIdentifier instantiates a new CreateBuyerScanResponseIdentifier object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreateBuyerScanResponseIdentifier(ns string, value string) *CreateBuyerScanResponseIdentifier {
-	this := CreateBuyerScanResponseIdentifier{}
-	this.Ns = ns
-	this.Value = value
-	return &this
-}
-
-// NewCreateBuyerScanResponseIdentifierWithDefaults instantiates a new CreateBuyerScanResponseIdentifier object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreateBuyerScanResponseIdentifierWithDefaults() *CreateBuyerScanResponseIdentifier {
-	this := CreateBuyerScanResponseIdentifier{}
-	return &this
-}
-
-// GetNs returns the Ns field value
-func (o *CreateBuyerScanResponseIdentifier) GetNs() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Ns
-}
-
-// GetNsOk returns a tuple with the Ns field value
-// and a boolean to check if the value has been set.
-func (o *CreateBuyerScanResponseIdentifier) GetNsOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Ns, true
-}
-
-// SetNs sets field value
-func (o *CreateBuyerScanResponseIdentifier) SetNs(v string) {
-	o.Ns = v
-}
-
-// GetValue returns the Value field value
-func (o *CreateBuyerScanResponseIdentifier) GetValue() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Value
-}
-
-// GetValueOk returns a tuple with the Value field value
-// and a boolean to check if the value has been set.
-func (o *CreateBuyerScanResponseIdentifier) GetValueOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Value, true
-}
-
-// SetValue sets field value
-func (o *CreateBuyerScanResponseIdentifier) SetValue(v string) {
-	o.Value = v
-}
-
-func (o CreateBuyerScanResponseIdentifier) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["ns"] = o.Ns
-	}
-	if true {
-		toSerialize["value"] = o.Value
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableCreateBuyerScanResponseIdentifier struct {
-	value *CreateBuyerScanResponseIdentifier
-	isSet bool
-}
-
-func (v NullableCreateBuyerScanResponseIdentifier) Get() *CreateBuyerScanResponseIdentifier {
-	return v.value
-}
-
-func (v *NullableCreateBuyerScanResponseIdentifier) Set(val *CreateBuyerScanResponseIdentifier) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableCreateBuyerScanResponseIdentifier) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableCreateBuyerScanResponseIdentifier) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableCreateBuyerScanResponseIdentifier(val *CreateBuyerScanResponseIdentifier) *NullableCreateBuyerScanResponseIdentifier {
-	return &NullableCreateBuyerScanResponseIdentifier{value: val, isSet: true}
-}
-
-func (v NullableCreateBuyerScanResponseIdentifier) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableCreateBuyerScanResponseIdentifier) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -924,6 +1086,140 @@ func (v NullableCreateBuyerScanSessionEndResponse) MarshalJSON() ([]byte, error)
 }
 
 func (v *NullableCreateBuyerScanSessionEndResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateBuyerScanSessionRequest struct for CreateBuyerScanSessionRequest
+type CreateBuyerScanSessionRequest struct {
+	Device *string `json:"device,omitempty"`
+	Label *string `json:"label,omitempty"`
+}
+
+// NewCreateBuyerScanSessionRequest instantiates a new CreateBuyerScanSessionRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerScanSessionRequest() *CreateBuyerScanSessionRequest {
+	this := CreateBuyerScanSessionRequest{}
+	return &this
+}
+
+// NewCreateBuyerScanSessionRequestWithDefaults instantiates a new CreateBuyerScanSessionRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerScanSessionRequestWithDefaults() *CreateBuyerScanSessionRequest {
+	this := CreateBuyerScanSessionRequest{}
+	return &this
+}
+
+// GetDevice returns the Device field value if set, zero value otherwise.
+func (o *CreateBuyerScanSessionRequest) GetDevice() string {
+	if o == nil || o.Device == nil {
+		var ret string
+		return ret
+	}
+	return *o.Device
+}
+
+// GetDeviceOk returns a tuple with the Device field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerScanSessionRequest) GetDeviceOk() (*string, bool) {
+	if o == nil || o.Device == nil {
+		return nil, false
+	}
+	return o.Device, true
+}
+
+// HasDevice returns a boolean if a field has been set.
+func (o *CreateBuyerScanSessionRequest) HasDevice() bool {
+	if o != nil && o.Device != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDevice gets a reference to the given string and assigns it to the Device field.
+func (o *CreateBuyerScanSessionRequest) SetDevice(v string) {
+	o.Device = &v
+}
+
+// GetLabel returns the Label field value if set, zero value otherwise.
+func (o *CreateBuyerScanSessionRequest) GetLabel() string {
+	if o == nil || o.Label == nil {
+		var ret string
+		return ret
+	}
+	return *o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerScanSessionRequest) GetLabelOk() (*string, bool) {
+	if o == nil || o.Label == nil {
+		return nil, false
+	}
+	return o.Label, true
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *CreateBuyerScanSessionRequest) HasLabel() bool {
+	if o != nil && o.Label != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given string and assigns it to the Label field.
+func (o *CreateBuyerScanSessionRequest) SetLabel(v string) {
+	o.Label = &v
+}
+
+func (o CreateBuyerScanSessionRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Device != nil {
+		toSerialize["device"] = o.Device
+	}
+	if o.Label != nil {
+		toSerialize["label"] = o.Label
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerScanSessionRequest struct {
+	value *CreateBuyerScanSessionRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerScanSessionRequest) Get() *CreateBuyerScanSessionRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerScanSessionRequest) Set(val *CreateBuyerScanSessionRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerScanSessionRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerScanSessionRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerScanSessionRequest(val *CreateBuyerScanSessionRequest) *NullableCreateBuyerScanSessionRequest {
+	return &NullableCreateBuyerScanSessionRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerScanSessionRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerScanSessionRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

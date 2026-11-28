@@ -283,6 +283,133 @@ func (v *NullableCreateDaoProposalFinaliseResponseData) UnmarshalJSON(src []byte
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateDaoProposalOpenRequest struct for CreateDaoProposalOpenRequest
+type CreateDaoProposalOpenRequest struct {
+	SubjectId string `json:"subjectId"`
+	VotingDays *float32 `json:"votingDays,omitempty"`
+}
+
+// NewCreateDaoProposalOpenRequest instantiates a new CreateDaoProposalOpenRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDaoProposalOpenRequest(subjectId string) *CreateDaoProposalOpenRequest {
+	this := CreateDaoProposalOpenRequest{}
+	this.SubjectId = subjectId
+	return &this
+}
+
+// NewCreateDaoProposalOpenRequestWithDefaults instantiates a new CreateDaoProposalOpenRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDaoProposalOpenRequestWithDefaults() *CreateDaoProposalOpenRequest {
+	this := CreateDaoProposalOpenRequest{}
+	return &this
+}
+
+// GetSubjectId returns the SubjectId field value
+func (o *CreateDaoProposalOpenRequest) GetSubjectId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SubjectId
+}
+
+// GetSubjectIdOk returns a tuple with the SubjectId field value
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalOpenRequest) GetSubjectIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SubjectId, true
+}
+
+// SetSubjectId sets field value
+func (o *CreateDaoProposalOpenRequest) SetSubjectId(v string) {
+	o.SubjectId = v
+}
+
+// GetVotingDays returns the VotingDays field value if set, zero value otherwise.
+func (o *CreateDaoProposalOpenRequest) GetVotingDays() float32 {
+	if o == nil || o.VotingDays == nil {
+		var ret float32
+		return ret
+	}
+	return *o.VotingDays
+}
+
+// GetVotingDaysOk returns a tuple with the VotingDays field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalOpenRequest) GetVotingDaysOk() (*float32, bool) {
+	if o == nil || o.VotingDays == nil {
+		return nil, false
+	}
+	return o.VotingDays, true
+}
+
+// HasVotingDays returns a boolean if a field has been set.
+func (o *CreateDaoProposalOpenRequest) HasVotingDays() bool {
+	if o != nil && o.VotingDays != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetVotingDays gets a reference to the given float32 and assigns it to the VotingDays field.
+func (o *CreateDaoProposalOpenRequest) SetVotingDays(v float32) {
+	o.VotingDays = &v
+}
+
+func (o CreateDaoProposalOpenRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["subjectId"] = o.SubjectId
+	}
+	if o.VotingDays != nil {
+		toSerialize["votingDays"] = o.VotingDays
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDaoProposalOpenRequest struct {
+	value *CreateDaoProposalOpenRequest
+	isSet bool
+}
+
+func (v NullableCreateDaoProposalOpenRequest) Get() *CreateDaoProposalOpenRequest {
+	return v.value
+}
+
+func (v *NullableCreateDaoProposalOpenRequest) Set(val *CreateDaoProposalOpenRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDaoProposalOpenRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDaoProposalOpenRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDaoProposalOpenRequest(val *CreateDaoProposalOpenRequest) *NullableCreateDaoProposalOpenRequest {
+	return &NullableCreateDaoProposalOpenRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateDaoProposalOpenRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDaoProposalOpenRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateDaoProposalOpenResponse struct for CreateDaoProposalOpenResponse
 type CreateDaoProposalOpenResponse struct {
 	Data CreateDaoProposalOpenResponseData `json:"data"`
@@ -1201,6 +1328,650 @@ func (v *NullableCreateDaoProposalOpenResponseData) UnmarshalJSON(src []byte) er
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateDaoProposalRequest struct for CreateDaoProposalRequest
+type CreateDaoProposalRequest struct {
+	SubjectId string `json:"subjectId"`
+	Title string `json:"title"`
+	Body string `json:"body"`
+	BeneficiaryKind string `json:"beneficiaryKind"`
+	BeneficiaryNote *string `json:"beneficiaryNote,omitempty"`
+	RequestedBaseUnits *string `json:"requestedBaseUnits,omitempty"`
+	ProposalKind *string `json:"proposalKind,omitempty"`
+	Params map[string]interface{} `json:"params,omitempty"`
+	QuorumBps *float32 `json:"quorumBps,omitempty"`
+	PassThresholdBps *float32 `json:"passThresholdBps,omitempty"`
+	CharityGoal *CreateDaoProposalRequestCharityGoal `json:"charityGoal,omitempty"`
+}
+
+// NewCreateDaoProposalRequest instantiates a new CreateDaoProposalRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDaoProposalRequest(subjectId string, title string, body string, beneficiaryKind string) *CreateDaoProposalRequest {
+	this := CreateDaoProposalRequest{}
+	this.SubjectId = subjectId
+	this.Title = title
+	this.Body = body
+	this.BeneficiaryKind = beneficiaryKind
+	return &this
+}
+
+// NewCreateDaoProposalRequestWithDefaults instantiates a new CreateDaoProposalRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDaoProposalRequestWithDefaults() *CreateDaoProposalRequest {
+	this := CreateDaoProposalRequest{}
+	return &this
+}
+
+// GetSubjectId returns the SubjectId field value
+func (o *CreateDaoProposalRequest) GetSubjectId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SubjectId
+}
+
+// GetSubjectIdOk returns a tuple with the SubjectId field value
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalRequest) GetSubjectIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SubjectId, true
+}
+
+// SetSubjectId sets field value
+func (o *CreateDaoProposalRequest) SetSubjectId(v string) {
+	o.SubjectId = v
+}
+
+// GetTitle returns the Title field value
+func (o *CreateDaoProposalRequest) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalRequest) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *CreateDaoProposalRequest) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetBody returns the Body field value
+func (o *CreateDaoProposalRequest) GetBody() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Body
+}
+
+// GetBodyOk returns a tuple with the Body field value
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalRequest) GetBodyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Body, true
+}
+
+// SetBody sets field value
+func (o *CreateDaoProposalRequest) SetBody(v string) {
+	o.Body = v
+}
+
+// GetBeneficiaryKind returns the BeneficiaryKind field value
+func (o *CreateDaoProposalRequest) GetBeneficiaryKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.BeneficiaryKind
+}
+
+// GetBeneficiaryKindOk returns a tuple with the BeneficiaryKind field value
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalRequest) GetBeneficiaryKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BeneficiaryKind, true
+}
+
+// SetBeneficiaryKind sets field value
+func (o *CreateDaoProposalRequest) SetBeneficiaryKind(v string) {
+	o.BeneficiaryKind = v
+}
+
+// GetBeneficiaryNote returns the BeneficiaryNote field value if set, zero value otherwise.
+func (o *CreateDaoProposalRequest) GetBeneficiaryNote() string {
+	if o == nil || o.BeneficiaryNote == nil {
+		var ret string
+		return ret
+	}
+	return *o.BeneficiaryNote
+}
+
+// GetBeneficiaryNoteOk returns a tuple with the BeneficiaryNote field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalRequest) GetBeneficiaryNoteOk() (*string, bool) {
+	if o == nil || o.BeneficiaryNote == nil {
+		return nil, false
+	}
+	return o.BeneficiaryNote, true
+}
+
+// HasBeneficiaryNote returns a boolean if a field has been set.
+func (o *CreateDaoProposalRequest) HasBeneficiaryNote() bool {
+	if o != nil && o.BeneficiaryNote != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBeneficiaryNote gets a reference to the given string and assigns it to the BeneficiaryNote field.
+func (o *CreateDaoProposalRequest) SetBeneficiaryNote(v string) {
+	o.BeneficiaryNote = &v
+}
+
+// GetRequestedBaseUnits returns the RequestedBaseUnits field value if set, zero value otherwise.
+func (o *CreateDaoProposalRequest) GetRequestedBaseUnits() string {
+	if o == nil || o.RequestedBaseUnits == nil {
+		var ret string
+		return ret
+	}
+	return *o.RequestedBaseUnits
+}
+
+// GetRequestedBaseUnitsOk returns a tuple with the RequestedBaseUnits field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalRequest) GetRequestedBaseUnitsOk() (*string, bool) {
+	if o == nil || o.RequestedBaseUnits == nil {
+		return nil, false
+	}
+	return o.RequestedBaseUnits, true
+}
+
+// HasRequestedBaseUnits returns a boolean if a field has been set.
+func (o *CreateDaoProposalRequest) HasRequestedBaseUnits() bool {
+	if o != nil && o.RequestedBaseUnits != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRequestedBaseUnits gets a reference to the given string and assigns it to the RequestedBaseUnits field.
+func (o *CreateDaoProposalRequest) SetRequestedBaseUnits(v string) {
+	o.RequestedBaseUnits = &v
+}
+
+// GetProposalKind returns the ProposalKind field value if set, zero value otherwise.
+func (o *CreateDaoProposalRequest) GetProposalKind() string {
+	if o == nil || o.ProposalKind == nil {
+		var ret string
+		return ret
+	}
+	return *o.ProposalKind
+}
+
+// GetProposalKindOk returns a tuple with the ProposalKind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalRequest) GetProposalKindOk() (*string, bool) {
+	if o == nil || o.ProposalKind == nil {
+		return nil, false
+	}
+	return o.ProposalKind, true
+}
+
+// HasProposalKind returns a boolean if a field has been set.
+func (o *CreateDaoProposalRequest) HasProposalKind() bool {
+	if o != nil && o.ProposalKind != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetProposalKind gets a reference to the given string and assigns it to the ProposalKind field.
+func (o *CreateDaoProposalRequest) SetProposalKind(v string) {
+	o.ProposalKind = &v
+}
+
+// GetParams returns the Params field value if set, zero value otherwise.
+func (o *CreateDaoProposalRequest) GetParams() map[string]interface{} {
+	if o == nil || o.Params == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Params
+}
+
+// GetParamsOk returns a tuple with the Params field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalRequest) GetParamsOk() (map[string]interface{}, bool) {
+	if o == nil || o.Params == nil {
+		return nil, false
+	}
+	return o.Params, true
+}
+
+// HasParams returns a boolean if a field has been set.
+func (o *CreateDaoProposalRequest) HasParams() bool {
+	if o != nil && o.Params != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetParams gets a reference to the given map[string]interface{} and assigns it to the Params field.
+func (o *CreateDaoProposalRequest) SetParams(v map[string]interface{}) {
+	o.Params = v
+}
+
+// GetQuorumBps returns the QuorumBps field value if set, zero value otherwise.
+func (o *CreateDaoProposalRequest) GetQuorumBps() float32 {
+	if o == nil || o.QuorumBps == nil {
+		var ret float32
+		return ret
+	}
+	return *o.QuorumBps
+}
+
+// GetQuorumBpsOk returns a tuple with the QuorumBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalRequest) GetQuorumBpsOk() (*float32, bool) {
+	if o == nil || o.QuorumBps == nil {
+		return nil, false
+	}
+	return o.QuorumBps, true
+}
+
+// HasQuorumBps returns a boolean if a field has been set.
+func (o *CreateDaoProposalRequest) HasQuorumBps() bool {
+	if o != nil && o.QuorumBps != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetQuorumBps gets a reference to the given float32 and assigns it to the QuorumBps field.
+func (o *CreateDaoProposalRequest) SetQuorumBps(v float32) {
+	o.QuorumBps = &v
+}
+
+// GetPassThresholdBps returns the PassThresholdBps field value if set, zero value otherwise.
+func (o *CreateDaoProposalRequest) GetPassThresholdBps() float32 {
+	if o == nil || o.PassThresholdBps == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PassThresholdBps
+}
+
+// GetPassThresholdBpsOk returns a tuple with the PassThresholdBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalRequest) GetPassThresholdBpsOk() (*float32, bool) {
+	if o == nil || o.PassThresholdBps == nil {
+		return nil, false
+	}
+	return o.PassThresholdBps, true
+}
+
+// HasPassThresholdBps returns a boolean if a field has been set.
+func (o *CreateDaoProposalRequest) HasPassThresholdBps() bool {
+	if o != nil && o.PassThresholdBps != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPassThresholdBps gets a reference to the given float32 and assigns it to the PassThresholdBps field.
+func (o *CreateDaoProposalRequest) SetPassThresholdBps(v float32) {
+	o.PassThresholdBps = &v
+}
+
+// GetCharityGoal returns the CharityGoal field value if set, zero value otherwise.
+func (o *CreateDaoProposalRequest) GetCharityGoal() CreateDaoProposalRequestCharityGoal {
+	if o == nil || o.CharityGoal == nil {
+		var ret CreateDaoProposalRequestCharityGoal
+		return ret
+	}
+	return *o.CharityGoal
+}
+
+// GetCharityGoalOk returns a tuple with the CharityGoal field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalRequest) GetCharityGoalOk() (*CreateDaoProposalRequestCharityGoal, bool) {
+	if o == nil || o.CharityGoal == nil {
+		return nil, false
+	}
+	return o.CharityGoal, true
+}
+
+// HasCharityGoal returns a boolean if a field has been set.
+func (o *CreateDaoProposalRequest) HasCharityGoal() bool {
+	if o != nil && o.CharityGoal != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCharityGoal gets a reference to the given CreateDaoProposalRequestCharityGoal and assigns it to the CharityGoal field.
+func (o *CreateDaoProposalRequest) SetCharityGoal(v CreateDaoProposalRequestCharityGoal) {
+	o.CharityGoal = &v
+}
+
+func (o CreateDaoProposalRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["subjectId"] = o.SubjectId
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if true {
+		toSerialize["body"] = o.Body
+	}
+	if true {
+		toSerialize["beneficiaryKind"] = o.BeneficiaryKind
+	}
+	if o.BeneficiaryNote != nil {
+		toSerialize["beneficiaryNote"] = o.BeneficiaryNote
+	}
+	if o.RequestedBaseUnits != nil {
+		toSerialize["requestedBaseUnits"] = o.RequestedBaseUnits
+	}
+	if o.ProposalKind != nil {
+		toSerialize["proposalKind"] = o.ProposalKind
+	}
+	if o.Params != nil {
+		toSerialize["params"] = o.Params
+	}
+	if o.QuorumBps != nil {
+		toSerialize["quorumBps"] = o.QuorumBps
+	}
+	if o.PassThresholdBps != nil {
+		toSerialize["passThresholdBps"] = o.PassThresholdBps
+	}
+	if o.CharityGoal != nil {
+		toSerialize["charityGoal"] = o.CharityGoal
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDaoProposalRequest struct {
+	value *CreateDaoProposalRequest
+	isSet bool
+}
+
+func (v NullableCreateDaoProposalRequest) Get() *CreateDaoProposalRequest {
+	return v.value
+}
+
+func (v *NullableCreateDaoProposalRequest) Set(val *CreateDaoProposalRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDaoProposalRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDaoProposalRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDaoProposalRequest(val *CreateDaoProposalRequest) *NullableCreateDaoProposalRequest {
+	return &NullableCreateDaoProposalRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateDaoProposalRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDaoProposalRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDaoProposalRequestCharityGoal struct for CreateDaoProposalRequestCharityGoal
+type CreateDaoProposalRequestCharityGoal struct {
+	CharitySlug string `json:"charitySlug"`
+	Title string `json:"title"`
+	Mission string `json:"mission"`
+	TargetCents float32 `json:"targetCents"`
+	EndsAt *string `json:"endsAt,omitempty"`
+}
+
+// NewCreateDaoProposalRequestCharityGoal instantiates a new CreateDaoProposalRequestCharityGoal object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDaoProposalRequestCharityGoal(charitySlug string, title string, mission string, targetCents float32) *CreateDaoProposalRequestCharityGoal {
+	this := CreateDaoProposalRequestCharityGoal{}
+	this.CharitySlug = charitySlug
+	this.Title = title
+	this.Mission = mission
+	this.TargetCents = targetCents
+	return &this
+}
+
+// NewCreateDaoProposalRequestCharityGoalWithDefaults instantiates a new CreateDaoProposalRequestCharityGoal object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDaoProposalRequestCharityGoalWithDefaults() *CreateDaoProposalRequestCharityGoal {
+	this := CreateDaoProposalRequestCharityGoal{}
+	return &this
+}
+
+// GetCharitySlug returns the CharitySlug field value
+func (o *CreateDaoProposalRequestCharityGoal) GetCharitySlug() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CharitySlug
+}
+
+// GetCharitySlugOk returns a tuple with the CharitySlug field value
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalRequestCharityGoal) GetCharitySlugOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CharitySlug, true
+}
+
+// SetCharitySlug sets field value
+func (o *CreateDaoProposalRequestCharityGoal) SetCharitySlug(v string) {
+	o.CharitySlug = v
+}
+
+// GetTitle returns the Title field value
+func (o *CreateDaoProposalRequestCharityGoal) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalRequestCharityGoal) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *CreateDaoProposalRequestCharityGoal) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetMission returns the Mission field value
+func (o *CreateDaoProposalRequestCharityGoal) GetMission() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Mission
+}
+
+// GetMissionOk returns a tuple with the Mission field value
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalRequestCharityGoal) GetMissionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mission, true
+}
+
+// SetMission sets field value
+func (o *CreateDaoProposalRequestCharityGoal) SetMission(v string) {
+	o.Mission = v
+}
+
+// GetTargetCents returns the TargetCents field value
+func (o *CreateDaoProposalRequestCharityGoal) GetTargetCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.TargetCents
+}
+
+// GetTargetCentsOk returns a tuple with the TargetCents field value
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalRequestCharityGoal) GetTargetCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TargetCents, true
+}
+
+// SetTargetCents sets field value
+func (o *CreateDaoProposalRequestCharityGoal) SetTargetCents(v float32) {
+	o.TargetCents = v
+}
+
+// GetEndsAt returns the EndsAt field value if set, zero value otherwise.
+func (o *CreateDaoProposalRequestCharityGoal) GetEndsAt() string {
+	if o == nil || o.EndsAt == nil {
+		var ret string
+		return ret
+	}
+	return *o.EndsAt
+}
+
+// GetEndsAtOk returns a tuple with the EndsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalRequestCharityGoal) GetEndsAtOk() (*string, bool) {
+	if o == nil || o.EndsAt == nil {
+		return nil, false
+	}
+	return o.EndsAt, true
+}
+
+// HasEndsAt returns a boolean if a field has been set.
+func (o *CreateDaoProposalRequestCharityGoal) HasEndsAt() bool {
+	if o != nil && o.EndsAt != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetEndsAt gets a reference to the given string and assigns it to the EndsAt field.
+func (o *CreateDaoProposalRequestCharityGoal) SetEndsAt(v string) {
+	o.EndsAt = &v
+}
+
+func (o CreateDaoProposalRequestCharityGoal) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["charitySlug"] = o.CharitySlug
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if true {
+		toSerialize["mission"] = o.Mission
+	}
+	if true {
+		toSerialize["targetCents"] = o.TargetCents
+	}
+	if o.EndsAt != nil {
+		toSerialize["endsAt"] = o.EndsAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDaoProposalRequestCharityGoal struct {
+	value *CreateDaoProposalRequestCharityGoal
+	isSet bool
+}
+
+func (v NullableCreateDaoProposalRequestCharityGoal) Get() *CreateDaoProposalRequestCharityGoal {
+	return v.value
+}
+
+func (v *NullableCreateDaoProposalRequestCharityGoal) Set(val *CreateDaoProposalRequestCharityGoal) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDaoProposalRequestCharityGoal) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDaoProposalRequestCharityGoal) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDaoProposalRequestCharityGoal(val *CreateDaoProposalRequestCharityGoal) *NullableCreateDaoProposalRequestCharityGoal {
+	return &NullableCreateDaoProposalRequestCharityGoal{value: val, isSet: true}
+}
+
+func (v NullableCreateDaoProposalRequestCharityGoal) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDaoProposalRequestCharityGoal) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateDaoProposalResponse struct for CreateDaoProposalResponse
 type CreateDaoProposalResponse struct {
 	Data ListDaoProposalsItem `json:"data"`
@@ -1288,6 +2059,126 @@ func (v NullableCreateDaoProposalResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableCreateDaoProposalResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDaoProposalVetoRequest struct for CreateDaoProposalVetoRequest
+type CreateDaoProposalVetoRequest struct {
+	Reason string `json:"reason"`
+	VetoedByUserId string `json:"vetoedByUserId"`
+}
+
+// NewCreateDaoProposalVetoRequest instantiates a new CreateDaoProposalVetoRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDaoProposalVetoRequest(reason string, vetoedByUserId string) *CreateDaoProposalVetoRequest {
+	this := CreateDaoProposalVetoRequest{}
+	this.Reason = reason
+	this.VetoedByUserId = vetoedByUserId
+	return &this
+}
+
+// NewCreateDaoProposalVetoRequestWithDefaults instantiates a new CreateDaoProposalVetoRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDaoProposalVetoRequestWithDefaults() *CreateDaoProposalVetoRequest {
+	this := CreateDaoProposalVetoRequest{}
+	return &this
+}
+
+// GetReason returns the Reason field value
+func (o *CreateDaoProposalVetoRequest) GetReason() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Reason
+}
+
+// GetReasonOk returns a tuple with the Reason field value
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalVetoRequest) GetReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Reason, true
+}
+
+// SetReason sets field value
+func (o *CreateDaoProposalVetoRequest) SetReason(v string) {
+	o.Reason = v
+}
+
+// GetVetoedByUserId returns the VetoedByUserId field value
+func (o *CreateDaoProposalVetoRequest) GetVetoedByUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.VetoedByUserId
+}
+
+// GetVetoedByUserIdOk returns a tuple with the VetoedByUserId field value
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalVetoRequest) GetVetoedByUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.VetoedByUserId, true
+}
+
+// SetVetoedByUserId sets field value
+func (o *CreateDaoProposalVetoRequest) SetVetoedByUserId(v string) {
+	o.VetoedByUserId = v
+}
+
+func (o CreateDaoProposalVetoRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["reason"] = o.Reason
+	}
+	if true {
+		toSerialize["vetoedByUserId"] = o.VetoedByUserId
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDaoProposalVetoRequest struct {
+	value *CreateDaoProposalVetoRequest
+	isSet bool
+}
+
+func (v NullableCreateDaoProposalVetoRequest) Get() *CreateDaoProposalVetoRequest {
+	return v.value
+}
+
+func (v *NullableCreateDaoProposalVetoRequest) Set(val *CreateDaoProposalVetoRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDaoProposalVetoRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDaoProposalVetoRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDaoProposalVetoRequest(val *CreateDaoProposalVetoRequest) *NullableCreateDaoProposalVetoRequest {
+	return &NullableCreateDaoProposalVetoRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateDaoProposalVetoRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDaoProposalVetoRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1470,6 +2361,162 @@ func (v NullableCreateDaoProposalVetoResponseData) MarshalJSON() ([]byte, error)
 }
 
 func (v *NullableCreateDaoProposalVetoResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDaoProposalVoteRequest struct for CreateDaoProposalVoteRequest
+type CreateDaoProposalVoteRequest struct {
+	SubjectId string `json:"subjectId"`
+	Choice string `json:"choice"`
+	Reason *string `json:"reason,omitempty"`
+}
+
+// NewCreateDaoProposalVoteRequest instantiates a new CreateDaoProposalVoteRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDaoProposalVoteRequest(subjectId string, choice string) *CreateDaoProposalVoteRequest {
+	this := CreateDaoProposalVoteRequest{}
+	this.SubjectId = subjectId
+	this.Choice = choice
+	return &this
+}
+
+// NewCreateDaoProposalVoteRequestWithDefaults instantiates a new CreateDaoProposalVoteRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDaoProposalVoteRequestWithDefaults() *CreateDaoProposalVoteRequest {
+	this := CreateDaoProposalVoteRequest{}
+	return &this
+}
+
+// GetSubjectId returns the SubjectId field value
+func (o *CreateDaoProposalVoteRequest) GetSubjectId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SubjectId
+}
+
+// GetSubjectIdOk returns a tuple with the SubjectId field value
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalVoteRequest) GetSubjectIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SubjectId, true
+}
+
+// SetSubjectId sets field value
+func (o *CreateDaoProposalVoteRequest) SetSubjectId(v string) {
+	o.SubjectId = v
+}
+
+// GetChoice returns the Choice field value
+func (o *CreateDaoProposalVoteRequest) GetChoice() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Choice
+}
+
+// GetChoiceOk returns a tuple with the Choice field value
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalVoteRequest) GetChoiceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Choice, true
+}
+
+// SetChoice sets field value
+func (o *CreateDaoProposalVoteRequest) SetChoice(v string) {
+	o.Choice = v
+}
+
+// GetReason returns the Reason field value if set, zero value otherwise.
+func (o *CreateDaoProposalVoteRequest) GetReason() string {
+	if o == nil || o.Reason == nil {
+		var ret string
+		return ret
+	}
+	return *o.Reason
+}
+
+// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDaoProposalVoteRequest) GetReasonOk() (*string, bool) {
+	if o == nil || o.Reason == nil {
+		return nil, false
+	}
+	return o.Reason, true
+}
+
+// HasReason returns a boolean if a field has been set.
+func (o *CreateDaoProposalVoteRequest) HasReason() bool {
+	if o != nil && o.Reason != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReason gets a reference to the given string and assigns it to the Reason field.
+func (o *CreateDaoProposalVoteRequest) SetReason(v string) {
+	o.Reason = &v
+}
+
+func (o CreateDaoProposalVoteRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["subjectId"] = o.SubjectId
+	}
+	if true {
+		toSerialize["choice"] = o.Choice
+	}
+	if o.Reason != nil {
+		toSerialize["reason"] = o.Reason
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDaoProposalVoteRequest struct {
+	value *CreateDaoProposalVoteRequest
+	isSet bool
+}
+
+func (v NullableCreateDaoProposalVoteRequest) Get() *CreateDaoProposalVoteRequest {
+	return v.value
+}
+
+func (v *NullableCreateDaoProposalVoteRequest) Set(val *CreateDaoProposalVoteRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDaoProposalVoteRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDaoProposalVoteRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDaoProposalVoteRequest(val *CreateDaoProposalVoteRequest) *NullableCreateDaoProposalVoteRequest {
+	return &NullableCreateDaoProposalVoteRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateDaoProposalVoteRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDaoProposalVoteRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1687,14 +2734,14 @@ func (v *NullableCreateDaoProposalVoteResponseData) UnmarshalJSON(src []byte) er
 
 // DeleteDaoProposalResponse struct for DeleteDaoProposalResponse
 type DeleteDaoProposalResponse struct {
-	Data DeleteDaoProposalResponseData `json:"data"`
+	Data WithdrawnObject `json:"data"`
 }
 
 // NewDeleteDaoProposalResponse instantiates a new DeleteDaoProposalResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDeleteDaoProposalResponse(data DeleteDaoProposalResponseData) *DeleteDaoProposalResponse {
+func NewDeleteDaoProposalResponse(data WithdrawnObject) *DeleteDaoProposalResponse {
 	this := DeleteDaoProposalResponse{}
 	this.Data = data
 	return &this
@@ -1709,9 +2756,9 @@ func NewDeleteDaoProposalResponseWithDefaults() *DeleteDaoProposalResponse {
 }
 
 // GetData returns the Data field value
-func (o *DeleteDaoProposalResponse) GetData() DeleteDaoProposalResponseData {
+func (o *DeleteDaoProposalResponse) GetData() WithdrawnObject {
 	if o == nil {
-		var ret DeleteDaoProposalResponseData
+		var ret WithdrawnObject
 		return ret
 	}
 
@@ -1720,7 +2767,7 @@ func (o *DeleteDaoProposalResponse) GetData() DeleteDaoProposalResponseData {
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *DeleteDaoProposalResponse) GetDataOk() (*DeleteDaoProposalResponseData, bool) {
+func (o *DeleteDaoProposalResponse) GetDataOk() (*WithdrawnObject, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1728,7 +2775,7 @@ func (o *DeleteDaoProposalResponse) GetDataOk() (*DeleteDaoProposalResponseData,
 }
 
 // SetData sets field value
-func (o *DeleteDaoProposalResponse) SetData(v DeleteDaoProposalResponseData) {
+func (o *DeleteDaoProposalResponse) SetData(v WithdrawnObject) {
 	o.Data = v
 }
 
@@ -1772,97 +2819,6 @@ func (v NullableDeleteDaoProposalResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableDeleteDaoProposalResponse) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// DeleteDaoProposalResponseData struct for DeleteDaoProposalResponseData
-type DeleteDaoProposalResponseData struct {
-	Withdrawn bool `json:"withdrawn"`
-}
-
-// NewDeleteDaoProposalResponseData instantiates a new DeleteDaoProposalResponseData object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewDeleteDaoProposalResponseData(withdrawn bool) *DeleteDaoProposalResponseData {
-	this := DeleteDaoProposalResponseData{}
-	this.Withdrawn = withdrawn
-	return &this
-}
-
-// NewDeleteDaoProposalResponseDataWithDefaults instantiates a new DeleteDaoProposalResponseData object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewDeleteDaoProposalResponseDataWithDefaults() *DeleteDaoProposalResponseData {
-	this := DeleteDaoProposalResponseData{}
-	return &this
-}
-
-// GetWithdrawn returns the Withdrawn field value
-func (o *DeleteDaoProposalResponseData) GetWithdrawn() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Withdrawn
-}
-
-// GetWithdrawnOk returns a tuple with the Withdrawn field value
-// and a boolean to check if the value has been set.
-func (o *DeleteDaoProposalResponseData) GetWithdrawnOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Withdrawn, true
-}
-
-// SetWithdrawn sets field value
-func (o *DeleteDaoProposalResponseData) SetWithdrawn(v bool) {
-	o.Withdrawn = v
-}
-
-func (o DeleteDaoProposalResponseData) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["withdrawn"] = o.Withdrawn
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableDeleteDaoProposalResponseData struct {
-	value *DeleteDaoProposalResponseData
-	isSet bool
-}
-
-func (v NullableDeleteDaoProposalResponseData) Get() *DeleteDaoProposalResponseData {
-	return v.value
-}
-
-func (v *NullableDeleteDaoProposalResponseData) Set(val *DeleteDaoProposalResponseData) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableDeleteDaoProposalResponseData) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableDeleteDaoProposalResponseData) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableDeleteDaoProposalResponseData(val *DeleteDaoProposalResponseData) *NullableDeleteDaoProposalResponseData {
-	return &NullableDeleteDaoProposalResponseData{value: val, isSet: true}
-}
-
-func (v NullableDeleteDaoProposalResponseData) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableDeleteDaoProposalResponseData) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -2248,6 +3204,1067 @@ func (v NullableGetDaoProposalTallyResponseData) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableGetDaoProposalTallyResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDaoSubjectParticipationResponse struct for GetDaoSubjectParticipationResponse
+type GetDaoSubjectParticipationResponse struct {
+	Data GetDaoSubjectParticipationResponseData `json:"data"`
+}
+
+// NewGetDaoSubjectParticipationResponse instantiates a new GetDaoSubjectParticipationResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDaoSubjectParticipationResponse(data GetDaoSubjectParticipationResponseData) *GetDaoSubjectParticipationResponse {
+	this := GetDaoSubjectParticipationResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetDaoSubjectParticipationResponseWithDefaults instantiates a new GetDaoSubjectParticipationResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDaoSubjectParticipationResponseWithDefaults() *GetDaoSubjectParticipationResponse {
+	this := GetDaoSubjectParticipationResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetDaoSubjectParticipationResponse) GetData() GetDaoSubjectParticipationResponseData {
+	if o == nil {
+		var ret GetDaoSubjectParticipationResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponse) GetDataOk() (*GetDaoSubjectParticipationResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetDaoSubjectParticipationResponse) SetData(v GetDaoSubjectParticipationResponseData) {
+	o.Data = v
+}
+
+func (o GetDaoSubjectParticipationResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDaoSubjectParticipationResponse struct {
+	value *GetDaoSubjectParticipationResponse
+	isSet bool
+}
+
+func (v NullableGetDaoSubjectParticipationResponse) Get() *GetDaoSubjectParticipationResponse {
+	return v.value
+}
+
+func (v *NullableGetDaoSubjectParticipationResponse) Set(val *GetDaoSubjectParticipationResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDaoSubjectParticipationResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDaoSubjectParticipationResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDaoSubjectParticipationResponse(val *GetDaoSubjectParticipationResponse) *NullableGetDaoSubjectParticipationResponse {
+	return &NullableGetDaoSubjectParticipationResponse{value: val, isSet: true}
+}
+
+func (v NullableGetDaoSubjectParticipationResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDaoSubjectParticipationResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDaoSubjectParticipationResponseData struct for GetDaoSubjectParticipationResponseData
+type GetDaoSubjectParticipationResponseData struct {
+	Summary GetDaoSubjectParticipationResponseDataSummary `json:"summary"`
+	Votes []GetDaoSubjectParticipationResponseDataVotes `json:"votes"`
+	Power []GetDaoSubjectParticipationResponseDataPower `json:"power"`
+}
+
+// NewGetDaoSubjectParticipationResponseData instantiates a new GetDaoSubjectParticipationResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDaoSubjectParticipationResponseData(summary GetDaoSubjectParticipationResponseDataSummary, votes []GetDaoSubjectParticipationResponseDataVotes, power []GetDaoSubjectParticipationResponseDataPower) *GetDaoSubjectParticipationResponseData {
+	this := GetDaoSubjectParticipationResponseData{}
+	this.Summary = summary
+	this.Votes = votes
+	this.Power = power
+	return &this
+}
+
+// NewGetDaoSubjectParticipationResponseDataWithDefaults instantiates a new GetDaoSubjectParticipationResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDaoSubjectParticipationResponseDataWithDefaults() *GetDaoSubjectParticipationResponseData {
+	this := GetDaoSubjectParticipationResponseData{}
+	return &this
+}
+
+// GetSummary returns the Summary field value
+func (o *GetDaoSubjectParticipationResponseData) GetSummary() GetDaoSubjectParticipationResponseDataSummary {
+	if o == nil {
+		var ret GetDaoSubjectParticipationResponseDataSummary
+		return ret
+	}
+
+	return o.Summary
+}
+
+// GetSummaryOk returns a tuple with the Summary field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseData) GetSummaryOk() (*GetDaoSubjectParticipationResponseDataSummary, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Summary, true
+}
+
+// SetSummary sets field value
+func (o *GetDaoSubjectParticipationResponseData) SetSummary(v GetDaoSubjectParticipationResponseDataSummary) {
+	o.Summary = v
+}
+
+// GetVotes returns the Votes field value
+func (o *GetDaoSubjectParticipationResponseData) GetVotes() []GetDaoSubjectParticipationResponseDataVotes {
+	if o == nil {
+		var ret []GetDaoSubjectParticipationResponseDataVotes
+		return ret
+	}
+
+	return o.Votes
+}
+
+// GetVotesOk returns a tuple with the Votes field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseData) GetVotesOk() ([]GetDaoSubjectParticipationResponseDataVotes, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Votes, true
+}
+
+// SetVotes sets field value
+func (o *GetDaoSubjectParticipationResponseData) SetVotes(v []GetDaoSubjectParticipationResponseDataVotes) {
+	o.Votes = v
+}
+
+// GetPower returns the Power field value
+func (o *GetDaoSubjectParticipationResponseData) GetPower() []GetDaoSubjectParticipationResponseDataPower {
+	if o == nil {
+		var ret []GetDaoSubjectParticipationResponseDataPower
+		return ret
+	}
+
+	return o.Power
+}
+
+// GetPowerOk returns a tuple with the Power field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseData) GetPowerOk() ([]GetDaoSubjectParticipationResponseDataPower, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Power, true
+}
+
+// SetPower sets field value
+func (o *GetDaoSubjectParticipationResponseData) SetPower(v []GetDaoSubjectParticipationResponseDataPower) {
+	o.Power = v
+}
+
+func (o GetDaoSubjectParticipationResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["summary"] = o.Summary
+	}
+	if true {
+		toSerialize["votes"] = o.Votes
+	}
+	if true {
+		toSerialize["power"] = o.Power
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDaoSubjectParticipationResponseData struct {
+	value *GetDaoSubjectParticipationResponseData
+	isSet bool
+}
+
+func (v NullableGetDaoSubjectParticipationResponseData) Get() *GetDaoSubjectParticipationResponseData {
+	return v.value
+}
+
+func (v *NullableGetDaoSubjectParticipationResponseData) Set(val *GetDaoSubjectParticipationResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDaoSubjectParticipationResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDaoSubjectParticipationResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDaoSubjectParticipationResponseData(val *GetDaoSubjectParticipationResponseData) *NullableGetDaoSubjectParticipationResponseData {
+	return &NullableGetDaoSubjectParticipationResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetDaoSubjectParticipationResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDaoSubjectParticipationResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDaoSubjectParticipationResponseDataPower struct for GetDaoSubjectParticipationResponseDataPower
+type GetDaoSubjectParticipationResponseDataPower struct {
+	ProposalId string `json:"proposalId"`
+	Title string `json:"title"`
+	// When the snapshot froze: the proposal's open (its row's creation as a fallback).
+	At string `json:"at"`
+	Weight string `json:"weight"`
+	TotalVotingPower string `json:"totalVotingPower"`
+	// weight / total in bps; null when the total is 0.
+	ShareBps NullableFloat32 `json:"shareBps,omitempty"`
+}
+
+// NewGetDaoSubjectParticipationResponseDataPower instantiates a new GetDaoSubjectParticipationResponseDataPower object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDaoSubjectParticipationResponseDataPower(proposalId string, title string, at string, weight string, totalVotingPower string) *GetDaoSubjectParticipationResponseDataPower {
+	this := GetDaoSubjectParticipationResponseDataPower{}
+	this.ProposalId = proposalId
+	this.Title = title
+	this.At = at
+	this.Weight = weight
+	this.TotalVotingPower = totalVotingPower
+	return &this
+}
+
+// NewGetDaoSubjectParticipationResponseDataPowerWithDefaults instantiates a new GetDaoSubjectParticipationResponseDataPower object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDaoSubjectParticipationResponseDataPowerWithDefaults() *GetDaoSubjectParticipationResponseDataPower {
+	this := GetDaoSubjectParticipationResponseDataPower{}
+	return &this
+}
+
+// GetProposalId returns the ProposalId field value
+func (o *GetDaoSubjectParticipationResponseDataPower) GetProposalId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ProposalId
+}
+
+// GetProposalIdOk returns a tuple with the ProposalId field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseDataPower) GetProposalIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ProposalId, true
+}
+
+// SetProposalId sets field value
+func (o *GetDaoSubjectParticipationResponseDataPower) SetProposalId(v string) {
+	o.ProposalId = v
+}
+
+// GetTitle returns the Title field value
+func (o *GetDaoSubjectParticipationResponseDataPower) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseDataPower) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *GetDaoSubjectParticipationResponseDataPower) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetAt returns the At field value
+func (o *GetDaoSubjectParticipationResponseDataPower) GetAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.At
+}
+
+// GetAtOk returns a tuple with the At field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseDataPower) GetAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.At, true
+}
+
+// SetAt sets field value
+func (o *GetDaoSubjectParticipationResponseDataPower) SetAt(v string) {
+	o.At = v
+}
+
+// GetWeight returns the Weight field value
+func (o *GetDaoSubjectParticipationResponseDataPower) GetWeight() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Weight
+}
+
+// GetWeightOk returns a tuple with the Weight field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseDataPower) GetWeightOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Weight, true
+}
+
+// SetWeight sets field value
+func (o *GetDaoSubjectParticipationResponseDataPower) SetWeight(v string) {
+	o.Weight = v
+}
+
+// GetTotalVotingPower returns the TotalVotingPower field value
+func (o *GetDaoSubjectParticipationResponseDataPower) GetTotalVotingPower() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TotalVotingPower
+}
+
+// GetTotalVotingPowerOk returns a tuple with the TotalVotingPower field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseDataPower) GetTotalVotingPowerOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TotalVotingPower, true
+}
+
+// SetTotalVotingPower sets field value
+func (o *GetDaoSubjectParticipationResponseDataPower) SetTotalVotingPower(v string) {
+	o.TotalVotingPower = v
+}
+
+// GetShareBps returns the ShareBps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDaoSubjectParticipationResponseDataPower) GetShareBps() float32 {
+	if o == nil || o.ShareBps.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ShareBps.Get()
+}
+
+// GetShareBpsOk returns a tuple with the ShareBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDaoSubjectParticipationResponseDataPower) GetShareBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ShareBps.Get(), o.ShareBps.IsSet()
+}
+
+// HasShareBps returns a boolean if a field has been set.
+func (o *GetDaoSubjectParticipationResponseDataPower) HasShareBps() bool {
+	if o != nil && o.ShareBps.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetShareBps gets a reference to the given NullableFloat32 and assigns it to the ShareBps field.
+func (o *GetDaoSubjectParticipationResponseDataPower) SetShareBps(v float32) {
+	o.ShareBps.Set(&v)
+}
+// SetShareBpsNil sets the value for ShareBps to be an explicit nil
+func (o *GetDaoSubjectParticipationResponseDataPower) SetShareBpsNil() {
+	o.ShareBps.Set(nil)
+}
+
+// UnsetShareBps ensures that no value is present for ShareBps, not even an explicit nil
+func (o *GetDaoSubjectParticipationResponseDataPower) UnsetShareBps() {
+	o.ShareBps.Unset()
+}
+
+func (o GetDaoSubjectParticipationResponseDataPower) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["proposalId"] = o.ProposalId
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if true {
+		toSerialize["at"] = o.At
+	}
+	if true {
+		toSerialize["weight"] = o.Weight
+	}
+	if true {
+		toSerialize["totalVotingPower"] = o.TotalVotingPower
+	}
+	if o.ShareBps.IsSet() {
+		toSerialize["shareBps"] = o.ShareBps.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDaoSubjectParticipationResponseDataPower struct {
+	value *GetDaoSubjectParticipationResponseDataPower
+	isSet bool
+}
+
+func (v NullableGetDaoSubjectParticipationResponseDataPower) Get() *GetDaoSubjectParticipationResponseDataPower {
+	return v.value
+}
+
+func (v *NullableGetDaoSubjectParticipationResponseDataPower) Set(val *GetDaoSubjectParticipationResponseDataPower) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDaoSubjectParticipationResponseDataPower) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDaoSubjectParticipationResponseDataPower) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDaoSubjectParticipationResponseDataPower(val *GetDaoSubjectParticipationResponseDataPower) *NullableGetDaoSubjectParticipationResponseDataPower {
+	return &NullableGetDaoSubjectParticipationResponseDataPower{value: val, isSet: true}
+}
+
+func (v NullableGetDaoSubjectParticipationResponseDataPower) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDaoSubjectParticipationResponseDataPower) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDaoSubjectParticipationResponseDataSummary struct for GetDaoSubjectParticipationResponseDataSummary
+type GetDaoSubjectParticipationResponseDataSummary struct {
+	EligibleProposals float32 `json:"eligibleProposals"`
+	VotedProposals float32 `json:"votedProposals"`
+	// voted / eligible in bps; null with nothing eligible.
+	TurnoutBps NullableFloat32 `json:"turnoutBps,omitempty"`
+	LiveWeight string `json:"liveWeight"`
+	// The latest snapshot's share of the frozen total, in bps; null before any snapshot.
+	ShareBps NullableFloat32 `json:"shareBps,omitempty"`
+	For float32 `json:"for"`
+	Against float32 `json:"against"`
+	Abstain float32 `json:"abstain"`
+}
+
+// NewGetDaoSubjectParticipationResponseDataSummary instantiates a new GetDaoSubjectParticipationResponseDataSummary object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDaoSubjectParticipationResponseDataSummary(eligibleProposals float32, votedProposals float32, liveWeight string, for_ float32, against float32, abstain float32) *GetDaoSubjectParticipationResponseDataSummary {
+	this := GetDaoSubjectParticipationResponseDataSummary{}
+	this.EligibleProposals = eligibleProposals
+	this.VotedProposals = votedProposals
+	this.LiveWeight = liveWeight
+	this.For = for_
+	this.Against = against
+	this.Abstain = abstain
+	return &this
+}
+
+// NewGetDaoSubjectParticipationResponseDataSummaryWithDefaults instantiates a new GetDaoSubjectParticipationResponseDataSummary object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDaoSubjectParticipationResponseDataSummaryWithDefaults() *GetDaoSubjectParticipationResponseDataSummary {
+	this := GetDaoSubjectParticipationResponseDataSummary{}
+	return &this
+}
+
+// GetEligibleProposals returns the EligibleProposals field value
+func (o *GetDaoSubjectParticipationResponseDataSummary) GetEligibleProposals() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.EligibleProposals
+}
+
+// GetEligibleProposalsOk returns a tuple with the EligibleProposals field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseDataSummary) GetEligibleProposalsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EligibleProposals, true
+}
+
+// SetEligibleProposals sets field value
+func (o *GetDaoSubjectParticipationResponseDataSummary) SetEligibleProposals(v float32) {
+	o.EligibleProposals = v
+}
+
+// GetVotedProposals returns the VotedProposals field value
+func (o *GetDaoSubjectParticipationResponseDataSummary) GetVotedProposals() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.VotedProposals
+}
+
+// GetVotedProposalsOk returns a tuple with the VotedProposals field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseDataSummary) GetVotedProposalsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.VotedProposals, true
+}
+
+// SetVotedProposals sets field value
+func (o *GetDaoSubjectParticipationResponseDataSummary) SetVotedProposals(v float32) {
+	o.VotedProposals = v
+}
+
+// GetTurnoutBps returns the TurnoutBps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDaoSubjectParticipationResponseDataSummary) GetTurnoutBps() float32 {
+	if o == nil || o.TurnoutBps.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.TurnoutBps.Get()
+}
+
+// GetTurnoutBpsOk returns a tuple with the TurnoutBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDaoSubjectParticipationResponseDataSummary) GetTurnoutBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TurnoutBps.Get(), o.TurnoutBps.IsSet()
+}
+
+// HasTurnoutBps returns a boolean if a field has been set.
+func (o *GetDaoSubjectParticipationResponseDataSummary) HasTurnoutBps() bool {
+	if o != nil && o.TurnoutBps.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTurnoutBps gets a reference to the given NullableFloat32 and assigns it to the TurnoutBps field.
+func (o *GetDaoSubjectParticipationResponseDataSummary) SetTurnoutBps(v float32) {
+	o.TurnoutBps.Set(&v)
+}
+// SetTurnoutBpsNil sets the value for TurnoutBps to be an explicit nil
+func (o *GetDaoSubjectParticipationResponseDataSummary) SetTurnoutBpsNil() {
+	o.TurnoutBps.Set(nil)
+}
+
+// UnsetTurnoutBps ensures that no value is present for TurnoutBps, not even an explicit nil
+func (o *GetDaoSubjectParticipationResponseDataSummary) UnsetTurnoutBps() {
+	o.TurnoutBps.Unset()
+}
+
+// GetLiveWeight returns the LiveWeight field value
+func (o *GetDaoSubjectParticipationResponseDataSummary) GetLiveWeight() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.LiveWeight
+}
+
+// GetLiveWeightOk returns a tuple with the LiveWeight field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseDataSummary) GetLiveWeightOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LiveWeight, true
+}
+
+// SetLiveWeight sets field value
+func (o *GetDaoSubjectParticipationResponseDataSummary) SetLiveWeight(v string) {
+	o.LiveWeight = v
+}
+
+// GetShareBps returns the ShareBps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetDaoSubjectParticipationResponseDataSummary) GetShareBps() float32 {
+	if o == nil || o.ShareBps.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ShareBps.Get()
+}
+
+// GetShareBpsOk returns a tuple with the ShareBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetDaoSubjectParticipationResponseDataSummary) GetShareBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ShareBps.Get(), o.ShareBps.IsSet()
+}
+
+// HasShareBps returns a boolean if a field has been set.
+func (o *GetDaoSubjectParticipationResponseDataSummary) HasShareBps() bool {
+	if o != nil && o.ShareBps.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetShareBps gets a reference to the given NullableFloat32 and assigns it to the ShareBps field.
+func (o *GetDaoSubjectParticipationResponseDataSummary) SetShareBps(v float32) {
+	o.ShareBps.Set(&v)
+}
+// SetShareBpsNil sets the value for ShareBps to be an explicit nil
+func (o *GetDaoSubjectParticipationResponseDataSummary) SetShareBpsNil() {
+	o.ShareBps.Set(nil)
+}
+
+// UnsetShareBps ensures that no value is present for ShareBps, not even an explicit nil
+func (o *GetDaoSubjectParticipationResponseDataSummary) UnsetShareBps() {
+	o.ShareBps.Unset()
+}
+
+// GetFor returns the For field value
+func (o *GetDaoSubjectParticipationResponseDataSummary) GetFor() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.For
+}
+
+// GetForOk returns a tuple with the For field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseDataSummary) GetForOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.For, true
+}
+
+// SetFor sets field value
+func (o *GetDaoSubjectParticipationResponseDataSummary) SetFor(v float32) {
+	o.For = v
+}
+
+// GetAgainst returns the Against field value
+func (o *GetDaoSubjectParticipationResponseDataSummary) GetAgainst() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Against
+}
+
+// GetAgainstOk returns a tuple with the Against field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseDataSummary) GetAgainstOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Against, true
+}
+
+// SetAgainst sets field value
+func (o *GetDaoSubjectParticipationResponseDataSummary) SetAgainst(v float32) {
+	o.Against = v
+}
+
+// GetAbstain returns the Abstain field value
+func (o *GetDaoSubjectParticipationResponseDataSummary) GetAbstain() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Abstain
+}
+
+// GetAbstainOk returns a tuple with the Abstain field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseDataSummary) GetAbstainOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Abstain, true
+}
+
+// SetAbstain sets field value
+func (o *GetDaoSubjectParticipationResponseDataSummary) SetAbstain(v float32) {
+	o.Abstain = v
+}
+
+func (o GetDaoSubjectParticipationResponseDataSummary) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["eligibleProposals"] = o.EligibleProposals
+	}
+	if true {
+		toSerialize["votedProposals"] = o.VotedProposals
+	}
+	if o.TurnoutBps.IsSet() {
+		toSerialize["turnoutBps"] = o.TurnoutBps.Get()
+	}
+	if true {
+		toSerialize["liveWeight"] = o.LiveWeight
+	}
+	if o.ShareBps.IsSet() {
+		toSerialize["shareBps"] = o.ShareBps.Get()
+	}
+	if true {
+		toSerialize["for"] = o.For
+	}
+	if true {
+		toSerialize["against"] = o.Against
+	}
+	if true {
+		toSerialize["abstain"] = o.Abstain
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDaoSubjectParticipationResponseDataSummary struct {
+	value *GetDaoSubjectParticipationResponseDataSummary
+	isSet bool
+}
+
+func (v NullableGetDaoSubjectParticipationResponseDataSummary) Get() *GetDaoSubjectParticipationResponseDataSummary {
+	return v.value
+}
+
+func (v *NullableGetDaoSubjectParticipationResponseDataSummary) Set(val *GetDaoSubjectParticipationResponseDataSummary) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDaoSubjectParticipationResponseDataSummary) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDaoSubjectParticipationResponseDataSummary) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDaoSubjectParticipationResponseDataSummary(val *GetDaoSubjectParticipationResponseDataSummary) *NullableGetDaoSubjectParticipationResponseDataSummary {
+	return &NullableGetDaoSubjectParticipationResponseDataSummary{value: val, isSet: true}
+}
+
+func (v NullableGetDaoSubjectParticipationResponseDataSummary) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDaoSubjectParticipationResponseDataSummary) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetDaoSubjectParticipationResponseDataVotes struct for GetDaoSubjectParticipationResponseDataVotes
+type GetDaoSubjectParticipationResponseDataVotes struct {
+	ProposalId string `json:"proposalId"`
+	Title string `json:"title"`
+	Status string `json:"status"`
+	Choice string `json:"choice"`
+	Weight string `json:"weight"`
+	VotedAt string `json:"votedAt"`
+}
+
+// NewGetDaoSubjectParticipationResponseDataVotes instantiates a new GetDaoSubjectParticipationResponseDataVotes object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetDaoSubjectParticipationResponseDataVotes(proposalId string, title string, status string, choice string, weight string, votedAt string) *GetDaoSubjectParticipationResponseDataVotes {
+	this := GetDaoSubjectParticipationResponseDataVotes{}
+	this.ProposalId = proposalId
+	this.Title = title
+	this.Status = status
+	this.Choice = choice
+	this.Weight = weight
+	this.VotedAt = votedAt
+	return &this
+}
+
+// NewGetDaoSubjectParticipationResponseDataVotesWithDefaults instantiates a new GetDaoSubjectParticipationResponseDataVotes object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetDaoSubjectParticipationResponseDataVotesWithDefaults() *GetDaoSubjectParticipationResponseDataVotes {
+	this := GetDaoSubjectParticipationResponseDataVotes{}
+	return &this
+}
+
+// GetProposalId returns the ProposalId field value
+func (o *GetDaoSubjectParticipationResponseDataVotes) GetProposalId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ProposalId
+}
+
+// GetProposalIdOk returns a tuple with the ProposalId field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseDataVotes) GetProposalIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ProposalId, true
+}
+
+// SetProposalId sets field value
+func (o *GetDaoSubjectParticipationResponseDataVotes) SetProposalId(v string) {
+	o.ProposalId = v
+}
+
+// GetTitle returns the Title field value
+func (o *GetDaoSubjectParticipationResponseDataVotes) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseDataVotes) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *GetDaoSubjectParticipationResponseDataVotes) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetStatus returns the Status field value
+func (o *GetDaoSubjectParticipationResponseDataVotes) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseDataVotes) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *GetDaoSubjectParticipationResponseDataVotes) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetChoice returns the Choice field value
+func (o *GetDaoSubjectParticipationResponseDataVotes) GetChoice() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Choice
+}
+
+// GetChoiceOk returns a tuple with the Choice field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseDataVotes) GetChoiceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Choice, true
+}
+
+// SetChoice sets field value
+func (o *GetDaoSubjectParticipationResponseDataVotes) SetChoice(v string) {
+	o.Choice = v
+}
+
+// GetWeight returns the Weight field value
+func (o *GetDaoSubjectParticipationResponseDataVotes) GetWeight() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Weight
+}
+
+// GetWeightOk returns a tuple with the Weight field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseDataVotes) GetWeightOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Weight, true
+}
+
+// SetWeight sets field value
+func (o *GetDaoSubjectParticipationResponseDataVotes) SetWeight(v string) {
+	o.Weight = v
+}
+
+// GetVotedAt returns the VotedAt field value
+func (o *GetDaoSubjectParticipationResponseDataVotes) GetVotedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.VotedAt
+}
+
+// GetVotedAtOk returns a tuple with the VotedAt field value
+// and a boolean to check if the value has been set.
+func (o *GetDaoSubjectParticipationResponseDataVotes) GetVotedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.VotedAt, true
+}
+
+// SetVotedAt sets field value
+func (o *GetDaoSubjectParticipationResponseDataVotes) SetVotedAt(v string) {
+	o.VotedAt = v
+}
+
+func (o GetDaoSubjectParticipationResponseDataVotes) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["proposalId"] = o.ProposalId
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if true {
+		toSerialize["choice"] = o.Choice
+	}
+	if true {
+		toSerialize["weight"] = o.Weight
+	}
+	if true {
+		toSerialize["votedAt"] = o.VotedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetDaoSubjectParticipationResponseDataVotes struct {
+	value *GetDaoSubjectParticipationResponseDataVotes
+	isSet bool
+}
+
+func (v NullableGetDaoSubjectParticipationResponseDataVotes) Get() *GetDaoSubjectParticipationResponseDataVotes {
+	return v.value
+}
+
+func (v *NullableGetDaoSubjectParticipationResponseDataVotes) Set(val *GetDaoSubjectParticipationResponseDataVotes) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetDaoSubjectParticipationResponseDataVotes) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetDaoSubjectParticipationResponseDataVotes) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetDaoSubjectParticipationResponseDataVotes(val *GetDaoSubjectParticipationResponseDataVotes) *NullableGetDaoSubjectParticipationResponseDataVotes {
+	return &NullableGetDaoSubjectParticipationResponseDataVotes{value: val, isSet: true}
+}
+
+func (v NullableGetDaoSubjectParticipationResponseDataVotes) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetDaoSubjectParticipationResponseDataVotes) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

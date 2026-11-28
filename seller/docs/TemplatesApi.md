@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 ## CreateMeTemplate
 
-> ListMeTemplatesItem CreateMeTemplate(ctx).Execute()
+> ListMeTemplatesItem CreateMeTemplate(ctx).CreateMeTemplateRequest(createMeTemplateRequest).Execute()
 
 Create a template.
 
@@ -37,10 +37,11 @@ import (
 )
 
 func main() {
+    createMeTemplateRequest := *openapiclient.NewCreateMeTemplateRequest() // CreateMeTemplateRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TemplatesApi.CreateMeTemplate(context.Background()).Execute()
+    resp, r, err := apiClient.TemplatesApi.CreateMeTemplate(context.Background()).CreateMeTemplateRequest(createMeTemplateRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TemplatesApi.CreateMeTemplate``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -52,12 +53,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateMeTemplateRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMeTemplateRequest** | **CreateMeTemplateRequest** |  | 
 
 ### Return type
 
@@ -69,7 +74,7 @@ Other parameters are passed through a pointer to a apiCreateMeTemplateRequest st
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -138,7 +143,7 @@ Other parameters are passed through a pointer to a apiCreateMeTemplateImportRequ
 
 ## CreateMeTemplateRender
 
-> CreateMeTemplateRenderResponse CreateMeTemplateRender(ctx, id).Execute()
+> CreateMeTemplateRenderResponse CreateMeTemplateRender(ctx, id).CreateMeTemplateRenderRequest(createMeTemplateRenderRequest).Execute()
 
 Render a template's title + description against a context.
 
@@ -156,10 +161,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createMeTemplateRenderRequest := *openapiclient.NewCreateMeTemplateRenderRequest() // CreateMeTemplateRenderRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TemplatesApi.CreateMeTemplateRender(context.Background(), id).Execute()
+    resp, r, err := apiClient.TemplatesApi.CreateMeTemplateRender(context.Background(), id).CreateMeTemplateRenderRequest(createMeTemplateRenderRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TemplatesApi.CreateMeTemplateRender``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -185,6 +191,7 @@ Other parameters are passed through a pointer to a apiCreateMeTemplateRenderRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createMeTemplateRenderRequest** | **CreateMeTemplateRenderRequest** |  | 
 
 ### Return type
 
@@ -196,7 +203,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -205,7 +212,7 @@ Name | Type | Description  | Notes
 
 ## CreateMeTemplateShare
 
-> CreateMeTemplateShareResponse CreateMeTemplateShare(ctx, id).Execute()
+> TokenObject CreateMeTemplateShare(ctx, id).Execute()
 
 Mint or return an existing share token for a template.
 
@@ -231,7 +238,7 @@ func main() {
         fmt.Fprintf(os.Stderr, "Error when calling `TemplatesApi.CreateMeTemplateShare``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `CreateMeTemplateShare`: CreateMeTemplateShareResponse
+    // response from `CreateMeTemplateShare`: TokenObject
     fmt.Fprintf(os.Stdout, "Response from `TemplatesApi.CreateMeTemplateShare`: %v\n", resp)
 }
 ```
@@ -255,7 +262,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateMeTemplateShareResponse**
+**TokenObject**
 
 ### Authorization
 
@@ -602,7 +609,7 @@ No authorization required
 
 ## ListMeTemplates
 
-> ListMeTemplatesResponse ListMeTemplates(ctx).Execute()
+> ListMeTemplatesResponse ListMeTemplates(ctx).Scope(scope).Category(category).Execute()
 
 List the seller's templates.
 
@@ -619,10 +626,12 @@ import (
 )
 
 func main() {
+    scope := "scope_example" // string |  (optional)
+    category := "category_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TemplatesApi.ListMeTemplates(context.Background()).Execute()
+    resp, r, err := apiClient.TemplatesApi.ListMeTemplates(context.Background()).Scope(scope).Category(category).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TemplatesApi.ListMeTemplates``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -634,12 +643,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListMeTemplatesRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **string** |  | 
+ **category** | **string** |  | 
 
 ### Return type
 
@@ -660,7 +674,7 @@ Other parameters are passed through a pointer to a apiListMeTemplatesRequest str
 
 ## UpdateMeTemplate
 
-> ListMeTemplatesItem UpdateMeTemplate(ctx, id).Execute()
+> ListMeTemplatesItem UpdateMeTemplate(ctx, id).CreateMeTemplateRequest(createMeTemplateRequest).Execute()
 
 Patch a template.
 
@@ -678,10 +692,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createMeTemplateRequest := *openapiclient.NewCreateMeTemplateRequest() // CreateMeTemplateRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TemplatesApi.UpdateMeTemplate(context.Background(), id).Execute()
+    resp, r, err := apiClient.TemplatesApi.UpdateMeTemplate(context.Background(), id).CreateMeTemplateRequest(createMeTemplateRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TemplatesApi.UpdateMeTemplate``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -707,6 +722,7 @@ Other parameters are passed through a pointer to a apiUpdateMeTemplateRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createMeTemplateRequest** | **CreateMeTemplateRequest** |  | 
 
 ### Return type
 
@@ -718,7 +734,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

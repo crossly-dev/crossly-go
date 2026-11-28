@@ -91,7 +91,7 @@ Other parameters are passed through a pointer to a apiCreateWorldEarningPayoutAc
 
 ## CreateWorldExperienceDropTable
 
-> CreateWorldExperienceDropTableResponse CreateWorldExperienceDropTable(ctx, experienceId).Execute()
+> CreateWorldExperienceDropTableResponse CreateWorldExperienceDropTable(ctx, experienceId).CreateWorldExperienceDropTableRequest(createWorldExperienceDropTableRequest).Execute()
 
 Declare a drop table for a paid random item: cosmetic or in-experience outcomes only. Crossly pre-simulates and hashes it.
 
@@ -109,10 +109,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceDropTableRequest := *openapiclient.NewCreateWorldExperienceDropTableRequest("Name_example", []map[string]interface{}{map[string]interface{}{"key": interface{}(123)}}) // CreateWorldExperienceDropTableRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsMoneyApi.CreateWorldExperienceDropTable(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsMoneyApi.CreateWorldExperienceDropTable(context.Background(), experienceId).CreateWorldExperienceDropTableRequest(createWorldExperienceDropTableRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsMoneyApi.CreateWorldExperienceDropTable``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -138,6 +139,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceDropT
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceDropTableRequest** | **CreateWorldExperienceDropTableRequest** |  | 
 
 ### Return type
 
@@ -149,7 +151,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -158,7 +160,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperienceProduct
 
-> WorldExperienceProductResponse CreateWorldExperienceProduct(ctx, experienceId).Execute()
+> WorldExperienceProductResponse CreateWorldExperienceProduct(ctx, experienceId).CreateWorldExperienceProductRequest(createWorldExperienceProductRequest).Execute()
 
 Create a product: price 50-100,000 cents (a private server may be free), optional per-country prices. Paid random items need an approved drop table and are never tradeable.
 
@@ -176,10 +178,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceProductRequest := *openapiclient.NewCreateWorldExperienceProductRequest("Kind_example", "Name_example", float32(123)) // CreateWorldExperienceProductRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsMoneyApi.CreateWorldExperienceProduct(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsMoneyApi.CreateWorldExperienceProduct(context.Background(), experienceId).CreateWorldExperienceProductRequest(createWorldExperienceProductRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsMoneyApi.CreateWorldExperienceProduct``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -205,6 +208,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceProdu
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceProductRequest** | **CreateWorldExperienceProductRequest** |  | 
 
 ### Return type
 
@@ -216,7 +220,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -295,7 +299,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperiencePurchase
 
-> CreateWorldExperiencePurchaseResponse CreateWorldExperiencePurchase(ctx, experienceId).Execute()
+> CreateWorldExperiencePurchaseResponse CreateWorldExperiencePurchase(ctx, experienceId).CreateWorldExperiencePurchaseRequest(createWorldExperiencePurchaseRequest).Execute()
 
 Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPath: the player pays only in the Crossly checkout.
 
@@ -313,10 +317,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperiencePurchaseRequest := *openapiclient.NewCreateWorldExperiencePurchaseRequest("ProductId_example") // CreateWorldExperiencePurchaseRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsMoneyApi.CreateWorldExperiencePurchase(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsMoneyApi.CreateWorldExperiencePurchase(context.Background(), experienceId).CreateWorldExperiencePurchaseRequest(createWorldExperiencePurchaseRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsMoneyApi.CreateWorldExperiencePurchase``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -342,6 +347,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperiencePurch
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperiencePurchaseRequest** | **CreateWorldExperiencePurchaseRequest** |  | 
 
 ### Return type
 
@@ -353,7 +359,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1133,7 +1139,7 @@ Other parameters are passed through a pointer to a apiListWorldEarningAffiliateR
 
 ## ListWorldEarningLedger
 
-> ListWorldEarningLedgerResponse ListWorldEarningLedger(ctx).Execute()
+> ListWorldEarningLedgerResponse ListWorldEarningLedger(ctx).Cursor(cursor).Limit(limit).Execute()
 
 Your creator ledger, newest first: every earning and reversal. Cursor-paged.
 
@@ -1150,10 +1156,12 @@ import (
 )
 
 func main() {
+    cursor := "cursor_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsMoneyApi.ListWorldEarningLedger(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsMoneyApi.ListWorldEarningLedger(context.Background()).Cursor(cursor).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsMoneyApi.ListWorldEarningLedger``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1165,12 +1173,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWorldEarningLedgerRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -1383,7 +1396,7 @@ Name | Type | Description  | Notes
 
 ## ListWorldExperienceReceipts
 
-> ListWorldExperienceReceiptsResponse ListWorldExperienceReceipts(ctx, experienceId).Execute()
+> ListWorldExperienceReceiptsResponse ListWorldExperienceReceipts(ctx, experienceId).Cursor(cursor).Limit(limit).Since(since).Execute()
 
 Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted/refunded/revoked). Cursor-paged; ?since=.
 
@@ -1401,10 +1414,13 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    cursor := "cursor_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
+    since := "since_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsMoneyApi.ListWorldExperienceReceipts(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsMoneyApi.ListWorldExperienceReceipts(context.Background(), experienceId).Cursor(cursor).Limit(limit).Since(since).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsMoneyApi.ListWorldExperienceReceipts``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1430,6 +1446,9 @@ Other parameters are passed through a pointer to a apiListWorldExperienceReceipt
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **cursor** | **string** |  | 
+ **limit** | **float32** |  | 
+ **since** | **string** |  | 
 
 ### Return type
 
@@ -1508,7 +1527,7 @@ Other parameters are passed through a pointer to a apiListWorldMeSubscriptionsRe
 
 ## UpdateWorldExperienceProduct
 
-> WorldExperienceProductResponse UpdateWorldExperienceProduct(ctx, experienceId, productId).Execute()
+> WorldExperienceProductResponse UpdateWorldExperienceProduct(ctx, experienceId, productId).UpdateWorldExperienceProductRequest(updateWorldExperienceProductRequest).Execute()
 
 Edit a product: name, description, icon, price, regional prices, hourly limit, on/off sale. Kind and place never change.
 
@@ -1527,10 +1546,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     productId := "productId_example" // string | 
+    updateWorldExperienceProductRequest := *openapiclient.NewUpdateWorldExperienceProductRequest() // UpdateWorldExperienceProductRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsMoneyApi.UpdateWorldExperienceProduct(context.Background(), experienceId, productId).Execute()
+    resp, r, err := apiClient.WorldsMoneyApi.UpdateWorldExperienceProduct(context.Background(), experienceId, productId).UpdateWorldExperienceProductRequest(updateWorldExperienceProductRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsMoneyApi.UpdateWorldExperienceProduct``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1558,6 +1578,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateWorldExperienceProductRequest** | **UpdateWorldExperienceProductRequest** |  | 
 
 ### Return type
 
@@ -1569,7 +1590,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

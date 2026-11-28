@@ -14,6 +14,97 @@ import (
 	"encoding/json"
 )
 
+// CreateBuyerRentalArrivalPhotoRequest struct for CreateBuyerRentalArrivalPhotoRequest
+type CreateBuyerRentalArrivalPhotoRequest struct {
+	Photos []string `json:"photos"`
+}
+
+// NewCreateBuyerRentalArrivalPhotoRequest instantiates a new CreateBuyerRentalArrivalPhotoRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerRentalArrivalPhotoRequest(photos []string) *CreateBuyerRentalArrivalPhotoRequest {
+	this := CreateBuyerRentalArrivalPhotoRequest{}
+	this.Photos = photos
+	return &this
+}
+
+// NewCreateBuyerRentalArrivalPhotoRequestWithDefaults instantiates a new CreateBuyerRentalArrivalPhotoRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerRentalArrivalPhotoRequestWithDefaults() *CreateBuyerRentalArrivalPhotoRequest {
+	this := CreateBuyerRentalArrivalPhotoRequest{}
+	return &this
+}
+
+// GetPhotos returns the Photos field value
+func (o *CreateBuyerRentalArrivalPhotoRequest) GetPhotos() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Photos
+}
+
+// GetPhotosOk returns a tuple with the Photos field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerRentalArrivalPhotoRequest) GetPhotosOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Photos, true
+}
+
+// SetPhotos sets field value
+func (o *CreateBuyerRentalArrivalPhotoRequest) SetPhotos(v []string) {
+	o.Photos = v
+}
+
+func (o CreateBuyerRentalArrivalPhotoRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["photos"] = o.Photos
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerRentalArrivalPhotoRequest struct {
+	value *CreateBuyerRentalArrivalPhotoRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerRentalArrivalPhotoRequest) Get() *CreateBuyerRentalArrivalPhotoRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerRentalArrivalPhotoRequest) Set(val *CreateBuyerRentalArrivalPhotoRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerRentalArrivalPhotoRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerRentalArrivalPhotoRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerRentalArrivalPhotoRequest(val *CreateBuyerRentalArrivalPhotoRequest) *NullableCreateBuyerRentalArrivalPhotoRequest {
+	return &NullableCreateBuyerRentalArrivalPhotoRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerRentalArrivalPhotoRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerRentalArrivalPhotoRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateBuyerRentalBuyoutResponse struct for CreateBuyerRentalBuyoutResponse
 type CreateBuyerRentalBuyoutResponse struct {
 	Data CreateBuyerRentalBuyoutResponseData `json:"data"`
@@ -329,6 +420,97 @@ func (v *NullableCreateBuyerRentalBuyoutResponseData) UnmarshalJSON(src []byte) 
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateBuyerRentalClaimResponseRequest struct for CreateBuyerRentalClaimResponseRequest
+type CreateBuyerRentalClaimResponseRequest struct {
+	Accept bool `json:"accept"`
+}
+
+// NewCreateBuyerRentalClaimResponseRequest instantiates a new CreateBuyerRentalClaimResponseRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerRentalClaimResponseRequest(accept bool) *CreateBuyerRentalClaimResponseRequest {
+	this := CreateBuyerRentalClaimResponseRequest{}
+	this.Accept = accept
+	return &this
+}
+
+// NewCreateBuyerRentalClaimResponseRequestWithDefaults instantiates a new CreateBuyerRentalClaimResponseRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerRentalClaimResponseRequestWithDefaults() *CreateBuyerRentalClaimResponseRequest {
+	this := CreateBuyerRentalClaimResponseRequest{}
+	return &this
+}
+
+// GetAccept returns the Accept field value
+func (o *CreateBuyerRentalClaimResponseRequest) GetAccept() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Accept
+}
+
+// GetAcceptOk returns a tuple with the Accept field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerRentalClaimResponseRequest) GetAcceptOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Accept, true
+}
+
+// SetAccept sets field value
+func (o *CreateBuyerRentalClaimResponseRequest) SetAccept(v bool) {
+	o.Accept = v
+}
+
+func (o CreateBuyerRentalClaimResponseRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["accept"] = o.Accept
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerRentalClaimResponseRequest struct {
+	value *CreateBuyerRentalClaimResponseRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerRentalClaimResponseRequest) Get() *CreateBuyerRentalClaimResponseRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerRentalClaimResponseRequest) Set(val *CreateBuyerRentalClaimResponseRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerRentalClaimResponseRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerRentalClaimResponseRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerRentalClaimResponseRequest(val *CreateBuyerRentalClaimResponseRequest) *NullableCreateBuyerRentalClaimResponseRequest {
+	return &NullableCreateBuyerRentalClaimResponseRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerRentalClaimResponseRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerRentalClaimResponseRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateBuyerRentalExtensionPayResponse struct for CreateBuyerRentalExtensionPayResponse
 type CreateBuyerRentalExtensionPayResponse struct {
 	Data CreateBuyerRentalExtensionPayResponseData `json:"data"`
@@ -557,6 +739,97 @@ func (v *NullableCreateBuyerRentalExtensionPayResponseData) UnmarshalJSON(src []
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateBuyerRentalExtensionRequest struct for CreateBuyerRentalExtensionRequest
+type CreateBuyerRentalExtensionRequest struct {
+	Days float32 `json:"days"`
+}
+
+// NewCreateBuyerRentalExtensionRequest instantiates a new CreateBuyerRentalExtensionRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerRentalExtensionRequest(days float32) *CreateBuyerRentalExtensionRequest {
+	this := CreateBuyerRentalExtensionRequest{}
+	this.Days = days
+	return &this
+}
+
+// NewCreateBuyerRentalExtensionRequestWithDefaults instantiates a new CreateBuyerRentalExtensionRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerRentalExtensionRequestWithDefaults() *CreateBuyerRentalExtensionRequest {
+	this := CreateBuyerRentalExtensionRequest{}
+	return &this
+}
+
+// GetDays returns the Days field value
+func (o *CreateBuyerRentalExtensionRequest) GetDays() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Days
+}
+
+// GetDaysOk returns a tuple with the Days field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerRentalExtensionRequest) GetDaysOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Days, true
+}
+
+// SetDays sets field value
+func (o *CreateBuyerRentalExtensionRequest) SetDays(v float32) {
+	o.Days = v
+}
+
+func (o CreateBuyerRentalExtensionRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["days"] = o.Days
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerRentalExtensionRequest struct {
+	value *CreateBuyerRentalExtensionRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerRentalExtensionRequest) Get() *CreateBuyerRentalExtensionRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerRentalExtensionRequest) Set(val *CreateBuyerRentalExtensionRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerRentalExtensionRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerRentalExtensionRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerRentalExtensionRequest(val *CreateBuyerRentalExtensionRequest) *NullableCreateBuyerRentalExtensionRequest {
+	return &NullableCreateBuyerRentalExtensionRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerRentalExtensionRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerRentalExtensionRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateBuyerRentalExtensionResponse struct for CreateBuyerRentalExtensionResponse
 type CreateBuyerRentalExtensionResponse struct {
 	Data CreateBuyerRentalExtensionResponseData `json:"data"`
@@ -653,18 +926,21 @@ type CreateBuyerRentalExtensionResponseData struct {
 	ExtensionId string `json:"extensionId"`
 	Status string `json:"status"`
 	Cents float32 `json:"cents"`
+	FreeDays float32 `json:"freeDays"`
 	ClientSecret interface{} `json:"clientSecret,omitempty"`
+	Note *string `json:"note,omitempty"`
 }
 
 // NewCreateBuyerRentalExtensionResponseData instantiates a new CreateBuyerRentalExtensionResponseData object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateBuyerRentalExtensionResponseData(extensionId string, status string, cents float32) *CreateBuyerRentalExtensionResponseData {
+func NewCreateBuyerRentalExtensionResponseData(extensionId string, status string, cents float32, freeDays float32) *CreateBuyerRentalExtensionResponseData {
 	this := CreateBuyerRentalExtensionResponseData{}
 	this.ExtensionId = extensionId
 	this.Status = status
 	this.Cents = cents
+	this.FreeDays = freeDays
 	return &this
 }
 
@@ -748,6 +1024,30 @@ func (o *CreateBuyerRentalExtensionResponseData) SetCents(v float32) {
 	o.Cents = v
 }
 
+// GetFreeDays returns the FreeDays field value
+func (o *CreateBuyerRentalExtensionResponseData) GetFreeDays() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.FreeDays
+}
+
+// GetFreeDaysOk returns a tuple with the FreeDays field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerRentalExtensionResponseData) GetFreeDaysOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FreeDays, true
+}
+
+// SetFreeDays sets field value
+func (o *CreateBuyerRentalExtensionResponseData) SetFreeDays(v float32) {
+	o.FreeDays = v
+}
+
 // GetClientSecret returns the ClientSecret field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateBuyerRentalExtensionResponseData) GetClientSecret() interface{} {
 	if o == nil  {
@@ -781,6 +1081,38 @@ func (o *CreateBuyerRentalExtensionResponseData) SetClientSecret(v interface{}) 
 	o.ClientSecret = v
 }
 
+// GetNote returns the Note field value if set, zero value otherwise.
+func (o *CreateBuyerRentalExtensionResponseData) GetNote() string {
+	if o == nil || o.Note == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerRentalExtensionResponseData) GetNoteOk() (*string, bool) {
+	if o == nil || o.Note == nil {
+		return nil, false
+	}
+	return o.Note, true
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *CreateBuyerRentalExtensionResponseData) HasNote() bool {
+	if o != nil && o.Note != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given string and assigns it to the Note field.
+func (o *CreateBuyerRentalExtensionResponseData) SetNote(v string) {
+	o.Note = &v
+}
+
 func (o CreateBuyerRentalExtensionResponseData) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -792,8 +1124,14 @@ func (o CreateBuyerRentalExtensionResponseData) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["cents"] = o.Cents
 	}
+	if true {
+		toSerialize["freeDays"] = o.FreeDays
+	}
 	if o.ClientSecret != nil {
 		toSerialize["clientSecret"] = o.ClientSecret
+	}
+	if o.Note != nil {
+		toSerialize["note"] = o.Note
 	}
 	return json.Marshal(toSerialize)
 }
@@ -1147,6 +1485,104 @@ func (v NullableCreateBuyerRentalIdentityStartResponseData) MarshalJSON() ([]byt
 }
 
 func (v *NullableCreateBuyerRentalIdentityStartResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateBuyerRentalReturnShippedRequest struct for CreateBuyerRentalReturnShippedRequest
+type CreateBuyerRentalReturnShippedRequest struct {
+	Photos []string `json:"photos,omitempty"`
+}
+
+// NewCreateBuyerRentalReturnShippedRequest instantiates a new CreateBuyerRentalReturnShippedRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerRentalReturnShippedRequest() *CreateBuyerRentalReturnShippedRequest {
+	this := CreateBuyerRentalReturnShippedRequest{}
+	return &this
+}
+
+// NewCreateBuyerRentalReturnShippedRequestWithDefaults instantiates a new CreateBuyerRentalReturnShippedRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerRentalReturnShippedRequestWithDefaults() *CreateBuyerRentalReturnShippedRequest {
+	this := CreateBuyerRentalReturnShippedRequest{}
+	return &this
+}
+
+// GetPhotos returns the Photos field value if set, zero value otherwise.
+func (o *CreateBuyerRentalReturnShippedRequest) GetPhotos() []string {
+	if o == nil || o.Photos == nil {
+		var ret []string
+		return ret
+	}
+	return o.Photos
+}
+
+// GetPhotosOk returns a tuple with the Photos field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerRentalReturnShippedRequest) GetPhotosOk() ([]string, bool) {
+	if o == nil || o.Photos == nil {
+		return nil, false
+	}
+	return o.Photos, true
+}
+
+// HasPhotos returns a boolean if a field has been set.
+func (o *CreateBuyerRentalReturnShippedRequest) HasPhotos() bool {
+	if o != nil && o.Photos != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPhotos gets a reference to the given []string and assigns it to the Photos field.
+func (o *CreateBuyerRentalReturnShippedRequest) SetPhotos(v []string) {
+	o.Photos = v
+}
+
+func (o CreateBuyerRentalReturnShippedRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Photos != nil {
+		toSerialize["photos"] = o.Photos
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerRentalReturnShippedRequest struct {
+	value *CreateBuyerRentalReturnShippedRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerRentalReturnShippedRequest) Get() *CreateBuyerRentalReturnShippedRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerRentalReturnShippedRequest) Set(val *CreateBuyerRentalReturnShippedRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerRentalReturnShippedRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerRentalReturnShippedRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerRentalReturnShippedRequest(val *CreateBuyerRentalReturnShippedRequest) *NullableCreateBuyerRentalReturnShippedRequest {
+	return &NullableCreateBuyerRentalReturnShippedRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerRentalReturnShippedRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerRentalReturnShippedRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1562,6 +1998,8 @@ type GetBuyerRentalResponseData struct {
 	Inspection []BuyerRentalResponseDataInspection `json:"inspection"`
 	Checklist []string `json:"checklist"`
 	ReturnPolicy NullableString `json:"returnPolicy,omitempty"`
+	Policy map[string]interface{} `json:"policy,omitempty"`
+	ClaimWindowDays float32 `json:"claimWindowDays"`
 	Cancellation CreateBuyerCatalogListingRentalQuoteResponseDataCancellation `json:"cancellation"`
 	ClaimWindowEndsAt NullableString `json:"claimWindowEndsAt,omitempty"`
 	DaysLeft NullableFloat32 `json:"daysLeft,omitempty"`
@@ -1620,7 +2058,7 @@ type GetBuyerRentalResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetBuyerRentalResponseData(shipping GetBuyerRentalResponseDataShipping, depositStatus string, statusLabel string, overdue bool, timeline []GetBuyerRentalResponseDataTimeline, events []GetBuyerRentalResponseDataEvents, extensions []GetBuyerRentalResponseDataExtensions, extension GetBuyerRentalResponseDataExtension, buyout GetBuyerRentalResponseDataBuyout, inspection []BuyerRentalResponseDataInspection, checklist []string, cancellation CreateBuyerCatalogListingRentalQuoteResponseDataCancellation, actions []string, payments GetBuyerRentalResponseDataPayments, createdAt string, id string, status string, title string, imageUrl string, startDate string, endDate string, days float32, rentCents float32, shippingCents float32, depositCents float32, claimCents float32, claimPhotos []string, claimDisputed bool, conditionPhotosOut []string, conditionPhotosIn []string, depositRefundedCents float32, unit float32, fulfilment string, cleaningFeeCents float32, damageWaiver bool, damageWaiverCents float32, lateFeeCents float32, rentRefundedCents float32, charges map[string]interface{}, conditionPhotosReturn []string) *GetBuyerRentalResponseData {
+func NewGetBuyerRentalResponseData(shipping GetBuyerRentalResponseDataShipping, depositStatus string, statusLabel string, overdue bool, timeline []GetBuyerRentalResponseDataTimeline, events []GetBuyerRentalResponseDataEvents, extensions []GetBuyerRentalResponseDataExtensions, extension GetBuyerRentalResponseDataExtension, buyout GetBuyerRentalResponseDataBuyout, inspection []BuyerRentalResponseDataInspection, checklist []string, claimWindowDays float32, cancellation CreateBuyerCatalogListingRentalQuoteResponseDataCancellation, actions []string, payments GetBuyerRentalResponseDataPayments, createdAt string, id string, status string, title string, imageUrl string, startDate string, endDate string, days float32, rentCents float32, shippingCents float32, depositCents float32, claimCents float32, claimPhotos []string, claimDisputed bool, conditionPhotosOut []string, conditionPhotosIn []string, depositRefundedCents float32, unit float32, fulfilment string, cleaningFeeCents float32, damageWaiver bool, damageWaiverCents float32, lateFeeCents float32, rentRefundedCents float32, charges map[string]interface{}, conditionPhotosReturn []string) *GetBuyerRentalResponseData {
 	this := GetBuyerRentalResponseData{}
 	this.Shipping = shipping
 	this.DepositStatus = depositStatus
@@ -1633,6 +2071,7 @@ func NewGetBuyerRentalResponseData(shipping GetBuyerRentalResponseDataShipping, 
 	this.Buyout = buyout
 	this.Inspection = inspection
 	this.Checklist = checklist
+	this.ClaimWindowDays = claimWindowDays
 	this.Cancellation = cancellation
 	this.Actions = actions
 	this.Payments = payments
@@ -2103,6 +2542,63 @@ func (o *GetBuyerRentalResponseData) SetReturnPolicyNil() {
 // UnsetReturnPolicy ensures that no value is present for ReturnPolicy, not even an explicit nil
 func (o *GetBuyerRentalResponseData) UnsetReturnPolicy() {
 	o.ReturnPolicy.Unset()
+}
+
+// GetPolicy returns the Policy field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetBuyerRentalResponseData) GetPolicy() map[string]interface{} {
+	if o == nil  {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Policy
+}
+
+// GetPolicyOk returns a tuple with the Policy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetBuyerRentalResponseData) GetPolicyOk() (map[string]interface{}, bool) {
+	if o == nil || o.Policy == nil {
+		return nil, false
+	}
+	return o.Policy, true
+}
+
+// HasPolicy returns a boolean if a field has been set.
+func (o *GetBuyerRentalResponseData) HasPolicy() bool {
+	if o != nil && o.Policy != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPolicy gets a reference to the given map[string]interface{} and assigns it to the Policy field.
+func (o *GetBuyerRentalResponseData) SetPolicy(v map[string]interface{}) {
+	o.Policy = v
+}
+
+// GetClaimWindowDays returns the ClaimWindowDays field value
+func (o *GetBuyerRentalResponseData) GetClaimWindowDays() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ClaimWindowDays
+}
+
+// GetClaimWindowDaysOk returns a tuple with the ClaimWindowDays field value
+// and a boolean to check if the value has been set.
+func (o *GetBuyerRentalResponseData) GetClaimWindowDaysOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ClaimWindowDays, true
+}
+
+// SetClaimWindowDays sets field value
+func (o *GetBuyerRentalResponseData) SetClaimWindowDays(v float32) {
+	o.ClaimWindowDays = v
 }
 
 // GetCancellation returns the Cancellation field value
@@ -3805,6 +4301,12 @@ func (o GetBuyerRentalResponseData) MarshalJSON() ([]byte, error) {
 	if o.ReturnPolicy.IsSet() {
 		toSerialize["returnPolicy"] = o.ReturnPolicy.Get()
 	}
+	if o.Policy != nil {
+		toSerialize["policy"] = o.Policy
+	}
+	if true {
+		toSerialize["claimWindowDays"] = o.ClaimWindowDays
+	}
 	if true {
 		toSerialize["cancellation"] = o.Cancellation
 	}
@@ -4568,6 +5070,7 @@ type GetBuyerRentalResponseDataExtensions struct {
 	Id string `json:"id"`
 	Days float32 `json:"days"`
 	Cents float32 `json:"cents"`
+	FreeDays float32 `json:"freeDays"`
 	Status string `json:"status"`
 	CreatedAt string `json:"createdAt"`
 	DecidedAt NullableString `json:"decidedAt,omitempty"`
@@ -4577,11 +5080,12 @@ type GetBuyerRentalResponseDataExtensions struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetBuyerRentalResponseDataExtensions(id string, days float32, cents float32, status string, createdAt string) *GetBuyerRentalResponseDataExtensions {
+func NewGetBuyerRentalResponseDataExtensions(id string, days float32, cents float32, freeDays float32, status string, createdAt string) *GetBuyerRentalResponseDataExtensions {
 	this := GetBuyerRentalResponseDataExtensions{}
 	this.Id = id
 	this.Days = days
 	this.Cents = cents
+	this.FreeDays = freeDays
 	this.Status = status
 	this.CreatedAt = createdAt
 	return &this
@@ -4665,6 +5169,30 @@ func (o *GetBuyerRentalResponseDataExtensions) GetCentsOk() (*float32, bool) {
 // SetCents sets field value
 func (o *GetBuyerRentalResponseDataExtensions) SetCents(v float32) {
 	o.Cents = v
+}
+
+// GetFreeDays returns the FreeDays field value
+func (o *GetBuyerRentalResponseDataExtensions) GetFreeDays() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.FreeDays
+}
+
+// GetFreeDaysOk returns a tuple with the FreeDays field value
+// and a boolean to check if the value has been set.
+func (o *GetBuyerRentalResponseDataExtensions) GetFreeDaysOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FreeDays, true
+}
+
+// SetFreeDays sets field value
+func (o *GetBuyerRentalResponseDataExtensions) SetFreeDays(v float32) {
+	o.FreeDays = v
 }
 
 // GetStatus returns the Status field value
@@ -4767,6 +5295,9 @@ func (o GetBuyerRentalResponseDataExtensions) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["cents"] = o.Cents
+	}
+	if true {
+		toSerialize["freeDays"] = o.FreeDays
 	}
 	if true {
 		toSerialize["status"] = o.Status

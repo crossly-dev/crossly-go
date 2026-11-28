@@ -779,20 +779,20 @@ func (v *NullableCreateActionLogSearchTranslateRequest) UnmarshalJSON(src []byte
 // CreateActionLogSearchTranslateResponse struct for CreateActionLogSearchTranslateResponse
 type CreateActionLogSearchTranslateResponse struct {
 	// The search for the list filter `q`; null when none parsed.
-	Q interface{} `json:"q"`
+	Q NullableString `json:"q"`
 	// What the search does, in one or two sentences.
 	Explanation string `json:"explanation"`
 	// Every guess that was made.
 	Assumptions []string `json:"assumptions"`
 	// Why there is no `q`, when there is none.
-	Error interface{} `json:"error"`
+	Error NullableString `json:"error"`
 }
 
 // NewCreateActionLogSearchTranslateResponse instantiates a new CreateActionLogSearchTranslateResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateActionLogSearchTranslateResponse(q interface{}, explanation string, assumptions []string, error_ interface{}) *CreateActionLogSearchTranslateResponse {
+func NewCreateActionLogSearchTranslateResponse(q NullableString, explanation string, assumptions []string, error_ NullableString) *CreateActionLogSearchTranslateResponse {
 	this := CreateActionLogSearchTranslateResponse{}
 	this.Q = q
 	this.Explanation = explanation
@@ -810,29 +810,29 @@ func NewCreateActionLogSearchTranslateResponseWithDefaults() *CreateActionLogSea
 }
 
 // GetQ returns the Q field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *CreateActionLogSearchTranslateResponse) GetQ() interface{} {
-	if o == nil {
-		var ret interface{}
+// If the value is explicit nil, the zero value for string will be returned
+func (o *CreateActionLogSearchTranslateResponse) GetQ() string {
+	if o == nil || o.Q.Get() == nil {
+		var ret string
 		return ret
 	}
 
-	return o.Q
+	return *o.Q.Get()
 }
 
 // GetQOk returns a tuple with the Q field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateActionLogSearchTranslateResponse) GetQOk() (*interface{}, bool) {
-	if o == nil || o.Q == nil {
+func (o *CreateActionLogSearchTranslateResponse) GetQOk() (*string, bool) {
+	if o == nil  {
 		return nil, false
 	}
-	return &o.Q, true
+	return o.Q.Get(), o.Q.IsSet()
 }
 
 // SetQ sets field value
-func (o *CreateActionLogSearchTranslateResponse) SetQ(v interface{}) {
-	o.Q = v
+func (o *CreateActionLogSearchTranslateResponse) SetQ(v string) {
+	o.Q.Set(&v)
 }
 
 // GetExplanation returns the Explanation field value
@@ -884,35 +884,35 @@ func (o *CreateActionLogSearchTranslateResponse) SetAssumptions(v []string) {
 }
 
 // GetError returns the Error field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *CreateActionLogSearchTranslateResponse) GetError() interface{} {
-	if o == nil {
-		var ret interface{}
+// If the value is explicit nil, the zero value for string will be returned
+func (o *CreateActionLogSearchTranslateResponse) GetError() string {
+	if o == nil || o.Error.Get() == nil {
+		var ret string
 		return ret
 	}
 
-	return o.Error
+	return *o.Error.Get()
 }
 
 // GetErrorOk returns a tuple with the Error field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateActionLogSearchTranslateResponse) GetErrorOk() (*interface{}, bool) {
-	if o == nil || o.Error == nil {
+func (o *CreateActionLogSearchTranslateResponse) GetErrorOk() (*string, bool) {
+	if o == nil  {
 		return nil, false
 	}
-	return &o.Error, true
+	return o.Error.Get(), o.Error.IsSet()
 }
 
 // SetError sets field value
-func (o *CreateActionLogSearchTranslateResponse) SetError(v interface{}) {
-	o.Error = v
+func (o *CreateActionLogSearchTranslateResponse) SetError(v string) {
+	o.Error.Set(&v)
 }
 
 func (o CreateActionLogSearchTranslateResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Q != nil {
-		toSerialize["q"] = o.Q
+	if true {
+		toSerialize["q"] = o.Q.Get()
 	}
 	if true {
 		toSerialize["explanation"] = o.Explanation
@@ -920,8 +920,8 @@ func (o CreateActionLogSearchTranslateResponse) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["assumptions"] = o.Assumptions
 	}
-	if o.Error != nil {
-		toSerialize["error"] = o.Error
+	if true {
+		toSerialize["error"] = o.Error.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -977,14 +977,14 @@ type GetActionLogExportDownloadResponse struct {
 	// The **`tee()`** method of the two-element array containing the two resulting branches as new ReadableStream instances.  [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableStream/tee)
 	Tee map[string]interface{} `json:"tee"`
 	Values map[string]interface{} `json:"values"`
-	AsyncIterator6022 map[string]interface{} `json:"__@asyncIterator@6022"`
+	AsyncIterator5986 map[string]interface{} `json:"__@asyncIterator@5986"`
 }
 
 // NewGetActionLogExportDownloadResponse instantiates a new GetActionLogExportDownloadResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetActionLogExportDownloadResponse(locked bool, cancel map[string]interface{}, getReader map[string]interface{}, pipeThrough map[string]interface{}, pipeTo map[string]interface{}, tee map[string]interface{}, values map[string]interface{}, asyncIterator6022 map[string]interface{}) *GetActionLogExportDownloadResponse {
+func NewGetActionLogExportDownloadResponse(locked bool, cancel map[string]interface{}, getReader map[string]interface{}, pipeThrough map[string]interface{}, pipeTo map[string]interface{}, tee map[string]interface{}, values map[string]interface{}, asyncIterator5986 map[string]interface{}) *GetActionLogExportDownloadResponse {
 	this := GetActionLogExportDownloadResponse{}
 	this.Locked = locked
 	this.Cancel = cancel
@@ -993,7 +993,7 @@ func NewGetActionLogExportDownloadResponse(locked bool, cancel map[string]interf
 	this.PipeTo = pipeTo
 	this.Tee = tee
 	this.Values = values
-	this.AsyncIterator6022 = asyncIterator6022
+	this.AsyncIterator5986 = asyncIterator5986
 	return &this
 }
 
@@ -1173,28 +1173,28 @@ func (o *GetActionLogExportDownloadResponse) SetValues(v map[string]interface{})
 	o.Values = v
 }
 
-// GetAsyncIterator6022 returns the AsyncIterator6022 field value
-func (o *GetActionLogExportDownloadResponse) GetAsyncIterator6022() map[string]interface{} {
+// GetAsyncIterator5986 returns the AsyncIterator5986 field value
+func (o *GetActionLogExportDownloadResponse) GetAsyncIterator5986() map[string]interface{} {
 	if o == nil {
 		var ret map[string]interface{}
 		return ret
 	}
 
-	return o.AsyncIterator6022
+	return o.AsyncIterator5986
 }
 
-// GetAsyncIterator6022Ok returns a tuple with the AsyncIterator6022 field value
+// GetAsyncIterator5986Ok returns a tuple with the AsyncIterator5986 field value
 // and a boolean to check if the value has been set.
-func (o *GetActionLogExportDownloadResponse) GetAsyncIterator6022Ok() (map[string]interface{}, bool) {
+func (o *GetActionLogExportDownloadResponse) GetAsyncIterator5986Ok() (map[string]interface{}, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.AsyncIterator6022, true
+	return o.AsyncIterator5986, true
 }
 
-// SetAsyncIterator6022 sets field value
-func (o *GetActionLogExportDownloadResponse) SetAsyncIterator6022(v map[string]interface{}) {
-	o.AsyncIterator6022 = v
+// SetAsyncIterator5986 sets field value
+func (o *GetActionLogExportDownloadResponse) SetAsyncIterator5986(v map[string]interface{}) {
+	o.AsyncIterator5986 = v
 }
 
 func (o GetActionLogExportDownloadResponse) MarshalJSON() ([]byte, error) {
@@ -1221,7 +1221,7 @@ func (o GetActionLogExportDownloadResponse) MarshalJSON() ([]byte, error) {
 		toSerialize["values"] = o.Values
 	}
 	if true {
-		toSerialize["__@asyncIterator@6022"] = o.AsyncIterator6022
+		toSerialize["__@asyncIterator@5986"] = o.AsyncIterator5986
 	}
 	return json.Marshal(toSerialize)
 }

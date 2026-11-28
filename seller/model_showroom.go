@@ -15,6 +15,97 @@ import (
 	"fmt"
 )
 
+// CreateShowroomPlacementRequest struct for CreateShowroomPlacementRequest
+type CreateShowroomPlacementRequest struct {
+	PlotId string `json:"plotId"`
+}
+
+// NewCreateShowroomPlacementRequest instantiates a new CreateShowroomPlacementRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateShowroomPlacementRequest(plotId string) *CreateShowroomPlacementRequest {
+	this := CreateShowroomPlacementRequest{}
+	this.PlotId = plotId
+	return &this
+}
+
+// NewCreateShowroomPlacementRequestWithDefaults instantiates a new CreateShowroomPlacementRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateShowroomPlacementRequestWithDefaults() *CreateShowroomPlacementRequest {
+	this := CreateShowroomPlacementRequest{}
+	return &this
+}
+
+// GetPlotId returns the PlotId field value
+func (o *CreateShowroomPlacementRequest) GetPlotId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PlotId
+}
+
+// GetPlotIdOk returns a tuple with the PlotId field value
+// and a boolean to check if the value has been set.
+func (o *CreateShowroomPlacementRequest) GetPlotIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PlotId, true
+}
+
+// SetPlotId sets field value
+func (o *CreateShowroomPlacementRequest) SetPlotId(v string) {
+	o.PlotId = v
+}
+
+func (o CreateShowroomPlacementRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["plotId"] = o.PlotId
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateShowroomPlacementRequest struct {
+	value *CreateShowroomPlacementRequest
+	isSet bool
+}
+
+func (v NullableCreateShowroomPlacementRequest) Get() *CreateShowroomPlacementRequest {
+	return v.value
+}
+
+func (v *NullableCreateShowroomPlacementRequest) Set(val *CreateShowroomPlacementRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateShowroomPlacementRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateShowroomPlacementRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateShowroomPlacementRequest(val *CreateShowroomPlacementRequest) *NullableCreateShowroomPlacementRequest {
+	return &NullableCreateShowroomPlacementRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateShowroomPlacementRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateShowroomPlacementRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateShowroomPlacementResponse struct for CreateShowroomPlacementResponse
 type CreateShowroomPlacementResponse struct {
 	Data CreateShowroomPlacementResponseData `json:"data"`
@@ -402,6 +493,179 @@ func (v NullableCreateShowroomPlacementResponseDataPlacements) MarshalJSON() ([]
 }
 
 func (v *NullableCreateShowroomPlacementResponseDataPlacements) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateShowroomRequest struct for CreateShowroomRequest
+type CreateShowroomRequest struct {
+	Name string `json:"name"`
+	AutoIncludeInventory *bool `json:"autoIncludeInventory,omitempty"`
+	Theme NullableString `json:"theme,omitempty"`
+}
+
+// NewCreateShowroomRequest instantiates a new CreateShowroomRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateShowroomRequest(name string) *CreateShowroomRequest {
+	this := CreateShowroomRequest{}
+	this.Name = name
+	return &this
+}
+
+// NewCreateShowroomRequestWithDefaults instantiates a new CreateShowroomRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateShowroomRequestWithDefaults() *CreateShowroomRequest {
+	this := CreateShowroomRequest{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateShowroomRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateShowroomRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateShowroomRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetAutoIncludeInventory returns the AutoIncludeInventory field value if set, zero value otherwise.
+func (o *CreateShowroomRequest) GetAutoIncludeInventory() bool {
+	if o == nil || o.AutoIncludeInventory == nil {
+		var ret bool
+		return ret
+	}
+	return *o.AutoIncludeInventory
+}
+
+// GetAutoIncludeInventoryOk returns a tuple with the AutoIncludeInventory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateShowroomRequest) GetAutoIncludeInventoryOk() (*bool, bool) {
+	if o == nil || o.AutoIncludeInventory == nil {
+		return nil, false
+	}
+	return o.AutoIncludeInventory, true
+}
+
+// HasAutoIncludeInventory returns a boolean if a field has been set.
+func (o *CreateShowroomRequest) HasAutoIncludeInventory() bool {
+	if o != nil && o.AutoIncludeInventory != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoIncludeInventory gets a reference to the given bool and assigns it to the AutoIncludeInventory field.
+func (o *CreateShowroomRequest) SetAutoIncludeInventory(v bool) {
+	o.AutoIncludeInventory = &v
+}
+
+// GetTheme returns the Theme field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateShowroomRequest) GetTheme() string {
+	if o == nil || o.Theme.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Theme.Get()
+}
+
+// GetThemeOk returns a tuple with the Theme field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateShowroomRequest) GetThemeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Theme.Get(), o.Theme.IsSet()
+}
+
+// HasTheme returns a boolean if a field has been set.
+func (o *CreateShowroomRequest) HasTheme() bool {
+	if o != nil && o.Theme.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTheme gets a reference to the given NullableString and assigns it to the Theme field.
+func (o *CreateShowroomRequest) SetTheme(v string) {
+	o.Theme.Set(&v)
+}
+// SetThemeNil sets the value for Theme to be an explicit nil
+func (o *CreateShowroomRequest) SetThemeNil() {
+	o.Theme.Set(nil)
+}
+
+// UnsetTheme ensures that no value is present for Theme, not even an explicit nil
+func (o *CreateShowroomRequest) UnsetTheme() {
+	o.Theme.Unset()
+}
+
+func (o CreateShowroomRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if o.AutoIncludeInventory != nil {
+		toSerialize["autoIncludeInventory"] = o.AutoIncludeInventory
+	}
+	if o.Theme.IsSet() {
+		toSerialize["theme"] = o.Theme.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateShowroomRequest struct {
+	value *CreateShowroomRequest
+	isSet bool
+}
+
+func (v NullableCreateShowroomRequest) Get() *CreateShowroomRequest {
+	return v.value
+}
+
+func (v *NullableCreateShowroomRequest) Set(val *CreateShowroomRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateShowroomRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateShowroomRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateShowroomRequest(val *CreateShowroomRequest) *NullableCreateShowroomRequest {
+	return &NullableCreateShowroomRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateShowroomRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateShowroomRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -5052,6 +5316,1904 @@ func (v NullableListShowroomsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListShowroomsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateShowroomRequest struct for UpdateShowroomRequest
+type UpdateShowroomRequest struct {
+	Room UpdateShowroomRequestRoom `json:"room"`
+	Fixtures []UpdateShowroomRequestFixtures `json:"fixtures"`
+	Placements []UpdateShowroomRequestPlacements `json:"placements"`
+	Settings UpdateShowroomRequestSettings `json:"settings"`
+	ExpectedVersion *string `json:"expectedVersion,omitempty"`
+}
+
+// NewUpdateShowroomRequest instantiates a new UpdateShowroomRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateShowroomRequest(room UpdateShowroomRequestRoom, fixtures []UpdateShowroomRequestFixtures, placements []UpdateShowroomRequestPlacements, settings UpdateShowroomRequestSettings) *UpdateShowroomRequest {
+	this := UpdateShowroomRequest{}
+	this.Room = room
+	this.Fixtures = fixtures
+	this.Placements = placements
+	this.Settings = settings
+	return &this
+}
+
+// NewUpdateShowroomRequestWithDefaults instantiates a new UpdateShowroomRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateShowroomRequestWithDefaults() *UpdateShowroomRequest {
+	this := UpdateShowroomRequest{}
+	return &this
+}
+
+// GetRoom returns the Room field value
+func (o *UpdateShowroomRequest) GetRoom() UpdateShowroomRequestRoom {
+	if o == nil {
+		var ret UpdateShowroomRequestRoom
+		return ret
+	}
+
+	return o.Room
+}
+
+// GetRoomOk returns a tuple with the Room field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequest) GetRoomOk() (*UpdateShowroomRequestRoom, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Room, true
+}
+
+// SetRoom sets field value
+func (o *UpdateShowroomRequest) SetRoom(v UpdateShowroomRequestRoom) {
+	o.Room = v
+}
+
+// GetFixtures returns the Fixtures field value
+func (o *UpdateShowroomRequest) GetFixtures() []UpdateShowroomRequestFixtures {
+	if o == nil {
+		var ret []UpdateShowroomRequestFixtures
+		return ret
+	}
+
+	return o.Fixtures
+}
+
+// GetFixturesOk returns a tuple with the Fixtures field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequest) GetFixturesOk() ([]UpdateShowroomRequestFixtures, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Fixtures, true
+}
+
+// SetFixtures sets field value
+func (o *UpdateShowroomRequest) SetFixtures(v []UpdateShowroomRequestFixtures) {
+	o.Fixtures = v
+}
+
+// GetPlacements returns the Placements field value
+func (o *UpdateShowroomRequest) GetPlacements() []UpdateShowroomRequestPlacements {
+	if o == nil {
+		var ret []UpdateShowroomRequestPlacements
+		return ret
+	}
+
+	return o.Placements
+}
+
+// GetPlacementsOk returns a tuple with the Placements field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequest) GetPlacementsOk() ([]UpdateShowroomRequestPlacements, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Placements, true
+}
+
+// SetPlacements sets field value
+func (o *UpdateShowroomRequest) SetPlacements(v []UpdateShowroomRequestPlacements) {
+	o.Placements = v
+}
+
+// GetSettings returns the Settings field value
+func (o *UpdateShowroomRequest) GetSettings() UpdateShowroomRequestSettings {
+	if o == nil {
+		var ret UpdateShowroomRequestSettings
+		return ret
+	}
+
+	return o.Settings
+}
+
+// GetSettingsOk returns a tuple with the Settings field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequest) GetSettingsOk() (*UpdateShowroomRequestSettings, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Settings, true
+}
+
+// SetSettings sets field value
+func (o *UpdateShowroomRequest) SetSettings(v UpdateShowroomRequestSettings) {
+	o.Settings = v
+}
+
+// GetExpectedVersion returns the ExpectedVersion field value if set, zero value otherwise.
+func (o *UpdateShowroomRequest) GetExpectedVersion() string {
+	if o == nil || o.ExpectedVersion == nil {
+		var ret string
+		return ret
+	}
+	return *o.ExpectedVersion
+}
+
+// GetExpectedVersionOk returns a tuple with the ExpectedVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequest) GetExpectedVersionOk() (*string, bool) {
+	if o == nil || o.ExpectedVersion == nil {
+		return nil, false
+	}
+	return o.ExpectedVersion, true
+}
+
+// HasExpectedVersion returns a boolean if a field has been set.
+func (o *UpdateShowroomRequest) HasExpectedVersion() bool {
+	if o != nil && o.ExpectedVersion != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExpectedVersion gets a reference to the given string and assigns it to the ExpectedVersion field.
+func (o *UpdateShowroomRequest) SetExpectedVersion(v string) {
+	o.ExpectedVersion = &v
+}
+
+func (o UpdateShowroomRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["room"] = o.Room
+	}
+	if true {
+		toSerialize["fixtures"] = o.Fixtures
+	}
+	if true {
+		toSerialize["placements"] = o.Placements
+	}
+	if true {
+		toSerialize["settings"] = o.Settings
+	}
+	if o.ExpectedVersion != nil {
+		toSerialize["expectedVersion"] = o.ExpectedVersion
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateShowroomRequest struct {
+	value *UpdateShowroomRequest
+	isSet bool
+}
+
+func (v NullableUpdateShowroomRequest) Get() *UpdateShowroomRequest {
+	return v.value
+}
+
+func (v *NullableUpdateShowroomRequest) Set(val *UpdateShowroomRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateShowroomRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateShowroomRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateShowroomRequest(val *UpdateShowroomRequest) *NullableUpdateShowroomRequest {
+	return &NullableUpdateShowroomRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateShowroomRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateShowroomRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateShowroomRequestFixtures struct for UpdateShowroomRequestFixtures
+type UpdateShowroomRequestFixtures struct {
+	Id string `json:"id"`
+	// The display apparatus: a space profile slug from GET /showroom/catalog (`sneakers`, `cards_graded`, `*`).
+	Display string `json:"display"`
+	// The sign over it, at most 40 characters. Null = the display's own label.
+	Label NullableString `json:"label"`
+	Hidden bool `json:"hidden"`
+	// Where it stands on the floor, metres [x, z] (back wall z = 0). Null = laid out automatically.
+	Position []float32 `json:"position"`
+	// Yaw in radians. Null = automatic.
+	Rotation NullableFloat32 `json:"rotation"`
+	// How many units (cases, bays, pages) it has. Null = as many as its stock needs.
+	Units NullableFloat32 `json:"units"`
+	// The holder it stands as (fixtures.ts FIXTURE_HOLDERS; premium ones bought in the cosmetics market). Null = free.
+	Holder NullableString `json:"holder,omitempty"`
+}
+
+// NewUpdateShowroomRequestFixtures instantiates a new UpdateShowroomRequestFixtures object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateShowroomRequestFixtures(id string, display string, label NullableString, hidden bool, position []float32, rotation NullableFloat32, units NullableFloat32) *UpdateShowroomRequestFixtures {
+	this := UpdateShowroomRequestFixtures{}
+	this.Id = id
+	this.Display = display
+	this.Label = label
+	this.Hidden = hidden
+	this.Position = position
+	this.Rotation = rotation
+	this.Units = units
+	return &this
+}
+
+// NewUpdateShowroomRequestFixturesWithDefaults instantiates a new UpdateShowroomRequestFixtures object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateShowroomRequestFixturesWithDefaults() *UpdateShowroomRequestFixtures {
+	this := UpdateShowroomRequestFixtures{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *UpdateShowroomRequestFixtures) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestFixtures) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *UpdateShowroomRequestFixtures) SetId(v string) {
+	o.Id = v
+}
+
+// GetDisplay returns the Display field value
+func (o *UpdateShowroomRequestFixtures) GetDisplay() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Display
+}
+
+// GetDisplayOk returns a tuple with the Display field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestFixtures) GetDisplayOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Display, true
+}
+
+// SetDisplay sets field value
+func (o *UpdateShowroomRequestFixtures) SetDisplay(v string) {
+	o.Display = v
+}
+
+// GetLabel returns the Label field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *UpdateShowroomRequestFixtures) GetLabel() string {
+	if o == nil || o.Label.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Label.Get()
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestFixtures) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Label.Get(), o.Label.IsSet()
+}
+
+// SetLabel sets field value
+func (o *UpdateShowroomRequestFixtures) SetLabel(v string) {
+	o.Label.Set(&v)
+}
+
+// GetHidden returns the Hidden field value
+func (o *UpdateShowroomRequestFixtures) GetHidden() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Hidden
+}
+
+// GetHiddenOk returns a tuple with the Hidden field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestFixtures) GetHiddenOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Hidden, true
+}
+
+// SetHidden sets field value
+func (o *UpdateShowroomRequestFixtures) SetHidden(v bool) {
+	o.Hidden = v
+}
+
+// GetPosition returns the Position field value
+// If the value is explicit nil, the zero value for []float32 will be returned
+func (o *UpdateShowroomRequestFixtures) GetPosition() []float32 {
+	if o == nil {
+		var ret []float32
+		return ret
+	}
+
+	return o.Position
+}
+
+// GetPositionOk returns a tuple with the Position field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestFixtures) GetPositionOk() ([]float32, bool) {
+	if o == nil || o.Position == nil {
+		return nil, false
+	}
+	return o.Position, true
+}
+
+// SetPosition sets field value
+func (o *UpdateShowroomRequestFixtures) SetPosition(v []float32) {
+	o.Position = v
+}
+
+// GetRotation returns the Rotation field value
+// If the value is explicit nil, the zero value for float32 will be returned
+func (o *UpdateShowroomRequestFixtures) GetRotation() float32 {
+	if o == nil || o.Rotation.Get() == nil {
+		var ret float32
+		return ret
+	}
+
+	return *o.Rotation.Get()
+}
+
+// GetRotationOk returns a tuple with the Rotation field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestFixtures) GetRotationOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Rotation.Get(), o.Rotation.IsSet()
+}
+
+// SetRotation sets field value
+func (o *UpdateShowroomRequestFixtures) SetRotation(v float32) {
+	o.Rotation.Set(&v)
+}
+
+// GetUnits returns the Units field value
+// If the value is explicit nil, the zero value for float32 will be returned
+func (o *UpdateShowroomRequestFixtures) GetUnits() float32 {
+	if o == nil || o.Units.Get() == nil {
+		var ret float32
+		return ret
+	}
+
+	return *o.Units.Get()
+}
+
+// GetUnitsOk returns a tuple with the Units field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestFixtures) GetUnitsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Units.Get(), o.Units.IsSet()
+}
+
+// SetUnits sets field value
+func (o *UpdateShowroomRequestFixtures) SetUnits(v float32) {
+	o.Units.Set(&v)
+}
+
+// GetHolder returns the Holder field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateShowroomRequestFixtures) GetHolder() string {
+	if o == nil || o.Holder.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Holder.Get()
+}
+
+// GetHolderOk returns a tuple with the Holder field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestFixtures) GetHolderOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Holder.Get(), o.Holder.IsSet()
+}
+
+// HasHolder returns a boolean if a field has been set.
+func (o *UpdateShowroomRequestFixtures) HasHolder() bool {
+	if o != nil && o.Holder.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHolder gets a reference to the given NullableString and assigns it to the Holder field.
+func (o *UpdateShowroomRequestFixtures) SetHolder(v string) {
+	o.Holder.Set(&v)
+}
+// SetHolderNil sets the value for Holder to be an explicit nil
+func (o *UpdateShowroomRequestFixtures) SetHolderNil() {
+	o.Holder.Set(nil)
+}
+
+// UnsetHolder ensures that no value is present for Holder, not even an explicit nil
+func (o *UpdateShowroomRequestFixtures) UnsetHolder() {
+	o.Holder.Unset()
+}
+
+func (o UpdateShowroomRequestFixtures) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["display"] = o.Display
+	}
+	if true {
+		toSerialize["label"] = o.Label.Get()
+	}
+	if true {
+		toSerialize["hidden"] = o.Hidden
+	}
+	if o.Position != nil {
+		toSerialize["position"] = o.Position
+	}
+	if true {
+		toSerialize["rotation"] = o.Rotation.Get()
+	}
+	if true {
+		toSerialize["units"] = o.Units.Get()
+	}
+	if o.Holder.IsSet() {
+		toSerialize["holder"] = o.Holder.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateShowroomRequestFixtures struct {
+	value *UpdateShowroomRequestFixtures
+	isSet bool
+}
+
+func (v NullableUpdateShowroomRequestFixtures) Get() *UpdateShowroomRequestFixtures {
+	return v.value
+}
+
+func (v *NullableUpdateShowroomRequestFixtures) Set(val *UpdateShowroomRequestFixtures) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateShowroomRequestFixtures) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateShowroomRequestFixtures) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateShowroomRequestFixtures(val *UpdateShowroomRequestFixtures) *NullableUpdateShowroomRequestFixtures {
+	return &NullableUpdateShowroomRequestFixtures{value: val, isSet: true}
+}
+
+func (v NullableUpdateShowroomRequestFixtures) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateShowroomRequestFixtures) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateShowroomRequestPlacements struct for UpdateShowroomRequestPlacements
+type UpdateShowroomRequestPlacements struct {
+	FixtureId string `json:"fixtureId"`
+	Unit float32 `json:"unit"`
+	Slot float32 `json:"slot"`
+	ItemId string `json:"itemId"`
+	UnitId NullableString `json:"unitId"`
+}
+
+// NewUpdateShowroomRequestPlacements instantiates a new UpdateShowroomRequestPlacements object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateShowroomRequestPlacements(fixtureId string, unit float32, slot float32, itemId string, unitId NullableString) *UpdateShowroomRequestPlacements {
+	this := UpdateShowroomRequestPlacements{}
+	this.FixtureId = fixtureId
+	this.Unit = unit
+	this.Slot = slot
+	this.ItemId = itemId
+	this.UnitId = unitId
+	return &this
+}
+
+// NewUpdateShowroomRequestPlacementsWithDefaults instantiates a new UpdateShowroomRequestPlacements object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateShowroomRequestPlacementsWithDefaults() *UpdateShowroomRequestPlacements {
+	this := UpdateShowroomRequestPlacements{}
+	return &this
+}
+
+// GetFixtureId returns the FixtureId field value
+func (o *UpdateShowroomRequestPlacements) GetFixtureId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.FixtureId
+}
+
+// GetFixtureIdOk returns a tuple with the FixtureId field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestPlacements) GetFixtureIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FixtureId, true
+}
+
+// SetFixtureId sets field value
+func (o *UpdateShowroomRequestPlacements) SetFixtureId(v string) {
+	o.FixtureId = v
+}
+
+// GetUnit returns the Unit field value
+func (o *UpdateShowroomRequestPlacements) GetUnit() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Unit
+}
+
+// GetUnitOk returns a tuple with the Unit field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestPlacements) GetUnitOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Unit, true
+}
+
+// SetUnit sets field value
+func (o *UpdateShowroomRequestPlacements) SetUnit(v float32) {
+	o.Unit = v
+}
+
+// GetSlot returns the Slot field value
+func (o *UpdateShowroomRequestPlacements) GetSlot() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Slot
+}
+
+// GetSlotOk returns a tuple with the Slot field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestPlacements) GetSlotOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Slot, true
+}
+
+// SetSlot sets field value
+func (o *UpdateShowroomRequestPlacements) SetSlot(v float32) {
+	o.Slot = v
+}
+
+// GetItemId returns the ItemId field value
+func (o *UpdateShowroomRequestPlacements) GetItemId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ItemId
+}
+
+// GetItemIdOk returns a tuple with the ItemId field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestPlacements) GetItemIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ItemId, true
+}
+
+// SetItemId sets field value
+func (o *UpdateShowroomRequestPlacements) SetItemId(v string) {
+	o.ItemId = v
+}
+
+// GetUnitId returns the UnitId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *UpdateShowroomRequestPlacements) GetUnitId() string {
+	if o == nil || o.UnitId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.UnitId.Get()
+}
+
+// GetUnitIdOk returns a tuple with the UnitId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestPlacements) GetUnitIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UnitId.Get(), o.UnitId.IsSet()
+}
+
+// SetUnitId sets field value
+func (o *UpdateShowroomRequestPlacements) SetUnitId(v string) {
+	o.UnitId.Set(&v)
+}
+
+func (o UpdateShowroomRequestPlacements) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["fixtureId"] = o.FixtureId
+	}
+	if true {
+		toSerialize["unit"] = o.Unit
+	}
+	if true {
+		toSerialize["slot"] = o.Slot
+	}
+	if true {
+		toSerialize["itemId"] = o.ItemId
+	}
+	if true {
+		toSerialize["unitId"] = o.UnitId.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateShowroomRequestPlacements struct {
+	value *UpdateShowroomRequestPlacements
+	isSet bool
+}
+
+func (v NullableUpdateShowroomRequestPlacements) Get() *UpdateShowroomRequestPlacements {
+	return v.value
+}
+
+func (v *NullableUpdateShowroomRequestPlacements) Set(val *UpdateShowroomRequestPlacements) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateShowroomRequestPlacements) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateShowroomRequestPlacements) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateShowroomRequestPlacements(val *UpdateShowroomRequestPlacements) *NullableUpdateShowroomRequestPlacements {
+	return &NullableUpdateShowroomRequestPlacements{value: val, isSet: true}
+}
+
+func (v NullableUpdateShowroomRequestPlacements) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateShowroomRequestPlacements) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateShowroomRequestRoom struct for UpdateShowroomRequestRoom
+type UpdateShowroomRequestRoom struct {
+	Name string `json:"name"`
+	Size string `json:"size"`
+	Ceiling float32 `json:"ceiling"`
+	Look UpdateShowroomRequestRoomLook `json:"look"`
+	Props []GetShowroomResponseDataRoomProps `json:"props"`
+}
+
+// NewUpdateShowroomRequestRoom instantiates a new UpdateShowroomRequestRoom object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateShowroomRequestRoom(name string, size string, ceiling float32, look UpdateShowroomRequestRoomLook, props []GetShowroomResponseDataRoomProps) *UpdateShowroomRequestRoom {
+	this := UpdateShowroomRequestRoom{}
+	this.Name = name
+	this.Size = size
+	this.Ceiling = ceiling
+	this.Look = look
+	this.Props = props
+	return &this
+}
+
+// NewUpdateShowroomRequestRoomWithDefaults instantiates a new UpdateShowroomRequestRoom object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateShowroomRequestRoomWithDefaults() *UpdateShowroomRequestRoom {
+	this := UpdateShowroomRequestRoom{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *UpdateShowroomRequestRoom) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestRoom) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *UpdateShowroomRequestRoom) SetName(v string) {
+	o.Name = v
+}
+
+// GetSize returns the Size field value
+func (o *UpdateShowroomRequestRoom) GetSize() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Size
+}
+
+// GetSizeOk returns a tuple with the Size field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestRoom) GetSizeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Size, true
+}
+
+// SetSize sets field value
+func (o *UpdateShowroomRequestRoom) SetSize(v string) {
+	o.Size = v
+}
+
+// GetCeiling returns the Ceiling field value
+func (o *UpdateShowroomRequestRoom) GetCeiling() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Ceiling
+}
+
+// GetCeilingOk returns a tuple with the Ceiling field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestRoom) GetCeilingOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Ceiling, true
+}
+
+// SetCeiling sets field value
+func (o *UpdateShowroomRequestRoom) SetCeiling(v float32) {
+	o.Ceiling = v
+}
+
+// GetLook returns the Look field value
+func (o *UpdateShowroomRequestRoom) GetLook() UpdateShowroomRequestRoomLook {
+	if o == nil {
+		var ret UpdateShowroomRequestRoomLook
+		return ret
+	}
+
+	return o.Look
+}
+
+// GetLookOk returns a tuple with the Look field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestRoom) GetLookOk() (*UpdateShowroomRequestRoomLook, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Look, true
+}
+
+// SetLook sets field value
+func (o *UpdateShowroomRequestRoom) SetLook(v UpdateShowroomRequestRoomLook) {
+	o.Look = v
+}
+
+// GetProps returns the Props field value
+func (o *UpdateShowroomRequestRoom) GetProps() []GetShowroomResponseDataRoomProps {
+	if o == nil {
+		var ret []GetShowroomResponseDataRoomProps
+		return ret
+	}
+
+	return o.Props
+}
+
+// GetPropsOk returns a tuple with the Props field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestRoom) GetPropsOk() ([]GetShowroomResponseDataRoomProps, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Props, true
+}
+
+// SetProps sets field value
+func (o *UpdateShowroomRequestRoom) SetProps(v []GetShowroomResponseDataRoomProps) {
+	o.Props = v
+}
+
+func (o UpdateShowroomRequestRoom) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["size"] = o.Size
+	}
+	if true {
+		toSerialize["ceiling"] = o.Ceiling
+	}
+	if true {
+		toSerialize["look"] = o.Look
+	}
+	if true {
+		toSerialize["props"] = o.Props
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateShowroomRequestRoom struct {
+	value *UpdateShowroomRequestRoom
+	isSet bool
+}
+
+func (v NullableUpdateShowroomRequestRoom) Get() *UpdateShowroomRequestRoom {
+	return v.value
+}
+
+func (v *NullableUpdateShowroomRequestRoom) Set(val *UpdateShowroomRequestRoom) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateShowroomRequestRoom) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateShowroomRequestRoom) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateShowroomRequestRoom(val *UpdateShowroomRequestRoom) *NullableUpdateShowroomRequestRoom {
+	return &NullableUpdateShowroomRequestRoom{value: val, isSet: true}
+}
+
+func (v NullableUpdateShowroomRequestRoom) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateShowroomRequestRoom) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateShowroomRequestRoomLook struct for UpdateShowroomRequestRoomLook
+type UpdateShowroomRequestRoomLook struct {
+	Theme NullableString `json:"theme"`
+	Wall NullableString `json:"wall"`
+	Floor NullableString `json:"floor"`
+	CoveColour NullableString `json:"coveColour"`
+	CoveIntensity NullableFloat32 `json:"coveIntensity"`
+	Shopfront NullableString `json:"shopfront"`
+	ShopfrontColour NullableString `json:"shopfrontColour"`
+	Facade NullableString `json:"facade"`
+	SignStyle NullableString `json:"signStyle"`
+	SignFont NullableString `json:"signFont"`
+	WindowMood NullableString `json:"windowMood"`
+}
+
+// NewUpdateShowroomRequestRoomLook instantiates a new UpdateShowroomRequestRoomLook object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateShowroomRequestRoomLook(theme NullableString, wall NullableString, floor NullableString, coveColour NullableString, coveIntensity NullableFloat32, shopfront NullableString, shopfrontColour NullableString, facade NullableString, signStyle NullableString, signFont NullableString, windowMood NullableString) *UpdateShowroomRequestRoomLook {
+	this := UpdateShowroomRequestRoomLook{}
+	this.Theme = theme
+	this.Wall = wall
+	this.Floor = floor
+	this.CoveColour = coveColour
+	this.CoveIntensity = coveIntensity
+	this.Shopfront = shopfront
+	this.ShopfrontColour = shopfrontColour
+	this.Facade = facade
+	this.SignStyle = signStyle
+	this.SignFont = signFont
+	this.WindowMood = windowMood
+	return &this
+}
+
+// NewUpdateShowroomRequestRoomLookWithDefaults instantiates a new UpdateShowroomRequestRoomLook object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateShowroomRequestRoomLookWithDefaults() *UpdateShowroomRequestRoomLook {
+	this := UpdateShowroomRequestRoomLook{}
+	return &this
+}
+
+// GetTheme returns the Theme field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *UpdateShowroomRequestRoomLook) GetTheme() string {
+	if o == nil || o.Theme.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Theme.Get()
+}
+
+// GetThemeOk returns a tuple with the Theme field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestRoomLook) GetThemeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Theme.Get(), o.Theme.IsSet()
+}
+
+// SetTheme sets field value
+func (o *UpdateShowroomRequestRoomLook) SetTheme(v string) {
+	o.Theme.Set(&v)
+}
+
+// GetWall returns the Wall field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *UpdateShowroomRequestRoomLook) GetWall() string {
+	if o == nil || o.Wall.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Wall.Get()
+}
+
+// GetWallOk returns a tuple with the Wall field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestRoomLook) GetWallOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Wall.Get(), o.Wall.IsSet()
+}
+
+// SetWall sets field value
+func (o *UpdateShowroomRequestRoomLook) SetWall(v string) {
+	o.Wall.Set(&v)
+}
+
+// GetFloor returns the Floor field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *UpdateShowroomRequestRoomLook) GetFloor() string {
+	if o == nil || o.Floor.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Floor.Get()
+}
+
+// GetFloorOk returns a tuple with the Floor field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestRoomLook) GetFloorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Floor.Get(), o.Floor.IsSet()
+}
+
+// SetFloor sets field value
+func (o *UpdateShowroomRequestRoomLook) SetFloor(v string) {
+	o.Floor.Set(&v)
+}
+
+// GetCoveColour returns the CoveColour field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *UpdateShowroomRequestRoomLook) GetCoveColour() string {
+	if o == nil || o.CoveColour.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.CoveColour.Get()
+}
+
+// GetCoveColourOk returns a tuple with the CoveColour field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestRoomLook) GetCoveColourOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CoveColour.Get(), o.CoveColour.IsSet()
+}
+
+// SetCoveColour sets field value
+func (o *UpdateShowroomRequestRoomLook) SetCoveColour(v string) {
+	o.CoveColour.Set(&v)
+}
+
+// GetCoveIntensity returns the CoveIntensity field value
+// If the value is explicit nil, the zero value for float32 will be returned
+func (o *UpdateShowroomRequestRoomLook) GetCoveIntensity() float32 {
+	if o == nil || o.CoveIntensity.Get() == nil {
+		var ret float32
+		return ret
+	}
+
+	return *o.CoveIntensity.Get()
+}
+
+// GetCoveIntensityOk returns a tuple with the CoveIntensity field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestRoomLook) GetCoveIntensityOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CoveIntensity.Get(), o.CoveIntensity.IsSet()
+}
+
+// SetCoveIntensity sets field value
+func (o *UpdateShowroomRequestRoomLook) SetCoveIntensity(v float32) {
+	o.CoveIntensity.Set(&v)
+}
+
+// GetShopfront returns the Shopfront field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *UpdateShowroomRequestRoomLook) GetShopfront() string {
+	if o == nil || o.Shopfront.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Shopfront.Get()
+}
+
+// GetShopfrontOk returns a tuple with the Shopfront field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestRoomLook) GetShopfrontOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Shopfront.Get(), o.Shopfront.IsSet()
+}
+
+// SetShopfront sets field value
+func (o *UpdateShowroomRequestRoomLook) SetShopfront(v string) {
+	o.Shopfront.Set(&v)
+}
+
+// GetShopfrontColour returns the ShopfrontColour field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *UpdateShowroomRequestRoomLook) GetShopfrontColour() string {
+	if o == nil || o.ShopfrontColour.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.ShopfrontColour.Get()
+}
+
+// GetShopfrontColourOk returns a tuple with the ShopfrontColour field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestRoomLook) GetShopfrontColourOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ShopfrontColour.Get(), o.ShopfrontColour.IsSet()
+}
+
+// SetShopfrontColour sets field value
+func (o *UpdateShowroomRequestRoomLook) SetShopfrontColour(v string) {
+	o.ShopfrontColour.Set(&v)
+}
+
+// GetFacade returns the Facade field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *UpdateShowroomRequestRoomLook) GetFacade() string {
+	if o == nil || o.Facade.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Facade.Get()
+}
+
+// GetFacadeOk returns a tuple with the Facade field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestRoomLook) GetFacadeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Facade.Get(), o.Facade.IsSet()
+}
+
+// SetFacade sets field value
+func (o *UpdateShowroomRequestRoomLook) SetFacade(v string) {
+	o.Facade.Set(&v)
+}
+
+// GetSignStyle returns the SignStyle field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *UpdateShowroomRequestRoomLook) GetSignStyle() string {
+	if o == nil || o.SignStyle.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.SignStyle.Get()
+}
+
+// GetSignStyleOk returns a tuple with the SignStyle field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestRoomLook) GetSignStyleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SignStyle.Get(), o.SignStyle.IsSet()
+}
+
+// SetSignStyle sets field value
+func (o *UpdateShowroomRequestRoomLook) SetSignStyle(v string) {
+	o.SignStyle.Set(&v)
+}
+
+// GetSignFont returns the SignFont field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *UpdateShowroomRequestRoomLook) GetSignFont() string {
+	if o == nil || o.SignFont.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.SignFont.Get()
+}
+
+// GetSignFontOk returns a tuple with the SignFont field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestRoomLook) GetSignFontOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SignFont.Get(), o.SignFont.IsSet()
+}
+
+// SetSignFont sets field value
+func (o *UpdateShowroomRequestRoomLook) SetSignFont(v string) {
+	o.SignFont.Set(&v)
+}
+
+// GetWindowMood returns the WindowMood field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *UpdateShowroomRequestRoomLook) GetWindowMood() string {
+	if o == nil || o.WindowMood.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.WindowMood.Get()
+}
+
+// GetWindowMoodOk returns a tuple with the WindowMood field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestRoomLook) GetWindowMoodOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.WindowMood.Get(), o.WindowMood.IsSet()
+}
+
+// SetWindowMood sets field value
+func (o *UpdateShowroomRequestRoomLook) SetWindowMood(v string) {
+	o.WindowMood.Set(&v)
+}
+
+func (o UpdateShowroomRequestRoomLook) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["theme"] = o.Theme.Get()
+	}
+	if true {
+		toSerialize["wall"] = o.Wall.Get()
+	}
+	if true {
+		toSerialize["floor"] = o.Floor.Get()
+	}
+	if true {
+		toSerialize["coveColour"] = o.CoveColour.Get()
+	}
+	if true {
+		toSerialize["coveIntensity"] = o.CoveIntensity.Get()
+	}
+	if true {
+		toSerialize["shopfront"] = o.Shopfront.Get()
+	}
+	if true {
+		toSerialize["shopfrontColour"] = o.ShopfrontColour.Get()
+	}
+	if true {
+		toSerialize["facade"] = o.Facade.Get()
+	}
+	if true {
+		toSerialize["signStyle"] = o.SignStyle.Get()
+	}
+	if true {
+		toSerialize["signFont"] = o.SignFont.Get()
+	}
+	if true {
+		toSerialize["windowMood"] = o.WindowMood.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateShowroomRequestRoomLook struct {
+	value *UpdateShowroomRequestRoomLook
+	isSet bool
+}
+
+func (v NullableUpdateShowroomRequestRoomLook) Get() *UpdateShowroomRequestRoomLook {
+	return v.value
+}
+
+func (v *NullableUpdateShowroomRequestRoomLook) Set(val *UpdateShowroomRequestRoomLook) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateShowroomRequestRoomLook) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateShowroomRequestRoomLook) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateShowroomRequestRoomLook(val *UpdateShowroomRequestRoomLook) *NullableUpdateShowroomRequestRoomLook {
+	return &NullableUpdateShowroomRequestRoomLook{value: val, isSet: true}
+}
+
+func (v NullableUpdateShowroomRequestRoomLook) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateShowroomRequestRoomLook) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateShowroomRequestSettings struct for UpdateShowroomRequestSettings
+type UpdateShowroomRequestSettings struct {
+	Visibility string `json:"visibility"`
+	// False = holders only (an NFT holder gate set on the room). Setting false needs a gate configured first.
+	OpenToAll bool `json:"openToAll"`
+	GroupBy []UpdateShowroomRequestSettingsGroupByItem `json:"groupBy"`
+	SortBy []UpdateShowroomRequestSettingsSortByItem `json:"sortBy"`
+	// The owner's default overlay in the 3D room (aging stock, capital held, listing status).
+	Overlay string `json:"overlay"`
+	// Opt-in: stand every live item of the store on its fixtures automatically. Off (the default for a new showroom) = the showroom shows exactly what is pinned. Omitted on a write = unchanged.
+	AutoIncludeInventory *bool `json:"autoIncludeInventory,omitempty"`
+	Hours NullableUpdateShowroom2ResponseDataSettingsHours `json:"hours,omitempty"`
+}
+
+// NewUpdateShowroomRequestSettings instantiates a new UpdateShowroomRequestSettings object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateShowroomRequestSettings(visibility string, openToAll bool, groupBy []UpdateShowroomRequestSettingsGroupByItem, sortBy []UpdateShowroomRequestSettingsSortByItem, overlay string) *UpdateShowroomRequestSettings {
+	this := UpdateShowroomRequestSettings{}
+	this.Visibility = visibility
+	this.OpenToAll = openToAll
+	this.GroupBy = groupBy
+	this.SortBy = sortBy
+	this.Overlay = overlay
+	return &this
+}
+
+// NewUpdateShowroomRequestSettingsWithDefaults instantiates a new UpdateShowroomRequestSettings object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateShowroomRequestSettingsWithDefaults() *UpdateShowroomRequestSettings {
+	this := UpdateShowroomRequestSettings{}
+	return &this
+}
+
+// GetVisibility returns the Visibility field value
+func (o *UpdateShowroomRequestSettings) GetVisibility() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Visibility
+}
+
+// GetVisibilityOk returns a tuple with the Visibility field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestSettings) GetVisibilityOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Visibility, true
+}
+
+// SetVisibility sets field value
+func (o *UpdateShowroomRequestSettings) SetVisibility(v string) {
+	o.Visibility = v
+}
+
+// GetOpenToAll returns the OpenToAll field value
+func (o *UpdateShowroomRequestSettings) GetOpenToAll() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.OpenToAll
+}
+
+// GetOpenToAllOk returns a tuple with the OpenToAll field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestSettings) GetOpenToAllOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OpenToAll, true
+}
+
+// SetOpenToAll sets field value
+func (o *UpdateShowroomRequestSettings) SetOpenToAll(v bool) {
+	o.OpenToAll = v
+}
+
+// GetGroupBy returns the GroupBy field value
+func (o *UpdateShowroomRequestSettings) GetGroupBy() []UpdateShowroomRequestSettingsGroupByItem {
+	if o == nil {
+		var ret []UpdateShowroomRequestSettingsGroupByItem
+		return ret
+	}
+
+	return o.GroupBy
+}
+
+// GetGroupByOk returns a tuple with the GroupBy field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestSettings) GetGroupByOk() ([]UpdateShowroomRequestSettingsGroupByItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.GroupBy, true
+}
+
+// SetGroupBy sets field value
+func (o *UpdateShowroomRequestSettings) SetGroupBy(v []UpdateShowroomRequestSettingsGroupByItem) {
+	o.GroupBy = v
+}
+
+// GetSortBy returns the SortBy field value
+func (o *UpdateShowroomRequestSettings) GetSortBy() []UpdateShowroomRequestSettingsSortByItem {
+	if o == nil {
+		var ret []UpdateShowroomRequestSettingsSortByItem
+		return ret
+	}
+
+	return o.SortBy
+}
+
+// GetSortByOk returns a tuple with the SortBy field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestSettings) GetSortByOk() ([]UpdateShowroomRequestSettingsSortByItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SortBy, true
+}
+
+// SetSortBy sets field value
+func (o *UpdateShowroomRequestSettings) SetSortBy(v []UpdateShowroomRequestSettingsSortByItem) {
+	o.SortBy = v
+}
+
+// GetOverlay returns the Overlay field value
+func (o *UpdateShowroomRequestSettings) GetOverlay() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Overlay
+}
+
+// GetOverlayOk returns a tuple with the Overlay field value
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestSettings) GetOverlayOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Overlay, true
+}
+
+// SetOverlay sets field value
+func (o *UpdateShowroomRequestSettings) SetOverlay(v string) {
+	o.Overlay = v
+}
+
+// GetAutoIncludeInventory returns the AutoIncludeInventory field value if set, zero value otherwise.
+func (o *UpdateShowroomRequestSettings) GetAutoIncludeInventory() bool {
+	if o == nil || o.AutoIncludeInventory == nil {
+		var ret bool
+		return ret
+	}
+	return *o.AutoIncludeInventory
+}
+
+// GetAutoIncludeInventoryOk returns a tuple with the AutoIncludeInventory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateShowroomRequestSettings) GetAutoIncludeInventoryOk() (*bool, bool) {
+	if o == nil || o.AutoIncludeInventory == nil {
+		return nil, false
+	}
+	return o.AutoIncludeInventory, true
+}
+
+// HasAutoIncludeInventory returns a boolean if a field has been set.
+func (o *UpdateShowroomRequestSettings) HasAutoIncludeInventory() bool {
+	if o != nil && o.AutoIncludeInventory != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoIncludeInventory gets a reference to the given bool and assigns it to the AutoIncludeInventory field.
+func (o *UpdateShowroomRequestSettings) SetAutoIncludeInventory(v bool) {
+	o.AutoIncludeInventory = &v
+}
+
+// GetHours returns the Hours field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateShowroomRequestSettings) GetHours() UpdateShowroom2ResponseDataSettingsHours {
+	if o == nil || o.Hours.Get() == nil {
+		var ret UpdateShowroom2ResponseDataSettingsHours
+		return ret
+	}
+	return *o.Hours.Get()
+}
+
+// GetHoursOk returns a tuple with the Hours field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateShowroomRequestSettings) GetHoursOk() (*UpdateShowroom2ResponseDataSettingsHours, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Hours.Get(), o.Hours.IsSet()
+}
+
+// HasHours returns a boolean if a field has been set.
+func (o *UpdateShowroomRequestSettings) HasHours() bool {
+	if o != nil && o.Hours.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHours gets a reference to the given NullableUpdateShowroom2ResponseDataSettingsHours and assigns it to the Hours field.
+func (o *UpdateShowroomRequestSettings) SetHours(v UpdateShowroom2ResponseDataSettingsHours) {
+	o.Hours.Set(&v)
+}
+// SetHoursNil sets the value for Hours to be an explicit nil
+func (o *UpdateShowroomRequestSettings) SetHoursNil() {
+	o.Hours.Set(nil)
+}
+
+// UnsetHours ensures that no value is present for Hours, not even an explicit nil
+func (o *UpdateShowroomRequestSettings) UnsetHours() {
+	o.Hours.Unset()
+}
+
+func (o UpdateShowroomRequestSettings) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["visibility"] = o.Visibility
+	}
+	if true {
+		toSerialize["openToAll"] = o.OpenToAll
+	}
+	if true {
+		toSerialize["groupBy"] = o.GroupBy
+	}
+	if true {
+		toSerialize["sortBy"] = o.SortBy
+	}
+	if true {
+		toSerialize["overlay"] = o.Overlay
+	}
+	if o.AutoIncludeInventory != nil {
+		toSerialize["autoIncludeInventory"] = o.AutoIncludeInventory
+	}
+	if o.Hours.IsSet() {
+		toSerialize["hours"] = o.Hours.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateShowroomRequestSettings struct {
+	value *UpdateShowroomRequestSettings
+	isSet bool
+}
+
+func (v NullableUpdateShowroomRequestSettings) Get() *UpdateShowroomRequestSettings {
+	return v.value
+}
+
+func (v *NullableUpdateShowroomRequestSettings) Set(val *UpdateShowroomRequestSettings) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateShowroomRequestSettings) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateShowroomRequestSettings) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateShowroomRequestSettings(val *UpdateShowroomRequestSettings) *NullableUpdateShowroomRequestSettings {
+	return &NullableUpdateShowroomRequestSettings{value: val, isSet: true}
+}
+
+func (v NullableUpdateShowroomRequestSettings) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateShowroomRequestSettings) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateShowroomRequestSettingsGroupByItem the model 'UpdateShowroomRequestSettingsGroupByItem'
+type UpdateShowroomRequestSettingsGroupByItem string
+
+// List of UpdateShowroomRequestSettingsGroupByItem
+const (
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_brand UpdateShowroomRequestSettingsGroupByItem = "brand"
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_label UpdateShowroomRequestSettingsGroupByItem = "label"
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_status UpdateShowroomRequestSettingsGroupByItem = "status"
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_age UpdateShowroomRequestSettingsGroupByItem = "age"
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_condition UpdateShowroomRequestSettingsGroupByItem = "condition"
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_size UpdateShowroomRequestSettingsGroupByItem = "size"
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_title UpdateShowroomRequestSettingsGroupByItem = "title"
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_valueOption UpdateShowroomRequestSettingsGroupByItem = "value"
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_set UpdateShowroomRequestSettingsGroupByItem = "set"
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_team UpdateShowroomRequestSettingsGroupByItem = "team"
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_year UpdateShowroomRequestSettingsGroupByItem = "year"
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_grade UpdateShowroomRequestSettingsGroupByItem = "grade"
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_game UpdateShowroomRequestSettingsGroupByItem = "game"
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_franchise UpdateShowroomRequestSettingsGroupByItem = "franchise"
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_era UpdateShowroomRequestSettingsGroupByItem = "era"
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_genre UpdateShowroomRequestSettingsGroupByItem = "genre"
+	UPDATESHOWROOMREQUESTSETTINGSGROUPBYITEM_colour UpdateShowroomRequestSettingsGroupByItem = "colour"
+)
+
+// All allowed values of UpdateShowroomRequestSettingsGroupByItem enum
+var AllowedUpdateShowroomRequestSettingsGroupByItemEnumValues = []UpdateShowroomRequestSettingsGroupByItem{
+	"brand",
+	"label",
+	"status",
+	"age",
+	"condition",
+	"size",
+	"title",
+	"value",
+	"set",
+	"team",
+	"year",
+	"grade",
+	"game",
+	"franchise",
+	"era",
+	"genre",
+	"colour",
+}
+
+func (v *UpdateShowroomRequestSettingsGroupByItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := UpdateShowroomRequestSettingsGroupByItem(value)
+	for _, existing := range AllowedUpdateShowroomRequestSettingsGroupByItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid UpdateShowroomRequestSettingsGroupByItem", value)
+}
+
+// NewUpdateShowroomRequestSettingsGroupByItemFromValue returns a pointer to a valid UpdateShowroomRequestSettingsGroupByItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewUpdateShowroomRequestSettingsGroupByItemFromValue(v string) (*UpdateShowroomRequestSettingsGroupByItem, error) {
+	ev := UpdateShowroomRequestSettingsGroupByItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for UpdateShowroomRequestSettingsGroupByItem: valid values are %v", v, AllowedUpdateShowroomRequestSettingsGroupByItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v UpdateShowroomRequestSettingsGroupByItem) IsValid() bool {
+	for _, existing := range AllowedUpdateShowroomRequestSettingsGroupByItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to UpdateShowroomRequestSettingsGroupByItem value
+func (v UpdateShowroomRequestSettingsGroupByItem) Ptr() *UpdateShowroomRequestSettingsGroupByItem {
+	return &v
+}
+
+type NullableUpdateShowroomRequestSettingsGroupByItem struct {
+	value *UpdateShowroomRequestSettingsGroupByItem
+	isSet bool
+}
+
+func (v NullableUpdateShowroomRequestSettingsGroupByItem) Get() *UpdateShowroomRequestSettingsGroupByItem {
+	return v.value
+}
+
+func (v *NullableUpdateShowroomRequestSettingsGroupByItem) Set(val *UpdateShowroomRequestSettingsGroupByItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateShowroomRequestSettingsGroupByItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateShowroomRequestSettingsGroupByItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateShowroomRequestSettingsGroupByItem(val *UpdateShowroomRequestSettingsGroupByItem) *NullableUpdateShowroomRequestSettingsGroupByItem {
+	return &NullableUpdateShowroomRequestSettingsGroupByItem{value: val, isSet: true}
+}
+
+func (v NullableUpdateShowroomRequestSettingsGroupByItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateShowroomRequestSettingsGroupByItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateShowroomRequestSettingsSortByItem the model 'UpdateShowroomRequestSettingsSortByItem'
+type UpdateShowroomRequestSettingsSortByItem string
+
+// List of UpdateShowroomRequestSettingsSortByItem
+const (
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_brand UpdateShowroomRequestSettingsSortByItem = "brand"
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_label UpdateShowroomRequestSettingsSortByItem = "label"
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_status UpdateShowroomRequestSettingsSortByItem = "status"
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_age UpdateShowroomRequestSettingsSortByItem = "age"
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_condition UpdateShowroomRequestSettingsSortByItem = "condition"
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_size UpdateShowroomRequestSettingsSortByItem = "size"
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_title UpdateShowroomRequestSettingsSortByItem = "title"
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_valueOption UpdateShowroomRequestSettingsSortByItem = "value"
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_set UpdateShowroomRequestSettingsSortByItem = "set"
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_team UpdateShowroomRequestSettingsSortByItem = "team"
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_year UpdateShowroomRequestSettingsSortByItem = "year"
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_grade UpdateShowroomRequestSettingsSortByItem = "grade"
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_game UpdateShowroomRequestSettingsSortByItem = "game"
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_franchise UpdateShowroomRequestSettingsSortByItem = "franchise"
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_era UpdateShowroomRequestSettingsSortByItem = "era"
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_genre UpdateShowroomRequestSettingsSortByItem = "genre"
+	UPDATESHOWROOMREQUESTSETTINGSSORTBYITEM_colour UpdateShowroomRequestSettingsSortByItem = "colour"
+)
+
+// All allowed values of UpdateShowroomRequestSettingsSortByItem enum
+var AllowedUpdateShowroomRequestSettingsSortByItemEnumValues = []UpdateShowroomRequestSettingsSortByItem{
+	"brand",
+	"label",
+	"status",
+	"age",
+	"condition",
+	"size",
+	"title",
+	"value",
+	"set",
+	"team",
+	"year",
+	"grade",
+	"game",
+	"franchise",
+	"era",
+	"genre",
+	"colour",
+}
+
+func (v *UpdateShowroomRequestSettingsSortByItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := UpdateShowroomRequestSettingsSortByItem(value)
+	for _, existing := range AllowedUpdateShowroomRequestSettingsSortByItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid UpdateShowroomRequestSettingsSortByItem", value)
+}
+
+// NewUpdateShowroomRequestSettingsSortByItemFromValue returns a pointer to a valid UpdateShowroomRequestSettingsSortByItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewUpdateShowroomRequestSettingsSortByItemFromValue(v string) (*UpdateShowroomRequestSettingsSortByItem, error) {
+	ev := UpdateShowroomRequestSettingsSortByItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for UpdateShowroomRequestSettingsSortByItem: valid values are %v", v, AllowedUpdateShowroomRequestSettingsSortByItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v UpdateShowroomRequestSettingsSortByItem) IsValid() bool {
+	for _, existing := range AllowedUpdateShowroomRequestSettingsSortByItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to UpdateShowroomRequestSettingsSortByItem value
+func (v UpdateShowroomRequestSettingsSortByItem) Ptr() *UpdateShowroomRequestSettingsSortByItem {
+	return &v
+}
+
+type NullableUpdateShowroomRequestSettingsSortByItem struct {
+	value *UpdateShowroomRequestSettingsSortByItem
+	isSet bool
+}
+
+func (v NullableUpdateShowroomRequestSettingsSortByItem) Get() *UpdateShowroomRequestSettingsSortByItem {
+	return v.value
+}
+
+func (v *NullableUpdateShowroomRequestSettingsSortByItem) Set(val *UpdateShowroomRequestSettingsSortByItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateShowroomRequestSettingsSortByItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateShowroomRequestSettingsSortByItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateShowroomRequestSettingsSortByItem(val *UpdateShowroomRequestSettingsSortByItem) *NullableUpdateShowroomRequestSettingsSortByItem {
+	return &NullableUpdateShowroomRequestSettingsSortByItem{value: val, isSet: true}
+}
+
+func (v NullableUpdateShowroomRequestSettingsSortByItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateShowroomRequestSettingsSortByItem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

@@ -15,6 +15,169 @@ import (
 	"fmt"
 )
 
+// CreateDiscountCodeGenerateRequest struct for CreateDiscountCodeGenerateRequest
+type CreateDiscountCodeGenerateRequest struct {
+	Count float32 `json:"count"`
+	Prefix *string `json:"prefix,omitempty"`
+	Length *float32 `json:"length,omitempty"`
+}
+
+// NewCreateDiscountCodeGenerateRequest instantiates a new CreateDiscountCodeGenerateRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDiscountCodeGenerateRequest(count float32) *CreateDiscountCodeGenerateRequest {
+	this := CreateDiscountCodeGenerateRequest{}
+	this.Count = count
+	return &this
+}
+
+// NewCreateDiscountCodeGenerateRequestWithDefaults instantiates a new CreateDiscountCodeGenerateRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDiscountCodeGenerateRequestWithDefaults() *CreateDiscountCodeGenerateRequest {
+	this := CreateDiscountCodeGenerateRequest{}
+	return &this
+}
+
+// GetCount returns the Count field value
+func (o *CreateDiscountCodeGenerateRequest) GetCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Count
+}
+
+// GetCountOk returns a tuple with the Count field value
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeGenerateRequest) GetCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Count, true
+}
+
+// SetCount sets field value
+func (o *CreateDiscountCodeGenerateRequest) SetCount(v float32) {
+	o.Count = v
+}
+
+// GetPrefix returns the Prefix field value if set, zero value otherwise.
+func (o *CreateDiscountCodeGenerateRequest) GetPrefix() string {
+	if o == nil || o.Prefix == nil {
+		var ret string
+		return ret
+	}
+	return *o.Prefix
+}
+
+// GetPrefixOk returns a tuple with the Prefix field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeGenerateRequest) GetPrefixOk() (*string, bool) {
+	if o == nil || o.Prefix == nil {
+		return nil, false
+	}
+	return o.Prefix, true
+}
+
+// HasPrefix returns a boolean if a field has been set.
+func (o *CreateDiscountCodeGenerateRequest) HasPrefix() bool {
+	if o != nil && o.Prefix != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPrefix gets a reference to the given string and assigns it to the Prefix field.
+func (o *CreateDiscountCodeGenerateRequest) SetPrefix(v string) {
+	o.Prefix = &v
+}
+
+// GetLength returns the Length field value if set, zero value otherwise.
+func (o *CreateDiscountCodeGenerateRequest) GetLength() float32 {
+	if o == nil || o.Length == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Length
+}
+
+// GetLengthOk returns a tuple with the Length field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeGenerateRequest) GetLengthOk() (*float32, bool) {
+	if o == nil || o.Length == nil {
+		return nil, false
+	}
+	return o.Length, true
+}
+
+// HasLength returns a boolean if a field has been set.
+func (o *CreateDiscountCodeGenerateRequest) HasLength() bool {
+	if o != nil && o.Length != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLength gets a reference to the given float32 and assigns it to the Length field.
+func (o *CreateDiscountCodeGenerateRequest) SetLength(v float32) {
+	o.Length = &v
+}
+
+func (o CreateDiscountCodeGenerateRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["count"] = o.Count
+	}
+	if o.Prefix != nil {
+		toSerialize["prefix"] = o.Prefix
+	}
+	if o.Length != nil {
+		toSerialize["length"] = o.Length
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDiscountCodeGenerateRequest struct {
+	value *CreateDiscountCodeGenerateRequest
+	isSet bool
+}
+
+func (v NullableCreateDiscountCodeGenerateRequest) Get() *CreateDiscountCodeGenerateRequest {
+	return v.value
+}
+
+func (v *NullableCreateDiscountCodeGenerateRequest) Set(val *CreateDiscountCodeGenerateRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDiscountCodeGenerateRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDiscountCodeGenerateRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDiscountCodeGenerateRequest(val *CreateDiscountCodeGenerateRequest) *NullableCreateDiscountCodeGenerateRequest {
+	return &NullableCreateDiscountCodeGenerateRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateDiscountCodeGenerateRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDiscountCodeGenerateRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateDiscountCodeGenerateResponse struct for CreateDiscountCodeGenerateResponse
 type CreateDiscountCodeGenerateResponse struct {
 	Data CreateDiscountCodeGenerateResponseData `json:"data"`
@@ -222,6 +385,3510 @@ func (v NullableCreateDiscountCodeGenerateResponseData) MarshalJSON() ([]byte, e
 }
 
 func (v *NullableCreateDiscountCodeGenerateResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDiscountCodePauseAllRequest struct for CreateDiscountCodePauseAllRequest
+type CreateDiscountCodePauseAllRequest struct {
+	Paused bool `json:"paused"`
+}
+
+// NewCreateDiscountCodePauseAllRequest instantiates a new CreateDiscountCodePauseAllRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDiscountCodePauseAllRequest(paused bool) *CreateDiscountCodePauseAllRequest {
+	this := CreateDiscountCodePauseAllRequest{}
+	this.Paused = paused
+	return &this
+}
+
+// NewCreateDiscountCodePauseAllRequestWithDefaults instantiates a new CreateDiscountCodePauseAllRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDiscountCodePauseAllRequestWithDefaults() *CreateDiscountCodePauseAllRequest {
+	this := CreateDiscountCodePauseAllRequest{}
+	return &this
+}
+
+// GetPaused returns the Paused field value
+func (o *CreateDiscountCodePauseAllRequest) GetPaused() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Paused
+}
+
+// GetPausedOk returns a tuple with the Paused field value
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodePauseAllRequest) GetPausedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Paused, true
+}
+
+// SetPaused sets field value
+func (o *CreateDiscountCodePauseAllRequest) SetPaused(v bool) {
+	o.Paused = v
+}
+
+func (o CreateDiscountCodePauseAllRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["paused"] = o.Paused
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDiscountCodePauseAllRequest struct {
+	value *CreateDiscountCodePauseAllRequest
+	isSet bool
+}
+
+func (v NullableCreateDiscountCodePauseAllRequest) Get() *CreateDiscountCodePauseAllRequest {
+	return v.value
+}
+
+func (v *NullableCreateDiscountCodePauseAllRequest) Set(val *CreateDiscountCodePauseAllRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDiscountCodePauseAllRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDiscountCodePauseAllRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDiscountCodePauseAllRequest(val *CreateDiscountCodePauseAllRequest) *NullableCreateDiscountCodePauseAllRequest {
+	return &NullableCreateDiscountCodePauseAllRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateDiscountCodePauseAllRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDiscountCodePauseAllRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDiscountCodePauseAllResponse struct for CreateDiscountCodePauseAllResponse
+type CreateDiscountCodePauseAllResponse struct {
+	Data CreateDiscountCodePauseAllResponseData `json:"data"`
+}
+
+// NewCreateDiscountCodePauseAllResponse instantiates a new CreateDiscountCodePauseAllResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDiscountCodePauseAllResponse(data CreateDiscountCodePauseAllResponseData) *CreateDiscountCodePauseAllResponse {
+	this := CreateDiscountCodePauseAllResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateDiscountCodePauseAllResponseWithDefaults instantiates a new CreateDiscountCodePauseAllResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDiscountCodePauseAllResponseWithDefaults() *CreateDiscountCodePauseAllResponse {
+	this := CreateDiscountCodePauseAllResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateDiscountCodePauseAllResponse) GetData() CreateDiscountCodePauseAllResponseData {
+	if o == nil {
+		var ret CreateDiscountCodePauseAllResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodePauseAllResponse) GetDataOk() (*CreateDiscountCodePauseAllResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateDiscountCodePauseAllResponse) SetData(v CreateDiscountCodePauseAllResponseData) {
+	o.Data = v
+}
+
+func (o CreateDiscountCodePauseAllResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDiscountCodePauseAllResponse struct {
+	value *CreateDiscountCodePauseAllResponse
+	isSet bool
+}
+
+func (v NullableCreateDiscountCodePauseAllResponse) Get() *CreateDiscountCodePauseAllResponse {
+	return v.value
+}
+
+func (v *NullableCreateDiscountCodePauseAllResponse) Set(val *CreateDiscountCodePauseAllResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDiscountCodePauseAllResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDiscountCodePauseAllResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDiscountCodePauseAllResponse(val *CreateDiscountCodePauseAllResponse) *NullableCreateDiscountCodePauseAllResponse {
+	return &NullableCreateDiscountCodePauseAllResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateDiscountCodePauseAllResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDiscountCodePauseAllResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDiscountCodePauseAllResponseData struct for CreateDiscountCodePauseAllResponseData
+type CreateDiscountCodePauseAllResponseData struct {
+	Changed float32 `json:"changed"`
+}
+
+// NewCreateDiscountCodePauseAllResponseData instantiates a new CreateDiscountCodePauseAllResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDiscountCodePauseAllResponseData(changed float32) *CreateDiscountCodePauseAllResponseData {
+	this := CreateDiscountCodePauseAllResponseData{}
+	this.Changed = changed
+	return &this
+}
+
+// NewCreateDiscountCodePauseAllResponseDataWithDefaults instantiates a new CreateDiscountCodePauseAllResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDiscountCodePauseAllResponseDataWithDefaults() *CreateDiscountCodePauseAllResponseData {
+	this := CreateDiscountCodePauseAllResponseData{}
+	return &this
+}
+
+// GetChanged returns the Changed field value
+func (o *CreateDiscountCodePauseAllResponseData) GetChanged() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Changed
+}
+
+// GetChangedOk returns a tuple with the Changed field value
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodePauseAllResponseData) GetChangedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Changed, true
+}
+
+// SetChanged sets field value
+func (o *CreateDiscountCodePauseAllResponseData) SetChanged(v float32) {
+	o.Changed = v
+}
+
+func (o CreateDiscountCodePauseAllResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["changed"] = o.Changed
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDiscountCodePauseAllResponseData struct {
+	value *CreateDiscountCodePauseAllResponseData
+	isSet bool
+}
+
+func (v NullableCreateDiscountCodePauseAllResponseData) Get() *CreateDiscountCodePauseAllResponseData {
+	return v.value
+}
+
+func (v *NullableCreateDiscountCodePauseAllResponseData) Set(val *CreateDiscountCodePauseAllResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDiscountCodePauseAllResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDiscountCodePauseAllResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDiscountCodePauseAllResponseData(val *CreateDiscountCodePauseAllResponseData) *NullableCreateDiscountCodePauseAllResponseData {
+	return &NullableCreateDiscountCodePauseAllResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateDiscountCodePauseAllResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDiscountCodePauseAllResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDiscountCodeRequest struct for CreateDiscountCodeRequest
+type CreateDiscountCodeRequest struct {
+	Code string `json:"code"`
+	Kind string `json:"kind"`
+	Name NullableString `json:"name,omitempty"`
+	Rules *CreateDiscountCodeRequestRules `json:"rules,omitempty"`
+}
+
+// NewCreateDiscountCodeRequest instantiates a new CreateDiscountCodeRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDiscountCodeRequest(code string, kind string) *CreateDiscountCodeRequest {
+	this := CreateDiscountCodeRequest{}
+	this.Code = code
+	this.Kind = kind
+	return &this
+}
+
+// NewCreateDiscountCodeRequestWithDefaults instantiates a new CreateDiscountCodeRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDiscountCodeRequestWithDefaults() *CreateDiscountCodeRequest {
+	this := CreateDiscountCodeRequest{}
+	return &this
+}
+
+// GetCode returns the Code field value
+func (o *CreateDiscountCodeRequest) GetCode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Code
+}
+
+// GetCodeOk returns a tuple with the Code field value
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequest) GetCodeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Code, true
+}
+
+// SetCode sets field value
+func (o *CreateDiscountCodeRequest) SetCode(v string) {
+	o.Code = v
+}
+
+// GetKind returns the Kind field value
+func (o *CreateDiscountCodeRequest) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequest) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *CreateDiscountCodeRequest) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDiscountCodeRequest) GetName() string {
+	if o == nil || o.Name.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Name.Get()
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDiscountCodeRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Name.Get(), o.Name.IsSet()
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequest) HasName() bool {
+	if o != nil && o.Name.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given NullableString and assigns it to the Name field.
+func (o *CreateDiscountCodeRequest) SetName(v string) {
+	o.Name.Set(&v)
+}
+// SetNameNil sets the value for Name to be an explicit nil
+func (o *CreateDiscountCodeRequest) SetNameNil() {
+	o.Name.Set(nil)
+}
+
+// UnsetName ensures that no value is present for Name, not even an explicit nil
+func (o *CreateDiscountCodeRequest) UnsetName() {
+	o.Name.Unset()
+}
+
+// GetRules returns the Rules field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequest) GetRules() CreateDiscountCodeRequestRules {
+	if o == nil || o.Rules == nil {
+		var ret CreateDiscountCodeRequestRules
+		return ret
+	}
+	return *o.Rules
+}
+
+// GetRulesOk returns a tuple with the Rules field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequest) GetRulesOk() (*CreateDiscountCodeRequestRules, bool) {
+	if o == nil || o.Rules == nil {
+		return nil, false
+	}
+	return o.Rules, true
+}
+
+// HasRules returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequest) HasRules() bool {
+	if o != nil && o.Rules != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRules gets a reference to the given CreateDiscountCodeRequestRules and assigns it to the Rules field.
+func (o *CreateDiscountCodeRequest) SetRules(v CreateDiscountCodeRequestRules) {
+	o.Rules = &v
+}
+
+func (o CreateDiscountCodeRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["code"] = o.Code
+	}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if o.Name.IsSet() {
+		toSerialize["name"] = o.Name.Get()
+	}
+	if o.Rules != nil {
+		toSerialize["rules"] = o.Rules
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDiscountCodeRequest struct {
+	value *CreateDiscountCodeRequest
+	isSet bool
+}
+
+func (v NullableCreateDiscountCodeRequest) Get() *CreateDiscountCodeRequest {
+	return v.value
+}
+
+func (v *NullableCreateDiscountCodeRequest) Set(val *CreateDiscountCodeRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDiscountCodeRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDiscountCodeRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDiscountCodeRequest(val *CreateDiscountCodeRequest) *NullableCreateDiscountCodeRequest {
+	return &NullableCreateDiscountCodeRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateDiscountCodeRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDiscountCodeRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDiscountCodeRequestRules struct for CreateDiscountCodeRequestRules
+type CreateDiscountCodeRequestRules struct {
+	Value *CreateDiscountCodeRequestRulesValue `json:"value,omitempty"`
+	Bxgy NullableCreateDiscountCodeRequestRulesBxgy `json:"bxgy,omitempty"`
+	SpendTiers []CreateDiscountCodeRequestRulesSpendTiers `json:"spendTiers,omitempty"`
+	FixedPriceSet NullableCreateDiscountCodeRequestRulesFixedPriceSet `json:"fixedPriceSet,omitempty"`
+	Requirements *CreateDiscountCodeRequestRulesRequirements `json:"requirements,omitempty"`
+	AppliesTo *CreateAutomaticDiscountRequestAppliesTo `json:"appliesTo,omitempty"`
+	Exclusions *CreateAutomaticDiscountRequestExclusions `json:"exclusions,omitempty"`
+	Limits *CreateDiscountCodeRequestRulesLimits `json:"limits,omitempty"`
+	Schedule *CreateDiscountCodeRequestRulesSchedule `json:"schedule,omitempty"`
+	Stacking *CreateAutomaticDiscountRequestStacking `json:"stacking,omitempty"`
+	Delivery *string `json:"delivery,omitempty"`
+	Channels []CreateDiscountCodeRequestRulesChannelsItem `json:"channels,omitempty"`
+	Display *CreateDiscountCodeRequestRulesDisplay `json:"display,omitempty"`
+}
+
+// NewCreateDiscountCodeRequestRules instantiates a new CreateDiscountCodeRequestRules object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDiscountCodeRequestRules() *CreateDiscountCodeRequestRules {
+	this := CreateDiscountCodeRequestRules{}
+	return &this
+}
+
+// NewCreateDiscountCodeRequestRulesWithDefaults instantiates a new CreateDiscountCodeRequestRules object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDiscountCodeRequestRulesWithDefaults() *CreateDiscountCodeRequestRules {
+	this := CreateDiscountCodeRequestRules{}
+	return &this
+}
+
+// GetValue returns the Value field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRules) GetValue() CreateDiscountCodeRequestRulesValue {
+	if o == nil || o.Value == nil {
+		var ret CreateDiscountCodeRequestRulesValue
+		return ret
+	}
+	return *o.Value
+}
+
+// GetValueOk returns a tuple with the Value field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRules) GetValueOk() (*CreateDiscountCodeRequestRulesValue, bool) {
+	if o == nil || o.Value == nil {
+		return nil, false
+	}
+	return o.Value, true
+}
+
+// HasValue returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRules) HasValue() bool {
+	if o != nil && o.Value != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetValue gets a reference to the given CreateDiscountCodeRequestRulesValue and assigns it to the Value field.
+func (o *CreateDiscountCodeRequestRules) SetValue(v CreateDiscountCodeRequestRulesValue) {
+	o.Value = &v
+}
+
+// GetBxgy returns the Bxgy field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDiscountCodeRequestRules) GetBxgy() CreateDiscountCodeRequestRulesBxgy {
+	if o == nil || o.Bxgy.Get() == nil {
+		var ret CreateDiscountCodeRequestRulesBxgy
+		return ret
+	}
+	return *o.Bxgy.Get()
+}
+
+// GetBxgyOk returns a tuple with the Bxgy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDiscountCodeRequestRules) GetBxgyOk() (*CreateDiscountCodeRequestRulesBxgy, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Bxgy.Get(), o.Bxgy.IsSet()
+}
+
+// HasBxgy returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRules) HasBxgy() bool {
+	if o != nil && o.Bxgy.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBxgy gets a reference to the given NullableCreateDiscountCodeRequestRulesBxgy and assigns it to the Bxgy field.
+func (o *CreateDiscountCodeRequestRules) SetBxgy(v CreateDiscountCodeRequestRulesBxgy) {
+	o.Bxgy.Set(&v)
+}
+// SetBxgyNil sets the value for Bxgy to be an explicit nil
+func (o *CreateDiscountCodeRequestRules) SetBxgyNil() {
+	o.Bxgy.Set(nil)
+}
+
+// UnsetBxgy ensures that no value is present for Bxgy, not even an explicit nil
+func (o *CreateDiscountCodeRequestRules) UnsetBxgy() {
+	o.Bxgy.Unset()
+}
+
+// GetSpendTiers returns the SpendTiers field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRules) GetSpendTiers() []CreateDiscountCodeRequestRulesSpendTiers {
+	if o == nil || o.SpendTiers == nil {
+		var ret []CreateDiscountCodeRequestRulesSpendTiers
+		return ret
+	}
+	return o.SpendTiers
+}
+
+// GetSpendTiersOk returns a tuple with the SpendTiers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRules) GetSpendTiersOk() ([]CreateDiscountCodeRequestRulesSpendTiers, bool) {
+	if o == nil || o.SpendTiers == nil {
+		return nil, false
+	}
+	return o.SpendTiers, true
+}
+
+// HasSpendTiers returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRules) HasSpendTiers() bool {
+	if o != nil && o.SpendTiers != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSpendTiers gets a reference to the given []CreateDiscountCodeRequestRulesSpendTiers and assigns it to the SpendTiers field.
+func (o *CreateDiscountCodeRequestRules) SetSpendTiers(v []CreateDiscountCodeRequestRulesSpendTiers) {
+	o.SpendTiers = v
+}
+
+// GetFixedPriceSet returns the FixedPriceSet field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDiscountCodeRequestRules) GetFixedPriceSet() CreateDiscountCodeRequestRulesFixedPriceSet {
+	if o == nil || o.FixedPriceSet.Get() == nil {
+		var ret CreateDiscountCodeRequestRulesFixedPriceSet
+		return ret
+	}
+	return *o.FixedPriceSet.Get()
+}
+
+// GetFixedPriceSetOk returns a tuple with the FixedPriceSet field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDiscountCodeRequestRules) GetFixedPriceSetOk() (*CreateDiscountCodeRequestRulesFixedPriceSet, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FixedPriceSet.Get(), o.FixedPriceSet.IsSet()
+}
+
+// HasFixedPriceSet returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRules) HasFixedPriceSet() bool {
+	if o != nil && o.FixedPriceSet.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFixedPriceSet gets a reference to the given NullableCreateDiscountCodeRequestRulesFixedPriceSet and assigns it to the FixedPriceSet field.
+func (o *CreateDiscountCodeRequestRules) SetFixedPriceSet(v CreateDiscountCodeRequestRulesFixedPriceSet) {
+	o.FixedPriceSet.Set(&v)
+}
+// SetFixedPriceSetNil sets the value for FixedPriceSet to be an explicit nil
+func (o *CreateDiscountCodeRequestRules) SetFixedPriceSetNil() {
+	o.FixedPriceSet.Set(nil)
+}
+
+// UnsetFixedPriceSet ensures that no value is present for FixedPriceSet, not even an explicit nil
+func (o *CreateDiscountCodeRequestRules) UnsetFixedPriceSet() {
+	o.FixedPriceSet.Unset()
+}
+
+// GetRequirements returns the Requirements field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRules) GetRequirements() CreateDiscountCodeRequestRulesRequirements {
+	if o == nil || o.Requirements == nil {
+		var ret CreateDiscountCodeRequestRulesRequirements
+		return ret
+	}
+	return *o.Requirements
+}
+
+// GetRequirementsOk returns a tuple with the Requirements field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRules) GetRequirementsOk() (*CreateDiscountCodeRequestRulesRequirements, bool) {
+	if o == nil || o.Requirements == nil {
+		return nil, false
+	}
+	return o.Requirements, true
+}
+
+// HasRequirements returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRules) HasRequirements() bool {
+	if o != nil && o.Requirements != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRequirements gets a reference to the given CreateDiscountCodeRequestRulesRequirements and assigns it to the Requirements field.
+func (o *CreateDiscountCodeRequestRules) SetRequirements(v CreateDiscountCodeRequestRulesRequirements) {
+	o.Requirements = &v
+}
+
+// GetAppliesTo returns the AppliesTo field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRules) GetAppliesTo() CreateAutomaticDiscountRequestAppliesTo {
+	if o == nil || o.AppliesTo == nil {
+		var ret CreateAutomaticDiscountRequestAppliesTo
+		return ret
+	}
+	return *o.AppliesTo
+}
+
+// GetAppliesToOk returns a tuple with the AppliesTo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRules) GetAppliesToOk() (*CreateAutomaticDiscountRequestAppliesTo, bool) {
+	if o == nil || o.AppliesTo == nil {
+		return nil, false
+	}
+	return o.AppliesTo, true
+}
+
+// HasAppliesTo returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRules) HasAppliesTo() bool {
+	if o != nil && o.AppliesTo != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAppliesTo gets a reference to the given CreateAutomaticDiscountRequestAppliesTo and assigns it to the AppliesTo field.
+func (o *CreateDiscountCodeRequestRules) SetAppliesTo(v CreateAutomaticDiscountRequestAppliesTo) {
+	o.AppliesTo = &v
+}
+
+// GetExclusions returns the Exclusions field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRules) GetExclusions() CreateAutomaticDiscountRequestExclusions {
+	if o == nil || o.Exclusions == nil {
+		var ret CreateAutomaticDiscountRequestExclusions
+		return ret
+	}
+	return *o.Exclusions
+}
+
+// GetExclusionsOk returns a tuple with the Exclusions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRules) GetExclusionsOk() (*CreateAutomaticDiscountRequestExclusions, bool) {
+	if o == nil || o.Exclusions == nil {
+		return nil, false
+	}
+	return o.Exclusions, true
+}
+
+// HasExclusions returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRules) HasExclusions() bool {
+	if o != nil && o.Exclusions != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExclusions gets a reference to the given CreateAutomaticDiscountRequestExclusions and assigns it to the Exclusions field.
+func (o *CreateDiscountCodeRequestRules) SetExclusions(v CreateAutomaticDiscountRequestExclusions) {
+	o.Exclusions = &v
+}
+
+// GetLimits returns the Limits field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRules) GetLimits() CreateDiscountCodeRequestRulesLimits {
+	if o == nil || o.Limits == nil {
+		var ret CreateDiscountCodeRequestRulesLimits
+		return ret
+	}
+	return *o.Limits
+}
+
+// GetLimitsOk returns a tuple with the Limits field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRules) GetLimitsOk() (*CreateDiscountCodeRequestRulesLimits, bool) {
+	if o == nil || o.Limits == nil {
+		return nil, false
+	}
+	return o.Limits, true
+}
+
+// HasLimits returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRules) HasLimits() bool {
+	if o != nil && o.Limits != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLimits gets a reference to the given CreateDiscountCodeRequestRulesLimits and assigns it to the Limits field.
+func (o *CreateDiscountCodeRequestRules) SetLimits(v CreateDiscountCodeRequestRulesLimits) {
+	o.Limits = &v
+}
+
+// GetSchedule returns the Schedule field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRules) GetSchedule() CreateDiscountCodeRequestRulesSchedule {
+	if o == nil || o.Schedule == nil {
+		var ret CreateDiscountCodeRequestRulesSchedule
+		return ret
+	}
+	return *o.Schedule
+}
+
+// GetScheduleOk returns a tuple with the Schedule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRules) GetScheduleOk() (*CreateDiscountCodeRequestRulesSchedule, bool) {
+	if o == nil || o.Schedule == nil {
+		return nil, false
+	}
+	return o.Schedule, true
+}
+
+// HasSchedule returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRules) HasSchedule() bool {
+	if o != nil && o.Schedule != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSchedule gets a reference to the given CreateDiscountCodeRequestRulesSchedule and assigns it to the Schedule field.
+func (o *CreateDiscountCodeRequestRules) SetSchedule(v CreateDiscountCodeRequestRulesSchedule) {
+	o.Schedule = &v
+}
+
+// GetStacking returns the Stacking field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRules) GetStacking() CreateAutomaticDiscountRequestStacking {
+	if o == nil || o.Stacking == nil {
+		var ret CreateAutomaticDiscountRequestStacking
+		return ret
+	}
+	return *o.Stacking
+}
+
+// GetStackingOk returns a tuple with the Stacking field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRules) GetStackingOk() (*CreateAutomaticDiscountRequestStacking, bool) {
+	if o == nil || o.Stacking == nil {
+		return nil, false
+	}
+	return o.Stacking, true
+}
+
+// HasStacking returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRules) HasStacking() bool {
+	if o != nil && o.Stacking != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStacking gets a reference to the given CreateAutomaticDiscountRequestStacking and assigns it to the Stacking field.
+func (o *CreateDiscountCodeRequestRules) SetStacking(v CreateAutomaticDiscountRequestStacking) {
+	o.Stacking = &v
+}
+
+// GetDelivery returns the Delivery field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRules) GetDelivery() string {
+	if o == nil || o.Delivery == nil {
+		var ret string
+		return ret
+	}
+	return *o.Delivery
+}
+
+// GetDeliveryOk returns a tuple with the Delivery field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRules) GetDeliveryOk() (*string, bool) {
+	if o == nil || o.Delivery == nil {
+		return nil, false
+	}
+	return o.Delivery, true
+}
+
+// HasDelivery returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRules) HasDelivery() bool {
+	if o != nil && o.Delivery != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDelivery gets a reference to the given string and assigns it to the Delivery field.
+func (o *CreateDiscountCodeRequestRules) SetDelivery(v string) {
+	o.Delivery = &v
+}
+
+// GetChannels returns the Channels field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRules) GetChannels() []CreateDiscountCodeRequestRulesChannelsItem {
+	if o == nil || o.Channels == nil {
+		var ret []CreateDiscountCodeRequestRulesChannelsItem
+		return ret
+	}
+	return o.Channels
+}
+
+// GetChannelsOk returns a tuple with the Channels field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRules) GetChannelsOk() ([]CreateDiscountCodeRequestRulesChannelsItem, bool) {
+	if o == nil || o.Channels == nil {
+		return nil, false
+	}
+	return o.Channels, true
+}
+
+// HasChannels returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRules) HasChannels() bool {
+	if o != nil && o.Channels != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetChannels gets a reference to the given []CreateDiscountCodeRequestRulesChannelsItem and assigns it to the Channels field.
+func (o *CreateDiscountCodeRequestRules) SetChannels(v []CreateDiscountCodeRequestRulesChannelsItem) {
+	o.Channels = v
+}
+
+// GetDisplay returns the Display field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRules) GetDisplay() CreateDiscountCodeRequestRulesDisplay {
+	if o == nil || o.Display == nil {
+		var ret CreateDiscountCodeRequestRulesDisplay
+		return ret
+	}
+	return *o.Display
+}
+
+// GetDisplayOk returns a tuple with the Display field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRules) GetDisplayOk() (*CreateDiscountCodeRequestRulesDisplay, bool) {
+	if o == nil || o.Display == nil {
+		return nil, false
+	}
+	return o.Display, true
+}
+
+// HasDisplay returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRules) HasDisplay() bool {
+	if o != nil && o.Display != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDisplay gets a reference to the given CreateDiscountCodeRequestRulesDisplay and assigns it to the Display field.
+func (o *CreateDiscountCodeRequestRules) SetDisplay(v CreateDiscountCodeRequestRulesDisplay) {
+	o.Display = &v
+}
+
+func (o CreateDiscountCodeRequestRules) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Value != nil {
+		toSerialize["value"] = o.Value
+	}
+	if o.Bxgy.IsSet() {
+		toSerialize["bxgy"] = o.Bxgy.Get()
+	}
+	if o.SpendTiers != nil {
+		toSerialize["spendTiers"] = o.SpendTiers
+	}
+	if o.FixedPriceSet.IsSet() {
+		toSerialize["fixedPriceSet"] = o.FixedPriceSet.Get()
+	}
+	if o.Requirements != nil {
+		toSerialize["requirements"] = o.Requirements
+	}
+	if o.AppliesTo != nil {
+		toSerialize["appliesTo"] = o.AppliesTo
+	}
+	if o.Exclusions != nil {
+		toSerialize["exclusions"] = o.Exclusions
+	}
+	if o.Limits != nil {
+		toSerialize["limits"] = o.Limits
+	}
+	if o.Schedule != nil {
+		toSerialize["schedule"] = o.Schedule
+	}
+	if o.Stacking != nil {
+		toSerialize["stacking"] = o.Stacking
+	}
+	if o.Delivery != nil {
+		toSerialize["delivery"] = o.Delivery
+	}
+	if o.Channels != nil {
+		toSerialize["channels"] = o.Channels
+	}
+	if o.Display != nil {
+		toSerialize["display"] = o.Display
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDiscountCodeRequestRules struct {
+	value *CreateDiscountCodeRequestRules
+	isSet bool
+}
+
+func (v NullableCreateDiscountCodeRequestRules) Get() *CreateDiscountCodeRequestRules {
+	return v.value
+}
+
+func (v *NullableCreateDiscountCodeRequestRules) Set(val *CreateDiscountCodeRequestRules) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDiscountCodeRequestRules) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDiscountCodeRequestRules) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDiscountCodeRequestRules(val *CreateDiscountCodeRequestRules) *NullableCreateDiscountCodeRequestRules {
+	return &NullableCreateDiscountCodeRequestRules{value: val, isSet: true}
+}
+
+func (v NullableCreateDiscountCodeRequestRules) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDiscountCodeRequestRules) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDiscountCodeRequestRulesBxgy struct for CreateDiscountCodeRequestRulesBxgy
+type CreateDiscountCodeRequestRulesBxgy struct {
+	BuyQty float32 `json:"buyQty"`
+	GetQty float32 `json:"getQty"`
+	// `same`: the Y items come from the same eligible set; `chosen`: only the listings in getListingIds.
+	Target *string `json:"target,omitempty"`
+	GetListingIds []string `json:"getListingIds,omitempty"`
+	Reward *string `json:"reward,omitempty"`
+	RewardBps NullableFloat32 `json:"rewardBps,omitempty"`
+	// How many times one order can use it (null = as often as the cart allows).
+	MaxApplications NullableFloat32 `json:"maxApplications,omitempty"`
+}
+
+// NewCreateDiscountCodeRequestRulesBxgy instantiates a new CreateDiscountCodeRequestRulesBxgy object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDiscountCodeRequestRulesBxgy(buyQty float32, getQty float32) *CreateDiscountCodeRequestRulesBxgy {
+	this := CreateDiscountCodeRequestRulesBxgy{}
+	this.BuyQty = buyQty
+	this.GetQty = getQty
+	return &this
+}
+
+// NewCreateDiscountCodeRequestRulesBxgyWithDefaults instantiates a new CreateDiscountCodeRequestRulesBxgy object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDiscountCodeRequestRulesBxgyWithDefaults() *CreateDiscountCodeRequestRulesBxgy {
+	this := CreateDiscountCodeRequestRulesBxgy{}
+	return &this
+}
+
+// GetBuyQty returns the BuyQty field value
+func (o *CreateDiscountCodeRequestRulesBxgy) GetBuyQty() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.BuyQty
+}
+
+// GetBuyQtyOk returns a tuple with the BuyQty field value
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesBxgy) GetBuyQtyOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.BuyQty, true
+}
+
+// SetBuyQty sets field value
+func (o *CreateDiscountCodeRequestRulesBxgy) SetBuyQty(v float32) {
+	o.BuyQty = v
+}
+
+// GetGetQty returns the GetQty field value
+func (o *CreateDiscountCodeRequestRulesBxgy) GetGetQty() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.GetQty
+}
+
+// GetGetQtyOk returns a tuple with the GetQty field value
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesBxgy) GetGetQtyOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.GetQty, true
+}
+
+// SetGetQty sets field value
+func (o *CreateDiscountCodeRequestRulesBxgy) SetGetQty(v float32) {
+	o.GetQty = v
+}
+
+// GetTarget returns the Target field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesBxgy) GetTarget() string {
+	if o == nil || o.Target == nil {
+		var ret string
+		return ret
+	}
+	return *o.Target
+}
+
+// GetTargetOk returns a tuple with the Target field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesBxgy) GetTargetOk() (*string, bool) {
+	if o == nil || o.Target == nil {
+		return nil, false
+	}
+	return o.Target, true
+}
+
+// HasTarget returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesBxgy) HasTarget() bool {
+	if o != nil && o.Target != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTarget gets a reference to the given string and assigns it to the Target field.
+func (o *CreateDiscountCodeRequestRulesBxgy) SetTarget(v string) {
+	o.Target = &v
+}
+
+// GetGetListingIds returns the GetListingIds field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesBxgy) GetGetListingIds() []string {
+	if o == nil || o.GetListingIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.GetListingIds
+}
+
+// GetGetListingIdsOk returns a tuple with the GetListingIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesBxgy) GetGetListingIdsOk() ([]string, bool) {
+	if o == nil || o.GetListingIds == nil {
+		return nil, false
+	}
+	return o.GetListingIds, true
+}
+
+// HasGetListingIds returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesBxgy) HasGetListingIds() bool {
+	if o != nil && o.GetListingIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetGetListingIds gets a reference to the given []string and assigns it to the GetListingIds field.
+func (o *CreateDiscountCodeRequestRulesBxgy) SetGetListingIds(v []string) {
+	o.GetListingIds = v
+}
+
+// GetReward returns the Reward field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesBxgy) GetReward() string {
+	if o == nil || o.Reward == nil {
+		var ret string
+		return ret
+	}
+	return *o.Reward
+}
+
+// GetRewardOk returns a tuple with the Reward field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesBxgy) GetRewardOk() (*string, bool) {
+	if o == nil || o.Reward == nil {
+		return nil, false
+	}
+	return o.Reward, true
+}
+
+// HasReward returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesBxgy) HasReward() bool {
+	if o != nil && o.Reward != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReward gets a reference to the given string and assigns it to the Reward field.
+func (o *CreateDiscountCodeRequestRulesBxgy) SetReward(v string) {
+	o.Reward = &v
+}
+
+// GetRewardBps returns the RewardBps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDiscountCodeRequestRulesBxgy) GetRewardBps() float32 {
+	if o == nil || o.RewardBps.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.RewardBps.Get()
+}
+
+// GetRewardBpsOk returns a tuple with the RewardBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDiscountCodeRequestRulesBxgy) GetRewardBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RewardBps.Get(), o.RewardBps.IsSet()
+}
+
+// HasRewardBps returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesBxgy) HasRewardBps() bool {
+	if o != nil && o.RewardBps.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRewardBps gets a reference to the given NullableFloat32 and assigns it to the RewardBps field.
+func (o *CreateDiscountCodeRequestRulesBxgy) SetRewardBps(v float32) {
+	o.RewardBps.Set(&v)
+}
+// SetRewardBpsNil sets the value for RewardBps to be an explicit nil
+func (o *CreateDiscountCodeRequestRulesBxgy) SetRewardBpsNil() {
+	o.RewardBps.Set(nil)
+}
+
+// UnsetRewardBps ensures that no value is present for RewardBps, not even an explicit nil
+func (o *CreateDiscountCodeRequestRulesBxgy) UnsetRewardBps() {
+	o.RewardBps.Unset()
+}
+
+// GetMaxApplications returns the MaxApplications field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDiscountCodeRequestRulesBxgy) GetMaxApplications() float32 {
+	if o == nil || o.MaxApplications.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MaxApplications.Get()
+}
+
+// GetMaxApplicationsOk returns a tuple with the MaxApplications field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDiscountCodeRequestRulesBxgy) GetMaxApplicationsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MaxApplications.Get(), o.MaxApplications.IsSet()
+}
+
+// HasMaxApplications returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesBxgy) HasMaxApplications() bool {
+	if o != nil && o.MaxApplications.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxApplications gets a reference to the given NullableFloat32 and assigns it to the MaxApplications field.
+func (o *CreateDiscountCodeRequestRulesBxgy) SetMaxApplications(v float32) {
+	o.MaxApplications.Set(&v)
+}
+// SetMaxApplicationsNil sets the value for MaxApplications to be an explicit nil
+func (o *CreateDiscountCodeRequestRulesBxgy) SetMaxApplicationsNil() {
+	o.MaxApplications.Set(nil)
+}
+
+// UnsetMaxApplications ensures that no value is present for MaxApplications, not even an explicit nil
+func (o *CreateDiscountCodeRequestRulesBxgy) UnsetMaxApplications() {
+	o.MaxApplications.Unset()
+}
+
+func (o CreateDiscountCodeRequestRulesBxgy) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["buyQty"] = o.BuyQty
+	}
+	if true {
+		toSerialize["getQty"] = o.GetQty
+	}
+	if o.Target != nil {
+		toSerialize["target"] = o.Target
+	}
+	if o.GetListingIds != nil {
+		toSerialize["getListingIds"] = o.GetListingIds
+	}
+	if o.Reward != nil {
+		toSerialize["reward"] = o.Reward
+	}
+	if o.RewardBps.IsSet() {
+		toSerialize["rewardBps"] = o.RewardBps.Get()
+	}
+	if o.MaxApplications.IsSet() {
+		toSerialize["maxApplications"] = o.MaxApplications.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDiscountCodeRequestRulesBxgy struct {
+	value *CreateDiscountCodeRequestRulesBxgy
+	isSet bool
+}
+
+func (v NullableCreateDiscountCodeRequestRulesBxgy) Get() *CreateDiscountCodeRequestRulesBxgy {
+	return v.value
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesBxgy) Set(val *CreateDiscountCodeRequestRulesBxgy) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDiscountCodeRequestRulesBxgy) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesBxgy) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDiscountCodeRequestRulesBxgy(val *CreateDiscountCodeRequestRulesBxgy) *NullableCreateDiscountCodeRequestRulesBxgy {
+	return &NullableCreateDiscountCodeRequestRulesBxgy{value: val, isSet: true}
+}
+
+func (v NullableCreateDiscountCodeRequestRulesBxgy) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesBxgy) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDiscountCodeRequestRulesChannelsItem the model 'CreateDiscountCodeRequestRulesChannelsItem'
+type CreateDiscountCodeRequestRulesChannelsItem string
+
+// List of CreateDiscountCodeRequestRulesChannelsItem
+const (
+	CREATEDISCOUNTCODEREQUESTRULESCHANNELSITEM_STOREFRONT CreateDiscountCodeRequestRulesChannelsItem = "storefront"
+	CREATEDISCOUNTCODEREQUESTRULESCHANNELSITEM_LIVE CreateDiscountCodeRequestRulesChannelsItem = "live"
+	CREATEDISCOUNTCODEREQUESTRULESCHANNELSITEM_MARKETPLACE CreateDiscountCodeRequestRulesChannelsItem = "marketplace"
+	CREATEDISCOUNTCODEREQUESTRULESCHANNELSITEM_RENTALS CreateDiscountCodeRequestRulesChannelsItem = "rentals"
+	CREATEDISCOUNTCODEREQUESTRULESCHANNELSITEM_WORLD CreateDiscountCodeRequestRulesChannelsItem = "world"
+	CREATEDISCOUNTCODEREQUESTRULESCHANNELSITEM_WEBSITE CreateDiscountCodeRequestRulesChannelsItem = "website"
+	CREATEDISCOUNTCODEREQUESTRULESCHANNELSITEM_POS CreateDiscountCodeRequestRulesChannelsItem = "pos"
+)
+
+// All allowed values of CreateDiscountCodeRequestRulesChannelsItem enum
+var AllowedCreateDiscountCodeRequestRulesChannelsItemEnumValues = []CreateDiscountCodeRequestRulesChannelsItem{
+	"storefront",
+	"live",
+	"marketplace",
+	"rentals",
+	"world",
+	"website",
+	"pos",
+}
+
+func (v *CreateDiscountCodeRequestRulesChannelsItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := CreateDiscountCodeRequestRulesChannelsItem(value)
+	for _, existing := range AllowedCreateDiscountCodeRequestRulesChannelsItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid CreateDiscountCodeRequestRulesChannelsItem", value)
+}
+
+// NewCreateDiscountCodeRequestRulesChannelsItemFromValue returns a pointer to a valid CreateDiscountCodeRequestRulesChannelsItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewCreateDiscountCodeRequestRulesChannelsItemFromValue(v string) (*CreateDiscountCodeRequestRulesChannelsItem, error) {
+	ev := CreateDiscountCodeRequestRulesChannelsItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for CreateDiscountCodeRequestRulesChannelsItem: valid values are %v", v, AllowedCreateDiscountCodeRequestRulesChannelsItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v CreateDiscountCodeRequestRulesChannelsItem) IsValid() bool {
+	for _, existing := range AllowedCreateDiscountCodeRequestRulesChannelsItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to CreateDiscountCodeRequestRulesChannelsItem value
+func (v CreateDiscountCodeRequestRulesChannelsItem) Ptr() *CreateDiscountCodeRequestRulesChannelsItem {
+	return &v
+}
+
+type NullableCreateDiscountCodeRequestRulesChannelsItem struct {
+	value *CreateDiscountCodeRequestRulesChannelsItem
+	isSet bool
+}
+
+func (v NullableCreateDiscountCodeRequestRulesChannelsItem) Get() *CreateDiscountCodeRequestRulesChannelsItem {
+	return v.value
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesChannelsItem) Set(val *CreateDiscountCodeRequestRulesChannelsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDiscountCodeRequestRulesChannelsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesChannelsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDiscountCodeRequestRulesChannelsItem(val *CreateDiscountCodeRequestRulesChannelsItem) *NullableCreateDiscountCodeRequestRulesChannelsItem {
+	return &NullableCreateDiscountCodeRequestRulesChannelsItem{value: val, isSet: true}
+}
+
+func (v NullableCreateDiscountCodeRequestRulesChannelsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesChannelsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDiscountCodeRequestRulesDisplay struct for CreateDiscountCodeRequestRulesDisplay
+type CreateDiscountCodeRequestRulesDisplay struct {
+	Badge *bool `json:"badge,omitempty"`
+	Banner *bool `json:"banner,omitempty"`
+	BannerText NullableString `json:"bannerText,omitempty"`
+	// Code only: never advertised anywhere.
+	Hidden *bool `json:"hidden,omitempty"`
+}
+
+// NewCreateDiscountCodeRequestRulesDisplay instantiates a new CreateDiscountCodeRequestRulesDisplay object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDiscountCodeRequestRulesDisplay() *CreateDiscountCodeRequestRulesDisplay {
+	this := CreateDiscountCodeRequestRulesDisplay{}
+	return &this
+}
+
+// NewCreateDiscountCodeRequestRulesDisplayWithDefaults instantiates a new CreateDiscountCodeRequestRulesDisplay object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDiscountCodeRequestRulesDisplayWithDefaults() *CreateDiscountCodeRequestRulesDisplay {
+	this := CreateDiscountCodeRequestRulesDisplay{}
+	return &this
+}
+
+// GetBadge returns the Badge field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesDisplay) GetBadge() bool {
+	if o == nil || o.Badge == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Badge
+}
+
+// GetBadgeOk returns a tuple with the Badge field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesDisplay) GetBadgeOk() (*bool, bool) {
+	if o == nil || o.Badge == nil {
+		return nil, false
+	}
+	return o.Badge, true
+}
+
+// HasBadge returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesDisplay) HasBadge() bool {
+	if o != nil && o.Badge != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBadge gets a reference to the given bool and assigns it to the Badge field.
+func (o *CreateDiscountCodeRequestRulesDisplay) SetBadge(v bool) {
+	o.Badge = &v
+}
+
+// GetBanner returns the Banner field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesDisplay) GetBanner() bool {
+	if o == nil || o.Banner == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Banner
+}
+
+// GetBannerOk returns a tuple with the Banner field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesDisplay) GetBannerOk() (*bool, bool) {
+	if o == nil || o.Banner == nil {
+		return nil, false
+	}
+	return o.Banner, true
+}
+
+// HasBanner returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesDisplay) HasBanner() bool {
+	if o != nil && o.Banner != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBanner gets a reference to the given bool and assigns it to the Banner field.
+func (o *CreateDiscountCodeRequestRulesDisplay) SetBanner(v bool) {
+	o.Banner = &v
+}
+
+// GetBannerText returns the BannerText field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDiscountCodeRequestRulesDisplay) GetBannerText() string {
+	if o == nil || o.BannerText.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BannerText.Get()
+}
+
+// GetBannerTextOk returns a tuple with the BannerText field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDiscountCodeRequestRulesDisplay) GetBannerTextOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BannerText.Get(), o.BannerText.IsSet()
+}
+
+// HasBannerText returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesDisplay) HasBannerText() bool {
+	if o != nil && o.BannerText.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBannerText gets a reference to the given NullableString and assigns it to the BannerText field.
+func (o *CreateDiscountCodeRequestRulesDisplay) SetBannerText(v string) {
+	o.BannerText.Set(&v)
+}
+// SetBannerTextNil sets the value for BannerText to be an explicit nil
+func (o *CreateDiscountCodeRequestRulesDisplay) SetBannerTextNil() {
+	o.BannerText.Set(nil)
+}
+
+// UnsetBannerText ensures that no value is present for BannerText, not even an explicit nil
+func (o *CreateDiscountCodeRequestRulesDisplay) UnsetBannerText() {
+	o.BannerText.Unset()
+}
+
+// GetHidden returns the Hidden field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesDisplay) GetHidden() bool {
+	if o == nil || o.Hidden == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Hidden
+}
+
+// GetHiddenOk returns a tuple with the Hidden field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesDisplay) GetHiddenOk() (*bool, bool) {
+	if o == nil || o.Hidden == nil {
+		return nil, false
+	}
+	return o.Hidden, true
+}
+
+// HasHidden returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesDisplay) HasHidden() bool {
+	if o != nil && o.Hidden != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetHidden gets a reference to the given bool and assigns it to the Hidden field.
+func (o *CreateDiscountCodeRequestRulesDisplay) SetHidden(v bool) {
+	o.Hidden = &v
+}
+
+func (o CreateDiscountCodeRequestRulesDisplay) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Badge != nil {
+		toSerialize["badge"] = o.Badge
+	}
+	if o.Banner != nil {
+		toSerialize["banner"] = o.Banner
+	}
+	if o.BannerText.IsSet() {
+		toSerialize["bannerText"] = o.BannerText.Get()
+	}
+	if o.Hidden != nil {
+		toSerialize["hidden"] = o.Hidden
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDiscountCodeRequestRulesDisplay struct {
+	value *CreateDiscountCodeRequestRulesDisplay
+	isSet bool
+}
+
+func (v NullableCreateDiscountCodeRequestRulesDisplay) Get() *CreateDiscountCodeRequestRulesDisplay {
+	return v.value
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesDisplay) Set(val *CreateDiscountCodeRequestRulesDisplay) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDiscountCodeRequestRulesDisplay) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesDisplay) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDiscountCodeRequestRulesDisplay(val *CreateDiscountCodeRequestRulesDisplay) *NullableCreateDiscountCodeRequestRulesDisplay {
+	return &NullableCreateDiscountCodeRequestRulesDisplay{value: val, isSet: true}
+}
+
+func (v NullableCreateDiscountCodeRequestRulesDisplay) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesDisplay) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDiscountCodeRequestRulesFixedPriceSet struct for CreateDiscountCodeRequestRulesFixedPriceSet
+type CreateDiscountCodeRequestRulesFixedPriceSet struct {
+	Qty float32 `json:"qty"`
+	PriceCents float32 `json:"priceCents"`
+}
+
+// NewCreateDiscountCodeRequestRulesFixedPriceSet instantiates a new CreateDiscountCodeRequestRulesFixedPriceSet object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDiscountCodeRequestRulesFixedPriceSet(qty float32, priceCents float32) *CreateDiscountCodeRequestRulesFixedPriceSet {
+	this := CreateDiscountCodeRequestRulesFixedPriceSet{}
+	this.Qty = qty
+	this.PriceCents = priceCents
+	return &this
+}
+
+// NewCreateDiscountCodeRequestRulesFixedPriceSetWithDefaults instantiates a new CreateDiscountCodeRequestRulesFixedPriceSet object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDiscountCodeRequestRulesFixedPriceSetWithDefaults() *CreateDiscountCodeRequestRulesFixedPriceSet {
+	this := CreateDiscountCodeRequestRulesFixedPriceSet{}
+	return &this
+}
+
+// GetQty returns the Qty field value
+func (o *CreateDiscountCodeRequestRulesFixedPriceSet) GetQty() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Qty
+}
+
+// GetQtyOk returns a tuple with the Qty field value
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesFixedPriceSet) GetQtyOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Qty, true
+}
+
+// SetQty sets field value
+func (o *CreateDiscountCodeRequestRulesFixedPriceSet) SetQty(v float32) {
+	o.Qty = v
+}
+
+// GetPriceCents returns the PriceCents field value
+func (o *CreateDiscountCodeRequestRulesFixedPriceSet) GetPriceCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PriceCents
+}
+
+// GetPriceCentsOk returns a tuple with the PriceCents field value
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesFixedPriceSet) GetPriceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PriceCents, true
+}
+
+// SetPriceCents sets field value
+func (o *CreateDiscountCodeRequestRulesFixedPriceSet) SetPriceCents(v float32) {
+	o.PriceCents = v
+}
+
+func (o CreateDiscountCodeRequestRulesFixedPriceSet) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["qty"] = o.Qty
+	}
+	if true {
+		toSerialize["priceCents"] = o.PriceCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDiscountCodeRequestRulesFixedPriceSet struct {
+	value *CreateDiscountCodeRequestRulesFixedPriceSet
+	isSet bool
+}
+
+func (v NullableCreateDiscountCodeRequestRulesFixedPriceSet) Get() *CreateDiscountCodeRequestRulesFixedPriceSet {
+	return v.value
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesFixedPriceSet) Set(val *CreateDiscountCodeRequestRulesFixedPriceSet) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDiscountCodeRequestRulesFixedPriceSet) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesFixedPriceSet) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDiscountCodeRequestRulesFixedPriceSet(val *CreateDiscountCodeRequestRulesFixedPriceSet) *NullableCreateDiscountCodeRequestRulesFixedPriceSet {
+	return &NullableCreateDiscountCodeRequestRulesFixedPriceSet{value: val, isSet: true}
+}
+
+func (v NullableCreateDiscountCodeRequestRulesFixedPriceSet) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesFixedPriceSet) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDiscountCodeRequestRulesLimits struct for CreateDiscountCodeRequestRulesLimits
+type CreateDiscountCodeRequestRulesLimits struct {
+	TotalUses NullableFloat32 `json:"totalUses,omitempty"`
+	UsesPerBuyer NullableFloat32 `json:"usesPerBuyer,omitempty"`
+	UsesPerDay NullableFloat32 `json:"usesPerDay,omitempty"`
+	// Total $ the code may give away, across every order.
+	BudgetCents NullableFloat32 `json:"budgetCents,omitempty"`
+	OnePerOrder *bool `json:"onePerOrder,omitempty"`
+	Regions *CreateDiscountCodeRequestRulesLimitsRegions `json:"regions,omitempty"`
+}
+
+// NewCreateDiscountCodeRequestRulesLimits instantiates a new CreateDiscountCodeRequestRulesLimits object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDiscountCodeRequestRulesLimits() *CreateDiscountCodeRequestRulesLimits {
+	this := CreateDiscountCodeRequestRulesLimits{}
+	return &this
+}
+
+// NewCreateDiscountCodeRequestRulesLimitsWithDefaults instantiates a new CreateDiscountCodeRequestRulesLimits object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDiscountCodeRequestRulesLimitsWithDefaults() *CreateDiscountCodeRequestRulesLimits {
+	this := CreateDiscountCodeRequestRulesLimits{}
+	return &this
+}
+
+// GetTotalUses returns the TotalUses field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDiscountCodeRequestRulesLimits) GetTotalUses() float32 {
+	if o == nil || o.TotalUses.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.TotalUses.Get()
+}
+
+// GetTotalUsesOk returns a tuple with the TotalUses field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDiscountCodeRequestRulesLimits) GetTotalUsesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TotalUses.Get(), o.TotalUses.IsSet()
+}
+
+// HasTotalUses returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesLimits) HasTotalUses() bool {
+	if o != nil && o.TotalUses.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTotalUses gets a reference to the given NullableFloat32 and assigns it to the TotalUses field.
+func (o *CreateDiscountCodeRequestRulesLimits) SetTotalUses(v float32) {
+	o.TotalUses.Set(&v)
+}
+// SetTotalUsesNil sets the value for TotalUses to be an explicit nil
+func (o *CreateDiscountCodeRequestRulesLimits) SetTotalUsesNil() {
+	o.TotalUses.Set(nil)
+}
+
+// UnsetTotalUses ensures that no value is present for TotalUses, not even an explicit nil
+func (o *CreateDiscountCodeRequestRulesLimits) UnsetTotalUses() {
+	o.TotalUses.Unset()
+}
+
+// GetUsesPerBuyer returns the UsesPerBuyer field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDiscountCodeRequestRulesLimits) GetUsesPerBuyer() float32 {
+	if o == nil || o.UsesPerBuyer.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.UsesPerBuyer.Get()
+}
+
+// GetUsesPerBuyerOk returns a tuple with the UsesPerBuyer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDiscountCodeRequestRulesLimits) GetUsesPerBuyerOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UsesPerBuyer.Get(), o.UsesPerBuyer.IsSet()
+}
+
+// HasUsesPerBuyer returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesLimits) HasUsesPerBuyer() bool {
+	if o != nil && o.UsesPerBuyer.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUsesPerBuyer gets a reference to the given NullableFloat32 and assigns it to the UsesPerBuyer field.
+func (o *CreateDiscountCodeRequestRulesLimits) SetUsesPerBuyer(v float32) {
+	o.UsesPerBuyer.Set(&v)
+}
+// SetUsesPerBuyerNil sets the value for UsesPerBuyer to be an explicit nil
+func (o *CreateDiscountCodeRequestRulesLimits) SetUsesPerBuyerNil() {
+	o.UsesPerBuyer.Set(nil)
+}
+
+// UnsetUsesPerBuyer ensures that no value is present for UsesPerBuyer, not even an explicit nil
+func (o *CreateDiscountCodeRequestRulesLimits) UnsetUsesPerBuyer() {
+	o.UsesPerBuyer.Unset()
+}
+
+// GetUsesPerDay returns the UsesPerDay field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDiscountCodeRequestRulesLimits) GetUsesPerDay() float32 {
+	if o == nil || o.UsesPerDay.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.UsesPerDay.Get()
+}
+
+// GetUsesPerDayOk returns a tuple with the UsesPerDay field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDiscountCodeRequestRulesLimits) GetUsesPerDayOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UsesPerDay.Get(), o.UsesPerDay.IsSet()
+}
+
+// HasUsesPerDay returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesLimits) HasUsesPerDay() bool {
+	if o != nil && o.UsesPerDay.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUsesPerDay gets a reference to the given NullableFloat32 and assigns it to the UsesPerDay field.
+func (o *CreateDiscountCodeRequestRulesLimits) SetUsesPerDay(v float32) {
+	o.UsesPerDay.Set(&v)
+}
+// SetUsesPerDayNil sets the value for UsesPerDay to be an explicit nil
+func (o *CreateDiscountCodeRequestRulesLimits) SetUsesPerDayNil() {
+	o.UsesPerDay.Set(nil)
+}
+
+// UnsetUsesPerDay ensures that no value is present for UsesPerDay, not even an explicit nil
+func (o *CreateDiscountCodeRequestRulesLimits) UnsetUsesPerDay() {
+	o.UsesPerDay.Unset()
+}
+
+// GetBudgetCents returns the BudgetCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDiscountCodeRequestRulesLimits) GetBudgetCents() float32 {
+	if o == nil || o.BudgetCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.BudgetCents.Get()
+}
+
+// GetBudgetCentsOk returns a tuple with the BudgetCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDiscountCodeRequestRulesLimits) GetBudgetCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BudgetCents.Get(), o.BudgetCents.IsSet()
+}
+
+// HasBudgetCents returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesLimits) HasBudgetCents() bool {
+	if o != nil && o.BudgetCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBudgetCents gets a reference to the given NullableFloat32 and assigns it to the BudgetCents field.
+func (o *CreateDiscountCodeRequestRulesLimits) SetBudgetCents(v float32) {
+	o.BudgetCents.Set(&v)
+}
+// SetBudgetCentsNil sets the value for BudgetCents to be an explicit nil
+func (o *CreateDiscountCodeRequestRulesLimits) SetBudgetCentsNil() {
+	o.BudgetCents.Set(nil)
+}
+
+// UnsetBudgetCents ensures that no value is present for BudgetCents, not even an explicit nil
+func (o *CreateDiscountCodeRequestRulesLimits) UnsetBudgetCents() {
+	o.BudgetCents.Unset()
+}
+
+// GetOnePerOrder returns the OnePerOrder field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesLimits) GetOnePerOrder() bool {
+	if o == nil || o.OnePerOrder == nil {
+		var ret bool
+		return ret
+	}
+	return *o.OnePerOrder
+}
+
+// GetOnePerOrderOk returns a tuple with the OnePerOrder field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesLimits) GetOnePerOrderOk() (*bool, bool) {
+	if o == nil || o.OnePerOrder == nil {
+		return nil, false
+	}
+	return o.OnePerOrder, true
+}
+
+// HasOnePerOrder returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesLimits) HasOnePerOrder() bool {
+	if o != nil && o.OnePerOrder != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetOnePerOrder gets a reference to the given bool and assigns it to the OnePerOrder field.
+func (o *CreateDiscountCodeRequestRulesLimits) SetOnePerOrder(v bool) {
+	o.OnePerOrder = &v
+}
+
+// GetRegions returns the Regions field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesLimits) GetRegions() CreateDiscountCodeRequestRulesLimitsRegions {
+	if o == nil || o.Regions == nil {
+		var ret CreateDiscountCodeRequestRulesLimitsRegions
+		return ret
+	}
+	return *o.Regions
+}
+
+// GetRegionsOk returns a tuple with the Regions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesLimits) GetRegionsOk() (*CreateDiscountCodeRequestRulesLimitsRegions, bool) {
+	if o == nil || o.Regions == nil {
+		return nil, false
+	}
+	return o.Regions, true
+}
+
+// HasRegions returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesLimits) HasRegions() bool {
+	if o != nil && o.Regions != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRegions gets a reference to the given CreateDiscountCodeRequestRulesLimitsRegions and assigns it to the Regions field.
+func (o *CreateDiscountCodeRequestRulesLimits) SetRegions(v CreateDiscountCodeRequestRulesLimitsRegions) {
+	o.Regions = &v
+}
+
+func (o CreateDiscountCodeRequestRulesLimits) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.TotalUses.IsSet() {
+		toSerialize["totalUses"] = o.TotalUses.Get()
+	}
+	if o.UsesPerBuyer.IsSet() {
+		toSerialize["usesPerBuyer"] = o.UsesPerBuyer.Get()
+	}
+	if o.UsesPerDay.IsSet() {
+		toSerialize["usesPerDay"] = o.UsesPerDay.Get()
+	}
+	if o.BudgetCents.IsSet() {
+		toSerialize["budgetCents"] = o.BudgetCents.Get()
+	}
+	if o.OnePerOrder != nil {
+		toSerialize["onePerOrder"] = o.OnePerOrder
+	}
+	if o.Regions != nil {
+		toSerialize["regions"] = o.Regions
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDiscountCodeRequestRulesLimits struct {
+	value *CreateDiscountCodeRequestRulesLimits
+	isSet bool
+}
+
+func (v NullableCreateDiscountCodeRequestRulesLimits) Get() *CreateDiscountCodeRequestRulesLimits {
+	return v.value
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesLimits) Set(val *CreateDiscountCodeRequestRulesLimits) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDiscountCodeRequestRulesLimits) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesLimits) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDiscountCodeRequestRulesLimits(val *CreateDiscountCodeRequestRulesLimits) *NullableCreateDiscountCodeRequestRulesLimits {
+	return &NullableCreateDiscountCodeRequestRulesLimits{value: val, isSet: true}
+}
+
+func (v NullableCreateDiscountCodeRequestRulesLimits) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesLimits) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDiscountCodeRequestRulesLimitsRegions struct for CreateDiscountCodeRequestRulesLimitsRegions
+type CreateDiscountCodeRequestRulesLimitsRegions struct {
+	AllowCountries []string `json:"allowCountries,omitempty"`
+	BlockCountries []string `json:"blockCountries,omitempty"`
+	AllowStates []string `json:"allowStates,omitempty"`
+	BlockStates []string `json:"blockStates,omitempty"`
+	AllowPostalPrefixes []string `json:"allowPostalPrefixes,omitempty"`
+	BlockPostalPrefixes []string `json:"blockPostalPrefixes,omitempty"`
+	Caps []map[string]interface{} `json:"caps,omitempty"`
+}
+
+// NewCreateDiscountCodeRequestRulesLimitsRegions instantiates a new CreateDiscountCodeRequestRulesLimitsRegions object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDiscountCodeRequestRulesLimitsRegions() *CreateDiscountCodeRequestRulesLimitsRegions {
+	this := CreateDiscountCodeRequestRulesLimitsRegions{}
+	return &this
+}
+
+// NewCreateDiscountCodeRequestRulesLimitsRegionsWithDefaults instantiates a new CreateDiscountCodeRequestRulesLimitsRegions object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDiscountCodeRequestRulesLimitsRegionsWithDefaults() *CreateDiscountCodeRequestRulesLimitsRegions {
+	this := CreateDiscountCodeRequestRulesLimitsRegions{}
+	return &this
+}
+
+// GetAllowCountries returns the AllowCountries field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) GetAllowCountries() []string {
+	if o == nil || o.AllowCountries == nil {
+		var ret []string
+		return ret
+	}
+	return o.AllowCountries
+}
+
+// GetAllowCountriesOk returns a tuple with the AllowCountries field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) GetAllowCountriesOk() ([]string, bool) {
+	if o == nil || o.AllowCountries == nil {
+		return nil, false
+	}
+	return o.AllowCountries, true
+}
+
+// HasAllowCountries returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) HasAllowCountries() bool {
+	if o != nil && o.AllowCountries != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowCountries gets a reference to the given []string and assigns it to the AllowCountries field.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) SetAllowCountries(v []string) {
+	o.AllowCountries = v
+}
+
+// GetBlockCountries returns the BlockCountries field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) GetBlockCountries() []string {
+	if o == nil || o.BlockCountries == nil {
+		var ret []string
+		return ret
+	}
+	return o.BlockCountries
+}
+
+// GetBlockCountriesOk returns a tuple with the BlockCountries field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) GetBlockCountriesOk() ([]string, bool) {
+	if o == nil || o.BlockCountries == nil {
+		return nil, false
+	}
+	return o.BlockCountries, true
+}
+
+// HasBlockCountries returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) HasBlockCountries() bool {
+	if o != nil && o.BlockCountries != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBlockCountries gets a reference to the given []string and assigns it to the BlockCountries field.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) SetBlockCountries(v []string) {
+	o.BlockCountries = v
+}
+
+// GetAllowStates returns the AllowStates field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) GetAllowStates() []string {
+	if o == nil || o.AllowStates == nil {
+		var ret []string
+		return ret
+	}
+	return o.AllowStates
+}
+
+// GetAllowStatesOk returns a tuple with the AllowStates field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) GetAllowStatesOk() ([]string, bool) {
+	if o == nil || o.AllowStates == nil {
+		return nil, false
+	}
+	return o.AllowStates, true
+}
+
+// HasAllowStates returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) HasAllowStates() bool {
+	if o != nil && o.AllowStates != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowStates gets a reference to the given []string and assigns it to the AllowStates field.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) SetAllowStates(v []string) {
+	o.AllowStates = v
+}
+
+// GetBlockStates returns the BlockStates field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) GetBlockStates() []string {
+	if o == nil || o.BlockStates == nil {
+		var ret []string
+		return ret
+	}
+	return o.BlockStates
+}
+
+// GetBlockStatesOk returns a tuple with the BlockStates field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) GetBlockStatesOk() ([]string, bool) {
+	if o == nil || o.BlockStates == nil {
+		return nil, false
+	}
+	return o.BlockStates, true
+}
+
+// HasBlockStates returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) HasBlockStates() bool {
+	if o != nil && o.BlockStates != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBlockStates gets a reference to the given []string and assigns it to the BlockStates field.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) SetBlockStates(v []string) {
+	o.BlockStates = v
+}
+
+// GetAllowPostalPrefixes returns the AllowPostalPrefixes field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) GetAllowPostalPrefixes() []string {
+	if o == nil || o.AllowPostalPrefixes == nil {
+		var ret []string
+		return ret
+	}
+	return o.AllowPostalPrefixes
+}
+
+// GetAllowPostalPrefixesOk returns a tuple with the AllowPostalPrefixes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) GetAllowPostalPrefixesOk() ([]string, bool) {
+	if o == nil || o.AllowPostalPrefixes == nil {
+		return nil, false
+	}
+	return o.AllowPostalPrefixes, true
+}
+
+// HasAllowPostalPrefixes returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) HasAllowPostalPrefixes() bool {
+	if o != nil && o.AllowPostalPrefixes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowPostalPrefixes gets a reference to the given []string and assigns it to the AllowPostalPrefixes field.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) SetAllowPostalPrefixes(v []string) {
+	o.AllowPostalPrefixes = v
+}
+
+// GetBlockPostalPrefixes returns the BlockPostalPrefixes field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) GetBlockPostalPrefixes() []string {
+	if o == nil || o.BlockPostalPrefixes == nil {
+		var ret []string
+		return ret
+	}
+	return o.BlockPostalPrefixes
+}
+
+// GetBlockPostalPrefixesOk returns a tuple with the BlockPostalPrefixes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) GetBlockPostalPrefixesOk() ([]string, bool) {
+	if o == nil || o.BlockPostalPrefixes == nil {
+		return nil, false
+	}
+	return o.BlockPostalPrefixes, true
+}
+
+// HasBlockPostalPrefixes returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) HasBlockPostalPrefixes() bool {
+	if o != nil && o.BlockPostalPrefixes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBlockPostalPrefixes gets a reference to the given []string and assigns it to the BlockPostalPrefixes field.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) SetBlockPostalPrefixes(v []string) {
+	o.BlockPostalPrefixes = v
+}
+
+// GetCaps returns the Caps field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) GetCaps() []map[string]interface{} {
+	if o == nil || o.Caps == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Caps
+}
+
+// GetCapsOk returns a tuple with the Caps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) GetCapsOk() ([]map[string]interface{}, bool) {
+	if o == nil || o.Caps == nil {
+		return nil, false
+	}
+	return o.Caps, true
+}
+
+// HasCaps returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) HasCaps() bool {
+	if o != nil && o.Caps != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCaps gets a reference to the given []map[string]interface{} and assigns it to the Caps field.
+func (o *CreateDiscountCodeRequestRulesLimitsRegions) SetCaps(v []map[string]interface{}) {
+	o.Caps = v
+}
+
+func (o CreateDiscountCodeRequestRulesLimitsRegions) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.AllowCountries != nil {
+		toSerialize["allowCountries"] = o.AllowCountries
+	}
+	if o.BlockCountries != nil {
+		toSerialize["blockCountries"] = o.BlockCountries
+	}
+	if o.AllowStates != nil {
+		toSerialize["allowStates"] = o.AllowStates
+	}
+	if o.BlockStates != nil {
+		toSerialize["blockStates"] = o.BlockStates
+	}
+	if o.AllowPostalPrefixes != nil {
+		toSerialize["allowPostalPrefixes"] = o.AllowPostalPrefixes
+	}
+	if o.BlockPostalPrefixes != nil {
+		toSerialize["blockPostalPrefixes"] = o.BlockPostalPrefixes
+	}
+	if o.Caps != nil {
+		toSerialize["caps"] = o.Caps
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDiscountCodeRequestRulesLimitsRegions struct {
+	value *CreateDiscountCodeRequestRulesLimitsRegions
+	isSet bool
+}
+
+func (v NullableCreateDiscountCodeRequestRulesLimitsRegions) Get() *CreateDiscountCodeRequestRulesLimitsRegions {
+	return v.value
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesLimitsRegions) Set(val *CreateDiscountCodeRequestRulesLimitsRegions) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDiscountCodeRequestRulesLimitsRegions) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesLimitsRegions) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDiscountCodeRequestRulesLimitsRegions(val *CreateDiscountCodeRequestRulesLimitsRegions) *NullableCreateDiscountCodeRequestRulesLimitsRegions {
+	return &NullableCreateDiscountCodeRequestRulesLimitsRegions{value: val, isSet: true}
+}
+
+func (v NullableCreateDiscountCodeRequestRulesLimitsRegions) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesLimitsRegions) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDiscountCodeRequestRulesRequirements struct for CreateDiscountCodeRequestRulesRequirements
+type CreateDiscountCodeRequestRulesRequirements struct {
+	MinSubtotalCents *float32 `json:"minSubtotalCents,omitempty"`
+	MinItemCount *float32 `json:"minItemCount,omitempty"`
+	FirstOrderOnly *bool `json:"firstOrderOnly,omitempty"`
+	ReturningOnly *bool `json:"returningOnly,omitempty"`
+	MustFollowStore *bool `json:"mustFollowStore,omitempty"`
+	// A loyalty tier id: the buyer's tier must be this one or above.
+	LoyaltyTierMinId NullableString `json:"loyaltyTierMinId,omitempty"`
+	VerifiedTradeBuyer *bool `json:"verifiedTradeBuyer,omitempty"`
+	Channel *string `json:"channel,omitempty"`
+}
+
+// NewCreateDiscountCodeRequestRulesRequirements instantiates a new CreateDiscountCodeRequestRulesRequirements object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDiscountCodeRequestRulesRequirements() *CreateDiscountCodeRequestRulesRequirements {
+	this := CreateDiscountCodeRequestRulesRequirements{}
+	return &this
+}
+
+// NewCreateDiscountCodeRequestRulesRequirementsWithDefaults instantiates a new CreateDiscountCodeRequestRulesRequirements object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDiscountCodeRequestRulesRequirementsWithDefaults() *CreateDiscountCodeRequestRulesRequirements {
+	this := CreateDiscountCodeRequestRulesRequirements{}
+	return &this
+}
+
+// GetMinSubtotalCents returns the MinSubtotalCents field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesRequirements) GetMinSubtotalCents() float32 {
+	if o == nil || o.MinSubtotalCents == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MinSubtotalCents
+}
+
+// GetMinSubtotalCentsOk returns a tuple with the MinSubtotalCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesRequirements) GetMinSubtotalCentsOk() (*float32, bool) {
+	if o == nil || o.MinSubtotalCents == nil {
+		return nil, false
+	}
+	return o.MinSubtotalCents, true
+}
+
+// HasMinSubtotalCents returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesRequirements) HasMinSubtotalCents() bool {
+	if o != nil && o.MinSubtotalCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMinSubtotalCents gets a reference to the given float32 and assigns it to the MinSubtotalCents field.
+func (o *CreateDiscountCodeRequestRulesRequirements) SetMinSubtotalCents(v float32) {
+	o.MinSubtotalCents = &v
+}
+
+// GetMinItemCount returns the MinItemCount field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesRequirements) GetMinItemCount() float32 {
+	if o == nil || o.MinItemCount == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MinItemCount
+}
+
+// GetMinItemCountOk returns a tuple with the MinItemCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesRequirements) GetMinItemCountOk() (*float32, bool) {
+	if o == nil || o.MinItemCount == nil {
+		return nil, false
+	}
+	return o.MinItemCount, true
+}
+
+// HasMinItemCount returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesRequirements) HasMinItemCount() bool {
+	if o != nil && o.MinItemCount != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMinItemCount gets a reference to the given float32 and assigns it to the MinItemCount field.
+func (o *CreateDiscountCodeRequestRulesRequirements) SetMinItemCount(v float32) {
+	o.MinItemCount = &v
+}
+
+// GetFirstOrderOnly returns the FirstOrderOnly field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesRequirements) GetFirstOrderOnly() bool {
+	if o == nil || o.FirstOrderOnly == nil {
+		var ret bool
+		return ret
+	}
+	return *o.FirstOrderOnly
+}
+
+// GetFirstOrderOnlyOk returns a tuple with the FirstOrderOnly field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesRequirements) GetFirstOrderOnlyOk() (*bool, bool) {
+	if o == nil || o.FirstOrderOnly == nil {
+		return nil, false
+	}
+	return o.FirstOrderOnly, true
+}
+
+// HasFirstOrderOnly returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesRequirements) HasFirstOrderOnly() bool {
+	if o != nil && o.FirstOrderOnly != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFirstOrderOnly gets a reference to the given bool and assigns it to the FirstOrderOnly field.
+func (o *CreateDiscountCodeRequestRulesRequirements) SetFirstOrderOnly(v bool) {
+	o.FirstOrderOnly = &v
+}
+
+// GetReturningOnly returns the ReturningOnly field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesRequirements) GetReturningOnly() bool {
+	if o == nil || o.ReturningOnly == nil {
+		var ret bool
+		return ret
+	}
+	return *o.ReturningOnly
+}
+
+// GetReturningOnlyOk returns a tuple with the ReturningOnly field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesRequirements) GetReturningOnlyOk() (*bool, bool) {
+	if o == nil || o.ReturningOnly == nil {
+		return nil, false
+	}
+	return o.ReturningOnly, true
+}
+
+// HasReturningOnly returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesRequirements) HasReturningOnly() bool {
+	if o != nil && o.ReturningOnly != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReturningOnly gets a reference to the given bool and assigns it to the ReturningOnly field.
+func (o *CreateDiscountCodeRequestRulesRequirements) SetReturningOnly(v bool) {
+	o.ReturningOnly = &v
+}
+
+// GetMustFollowStore returns the MustFollowStore field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesRequirements) GetMustFollowStore() bool {
+	if o == nil || o.MustFollowStore == nil {
+		var ret bool
+		return ret
+	}
+	return *o.MustFollowStore
+}
+
+// GetMustFollowStoreOk returns a tuple with the MustFollowStore field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesRequirements) GetMustFollowStoreOk() (*bool, bool) {
+	if o == nil || o.MustFollowStore == nil {
+		return nil, false
+	}
+	return o.MustFollowStore, true
+}
+
+// HasMustFollowStore returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesRequirements) HasMustFollowStore() bool {
+	if o != nil && o.MustFollowStore != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMustFollowStore gets a reference to the given bool and assigns it to the MustFollowStore field.
+func (o *CreateDiscountCodeRequestRulesRequirements) SetMustFollowStore(v bool) {
+	o.MustFollowStore = &v
+}
+
+// GetLoyaltyTierMinId returns the LoyaltyTierMinId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDiscountCodeRequestRulesRequirements) GetLoyaltyTierMinId() string {
+	if o == nil || o.LoyaltyTierMinId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LoyaltyTierMinId.Get()
+}
+
+// GetLoyaltyTierMinIdOk returns a tuple with the LoyaltyTierMinId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDiscountCodeRequestRulesRequirements) GetLoyaltyTierMinIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LoyaltyTierMinId.Get(), o.LoyaltyTierMinId.IsSet()
+}
+
+// HasLoyaltyTierMinId returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesRequirements) HasLoyaltyTierMinId() bool {
+	if o != nil && o.LoyaltyTierMinId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLoyaltyTierMinId gets a reference to the given NullableString and assigns it to the LoyaltyTierMinId field.
+func (o *CreateDiscountCodeRequestRulesRequirements) SetLoyaltyTierMinId(v string) {
+	o.LoyaltyTierMinId.Set(&v)
+}
+// SetLoyaltyTierMinIdNil sets the value for LoyaltyTierMinId to be an explicit nil
+func (o *CreateDiscountCodeRequestRulesRequirements) SetLoyaltyTierMinIdNil() {
+	o.LoyaltyTierMinId.Set(nil)
+}
+
+// UnsetLoyaltyTierMinId ensures that no value is present for LoyaltyTierMinId, not even an explicit nil
+func (o *CreateDiscountCodeRequestRulesRequirements) UnsetLoyaltyTierMinId() {
+	o.LoyaltyTierMinId.Unset()
+}
+
+// GetVerifiedTradeBuyer returns the VerifiedTradeBuyer field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesRequirements) GetVerifiedTradeBuyer() bool {
+	if o == nil || o.VerifiedTradeBuyer == nil {
+		var ret bool
+		return ret
+	}
+	return *o.VerifiedTradeBuyer
+}
+
+// GetVerifiedTradeBuyerOk returns a tuple with the VerifiedTradeBuyer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesRequirements) GetVerifiedTradeBuyerOk() (*bool, bool) {
+	if o == nil || o.VerifiedTradeBuyer == nil {
+		return nil, false
+	}
+	return o.VerifiedTradeBuyer, true
+}
+
+// HasVerifiedTradeBuyer returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesRequirements) HasVerifiedTradeBuyer() bool {
+	if o != nil && o.VerifiedTradeBuyer != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetVerifiedTradeBuyer gets a reference to the given bool and assigns it to the VerifiedTradeBuyer field.
+func (o *CreateDiscountCodeRequestRulesRequirements) SetVerifiedTradeBuyer(v bool) {
+	o.VerifiedTradeBuyer = &v
+}
+
+// GetChannel returns the Channel field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesRequirements) GetChannel() string {
+	if o == nil || o.Channel == nil {
+		var ret string
+		return ret
+	}
+	return *o.Channel
+}
+
+// GetChannelOk returns a tuple with the Channel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesRequirements) GetChannelOk() (*string, bool) {
+	if o == nil || o.Channel == nil {
+		return nil, false
+	}
+	return o.Channel, true
+}
+
+// HasChannel returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesRequirements) HasChannel() bool {
+	if o != nil && o.Channel != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetChannel gets a reference to the given string and assigns it to the Channel field.
+func (o *CreateDiscountCodeRequestRulesRequirements) SetChannel(v string) {
+	o.Channel = &v
+}
+
+func (o CreateDiscountCodeRequestRulesRequirements) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.MinSubtotalCents != nil {
+		toSerialize["minSubtotalCents"] = o.MinSubtotalCents
+	}
+	if o.MinItemCount != nil {
+		toSerialize["minItemCount"] = o.MinItemCount
+	}
+	if o.FirstOrderOnly != nil {
+		toSerialize["firstOrderOnly"] = o.FirstOrderOnly
+	}
+	if o.ReturningOnly != nil {
+		toSerialize["returningOnly"] = o.ReturningOnly
+	}
+	if o.MustFollowStore != nil {
+		toSerialize["mustFollowStore"] = o.MustFollowStore
+	}
+	if o.LoyaltyTierMinId.IsSet() {
+		toSerialize["loyaltyTierMinId"] = o.LoyaltyTierMinId.Get()
+	}
+	if o.VerifiedTradeBuyer != nil {
+		toSerialize["verifiedTradeBuyer"] = o.VerifiedTradeBuyer
+	}
+	if o.Channel != nil {
+		toSerialize["channel"] = o.Channel
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDiscountCodeRequestRulesRequirements struct {
+	value *CreateDiscountCodeRequestRulesRequirements
+	isSet bool
+}
+
+func (v NullableCreateDiscountCodeRequestRulesRequirements) Get() *CreateDiscountCodeRequestRulesRequirements {
+	return v.value
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesRequirements) Set(val *CreateDiscountCodeRequestRulesRequirements) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDiscountCodeRequestRulesRequirements) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesRequirements) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDiscountCodeRequestRulesRequirements(val *CreateDiscountCodeRequestRulesRequirements) *NullableCreateDiscountCodeRequestRulesRequirements {
+	return &NullableCreateDiscountCodeRequestRulesRequirements{value: val, isSet: true}
+}
+
+func (v NullableCreateDiscountCodeRequestRulesRequirements) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesRequirements) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDiscountCodeRequestRulesSchedule struct for CreateDiscountCodeRequestRulesSchedule
+type CreateDiscountCodeRequestRulesSchedule struct {
+	StartsAt NullableString `json:"startsAt,omitempty"`
+	EndsAt NullableString `json:"endsAt,omitempty"`
+	Windows []map[string]interface{} `json:"windows,omitempty"`
+	// Whose clock the windows read.
+	TimeZone *string `json:"timeZone,omitempty"`
+	// The store's IANA zone (the api fills it from the store at save time).
+	StoreTimeZone NullableString `json:"storeTimeZone,omitempty"`
+}
+
+// NewCreateDiscountCodeRequestRulesSchedule instantiates a new CreateDiscountCodeRequestRulesSchedule object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDiscountCodeRequestRulesSchedule() *CreateDiscountCodeRequestRulesSchedule {
+	this := CreateDiscountCodeRequestRulesSchedule{}
+	return &this
+}
+
+// NewCreateDiscountCodeRequestRulesScheduleWithDefaults instantiates a new CreateDiscountCodeRequestRulesSchedule object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDiscountCodeRequestRulesScheduleWithDefaults() *CreateDiscountCodeRequestRulesSchedule {
+	this := CreateDiscountCodeRequestRulesSchedule{}
+	return &this
+}
+
+// GetStartsAt returns the StartsAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDiscountCodeRequestRulesSchedule) GetStartsAt() string {
+	if o == nil || o.StartsAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StartsAt.Get()
+}
+
+// GetStartsAtOk returns a tuple with the StartsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDiscountCodeRequestRulesSchedule) GetStartsAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StartsAt.Get(), o.StartsAt.IsSet()
+}
+
+// HasStartsAt returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesSchedule) HasStartsAt() bool {
+	if o != nil && o.StartsAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStartsAt gets a reference to the given NullableString and assigns it to the StartsAt field.
+func (o *CreateDiscountCodeRequestRulesSchedule) SetStartsAt(v string) {
+	o.StartsAt.Set(&v)
+}
+// SetStartsAtNil sets the value for StartsAt to be an explicit nil
+func (o *CreateDiscountCodeRequestRulesSchedule) SetStartsAtNil() {
+	o.StartsAt.Set(nil)
+}
+
+// UnsetStartsAt ensures that no value is present for StartsAt, not even an explicit nil
+func (o *CreateDiscountCodeRequestRulesSchedule) UnsetStartsAt() {
+	o.StartsAt.Unset()
+}
+
+// GetEndsAt returns the EndsAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDiscountCodeRequestRulesSchedule) GetEndsAt() string {
+	if o == nil || o.EndsAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.EndsAt.Get()
+}
+
+// GetEndsAtOk returns a tuple with the EndsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDiscountCodeRequestRulesSchedule) GetEndsAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EndsAt.Get(), o.EndsAt.IsSet()
+}
+
+// HasEndsAt returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesSchedule) HasEndsAt() bool {
+	if o != nil && o.EndsAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndsAt gets a reference to the given NullableString and assigns it to the EndsAt field.
+func (o *CreateDiscountCodeRequestRulesSchedule) SetEndsAt(v string) {
+	o.EndsAt.Set(&v)
+}
+// SetEndsAtNil sets the value for EndsAt to be an explicit nil
+func (o *CreateDiscountCodeRequestRulesSchedule) SetEndsAtNil() {
+	o.EndsAt.Set(nil)
+}
+
+// UnsetEndsAt ensures that no value is present for EndsAt, not even an explicit nil
+func (o *CreateDiscountCodeRequestRulesSchedule) UnsetEndsAt() {
+	o.EndsAt.Unset()
+}
+
+// GetWindows returns the Windows field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesSchedule) GetWindows() []map[string]interface{} {
+	if o == nil || o.Windows == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Windows
+}
+
+// GetWindowsOk returns a tuple with the Windows field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesSchedule) GetWindowsOk() ([]map[string]interface{}, bool) {
+	if o == nil || o.Windows == nil {
+		return nil, false
+	}
+	return o.Windows, true
+}
+
+// HasWindows returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesSchedule) HasWindows() bool {
+	if o != nil && o.Windows != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetWindows gets a reference to the given []map[string]interface{} and assigns it to the Windows field.
+func (o *CreateDiscountCodeRequestRulesSchedule) SetWindows(v []map[string]interface{}) {
+	o.Windows = v
+}
+
+// GetTimeZone returns the TimeZone field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesSchedule) GetTimeZone() string {
+	if o == nil || o.TimeZone == nil {
+		var ret string
+		return ret
+	}
+	return *o.TimeZone
+}
+
+// GetTimeZoneOk returns a tuple with the TimeZone field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesSchedule) GetTimeZoneOk() (*string, bool) {
+	if o == nil || o.TimeZone == nil {
+		return nil, false
+	}
+	return o.TimeZone, true
+}
+
+// HasTimeZone returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesSchedule) HasTimeZone() bool {
+	if o != nil && o.TimeZone != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTimeZone gets a reference to the given string and assigns it to the TimeZone field.
+func (o *CreateDiscountCodeRequestRulesSchedule) SetTimeZone(v string) {
+	o.TimeZone = &v
+}
+
+// GetStoreTimeZone returns the StoreTimeZone field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDiscountCodeRequestRulesSchedule) GetStoreTimeZone() string {
+	if o == nil || o.StoreTimeZone.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StoreTimeZone.Get()
+}
+
+// GetStoreTimeZoneOk returns a tuple with the StoreTimeZone field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDiscountCodeRequestRulesSchedule) GetStoreTimeZoneOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StoreTimeZone.Get(), o.StoreTimeZone.IsSet()
+}
+
+// HasStoreTimeZone returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesSchedule) HasStoreTimeZone() bool {
+	if o != nil && o.StoreTimeZone.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStoreTimeZone gets a reference to the given NullableString and assigns it to the StoreTimeZone field.
+func (o *CreateDiscountCodeRequestRulesSchedule) SetStoreTimeZone(v string) {
+	o.StoreTimeZone.Set(&v)
+}
+// SetStoreTimeZoneNil sets the value for StoreTimeZone to be an explicit nil
+func (o *CreateDiscountCodeRequestRulesSchedule) SetStoreTimeZoneNil() {
+	o.StoreTimeZone.Set(nil)
+}
+
+// UnsetStoreTimeZone ensures that no value is present for StoreTimeZone, not even an explicit nil
+func (o *CreateDiscountCodeRequestRulesSchedule) UnsetStoreTimeZone() {
+	o.StoreTimeZone.Unset()
+}
+
+func (o CreateDiscountCodeRequestRulesSchedule) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.StartsAt.IsSet() {
+		toSerialize["startsAt"] = o.StartsAt.Get()
+	}
+	if o.EndsAt.IsSet() {
+		toSerialize["endsAt"] = o.EndsAt.Get()
+	}
+	if o.Windows != nil {
+		toSerialize["windows"] = o.Windows
+	}
+	if o.TimeZone != nil {
+		toSerialize["timeZone"] = o.TimeZone
+	}
+	if o.StoreTimeZone.IsSet() {
+		toSerialize["storeTimeZone"] = o.StoreTimeZone.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDiscountCodeRequestRulesSchedule struct {
+	value *CreateDiscountCodeRequestRulesSchedule
+	isSet bool
+}
+
+func (v NullableCreateDiscountCodeRequestRulesSchedule) Get() *CreateDiscountCodeRequestRulesSchedule {
+	return v.value
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesSchedule) Set(val *CreateDiscountCodeRequestRulesSchedule) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDiscountCodeRequestRulesSchedule) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesSchedule) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDiscountCodeRequestRulesSchedule(val *CreateDiscountCodeRequestRulesSchedule) *NullableCreateDiscountCodeRequestRulesSchedule {
+	return &NullableCreateDiscountCodeRequestRulesSchedule{value: val, isSet: true}
+}
+
+func (v NullableCreateDiscountCodeRequestRulesSchedule) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesSchedule) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDiscountCodeRequestRulesSpendTiers struct for CreateDiscountCodeRequestRulesSpendTiers
+type CreateDiscountCodeRequestRulesSpendTiers struct {
+	MinSubtotalCents float32 `json:"minSubtotalCents"`
+	OffCents float32 `json:"offCents"`
+}
+
+// NewCreateDiscountCodeRequestRulesSpendTiers instantiates a new CreateDiscountCodeRequestRulesSpendTiers object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDiscountCodeRequestRulesSpendTiers(minSubtotalCents float32, offCents float32) *CreateDiscountCodeRequestRulesSpendTiers {
+	this := CreateDiscountCodeRequestRulesSpendTiers{}
+	this.MinSubtotalCents = minSubtotalCents
+	this.OffCents = offCents
+	return &this
+}
+
+// NewCreateDiscountCodeRequestRulesSpendTiersWithDefaults instantiates a new CreateDiscountCodeRequestRulesSpendTiers object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDiscountCodeRequestRulesSpendTiersWithDefaults() *CreateDiscountCodeRequestRulesSpendTiers {
+	this := CreateDiscountCodeRequestRulesSpendTiers{}
+	return &this
+}
+
+// GetMinSubtotalCents returns the MinSubtotalCents field value
+func (o *CreateDiscountCodeRequestRulesSpendTiers) GetMinSubtotalCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.MinSubtotalCents
+}
+
+// GetMinSubtotalCentsOk returns a tuple with the MinSubtotalCents field value
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesSpendTiers) GetMinSubtotalCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MinSubtotalCents, true
+}
+
+// SetMinSubtotalCents sets field value
+func (o *CreateDiscountCodeRequestRulesSpendTiers) SetMinSubtotalCents(v float32) {
+	o.MinSubtotalCents = v
+}
+
+// GetOffCents returns the OffCents field value
+func (o *CreateDiscountCodeRequestRulesSpendTiers) GetOffCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.OffCents
+}
+
+// GetOffCentsOk returns a tuple with the OffCents field value
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesSpendTiers) GetOffCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OffCents, true
+}
+
+// SetOffCents sets field value
+func (o *CreateDiscountCodeRequestRulesSpendTiers) SetOffCents(v float32) {
+	o.OffCents = v
+}
+
+func (o CreateDiscountCodeRequestRulesSpendTiers) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["minSubtotalCents"] = o.MinSubtotalCents
+	}
+	if true {
+		toSerialize["offCents"] = o.OffCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDiscountCodeRequestRulesSpendTiers struct {
+	value *CreateDiscountCodeRequestRulesSpendTiers
+	isSet bool
+}
+
+func (v NullableCreateDiscountCodeRequestRulesSpendTiers) Get() *CreateDiscountCodeRequestRulesSpendTiers {
+	return v.value
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesSpendTiers) Set(val *CreateDiscountCodeRequestRulesSpendTiers) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDiscountCodeRequestRulesSpendTiers) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesSpendTiers) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDiscountCodeRequestRulesSpendTiers(val *CreateDiscountCodeRequestRulesSpendTiers) *NullableCreateDiscountCodeRequestRulesSpendTiers {
+	return &NullableCreateDiscountCodeRequestRulesSpendTiers{value: val, isSet: true}
+}
+
+func (v NullableCreateDiscountCodeRequestRulesSpendTiers) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesSpendTiers) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDiscountCodeRequestRulesValue struct for CreateDiscountCodeRequestRulesValue
+type CreateDiscountCodeRequestRulesValue struct {
+	PercentBps NullableFloat32 `json:"percentBps,omitempty"`
+	AmountCents NullableFloat32 `json:"amountCents,omitempty"`
+	// The most one order can get off, whatever the % says.
+	MaxDiscountCents NullableFloat32 `json:"maxDiscountCents,omitempty"`
+	Rounding *string `json:"rounding,omitempty"`
+}
+
+// NewCreateDiscountCodeRequestRulesValue instantiates a new CreateDiscountCodeRequestRulesValue object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDiscountCodeRequestRulesValue() *CreateDiscountCodeRequestRulesValue {
+	this := CreateDiscountCodeRequestRulesValue{}
+	return &this
+}
+
+// NewCreateDiscountCodeRequestRulesValueWithDefaults instantiates a new CreateDiscountCodeRequestRulesValue object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDiscountCodeRequestRulesValueWithDefaults() *CreateDiscountCodeRequestRulesValue {
+	this := CreateDiscountCodeRequestRulesValue{}
+	return &this
+}
+
+// GetPercentBps returns the PercentBps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDiscountCodeRequestRulesValue) GetPercentBps() float32 {
+	if o == nil || o.PercentBps.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PercentBps.Get()
+}
+
+// GetPercentBpsOk returns a tuple with the PercentBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDiscountCodeRequestRulesValue) GetPercentBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PercentBps.Get(), o.PercentBps.IsSet()
+}
+
+// HasPercentBps returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesValue) HasPercentBps() bool {
+	if o != nil && o.PercentBps.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPercentBps gets a reference to the given NullableFloat32 and assigns it to the PercentBps field.
+func (o *CreateDiscountCodeRequestRulesValue) SetPercentBps(v float32) {
+	o.PercentBps.Set(&v)
+}
+// SetPercentBpsNil sets the value for PercentBps to be an explicit nil
+func (o *CreateDiscountCodeRequestRulesValue) SetPercentBpsNil() {
+	o.PercentBps.Set(nil)
+}
+
+// UnsetPercentBps ensures that no value is present for PercentBps, not even an explicit nil
+func (o *CreateDiscountCodeRequestRulesValue) UnsetPercentBps() {
+	o.PercentBps.Unset()
+}
+
+// GetAmountCents returns the AmountCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDiscountCodeRequestRulesValue) GetAmountCents() float32 {
+	if o == nil || o.AmountCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AmountCents.Get()
+}
+
+// GetAmountCentsOk returns a tuple with the AmountCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDiscountCodeRequestRulesValue) GetAmountCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AmountCents.Get(), o.AmountCents.IsSet()
+}
+
+// HasAmountCents returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesValue) HasAmountCents() bool {
+	if o != nil && o.AmountCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAmountCents gets a reference to the given NullableFloat32 and assigns it to the AmountCents field.
+func (o *CreateDiscountCodeRequestRulesValue) SetAmountCents(v float32) {
+	o.AmountCents.Set(&v)
+}
+// SetAmountCentsNil sets the value for AmountCents to be an explicit nil
+func (o *CreateDiscountCodeRequestRulesValue) SetAmountCentsNil() {
+	o.AmountCents.Set(nil)
+}
+
+// UnsetAmountCents ensures that no value is present for AmountCents, not even an explicit nil
+func (o *CreateDiscountCodeRequestRulesValue) UnsetAmountCents() {
+	o.AmountCents.Unset()
+}
+
+// GetMaxDiscountCents returns the MaxDiscountCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateDiscountCodeRequestRulesValue) GetMaxDiscountCents() float32 {
+	if o == nil || o.MaxDiscountCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MaxDiscountCents.Get()
+}
+
+// GetMaxDiscountCentsOk returns a tuple with the MaxDiscountCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateDiscountCodeRequestRulesValue) GetMaxDiscountCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MaxDiscountCents.Get(), o.MaxDiscountCents.IsSet()
+}
+
+// HasMaxDiscountCents returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesValue) HasMaxDiscountCents() bool {
+	if o != nil && o.MaxDiscountCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxDiscountCents gets a reference to the given NullableFloat32 and assigns it to the MaxDiscountCents field.
+func (o *CreateDiscountCodeRequestRulesValue) SetMaxDiscountCents(v float32) {
+	o.MaxDiscountCents.Set(&v)
+}
+// SetMaxDiscountCentsNil sets the value for MaxDiscountCents to be an explicit nil
+func (o *CreateDiscountCodeRequestRulesValue) SetMaxDiscountCentsNil() {
+	o.MaxDiscountCents.Set(nil)
+}
+
+// UnsetMaxDiscountCents ensures that no value is present for MaxDiscountCents, not even an explicit nil
+func (o *CreateDiscountCodeRequestRulesValue) UnsetMaxDiscountCents() {
+	o.MaxDiscountCents.Unset()
+}
+
+// GetRounding returns the Rounding field value if set, zero value otherwise.
+func (o *CreateDiscountCodeRequestRulesValue) GetRounding() string {
+	if o == nil || o.Rounding == nil {
+		var ret string
+		return ret
+	}
+	return *o.Rounding
+}
+
+// GetRoundingOk returns a tuple with the Rounding field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeRequestRulesValue) GetRoundingOk() (*string, bool) {
+	if o == nil || o.Rounding == nil {
+		return nil, false
+	}
+	return o.Rounding, true
+}
+
+// HasRounding returns a boolean if a field has been set.
+func (o *CreateDiscountCodeRequestRulesValue) HasRounding() bool {
+	if o != nil && o.Rounding != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRounding gets a reference to the given string and assigns it to the Rounding field.
+func (o *CreateDiscountCodeRequestRulesValue) SetRounding(v string) {
+	o.Rounding = &v
+}
+
+func (o CreateDiscountCodeRequestRulesValue) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.PercentBps.IsSet() {
+		toSerialize["percentBps"] = o.PercentBps.Get()
+	}
+	if o.AmountCents.IsSet() {
+		toSerialize["amountCents"] = o.AmountCents.Get()
+	}
+	if o.MaxDiscountCents.IsSet() {
+		toSerialize["maxDiscountCents"] = o.MaxDiscountCents.Get()
+	}
+	if o.Rounding != nil {
+		toSerialize["rounding"] = o.Rounding
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDiscountCodeRequestRulesValue struct {
+	value *CreateDiscountCodeRequestRulesValue
+	isSet bool
+}
+
+func (v NullableCreateDiscountCodeRequestRulesValue) Get() *CreateDiscountCodeRequestRulesValue {
+	return v.value
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesValue) Set(val *CreateDiscountCodeRequestRulesValue) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDiscountCodeRequestRulesValue) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesValue) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDiscountCodeRequestRulesValue(val *CreateDiscountCodeRequestRulesValue) *NullableCreateDiscountCodeRequestRulesValue {
+	return &NullableCreateDiscountCodeRequestRulesValue{value: val, isSet: true}
+}
+
+func (v NullableCreateDiscountCodeRequestRulesValue) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDiscountCodeRequestRulesValue) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateDiscountCodeStatusRequest struct for CreateDiscountCodeStatusRequest
+type CreateDiscountCodeStatusRequest struct {
+	Status string `json:"status"`
+}
+
+// NewCreateDiscountCodeStatusRequest instantiates a new CreateDiscountCodeStatusRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateDiscountCodeStatusRequest(status string) *CreateDiscountCodeStatusRequest {
+	this := CreateDiscountCodeStatusRequest{}
+	this.Status = status
+	return &this
+}
+
+// NewCreateDiscountCodeStatusRequestWithDefaults instantiates a new CreateDiscountCodeStatusRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateDiscountCodeStatusRequestWithDefaults() *CreateDiscountCodeStatusRequest {
+	this := CreateDiscountCodeStatusRequest{}
+	return &this
+}
+
+// GetStatus returns the Status field value
+func (o *CreateDiscountCodeStatusRequest) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *CreateDiscountCodeStatusRequest) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *CreateDiscountCodeStatusRequest) SetStatus(v string) {
+	o.Status = v
+}
+
+func (o CreateDiscountCodeStatusRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateDiscountCodeStatusRequest struct {
+	value *CreateDiscountCodeStatusRequest
+	isSet bool
+}
+
+func (v NullableCreateDiscountCodeStatusRequest) Get() *CreateDiscountCodeStatusRequest {
+	return v.value
+}
+
+func (v *NullableCreateDiscountCodeStatusRequest) Set(val *CreateDiscountCodeStatusRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateDiscountCodeStatusRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateDiscountCodeStatusRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateDiscountCodeStatusRequest(val *CreateDiscountCodeStatusRequest) *NullableCreateDiscountCodeStatusRequest {
+	return &NullableCreateDiscountCodeStatusRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateDiscountCodeStatusRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateDiscountCodeStatusRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1333,9 +5000,9 @@ type GetDiscountHolderResponseDataChannelsItem string
 
 // List of GetDiscountHolderResponseDataChannelsItem
 const (
+	GETDISCOUNTHOLDERRESPONSEDATACHANNELSITEM_STOREFRONT GetDiscountHolderResponseDataChannelsItem = "storefront"
 	GETDISCOUNTHOLDERRESPONSEDATACHANNELSITEM_LIVE GetDiscountHolderResponseDataChannelsItem = "live"
 	GETDISCOUNTHOLDERRESPONSEDATACHANNELSITEM_MARKETPLACE GetDiscountHolderResponseDataChannelsItem = "marketplace"
-	GETDISCOUNTHOLDERRESPONSEDATACHANNELSITEM_STOREFRONT GetDiscountHolderResponseDataChannelsItem = "storefront"
 	GETDISCOUNTHOLDERRESPONSEDATACHANNELSITEM_RENTALS GetDiscountHolderResponseDataChannelsItem = "rentals"
 	GETDISCOUNTHOLDERRESPONSEDATACHANNELSITEM_WORLD GetDiscountHolderResponseDataChannelsItem = "world"
 	GETDISCOUNTHOLDERRESPONSEDATACHANNELSITEM_WEBSITE GetDiscountHolderResponseDataChannelsItem = "website"
@@ -1344,9 +5011,9 @@ const (
 
 // All allowed values of GetDiscountHolderResponseDataChannelsItem enum
 var AllowedGetDiscountHolderResponseDataChannelsItemEnumValues = []GetDiscountHolderResponseDataChannelsItem{
+	"storefront",
 	"live",
 	"marketplace",
-	"storefront",
 	"rentals",
 	"world",
 	"website",
@@ -2822,8 +6489,8 @@ func (v *NullableListDiscountCodesItem) UnmarshalJSON(src []byte) error {
 type ListDiscountCodesItemRules struct {
 	Value ListDiscountCodesItemRulesValue `json:"value"`
 	Bxgy NullableListDiscountCodesItemRulesBxgy `json:"bxgy,omitempty"`
-	SpendTiers []ListDiscountCodesItemRulesSpendTiers `json:"spendTiers"`
-	FixedPriceSet NullableListDiscountCodesItemRulesFixedPriceSet `json:"fixedPriceSet,omitempty"`
+	SpendTiers []CreateDiscountCodeRequestRulesSpendTiers `json:"spendTiers"`
+	FixedPriceSet NullableCreateDiscountCodeRequestRulesFixedPriceSet `json:"fixedPriceSet,omitempty"`
 	Requirements ListDiscountCodesItemRulesRequirements `json:"requirements"`
 	AppliesTo ListAutomaticDiscountsItemAppliesTo `json:"appliesTo"`
 	Exclusions ListAutomaticDiscountsItemExclusions `json:"exclusions"`
@@ -2839,7 +6506,7 @@ type ListDiscountCodesItemRules struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListDiscountCodesItemRules(value ListDiscountCodesItemRulesValue, spendTiers []ListDiscountCodesItemRulesSpendTiers, requirements ListDiscountCodesItemRulesRequirements, appliesTo ListAutomaticDiscountsItemAppliesTo, exclusions ListAutomaticDiscountsItemExclusions, limits ListDiscountCodesItemRulesLimits, schedule ListDiscountCodesItemRulesSchedule, stacking ListAutomaticDiscountsItemStacking, delivery string, channels []ListDiscountCodesItemRulesChannelsItem, display ListDiscountCodesItemRulesDisplay) *ListDiscountCodesItemRules {
+func NewListDiscountCodesItemRules(value ListDiscountCodesItemRulesValue, spendTiers []CreateDiscountCodeRequestRulesSpendTiers, requirements ListDiscountCodesItemRulesRequirements, appliesTo ListAutomaticDiscountsItemAppliesTo, exclusions ListAutomaticDiscountsItemExclusions, limits ListDiscountCodesItemRulesLimits, schedule ListDiscountCodesItemRulesSchedule, stacking ListAutomaticDiscountsItemStacking, delivery string, channels []ListDiscountCodesItemRulesChannelsItem, display ListDiscountCodesItemRulesDisplay) *ListDiscountCodesItemRules {
 	this := ListDiscountCodesItemRules{}
 	this.Value = value
 	this.SpendTiers = spendTiers
@@ -2930,9 +6597,9 @@ func (o *ListDiscountCodesItemRules) UnsetBxgy() {
 }
 
 // GetSpendTiers returns the SpendTiers field value
-func (o *ListDiscountCodesItemRules) GetSpendTiers() []ListDiscountCodesItemRulesSpendTiers {
+func (o *ListDiscountCodesItemRules) GetSpendTiers() []CreateDiscountCodeRequestRulesSpendTiers {
 	if o == nil {
-		var ret []ListDiscountCodesItemRulesSpendTiers
+		var ret []CreateDiscountCodeRequestRulesSpendTiers
 		return ret
 	}
 
@@ -2941,7 +6608,7 @@ func (o *ListDiscountCodesItemRules) GetSpendTiers() []ListDiscountCodesItemRule
 
 // GetSpendTiersOk returns a tuple with the SpendTiers field value
 // and a boolean to check if the value has been set.
-func (o *ListDiscountCodesItemRules) GetSpendTiersOk() ([]ListDiscountCodesItemRulesSpendTiers, bool) {
+func (o *ListDiscountCodesItemRules) GetSpendTiersOk() ([]CreateDiscountCodeRequestRulesSpendTiers, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -2949,14 +6616,14 @@ func (o *ListDiscountCodesItemRules) GetSpendTiersOk() ([]ListDiscountCodesItemR
 }
 
 // SetSpendTiers sets field value
-func (o *ListDiscountCodesItemRules) SetSpendTiers(v []ListDiscountCodesItemRulesSpendTiers) {
+func (o *ListDiscountCodesItemRules) SetSpendTiers(v []CreateDiscountCodeRequestRulesSpendTiers) {
 	o.SpendTiers = v
 }
 
 // GetFixedPriceSet returns the FixedPriceSet field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListDiscountCodesItemRules) GetFixedPriceSet() ListDiscountCodesItemRulesFixedPriceSet {
+func (o *ListDiscountCodesItemRules) GetFixedPriceSet() CreateDiscountCodeRequestRulesFixedPriceSet {
 	if o == nil || o.FixedPriceSet.Get() == nil {
-		var ret ListDiscountCodesItemRulesFixedPriceSet
+		var ret CreateDiscountCodeRequestRulesFixedPriceSet
 		return ret
 	}
 	return *o.FixedPriceSet.Get()
@@ -2965,7 +6632,7 @@ func (o *ListDiscountCodesItemRules) GetFixedPriceSet() ListDiscountCodesItemRul
 // GetFixedPriceSetOk returns a tuple with the FixedPriceSet field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListDiscountCodesItemRules) GetFixedPriceSetOk() (*ListDiscountCodesItemRulesFixedPriceSet, bool) {
+func (o *ListDiscountCodesItemRules) GetFixedPriceSetOk() (*CreateDiscountCodeRequestRulesFixedPriceSet, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -2981,8 +6648,8 @@ func (o *ListDiscountCodesItemRules) HasFixedPriceSet() bool {
 	return false
 }
 
-// SetFixedPriceSet gets a reference to the given NullableListDiscountCodesItemRulesFixedPriceSet and assigns it to the FixedPriceSet field.
-func (o *ListDiscountCodesItemRules) SetFixedPriceSet(v ListDiscountCodesItemRulesFixedPriceSet) {
+// SetFixedPriceSet gets a reference to the given NullableCreateDiscountCodeRequestRulesFixedPriceSet and assigns it to the FixedPriceSet field.
+func (o *ListDiscountCodesItemRules) SetFixedPriceSet(v CreateDiscountCodeRequestRulesFixedPriceSet) {
 	o.FixedPriceSet.Set(&v)
 }
 // SetFixedPriceSetNil sets the value for FixedPriceSet to be an explicit nil
@@ -3597,9 +7264,9 @@ type ListDiscountCodesItemRulesChannelsItem string
 
 // List of ListDiscountCodesItemRulesChannelsItem
 const (
+	LISTDISCOUNTCODESITEMRULESCHANNELSITEM_STOREFRONT ListDiscountCodesItemRulesChannelsItem = "storefront"
 	LISTDISCOUNTCODESITEMRULESCHANNELSITEM_LIVE ListDiscountCodesItemRulesChannelsItem = "live"
 	LISTDISCOUNTCODESITEMRULESCHANNELSITEM_MARKETPLACE ListDiscountCodesItemRulesChannelsItem = "marketplace"
-	LISTDISCOUNTCODESITEMRULESCHANNELSITEM_STOREFRONT ListDiscountCodesItemRulesChannelsItem = "storefront"
 	LISTDISCOUNTCODESITEMRULESCHANNELSITEM_RENTALS ListDiscountCodesItemRulesChannelsItem = "rentals"
 	LISTDISCOUNTCODESITEMRULESCHANNELSITEM_WORLD ListDiscountCodesItemRulesChannelsItem = "world"
 	LISTDISCOUNTCODESITEMRULESCHANNELSITEM_WEBSITE ListDiscountCodesItemRulesChannelsItem = "website"
@@ -3608,9 +7275,9 @@ const (
 
 // All allowed values of ListDiscountCodesItemRulesChannelsItem enum
 var AllowedListDiscountCodesItemRulesChannelsItemEnumValues = []ListDiscountCodesItemRulesChannelsItem{
+	"storefront",
 	"live",
 	"marketplace",
-	"storefront",
 	"rentals",
 	"world",
 	"website",
@@ -3888,126 +7555,6 @@ func (v NullableListDiscountCodesItemRulesDisplay) MarshalJSON() ([]byte, error)
 }
 
 func (v *NullableListDiscountCodesItemRulesDisplay) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListDiscountCodesItemRulesFixedPriceSet struct for ListDiscountCodesItemRulesFixedPriceSet
-type ListDiscountCodesItemRulesFixedPriceSet struct {
-	Qty float32 `json:"qty"`
-	PriceCents float32 `json:"priceCents"`
-}
-
-// NewListDiscountCodesItemRulesFixedPriceSet instantiates a new ListDiscountCodesItemRulesFixedPriceSet object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListDiscountCodesItemRulesFixedPriceSet(qty float32, priceCents float32) *ListDiscountCodesItemRulesFixedPriceSet {
-	this := ListDiscountCodesItemRulesFixedPriceSet{}
-	this.Qty = qty
-	this.PriceCents = priceCents
-	return &this
-}
-
-// NewListDiscountCodesItemRulesFixedPriceSetWithDefaults instantiates a new ListDiscountCodesItemRulesFixedPriceSet object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListDiscountCodesItemRulesFixedPriceSetWithDefaults() *ListDiscountCodesItemRulesFixedPriceSet {
-	this := ListDiscountCodesItemRulesFixedPriceSet{}
-	return &this
-}
-
-// GetQty returns the Qty field value
-func (o *ListDiscountCodesItemRulesFixedPriceSet) GetQty() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Qty
-}
-
-// GetQtyOk returns a tuple with the Qty field value
-// and a boolean to check if the value has been set.
-func (o *ListDiscountCodesItemRulesFixedPriceSet) GetQtyOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Qty, true
-}
-
-// SetQty sets field value
-func (o *ListDiscountCodesItemRulesFixedPriceSet) SetQty(v float32) {
-	o.Qty = v
-}
-
-// GetPriceCents returns the PriceCents field value
-func (o *ListDiscountCodesItemRulesFixedPriceSet) GetPriceCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.PriceCents
-}
-
-// GetPriceCentsOk returns a tuple with the PriceCents field value
-// and a boolean to check if the value has been set.
-func (o *ListDiscountCodesItemRulesFixedPriceSet) GetPriceCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.PriceCents, true
-}
-
-// SetPriceCents sets field value
-func (o *ListDiscountCodesItemRulesFixedPriceSet) SetPriceCents(v float32) {
-	o.PriceCents = v
-}
-
-func (o ListDiscountCodesItemRulesFixedPriceSet) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["qty"] = o.Qty
-	}
-	if true {
-		toSerialize["priceCents"] = o.PriceCents
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListDiscountCodesItemRulesFixedPriceSet struct {
-	value *ListDiscountCodesItemRulesFixedPriceSet
-	isSet bool
-}
-
-func (v NullableListDiscountCodesItemRulesFixedPriceSet) Get() *ListDiscountCodesItemRulesFixedPriceSet {
-	return v.value
-}
-
-func (v *NullableListDiscountCodesItemRulesFixedPriceSet) Set(val *ListDiscountCodesItemRulesFixedPriceSet) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListDiscountCodesItemRulesFixedPriceSet) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListDiscountCodesItemRulesFixedPriceSet) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListDiscountCodesItemRulesFixedPriceSet(val *ListDiscountCodesItemRulesFixedPriceSet) *NullableListDiscountCodesItemRulesFixedPriceSet {
-	return &NullableListDiscountCodesItemRulesFixedPriceSet{value: val, isSet: true}
-}
-
-func (v NullableListDiscountCodesItemRulesFixedPriceSet) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListDiscountCodesItemRulesFixedPriceSet) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -5154,126 +8701,6 @@ func (v *NullableListDiscountCodesItemRulesSchedule) UnmarshalJSON(src []byte) e
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListDiscountCodesItemRulesSpendTiers struct for ListDiscountCodesItemRulesSpendTiers
-type ListDiscountCodesItemRulesSpendTiers struct {
-	MinSubtotalCents float32 `json:"minSubtotalCents"`
-	OffCents float32 `json:"offCents"`
-}
-
-// NewListDiscountCodesItemRulesSpendTiers instantiates a new ListDiscountCodesItemRulesSpendTiers object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListDiscountCodesItemRulesSpendTiers(minSubtotalCents float32, offCents float32) *ListDiscountCodesItemRulesSpendTiers {
-	this := ListDiscountCodesItemRulesSpendTiers{}
-	this.MinSubtotalCents = minSubtotalCents
-	this.OffCents = offCents
-	return &this
-}
-
-// NewListDiscountCodesItemRulesSpendTiersWithDefaults instantiates a new ListDiscountCodesItemRulesSpendTiers object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListDiscountCodesItemRulesSpendTiersWithDefaults() *ListDiscountCodesItemRulesSpendTiers {
-	this := ListDiscountCodesItemRulesSpendTiers{}
-	return &this
-}
-
-// GetMinSubtotalCents returns the MinSubtotalCents field value
-func (o *ListDiscountCodesItemRulesSpendTiers) GetMinSubtotalCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.MinSubtotalCents
-}
-
-// GetMinSubtotalCentsOk returns a tuple with the MinSubtotalCents field value
-// and a boolean to check if the value has been set.
-func (o *ListDiscountCodesItemRulesSpendTiers) GetMinSubtotalCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.MinSubtotalCents, true
-}
-
-// SetMinSubtotalCents sets field value
-func (o *ListDiscountCodesItemRulesSpendTiers) SetMinSubtotalCents(v float32) {
-	o.MinSubtotalCents = v
-}
-
-// GetOffCents returns the OffCents field value
-func (o *ListDiscountCodesItemRulesSpendTiers) GetOffCents() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.OffCents
-}
-
-// GetOffCentsOk returns a tuple with the OffCents field value
-// and a boolean to check if the value has been set.
-func (o *ListDiscountCodesItemRulesSpendTiers) GetOffCentsOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.OffCents, true
-}
-
-// SetOffCents sets field value
-func (o *ListDiscountCodesItemRulesSpendTiers) SetOffCents(v float32) {
-	o.OffCents = v
-}
-
-func (o ListDiscountCodesItemRulesSpendTiers) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["minSubtotalCents"] = o.MinSubtotalCents
-	}
-	if true {
-		toSerialize["offCents"] = o.OffCents
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListDiscountCodesItemRulesSpendTiers struct {
-	value *ListDiscountCodesItemRulesSpendTiers
-	isSet bool
-}
-
-func (v NullableListDiscountCodesItemRulesSpendTiers) Get() *ListDiscountCodesItemRulesSpendTiers {
-	return v.value
-}
-
-func (v *NullableListDiscountCodesItemRulesSpendTiers) Set(val *ListDiscountCodesItemRulesSpendTiers) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListDiscountCodesItemRulesSpendTiers) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListDiscountCodesItemRulesSpendTiers) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListDiscountCodesItemRulesSpendTiers(val *ListDiscountCodesItemRulesSpendTiers) *NullableListDiscountCodesItemRulesSpendTiers {
-	return &NullableListDiscountCodesItemRulesSpendTiers{value: val, isSet: true}
-}
-
-func (v NullableListDiscountCodesItemRulesSpendTiers) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListDiscountCodesItemRulesSpendTiers) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
 // ListDiscountCodesItemRulesValue struct for ListDiscountCodesItemRulesValue
 type ListDiscountCodesItemRulesValue struct {
 	PercentBps NullableFloat32 `json:"percentBps,omitempty"`
@@ -6337,9 +9764,9 @@ type ListDiscountHoldersItemChannelsItem string
 
 // List of ListDiscountHoldersItemChannelsItem
 const (
+	LISTDISCOUNTHOLDERSITEMCHANNELSITEM_STOREFRONT ListDiscountHoldersItemChannelsItem = "storefront"
 	LISTDISCOUNTHOLDERSITEMCHANNELSITEM_LIVE ListDiscountHoldersItemChannelsItem = "live"
 	LISTDISCOUNTHOLDERSITEMCHANNELSITEM_MARKETPLACE ListDiscountHoldersItemChannelsItem = "marketplace"
-	LISTDISCOUNTHOLDERSITEMCHANNELSITEM_STOREFRONT ListDiscountHoldersItemChannelsItem = "storefront"
 	LISTDISCOUNTHOLDERSITEMCHANNELSITEM_RENTALS ListDiscountHoldersItemChannelsItem = "rentals"
 	LISTDISCOUNTHOLDERSITEMCHANNELSITEM_WORLD ListDiscountHoldersItemChannelsItem = "world"
 	LISTDISCOUNTHOLDERSITEMCHANNELSITEM_WEBSITE ListDiscountHoldersItemChannelsItem = "website"
@@ -6348,9 +9775,9 @@ const (
 
 // All allowed values of ListDiscountHoldersItemChannelsItem enum
 var AllowedListDiscountHoldersItemChannelsItemEnumValues = []ListDiscountHoldersItemChannelsItem{
+	"storefront",
 	"live",
 	"marketplace",
-	"storefront",
 	"rentals",
 	"world",
 	"website",
@@ -6963,6 +10390,222 @@ func (v NullableListDiscountHoldersResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListDiscountHoldersResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateDiscountCodeRequest struct for UpdateDiscountCodeRequest
+type UpdateDiscountCodeRequest struct {
+	Code *string `json:"code,omitempty"`
+	Name NullableString `json:"name,omitempty"`
+	Kind *string `json:"kind,omitempty"`
+	Rules *CreateDiscountCodeRequestRules `json:"rules,omitempty"`
+}
+
+// NewUpdateDiscountCodeRequest instantiates a new UpdateDiscountCodeRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateDiscountCodeRequest() *UpdateDiscountCodeRequest {
+	this := UpdateDiscountCodeRequest{}
+	return &this
+}
+
+// NewUpdateDiscountCodeRequestWithDefaults instantiates a new UpdateDiscountCodeRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateDiscountCodeRequestWithDefaults() *UpdateDiscountCodeRequest {
+	this := UpdateDiscountCodeRequest{}
+	return &this
+}
+
+// GetCode returns the Code field value if set, zero value otherwise.
+func (o *UpdateDiscountCodeRequest) GetCode() string {
+	if o == nil || o.Code == nil {
+		var ret string
+		return ret
+	}
+	return *o.Code
+}
+
+// GetCodeOk returns a tuple with the Code field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateDiscountCodeRequest) GetCodeOk() (*string, bool) {
+	if o == nil || o.Code == nil {
+		return nil, false
+	}
+	return o.Code, true
+}
+
+// HasCode returns a boolean if a field has been set.
+func (o *UpdateDiscountCodeRequest) HasCode() bool {
+	if o != nil && o.Code != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCode gets a reference to the given string and assigns it to the Code field.
+func (o *UpdateDiscountCodeRequest) SetCode(v string) {
+	o.Code = &v
+}
+
+// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateDiscountCodeRequest) GetName() string {
+	if o == nil || o.Name.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Name.Get()
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateDiscountCodeRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Name.Get(), o.Name.IsSet()
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *UpdateDiscountCodeRequest) HasName() bool {
+	if o != nil && o.Name.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given NullableString and assigns it to the Name field.
+func (o *UpdateDiscountCodeRequest) SetName(v string) {
+	o.Name.Set(&v)
+}
+// SetNameNil sets the value for Name to be an explicit nil
+func (o *UpdateDiscountCodeRequest) SetNameNil() {
+	o.Name.Set(nil)
+}
+
+// UnsetName ensures that no value is present for Name, not even an explicit nil
+func (o *UpdateDiscountCodeRequest) UnsetName() {
+	o.Name.Unset()
+}
+
+// GetKind returns the Kind field value if set, zero value otherwise.
+func (o *UpdateDiscountCodeRequest) GetKind() string {
+	if o == nil || o.Kind == nil {
+		var ret string
+		return ret
+	}
+	return *o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateDiscountCodeRequest) GetKindOk() (*string, bool) {
+	if o == nil || o.Kind == nil {
+		return nil, false
+	}
+	return o.Kind, true
+}
+
+// HasKind returns a boolean if a field has been set.
+func (o *UpdateDiscountCodeRequest) HasKind() bool {
+	if o != nil && o.Kind != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetKind gets a reference to the given string and assigns it to the Kind field.
+func (o *UpdateDiscountCodeRequest) SetKind(v string) {
+	o.Kind = &v
+}
+
+// GetRules returns the Rules field value if set, zero value otherwise.
+func (o *UpdateDiscountCodeRequest) GetRules() CreateDiscountCodeRequestRules {
+	if o == nil || o.Rules == nil {
+		var ret CreateDiscountCodeRequestRules
+		return ret
+	}
+	return *o.Rules
+}
+
+// GetRulesOk returns a tuple with the Rules field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateDiscountCodeRequest) GetRulesOk() (*CreateDiscountCodeRequestRules, bool) {
+	if o == nil || o.Rules == nil {
+		return nil, false
+	}
+	return o.Rules, true
+}
+
+// HasRules returns a boolean if a field has been set.
+func (o *UpdateDiscountCodeRequest) HasRules() bool {
+	if o != nil && o.Rules != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRules gets a reference to the given CreateDiscountCodeRequestRules and assigns it to the Rules field.
+func (o *UpdateDiscountCodeRequest) SetRules(v CreateDiscountCodeRequestRules) {
+	o.Rules = &v
+}
+
+func (o UpdateDiscountCodeRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Code != nil {
+		toSerialize["code"] = o.Code
+	}
+	if o.Name.IsSet() {
+		toSerialize["name"] = o.Name.Get()
+	}
+	if o.Kind != nil {
+		toSerialize["kind"] = o.Kind
+	}
+	if o.Rules != nil {
+		toSerialize["rules"] = o.Rules
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateDiscountCodeRequest struct {
+	value *UpdateDiscountCodeRequest
+	isSet bool
+}
+
+func (v NullableUpdateDiscountCodeRequest) Get() *UpdateDiscountCodeRequest {
+	return v.value
+}
+
+func (v *NullableUpdateDiscountCodeRequest) Set(val *UpdateDiscountCodeRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateDiscountCodeRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateDiscountCodeRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateDiscountCodeRequest(val *UpdateDiscountCodeRequest) *NullableUpdateDiscountCodeRequest {
+	return &NullableUpdateDiscountCodeRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateDiscountCodeRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateDiscountCodeRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

@@ -284,7 +284,7 @@ Name | Type | Description  | Notes
 
 ## GetStallStreetAerial
 
-> GetStallStreetAerialResponse GetStallStreetAerial(ctx, slug).Execute()
+> GetStallStreetAerialResponse GetStallStreetAerial(ctx, slug).From(from).Days(days).Execute()
 
 A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
 
@@ -302,10 +302,12 @@ import (
 
 func main() {
     slug := "slug_example" // string | 
+    from := "from_example" // string |  (optional)
+    days := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StallsApi.GetStallStreetAerial(context.Background(), slug).Execute()
+    resp, r, err := apiClient.StallsApi.GetStallStreetAerial(context.Background(), slug).From(from).Days(days).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StallsApi.GetStallStreetAerial``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -331,6 +333,8 @@ Other parameters are passed through a pointer to a apiGetStallStreetAerialReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **from** | **string** |  | 
+ **days** | **float32** |  | 
 
 ### Return type
 
@@ -601,7 +605,7 @@ Name | Type | Description  | Notes
 
 ## UpdateStallBooking
 
-> CreateStallBookResponse UpdateStallBooking(ctx, id).Execute()
+> CreateStallBookResponse UpdateStallBooking(ctx, id).UpdateStallBookingRequest(updateStallBookingRequest).Execute()
 
 Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
 
@@ -619,10 +623,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateStallBookingRequest := *openapiclient.NewUpdateStallBookingRequest() // UpdateStallBookingRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.StallsApi.UpdateStallBooking(context.Background(), id).Execute()
+    resp, r, err := apiClient.StallsApi.UpdateStallBooking(context.Background(), id).UpdateStallBookingRequest(updateStallBookingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `StallsApi.UpdateStallBooking``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -648,6 +653,7 @@ Other parameters are passed through a pointer to a apiUpdateStallBookingRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateStallBookingRequest** | **UpdateStallBookingRequest** |  | 
 
 ### Return type
 
@@ -659,7 +665,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

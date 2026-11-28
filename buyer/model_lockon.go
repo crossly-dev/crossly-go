@@ -14,6 +14,126 @@ import (
 	"encoding/json"
 )
 
+// CreateBuyerLockonConfirmRequest struct for CreateBuyerLockonConfirmRequest
+type CreateBuyerLockonConfirmRequest struct {
+	Ns string `json:"ns"`
+	Value string `json:"value"`
+}
+
+// NewCreateBuyerLockonConfirmRequest instantiates a new CreateBuyerLockonConfirmRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerLockonConfirmRequest(ns string, value string) *CreateBuyerLockonConfirmRequest {
+	this := CreateBuyerLockonConfirmRequest{}
+	this.Ns = ns
+	this.Value = value
+	return &this
+}
+
+// NewCreateBuyerLockonConfirmRequestWithDefaults instantiates a new CreateBuyerLockonConfirmRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerLockonConfirmRequestWithDefaults() *CreateBuyerLockonConfirmRequest {
+	this := CreateBuyerLockonConfirmRequest{}
+	return &this
+}
+
+// GetNs returns the Ns field value
+func (o *CreateBuyerLockonConfirmRequest) GetNs() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Ns
+}
+
+// GetNsOk returns a tuple with the Ns field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerLockonConfirmRequest) GetNsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Ns, true
+}
+
+// SetNs sets field value
+func (o *CreateBuyerLockonConfirmRequest) SetNs(v string) {
+	o.Ns = v
+}
+
+// GetValue returns the Value field value
+func (o *CreateBuyerLockonConfirmRequest) GetValue() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Value
+}
+
+// GetValueOk returns a tuple with the Value field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerLockonConfirmRequest) GetValueOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Value, true
+}
+
+// SetValue sets field value
+func (o *CreateBuyerLockonConfirmRequest) SetValue(v string) {
+	o.Value = v
+}
+
+func (o CreateBuyerLockonConfirmRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["ns"] = o.Ns
+	}
+	if true {
+		toSerialize["value"] = o.Value
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerLockonConfirmRequest struct {
+	value *CreateBuyerLockonConfirmRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerLockonConfirmRequest) Get() *CreateBuyerLockonConfirmRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerLockonConfirmRequest) Set(val *CreateBuyerLockonConfirmRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerLockonConfirmRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerLockonConfirmRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerLockonConfirmRequest(val *CreateBuyerLockonConfirmRequest) *NullableCreateBuyerLockonConfirmRequest {
+	return &NullableCreateBuyerLockonConfirmRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerLockonConfirmRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerLockonConfirmRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateBuyerLockonConfirmResponse struct for CreateBuyerLockonConfirmResponse
 type CreateBuyerLockonConfirmResponse struct {
 	LockonId string `json:"lockonId"`
@@ -3761,6 +3881,620 @@ func (v NullableCreateBuyerLockonConfirmResponseOffsite) MarshalJSON() ([]byte, 
 }
 
 func (v *NullableCreateBuyerLockonConfirmResponseOffsite) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateBuyerLockonObserveRequest struct for CreateBuyerLockonObserveRequest
+type CreateBuyerLockonObserveRequest struct {
+	Barcode *NsValue `json:"barcode,omitempty"`
+	// Raw text the device OCR'd this frame. A style code in here is identity.
+	OcrText *string `json:"ocrText,omitempty"`
+	Attributes *CreateBuyerLockonObserveRequestAttributes `json:"attributes,omitempty"`
+	// A frame, sent only when the cheap evidence has not settled it.
+	ImageBase64 *string `json:"imageBase64,omitempty"`
+	PagePriceCents interface{} `json:"pagePriceCents,omitempty"`
+	Currency *string `json:"currency,omitempty"`
+}
+
+// NewCreateBuyerLockonObserveRequest instantiates a new CreateBuyerLockonObserveRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerLockonObserveRequest() *CreateBuyerLockonObserveRequest {
+	this := CreateBuyerLockonObserveRequest{}
+	return &this
+}
+
+// NewCreateBuyerLockonObserveRequestWithDefaults instantiates a new CreateBuyerLockonObserveRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerLockonObserveRequestWithDefaults() *CreateBuyerLockonObserveRequest {
+	this := CreateBuyerLockonObserveRequest{}
+	return &this
+}
+
+// GetBarcode returns the Barcode field value if set, zero value otherwise.
+func (o *CreateBuyerLockonObserveRequest) GetBarcode() NsValue {
+	if o == nil || o.Barcode == nil {
+		var ret NsValue
+		return ret
+	}
+	return *o.Barcode
+}
+
+// GetBarcodeOk returns a tuple with the Barcode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerLockonObserveRequest) GetBarcodeOk() (*NsValue, bool) {
+	if o == nil || o.Barcode == nil {
+		return nil, false
+	}
+	return o.Barcode, true
+}
+
+// HasBarcode returns a boolean if a field has been set.
+func (o *CreateBuyerLockonObserveRequest) HasBarcode() bool {
+	if o != nil && o.Barcode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBarcode gets a reference to the given NsValue and assigns it to the Barcode field.
+func (o *CreateBuyerLockonObserveRequest) SetBarcode(v NsValue) {
+	o.Barcode = &v
+}
+
+// GetOcrText returns the OcrText field value if set, zero value otherwise.
+func (o *CreateBuyerLockonObserveRequest) GetOcrText() string {
+	if o == nil || o.OcrText == nil {
+		var ret string
+		return ret
+	}
+	return *o.OcrText
+}
+
+// GetOcrTextOk returns a tuple with the OcrText field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerLockonObserveRequest) GetOcrTextOk() (*string, bool) {
+	if o == nil || o.OcrText == nil {
+		return nil, false
+	}
+	return o.OcrText, true
+}
+
+// HasOcrText returns a boolean if a field has been set.
+func (o *CreateBuyerLockonObserveRequest) HasOcrText() bool {
+	if o != nil && o.OcrText != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetOcrText gets a reference to the given string and assigns it to the OcrText field.
+func (o *CreateBuyerLockonObserveRequest) SetOcrText(v string) {
+	o.OcrText = &v
+}
+
+// GetAttributes returns the Attributes field value if set, zero value otherwise.
+func (o *CreateBuyerLockonObserveRequest) GetAttributes() CreateBuyerLockonObserveRequestAttributes {
+	if o == nil || o.Attributes == nil {
+		var ret CreateBuyerLockonObserveRequestAttributes
+		return ret
+	}
+	return *o.Attributes
+}
+
+// GetAttributesOk returns a tuple with the Attributes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerLockonObserveRequest) GetAttributesOk() (*CreateBuyerLockonObserveRequestAttributes, bool) {
+	if o == nil || o.Attributes == nil {
+		return nil, false
+	}
+	return o.Attributes, true
+}
+
+// HasAttributes returns a boolean if a field has been set.
+func (o *CreateBuyerLockonObserveRequest) HasAttributes() bool {
+	if o != nil && o.Attributes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAttributes gets a reference to the given CreateBuyerLockonObserveRequestAttributes and assigns it to the Attributes field.
+func (o *CreateBuyerLockonObserveRequest) SetAttributes(v CreateBuyerLockonObserveRequestAttributes) {
+	o.Attributes = &v
+}
+
+// GetImageBase64 returns the ImageBase64 field value if set, zero value otherwise.
+func (o *CreateBuyerLockonObserveRequest) GetImageBase64() string {
+	if o == nil || o.ImageBase64 == nil {
+		var ret string
+		return ret
+	}
+	return *o.ImageBase64
+}
+
+// GetImageBase64Ok returns a tuple with the ImageBase64 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerLockonObserveRequest) GetImageBase64Ok() (*string, bool) {
+	if o == nil || o.ImageBase64 == nil {
+		return nil, false
+	}
+	return o.ImageBase64, true
+}
+
+// HasImageBase64 returns a boolean if a field has been set.
+func (o *CreateBuyerLockonObserveRequest) HasImageBase64() bool {
+	if o != nil && o.ImageBase64 != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetImageBase64 gets a reference to the given string and assigns it to the ImageBase64 field.
+func (o *CreateBuyerLockonObserveRequest) SetImageBase64(v string) {
+	o.ImageBase64 = &v
+}
+
+// GetPagePriceCents returns the PagePriceCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBuyerLockonObserveRequest) GetPagePriceCents() interface{} {
+	if o == nil  {
+		var ret interface{}
+		return ret
+	}
+	return o.PagePriceCents
+}
+
+// GetPagePriceCentsOk returns a tuple with the PagePriceCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBuyerLockonObserveRequest) GetPagePriceCentsOk() (*interface{}, bool) {
+	if o == nil || o.PagePriceCents == nil {
+		return nil, false
+	}
+	return &o.PagePriceCents, true
+}
+
+// HasPagePriceCents returns a boolean if a field has been set.
+func (o *CreateBuyerLockonObserveRequest) HasPagePriceCents() bool {
+	if o != nil && o.PagePriceCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagePriceCents gets a reference to the given interface{} and assigns it to the PagePriceCents field.
+func (o *CreateBuyerLockonObserveRequest) SetPagePriceCents(v interface{}) {
+	o.PagePriceCents = v
+}
+
+// GetCurrency returns the Currency field value if set, zero value otherwise.
+func (o *CreateBuyerLockonObserveRequest) GetCurrency() string {
+	if o == nil || o.Currency == nil {
+		var ret string
+		return ret
+	}
+	return *o.Currency
+}
+
+// GetCurrencyOk returns a tuple with the Currency field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerLockonObserveRequest) GetCurrencyOk() (*string, bool) {
+	if o == nil || o.Currency == nil {
+		return nil, false
+	}
+	return o.Currency, true
+}
+
+// HasCurrency returns a boolean if a field has been set.
+func (o *CreateBuyerLockonObserveRequest) HasCurrency() bool {
+	if o != nil && o.Currency != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCurrency gets a reference to the given string and assigns it to the Currency field.
+func (o *CreateBuyerLockonObserveRequest) SetCurrency(v string) {
+	o.Currency = &v
+}
+
+func (o CreateBuyerLockonObserveRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Barcode != nil {
+		toSerialize["barcode"] = o.Barcode
+	}
+	if o.OcrText != nil {
+		toSerialize["ocrText"] = o.OcrText
+	}
+	if o.Attributes != nil {
+		toSerialize["attributes"] = o.Attributes
+	}
+	if o.ImageBase64 != nil {
+		toSerialize["imageBase64"] = o.ImageBase64
+	}
+	if o.PagePriceCents != nil {
+		toSerialize["pagePriceCents"] = o.PagePriceCents
+	}
+	if o.Currency != nil {
+		toSerialize["currency"] = o.Currency
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerLockonObserveRequest struct {
+	value *CreateBuyerLockonObserveRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerLockonObserveRequest) Get() *CreateBuyerLockonObserveRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerLockonObserveRequest) Set(val *CreateBuyerLockonObserveRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerLockonObserveRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerLockonObserveRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerLockonObserveRequest(val *CreateBuyerLockonObserveRequest) *NullableCreateBuyerLockonObserveRequest {
+	return &NullableCreateBuyerLockonObserveRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerLockonObserveRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerLockonObserveRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateBuyerLockonObserveRequestAttributes Attributes the device is confident about.
+type CreateBuyerLockonObserveRequestAttributes struct {
+	Brand *string `json:"brand,omitempty"`
+	Model *string `json:"model,omitempty"`
+	Size *string `json:"size,omitempty"`
+	Colour *string `json:"colour,omitempty"`
+	Tokens []string `json:"tokens,omitempty"`
+}
+
+// NewCreateBuyerLockonObserveRequestAttributes instantiates a new CreateBuyerLockonObserveRequestAttributes object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerLockonObserveRequestAttributes() *CreateBuyerLockonObserveRequestAttributes {
+	this := CreateBuyerLockonObserveRequestAttributes{}
+	return &this
+}
+
+// NewCreateBuyerLockonObserveRequestAttributesWithDefaults instantiates a new CreateBuyerLockonObserveRequestAttributes object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerLockonObserveRequestAttributesWithDefaults() *CreateBuyerLockonObserveRequestAttributes {
+	this := CreateBuyerLockonObserveRequestAttributes{}
+	return &this
+}
+
+// GetBrand returns the Brand field value if set, zero value otherwise.
+func (o *CreateBuyerLockonObserveRequestAttributes) GetBrand() string {
+	if o == nil || o.Brand == nil {
+		var ret string
+		return ret
+	}
+	return *o.Brand
+}
+
+// GetBrandOk returns a tuple with the Brand field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerLockonObserveRequestAttributes) GetBrandOk() (*string, bool) {
+	if o == nil || o.Brand == nil {
+		return nil, false
+	}
+	return o.Brand, true
+}
+
+// HasBrand returns a boolean if a field has been set.
+func (o *CreateBuyerLockonObserveRequestAttributes) HasBrand() bool {
+	if o != nil && o.Brand != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBrand gets a reference to the given string and assigns it to the Brand field.
+func (o *CreateBuyerLockonObserveRequestAttributes) SetBrand(v string) {
+	o.Brand = &v
+}
+
+// GetModel returns the Model field value if set, zero value otherwise.
+func (o *CreateBuyerLockonObserveRequestAttributes) GetModel() string {
+	if o == nil || o.Model == nil {
+		var ret string
+		return ret
+	}
+	return *o.Model
+}
+
+// GetModelOk returns a tuple with the Model field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerLockonObserveRequestAttributes) GetModelOk() (*string, bool) {
+	if o == nil || o.Model == nil {
+		return nil, false
+	}
+	return o.Model, true
+}
+
+// HasModel returns a boolean if a field has been set.
+func (o *CreateBuyerLockonObserveRequestAttributes) HasModel() bool {
+	if o != nil && o.Model != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetModel gets a reference to the given string and assigns it to the Model field.
+func (o *CreateBuyerLockonObserveRequestAttributes) SetModel(v string) {
+	o.Model = &v
+}
+
+// GetSize returns the Size field value if set, zero value otherwise.
+func (o *CreateBuyerLockonObserveRequestAttributes) GetSize() string {
+	if o == nil || o.Size == nil {
+		var ret string
+		return ret
+	}
+	return *o.Size
+}
+
+// GetSizeOk returns a tuple with the Size field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerLockonObserveRequestAttributes) GetSizeOk() (*string, bool) {
+	if o == nil || o.Size == nil {
+		return nil, false
+	}
+	return o.Size, true
+}
+
+// HasSize returns a boolean if a field has been set.
+func (o *CreateBuyerLockonObserveRequestAttributes) HasSize() bool {
+	if o != nil && o.Size != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSize gets a reference to the given string and assigns it to the Size field.
+func (o *CreateBuyerLockonObserveRequestAttributes) SetSize(v string) {
+	o.Size = &v
+}
+
+// GetColour returns the Colour field value if set, zero value otherwise.
+func (o *CreateBuyerLockonObserveRequestAttributes) GetColour() string {
+	if o == nil || o.Colour == nil {
+		var ret string
+		return ret
+	}
+	return *o.Colour
+}
+
+// GetColourOk returns a tuple with the Colour field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerLockonObserveRequestAttributes) GetColourOk() (*string, bool) {
+	if o == nil || o.Colour == nil {
+		return nil, false
+	}
+	return o.Colour, true
+}
+
+// HasColour returns a boolean if a field has been set.
+func (o *CreateBuyerLockonObserveRequestAttributes) HasColour() bool {
+	if o != nil && o.Colour != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetColour gets a reference to the given string and assigns it to the Colour field.
+func (o *CreateBuyerLockonObserveRequestAttributes) SetColour(v string) {
+	o.Colour = &v
+}
+
+// GetTokens returns the Tokens field value if set, zero value otherwise.
+func (o *CreateBuyerLockonObserveRequestAttributes) GetTokens() []string {
+	if o == nil || o.Tokens == nil {
+		var ret []string
+		return ret
+	}
+	return o.Tokens
+}
+
+// GetTokensOk returns a tuple with the Tokens field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerLockonObserveRequestAttributes) GetTokensOk() ([]string, bool) {
+	if o == nil || o.Tokens == nil {
+		return nil, false
+	}
+	return o.Tokens, true
+}
+
+// HasTokens returns a boolean if a field has been set.
+func (o *CreateBuyerLockonObserveRequestAttributes) HasTokens() bool {
+	if o != nil && o.Tokens != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTokens gets a reference to the given []string and assigns it to the Tokens field.
+func (o *CreateBuyerLockonObserveRequestAttributes) SetTokens(v []string) {
+	o.Tokens = v
+}
+
+func (o CreateBuyerLockonObserveRequestAttributes) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Brand != nil {
+		toSerialize["brand"] = o.Brand
+	}
+	if o.Model != nil {
+		toSerialize["model"] = o.Model
+	}
+	if o.Size != nil {
+		toSerialize["size"] = o.Size
+	}
+	if o.Colour != nil {
+		toSerialize["colour"] = o.Colour
+	}
+	if o.Tokens != nil {
+		toSerialize["tokens"] = o.Tokens
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerLockonObserveRequestAttributes struct {
+	value *CreateBuyerLockonObserveRequestAttributes
+	isSet bool
+}
+
+func (v NullableCreateBuyerLockonObserveRequestAttributes) Get() *CreateBuyerLockonObserveRequestAttributes {
+	return v.value
+}
+
+func (v *NullableCreateBuyerLockonObserveRequestAttributes) Set(val *CreateBuyerLockonObserveRequestAttributes) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerLockonObserveRequestAttributes) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerLockonObserveRequestAttributes) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerLockonObserveRequestAttributes(val *CreateBuyerLockonObserveRequestAttributes) *NullableCreateBuyerLockonObserveRequestAttributes {
+	return &NullableCreateBuyerLockonObserveRequestAttributes{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerLockonObserveRequestAttributes) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerLockonObserveRequestAttributes) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateBuyerLockonRequest struct for CreateBuyerLockonRequest
+type CreateBuyerLockonRequest struct {
+	SessionId string `json:"sessionId"`
+}
+
+// NewCreateBuyerLockonRequest instantiates a new CreateBuyerLockonRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerLockonRequest(sessionId string) *CreateBuyerLockonRequest {
+	this := CreateBuyerLockonRequest{}
+	this.SessionId = sessionId
+	return &this
+}
+
+// NewCreateBuyerLockonRequestWithDefaults instantiates a new CreateBuyerLockonRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerLockonRequestWithDefaults() *CreateBuyerLockonRequest {
+	this := CreateBuyerLockonRequest{}
+	return &this
+}
+
+// GetSessionId returns the SessionId field value
+func (o *CreateBuyerLockonRequest) GetSessionId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SessionId
+}
+
+// GetSessionIdOk returns a tuple with the SessionId field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerLockonRequest) GetSessionIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SessionId, true
+}
+
+// SetSessionId sets field value
+func (o *CreateBuyerLockonRequest) SetSessionId(v string) {
+	o.SessionId = v
+}
+
+func (o CreateBuyerLockonRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["sessionId"] = o.SessionId
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerLockonRequest struct {
+	value *CreateBuyerLockonRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerLockonRequest) Get() *CreateBuyerLockonRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerLockonRequest) Set(val *CreateBuyerLockonRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerLockonRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerLockonRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerLockonRequest(val *CreateBuyerLockonRequest) *NullableCreateBuyerLockonRequest {
+	return &NullableCreateBuyerLockonRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerLockonRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerLockonRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

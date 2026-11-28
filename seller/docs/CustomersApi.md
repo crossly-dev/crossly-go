@@ -13,7 +13,9 @@ Method | HTTP request | Description
 [**CreateLoyaltyAirdropSubmit**](CustomersApi.md#CreateLoyaltyAirdropSubmit) | **Post** /v1/loyalty/airdrops/{id}/submit | Record the hash your wallet broadcast; Crossly reads the receipt (now, then on a schedule) and marks it sent or failed.
 [**CreateLoyaltyProgramInvite**](CustomersApi.md#CreateLoyaltyProgramInvite) | **Post** /v1/loyalty/program/invite | Invite Crossly buyers to your loyalty program by user id (up to 500); returns how many were newly invited.
 [**CreateLoyaltyProgramMemberOverride**](CustomersApi.md#CreateLoyaltyProgramMemberOverride) | **Post** /v1/loyalty/program/members/{id}/override | Pin a member to a tier (tierId null clears the pin), with a reason.
+[**CreateLoyaltyProgramMemberPoint**](CustomersApi.md#CreateLoyaltyProgramMemberPoint) | **Post** /v1/loyalty/program/members/{id}/points | Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.
 [**CreateLoyaltyTier**](CustomersApi.md#CreateLoyaltyTier) | **Post** /v1/loyalty/tiers | Add a tier: name, look, threshold and typed perks (% off, free shipping, early access, members-only listings, wholesale access, token gates, airdrops, Bucks, World items, event tickets, …).
+[**DeleteLoyaltyReward**](CustomersApi.md#DeleteLoyaltyReward) | **Delete** /v1/loyalty/rewards/{rewardId} | Take a reward off the shelf. Perks already redeemed stay with their buyers.
 [**DeleteLoyaltyTier**](CustomersApi.md#DeleteLoyaltyTier) | **Delete** /v1/loyalty/tiers/{id} | Delete a tier; its members are re-evaluated.
 [**GetCustomer**](CustomersApi.md#GetCustomer) | **Get** /v1/customers/{handle} | Get one customer: recent 50 orders, buyer profiles per platform, and stats over all of their orders.
 [**GetCustomerNote**](CustomersApi.md#GetCustomerNote) | **Get** /v1/customers/{handle}/notes | Your private notes on a customer (empty when none). Works before their first order.
@@ -25,17 +27,21 @@ Method | HTTP request | Description
 [**ListLoyaltyAirdrops**](CustomersApi.md#ListLoyaltyAirdrops) | **Get** /v1/loyalty/airdrops | NFT airdrops your loyalty tiers earned members: queued to send, submitted (waiting on the receipt), sent, failed (with why) or cancelled.
 [**ListLoyaltyMembers**](CustomersApi.md#ListLoyaltyMembers) | **Get** /v1/loyalty/members | Your loyalty club’s members, by spend with you.
 [**ListLoyaltyProgramInviteCandidates**](CustomersApi.md#ListLoyaltyProgramInviteCandidates) | **Get** /v1/loyalty/program/invite-candidates | Crossly buyers who bought from you and are not loyalty members yet (q searches by name): who you can invite.
+[**ListLoyaltyProgramMemberPoints**](CustomersApi.md#ListLoyaltyProgramMemberPoints) | **Get** /v1/loyalty/program/members/{id}/points | A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.
 [**ListLoyaltyProgramMembers**](CustomersApi.md#ListLoyaltyProgramMembers) | **Get** /v1/loyalty/program/members | Your loyalty members with tier, standing, grace and overrides; search, tier, status and sort filters.
+[**ListLoyaltyRewards**](CustomersApi.md#ListLoyaltyRewards) | **Get** /v1/loyalty/rewards | Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.
 [**UpdateCustomerNote**](CustomersApi.md#UpdateCustomerNote) | **Put** /v1/customers/{handle}/notes | Save your private notes on a customer (an empty string clears them).
 [**UpdateLoyaltyClub**](CustomersApi.md#UpdateLoyaltyClub) | **Put** /v1/loyalty/club | Create or update your loyalty club: name, on/off, and up to 6 spend tiers each with a discount (≤ 30%) and perks.
 [**UpdateLoyaltyProgram**](CustomersApi.md#UpdateLoyaltyProgram) | **Put** /v1/loyalty/program | Create or update your loyalty program settings.
+[**UpdateLoyaltyReward**](CustomersApi.md#UpdateLoyaltyReward) | **Put** /v1/loyalty/rewards | Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.
+[**UpdateLoyaltyRewardByRewardId**](CustomersApi.md#UpdateLoyaltyRewardByRewardId) | **Put** /v1/loyalty/rewards/{rewardId} | Add a reward to the shelf, or replace the one with this id.
 [**UpdateLoyaltyTier**](CustomersApi.md#UpdateLoyaltyTier) | **Put** /v1/loyalty/tiers/{id} | Replace a tier. Members holding it get the edited perks.
 
 
 
 ## CreateCustomerBulkDelete
 
-> CreateCustomerBulkDeleteResponse CreateCustomerBulkDelete(ctx).Execute()
+> CreateCustomerBulkDeleteResponse CreateCustomerBulkDelete(ctx).CreateCustomerBulkDeleteRequest(createCustomerBulkDeleteRequest).Execute()
 
 Bulk blocklist customer handles.
 
@@ -52,10 +58,11 @@ import (
 )
 
 func main() {
+    createCustomerBulkDeleteRequest := *openapiclient.NewCreateCustomerBulkDeleteRequest([]string{"Handles_example"}) // CreateCustomerBulkDeleteRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CustomersApi.CreateCustomerBulkDelete(context.Background()).Execute()
+    resp, r, err := apiClient.CustomersApi.CreateCustomerBulkDelete(context.Background()).CreateCustomerBulkDeleteRequest(createCustomerBulkDeleteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CustomersApi.CreateCustomerBulkDelete``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -67,12 +74,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCustomerBulkDeleteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCustomerBulkDeleteRequest** | **CreateCustomerBulkDeleteRequest** |  | 
 
 ### Return type
 
@@ -84,7 +95,7 @@ Other parameters are passed through a pointer to a apiCreateCustomerBulkDeleteRe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -93,7 +104,7 @@ Other parameters are passed through a pointer to a apiCreateCustomerBulkDeleteRe
 
 ## CreateCustomerBulkExport
 
-> string CreateCustomerBulkExport(ctx).Execute()
+> string CreateCustomerBulkExport(ctx).CreateCustomerBulkDeleteRequest(createCustomerBulkDeleteRequest).Execute()
 
 Bulk export aggregated customers as CSV.
 
@@ -110,10 +121,11 @@ import (
 )
 
 func main() {
+    createCustomerBulkDeleteRequest := *openapiclient.NewCreateCustomerBulkDeleteRequest([]string{"Handles_example"}) // CreateCustomerBulkDeleteRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CustomersApi.CreateCustomerBulkExport(context.Background()).Execute()
+    resp, r, err := apiClient.CustomersApi.CreateCustomerBulkExport(context.Background()).CreateCustomerBulkDeleteRequest(createCustomerBulkDeleteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CustomersApi.CreateCustomerBulkExport``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -125,12 +137,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCustomerBulkExportRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCustomerBulkDeleteRequest** | **CreateCustomerBulkDeleteRequest** |  | 
 
 ### Return type
 
@@ -142,8 +158,8 @@ Other parameters are passed through a pointer to a apiCreateCustomerBulkExportRe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
-- **Accept**: application/json
+- **Content-Type**: application/json
+- **Accept**: text/csv, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to README]](../README.md)
@@ -419,7 +435,7 @@ Name | Type | Description  | Notes
 
 ## CreateLoyaltyAirdropSubmit
 
-> LoyaltyAirdropResponse CreateLoyaltyAirdropSubmit(ctx, id).Execute()
+> LoyaltyAirdropResponse CreateLoyaltyAirdropSubmit(ctx, id).CreateLoyaltyAirdropSubmitRequest(createLoyaltyAirdropSubmitRequest).Execute()
 
 Record the hash your wallet broadcast; Crossly reads the receipt (now, then on a schedule) and marks it sent or failed.
 
@@ -437,10 +453,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createLoyaltyAirdropSubmitRequest := *openapiclient.NewCreateLoyaltyAirdropSubmitRequest() // CreateLoyaltyAirdropSubmitRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CustomersApi.CreateLoyaltyAirdropSubmit(context.Background(), id).Execute()
+    resp, r, err := apiClient.CustomersApi.CreateLoyaltyAirdropSubmit(context.Background(), id).CreateLoyaltyAirdropSubmitRequest(createLoyaltyAirdropSubmitRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CustomersApi.CreateLoyaltyAirdropSubmit``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -466,6 +483,7 @@ Other parameters are passed through a pointer to a apiCreateLoyaltyAirdropSubmit
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createLoyaltyAirdropSubmitRequest** | **CreateLoyaltyAirdropSubmitRequest** |  | 
 
 ### Return type
 
@@ -477,7 +495,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -486,7 +504,7 @@ Name | Type | Description  | Notes
 
 ## CreateLoyaltyProgramInvite
 
-> CreateLoyaltyProgramInviteResponse CreateLoyaltyProgramInvite(ctx).Execute()
+> CreateLoyaltyProgramInviteResponse CreateLoyaltyProgramInvite(ctx).CreateLoyaltyProgramInviteRequest(createLoyaltyProgramInviteRequest).Execute()
 
 Invite Crossly buyers to your loyalty program by user id (up to 500); returns how many were newly invited.
 
@@ -503,10 +521,11 @@ import (
 )
 
 func main() {
+    createLoyaltyProgramInviteRequest := *openapiclient.NewCreateLoyaltyProgramInviteRequest([]string{"BuyerUserIds_example"}) // CreateLoyaltyProgramInviteRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CustomersApi.CreateLoyaltyProgramInvite(context.Background()).Execute()
+    resp, r, err := apiClient.CustomersApi.CreateLoyaltyProgramInvite(context.Background()).CreateLoyaltyProgramInviteRequest(createLoyaltyProgramInviteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CustomersApi.CreateLoyaltyProgramInvite``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -518,12 +537,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateLoyaltyProgramInviteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLoyaltyProgramInviteRequest** | **CreateLoyaltyProgramInviteRequest** |  | 
 
 ### Return type
 
@@ -535,7 +558,7 @@ Other parameters are passed through a pointer to a apiCreateLoyaltyProgramInvite
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -544,7 +567,7 @@ Other parameters are passed through a pointer to a apiCreateLoyaltyProgramInvite
 
 ## CreateLoyaltyProgramMemberOverride
 
-> GetLoyaltyProgramMemberResponse CreateLoyaltyProgramMemberOverride(ctx, id).Execute()
+> GetLoyaltyProgramMemberResponse CreateLoyaltyProgramMemberOverride(ctx, id).CreateLoyaltyProgramMemberOverrideRequest(createLoyaltyProgramMemberOverrideRequest).Execute()
 
 Pin a member to a tier (tierId null clears the pin), with a reason.
 
@@ -562,10 +585,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createLoyaltyProgramMemberOverrideRequest := *openapiclient.NewCreateLoyaltyProgramMemberOverrideRequest("TierId_example") // CreateLoyaltyProgramMemberOverrideRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CustomersApi.CreateLoyaltyProgramMemberOverride(context.Background(), id).Execute()
+    resp, r, err := apiClient.CustomersApi.CreateLoyaltyProgramMemberOverride(context.Background(), id).CreateLoyaltyProgramMemberOverrideRequest(createLoyaltyProgramMemberOverrideRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CustomersApi.CreateLoyaltyProgramMemberOverride``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -591,6 +615,7 @@ Other parameters are passed through a pointer to a apiCreateLoyaltyProgramMember
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createLoyaltyProgramMemberOverrideRequest** | **CreateLoyaltyProgramMemberOverrideRequest** |  | 
 
 ### Return type
 
@@ -602,7 +627,76 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateLoyaltyProgramMemberPoint
+
+> CreateLoyaltyProgramMemberPointResponse CreateLoyaltyProgramMemberPoint(ctx, id).CreateLoyaltyProgramMemberPointRequest(createLoyaltyProgramMemberPointRequest).Execute()
+
+Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+    createLoyaltyProgramMemberPointRequest := *openapiclient.NewCreateLoyaltyProgramMemberPointRequest(float32(123)) // CreateLoyaltyProgramMemberPointRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.CustomersApi.CreateLoyaltyProgramMemberPoint(context.Background(), id).CreateLoyaltyProgramMemberPointRequest(createLoyaltyProgramMemberPointRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `CustomersApi.CreateLoyaltyProgramMemberPoint``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateLoyaltyProgramMemberPoint`: CreateLoyaltyProgramMemberPointResponse
+    fmt.Fprintf(os.Stdout, "Response from `CustomersApi.CreateLoyaltyProgramMemberPoint`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateLoyaltyProgramMemberPointRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **createLoyaltyProgramMemberPointRequest** | **CreateLoyaltyProgramMemberPointRequest** |  | 
+
+### Return type
+
+**CreateLoyaltyProgramMemberPointResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -653,6 +747,73 @@ Other parameters are passed through a pointer to a apiCreateLoyaltyTierRequest s
 ### Return type
 
 **CreateLoyaltyTierResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## DeleteLoyaltyReward
+
+> UpdateGroupBuyResponse DeleteLoyaltyReward(ctx, rewardId).Execute()
+
+Take a reward off the shelf. Perks already redeemed stay with their buyers.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    rewardId := "rewardId_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.CustomersApi.DeleteLoyaltyReward(context.Background(), rewardId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `CustomersApi.DeleteLoyaltyReward``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `DeleteLoyaltyReward`: UpdateGroupBuyResponse
+    fmt.Fprintf(os.Stdout, "Response from `CustomersApi.DeleteLoyaltyReward`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**rewardId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteLoyaltyRewardRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**UpdateGroupBuyResponse**
 
 ### Authorization
 
@@ -1178,7 +1339,7 @@ Other parameters are passed through a pointer to a apiListCustomersRequest struc
 
 ## ListLoyaltyAirdrops
 
-> ListLoyaltyAirdropsResponse ListLoyaltyAirdrops(ctx).Execute()
+> ListLoyaltyAirdropsResponse ListLoyaltyAirdrops(ctx).Status(status).Limit(limit).Execute()
 
 NFT airdrops your loyalty tiers earned members: queued to send, submitted (waiting on the receipt), sent, failed (with why) or cancelled.
 
@@ -1195,10 +1356,12 @@ import (
 )
 
 func main() {
+    status := "status_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CustomersApi.ListLoyaltyAirdrops(context.Background()).Execute()
+    resp, r, err := apiClient.CustomersApi.ListLoyaltyAirdrops(context.Background()).Status(status).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CustomersApi.ListLoyaltyAirdrops``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1210,12 +1373,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListLoyaltyAirdropsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -1350,6 +1518,73 @@ Other parameters are passed through a pointer to a apiListLoyaltyProgramInviteCa
 [[Back to README]](../README.md)
 
 
+## ListLoyaltyProgramMemberPoints
+
+> ListLoyaltyProgramMemberPointsResponse ListLoyaltyProgramMemberPoints(ctx, id).Execute()
+
+A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "id_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.CustomersApi.ListLoyaltyProgramMemberPoints(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `CustomersApi.ListLoyaltyProgramMemberPoints``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListLoyaltyProgramMemberPoints`: ListLoyaltyProgramMemberPointsResponse
+    fmt.Fprintf(os.Stdout, "Response from `CustomersApi.ListLoyaltyProgramMemberPoints`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListLoyaltyProgramMemberPointsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**ListLoyaltyProgramMemberPointsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## ListLoyaltyProgramMembers
 
 > ListLoyaltyProgramMembersResponse ListLoyaltyProgramMembers(ctx).Execute()
@@ -1394,6 +1629,64 @@ Other parameters are passed through a pointer to a apiListLoyaltyProgramMembersR
 ### Return type
 
 **ListLoyaltyProgramMembersResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListLoyaltyRewards
+
+> ListLoyaltyRewardsResponse ListLoyaltyRewards(ctx).Execute()
+
+Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.CustomersApi.ListLoyaltyRewards(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `CustomersApi.ListLoyaltyRewards``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListLoyaltyRewards`: ListLoyaltyRewardsResponse
+    fmt.Fprintf(os.Stdout, "Response from `CustomersApi.ListLoyaltyRewards`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListLoyaltyRewardsRequest struct via the builder pattern
+
+
+### Return type
+
+**ListLoyaltyRewardsResponse**
 
 ### Authorization
 
@@ -1479,7 +1772,7 @@ Name | Type | Description  | Notes
 
 ## UpdateLoyaltyClub
 
-> GetLoyaltyClubResponse UpdateLoyaltyClub(ctx).Execute()
+> GetLoyaltyClubResponse UpdateLoyaltyClub(ctx).UpdateLoyaltyClubRequest(updateLoyaltyClubRequest).Execute()
 
 Create or update your loyalty club: name, on/off, and up to 6 spend tiers each with a discount (≤ 30%) and perks.
 
@@ -1496,10 +1789,11 @@ import (
 )
 
 func main() {
+    updateLoyaltyClubRequest := *openapiclient.NewUpdateLoyaltyClubRequest("Name_example", []openapiclient.UpdateLoyaltyClubRequestTiers{*openapiclient.NewUpdateLoyaltyClubRequestTiers("Name_example", float32(123), float32(123))}) // UpdateLoyaltyClubRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CustomersApi.UpdateLoyaltyClub(context.Background()).Execute()
+    resp, r, err := apiClient.CustomersApi.UpdateLoyaltyClub(context.Background()).UpdateLoyaltyClubRequest(updateLoyaltyClubRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CustomersApi.UpdateLoyaltyClub``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1511,12 +1805,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateLoyaltyClubRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateLoyaltyClubRequest** | **UpdateLoyaltyClubRequest** |  | 
 
 ### Return type
 
@@ -1528,7 +1826,7 @@ Other parameters are passed through a pointer to a apiUpdateLoyaltyClubRequest s
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1579,6 +1877,136 @@ Other parameters are passed through a pointer to a apiUpdateLoyaltyProgramReques
 ### Return type
 
 **UpdateLoyaltyProgramResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateLoyaltyReward
+
+> ListLoyaltyRewardsResponse UpdateLoyaltyReward(ctx).UpdateLoyaltyRewardRequest(updateLoyaltyRewardRequest).Execute()
+
+Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    updateLoyaltyRewardRequest := *openapiclient.NewUpdateLoyaltyRewardRequest([]interface{}{nil}) // UpdateLoyaltyRewardRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.CustomersApi.UpdateLoyaltyReward(context.Background()).UpdateLoyaltyRewardRequest(updateLoyaltyRewardRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `CustomersApi.UpdateLoyaltyReward``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateLoyaltyReward`: ListLoyaltyRewardsResponse
+    fmt.Fprintf(os.Stdout, "Response from `CustomersApi.UpdateLoyaltyReward`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateLoyaltyRewardRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateLoyaltyRewardRequest** | **UpdateLoyaltyRewardRequest** |  | 
+
+### Return type
+
+**ListLoyaltyRewardsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateLoyaltyRewardByRewardId
+
+> UpdateLoyaltyRewardByRewardIdResponse UpdateLoyaltyRewardByRewardId(ctx, rewardId).Execute()
+
+Add a reward to the shelf, or replace the one with this id.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    rewardId := "rewardId_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.CustomersApi.UpdateLoyaltyRewardByRewardId(context.Background(), rewardId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `CustomersApi.UpdateLoyaltyRewardByRewardId``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateLoyaltyRewardByRewardId`: UpdateLoyaltyRewardByRewardIdResponse
+    fmt.Fprintf(os.Stdout, "Response from `CustomersApi.UpdateLoyaltyRewardByRewardId`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**rewardId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateLoyaltyRewardByRewardIdRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**UpdateLoyaltyRewardByRewardIdResponse**
 
 ### Authorization
 

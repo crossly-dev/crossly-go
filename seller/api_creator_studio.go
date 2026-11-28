@@ -29,45 +29,45 @@ var (
 // CreatorStudioApiService CreatorStudioApi service
 type CreatorStudioApiService service
 
-type ApiCreateCreatorCardSetRequest struct {
+type ApiCreateCreatorCardGameRequest struct {
 	ctx context.Context
 	ApiService *CreatorStudioApiService
 }
 
 
-func (r ApiCreateCreatorCardSetRequest) Execute() (*CreatorCardSetResponse, *http.Response, error) {
-	return r.ApiService.CreateCreatorCardSetExecute(r)
+func (r ApiCreateCreatorCardGameRequest) Execute() (*CreatorCardGameResponse, *http.Response, error) {
+	return r.ApiService.CreateCreatorCardGameExecute(r)
 }
 
 /*
-CreateCreatorCardSet Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
+CreateCreatorCardGame Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateCreatorCardSetRequest
+ @return ApiCreateCreatorCardGameRequest
 */
-func (a *CreatorStudioApiService) CreateCreatorCardSet(ctx context.Context) ApiCreateCreatorCardSetRequest {
-	return ApiCreateCreatorCardSetRequest{
+func (a *CreatorStudioApiService) CreateCreatorCardGame(ctx context.Context) ApiCreateCreatorCardGameRequest {
+	return ApiCreateCreatorCardGameRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreatorCardSetResponse
-func (a *CreatorStudioApiService) CreateCreatorCardSetExecute(r ApiCreateCreatorCardSetRequest) (*CreatorCardSetResponse, *http.Response, error) {
+//  @return CreatorCardGameResponse
+func (a *CreatorStudioApiService) CreateCreatorCardGameExecute(r ApiCreateCreatorCardGameRequest) (*CreatorCardGameResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *CreatorCardSetResponse
+		localVarReturnValue  *CreatorCardGameResponse
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CreatorStudioApiService.CreateCreatorCardSet")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CreatorStudioApiService.CreateCreatorCardGame")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/v1/creator/cards/sets"
+	localVarPath := localBasePath + "/v1/creator/cards/games"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -186,13 +186,504 @@ func (a *CreatorStudioApiService) CreateCreatorCardSetExecute(r ApiCreateCreator
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiCreateCreatorCardGameCheckRequest struct {
+	ctx context.Context
+	ApiService *CreatorStudioApiService
+	id string
+}
+
+
+func (r ApiCreateCreatorCardGameCheckRequest) Execute() (*CreatorCardGameResponse, *http.Response, error) {
+	return r.ApiService.CreateCreatorCardGameCheckExecute(r)
+}
+
+/*
+CreateCreatorCardGameCheck The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @return ApiCreateCreatorCardGameCheckRequest
+*/
+func (a *CreatorStudioApiService) CreateCreatorCardGameCheck(ctx context.Context, id string) ApiCreateCreatorCardGameCheckRequest {
+	return ApiCreateCreatorCardGameCheckRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return CreatorCardGameResponse
+func (a *CreatorStudioApiService) CreateCreatorCardGameCheckExecute(r ApiCreateCreatorCardGameCheckRequest) (*CreatorCardGameResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CreatorCardGameResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CreatorStudioApiService.CreateCreatorCardGameCheck")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/creator/cards/games/{id}/check"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiCreateCreatorCardGamePublishRequest struct {
+	ctx context.Context
+	ApiService *CreatorStudioApiService
+	id string
+}
+
+
+func (r ApiCreateCreatorCardGamePublishRequest) Execute() (*CreateCreatorCardGamePublishResponse, *http.Response, error) {
+	return r.ApiService.CreateCreatorCardGamePublishExecute(r)
+}
+
+/*
+CreateCreatorCardGamePublish Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @return ApiCreateCreatorCardGamePublishRequest
+*/
+func (a *CreatorStudioApiService) CreateCreatorCardGamePublish(ctx context.Context, id string) ApiCreateCreatorCardGamePublishRequest {
+	return ApiCreateCreatorCardGamePublishRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return CreateCreatorCardGamePublishResponse
+func (a *CreatorStudioApiService) CreateCreatorCardGamePublishExecute(r ApiCreateCreatorCardGamePublishRequest) (*CreateCreatorCardGamePublishResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CreateCreatorCardGamePublishResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CreatorStudioApiService.CreateCreatorCardGamePublish")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/creator/cards/games/{id}/publish"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiCreateCreatorCardSetRequest struct {
+	ctx context.Context
+	ApiService *CreatorStudioApiService
+	createCreatorCardSetRequest *CreateCreatorCardSetRequest
+}
+
+func (r ApiCreateCreatorCardSetRequest) CreateCreatorCardSetRequest(createCreatorCardSetRequest CreateCreatorCardSetRequest) ApiCreateCreatorCardSetRequest {
+	r.createCreatorCardSetRequest = &createCreatorCardSetRequest
+	return r
+}
+
+func (r ApiCreateCreatorCardSetRequest) Execute() (*CreatorCardSetResponse, *http.Response, error) {
+	return r.ApiService.CreateCreatorCardSetExecute(r)
+}
+
+/*
+CreateCreatorCardSet Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiCreateCreatorCardSetRequest
+*/
+func (a *CreatorStudioApiService) CreateCreatorCardSet(ctx context.Context) ApiCreateCreatorCardSetRequest {
+	return ApiCreateCreatorCardSetRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return CreatorCardSetResponse
+func (a *CreatorStudioApiService) CreateCreatorCardSetExecute(r ApiCreateCreatorCardSetRequest) (*CreatorCardSetResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CreatorCardSetResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CreatorStudioApiService.CreateCreatorCardSet")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/creator/cards/sets"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.createCreatorCardSetRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiCreateCreatorCardSetArtRequest struct {
 	ctx context.Context
 	ApiService *CreatorStudioApiService
 	id string
 	slug string
+	createCreatorCardSetArtRequest *CreateCreatorCardSetArtRequest
 }
 
+func (r ApiCreateCreatorCardSetArtRequest) CreateCreatorCardSetArtRequest(createCreatorCardSetArtRequest CreateCreatorCardSetArtRequest) ApiCreateCreatorCardSetArtRequest {
+	r.createCreatorCardSetArtRequest = &createCreatorCardSetArtRequest
+	return r
+}
 
 func (r ApiCreateCreatorCardSetArtRequest) Execute() (*CreatorCardSetResponse, *http.Response, error) {
 	return r.ApiService.CreateCreatorCardSetArtExecute(r)
@@ -239,7 +730,7 @@ func (a *CreatorStudioApiService) CreateCreatorCardSetArtExecute(r ApiCreateCrea
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -255,6 +746,8 @@ func (a *CreatorStudioApiService) CreateCreatorCardSetArtExecute(r ApiCreateCrea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCreatorCardSetArtRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -678,8 +1171,13 @@ type ApiCreateCreatorCreationSubmitRequest struct {
 	ApiService *CreatorStudioApiService
 	format string
 	id string
+	createCreatorCreationSubmitRequest *CreateCreatorCreationSubmitRequest
 }
 
+func (r ApiCreateCreatorCreationSubmitRequest) CreateCreatorCreationSubmitRequest(createCreatorCreationSubmitRequest CreateCreatorCreationSubmitRequest) ApiCreateCreatorCreationSubmitRequest {
+	r.createCreatorCreationSubmitRequest = &createCreatorCreationSubmitRequest
+	return r
+}
 
 func (r ApiCreateCreatorCreationSubmitRequest) Execute() (*CreateCreatorCreationSubmitResponse, *http.Response, error) {
 	return r.ApiService.CreateCreatorCreationSubmitExecute(r)
@@ -726,7 +1224,7 @@ func (a *CreatorStudioApiService) CreateCreatorCreationSubmitExecute(r ApiCreate
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -742,6 +1240,8 @@ func (a *CreatorStudioApiService) CreateCreatorCreationSubmitExecute(r ApiCreate
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCreatorCreationSubmitRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -841,8 +1341,13 @@ func (a *CreatorStudioApiService) CreateCreatorCreationSubmitExecute(r ApiCreate
 type ApiCreateCreatorImportRequest struct {
 	ctx context.Context
 	ApiService *CreatorStudioApiService
+	createCreatorImportRequest *CreateCreatorImportRequest
 }
 
+func (r ApiCreateCreatorImportRequest) CreateCreatorImportRequest(createCreatorImportRequest CreateCreatorImportRequest) ApiCreateCreatorImportRequest {
+	r.createCreatorImportRequest = &createCreatorImportRequest
+	return r
+}
 
 func (r ApiCreateCreatorImportRequest) Execute() (*GetCreatorImportResponse, *http.Response, error) {
 	return r.ApiService.CreateCreatorImportExecute(r)
@@ -883,7 +1388,7 @@ func (a *CreatorStudioApiService) CreateCreatorImportExecute(r ApiCreateCreatorI
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -899,6 +1404,8 @@ func (a *CreatorStudioApiService) CreateCreatorImportExecute(r ApiCreateCreatorI
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCreatorImportRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1159,8 +1666,13 @@ func (a *CreatorStudioApiService) CreateCreatorImportCommitExecute(r ApiCreateCr
 type ApiCreateCreatorItemModelRequest struct {
 	ctx context.Context
 	ApiService *CreatorStudioApiService
+	createCreatorItemModelRequest *CreateCreatorItemModelRequest
 }
 
+func (r ApiCreateCreatorItemModelRequest) CreateCreatorItemModelRequest(createCreatorItemModelRequest CreateCreatorItemModelRequest) ApiCreateCreatorItemModelRequest {
+	r.createCreatorItemModelRequest = &createCreatorItemModelRequest
+	return r
+}
 
 func (r ApiCreateCreatorItemModelRequest) Execute() (*CreatorItemModelResponse, *http.Response, error) {
 	return r.ApiService.CreateCreatorItemModelExecute(r)
@@ -1201,7 +1713,7 @@ func (a *CreatorStudioApiService) CreateCreatorItemModelExecute(r ApiCreateCreat
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1217,6 +1729,8 @@ func (a *CreatorStudioApiService) CreateCreatorItemModelExecute(r ApiCreateCreat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCreatorItemModelRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1316,8 +1830,13 @@ func (a *CreatorStudioApiService) CreateCreatorItemModelExecute(r ApiCreateCreat
 type ApiCreateCreatorItemModelCheckRequest struct {
 	ctx context.Context
 	ApiService *CreatorStudioApiService
+	createCreatorItemModelCheckRequest *CreateCreatorItemModelCheckRequest
 }
 
+func (r ApiCreateCreatorItemModelCheckRequest) CreateCreatorItemModelCheckRequest(createCreatorItemModelCheckRequest CreateCreatorItemModelCheckRequest) ApiCreateCreatorItemModelCheckRequest {
+	r.createCreatorItemModelCheckRequest = &createCreatorItemModelCheckRequest
+	return r
+}
 
 func (r ApiCreateCreatorItemModelCheckRequest) Execute() (*CreateCreatorItemModelCheckResponse, *http.Response, error) {
 	return r.ApiService.CreateCreatorItemModelCheckExecute(r)
@@ -1358,7 +1877,7 @@ func (a *CreatorStudioApiService) CreateCreatorItemModelCheckExecute(r ApiCreate
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1374,6 +1893,8 @@ func (a *CreatorStudioApiService) CreateCreatorItemModelCheckExecute(r ApiCreate
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCreatorItemModelCheckRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1634,8 +2155,13 @@ func (a *CreatorStudioApiService) CreateCreatorItemModelSubmitExecute(r ApiCreat
 type ApiCreateCreatorItemPreviewRequest struct {
 	ctx context.Context
 	ApiService *CreatorStudioApiService
+	createCreatorCardSetArtRequest *CreateCreatorCardSetArtRequest
 }
 
+func (r ApiCreateCreatorItemPreviewRequest) CreateCreatorCardSetArtRequest(createCreatorCardSetArtRequest CreateCreatorCardSetArtRequest) ApiCreateCreatorItemPreviewRequest {
+	r.createCreatorCardSetArtRequest = &createCreatorCardSetArtRequest
+	return r
+}
 
 func (r ApiCreateCreatorItemPreviewRequest) Execute() (*CreateCreatorItemPreviewResponse, *http.Response, error) {
 	return r.ApiService.CreateCreatorItemPreviewExecute(r)
@@ -1676,7 +2202,7 @@ func (a *CreatorStudioApiService) CreateCreatorItemPreviewExecute(r ApiCreateCre
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1692,6 +2218,8 @@ func (a *CreatorStudioApiService) CreateCreatorItemPreviewExecute(r ApiCreateCre
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCreatorCardSetArtRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1791,8 +2319,13 @@ func (a *CreatorStudioApiService) CreateCreatorItemPreviewExecute(r ApiCreateCre
 type ApiCreateCreatorItemWearableRequest struct {
 	ctx context.Context
 	ApiService *CreatorStudioApiService
+	createCreatorItemWearableRequest *CreateCreatorItemWearableRequest
 }
 
+func (r ApiCreateCreatorItemWearableRequest) CreateCreatorItemWearableRequest(createCreatorItemWearableRequest CreateCreatorItemWearableRequest) ApiCreateCreatorItemWearableRequest {
+	r.createCreatorItemWearableRequest = &createCreatorItemWearableRequest
+	return r
+}
 
 func (r ApiCreateCreatorItemWearableRequest) Execute() (*CreatorItemWearableResponse, *http.Response, error) {
 	return r.ApiService.CreateCreatorItemWearableExecute(r)
@@ -1833,7 +2366,7 @@ func (a *CreatorStudioApiService) CreateCreatorItemWearableExecute(r ApiCreateCr
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1849,6 +2382,8 @@ func (a *CreatorStudioApiService) CreateCreatorItemWearableExecute(r ApiCreateCr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCreatorItemWearableRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1949,8 +2484,13 @@ type ApiCreateCreatorItemWearableSubmitRequest struct {
 	ctx context.Context
 	ApiService *CreatorStudioApiService
 	id string
+	createCreatorItemWearableSubmitRequest *CreateCreatorItemWearableSubmitRequest
 }
 
+func (r ApiCreateCreatorItemWearableSubmitRequest) CreateCreatorItemWearableSubmitRequest(createCreatorItemWearableSubmitRequest CreateCreatorItemWearableSubmitRequest) ApiCreateCreatorItemWearableSubmitRequest {
+	r.createCreatorItemWearableSubmitRequest = &createCreatorItemWearableSubmitRequest
+	return r
+}
 
 func (r ApiCreateCreatorItemWearableSubmitRequest) Execute() (*CreatorItemWearableResponse, *http.Response, error) {
 	return r.ApiService.CreateCreatorItemWearableSubmitExecute(r)
@@ -1994,7 +2534,7 @@ func (a *CreatorStudioApiService) CreateCreatorItemWearableSubmitExecute(r ApiCr
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2010,6 +2550,8 @@ func (a *CreatorStudioApiService) CreateCreatorItemWearableSubmitExecute(r ApiCr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCreatorItemWearableSubmitRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2110,8 +2652,13 @@ type ApiCreateCreatorReviewHideRequest struct {
 	ctx context.Context
 	ApiService *CreatorStudioApiService
 	reviewId string
+	reasonRequest2 *ReasonRequest2
 }
 
+func (r ApiCreateCreatorReviewHideRequest) ReasonRequest2(reasonRequest2 ReasonRequest2) ApiCreateCreatorReviewHideRequest {
+	r.reasonRequest2 = &reasonRequest2
+	return r
+}
 
 func (r ApiCreateCreatorReviewHideRequest) Execute() (*CreatorReviewResponse, *http.Response, error) {
 	return r.ApiService.CreateCreatorReviewHideExecute(r)
@@ -2155,7 +2702,7 @@ func (a *CreatorStudioApiService) CreateCreatorReviewHideExecute(r ApiCreateCrea
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2171,6 +2718,8 @@ func (a *CreatorStudioApiService) CreateCreatorReviewHideExecute(r ApiCreateCrea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.reasonRequest2
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2271,8 +2820,13 @@ type ApiCreateCreatorReviewReplyRequest struct {
 	ctx context.Context
 	ApiService *CreatorStudioApiService
 	reviewId string
+	createCreatorReviewReplyRequest *CreateCreatorReviewReplyRequest
 }
 
+func (r ApiCreateCreatorReviewReplyRequest) CreateCreatorReviewReplyRequest(createCreatorReviewReplyRequest CreateCreatorReviewReplyRequest) ApiCreateCreatorReviewReplyRequest {
+	r.createCreatorReviewReplyRequest = &createCreatorReviewReplyRequest
+	return r
+}
 
 func (r ApiCreateCreatorReviewReplyRequest) Execute() (*CreatorReviewResponse, *http.Response, error) {
 	return r.ApiService.CreateCreatorReviewReplyExecute(r)
@@ -2316,7 +2870,7 @@ func (a *CreatorStudioApiService) CreateCreatorReviewReplyExecute(r ApiCreateCre
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2332,6 +2886,8 @@ func (a *CreatorStudioApiService) CreateCreatorReviewReplyExecute(r ApiCreateCre
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCreatorReviewReplyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2432,8 +2988,13 @@ type ApiCreateCreatorReviewReportRequest struct {
 	ctx context.Context
 	ApiService *CreatorStudioApiService
 	reviewId string
+	reasonRequest *ReasonRequest
 }
 
+func (r ApiCreateCreatorReviewReportRequest) ReasonRequest(reasonRequest ReasonRequest) ApiCreateCreatorReviewReportRequest {
+	r.reasonRequest = &reasonRequest
+	return r
+}
 
 func (r ApiCreateCreatorReviewReportRequest) Execute() (*CreatorReviewResponse, *http.Response, error) {
 	return r.ApiService.CreateCreatorReviewReportExecute(r)
@@ -2477,7 +3038,7 @@ func (a *CreatorStudioApiService) CreateCreatorReviewReportExecute(r ApiCreateCr
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2493,6 +3054,8 @@ func (a *CreatorStudioApiService) CreateCreatorReviewReportExecute(r ApiCreateCr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.reasonRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2748,6 +3311,156 @@ func (a *CreatorStudioApiService) CreateCreatorReviewUnhideExecute(r ApiCreateCr
 	}
 
 	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDeleteCreatorCardGameRequest struct {
+	ctx context.Context
+	ApiService *CreatorStudioApiService
+	id string
+}
+
+
+func (r ApiDeleteCreatorCardGameRequest) Execute() (*http.Response, error) {
+	return r.ApiService.DeleteCreatorCardGameExecute(r)
+}
+
+/*
+DeleteCreatorCardGame Delete a composed card game that was never published.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @return ApiDeleteCreatorCardGameRequest
+*/
+func (a *CreatorStudioApiService) DeleteCreatorCardGame(ctx context.Context, id string) ApiDeleteCreatorCardGameRequest {
+	return ApiDeleteCreatorCardGameRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+func (a *CreatorStudioApiService) DeleteCreatorCardGameExecute(r ApiDeleteCreatorCardGameRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CreatorStudioApiService.DeleteCreatorCardGame")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/creator/cards/games/{id}"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
 }
 
 type ApiDeleteCreatorCardSetRequest struct {
@@ -3198,6 +3911,167 @@ func (a *CreatorStudioApiService) DeleteCreatorItemWearableExecute(r ApiDeleteCr
 	}
 
 	return localVarHTTPResponse, nil
+}
+
+type ApiGetCreatorCardGameRequest struct {
+	ctx context.Context
+	ApiService *CreatorStudioApiService
+	id string
+}
+
+
+func (r ApiGetCreatorCardGameRequest) Execute() (*CreatorCardGameResponse, *http.Response, error) {
+	return r.ApiService.GetCreatorCardGameExecute(r)
+}
+
+/*
+GetCreatorCardGame One composed card game with its check: issues by field and conformance problems.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @return ApiGetCreatorCardGameRequest
+*/
+func (a *CreatorStudioApiService) GetCreatorCardGame(ctx context.Context, id string) ApiGetCreatorCardGameRequest {
+	return ApiGetCreatorCardGameRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return CreatorCardGameResponse
+func (a *CreatorStudioApiService) GetCreatorCardGameExecute(r ApiGetCreatorCardGameRequest) (*CreatorCardGameResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CreatorCardGameResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CreatorStudioApiService.GetCreatorCardGame")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/creator/cards/games/{id}"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
 type ApiGetCreatorCardSetRequest struct {
@@ -5828,6 +6702,163 @@ func (a *CreatorStudioApiService) GetCreatorTemplateZipExecute(r ApiGetCreatorTe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiListCreatorCardGamesRequest struct {
+	ctx context.Context
+	ApiService *CreatorStudioApiService
+}
+
+
+func (r ApiListCreatorCardGamesRequest) Execute() (*ListCreatorCardGamesResponse, *http.Response, error) {
+	return r.ApiService.ListCreatorCardGamesExecute(r)
+}
+
+/*
+ListCreatorCardGames Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiListCreatorCardGamesRequest
+*/
+func (a *CreatorStudioApiService) ListCreatorCardGames(ctx context.Context) ApiListCreatorCardGamesRequest {
+	return ApiListCreatorCardGamesRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return ListCreatorCardGamesResponse
+func (a *CreatorStudioApiService) ListCreatorCardGamesExecute(r ApiListCreatorCardGamesRequest) (*ListCreatorCardGamesResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListCreatorCardGamesResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CreatorStudioApiService.ListCreatorCardGames")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/creator/cards/games"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiListCreatorCardSetsRequest struct {
 	ctx context.Context
 	ApiService *CreatorStudioApiService
@@ -5990,8 +7021,18 @@ type ApiListCreatorCreationReviewsRequest struct {
 	ApiService *CreatorStudioApiService
 	format string
 	id string
+	cursor *string
+	limit *float32
 }
 
+func (r ApiListCreatorCreationReviewsRequest) Cursor(cursor string) ApiListCreatorCreationReviewsRequest {
+	r.cursor = &cursor
+	return r
+}
+func (r ApiListCreatorCreationReviewsRequest) Limit(limit float32) ApiListCreatorCreationReviewsRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListCreatorCreationReviewsRequest) Execute() (*ListCreatorCreationReviewsResponse, *http.Response, error) {
 	return r.ApiService.ListCreatorCreationReviewsExecute(r)
@@ -6037,6 +7078,12 @@ func (a *CreatorStudioApiService) ListCreatorCreationReviewsExecute(r ApiListCre
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.cursor != nil {
+		localVarQueryParams.Add("cursor", parameterToString(*r.cursor, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6153,8 +7200,33 @@ func (a *CreatorStudioApiService) ListCreatorCreationReviewsExecute(r ApiListCre
 type ApiListCreatorCreationsRequest struct {
 	ctx context.Context
 	ApiService *CreatorStudioApiService
+	kind *string
+	format *string
+	status *string
+	collection *string
+	q *string
 }
 
+func (r ApiListCreatorCreationsRequest) Kind(kind string) ApiListCreatorCreationsRequest {
+	r.kind = &kind
+	return r
+}
+func (r ApiListCreatorCreationsRequest) Format(format string) ApiListCreatorCreationsRequest {
+	r.format = &format
+	return r
+}
+func (r ApiListCreatorCreationsRequest) Status(status string) ApiListCreatorCreationsRequest {
+	r.status = &status
+	return r
+}
+func (r ApiListCreatorCreationsRequest) Collection(collection string) ApiListCreatorCreationsRequest {
+	r.collection = &collection
+	return r
+}
+func (r ApiListCreatorCreationsRequest) Q(q string) ApiListCreatorCreationsRequest {
+	r.q = &q
+	return r
+}
 
 func (r ApiListCreatorCreationsRequest) Execute() (*ListCreatorCreationsResponse, *http.Response, error) {
 	return r.ApiService.ListCreatorCreationsExecute(r)
@@ -6194,6 +7266,21 @@ func (a *CreatorStudioApiService) ListCreatorCreationsExecute(r ApiListCreatorCr
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.kind != nil {
+		localVarQueryParams.Add("kind", parameterToString(*r.kind, ""))
+	}
+	if r.format != nil {
+		localVarQueryParams.Add("format", parameterToString(*r.format, ""))
+	}
+	if r.status != nil {
+		localVarQueryParams.Add("status", parameterToString(*r.status, ""))
+	}
+	if r.collection != nil {
+		localVarQueryParams.Add("collection", parameterToString(*r.collection, ""))
+	}
+	if r.q != nil {
+		localVarQueryParams.Add("q", parameterToString(*r.q, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -7417,6 +8504,167 @@ func (a *CreatorStudioApiService) ListCreatorReviewsExecute(r ApiListCreatorRevi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiUpdateCreatorCardGameRequest struct {
+	ctx context.Context
+	ApiService *CreatorStudioApiService
+	id string
+}
+
+
+func (r ApiUpdateCreatorCardGameRequest) Execute() (*CreatorCardGameResponse, *http.Response, error) {
+	return r.ApiService.UpdateCreatorCardGameExecute(r)
+}
+
+/*
+UpdateCreatorCardGame Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @return ApiUpdateCreatorCardGameRequest
+*/
+func (a *CreatorStudioApiService) UpdateCreatorCardGame(ctx context.Context, id string) ApiUpdateCreatorCardGameRequest {
+	return ApiUpdateCreatorCardGameRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return CreatorCardGameResponse
+func (a *CreatorStudioApiService) UpdateCreatorCardGameExecute(r ApiUpdateCreatorCardGameRequest) (*CreatorCardGameResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CreatorCardGameResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CreatorStudioApiService.UpdateCreatorCardGame")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/creator/cards/games/{id}"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiUpdateCreatorCardSetRequest struct {
 	ctx context.Context
 	ApiService *CreatorStudioApiService
@@ -7743,8 +8991,13 @@ type ApiUpdateCreatorItemWearableRequest struct {
 	ctx context.Context
 	ApiService *CreatorStudioApiService
 	id string
+	updateCreatorItemWearableRequest *UpdateCreatorItemWearableRequest
 }
 
+func (r ApiUpdateCreatorItemWearableRequest) UpdateCreatorItemWearableRequest(updateCreatorItemWearableRequest UpdateCreatorItemWearableRequest) ApiUpdateCreatorItemWearableRequest {
+	r.updateCreatorItemWearableRequest = &updateCreatorItemWearableRequest
+	return r
+}
 
 func (r ApiUpdateCreatorItemWearableRequest) Execute() (*CreatorItemWearableResponse, *http.Response, error) {
 	return r.ApiService.UpdateCreatorItemWearableExecute(r)
@@ -7788,7 +9041,7 @@ func (a *CreatorStudioApiService) UpdateCreatorItemWearableExecute(r ApiUpdateCr
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -7804,6 +9057,8 @@ func (a *CreatorStudioApiService) UpdateCreatorItemWearableExecute(r ApiUpdateCr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateCreatorItemWearableRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

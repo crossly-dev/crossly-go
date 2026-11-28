@@ -18,13 +18,14 @@ Method | HTTP request | Description
 [**ListLookbookCampaigns**](LookbooksApi.md#ListLookbookCampaigns) | **Get** /v1/lookbook-campaigns | Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
 [**ListLookbooks**](LookbooksApi.md#ListLookbooks) | **Get** /v1/lookbooks | Your lookbooks: id, slug, title, published, current design version and item count.
 [**ListPrintMailJobs**](LookbooksApi.md#ListPrintMailJobs) | **Get** /v1/print-mail/jobs | Print-and-mail jobs (beta): provider, format, pieces, estimate, status and per-piece results.
+[**UpdateEmailProviderUs**](LookbooksApi.md#UpdateEmailProviderUs) | **Put** /v1/email-providers/{id}/uses | Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices &#x3D; wholesale invoices and quotes, receipts &#x3D; other buyer notices, sent from this address instead of from Crossly.
 [**UpdateLookbookDesign**](LookbooksApi.md#UpdateLookbookDesign) | **Put** /v1/lookbooks/{id}/design | Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
 
 
 
 ## CreateLookbook
 
-> CreateLookbookResponse CreateLookbook(ctx).Execute()
+> CreateLookbookResponse CreateLookbook(ctx).CreateLookbookRequest(createLookbookRequest).Execute()
 
 Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
 
@@ -41,10 +42,11 @@ import (
 )
 
 func main() {
+    createLookbookRequest := *openapiclient.NewCreateLookbookRequest("Title_example") // CreateLookbookRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.LookbooksApi.CreateLookbook(context.Background()).Execute()
+    resp, r, err := apiClient.LookbooksApi.CreateLookbook(context.Background()).CreateLookbookRequest(createLookbookRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `LookbooksApi.CreateLookbook``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -56,12 +58,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateLookbookRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLookbookRequest** | **CreateLookbookRequest** |  | 
 
 ### Return type
 
@@ -73,7 +79,7 @@ Other parameters are passed through a pointer to a apiCreateLookbookRequest stru
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -82,7 +88,7 @@ Other parameters are passed through a pointer to a apiCreateLookbookRequest stru
 
 ## CreateLookbookCampaign
 
-> LookbookCampaignResponse CreateLookbookCampaign(ctx).Execute()
+> LookbookCampaignResponse CreateLookbookCampaign(ctx).CreateLookbookCampaignRequest(createLookbookCampaignRequest).Execute()
 
 Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
 
@@ -99,10 +105,11 @@ import (
 )
 
 func main() {
+    createLookbookCampaignRequest := *openapiclient.NewCreateLookbookCampaignRequest("CollectionId_example", "Subject_example", "FooterAddress_example", *openapiclient.NewCreateLookbookCampaignRequestAudience("Kind_example")) // CreateLookbookCampaignRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.LookbooksApi.CreateLookbookCampaign(context.Background()).Execute()
+    resp, r, err := apiClient.LookbooksApi.CreateLookbookCampaign(context.Background()).CreateLookbookCampaignRequest(createLookbookCampaignRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `LookbooksApi.CreateLookbookCampaign``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -114,12 +121,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateLookbookCampaignRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLookbookCampaignRequest** | **CreateLookbookCampaignRequest** |  | 
 
 ### Return type
 
@@ -131,7 +142,7 @@ Other parameters are passed through a pointer to a apiCreateLookbookCampaignRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -207,7 +218,7 @@ Name | Type | Description  | Notes
 
 ## CreateLookbookCampaignPreview
 
-> CreateLookbookCampaignPreviewResponse CreateLookbookCampaignPreview(ctx).Execute()
+> CreateLookbookCampaignPreviewResponse CreateLookbookCampaignPreview(ctx).CreateLookbookCampaignRequest(createLookbookCampaignRequest).Execute()
 
 Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
 
@@ -224,10 +235,11 @@ import (
 )
 
 func main() {
+    createLookbookCampaignRequest := *openapiclient.NewCreateLookbookCampaignRequest("CollectionId_example", "Subject_example", "FooterAddress_example", *openapiclient.NewCreateLookbookCampaignRequestAudience("Kind_example")) // CreateLookbookCampaignRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.LookbooksApi.CreateLookbookCampaignPreview(context.Background()).Execute()
+    resp, r, err := apiClient.LookbooksApi.CreateLookbookCampaignPreview(context.Background()).CreateLookbookCampaignRequest(createLookbookCampaignRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `LookbooksApi.CreateLookbookCampaignPreview``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -239,12 +251,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateLookbookCampaignPreviewRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLookbookCampaignRequest** | **CreateLookbookCampaignRequest** |  | 
 
 ### Return type
 
@@ -256,7 +272,7 @@ Other parameters are passed through a pointer to a apiCreateLookbookCampaignPrev
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -265,7 +281,7 @@ Other parameters are passed through a pointer to a apiCreateLookbookCampaignPrev
 
 ## CreateLookbookShareLink
 
-> CreateLookbookShareLinkResponse CreateLookbookShareLink(ctx, id).Execute()
+> CreateLookbookShareLinkResponse CreateLookbookShareLink(ctx, id).CreateLookbookShareLinkRequest(createLookbookShareLinkRequest).Execute()
 
 Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
 
@@ -283,10 +299,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createLookbookShareLinkRequest := *openapiclient.NewCreateLookbookShareLinkRequest("Role_example") // CreateLookbookShareLinkRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.LookbooksApi.CreateLookbookShareLink(context.Background(), id).Execute()
+    resp, r, err := apiClient.LookbooksApi.CreateLookbookShareLink(context.Background(), id).CreateLookbookShareLinkRequest(createLookbookShareLinkRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `LookbooksApi.CreateLookbookShareLink``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -312,6 +329,7 @@ Other parameters are passed through a pointer to a apiCreateLookbookShareLinkReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createLookbookShareLinkRequest** | **CreateLookbookShareLinkRequest** |  | 
 
 ### Return type
 
@@ -323,7 +341,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -332,7 +350,7 @@ Name | Type | Description  | Notes
 
 ## CreatePrintMailJob
 
-> CreatePrintMailJobResponse CreatePrintMailJob(ctx).Execute()
+> CreatePrintMailJobResponse CreatePrintMailJob(ctx).CreatePrintMailJobRequest(createPrintMailJobRequest).Execute()
 
 Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
 
@@ -349,10 +367,11 @@ import (
 )
 
 func main() {
+    createPrintMailJobRequest := *openapiclient.NewCreatePrintMailJobRequest("CollectionId_example", "CredentialId_example", "Format_example") // CreatePrintMailJobRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.LookbooksApi.CreatePrintMailJob(context.Background()).Execute()
+    resp, r, err := apiClient.LookbooksApi.CreatePrintMailJob(context.Background()).CreatePrintMailJobRequest(createPrintMailJobRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `LookbooksApi.CreatePrintMailJob``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -364,12 +383,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreatePrintMailJobRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createPrintMailJobRequest** | **CreatePrintMailJobRequest** |  | 
 
 ### Return type
 
@@ -381,7 +404,7 @@ Other parameters are passed through a pointer to a apiCreatePrintMailJobRequest 
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -390,7 +413,7 @@ Other parameters are passed through a pointer to a apiCreatePrintMailJobRequest 
 
 ## CreatePrintMailJobConfirm
 
-> CreatePrintMailJobConfirmResponse CreatePrintMailJobConfirm(ctx, id).Execute()
+> CreatePrintMailJobConfirmResponse CreatePrintMailJobConfirm(ctx, id).CreatePrintMailJobConfirmRequest(createPrintMailJobConfirmRequest).Execute()
 
 Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job's piece count. Your Lob or PostGrid account is billed.
 
@@ -408,10 +431,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createPrintMailJobConfirmRequest := *openapiclient.NewCreatePrintMailJobConfirmRequest(false, float32(123)) // CreatePrintMailJobConfirmRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.LookbooksApi.CreatePrintMailJobConfirm(context.Background(), id).Execute()
+    resp, r, err := apiClient.LookbooksApi.CreatePrintMailJobConfirm(context.Background(), id).CreatePrintMailJobConfirmRequest(createPrintMailJobConfirmRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `LookbooksApi.CreatePrintMailJobConfirm``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -437,6 +461,7 @@ Other parameters are passed through a pointer to a apiCreatePrintMailJobConfirmR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createPrintMailJobConfirmRequest** | **CreatePrintMailJobConfirmRequest** |  | 
 
 ### Return type
 
@@ -448,7 +473,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -649,7 +674,7 @@ Other parameters are passed through a pointer to a apiListEmailProvidersRequest 
 
 ## ListLookbookCampaignRecipients
 
-> ListLookbookCampaignRecipientsResponse ListLookbookCampaignRecipients(ctx, id).Execute()
+> ListLookbookCampaignRecipientsResponse ListLookbookCampaignRecipients(ctx, id).Status(status).Page(page).Limit(limit).Execute()
 
 Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
 
@@ -667,10 +692,13 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    status := "status_example" // string |  (optional)
+    page := float32(8.14) // float32 |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.LookbooksApi.ListLookbookCampaignRecipients(context.Background(), id).Execute()
+    resp, r, err := apiClient.LookbooksApi.ListLookbookCampaignRecipients(context.Background(), id).Status(status).Page(page).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `LookbooksApi.ListLookbookCampaignRecipients``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -696,6 +724,9 @@ Other parameters are passed through a pointer to a apiListLookbookCampaignRecipi
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **status** | **string** |  | 
+ **page** | **float32** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -716,7 +747,7 @@ Name | Type | Description  | Notes
 
 ## ListLookbookCampaigns
 
-> ListLookbookCampaignsResponse ListLookbookCampaigns(ctx).Execute()
+> ListLookbookCampaignsResponse ListLookbookCampaigns(ctx).CollectionId(collectionId).Execute()
 
 Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
 
@@ -733,10 +764,11 @@ import (
 )
 
 func main() {
+    collectionId := "collectionId_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.LookbooksApi.ListLookbookCampaigns(context.Background()).Execute()
+    resp, r, err := apiClient.LookbooksApi.ListLookbookCampaigns(context.Background()).CollectionId(collectionId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `LookbooksApi.ListLookbookCampaigns``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -748,12 +780,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListLookbookCampaignsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **collectionId** | **string** |  | 
 
 ### Return type
 
@@ -888,9 +924,78 @@ Other parameters are passed through a pointer to a apiListPrintMailJobsRequest s
 [[Back to README]](../README.md)
 
 
+## UpdateEmailProviderUs
+
+> UpdateEmailProviderUsResponse UpdateEmailProviderUs(ctx, id).UpdateEmailProviderUsRequest(updateEmailProviderUsRequest).Execute()
+
+Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices = wholesale invoices and quotes, receipts = other buyer notices, sent from this address instead of from Crossly.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateEmailProviderUsRequest := *openapiclient.NewUpdateEmailProviderUsRequest([]openapiclient.UpdateEmailProviderUsRequestUsesItem{openapiclient.UpdateEmailProviderUsRequestUsesItem("invoices")}) // UpdateEmailProviderUsRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.LookbooksApi.UpdateEmailProviderUs(context.Background(), id).UpdateEmailProviderUsRequest(updateEmailProviderUsRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `LookbooksApi.UpdateEmailProviderUs``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateEmailProviderUs`: UpdateEmailProviderUsResponse
+    fmt.Fprintf(os.Stdout, "Response from `LookbooksApi.UpdateEmailProviderUs`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateEmailProviderUsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **updateEmailProviderUsRequest** | **UpdateEmailProviderUsRequest** |  | 
+
+### Return type
+
+**UpdateEmailProviderUsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## UpdateLookbookDesign
 
-> UpdateLookbookDesignResponse UpdateLookbookDesign(ctx, id).Execute()
+> UpdateLookbookDesignResponse UpdateLookbookDesign(ctx, id).UpdateLookbookDesignRequest(updateLookbookDesignRequest).Execute()
 
 Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
 
@@ -908,10 +1013,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateLookbookDesignRequest := *openapiclient.NewUpdateLookbookDesignRequest(interface{}(123)) // UpdateLookbookDesignRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.LookbooksApi.UpdateLookbookDesign(context.Background(), id).Execute()
+    resp, r, err := apiClient.LookbooksApi.UpdateLookbookDesign(context.Background(), id).UpdateLookbookDesignRequest(updateLookbookDesignRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `LookbooksApi.UpdateLookbookDesign``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -937,6 +1043,7 @@ Other parameters are passed through a pointer to a apiUpdateLookbookDesignReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateLookbookDesignRequest** | **UpdateLookbookDesignRequest** |  | 
 
 ### Return type
 
@@ -948,7 +1055,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

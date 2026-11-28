@@ -12,7 +12,3791 @@ package crossly
 
 import (
 	"encoding/json"
+	"fmt"
 )
+
+// GetFundingStatementResponse struct for GetFundingStatementResponse
+type GetFundingStatementResponse struct {
+	Data GetFundingStatementResponseData `json:"data"`
+}
+
+// NewGetFundingStatementResponse instantiates a new GetFundingStatementResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetFundingStatementResponse(data GetFundingStatementResponseData) *GetFundingStatementResponse {
+	this := GetFundingStatementResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetFundingStatementResponseWithDefaults instantiates a new GetFundingStatementResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetFundingStatementResponseWithDefaults() *GetFundingStatementResponse {
+	this := GetFundingStatementResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetFundingStatementResponse) GetData() GetFundingStatementResponseData {
+	if o == nil {
+		var ret GetFundingStatementResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponse) GetDataOk() (*GetFundingStatementResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetFundingStatementResponse) SetData(v GetFundingStatementResponseData) {
+	o.Data = v
+}
+
+func (o GetFundingStatementResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetFundingStatementResponse struct {
+	value *GetFundingStatementResponse
+	isSet bool
+}
+
+func (v NullableGetFundingStatementResponse) Get() *GetFundingStatementResponse {
+	return v.value
+}
+
+func (v *NullableGetFundingStatementResponse) Set(val *GetFundingStatementResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetFundingStatementResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetFundingStatementResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetFundingStatementResponse(val *GetFundingStatementResponse) *NullableGetFundingStatementResponse {
+	return &NullableGetFundingStatementResponse{value: val, isSet: true}
+}
+
+func (v NullableGetFundingStatementResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetFundingStatementResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetFundingStatementResponseData struct for GetFundingStatementResponseData
+type GetFundingStatementResponseData struct {
+	Months []string `json:"months"`
+	Statement interface{} `json:"statement"`
+	Line interface{} `json:"line"`
+}
+
+// NewGetFundingStatementResponseData instantiates a new GetFundingStatementResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetFundingStatementResponseData(months []string, statement interface{}, line interface{}) *GetFundingStatementResponseData {
+	this := GetFundingStatementResponseData{}
+	this.Months = months
+	this.Statement = statement
+	this.Line = line
+	return &this
+}
+
+// NewGetFundingStatementResponseDataWithDefaults instantiates a new GetFundingStatementResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetFundingStatementResponseDataWithDefaults() *GetFundingStatementResponseData {
+	this := GetFundingStatementResponseData{}
+	return &this
+}
+
+// GetMonths returns the Months field value
+func (o *GetFundingStatementResponseData) GetMonths() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Months
+}
+
+// GetMonthsOk returns a tuple with the Months field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseData) GetMonthsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Months, true
+}
+
+// SetMonths sets field value
+func (o *GetFundingStatementResponseData) SetMonths(v []string) {
+	o.Months = v
+}
+
+// GetStatement returns the Statement field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *GetFundingStatementResponseData) GetStatement() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+
+	return o.Statement
+}
+
+// GetStatementOk returns a tuple with the Statement field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetFundingStatementResponseData) GetStatementOk() (*interface{}, bool) {
+	if o == nil || o.Statement == nil {
+		return nil, false
+	}
+	return &o.Statement, true
+}
+
+// SetStatement sets field value
+func (o *GetFundingStatementResponseData) SetStatement(v interface{}) {
+	o.Statement = v
+}
+
+// GetLine returns the Line field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *GetFundingStatementResponseData) GetLine() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+
+	return o.Line
+}
+
+// GetLineOk returns a tuple with the Line field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetFundingStatementResponseData) GetLineOk() (*interface{}, bool) {
+	if o == nil || o.Line == nil {
+		return nil, false
+	}
+	return &o.Line, true
+}
+
+// SetLine sets field value
+func (o *GetFundingStatementResponseData) SetLine(v interface{}) {
+	o.Line = v
+}
+
+func (o GetFundingStatementResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["months"] = o.Months
+	}
+	if o.Statement != nil {
+		toSerialize["statement"] = o.Statement
+	}
+	if o.Line != nil {
+		toSerialize["line"] = o.Line
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetFundingStatementResponseData struct {
+	value *GetFundingStatementResponseData
+	isSet bool
+}
+
+func (v NullableGetFundingStatementResponseData) Get() *GetFundingStatementResponseData {
+	return v.value
+}
+
+func (v *NullableGetFundingStatementResponseData) Set(val *GetFundingStatementResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetFundingStatementResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetFundingStatementResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetFundingStatementResponseData(val *GetFundingStatementResponseData) *NullableGetFundingStatementResponseData {
+	return &NullableGetFundingStatementResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetFundingStatementResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetFundingStatementResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetFundingStatementResponseDataOneOf1Line struct for GetFundingStatementResponseDataOneOf1Line
+type GetFundingStatementResponseDataOneOf1Line struct {
+	LimitCents float32 `json:"limitCents"`
+	RateBps float32 `json:"rateBps"`
+	TermDays float32 `json:"termDays"`
+	Status string `json:"status"`
+	OutstandingCents float32 `json:"outstandingCents"`
+}
+
+// NewGetFundingStatementResponseDataOneOf1Line instantiates a new GetFundingStatementResponseDataOneOf1Line object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetFundingStatementResponseDataOneOf1Line(limitCents float32, rateBps float32, termDays float32, status string, outstandingCents float32) *GetFundingStatementResponseDataOneOf1Line {
+	this := GetFundingStatementResponseDataOneOf1Line{}
+	this.LimitCents = limitCents
+	this.RateBps = rateBps
+	this.TermDays = termDays
+	this.Status = status
+	this.OutstandingCents = outstandingCents
+	return &this
+}
+
+// NewGetFundingStatementResponseDataOneOf1LineWithDefaults instantiates a new GetFundingStatementResponseDataOneOf1Line object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetFundingStatementResponseDataOneOf1LineWithDefaults() *GetFundingStatementResponseDataOneOf1Line {
+	this := GetFundingStatementResponseDataOneOf1Line{}
+	return &this
+}
+
+// GetLimitCents returns the LimitCents field value
+func (o *GetFundingStatementResponseDataOneOf1Line) GetLimitCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.LimitCents
+}
+
+// GetLimitCentsOk returns a tuple with the LimitCents field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1Line) GetLimitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LimitCents, true
+}
+
+// SetLimitCents sets field value
+func (o *GetFundingStatementResponseDataOneOf1Line) SetLimitCents(v float32) {
+	o.LimitCents = v
+}
+
+// GetRateBps returns the RateBps field value
+func (o *GetFundingStatementResponseDataOneOf1Line) GetRateBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.RateBps
+}
+
+// GetRateBpsOk returns a tuple with the RateBps field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1Line) GetRateBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.RateBps, true
+}
+
+// SetRateBps sets field value
+func (o *GetFundingStatementResponseDataOneOf1Line) SetRateBps(v float32) {
+	o.RateBps = v
+}
+
+// GetTermDays returns the TermDays field value
+func (o *GetFundingStatementResponseDataOneOf1Line) GetTermDays() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.TermDays
+}
+
+// GetTermDaysOk returns a tuple with the TermDays field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1Line) GetTermDaysOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.TermDays, true
+}
+
+// SetTermDays sets field value
+func (o *GetFundingStatementResponseDataOneOf1Line) SetTermDays(v float32) {
+	o.TermDays = v
+}
+
+// GetStatus returns the Status field value
+func (o *GetFundingStatementResponseDataOneOf1Line) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1Line) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *GetFundingStatementResponseDataOneOf1Line) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetOutstandingCents returns the OutstandingCents field value
+func (o *GetFundingStatementResponseDataOneOf1Line) GetOutstandingCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.OutstandingCents
+}
+
+// GetOutstandingCentsOk returns a tuple with the OutstandingCents field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1Line) GetOutstandingCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OutstandingCents, true
+}
+
+// SetOutstandingCents sets field value
+func (o *GetFundingStatementResponseDataOneOf1Line) SetOutstandingCents(v float32) {
+	o.OutstandingCents = v
+}
+
+func (o GetFundingStatementResponseDataOneOf1Line) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["limitCents"] = o.LimitCents
+	}
+	if true {
+		toSerialize["rateBps"] = o.RateBps
+	}
+	if true {
+		toSerialize["termDays"] = o.TermDays
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if true {
+		toSerialize["outstandingCents"] = o.OutstandingCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetFundingStatementResponseDataOneOf1Line struct {
+	value *GetFundingStatementResponseDataOneOf1Line
+	isSet bool
+}
+
+func (v NullableGetFundingStatementResponseDataOneOf1Line) Get() *GetFundingStatementResponseDataOneOf1Line {
+	return v.value
+}
+
+func (v *NullableGetFundingStatementResponseDataOneOf1Line) Set(val *GetFundingStatementResponseDataOneOf1Line) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetFundingStatementResponseDataOneOf1Line) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetFundingStatementResponseDataOneOf1Line) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetFundingStatementResponseDataOneOf1Line(val *GetFundingStatementResponseDataOneOf1Line) *NullableGetFundingStatementResponseDataOneOf1Line {
+	return &NullableGetFundingStatementResponseDataOneOf1Line{value: val, isSet: true}
+}
+
+func (v NullableGetFundingStatementResponseDataOneOf1Line) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetFundingStatementResponseDataOneOf1Line) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetFundingStatementResponseDataOneOf1Statement struct for GetFundingStatementResponseDataOneOf1Statement
+type GetFundingStatementResponseDataOneOf1Statement struct {
+	Month string `json:"month"`
+	PeriodStart string `json:"periodStart"`
+	PeriodEnd string `json:"periodEnd"`
+	OpeningBalanceCents float32 `json:"openingBalanceCents"`
+	DrawsCents float32 `json:"drawsCents"`
+	InterestCents float32 `json:"interestCents"`
+	PaymentsCents float32 `json:"paymentsCents"`
+	CreditsCents float32 `json:"creditsCents"`
+	ClosingBalanceCents float32 `json:"closingBalanceCents"`
+	Movements []GetFundingStatementResponseDataOneOf1StatementMovements `json:"movements"`
+}
+
+// NewGetFundingStatementResponseDataOneOf1Statement instantiates a new GetFundingStatementResponseDataOneOf1Statement object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetFundingStatementResponseDataOneOf1Statement(month string, periodStart string, periodEnd string, openingBalanceCents float32, drawsCents float32, interestCents float32, paymentsCents float32, creditsCents float32, closingBalanceCents float32, movements []GetFundingStatementResponseDataOneOf1StatementMovements) *GetFundingStatementResponseDataOneOf1Statement {
+	this := GetFundingStatementResponseDataOneOf1Statement{}
+	this.Month = month
+	this.PeriodStart = periodStart
+	this.PeriodEnd = periodEnd
+	this.OpeningBalanceCents = openingBalanceCents
+	this.DrawsCents = drawsCents
+	this.InterestCents = interestCents
+	this.PaymentsCents = paymentsCents
+	this.CreditsCents = creditsCents
+	this.ClosingBalanceCents = closingBalanceCents
+	this.Movements = movements
+	return &this
+}
+
+// NewGetFundingStatementResponseDataOneOf1StatementWithDefaults instantiates a new GetFundingStatementResponseDataOneOf1Statement object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetFundingStatementResponseDataOneOf1StatementWithDefaults() *GetFundingStatementResponseDataOneOf1Statement {
+	this := GetFundingStatementResponseDataOneOf1Statement{}
+	return &this
+}
+
+// GetMonth returns the Month field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetMonth() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Month
+}
+
+// GetMonthOk returns a tuple with the Month field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetMonthOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Month, true
+}
+
+// SetMonth sets field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) SetMonth(v string) {
+	o.Month = v
+}
+
+// GetPeriodStart returns the PeriodStart field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetPeriodStart() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PeriodStart
+}
+
+// GetPeriodStartOk returns a tuple with the PeriodStart field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetPeriodStartOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PeriodStart, true
+}
+
+// SetPeriodStart sets field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) SetPeriodStart(v string) {
+	o.PeriodStart = v
+}
+
+// GetPeriodEnd returns the PeriodEnd field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetPeriodEnd() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PeriodEnd
+}
+
+// GetPeriodEndOk returns a tuple with the PeriodEnd field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetPeriodEndOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PeriodEnd, true
+}
+
+// SetPeriodEnd sets field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) SetPeriodEnd(v string) {
+	o.PeriodEnd = v
+}
+
+// GetOpeningBalanceCents returns the OpeningBalanceCents field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetOpeningBalanceCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.OpeningBalanceCents
+}
+
+// GetOpeningBalanceCentsOk returns a tuple with the OpeningBalanceCents field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetOpeningBalanceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.OpeningBalanceCents, true
+}
+
+// SetOpeningBalanceCents sets field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) SetOpeningBalanceCents(v float32) {
+	o.OpeningBalanceCents = v
+}
+
+// GetDrawsCents returns the DrawsCents field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetDrawsCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.DrawsCents
+}
+
+// GetDrawsCentsOk returns a tuple with the DrawsCents field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetDrawsCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DrawsCents, true
+}
+
+// SetDrawsCents sets field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) SetDrawsCents(v float32) {
+	o.DrawsCents = v
+}
+
+// GetInterestCents returns the InterestCents field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetInterestCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.InterestCents
+}
+
+// GetInterestCentsOk returns a tuple with the InterestCents field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetInterestCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.InterestCents, true
+}
+
+// SetInterestCents sets field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) SetInterestCents(v float32) {
+	o.InterestCents = v
+}
+
+// GetPaymentsCents returns the PaymentsCents field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetPaymentsCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PaymentsCents
+}
+
+// GetPaymentsCentsOk returns a tuple with the PaymentsCents field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetPaymentsCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PaymentsCents, true
+}
+
+// SetPaymentsCents sets field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) SetPaymentsCents(v float32) {
+	o.PaymentsCents = v
+}
+
+// GetCreditsCents returns the CreditsCents field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetCreditsCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.CreditsCents
+}
+
+// GetCreditsCentsOk returns a tuple with the CreditsCents field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetCreditsCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreditsCents, true
+}
+
+// SetCreditsCents sets field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) SetCreditsCents(v float32) {
+	o.CreditsCents = v
+}
+
+// GetClosingBalanceCents returns the ClosingBalanceCents field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetClosingBalanceCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ClosingBalanceCents
+}
+
+// GetClosingBalanceCentsOk returns a tuple with the ClosingBalanceCents field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetClosingBalanceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ClosingBalanceCents, true
+}
+
+// SetClosingBalanceCents sets field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) SetClosingBalanceCents(v float32) {
+	o.ClosingBalanceCents = v
+}
+
+// GetMovements returns the Movements field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetMovements() []GetFundingStatementResponseDataOneOf1StatementMovements {
+	if o == nil {
+		var ret []GetFundingStatementResponseDataOneOf1StatementMovements
+		return ret
+	}
+
+	return o.Movements
+}
+
+// GetMovementsOk returns a tuple with the Movements field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1Statement) GetMovementsOk() ([]GetFundingStatementResponseDataOneOf1StatementMovements, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Movements, true
+}
+
+// SetMovements sets field value
+func (o *GetFundingStatementResponseDataOneOf1Statement) SetMovements(v []GetFundingStatementResponseDataOneOf1StatementMovements) {
+	o.Movements = v
+}
+
+func (o GetFundingStatementResponseDataOneOf1Statement) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["month"] = o.Month
+	}
+	if true {
+		toSerialize["periodStart"] = o.PeriodStart
+	}
+	if true {
+		toSerialize["periodEnd"] = o.PeriodEnd
+	}
+	if true {
+		toSerialize["openingBalanceCents"] = o.OpeningBalanceCents
+	}
+	if true {
+		toSerialize["drawsCents"] = o.DrawsCents
+	}
+	if true {
+		toSerialize["interestCents"] = o.InterestCents
+	}
+	if true {
+		toSerialize["paymentsCents"] = o.PaymentsCents
+	}
+	if true {
+		toSerialize["creditsCents"] = o.CreditsCents
+	}
+	if true {
+		toSerialize["closingBalanceCents"] = o.ClosingBalanceCents
+	}
+	if true {
+		toSerialize["movements"] = o.Movements
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetFundingStatementResponseDataOneOf1Statement struct {
+	value *GetFundingStatementResponseDataOneOf1Statement
+	isSet bool
+}
+
+func (v NullableGetFundingStatementResponseDataOneOf1Statement) Get() *GetFundingStatementResponseDataOneOf1Statement {
+	return v.value
+}
+
+func (v *NullableGetFundingStatementResponseDataOneOf1Statement) Set(val *GetFundingStatementResponseDataOneOf1Statement) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetFundingStatementResponseDataOneOf1Statement) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetFundingStatementResponseDataOneOf1Statement) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetFundingStatementResponseDataOneOf1Statement(val *GetFundingStatementResponseDataOneOf1Statement) *NullableGetFundingStatementResponseDataOneOf1Statement {
+	return &NullableGetFundingStatementResponseDataOneOf1Statement{value: val, isSet: true}
+}
+
+func (v NullableGetFundingStatementResponseDataOneOf1Statement) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetFundingStatementResponseDataOneOf1Statement) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetFundingStatementResponseDataOneOf1StatementMovements struct for GetFundingStatementResponseDataOneOf1StatementMovements
+type GetFundingStatementResponseDataOneOf1StatementMovements struct {
+	Id string `json:"id"`
+	Kind string `json:"kind"`
+	Label string `json:"label"`
+	DeltaCents float32 `json:"deltaCents"`
+	Memo NullableString `json:"memo,omitempty"`
+	DueAt NullableString `json:"dueAt,omitempty"`
+	CreatedAt string `json:"createdAt"`
+}
+
+// NewGetFundingStatementResponseDataOneOf1StatementMovements instantiates a new GetFundingStatementResponseDataOneOf1StatementMovements object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetFundingStatementResponseDataOneOf1StatementMovements(id string, kind string, label string, deltaCents float32, createdAt string) *GetFundingStatementResponseDataOneOf1StatementMovements {
+	this := GetFundingStatementResponseDataOneOf1StatementMovements{}
+	this.Id = id
+	this.Kind = kind
+	this.Label = label
+	this.DeltaCents = deltaCents
+	this.CreatedAt = createdAt
+	return &this
+}
+
+// NewGetFundingStatementResponseDataOneOf1StatementMovementsWithDefaults instantiates a new GetFundingStatementResponseDataOneOf1StatementMovements object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetFundingStatementResponseDataOneOf1StatementMovementsWithDefaults() *GetFundingStatementResponseDataOneOf1StatementMovements {
+	this := GetFundingStatementResponseDataOneOf1StatementMovements{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) SetId(v string) {
+	o.Id = v
+}
+
+// GetKind returns the Kind field value
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetLabel returns the Label field value
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetDeltaCents returns the DeltaCents field value
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) GetDeltaCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.DeltaCents
+}
+
+// GetDeltaCentsOk returns a tuple with the DeltaCents field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) GetDeltaCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DeltaCents, true
+}
+
+// SetDeltaCents sets field value
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) SetDeltaCents(v float32) {
+	o.DeltaCents = v
+}
+
+// GetMemo returns the Memo field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) GetMemo() string {
+	if o == nil || o.Memo.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Memo.Get()
+}
+
+// GetMemoOk returns a tuple with the Memo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) GetMemoOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Memo.Get(), o.Memo.IsSet()
+}
+
+// HasMemo returns a boolean if a field has been set.
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) HasMemo() bool {
+	if o != nil && o.Memo.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMemo gets a reference to the given NullableString and assigns it to the Memo field.
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) SetMemo(v string) {
+	o.Memo.Set(&v)
+}
+// SetMemoNil sets the value for Memo to be an explicit nil
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) SetMemoNil() {
+	o.Memo.Set(nil)
+}
+
+// UnsetMemo ensures that no value is present for Memo, not even an explicit nil
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) UnsetMemo() {
+	o.Memo.Unset()
+}
+
+// GetDueAt returns the DueAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) GetDueAt() string {
+	if o == nil || o.DueAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DueAt.Get()
+}
+
+// GetDueAtOk returns a tuple with the DueAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) GetDueAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DueAt.Get(), o.DueAt.IsSet()
+}
+
+// HasDueAt returns a boolean if a field has been set.
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) HasDueAt() bool {
+	if o != nil && o.DueAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDueAt gets a reference to the given NullableString and assigns it to the DueAt field.
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) SetDueAt(v string) {
+	o.DueAt.Set(&v)
+}
+// SetDueAtNil sets the value for DueAt to be an explicit nil
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) SetDueAtNil() {
+	o.DueAt.Set(nil)
+}
+
+// UnsetDueAt ensures that no value is present for DueAt, not even an explicit nil
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) UnsetDueAt() {
+	o.DueAt.Unset()
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *GetFundingStatementResponseDataOneOf1StatementMovements) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+func (o GetFundingStatementResponseDataOneOf1StatementMovements) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if true {
+		toSerialize["deltaCents"] = o.DeltaCents
+	}
+	if o.Memo.IsSet() {
+		toSerialize["memo"] = o.Memo.Get()
+	}
+	if o.DueAt.IsSet() {
+		toSerialize["dueAt"] = o.DueAt.Get()
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetFundingStatementResponseDataOneOf1StatementMovements struct {
+	value *GetFundingStatementResponseDataOneOf1StatementMovements
+	isSet bool
+}
+
+func (v NullableGetFundingStatementResponseDataOneOf1StatementMovements) Get() *GetFundingStatementResponseDataOneOf1StatementMovements {
+	return v.value
+}
+
+func (v *NullableGetFundingStatementResponseDataOneOf1StatementMovements) Set(val *GetFundingStatementResponseDataOneOf1StatementMovements) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetFundingStatementResponseDataOneOf1StatementMovements) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetFundingStatementResponseDataOneOf1StatementMovements) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetFundingStatementResponseDataOneOf1StatementMovements(val *GetFundingStatementResponseDataOneOf1StatementMovements) *NullableGetFundingStatementResponseDataOneOf1StatementMovements {
+	return &NullableGetFundingStatementResponseDataOneOf1StatementMovements{value: val, isSet: true}
+}
+
+func (v NullableGetFundingStatementResponseDataOneOf1StatementMovements) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetFundingStatementResponseDataOneOf1StatementMovements) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListFundingApprovalsItem struct for ListFundingApprovalsItem
+type ListFundingApprovalsItem struct {
+	ApprovalsNeeded float32 `json:"approvalsNeeded"`
+	Approvals []ListFundingApprovalsItemApprovals `json:"approvals"`
+	Id string `json:"id"`
+	Purpose string `json:"purpose"`
+	Channel string `json:"channel"`
+	AmountCents float32 `json:"amountCents"`
+	AprBps float32 `json:"aprBps"`
+	EstFeeCents float32 `json:"estFeeCents"`
+	DueAt NullableString `json:"dueAt,omitempty"`
+	SupplierName NullableString `json:"supplierName,omitempty"`
+	InvoiceRef NullableString `json:"invoiceRef,omitempty"`
+	InvoiceUrl NullableString `json:"invoiceUrl,omitempty"`
+	InvoiceFile NullableListFundingDrawsItemInvoiceFile `json:"invoiceFile,omitempty"`
+	PaymentRef NullableString `json:"paymentRef,omitempty"`
+	Status string `json:"status"`
+	ReversedCents float32 `json:"reversedCents"`
+	Stage string `json:"stage"`
+	StageLabel string `json:"stageLabel"`
+	Use NullableString `json:"use,omitempty"`
+	CounterpartyUserId NullableString `json:"counterpartyUserId,omitempty"`
+	RequestedByUserId NullableString `json:"requestedByUserId,omitempty"`
+	ForMemberUserId NullableString `json:"forMemberUserId,omitempty"`
+	Note NullableString `json:"note,omitempty"`
+	SpentCents float32 `json:"spentCents"`
+	Timeline []ListFundingDrawsItemTimeline `json:"timeline"`
+	CreatedAt string `json:"createdAt"`
+}
+
+// NewListFundingApprovalsItem instantiates a new ListFundingApprovalsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListFundingApprovalsItem(approvalsNeeded float32, approvals []ListFundingApprovalsItemApprovals, id string, purpose string, channel string, amountCents float32, aprBps float32, estFeeCents float32, status string, reversedCents float32, stage string, stageLabel string, spentCents float32, timeline []ListFundingDrawsItemTimeline, createdAt string) *ListFundingApprovalsItem {
+	this := ListFundingApprovalsItem{}
+	this.ApprovalsNeeded = approvalsNeeded
+	this.Approvals = approvals
+	this.Id = id
+	this.Purpose = purpose
+	this.Channel = channel
+	this.AmountCents = amountCents
+	this.AprBps = aprBps
+	this.EstFeeCents = estFeeCents
+	this.Status = status
+	this.ReversedCents = reversedCents
+	this.Stage = stage
+	this.StageLabel = stageLabel
+	this.SpentCents = spentCents
+	this.Timeline = timeline
+	this.CreatedAt = createdAt
+	return &this
+}
+
+// NewListFundingApprovalsItemWithDefaults instantiates a new ListFundingApprovalsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListFundingApprovalsItemWithDefaults() *ListFundingApprovalsItem {
+	this := ListFundingApprovalsItem{}
+	return &this
+}
+
+// GetApprovalsNeeded returns the ApprovalsNeeded field value
+func (o *ListFundingApprovalsItem) GetApprovalsNeeded() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ApprovalsNeeded
+}
+
+// GetApprovalsNeededOk returns a tuple with the ApprovalsNeeded field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItem) GetApprovalsNeededOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ApprovalsNeeded, true
+}
+
+// SetApprovalsNeeded sets field value
+func (o *ListFundingApprovalsItem) SetApprovalsNeeded(v float32) {
+	o.ApprovalsNeeded = v
+}
+
+// GetApprovals returns the Approvals field value
+func (o *ListFundingApprovalsItem) GetApprovals() []ListFundingApprovalsItemApprovals {
+	if o == nil {
+		var ret []ListFundingApprovalsItemApprovals
+		return ret
+	}
+
+	return o.Approvals
+}
+
+// GetApprovalsOk returns a tuple with the Approvals field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItem) GetApprovalsOk() ([]ListFundingApprovalsItemApprovals, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Approvals, true
+}
+
+// SetApprovals sets field value
+func (o *ListFundingApprovalsItem) SetApprovals(v []ListFundingApprovalsItemApprovals) {
+	o.Approvals = v
+}
+
+// GetId returns the Id field value
+func (o *ListFundingApprovalsItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListFundingApprovalsItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetPurpose returns the Purpose field value
+func (o *ListFundingApprovalsItem) GetPurpose() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Purpose
+}
+
+// GetPurposeOk returns a tuple with the Purpose field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItem) GetPurposeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Purpose, true
+}
+
+// SetPurpose sets field value
+func (o *ListFundingApprovalsItem) SetPurpose(v string) {
+	o.Purpose = v
+}
+
+// GetChannel returns the Channel field value
+func (o *ListFundingApprovalsItem) GetChannel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Channel
+}
+
+// GetChannelOk returns a tuple with the Channel field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItem) GetChannelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Channel, true
+}
+
+// SetChannel sets field value
+func (o *ListFundingApprovalsItem) SetChannel(v string) {
+	o.Channel = v
+}
+
+// GetAmountCents returns the AmountCents field value
+func (o *ListFundingApprovalsItem) GetAmountCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AmountCents
+}
+
+// GetAmountCentsOk returns a tuple with the AmountCents field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItem) GetAmountCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AmountCents, true
+}
+
+// SetAmountCents sets field value
+func (o *ListFundingApprovalsItem) SetAmountCents(v float32) {
+	o.AmountCents = v
+}
+
+// GetAprBps returns the AprBps field value
+func (o *ListFundingApprovalsItem) GetAprBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AprBps
+}
+
+// GetAprBpsOk returns a tuple with the AprBps field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItem) GetAprBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AprBps, true
+}
+
+// SetAprBps sets field value
+func (o *ListFundingApprovalsItem) SetAprBps(v float32) {
+	o.AprBps = v
+}
+
+// GetEstFeeCents returns the EstFeeCents field value
+func (o *ListFundingApprovalsItem) GetEstFeeCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.EstFeeCents
+}
+
+// GetEstFeeCentsOk returns a tuple with the EstFeeCents field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItem) GetEstFeeCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EstFeeCents, true
+}
+
+// SetEstFeeCents sets field value
+func (o *ListFundingApprovalsItem) SetEstFeeCents(v float32) {
+	o.EstFeeCents = v
+}
+
+// GetDueAt returns the DueAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingApprovalsItem) GetDueAt() string {
+	if o == nil || o.DueAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DueAt.Get()
+}
+
+// GetDueAtOk returns a tuple with the DueAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingApprovalsItem) GetDueAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DueAt.Get(), o.DueAt.IsSet()
+}
+
+// HasDueAt returns a boolean if a field has been set.
+func (o *ListFundingApprovalsItem) HasDueAt() bool {
+	if o != nil && o.DueAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDueAt gets a reference to the given NullableString and assigns it to the DueAt field.
+func (o *ListFundingApprovalsItem) SetDueAt(v string) {
+	o.DueAt.Set(&v)
+}
+// SetDueAtNil sets the value for DueAt to be an explicit nil
+func (o *ListFundingApprovalsItem) SetDueAtNil() {
+	o.DueAt.Set(nil)
+}
+
+// UnsetDueAt ensures that no value is present for DueAt, not even an explicit nil
+func (o *ListFundingApprovalsItem) UnsetDueAt() {
+	o.DueAt.Unset()
+}
+
+// GetSupplierName returns the SupplierName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingApprovalsItem) GetSupplierName() string {
+	if o == nil || o.SupplierName.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SupplierName.Get()
+}
+
+// GetSupplierNameOk returns a tuple with the SupplierName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingApprovalsItem) GetSupplierNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SupplierName.Get(), o.SupplierName.IsSet()
+}
+
+// HasSupplierName returns a boolean if a field has been set.
+func (o *ListFundingApprovalsItem) HasSupplierName() bool {
+	if o != nil && o.SupplierName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSupplierName gets a reference to the given NullableString and assigns it to the SupplierName field.
+func (o *ListFundingApprovalsItem) SetSupplierName(v string) {
+	o.SupplierName.Set(&v)
+}
+// SetSupplierNameNil sets the value for SupplierName to be an explicit nil
+func (o *ListFundingApprovalsItem) SetSupplierNameNil() {
+	o.SupplierName.Set(nil)
+}
+
+// UnsetSupplierName ensures that no value is present for SupplierName, not even an explicit nil
+func (o *ListFundingApprovalsItem) UnsetSupplierName() {
+	o.SupplierName.Unset()
+}
+
+// GetInvoiceRef returns the InvoiceRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingApprovalsItem) GetInvoiceRef() string {
+	if o == nil || o.InvoiceRef.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.InvoiceRef.Get()
+}
+
+// GetInvoiceRefOk returns a tuple with the InvoiceRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingApprovalsItem) GetInvoiceRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.InvoiceRef.Get(), o.InvoiceRef.IsSet()
+}
+
+// HasInvoiceRef returns a boolean if a field has been set.
+func (o *ListFundingApprovalsItem) HasInvoiceRef() bool {
+	if o != nil && o.InvoiceRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInvoiceRef gets a reference to the given NullableString and assigns it to the InvoiceRef field.
+func (o *ListFundingApprovalsItem) SetInvoiceRef(v string) {
+	o.InvoiceRef.Set(&v)
+}
+// SetInvoiceRefNil sets the value for InvoiceRef to be an explicit nil
+func (o *ListFundingApprovalsItem) SetInvoiceRefNil() {
+	o.InvoiceRef.Set(nil)
+}
+
+// UnsetInvoiceRef ensures that no value is present for InvoiceRef, not even an explicit nil
+func (o *ListFundingApprovalsItem) UnsetInvoiceRef() {
+	o.InvoiceRef.Unset()
+}
+
+// GetInvoiceUrl returns the InvoiceUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingApprovalsItem) GetInvoiceUrl() string {
+	if o == nil || o.InvoiceUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.InvoiceUrl.Get()
+}
+
+// GetInvoiceUrlOk returns a tuple with the InvoiceUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingApprovalsItem) GetInvoiceUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.InvoiceUrl.Get(), o.InvoiceUrl.IsSet()
+}
+
+// HasInvoiceUrl returns a boolean if a field has been set.
+func (o *ListFundingApprovalsItem) HasInvoiceUrl() bool {
+	if o != nil && o.InvoiceUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInvoiceUrl gets a reference to the given NullableString and assigns it to the InvoiceUrl field.
+func (o *ListFundingApprovalsItem) SetInvoiceUrl(v string) {
+	o.InvoiceUrl.Set(&v)
+}
+// SetInvoiceUrlNil sets the value for InvoiceUrl to be an explicit nil
+func (o *ListFundingApprovalsItem) SetInvoiceUrlNil() {
+	o.InvoiceUrl.Set(nil)
+}
+
+// UnsetInvoiceUrl ensures that no value is present for InvoiceUrl, not even an explicit nil
+func (o *ListFundingApprovalsItem) UnsetInvoiceUrl() {
+	o.InvoiceUrl.Unset()
+}
+
+// GetInvoiceFile returns the InvoiceFile field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingApprovalsItem) GetInvoiceFile() ListFundingDrawsItemInvoiceFile {
+	if o == nil || o.InvoiceFile.Get() == nil {
+		var ret ListFundingDrawsItemInvoiceFile
+		return ret
+	}
+	return *o.InvoiceFile.Get()
+}
+
+// GetInvoiceFileOk returns a tuple with the InvoiceFile field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingApprovalsItem) GetInvoiceFileOk() (*ListFundingDrawsItemInvoiceFile, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.InvoiceFile.Get(), o.InvoiceFile.IsSet()
+}
+
+// HasInvoiceFile returns a boolean if a field has been set.
+func (o *ListFundingApprovalsItem) HasInvoiceFile() bool {
+	if o != nil && o.InvoiceFile.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInvoiceFile gets a reference to the given NullableListFundingDrawsItemInvoiceFile and assigns it to the InvoiceFile field.
+func (o *ListFundingApprovalsItem) SetInvoiceFile(v ListFundingDrawsItemInvoiceFile) {
+	o.InvoiceFile.Set(&v)
+}
+// SetInvoiceFileNil sets the value for InvoiceFile to be an explicit nil
+func (o *ListFundingApprovalsItem) SetInvoiceFileNil() {
+	o.InvoiceFile.Set(nil)
+}
+
+// UnsetInvoiceFile ensures that no value is present for InvoiceFile, not even an explicit nil
+func (o *ListFundingApprovalsItem) UnsetInvoiceFile() {
+	o.InvoiceFile.Unset()
+}
+
+// GetPaymentRef returns the PaymentRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingApprovalsItem) GetPaymentRef() string {
+	if o == nil || o.PaymentRef.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PaymentRef.Get()
+}
+
+// GetPaymentRefOk returns a tuple with the PaymentRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingApprovalsItem) GetPaymentRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PaymentRef.Get(), o.PaymentRef.IsSet()
+}
+
+// HasPaymentRef returns a boolean if a field has been set.
+func (o *ListFundingApprovalsItem) HasPaymentRef() bool {
+	if o != nil && o.PaymentRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPaymentRef gets a reference to the given NullableString and assigns it to the PaymentRef field.
+func (o *ListFundingApprovalsItem) SetPaymentRef(v string) {
+	o.PaymentRef.Set(&v)
+}
+// SetPaymentRefNil sets the value for PaymentRef to be an explicit nil
+func (o *ListFundingApprovalsItem) SetPaymentRefNil() {
+	o.PaymentRef.Set(nil)
+}
+
+// UnsetPaymentRef ensures that no value is present for PaymentRef, not even an explicit nil
+func (o *ListFundingApprovalsItem) UnsetPaymentRef() {
+	o.PaymentRef.Unset()
+}
+
+// GetStatus returns the Status field value
+func (o *ListFundingApprovalsItem) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItem) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *ListFundingApprovalsItem) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetReversedCents returns the ReversedCents field value
+func (o *ListFundingApprovalsItem) GetReversedCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ReversedCents
+}
+
+// GetReversedCentsOk returns a tuple with the ReversedCents field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItem) GetReversedCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ReversedCents, true
+}
+
+// SetReversedCents sets field value
+func (o *ListFundingApprovalsItem) SetReversedCents(v float32) {
+	o.ReversedCents = v
+}
+
+// GetStage returns the Stage field value
+func (o *ListFundingApprovalsItem) GetStage() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Stage
+}
+
+// GetStageOk returns a tuple with the Stage field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItem) GetStageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Stage, true
+}
+
+// SetStage sets field value
+func (o *ListFundingApprovalsItem) SetStage(v string) {
+	o.Stage = v
+}
+
+// GetStageLabel returns the StageLabel field value
+func (o *ListFundingApprovalsItem) GetStageLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StageLabel
+}
+
+// GetStageLabelOk returns a tuple with the StageLabel field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItem) GetStageLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StageLabel, true
+}
+
+// SetStageLabel sets field value
+func (o *ListFundingApprovalsItem) SetStageLabel(v string) {
+	o.StageLabel = v
+}
+
+// GetUse returns the Use field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingApprovalsItem) GetUse() string {
+	if o == nil || o.Use.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Use.Get()
+}
+
+// GetUseOk returns a tuple with the Use field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingApprovalsItem) GetUseOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Use.Get(), o.Use.IsSet()
+}
+
+// HasUse returns a boolean if a field has been set.
+func (o *ListFundingApprovalsItem) HasUse() bool {
+	if o != nil && o.Use.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUse gets a reference to the given NullableString and assigns it to the Use field.
+func (o *ListFundingApprovalsItem) SetUse(v string) {
+	o.Use.Set(&v)
+}
+// SetUseNil sets the value for Use to be an explicit nil
+func (o *ListFundingApprovalsItem) SetUseNil() {
+	o.Use.Set(nil)
+}
+
+// UnsetUse ensures that no value is present for Use, not even an explicit nil
+func (o *ListFundingApprovalsItem) UnsetUse() {
+	o.Use.Unset()
+}
+
+// GetCounterpartyUserId returns the CounterpartyUserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingApprovalsItem) GetCounterpartyUserId() string {
+	if o == nil || o.CounterpartyUserId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CounterpartyUserId.Get()
+}
+
+// GetCounterpartyUserIdOk returns a tuple with the CounterpartyUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingApprovalsItem) GetCounterpartyUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CounterpartyUserId.Get(), o.CounterpartyUserId.IsSet()
+}
+
+// HasCounterpartyUserId returns a boolean if a field has been set.
+func (o *ListFundingApprovalsItem) HasCounterpartyUserId() bool {
+	if o != nil && o.CounterpartyUserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCounterpartyUserId gets a reference to the given NullableString and assigns it to the CounterpartyUserId field.
+func (o *ListFundingApprovalsItem) SetCounterpartyUserId(v string) {
+	o.CounterpartyUserId.Set(&v)
+}
+// SetCounterpartyUserIdNil sets the value for CounterpartyUserId to be an explicit nil
+func (o *ListFundingApprovalsItem) SetCounterpartyUserIdNil() {
+	o.CounterpartyUserId.Set(nil)
+}
+
+// UnsetCounterpartyUserId ensures that no value is present for CounterpartyUserId, not even an explicit nil
+func (o *ListFundingApprovalsItem) UnsetCounterpartyUserId() {
+	o.CounterpartyUserId.Unset()
+}
+
+// GetRequestedByUserId returns the RequestedByUserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingApprovalsItem) GetRequestedByUserId() string {
+	if o == nil || o.RequestedByUserId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.RequestedByUserId.Get()
+}
+
+// GetRequestedByUserIdOk returns a tuple with the RequestedByUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingApprovalsItem) GetRequestedByUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RequestedByUserId.Get(), o.RequestedByUserId.IsSet()
+}
+
+// HasRequestedByUserId returns a boolean if a field has been set.
+func (o *ListFundingApprovalsItem) HasRequestedByUserId() bool {
+	if o != nil && o.RequestedByUserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRequestedByUserId gets a reference to the given NullableString and assigns it to the RequestedByUserId field.
+func (o *ListFundingApprovalsItem) SetRequestedByUserId(v string) {
+	o.RequestedByUserId.Set(&v)
+}
+// SetRequestedByUserIdNil sets the value for RequestedByUserId to be an explicit nil
+func (o *ListFundingApprovalsItem) SetRequestedByUserIdNil() {
+	o.RequestedByUserId.Set(nil)
+}
+
+// UnsetRequestedByUserId ensures that no value is present for RequestedByUserId, not even an explicit nil
+func (o *ListFundingApprovalsItem) UnsetRequestedByUserId() {
+	o.RequestedByUserId.Unset()
+}
+
+// GetForMemberUserId returns the ForMemberUserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingApprovalsItem) GetForMemberUserId() string {
+	if o == nil || o.ForMemberUserId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ForMemberUserId.Get()
+}
+
+// GetForMemberUserIdOk returns a tuple with the ForMemberUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingApprovalsItem) GetForMemberUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ForMemberUserId.Get(), o.ForMemberUserId.IsSet()
+}
+
+// HasForMemberUserId returns a boolean if a field has been set.
+func (o *ListFundingApprovalsItem) HasForMemberUserId() bool {
+	if o != nil && o.ForMemberUserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetForMemberUserId gets a reference to the given NullableString and assigns it to the ForMemberUserId field.
+func (o *ListFundingApprovalsItem) SetForMemberUserId(v string) {
+	o.ForMemberUserId.Set(&v)
+}
+// SetForMemberUserIdNil sets the value for ForMemberUserId to be an explicit nil
+func (o *ListFundingApprovalsItem) SetForMemberUserIdNil() {
+	o.ForMemberUserId.Set(nil)
+}
+
+// UnsetForMemberUserId ensures that no value is present for ForMemberUserId, not even an explicit nil
+func (o *ListFundingApprovalsItem) UnsetForMemberUserId() {
+	o.ForMemberUserId.Unset()
+}
+
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingApprovalsItem) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingApprovalsItem) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *ListFundingApprovalsItem) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *ListFundingApprovalsItem) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *ListFundingApprovalsItem) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *ListFundingApprovalsItem) UnsetNote() {
+	o.Note.Unset()
+}
+
+// GetSpentCents returns the SpentCents field value
+func (o *ListFundingApprovalsItem) GetSpentCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.SpentCents
+}
+
+// GetSpentCentsOk returns a tuple with the SpentCents field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItem) GetSpentCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SpentCents, true
+}
+
+// SetSpentCents sets field value
+func (o *ListFundingApprovalsItem) SetSpentCents(v float32) {
+	o.SpentCents = v
+}
+
+// GetTimeline returns the Timeline field value
+func (o *ListFundingApprovalsItem) GetTimeline() []ListFundingDrawsItemTimeline {
+	if o == nil {
+		var ret []ListFundingDrawsItemTimeline
+		return ret
+	}
+
+	return o.Timeline
+}
+
+// GetTimelineOk returns a tuple with the Timeline field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItem) GetTimelineOk() ([]ListFundingDrawsItemTimeline, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Timeline, true
+}
+
+// SetTimeline sets field value
+func (o *ListFundingApprovalsItem) SetTimeline(v []ListFundingDrawsItemTimeline) {
+	o.Timeline = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListFundingApprovalsItem) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItem) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListFundingApprovalsItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+func (o ListFundingApprovalsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["approvalsNeeded"] = o.ApprovalsNeeded
+	}
+	if true {
+		toSerialize["approvals"] = o.Approvals
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["purpose"] = o.Purpose
+	}
+	if true {
+		toSerialize["channel"] = o.Channel
+	}
+	if true {
+		toSerialize["amountCents"] = o.AmountCents
+	}
+	if true {
+		toSerialize["aprBps"] = o.AprBps
+	}
+	if true {
+		toSerialize["estFeeCents"] = o.EstFeeCents
+	}
+	if o.DueAt.IsSet() {
+		toSerialize["dueAt"] = o.DueAt.Get()
+	}
+	if o.SupplierName.IsSet() {
+		toSerialize["supplierName"] = o.SupplierName.Get()
+	}
+	if o.InvoiceRef.IsSet() {
+		toSerialize["invoiceRef"] = o.InvoiceRef.Get()
+	}
+	if o.InvoiceUrl.IsSet() {
+		toSerialize["invoiceUrl"] = o.InvoiceUrl.Get()
+	}
+	if o.InvoiceFile.IsSet() {
+		toSerialize["invoiceFile"] = o.InvoiceFile.Get()
+	}
+	if o.PaymentRef.IsSet() {
+		toSerialize["paymentRef"] = o.PaymentRef.Get()
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if true {
+		toSerialize["reversedCents"] = o.ReversedCents
+	}
+	if true {
+		toSerialize["stage"] = o.Stage
+	}
+	if true {
+		toSerialize["stageLabel"] = o.StageLabel
+	}
+	if o.Use.IsSet() {
+		toSerialize["use"] = o.Use.Get()
+	}
+	if o.CounterpartyUserId.IsSet() {
+		toSerialize["counterpartyUserId"] = o.CounterpartyUserId.Get()
+	}
+	if o.RequestedByUserId.IsSet() {
+		toSerialize["requestedByUserId"] = o.RequestedByUserId.Get()
+	}
+	if o.ForMemberUserId.IsSet() {
+		toSerialize["forMemberUserId"] = o.ForMemberUserId.Get()
+	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
+	if true {
+		toSerialize["spentCents"] = o.SpentCents
+	}
+	if true {
+		toSerialize["timeline"] = o.Timeline
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListFundingApprovalsItem struct {
+	value *ListFundingApprovalsItem
+	isSet bool
+}
+
+func (v NullableListFundingApprovalsItem) Get() *ListFundingApprovalsItem {
+	return v.value
+}
+
+func (v *NullableListFundingApprovalsItem) Set(val *ListFundingApprovalsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListFundingApprovalsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListFundingApprovalsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListFundingApprovalsItem(val *ListFundingApprovalsItem) *NullableListFundingApprovalsItem {
+	return &NullableListFundingApprovalsItem{value: val, isSet: true}
+}
+
+func (v NullableListFundingApprovalsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListFundingApprovalsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListFundingApprovalsItemApprovals struct for ListFundingApprovalsItemApprovals
+type ListFundingApprovalsItemApprovals struct {
+	ApproverUserId string `json:"approverUserId"`
+	Decision string `json:"decision"`
+	Note NullableString `json:"note,omitempty"`
+	At string `json:"at"`
+}
+
+// NewListFundingApprovalsItemApprovals instantiates a new ListFundingApprovalsItemApprovals object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListFundingApprovalsItemApprovals(approverUserId string, decision string, at string) *ListFundingApprovalsItemApprovals {
+	this := ListFundingApprovalsItemApprovals{}
+	this.ApproverUserId = approverUserId
+	this.Decision = decision
+	this.At = at
+	return &this
+}
+
+// NewListFundingApprovalsItemApprovalsWithDefaults instantiates a new ListFundingApprovalsItemApprovals object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListFundingApprovalsItemApprovalsWithDefaults() *ListFundingApprovalsItemApprovals {
+	this := ListFundingApprovalsItemApprovals{}
+	return &this
+}
+
+// GetApproverUserId returns the ApproverUserId field value
+func (o *ListFundingApprovalsItemApprovals) GetApproverUserId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ApproverUserId
+}
+
+// GetApproverUserIdOk returns a tuple with the ApproverUserId field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItemApprovals) GetApproverUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ApproverUserId, true
+}
+
+// SetApproverUserId sets field value
+func (o *ListFundingApprovalsItemApprovals) SetApproverUserId(v string) {
+	o.ApproverUserId = v
+}
+
+// GetDecision returns the Decision field value
+func (o *ListFundingApprovalsItemApprovals) GetDecision() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Decision
+}
+
+// GetDecisionOk returns a tuple with the Decision field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItemApprovals) GetDecisionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Decision, true
+}
+
+// SetDecision sets field value
+func (o *ListFundingApprovalsItemApprovals) SetDecision(v string) {
+	o.Decision = v
+}
+
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingApprovalsItemApprovals) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingApprovalsItemApprovals) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *ListFundingApprovalsItemApprovals) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *ListFundingApprovalsItemApprovals) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *ListFundingApprovalsItemApprovals) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *ListFundingApprovalsItemApprovals) UnsetNote() {
+	o.Note.Unset()
+}
+
+// GetAt returns the At field value
+func (o *ListFundingApprovalsItemApprovals) GetAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.At
+}
+
+// GetAtOk returns a tuple with the At field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsItemApprovals) GetAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.At, true
+}
+
+// SetAt sets field value
+func (o *ListFundingApprovalsItemApprovals) SetAt(v string) {
+	o.At = v
+}
+
+func (o ListFundingApprovalsItemApprovals) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["approverUserId"] = o.ApproverUserId
+	}
+	if true {
+		toSerialize["decision"] = o.Decision
+	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
+	if true {
+		toSerialize["at"] = o.At
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListFundingApprovalsItemApprovals struct {
+	value *ListFundingApprovalsItemApprovals
+	isSet bool
+}
+
+func (v NullableListFundingApprovalsItemApprovals) Get() *ListFundingApprovalsItemApprovals {
+	return v.value
+}
+
+func (v *NullableListFundingApprovalsItemApprovals) Set(val *ListFundingApprovalsItemApprovals) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListFundingApprovalsItemApprovals) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListFundingApprovalsItemApprovals) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListFundingApprovalsItemApprovals(val *ListFundingApprovalsItemApprovals) *NullableListFundingApprovalsItemApprovals {
+	return &NullableListFundingApprovalsItemApprovals{value: val, isSet: true}
+}
+
+func (v NullableListFundingApprovalsItemApprovals) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListFundingApprovalsItemApprovals) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListFundingApprovalsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListFundingApprovalsResponse struct {
+	// The rows.
+	Data []ListFundingApprovalsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListFundingApprovalsResponse instantiates a new ListFundingApprovalsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListFundingApprovalsResponse(data []ListFundingApprovalsItem) *ListFundingApprovalsResponse {
+	this := ListFundingApprovalsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListFundingApprovalsResponseWithDefaults instantiates a new ListFundingApprovalsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListFundingApprovalsResponseWithDefaults() *ListFundingApprovalsResponse {
+	this := ListFundingApprovalsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListFundingApprovalsResponse) GetData() []ListFundingApprovalsItem {
+	if o == nil {
+		var ret []ListFundingApprovalsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsResponse) GetDataOk() ([]ListFundingApprovalsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListFundingApprovalsResponse) SetData(v []ListFundingApprovalsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListFundingApprovalsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListFundingApprovalsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListFundingApprovalsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListFundingApprovalsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListFundingApprovalsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListFundingApprovalsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListFundingApprovalsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListFundingApprovalsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListFundingApprovalsResponse struct {
+	value *ListFundingApprovalsResponse
+	isSet bool
+}
+
+func (v NullableListFundingApprovalsResponse) Get() *ListFundingApprovalsResponse {
+	return v.value
+}
+
+func (v *NullableListFundingApprovalsResponse) Set(val *ListFundingApprovalsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListFundingApprovalsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListFundingApprovalsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListFundingApprovalsResponse(val *ListFundingApprovalsResponse) *NullableListFundingApprovalsResponse {
+	return &NullableListFundingApprovalsResponse{value: val, isSet: true}
+}
+
+func (v NullableListFundingApprovalsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListFundingApprovalsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListFundingDrawsItem struct for ListFundingDrawsItem
+type ListFundingDrawsItem struct {
+	Id string `json:"id"`
+	Purpose string `json:"purpose"`
+	Channel string `json:"channel"`
+	AmountCents float32 `json:"amountCents"`
+	AprBps float32 `json:"aprBps"`
+	EstFeeCents float32 `json:"estFeeCents"`
+	DueAt NullableString `json:"dueAt,omitempty"`
+	SupplierName NullableString `json:"supplierName,omitempty"`
+	InvoiceRef NullableString `json:"invoiceRef,omitempty"`
+	InvoiceUrl NullableString `json:"invoiceUrl,omitempty"`
+	InvoiceFile NullableListFundingDrawsItemInvoiceFile `json:"invoiceFile,omitempty"`
+	PaymentRef NullableString `json:"paymentRef,omitempty"`
+	Status string `json:"status"`
+	ReversedCents float32 `json:"reversedCents"`
+	Stage string `json:"stage"`
+	StageLabel string `json:"stageLabel"`
+	Use NullableString `json:"use,omitempty"`
+	CounterpartyUserId NullableString `json:"counterpartyUserId,omitempty"`
+	RequestedByUserId NullableString `json:"requestedByUserId,omitempty"`
+	ForMemberUserId NullableString `json:"forMemberUserId,omitempty"`
+	Note NullableString `json:"note,omitempty"`
+	SpentCents float32 `json:"spentCents"`
+	Timeline []ListFundingDrawsItemTimeline `json:"timeline"`
+	CreatedAt string `json:"createdAt"`
+}
+
+// NewListFundingDrawsItem instantiates a new ListFundingDrawsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListFundingDrawsItem(id string, purpose string, channel string, amountCents float32, aprBps float32, estFeeCents float32, status string, reversedCents float32, stage string, stageLabel string, spentCents float32, timeline []ListFundingDrawsItemTimeline, createdAt string) *ListFundingDrawsItem {
+	this := ListFundingDrawsItem{}
+	this.Id = id
+	this.Purpose = purpose
+	this.Channel = channel
+	this.AmountCents = amountCents
+	this.AprBps = aprBps
+	this.EstFeeCents = estFeeCents
+	this.Status = status
+	this.ReversedCents = reversedCents
+	this.Stage = stage
+	this.StageLabel = stageLabel
+	this.SpentCents = spentCents
+	this.Timeline = timeline
+	this.CreatedAt = createdAt
+	return &this
+}
+
+// NewListFundingDrawsItemWithDefaults instantiates a new ListFundingDrawsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListFundingDrawsItemWithDefaults() *ListFundingDrawsItem {
+	this := ListFundingDrawsItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListFundingDrawsItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListFundingDrawsItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetPurpose returns the Purpose field value
+func (o *ListFundingDrawsItem) GetPurpose() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Purpose
+}
+
+// GetPurposeOk returns a tuple with the Purpose field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItem) GetPurposeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Purpose, true
+}
+
+// SetPurpose sets field value
+func (o *ListFundingDrawsItem) SetPurpose(v string) {
+	o.Purpose = v
+}
+
+// GetChannel returns the Channel field value
+func (o *ListFundingDrawsItem) GetChannel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Channel
+}
+
+// GetChannelOk returns a tuple with the Channel field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItem) GetChannelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Channel, true
+}
+
+// SetChannel sets field value
+func (o *ListFundingDrawsItem) SetChannel(v string) {
+	o.Channel = v
+}
+
+// GetAmountCents returns the AmountCents field value
+func (o *ListFundingDrawsItem) GetAmountCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AmountCents
+}
+
+// GetAmountCentsOk returns a tuple with the AmountCents field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItem) GetAmountCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AmountCents, true
+}
+
+// SetAmountCents sets field value
+func (o *ListFundingDrawsItem) SetAmountCents(v float32) {
+	o.AmountCents = v
+}
+
+// GetAprBps returns the AprBps field value
+func (o *ListFundingDrawsItem) GetAprBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AprBps
+}
+
+// GetAprBpsOk returns a tuple with the AprBps field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItem) GetAprBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AprBps, true
+}
+
+// SetAprBps sets field value
+func (o *ListFundingDrawsItem) SetAprBps(v float32) {
+	o.AprBps = v
+}
+
+// GetEstFeeCents returns the EstFeeCents field value
+func (o *ListFundingDrawsItem) GetEstFeeCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.EstFeeCents
+}
+
+// GetEstFeeCentsOk returns a tuple with the EstFeeCents field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItem) GetEstFeeCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EstFeeCents, true
+}
+
+// SetEstFeeCents sets field value
+func (o *ListFundingDrawsItem) SetEstFeeCents(v float32) {
+	o.EstFeeCents = v
+}
+
+// GetDueAt returns the DueAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingDrawsItem) GetDueAt() string {
+	if o == nil || o.DueAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DueAt.Get()
+}
+
+// GetDueAtOk returns a tuple with the DueAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingDrawsItem) GetDueAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DueAt.Get(), o.DueAt.IsSet()
+}
+
+// HasDueAt returns a boolean if a field has been set.
+func (o *ListFundingDrawsItem) HasDueAt() bool {
+	if o != nil && o.DueAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDueAt gets a reference to the given NullableString and assigns it to the DueAt field.
+func (o *ListFundingDrawsItem) SetDueAt(v string) {
+	o.DueAt.Set(&v)
+}
+// SetDueAtNil sets the value for DueAt to be an explicit nil
+func (o *ListFundingDrawsItem) SetDueAtNil() {
+	o.DueAt.Set(nil)
+}
+
+// UnsetDueAt ensures that no value is present for DueAt, not even an explicit nil
+func (o *ListFundingDrawsItem) UnsetDueAt() {
+	o.DueAt.Unset()
+}
+
+// GetSupplierName returns the SupplierName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingDrawsItem) GetSupplierName() string {
+	if o == nil || o.SupplierName.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SupplierName.Get()
+}
+
+// GetSupplierNameOk returns a tuple with the SupplierName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingDrawsItem) GetSupplierNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SupplierName.Get(), o.SupplierName.IsSet()
+}
+
+// HasSupplierName returns a boolean if a field has been set.
+func (o *ListFundingDrawsItem) HasSupplierName() bool {
+	if o != nil && o.SupplierName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSupplierName gets a reference to the given NullableString and assigns it to the SupplierName field.
+func (o *ListFundingDrawsItem) SetSupplierName(v string) {
+	o.SupplierName.Set(&v)
+}
+// SetSupplierNameNil sets the value for SupplierName to be an explicit nil
+func (o *ListFundingDrawsItem) SetSupplierNameNil() {
+	o.SupplierName.Set(nil)
+}
+
+// UnsetSupplierName ensures that no value is present for SupplierName, not even an explicit nil
+func (o *ListFundingDrawsItem) UnsetSupplierName() {
+	o.SupplierName.Unset()
+}
+
+// GetInvoiceRef returns the InvoiceRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingDrawsItem) GetInvoiceRef() string {
+	if o == nil || o.InvoiceRef.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.InvoiceRef.Get()
+}
+
+// GetInvoiceRefOk returns a tuple with the InvoiceRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingDrawsItem) GetInvoiceRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.InvoiceRef.Get(), o.InvoiceRef.IsSet()
+}
+
+// HasInvoiceRef returns a boolean if a field has been set.
+func (o *ListFundingDrawsItem) HasInvoiceRef() bool {
+	if o != nil && o.InvoiceRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInvoiceRef gets a reference to the given NullableString and assigns it to the InvoiceRef field.
+func (o *ListFundingDrawsItem) SetInvoiceRef(v string) {
+	o.InvoiceRef.Set(&v)
+}
+// SetInvoiceRefNil sets the value for InvoiceRef to be an explicit nil
+func (o *ListFundingDrawsItem) SetInvoiceRefNil() {
+	o.InvoiceRef.Set(nil)
+}
+
+// UnsetInvoiceRef ensures that no value is present for InvoiceRef, not even an explicit nil
+func (o *ListFundingDrawsItem) UnsetInvoiceRef() {
+	o.InvoiceRef.Unset()
+}
+
+// GetInvoiceUrl returns the InvoiceUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingDrawsItem) GetInvoiceUrl() string {
+	if o == nil || o.InvoiceUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.InvoiceUrl.Get()
+}
+
+// GetInvoiceUrlOk returns a tuple with the InvoiceUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingDrawsItem) GetInvoiceUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.InvoiceUrl.Get(), o.InvoiceUrl.IsSet()
+}
+
+// HasInvoiceUrl returns a boolean if a field has been set.
+func (o *ListFundingDrawsItem) HasInvoiceUrl() bool {
+	if o != nil && o.InvoiceUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInvoiceUrl gets a reference to the given NullableString and assigns it to the InvoiceUrl field.
+func (o *ListFundingDrawsItem) SetInvoiceUrl(v string) {
+	o.InvoiceUrl.Set(&v)
+}
+// SetInvoiceUrlNil sets the value for InvoiceUrl to be an explicit nil
+func (o *ListFundingDrawsItem) SetInvoiceUrlNil() {
+	o.InvoiceUrl.Set(nil)
+}
+
+// UnsetInvoiceUrl ensures that no value is present for InvoiceUrl, not even an explicit nil
+func (o *ListFundingDrawsItem) UnsetInvoiceUrl() {
+	o.InvoiceUrl.Unset()
+}
+
+// GetInvoiceFile returns the InvoiceFile field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingDrawsItem) GetInvoiceFile() ListFundingDrawsItemInvoiceFile {
+	if o == nil || o.InvoiceFile.Get() == nil {
+		var ret ListFundingDrawsItemInvoiceFile
+		return ret
+	}
+	return *o.InvoiceFile.Get()
+}
+
+// GetInvoiceFileOk returns a tuple with the InvoiceFile field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingDrawsItem) GetInvoiceFileOk() (*ListFundingDrawsItemInvoiceFile, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.InvoiceFile.Get(), o.InvoiceFile.IsSet()
+}
+
+// HasInvoiceFile returns a boolean if a field has been set.
+func (o *ListFundingDrawsItem) HasInvoiceFile() bool {
+	if o != nil && o.InvoiceFile.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInvoiceFile gets a reference to the given NullableListFundingDrawsItemInvoiceFile and assigns it to the InvoiceFile field.
+func (o *ListFundingDrawsItem) SetInvoiceFile(v ListFundingDrawsItemInvoiceFile) {
+	o.InvoiceFile.Set(&v)
+}
+// SetInvoiceFileNil sets the value for InvoiceFile to be an explicit nil
+func (o *ListFundingDrawsItem) SetInvoiceFileNil() {
+	o.InvoiceFile.Set(nil)
+}
+
+// UnsetInvoiceFile ensures that no value is present for InvoiceFile, not even an explicit nil
+func (o *ListFundingDrawsItem) UnsetInvoiceFile() {
+	o.InvoiceFile.Unset()
+}
+
+// GetPaymentRef returns the PaymentRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingDrawsItem) GetPaymentRef() string {
+	if o == nil || o.PaymentRef.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PaymentRef.Get()
+}
+
+// GetPaymentRefOk returns a tuple with the PaymentRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingDrawsItem) GetPaymentRefOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PaymentRef.Get(), o.PaymentRef.IsSet()
+}
+
+// HasPaymentRef returns a boolean if a field has been set.
+func (o *ListFundingDrawsItem) HasPaymentRef() bool {
+	if o != nil && o.PaymentRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPaymentRef gets a reference to the given NullableString and assigns it to the PaymentRef field.
+func (o *ListFundingDrawsItem) SetPaymentRef(v string) {
+	o.PaymentRef.Set(&v)
+}
+// SetPaymentRefNil sets the value for PaymentRef to be an explicit nil
+func (o *ListFundingDrawsItem) SetPaymentRefNil() {
+	o.PaymentRef.Set(nil)
+}
+
+// UnsetPaymentRef ensures that no value is present for PaymentRef, not even an explicit nil
+func (o *ListFundingDrawsItem) UnsetPaymentRef() {
+	o.PaymentRef.Unset()
+}
+
+// GetStatus returns the Status field value
+func (o *ListFundingDrawsItem) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItem) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *ListFundingDrawsItem) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetReversedCents returns the ReversedCents field value
+func (o *ListFundingDrawsItem) GetReversedCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ReversedCents
+}
+
+// GetReversedCentsOk returns a tuple with the ReversedCents field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItem) GetReversedCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ReversedCents, true
+}
+
+// SetReversedCents sets field value
+func (o *ListFundingDrawsItem) SetReversedCents(v float32) {
+	o.ReversedCents = v
+}
+
+// GetStage returns the Stage field value
+func (o *ListFundingDrawsItem) GetStage() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Stage
+}
+
+// GetStageOk returns a tuple with the Stage field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItem) GetStageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Stage, true
+}
+
+// SetStage sets field value
+func (o *ListFundingDrawsItem) SetStage(v string) {
+	o.Stage = v
+}
+
+// GetStageLabel returns the StageLabel field value
+func (o *ListFundingDrawsItem) GetStageLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StageLabel
+}
+
+// GetStageLabelOk returns a tuple with the StageLabel field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItem) GetStageLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StageLabel, true
+}
+
+// SetStageLabel sets field value
+func (o *ListFundingDrawsItem) SetStageLabel(v string) {
+	o.StageLabel = v
+}
+
+// GetUse returns the Use field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingDrawsItem) GetUse() string {
+	if o == nil || o.Use.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Use.Get()
+}
+
+// GetUseOk returns a tuple with the Use field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingDrawsItem) GetUseOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Use.Get(), o.Use.IsSet()
+}
+
+// HasUse returns a boolean if a field has been set.
+func (o *ListFundingDrawsItem) HasUse() bool {
+	if o != nil && o.Use.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUse gets a reference to the given NullableString and assigns it to the Use field.
+func (o *ListFundingDrawsItem) SetUse(v string) {
+	o.Use.Set(&v)
+}
+// SetUseNil sets the value for Use to be an explicit nil
+func (o *ListFundingDrawsItem) SetUseNil() {
+	o.Use.Set(nil)
+}
+
+// UnsetUse ensures that no value is present for Use, not even an explicit nil
+func (o *ListFundingDrawsItem) UnsetUse() {
+	o.Use.Unset()
+}
+
+// GetCounterpartyUserId returns the CounterpartyUserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingDrawsItem) GetCounterpartyUserId() string {
+	if o == nil || o.CounterpartyUserId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CounterpartyUserId.Get()
+}
+
+// GetCounterpartyUserIdOk returns a tuple with the CounterpartyUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingDrawsItem) GetCounterpartyUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CounterpartyUserId.Get(), o.CounterpartyUserId.IsSet()
+}
+
+// HasCounterpartyUserId returns a boolean if a field has been set.
+func (o *ListFundingDrawsItem) HasCounterpartyUserId() bool {
+	if o != nil && o.CounterpartyUserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCounterpartyUserId gets a reference to the given NullableString and assigns it to the CounterpartyUserId field.
+func (o *ListFundingDrawsItem) SetCounterpartyUserId(v string) {
+	o.CounterpartyUserId.Set(&v)
+}
+// SetCounterpartyUserIdNil sets the value for CounterpartyUserId to be an explicit nil
+func (o *ListFundingDrawsItem) SetCounterpartyUserIdNil() {
+	o.CounterpartyUserId.Set(nil)
+}
+
+// UnsetCounterpartyUserId ensures that no value is present for CounterpartyUserId, not even an explicit nil
+func (o *ListFundingDrawsItem) UnsetCounterpartyUserId() {
+	o.CounterpartyUserId.Unset()
+}
+
+// GetRequestedByUserId returns the RequestedByUserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingDrawsItem) GetRequestedByUserId() string {
+	if o == nil || o.RequestedByUserId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.RequestedByUserId.Get()
+}
+
+// GetRequestedByUserIdOk returns a tuple with the RequestedByUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingDrawsItem) GetRequestedByUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RequestedByUserId.Get(), o.RequestedByUserId.IsSet()
+}
+
+// HasRequestedByUserId returns a boolean if a field has been set.
+func (o *ListFundingDrawsItem) HasRequestedByUserId() bool {
+	if o != nil && o.RequestedByUserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRequestedByUserId gets a reference to the given NullableString and assigns it to the RequestedByUserId field.
+func (o *ListFundingDrawsItem) SetRequestedByUserId(v string) {
+	o.RequestedByUserId.Set(&v)
+}
+// SetRequestedByUserIdNil sets the value for RequestedByUserId to be an explicit nil
+func (o *ListFundingDrawsItem) SetRequestedByUserIdNil() {
+	o.RequestedByUserId.Set(nil)
+}
+
+// UnsetRequestedByUserId ensures that no value is present for RequestedByUserId, not even an explicit nil
+func (o *ListFundingDrawsItem) UnsetRequestedByUserId() {
+	o.RequestedByUserId.Unset()
+}
+
+// GetForMemberUserId returns the ForMemberUserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingDrawsItem) GetForMemberUserId() string {
+	if o == nil || o.ForMemberUserId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ForMemberUserId.Get()
+}
+
+// GetForMemberUserIdOk returns a tuple with the ForMemberUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingDrawsItem) GetForMemberUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ForMemberUserId.Get(), o.ForMemberUserId.IsSet()
+}
+
+// HasForMemberUserId returns a boolean if a field has been set.
+func (o *ListFundingDrawsItem) HasForMemberUserId() bool {
+	if o != nil && o.ForMemberUserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetForMemberUserId gets a reference to the given NullableString and assigns it to the ForMemberUserId field.
+func (o *ListFundingDrawsItem) SetForMemberUserId(v string) {
+	o.ForMemberUserId.Set(&v)
+}
+// SetForMemberUserIdNil sets the value for ForMemberUserId to be an explicit nil
+func (o *ListFundingDrawsItem) SetForMemberUserIdNil() {
+	o.ForMemberUserId.Set(nil)
+}
+
+// UnsetForMemberUserId ensures that no value is present for ForMemberUserId, not even an explicit nil
+func (o *ListFundingDrawsItem) UnsetForMemberUserId() {
+	o.ForMemberUserId.Unset()
+}
+
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingDrawsItem) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingDrawsItem) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *ListFundingDrawsItem) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *ListFundingDrawsItem) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *ListFundingDrawsItem) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *ListFundingDrawsItem) UnsetNote() {
+	o.Note.Unset()
+}
+
+// GetSpentCents returns the SpentCents field value
+func (o *ListFundingDrawsItem) GetSpentCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.SpentCents
+}
+
+// GetSpentCentsOk returns a tuple with the SpentCents field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItem) GetSpentCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SpentCents, true
+}
+
+// SetSpentCents sets field value
+func (o *ListFundingDrawsItem) SetSpentCents(v float32) {
+	o.SpentCents = v
+}
+
+// GetTimeline returns the Timeline field value
+func (o *ListFundingDrawsItem) GetTimeline() []ListFundingDrawsItemTimeline {
+	if o == nil {
+		var ret []ListFundingDrawsItemTimeline
+		return ret
+	}
+
+	return o.Timeline
+}
+
+// GetTimelineOk returns a tuple with the Timeline field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItem) GetTimelineOk() ([]ListFundingDrawsItemTimeline, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Timeline, true
+}
+
+// SetTimeline sets field value
+func (o *ListFundingDrawsItem) SetTimeline(v []ListFundingDrawsItemTimeline) {
+	o.Timeline = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListFundingDrawsItem) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItem) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListFundingDrawsItem) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+func (o ListFundingDrawsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["purpose"] = o.Purpose
+	}
+	if true {
+		toSerialize["channel"] = o.Channel
+	}
+	if true {
+		toSerialize["amountCents"] = o.AmountCents
+	}
+	if true {
+		toSerialize["aprBps"] = o.AprBps
+	}
+	if true {
+		toSerialize["estFeeCents"] = o.EstFeeCents
+	}
+	if o.DueAt.IsSet() {
+		toSerialize["dueAt"] = o.DueAt.Get()
+	}
+	if o.SupplierName.IsSet() {
+		toSerialize["supplierName"] = o.SupplierName.Get()
+	}
+	if o.InvoiceRef.IsSet() {
+		toSerialize["invoiceRef"] = o.InvoiceRef.Get()
+	}
+	if o.InvoiceUrl.IsSet() {
+		toSerialize["invoiceUrl"] = o.InvoiceUrl.Get()
+	}
+	if o.InvoiceFile.IsSet() {
+		toSerialize["invoiceFile"] = o.InvoiceFile.Get()
+	}
+	if o.PaymentRef.IsSet() {
+		toSerialize["paymentRef"] = o.PaymentRef.Get()
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if true {
+		toSerialize["reversedCents"] = o.ReversedCents
+	}
+	if true {
+		toSerialize["stage"] = o.Stage
+	}
+	if true {
+		toSerialize["stageLabel"] = o.StageLabel
+	}
+	if o.Use.IsSet() {
+		toSerialize["use"] = o.Use.Get()
+	}
+	if o.CounterpartyUserId.IsSet() {
+		toSerialize["counterpartyUserId"] = o.CounterpartyUserId.Get()
+	}
+	if o.RequestedByUserId.IsSet() {
+		toSerialize["requestedByUserId"] = o.RequestedByUserId.Get()
+	}
+	if o.ForMemberUserId.IsSet() {
+		toSerialize["forMemberUserId"] = o.ForMemberUserId.Get()
+	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
+	if true {
+		toSerialize["spentCents"] = o.SpentCents
+	}
+	if true {
+		toSerialize["timeline"] = o.Timeline
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListFundingDrawsItem struct {
+	value *ListFundingDrawsItem
+	isSet bool
+}
+
+func (v NullableListFundingDrawsItem) Get() *ListFundingDrawsItem {
+	return v.value
+}
+
+func (v *NullableListFundingDrawsItem) Set(val *ListFundingDrawsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListFundingDrawsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListFundingDrawsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListFundingDrawsItem(val *ListFundingDrawsItem) *NullableListFundingDrawsItem {
+	return &NullableListFundingDrawsItem{value: val, isSet: true}
+}
+
+func (v NullableListFundingDrawsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListFundingDrawsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListFundingDrawsItemInvoiceFile struct for ListFundingDrawsItemInvoiceFile
+type ListFundingDrawsItemInvoiceFile struct {
+	Id string `json:"id"`
+	FileName string `json:"fileName"`
+	ContentType string `json:"contentType"`
+	SizeBytes float32 `json:"sizeBytes"`
+}
+
+// NewListFundingDrawsItemInvoiceFile instantiates a new ListFundingDrawsItemInvoiceFile object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListFundingDrawsItemInvoiceFile(id string, fileName string, contentType string, sizeBytes float32) *ListFundingDrawsItemInvoiceFile {
+	this := ListFundingDrawsItemInvoiceFile{}
+	this.Id = id
+	this.FileName = fileName
+	this.ContentType = contentType
+	this.SizeBytes = sizeBytes
+	return &this
+}
+
+// NewListFundingDrawsItemInvoiceFileWithDefaults instantiates a new ListFundingDrawsItemInvoiceFile object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListFundingDrawsItemInvoiceFileWithDefaults() *ListFundingDrawsItemInvoiceFile {
+	this := ListFundingDrawsItemInvoiceFile{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListFundingDrawsItemInvoiceFile) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItemInvoiceFile) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListFundingDrawsItemInvoiceFile) SetId(v string) {
+	o.Id = v
+}
+
+// GetFileName returns the FileName field value
+func (o *ListFundingDrawsItemInvoiceFile) GetFileName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.FileName
+}
+
+// GetFileNameOk returns a tuple with the FileName field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItemInvoiceFile) GetFileNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FileName, true
+}
+
+// SetFileName sets field value
+func (o *ListFundingDrawsItemInvoiceFile) SetFileName(v string) {
+	o.FileName = v
+}
+
+// GetContentType returns the ContentType field value
+func (o *ListFundingDrawsItemInvoiceFile) GetContentType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ContentType
+}
+
+// GetContentTypeOk returns a tuple with the ContentType field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItemInvoiceFile) GetContentTypeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ContentType, true
+}
+
+// SetContentType sets field value
+func (o *ListFundingDrawsItemInvoiceFile) SetContentType(v string) {
+	o.ContentType = v
+}
+
+// GetSizeBytes returns the SizeBytes field value
+func (o *ListFundingDrawsItemInvoiceFile) GetSizeBytes() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.SizeBytes
+}
+
+// GetSizeBytesOk returns a tuple with the SizeBytes field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItemInvoiceFile) GetSizeBytesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SizeBytes, true
+}
+
+// SetSizeBytes sets field value
+func (o *ListFundingDrawsItemInvoiceFile) SetSizeBytes(v float32) {
+	o.SizeBytes = v
+}
+
+func (o ListFundingDrawsItemInvoiceFile) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["fileName"] = o.FileName
+	}
+	if true {
+		toSerialize["contentType"] = o.ContentType
+	}
+	if true {
+		toSerialize["sizeBytes"] = o.SizeBytes
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListFundingDrawsItemInvoiceFile struct {
+	value *ListFundingDrawsItemInvoiceFile
+	isSet bool
+}
+
+func (v NullableListFundingDrawsItemInvoiceFile) Get() *ListFundingDrawsItemInvoiceFile {
+	return v.value
+}
+
+func (v *NullableListFundingDrawsItemInvoiceFile) Set(val *ListFundingDrawsItemInvoiceFile) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListFundingDrawsItemInvoiceFile) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListFundingDrawsItemInvoiceFile) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListFundingDrawsItemInvoiceFile(val *ListFundingDrawsItemInvoiceFile) *NullableListFundingDrawsItemInvoiceFile {
+	return &NullableListFundingDrawsItemInvoiceFile{value: val, isSet: true}
+}
+
+func (v NullableListFundingDrawsItemInvoiceFile) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListFundingDrawsItemInvoiceFile) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListFundingDrawsItemTimeline struct for ListFundingDrawsItemTimeline
+type ListFundingDrawsItemTimeline struct {
+	Stage string `json:"stage"`
+	Label string `json:"label"`
+	At NullableString `json:"at,omitempty"`
+	State string `json:"state"`
+}
+
+// NewListFundingDrawsItemTimeline instantiates a new ListFundingDrawsItemTimeline object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListFundingDrawsItemTimeline(stage string, label string, state string) *ListFundingDrawsItemTimeline {
+	this := ListFundingDrawsItemTimeline{}
+	this.Stage = stage
+	this.Label = label
+	this.State = state
+	return &this
+}
+
+// NewListFundingDrawsItemTimelineWithDefaults instantiates a new ListFundingDrawsItemTimeline object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListFundingDrawsItemTimelineWithDefaults() *ListFundingDrawsItemTimeline {
+	this := ListFundingDrawsItemTimeline{}
+	return &this
+}
+
+// GetStage returns the Stage field value
+func (o *ListFundingDrawsItemTimeline) GetStage() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Stage
+}
+
+// GetStageOk returns a tuple with the Stage field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItemTimeline) GetStageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Stage, true
+}
+
+// SetStage sets field value
+func (o *ListFundingDrawsItemTimeline) SetStage(v string) {
+	o.Stage = v
+}
+
+// GetLabel returns the Label field value
+func (o *ListFundingDrawsItemTimeline) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItemTimeline) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *ListFundingDrawsItemTimeline) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetAt returns the At field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListFundingDrawsItemTimeline) GetAt() string {
+	if o == nil || o.At.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.At.Get()
+}
+
+// GetAtOk returns a tuple with the At field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListFundingDrawsItemTimeline) GetAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.At.Get(), o.At.IsSet()
+}
+
+// HasAt returns a boolean if a field has been set.
+func (o *ListFundingDrawsItemTimeline) HasAt() bool {
+	if o != nil && o.At.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAt gets a reference to the given NullableString and assigns it to the At field.
+func (o *ListFundingDrawsItemTimeline) SetAt(v string) {
+	o.At.Set(&v)
+}
+// SetAtNil sets the value for At to be an explicit nil
+func (o *ListFundingDrawsItemTimeline) SetAtNil() {
+	o.At.Set(nil)
+}
+
+// UnsetAt ensures that no value is present for At, not even an explicit nil
+func (o *ListFundingDrawsItemTimeline) UnsetAt() {
+	o.At.Unset()
+}
+
+// GetState returns the State field value
+func (o *ListFundingDrawsItemTimeline) GetState() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.State
+}
+
+// GetStateOk returns a tuple with the State field value
+// and a boolean to check if the value has been set.
+func (o *ListFundingDrawsItemTimeline) GetStateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.State, true
+}
+
+// SetState sets field value
+func (o *ListFundingDrawsItemTimeline) SetState(v string) {
+	o.State = v
+}
+
+func (o ListFundingDrawsItemTimeline) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["stage"] = o.Stage
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if o.At.IsSet() {
+		toSerialize["at"] = o.At.Get()
+	}
+	if true {
+		toSerialize["state"] = o.State
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListFundingDrawsItemTimeline struct {
+	value *ListFundingDrawsItemTimeline
+	isSet bool
+}
+
+func (v NullableListFundingDrawsItemTimeline) Get() *ListFundingDrawsItemTimeline {
+	return v.value
+}
+
+func (v *NullableListFundingDrawsItemTimeline) Set(val *ListFundingDrawsItemTimeline) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListFundingDrawsItemTimeline) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListFundingDrawsItemTimeline) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListFundingDrawsItemTimeline(val *ListFundingDrawsItemTimeline) *NullableListFundingDrawsItemTimeline {
+	return &NullableListFundingDrawsItemTimeline{value: val, isSet: true}
+}
+
+func (v NullableListFundingDrawsItemTimeline) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListFundingDrawsItemTimeline) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
 
 // ListFundingDrawsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
 type ListFundingDrawsResponse struct {
@@ -1482,6 +5266,97 @@ func (v *NullableListFundingRepaymentsResponse) UnmarshalJSON(src []byte) error 
 	return json.Unmarshal(src, &v.value)
 }
 
+// UpdateFundingAutorepayRequest struct for UpdateFundingAutorepayRequest
+type UpdateFundingAutorepayRequest struct {
+	Pct float32 `json:"pct"`
+}
+
+// NewUpdateFundingAutorepayRequest instantiates a new UpdateFundingAutorepayRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateFundingAutorepayRequest(pct float32) *UpdateFundingAutorepayRequest {
+	this := UpdateFundingAutorepayRequest{}
+	this.Pct = pct
+	return &this
+}
+
+// NewUpdateFundingAutorepayRequestWithDefaults instantiates a new UpdateFundingAutorepayRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateFundingAutorepayRequestWithDefaults() *UpdateFundingAutorepayRequest {
+	this := UpdateFundingAutorepayRequest{}
+	return &this
+}
+
+// GetPct returns the Pct field value
+func (o *UpdateFundingAutorepayRequest) GetPct() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Pct
+}
+
+// GetPctOk returns a tuple with the Pct field value
+// and a boolean to check if the value has been set.
+func (o *UpdateFundingAutorepayRequest) GetPctOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Pct, true
+}
+
+// SetPct sets field value
+func (o *UpdateFundingAutorepayRequest) SetPct(v float32) {
+	o.Pct = v
+}
+
+func (o UpdateFundingAutorepayRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["pct"] = o.Pct
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateFundingAutorepayRequest struct {
+	value *UpdateFundingAutorepayRequest
+	isSet bool
+}
+
+func (v NullableUpdateFundingAutorepayRequest) Get() *UpdateFundingAutorepayRequest {
+	return v.value
+}
+
+func (v *NullableUpdateFundingAutorepayRequest) Set(val *UpdateFundingAutorepayRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateFundingAutorepayRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateFundingAutorepayRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateFundingAutorepayRequest(val *UpdateFundingAutorepayRequest) *NullableUpdateFundingAutorepayRequest {
+	return &NullableUpdateFundingAutorepayRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateFundingAutorepayRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateFundingAutorepayRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // UpdateFundingAutorepayResponse struct for UpdateFundingAutorepayResponse
 type UpdateFundingAutorepayResponse struct {
 	Data UpdateFundingAutorepayResponseData `json:"data"`
@@ -1664,6 +5539,361 @@ func (v *NullableUpdateFundingAutorepayResponseData) UnmarshalJSON(src []byte) e
 	return json.Unmarshal(src, &v.value)
 }
 
+// UpdateFundingControlRequest struct for UpdateFundingControlRequest
+type UpdateFundingControlRequest struct {
+	AllowedUses []UpdateFundingControlRequestAllowedUsesItem `json:"allowedUses,omitempty"`
+	AllowedCounterpartyIds []string `json:"allowedCounterpartyIds,omitempty"`
+	BlockedCounterpartyIds []string `json:"blockedCounterpartyIds,omitempty"`
+	ApprovalThresholdCents NullableFloat32 `json:"approvalThresholdCents,omitempty"`
+	TwoPersonRule *bool `json:"twoPersonRule,omitempty"`
+}
+
+// NewUpdateFundingControlRequest instantiates a new UpdateFundingControlRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateFundingControlRequest() *UpdateFundingControlRequest {
+	this := UpdateFundingControlRequest{}
+	return &this
+}
+
+// NewUpdateFundingControlRequestWithDefaults instantiates a new UpdateFundingControlRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateFundingControlRequestWithDefaults() *UpdateFundingControlRequest {
+	this := UpdateFundingControlRequest{}
+	return &this
+}
+
+// GetAllowedUses returns the AllowedUses field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateFundingControlRequest) GetAllowedUses() []UpdateFundingControlRequestAllowedUsesItem {
+	if o == nil  {
+		var ret []UpdateFundingControlRequestAllowedUsesItem
+		return ret
+	}
+	return o.AllowedUses
+}
+
+// GetAllowedUsesOk returns a tuple with the AllowedUses field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateFundingControlRequest) GetAllowedUsesOk() ([]UpdateFundingControlRequestAllowedUsesItem, bool) {
+	if o == nil || o.AllowedUses == nil {
+		return nil, false
+	}
+	return o.AllowedUses, true
+}
+
+// HasAllowedUses returns a boolean if a field has been set.
+func (o *UpdateFundingControlRequest) HasAllowedUses() bool {
+	if o != nil && o.AllowedUses != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowedUses gets a reference to the given []UpdateFundingControlRequestAllowedUsesItem and assigns it to the AllowedUses field.
+func (o *UpdateFundingControlRequest) SetAllowedUses(v []UpdateFundingControlRequestAllowedUsesItem) {
+	o.AllowedUses = v
+}
+
+// GetAllowedCounterpartyIds returns the AllowedCounterpartyIds field value if set, zero value otherwise.
+func (o *UpdateFundingControlRequest) GetAllowedCounterpartyIds() []string {
+	if o == nil || o.AllowedCounterpartyIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.AllowedCounterpartyIds
+}
+
+// GetAllowedCounterpartyIdsOk returns a tuple with the AllowedCounterpartyIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFundingControlRequest) GetAllowedCounterpartyIdsOk() ([]string, bool) {
+	if o == nil || o.AllowedCounterpartyIds == nil {
+		return nil, false
+	}
+	return o.AllowedCounterpartyIds, true
+}
+
+// HasAllowedCounterpartyIds returns a boolean if a field has been set.
+func (o *UpdateFundingControlRequest) HasAllowedCounterpartyIds() bool {
+	if o != nil && o.AllowedCounterpartyIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowedCounterpartyIds gets a reference to the given []string and assigns it to the AllowedCounterpartyIds field.
+func (o *UpdateFundingControlRequest) SetAllowedCounterpartyIds(v []string) {
+	o.AllowedCounterpartyIds = v
+}
+
+// GetBlockedCounterpartyIds returns the BlockedCounterpartyIds field value if set, zero value otherwise.
+func (o *UpdateFundingControlRequest) GetBlockedCounterpartyIds() []string {
+	if o == nil || o.BlockedCounterpartyIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.BlockedCounterpartyIds
+}
+
+// GetBlockedCounterpartyIdsOk returns a tuple with the BlockedCounterpartyIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFundingControlRequest) GetBlockedCounterpartyIdsOk() ([]string, bool) {
+	if o == nil || o.BlockedCounterpartyIds == nil {
+		return nil, false
+	}
+	return o.BlockedCounterpartyIds, true
+}
+
+// HasBlockedCounterpartyIds returns a boolean if a field has been set.
+func (o *UpdateFundingControlRequest) HasBlockedCounterpartyIds() bool {
+	if o != nil && o.BlockedCounterpartyIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBlockedCounterpartyIds gets a reference to the given []string and assigns it to the BlockedCounterpartyIds field.
+func (o *UpdateFundingControlRequest) SetBlockedCounterpartyIds(v []string) {
+	o.BlockedCounterpartyIds = v
+}
+
+// GetApprovalThresholdCents returns the ApprovalThresholdCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateFundingControlRequest) GetApprovalThresholdCents() float32 {
+	if o == nil || o.ApprovalThresholdCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ApprovalThresholdCents.Get()
+}
+
+// GetApprovalThresholdCentsOk returns a tuple with the ApprovalThresholdCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateFundingControlRequest) GetApprovalThresholdCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ApprovalThresholdCents.Get(), o.ApprovalThresholdCents.IsSet()
+}
+
+// HasApprovalThresholdCents returns a boolean if a field has been set.
+func (o *UpdateFundingControlRequest) HasApprovalThresholdCents() bool {
+	if o != nil && o.ApprovalThresholdCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetApprovalThresholdCents gets a reference to the given NullableFloat32 and assigns it to the ApprovalThresholdCents field.
+func (o *UpdateFundingControlRequest) SetApprovalThresholdCents(v float32) {
+	o.ApprovalThresholdCents.Set(&v)
+}
+// SetApprovalThresholdCentsNil sets the value for ApprovalThresholdCents to be an explicit nil
+func (o *UpdateFundingControlRequest) SetApprovalThresholdCentsNil() {
+	o.ApprovalThresholdCents.Set(nil)
+}
+
+// UnsetApprovalThresholdCents ensures that no value is present for ApprovalThresholdCents, not even an explicit nil
+func (o *UpdateFundingControlRequest) UnsetApprovalThresholdCents() {
+	o.ApprovalThresholdCents.Unset()
+}
+
+// GetTwoPersonRule returns the TwoPersonRule field value if set, zero value otherwise.
+func (o *UpdateFundingControlRequest) GetTwoPersonRule() bool {
+	if o == nil || o.TwoPersonRule == nil {
+		var ret bool
+		return ret
+	}
+	return *o.TwoPersonRule
+}
+
+// GetTwoPersonRuleOk returns a tuple with the TwoPersonRule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFundingControlRequest) GetTwoPersonRuleOk() (*bool, bool) {
+	if o == nil || o.TwoPersonRule == nil {
+		return nil, false
+	}
+	return o.TwoPersonRule, true
+}
+
+// HasTwoPersonRule returns a boolean if a field has been set.
+func (o *UpdateFundingControlRequest) HasTwoPersonRule() bool {
+	if o != nil && o.TwoPersonRule != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTwoPersonRule gets a reference to the given bool and assigns it to the TwoPersonRule field.
+func (o *UpdateFundingControlRequest) SetTwoPersonRule(v bool) {
+	o.TwoPersonRule = &v
+}
+
+func (o UpdateFundingControlRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.AllowedUses != nil {
+		toSerialize["allowedUses"] = o.AllowedUses
+	}
+	if o.AllowedCounterpartyIds != nil {
+		toSerialize["allowedCounterpartyIds"] = o.AllowedCounterpartyIds
+	}
+	if o.BlockedCounterpartyIds != nil {
+		toSerialize["blockedCounterpartyIds"] = o.BlockedCounterpartyIds
+	}
+	if o.ApprovalThresholdCents.IsSet() {
+		toSerialize["approvalThresholdCents"] = o.ApprovalThresholdCents.Get()
+	}
+	if o.TwoPersonRule != nil {
+		toSerialize["twoPersonRule"] = o.TwoPersonRule
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateFundingControlRequest struct {
+	value *UpdateFundingControlRequest
+	isSet bool
+}
+
+func (v NullableUpdateFundingControlRequest) Get() *UpdateFundingControlRequest {
+	return v.value
+}
+
+func (v *NullableUpdateFundingControlRequest) Set(val *UpdateFundingControlRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateFundingControlRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateFundingControlRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateFundingControlRequest(val *UpdateFundingControlRequest) *NullableUpdateFundingControlRequest {
+	return &NullableUpdateFundingControlRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateFundingControlRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateFundingControlRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateFundingControlRequestAllowedUsesItem the model 'UpdateFundingControlRequestAllowedUsesItem'
+type UpdateFundingControlRequestAllowedUsesItem string
+
+// List of UpdateFundingControlRequestAllowedUsesItem
+const (
+	UPDATEFUNDINGCONTROLREQUESTALLOWEDUSESITEM_ADS UpdateFundingControlRequestAllowedUsesItem = "ads"
+	UPDATEFUNDINGCONTROLREQUESTALLOWEDUSESITEM_WHOLESALE_ON_CROSSLY UpdateFundingControlRequestAllowedUsesItem = "wholesale_on_crossly"
+	UPDATEFUNDINGCONTROLREQUESTALLOWEDUSESITEM_VERIFIED_WHOLESALER UpdateFundingControlRequestAllowedUsesItem = "verified_wholesaler"
+	UPDATEFUNDINGCONTROLREQUESTALLOWEDUSESITEM_SHIPPING_LABELS UpdateFundingControlRequestAllowedUsesItem = "shipping_labels"
+	UPDATEFUNDINGCONTROLREQUESTALLOWEDUSESITEM_CROSSLY_FEES UpdateFundingControlRequestAllowedUsesItem = "crossly_fees"
+	UPDATEFUNDINGCONTROLREQUESTALLOWEDUSESITEM_VAULT_FEES UpdateFundingControlRequestAllowedUsesItem = "vault_fees"
+)
+
+// All allowed values of UpdateFundingControlRequestAllowedUsesItem enum
+var AllowedUpdateFundingControlRequestAllowedUsesItemEnumValues = []UpdateFundingControlRequestAllowedUsesItem{
+	"ads",
+	"wholesale_on_crossly",
+	"verified_wholesaler",
+	"shipping_labels",
+	"crossly_fees",
+	"vault_fees",
+}
+
+func (v *UpdateFundingControlRequestAllowedUsesItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := UpdateFundingControlRequestAllowedUsesItem(value)
+	for _, existing := range AllowedUpdateFundingControlRequestAllowedUsesItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid UpdateFundingControlRequestAllowedUsesItem", value)
+}
+
+// NewUpdateFundingControlRequestAllowedUsesItemFromValue returns a pointer to a valid UpdateFundingControlRequestAllowedUsesItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewUpdateFundingControlRequestAllowedUsesItemFromValue(v string) (*UpdateFundingControlRequestAllowedUsesItem, error) {
+	ev := UpdateFundingControlRequestAllowedUsesItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for UpdateFundingControlRequestAllowedUsesItem: valid values are %v", v, AllowedUpdateFundingControlRequestAllowedUsesItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v UpdateFundingControlRequestAllowedUsesItem) IsValid() bool {
+	for _, existing := range AllowedUpdateFundingControlRequestAllowedUsesItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to UpdateFundingControlRequestAllowedUsesItem value
+func (v UpdateFundingControlRequestAllowedUsesItem) Ptr() *UpdateFundingControlRequestAllowedUsesItem {
+	return &v
+}
+
+type NullableUpdateFundingControlRequestAllowedUsesItem struct {
+	value *UpdateFundingControlRequestAllowedUsesItem
+	isSet bool
+}
+
+func (v NullableUpdateFundingControlRequestAllowedUsesItem) Get() *UpdateFundingControlRequestAllowedUsesItem {
+	return v.value
+}
+
+func (v *NullableUpdateFundingControlRequestAllowedUsesItem) Set(val *UpdateFundingControlRequestAllowedUsesItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateFundingControlRequestAllowedUsesItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateFundingControlRequestAllowedUsesItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateFundingControlRequestAllowedUsesItem(val *UpdateFundingControlRequestAllowedUsesItem) *NullableUpdateFundingControlRequestAllowedUsesItem {
+	return &NullableUpdateFundingControlRequestAllowedUsesItem{value: val, isSet: true}
+}
+
+func (v NullableUpdateFundingControlRequestAllowedUsesItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateFundingControlRequestAllowedUsesItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // UpdateFundingControlResponse struct for UpdateFundingControlResponse
 type UpdateFundingControlResponse struct {
 	Data GetFundingControlResponseDataPolicy `json:"data"`
@@ -1751,6 +5981,133 @@ func (v NullableUpdateFundingControlResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableUpdateFundingControlResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateFundingMemberRequest struct for UpdateFundingMemberRequest
+type UpdateFundingMemberRequest struct {
+	LimitCents float32 `json:"limitCents"`
+	Period *string `json:"period,omitempty"`
+}
+
+// NewUpdateFundingMemberRequest instantiates a new UpdateFundingMemberRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateFundingMemberRequest(limitCents float32) *UpdateFundingMemberRequest {
+	this := UpdateFundingMemberRequest{}
+	this.LimitCents = limitCents
+	return &this
+}
+
+// NewUpdateFundingMemberRequestWithDefaults instantiates a new UpdateFundingMemberRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateFundingMemberRequestWithDefaults() *UpdateFundingMemberRequest {
+	this := UpdateFundingMemberRequest{}
+	return &this
+}
+
+// GetLimitCents returns the LimitCents field value
+func (o *UpdateFundingMemberRequest) GetLimitCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.LimitCents
+}
+
+// GetLimitCentsOk returns a tuple with the LimitCents field value
+// and a boolean to check if the value has been set.
+func (o *UpdateFundingMemberRequest) GetLimitCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LimitCents, true
+}
+
+// SetLimitCents sets field value
+func (o *UpdateFundingMemberRequest) SetLimitCents(v float32) {
+	o.LimitCents = v
+}
+
+// GetPeriod returns the Period field value if set, zero value otherwise.
+func (o *UpdateFundingMemberRequest) GetPeriod() string {
+	if o == nil || o.Period == nil {
+		var ret string
+		return ret
+	}
+	return *o.Period
+}
+
+// GetPeriodOk returns a tuple with the Period field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFundingMemberRequest) GetPeriodOk() (*string, bool) {
+	if o == nil || o.Period == nil {
+		return nil, false
+	}
+	return o.Period, true
+}
+
+// HasPeriod returns a boolean if a field has been set.
+func (o *UpdateFundingMemberRequest) HasPeriod() bool {
+	if o != nil && o.Period != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPeriod gets a reference to the given string and assigns it to the Period field.
+func (o *UpdateFundingMemberRequest) SetPeriod(v string) {
+	o.Period = &v
+}
+
+func (o UpdateFundingMemberRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["limitCents"] = o.LimitCents
+	}
+	if o.Period != nil {
+		toSerialize["period"] = o.Period
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateFundingMemberRequest struct {
+	value *UpdateFundingMemberRequest
+	isSet bool
+}
+
+func (v NullableUpdateFundingMemberRequest) Get() *UpdateFundingMemberRequest {
+	return v.value
+}
+
+func (v *NullableUpdateFundingMemberRequest) Set(val *UpdateFundingMemberRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateFundingMemberRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateFundingMemberRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateFundingMemberRequest(val *UpdateFundingMemberRequest) *NullableUpdateFundingMemberRequest {
+	return &NullableUpdateFundingMemberRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateFundingMemberRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateFundingMemberRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

@@ -15,6 +15,97 @@ import (
 	"time"
 )
 
+// CreateInboxAiSuggestRequest struct for CreateInboxAiSuggestRequest
+type CreateInboxAiSuggestRequest struct {
+	ConversationId string `json:"conversationId"`
+}
+
+// NewCreateInboxAiSuggestRequest instantiates a new CreateInboxAiSuggestRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInboxAiSuggestRequest(conversationId string) *CreateInboxAiSuggestRequest {
+	this := CreateInboxAiSuggestRequest{}
+	this.ConversationId = conversationId
+	return &this
+}
+
+// NewCreateInboxAiSuggestRequestWithDefaults instantiates a new CreateInboxAiSuggestRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInboxAiSuggestRequestWithDefaults() *CreateInboxAiSuggestRequest {
+	this := CreateInboxAiSuggestRequest{}
+	return &this
+}
+
+// GetConversationId returns the ConversationId field value
+func (o *CreateInboxAiSuggestRequest) GetConversationId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ConversationId
+}
+
+// GetConversationIdOk returns a tuple with the ConversationId field value
+// and a boolean to check if the value has been set.
+func (o *CreateInboxAiSuggestRequest) GetConversationIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ConversationId, true
+}
+
+// SetConversationId sets field value
+func (o *CreateInboxAiSuggestRequest) SetConversationId(v string) {
+	o.ConversationId = v
+}
+
+func (o CreateInboxAiSuggestRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["conversationId"] = o.ConversationId
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInboxAiSuggestRequest struct {
+	value *CreateInboxAiSuggestRequest
+	isSet bool
+}
+
+func (v NullableCreateInboxAiSuggestRequest) Get() *CreateInboxAiSuggestRequest {
+	return v.value
+}
+
+func (v *NullableCreateInboxAiSuggestRequest) Set(val *CreateInboxAiSuggestRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInboxAiSuggestRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInboxAiSuggestRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInboxAiSuggestRequest(val *CreateInboxAiSuggestRequest) *NullableCreateInboxAiSuggestRequest {
+	return &NullableCreateInboxAiSuggestRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateInboxAiSuggestRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInboxAiSuggestRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateInboxAiSuggestResponse struct for CreateInboxAiSuggestResponse
 type CreateInboxAiSuggestResponse struct {
 	Suggestion string `json:"suggestion"`
@@ -102,6 +193,126 @@ func (v NullableCreateInboxAiSuggestResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableCreateInboxAiSuggestResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateInboxCannedResponseRequest struct for CreateInboxCannedResponseRequest
+type CreateInboxCannedResponseRequest struct {
+	Name string `json:"name"`
+	Body string `json:"body"`
+}
+
+// NewCreateInboxCannedResponseRequest instantiates a new CreateInboxCannedResponseRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInboxCannedResponseRequest(name string, body string) *CreateInboxCannedResponseRequest {
+	this := CreateInboxCannedResponseRequest{}
+	this.Name = name
+	this.Body = body
+	return &this
+}
+
+// NewCreateInboxCannedResponseRequestWithDefaults instantiates a new CreateInboxCannedResponseRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInboxCannedResponseRequestWithDefaults() *CreateInboxCannedResponseRequest {
+	this := CreateInboxCannedResponseRequest{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateInboxCannedResponseRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateInboxCannedResponseRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateInboxCannedResponseRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetBody returns the Body field value
+func (o *CreateInboxCannedResponseRequest) GetBody() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Body
+}
+
+// GetBodyOk returns a tuple with the Body field value
+// and a boolean to check if the value has been set.
+func (o *CreateInboxCannedResponseRequest) GetBodyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Body, true
+}
+
+// SetBody sets field value
+func (o *CreateInboxCannedResponseRequest) SetBody(v string) {
+	o.Body = v
+}
+
+func (o CreateInboxCannedResponseRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["body"] = o.Body
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInboxCannedResponseRequest struct {
+	value *CreateInboxCannedResponseRequest
+	isSet bool
+}
+
+func (v NullableCreateInboxCannedResponseRequest) Get() *CreateInboxCannedResponseRequest {
+	return v.value
+}
+
+func (v *NullableCreateInboxCannedResponseRequest) Set(val *CreateInboxCannedResponseRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInboxCannedResponseRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInboxCannedResponseRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInboxCannedResponseRequest(val *CreateInboxCannedResponseRequest) *NullableCreateInboxCannedResponseRequest {
+	return &NullableCreateInboxCannedResponseRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateInboxCannedResponseRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInboxCannedResponseRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -508,6 +719,126 @@ func (v *NullableCreateInboxCannedResponseResponseCannedResponse) UnmarshalJSON(
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateInboxConversationBulkAiRespondRequest struct for CreateInboxConversationBulkAiRespondRequest
+type CreateInboxConversationBulkAiRespondRequest struct {
+	ConversationIds []string `json:"conversationIds"`
+	Mode string `json:"mode"`
+}
+
+// NewCreateInboxConversationBulkAiRespondRequest instantiates a new CreateInboxConversationBulkAiRespondRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInboxConversationBulkAiRespondRequest(conversationIds []string, mode string) *CreateInboxConversationBulkAiRespondRequest {
+	this := CreateInboxConversationBulkAiRespondRequest{}
+	this.ConversationIds = conversationIds
+	this.Mode = mode
+	return &this
+}
+
+// NewCreateInboxConversationBulkAiRespondRequestWithDefaults instantiates a new CreateInboxConversationBulkAiRespondRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInboxConversationBulkAiRespondRequestWithDefaults() *CreateInboxConversationBulkAiRespondRequest {
+	this := CreateInboxConversationBulkAiRespondRequest{}
+	return &this
+}
+
+// GetConversationIds returns the ConversationIds field value
+func (o *CreateInboxConversationBulkAiRespondRequest) GetConversationIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.ConversationIds
+}
+
+// GetConversationIdsOk returns a tuple with the ConversationIds field value
+// and a boolean to check if the value has been set.
+func (o *CreateInboxConversationBulkAiRespondRequest) GetConversationIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ConversationIds, true
+}
+
+// SetConversationIds sets field value
+func (o *CreateInboxConversationBulkAiRespondRequest) SetConversationIds(v []string) {
+	o.ConversationIds = v
+}
+
+// GetMode returns the Mode field value
+func (o *CreateInboxConversationBulkAiRespondRequest) GetMode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value
+// and a boolean to check if the value has been set.
+func (o *CreateInboxConversationBulkAiRespondRequest) GetModeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mode, true
+}
+
+// SetMode sets field value
+func (o *CreateInboxConversationBulkAiRespondRequest) SetMode(v string) {
+	o.Mode = v
+}
+
+func (o CreateInboxConversationBulkAiRespondRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["conversationIds"] = o.ConversationIds
+	}
+	if true {
+		toSerialize["mode"] = o.Mode
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInboxConversationBulkAiRespondRequest struct {
+	value *CreateInboxConversationBulkAiRespondRequest
+	isSet bool
+}
+
+func (v NullableCreateInboxConversationBulkAiRespondRequest) Get() *CreateInboxConversationBulkAiRespondRequest {
+	return v.value
+}
+
+func (v *NullableCreateInboxConversationBulkAiRespondRequest) Set(val *CreateInboxConversationBulkAiRespondRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInboxConversationBulkAiRespondRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInboxConversationBulkAiRespondRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInboxConversationBulkAiRespondRequest(val *CreateInboxConversationBulkAiRespondRequest) *NullableCreateInboxConversationBulkAiRespondRequest {
+	return &NullableCreateInboxConversationBulkAiRespondRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateInboxConversationBulkAiRespondRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInboxConversationBulkAiRespondRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateInboxConversationBulkAiRespondResponse struct for CreateInboxConversationBulkAiRespondResponse
 type CreateInboxConversationBulkAiRespondResponse struct {
 	Results []CreateInboxConversationBulkAiRespondResponseResults `json:"results"`
@@ -811,6 +1142,126 @@ func (v *NullableCreateInboxConversationBulkAiRespondResponseResults) UnmarshalJ
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateInboxConversationBulkRequest struct for CreateInboxConversationBulkRequest
+type CreateInboxConversationBulkRequest struct {
+	ConversationIds []string `json:"conversationIds"`
+	Action string `json:"action"`
+}
+
+// NewCreateInboxConversationBulkRequest instantiates a new CreateInboxConversationBulkRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInboxConversationBulkRequest(conversationIds []string, action string) *CreateInboxConversationBulkRequest {
+	this := CreateInboxConversationBulkRequest{}
+	this.ConversationIds = conversationIds
+	this.Action = action
+	return &this
+}
+
+// NewCreateInboxConversationBulkRequestWithDefaults instantiates a new CreateInboxConversationBulkRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInboxConversationBulkRequestWithDefaults() *CreateInboxConversationBulkRequest {
+	this := CreateInboxConversationBulkRequest{}
+	return &this
+}
+
+// GetConversationIds returns the ConversationIds field value
+func (o *CreateInboxConversationBulkRequest) GetConversationIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.ConversationIds
+}
+
+// GetConversationIdsOk returns a tuple with the ConversationIds field value
+// and a boolean to check if the value has been set.
+func (o *CreateInboxConversationBulkRequest) GetConversationIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ConversationIds, true
+}
+
+// SetConversationIds sets field value
+func (o *CreateInboxConversationBulkRequest) SetConversationIds(v []string) {
+	o.ConversationIds = v
+}
+
+// GetAction returns the Action field value
+func (o *CreateInboxConversationBulkRequest) GetAction() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Action
+}
+
+// GetActionOk returns a tuple with the Action field value
+// and a boolean to check if the value has been set.
+func (o *CreateInboxConversationBulkRequest) GetActionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Action, true
+}
+
+// SetAction sets field value
+func (o *CreateInboxConversationBulkRequest) SetAction(v string) {
+	o.Action = v
+}
+
+func (o CreateInboxConversationBulkRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["conversationIds"] = o.ConversationIds
+	}
+	if true {
+		toSerialize["action"] = o.Action
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInboxConversationBulkRequest struct {
+	value *CreateInboxConversationBulkRequest
+	isSet bool
+}
+
+func (v NullableCreateInboxConversationBulkRequest) Get() *CreateInboxConversationBulkRequest {
+	return v.value
+}
+
+func (v *NullableCreateInboxConversationBulkRequest) Set(val *CreateInboxConversationBulkRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInboxConversationBulkRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInboxConversationBulkRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInboxConversationBulkRequest(val *CreateInboxConversationBulkRequest) *NullableCreateInboxConversationBulkRequest {
+	return &NullableCreateInboxConversationBulkRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateInboxConversationBulkRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInboxConversationBulkRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateInboxConversationBulkResponse struct for CreateInboxConversationBulkResponse
 type CreateInboxConversationBulkResponse struct {
 	Affected float32 `json:"affected"`
@@ -898,6 +1349,134 @@ func (v NullableCreateInboxConversationBulkResponse) MarshalJSON() ([]byte, erro
 }
 
 func (v *NullableCreateInboxConversationBulkResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateInboxConversationOfferActionRequest struct for CreateInboxConversationOfferActionRequest
+type CreateInboxConversationOfferActionRequest struct {
+	Action string `json:"action"`
+	CounterAmount interface{} `json:"counterAmount,omitempty"`
+}
+
+// NewCreateInboxConversationOfferActionRequest instantiates a new CreateInboxConversationOfferActionRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInboxConversationOfferActionRequest(action string) *CreateInboxConversationOfferActionRequest {
+	this := CreateInboxConversationOfferActionRequest{}
+	this.Action = action
+	return &this
+}
+
+// NewCreateInboxConversationOfferActionRequestWithDefaults instantiates a new CreateInboxConversationOfferActionRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInboxConversationOfferActionRequestWithDefaults() *CreateInboxConversationOfferActionRequest {
+	this := CreateInboxConversationOfferActionRequest{}
+	return &this
+}
+
+// GetAction returns the Action field value
+func (o *CreateInboxConversationOfferActionRequest) GetAction() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Action
+}
+
+// GetActionOk returns a tuple with the Action field value
+// and a boolean to check if the value has been set.
+func (o *CreateInboxConversationOfferActionRequest) GetActionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Action, true
+}
+
+// SetAction sets field value
+func (o *CreateInboxConversationOfferActionRequest) SetAction(v string) {
+	o.Action = v
+}
+
+// GetCounterAmount returns the CounterAmount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateInboxConversationOfferActionRequest) GetCounterAmount() interface{} {
+	if o == nil  {
+		var ret interface{}
+		return ret
+	}
+	return o.CounterAmount
+}
+
+// GetCounterAmountOk returns a tuple with the CounterAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateInboxConversationOfferActionRequest) GetCounterAmountOk() (*interface{}, bool) {
+	if o == nil || o.CounterAmount == nil {
+		return nil, false
+	}
+	return &o.CounterAmount, true
+}
+
+// HasCounterAmount returns a boolean if a field has been set.
+func (o *CreateInboxConversationOfferActionRequest) HasCounterAmount() bool {
+	if o != nil && o.CounterAmount != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCounterAmount gets a reference to the given interface{} and assigns it to the CounterAmount field.
+func (o *CreateInboxConversationOfferActionRequest) SetCounterAmount(v interface{}) {
+	o.CounterAmount = v
+}
+
+func (o CreateInboxConversationOfferActionRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["action"] = o.Action
+	}
+	if o.CounterAmount != nil {
+		toSerialize["counterAmount"] = o.CounterAmount
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInboxConversationOfferActionRequest struct {
+	value *CreateInboxConversationOfferActionRequest
+	isSet bool
+}
+
+func (v NullableCreateInboxConversationOfferActionRequest) Get() *CreateInboxConversationOfferActionRequest {
+	return v.value
+}
+
+func (v *NullableCreateInboxConversationOfferActionRequest) Set(val *CreateInboxConversationOfferActionRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInboxConversationOfferActionRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInboxConversationOfferActionRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInboxConversationOfferActionRequest(val *CreateInboxConversationOfferActionRequest) *NullableCreateInboxConversationOfferActionRequest {
+	return &NullableCreateInboxConversationOfferActionRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateInboxConversationOfferActionRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInboxConversationOfferActionRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1190,6 +1769,133 @@ func (v NullableCreateInboxMessageTriageResponse) MarshalJSON() ([]byte, error) 
 }
 
 func (v *NullableCreateInboxMessageTriageResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateInboxOfferRequest struct for CreateInboxOfferRequest
+type CreateInboxOfferRequest struct {
+	Action string `json:"action"`
+	CounterAmount *float32 `json:"counterAmount,omitempty"`
+}
+
+// NewCreateInboxOfferRequest instantiates a new CreateInboxOfferRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateInboxOfferRequest(action string) *CreateInboxOfferRequest {
+	this := CreateInboxOfferRequest{}
+	this.Action = action
+	return &this
+}
+
+// NewCreateInboxOfferRequestWithDefaults instantiates a new CreateInboxOfferRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateInboxOfferRequestWithDefaults() *CreateInboxOfferRequest {
+	this := CreateInboxOfferRequest{}
+	return &this
+}
+
+// GetAction returns the Action field value
+func (o *CreateInboxOfferRequest) GetAction() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Action
+}
+
+// GetActionOk returns a tuple with the Action field value
+// and a boolean to check if the value has been set.
+func (o *CreateInboxOfferRequest) GetActionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Action, true
+}
+
+// SetAction sets field value
+func (o *CreateInboxOfferRequest) SetAction(v string) {
+	o.Action = v
+}
+
+// GetCounterAmount returns the CounterAmount field value if set, zero value otherwise.
+func (o *CreateInboxOfferRequest) GetCounterAmount() float32 {
+	if o == nil || o.CounterAmount == nil {
+		var ret float32
+		return ret
+	}
+	return *o.CounterAmount
+}
+
+// GetCounterAmountOk returns a tuple with the CounterAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateInboxOfferRequest) GetCounterAmountOk() (*float32, bool) {
+	if o == nil || o.CounterAmount == nil {
+		return nil, false
+	}
+	return o.CounterAmount, true
+}
+
+// HasCounterAmount returns a boolean if a field has been set.
+func (o *CreateInboxOfferRequest) HasCounterAmount() bool {
+	if o != nil && o.CounterAmount != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCounterAmount gets a reference to the given float32 and assigns it to the CounterAmount field.
+func (o *CreateInboxOfferRequest) SetCounterAmount(v float32) {
+	o.CounterAmount = &v
+}
+
+func (o CreateInboxOfferRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["action"] = o.Action
+	}
+	if o.CounterAmount != nil {
+		toSerialize["counterAmount"] = o.CounterAmount
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateInboxOfferRequest struct {
+	value *CreateInboxOfferRequest
+	isSet bool
+}
+
+func (v NullableCreateInboxOfferRequest) Get() *CreateInboxOfferRequest {
+	return v.value
+}
+
+func (v *NullableCreateInboxOfferRequest) Set(val *CreateInboxOfferRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateInboxOfferRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateInboxOfferRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateInboxOfferRequest(val *CreateInboxOfferRequest) *NullableCreateInboxOfferRequest {
+	return &NullableCreateInboxOfferRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateInboxOfferRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateInboxOfferRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -6920,6 +7626,274 @@ func (v NullableUpdateInboxCannedResponseOrderRequest) MarshalJSON() ([]byte, er
 }
 
 func (v *NullableUpdateInboxCannedResponseOrderRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateInboxCannedResponseRequest struct for UpdateInboxCannedResponseRequest
+type UpdateInboxCannedResponseRequest struct {
+	Name *string `json:"name,omitempty"`
+	Body *string `json:"body,omitempty"`
+}
+
+// NewUpdateInboxCannedResponseRequest instantiates a new UpdateInboxCannedResponseRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateInboxCannedResponseRequest() *UpdateInboxCannedResponseRequest {
+	this := UpdateInboxCannedResponseRequest{}
+	return &this
+}
+
+// NewUpdateInboxCannedResponseRequestWithDefaults instantiates a new UpdateInboxCannedResponseRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateInboxCannedResponseRequestWithDefaults() *UpdateInboxCannedResponseRequest {
+	this := UpdateInboxCannedResponseRequest{}
+	return &this
+}
+
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *UpdateInboxCannedResponseRequest) GetName() string {
+	if o == nil || o.Name == nil {
+		var ret string
+		return ret
+	}
+	return *o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateInboxCannedResponseRequest) GetNameOk() (*string, bool) {
+	if o == nil || o.Name == nil {
+		return nil, false
+	}
+	return o.Name, true
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *UpdateInboxCannedResponseRequest) HasName() bool {
+	if o != nil && o.Name != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *UpdateInboxCannedResponseRequest) SetName(v string) {
+	o.Name = &v
+}
+
+// GetBody returns the Body field value if set, zero value otherwise.
+func (o *UpdateInboxCannedResponseRequest) GetBody() string {
+	if o == nil || o.Body == nil {
+		var ret string
+		return ret
+	}
+	return *o.Body
+}
+
+// GetBodyOk returns a tuple with the Body field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateInboxCannedResponseRequest) GetBodyOk() (*string, bool) {
+	if o == nil || o.Body == nil {
+		return nil, false
+	}
+	return o.Body, true
+}
+
+// HasBody returns a boolean if a field has been set.
+func (o *UpdateInboxCannedResponseRequest) HasBody() bool {
+	if o != nil && o.Body != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBody gets a reference to the given string and assigns it to the Body field.
+func (o *UpdateInboxCannedResponseRequest) SetBody(v string) {
+	o.Body = &v
+}
+
+func (o UpdateInboxCannedResponseRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Name != nil {
+		toSerialize["name"] = o.Name
+	}
+	if o.Body != nil {
+		toSerialize["body"] = o.Body
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateInboxCannedResponseRequest struct {
+	value *UpdateInboxCannedResponseRequest
+	isSet bool
+}
+
+func (v NullableUpdateInboxCannedResponseRequest) Get() *UpdateInboxCannedResponseRequest {
+	return v.value
+}
+
+func (v *NullableUpdateInboxCannedResponseRequest) Set(val *UpdateInboxCannedResponseRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateInboxCannedResponseRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateInboxCannedResponseRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateInboxCannedResponseRequest(val *UpdateInboxCannedResponseRequest) *NullableUpdateInboxCannedResponseRequest {
+	return &NullableUpdateInboxCannedResponseRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateInboxCannedResponseRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateInboxCannedResponseRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateInboxConversationRequest struct for UpdateInboxConversationRequest
+type UpdateInboxConversationRequest struct {
+	IsRead *bool `json:"isRead,omitempty"`
+	Status *string `json:"status,omitempty"`
+}
+
+// NewUpdateInboxConversationRequest instantiates a new UpdateInboxConversationRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateInboxConversationRequest() *UpdateInboxConversationRequest {
+	this := UpdateInboxConversationRequest{}
+	return &this
+}
+
+// NewUpdateInboxConversationRequestWithDefaults instantiates a new UpdateInboxConversationRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateInboxConversationRequestWithDefaults() *UpdateInboxConversationRequest {
+	this := UpdateInboxConversationRequest{}
+	return &this
+}
+
+// GetIsRead returns the IsRead field value if set, zero value otherwise.
+func (o *UpdateInboxConversationRequest) GetIsRead() bool {
+	if o == nil || o.IsRead == nil {
+		var ret bool
+		return ret
+	}
+	return *o.IsRead
+}
+
+// GetIsReadOk returns a tuple with the IsRead field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateInboxConversationRequest) GetIsReadOk() (*bool, bool) {
+	if o == nil || o.IsRead == nil {
+		return nil, false
+	}
+	return o.IsRead, true
+}
+
+// HasIsRead returns a boolean if a field has been set.
+func (o *UpdateInboxConversationRequest) HasIsRead() bool {
+	if o != nil && o.IsRead != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetIsRead gets a reference to the given bool and assigns it to the IsRead field.
+func (o *UpdateInboxConversationRequest) SetIsRead(v bool) {
+	o.IsRead = &v
+}
+
+// GetStatus returns the Status field value if set, zero value otherwise.
+func (o *UpdateInboxConversationRequest) GetStatus() string {
+	if o == nil || o.Status == nil {
+		var ret string
+		return ret
+	}
+	return *o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateInboxConversationRequest) GetStatusOk() (*string, bool) {
+	if o == nil || o.Status == nil {
+		return nil, false
+	}
+	return o.Status, true
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *UpdateInboxConversationRequest) HasStatus() bool {
+	if o != nil && o.Status != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given string and assigns it to the Status field.
+func (o *UpdateInboxConversationRequest) SetStatus(v string) {
+	o.Status = &v
+}
+
+func (o UpdateInboxConversationRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.IsRead != nil {
+		toSerialize["isRead"] = o.IsRead
+	}
+	if o.Status != nil {
+		toSerialize["status"] = o.Status
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateInboxConversationRequest struct {
+	value *UpdateInboxConversationRequest
+	isSet bool
+}
+
+func (v NullableUpdateInboxConversationRequest) Get() *UpdateInboxConversationRequest {
+	return v.value
+}
+
+func (v *NullableUpdateInboxConversationRequest) Set(val *UpdateInboxConversationRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateInboxConversationRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateInboxConversationRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateInboxConversationRequest(val *UpdateInboxConversationRequest) *NullableUpdateInboxConversationRequest {
+	return &NullableUpdateInboxConversationRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateInboxConversationRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateInboxConversationRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

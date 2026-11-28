@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## CreateImport
 
-> CreateImportResponse CreateImport(ctx).Execute()
+> CreateImportResponse CreateImport(ctx).CreateImportRequest(createImportRequest).Execute()
 
 Start a bulk-import job for an existing platform connection.
 
@@ -30,10 +30,11 @@ import (
 )
 
 func main() {
+    createImportRequest := *openapiclient.NewCreateImportRequest("Platform_example") // CreateImportRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ImportsApi.CreateImport(context.Background()).Execute()
+    resp, r, err := apiClient.ImportsApi.CreateImport(context.Background()).CreateImportRequest(createImportRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `ImportsApi.CreateImport``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -45,12 +46,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateImportRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createImportRequest** | **CreateImportRequest** |  | 
 
 ### Return type
 
@@ -62,7 +67,7 @@ Other parameters are passed through a pointer to a apiCreateImportRequest struct
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

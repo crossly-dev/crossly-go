@@ -78,7 +78,7 @@ Other parameters are passed through a pointer to a apiCreateBulkBatchRequest str
 
 ## CreateBulkBatchIdentify
 
-> CreateBulkBatchIdentifyResponse CreateBulkBatchIdentify(ctx, id).Execute()
+> CreateBulkBatchIdentifyResponse CreateBulkBatchIdentify(ctx, id).CreateBulkBatchIdentifyRequest(createBulkBatchIdentifyRequest).Execute()
 
 Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
 
@@ -96,10 +96,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createBulkBatchIdentifyRequest := *openapiclient.NewCreateBulkBatchIdentifyRequest() // CreateBulkBatchIdentifyRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BulkBatchesApi.CreateBulkBatchIdentify(context.Background(), id).Execute()
+    resp, r, err := apiClient.BulkBatchesApi.CreateBulkBatchIdentify(context.Background(), id).CreateBulkBatchIdentifyRequest(createBulkBatchIdentifyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BulkBatchesApi.CreateBulkBatchIdentify``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -125,6 +126,7 @@ Other parameters are passed through a pointer to a apiCreateBulkBatchIdentifyReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBulkBatchIdentifyRequest** | **CreateBulkBatchIdentifyRequest** |  | 
 
 ### Return type
 
@@ -136,7 +138,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -145,7 +147,7 @@ Name | Type | Description  | Notes
 
 ## CreateBulkBatchItem
 
-> CreateBulkBatchItemResponse CreateBulkBatchItem(ctx, id).Execute()
+> CreateBulkBatchItemResponse CreateBulkBatchItem(ctx, id).CreateBulkBatchItemRequest(createBulkBatchItemRequest).Execute()
 
 Append one item (every photo of it, primary first).
 
@@ -163,10 +165,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createBulkBatchItemRequest := *openapiclient.NewCreateBulkBatchItemRequest([]string{"ImageUrls_example"}) // CreateBulkBatchItemRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BulkBatchesApi.CreateBulkBatchItem(context.Background(), id).Execute()
+    resp, r, err := apiClient.BulkBatchesApi.CreateBulkBatchItem(context.Background(), id).CreateBulkBatchItemRequest(createBulkBatchItemRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BulkBatchesApi.CreateBulkBatchItem``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -192,6 +195,7 @@ Other parameters are passed through a pointer to a apiCreateBulkBatchItemRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBulkBatchItemRequest** | **CreateBulkBatchItemRequest** |  | 
 
 ### Return type
 
@@ -203,7 +207,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -212,7 +216,7 @@ Name | Type | Description  | Notes
 
 ## CreateBulkBatchItemBulk
 
-> UpdatedResponse CreateBulkBatchItemBulk(ctx, id).Execute()
+> UpdatedResponse CreateBulkBatchItemBulk(ctx, id).CreateBulkBatchItemBulkRequest(createBulkBatchItemBulkRequest).Execute()
 
 Set price/quantity/condition/status on many items.
 
@@ -230,10 +234,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createBulkBatchItemBulkRequest := *openapiclient.NewCreateBulkBatchItemBulkRequest([]string{"ItemIds_example"}, *openapiclient.NewCreateBulkBatchItemBulkRequestPatch()) // CreateBulkBatchItemBulkRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BulkBatchesApi.CreateBulkBatchItemBulk(context.Background(), id).Execute()
+    resp, r, err := apiClient.BulkBatchesApi.CreateBulkBatchItemBulk(context.Background(), id).CreateBulkBatchItemBulkRequest(createBulkBatchItemBulkRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BulkBatchesApi.CreateBulkBatchItemBulk``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -259,6 +264,7 @@ Other parameters are passed through a pointer to a apiCreateBulkBatchItemBulkReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBulkBatchItemBulkRequest** | **CreateBulkBatchItemBulkRequest** |  | 
 
 ### Return type
 
@@ -270,7 +276,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -279,7 +285,7 @@ Name | Type | Description  | Notes
 
 ## CreateBulkBatchPublish
 
-> CreateBulkBatchPublishResponse CreateBulkBatchPublish(ctx, id).Execute()
+> CreateBulkBatchPublishResponse CreateBulkBatchPublish(ctx, id).CreateBulkBatchPublishRequest(createBulkBatchPublishRequest).Execute()
 
 Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
 
@@ -297,10 +303,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createBulkBatchPublishRequest := *openapiclient.NewCreateBulkBatchPublishRequest() // CreateBulkBatchPublishRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BulkBatchesApi.CreateBulkBatchPublish(context.Background(), id).Execute()
+    resp, r, err := apiClient.BulkBatchesApi.CreateBulkBatchPublish(context.Background(), id).CreateBulkBatchPublishRequest(createBulkBatchPublishRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BulkBatchesApi.CreateBulkBatchPublish``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -326,6 +333,7 @@ Other parameters are passed through a pointer to a apiCreateBulkBatchPublishRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBulkBatchPublishRequest** | **CreateBulkBatchPublishRequest** |  | 
 
 ### Return type
 
@@ -337,7 +345,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -610,7 +618,7 @@ Name | Type | Description  | Notes
 
 ## UpdateBulkBatch
 
-> ListBulkBatchesItem UpdateBulkBatch(ctx, id).Execute()
+> ListBulkBatchesItem UpdateBulkBatch(ctx, id).UpdateBulkBatchRequest(updateBulkBatchRequest).Execute()
 
 Change batch settings, or set stage \"identify\" when capture is done.
 
@@ -628,10 +636,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateBulkBatchRequest := *openapiclient.NewUpdateBulkBatchRequest() // UpdateBulkBatchRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BulkBatchesApi.UpdateBulkBatch(context.Background(), id).Execute()
+    resp, r, err := apiClient.BulkBatchesApi.UpdateBulkBatch(context.Background(), id).UpdateBulkBatchRequest(updateBulkBatchRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BulkBatchesApi.UpdateBulkBatch``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -657,6 +666,7 @@ Other parameters are passed through a pointer to a apiUpdateBulkBatchRequest str
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateBulkBatchRequest** | **UpdateBulkBatchRequest** |  | 
 
 ### Return type
 
@@ -668,7 +678,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -677,7 +687,7 @@ Name | Type | Description  | Notes
 
 ## UpdateBulkBatchItem
 
-> CreateBulkBatchItemResponse UpdateBulkBatchItem(ctx, id).Execute()
+> CreateBulkBatchItemResponse UpdateBulkBatchItem(ctx, id).UpdateBulkBatchItemRequest(updateBulkBatchItemRequest).Execute()
 
 Correct one item (match, title, price, photos…).
 
@@ -695,10 +705,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateBulkBatchItemRequest := *openapiclient.NewUpdateBulkBatchItemRequest() // UpdateBulkBatchItemRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BulkBatchesApi.UpdateBulkBatchItem(context.Background(), id).Execute()
+    resp, r, err := apiClient.BulkBatchesApi.UpdateBulkBatchItem(context.Background(), id).UpdateBulkBatchItemRequest(updateBulkBatchItemRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BulkBatchesApi.UpdateBulkBatchItem``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -724,6 +735,7 @@ Other parameters are passed through a pointer to a apiUpdateBulkBatchItemRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateBulkBatchItemRequest** | **UpdateBulkBatchItemRequest** |  | 
 
 ### Return type
 
@@ -735,7 +747,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

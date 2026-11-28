@@ -10969,7 +10969,7 @@ func (v *NullableGetAnalyticProgramResponse) UnmarshalJSON(src []byte) error {
 type GetAnalyticProgramResponseData struct {
 	Program string `json:"program"`
 	Label string `json:"label"`
-	Range FromTo2 `json:"range"`
+	Range CreateListingTagRenameRequest `json:"range"`
 	Kpis []GetAnalyticProgramResponseDataKpis `json:"kpis"`
 	Trend GetAnalyticProgramResponseDataTrend `json:"trend"`
 	Breakdown GetAnalyticProgramResponseDataBreakdown `json:"breakdown"`
@@ -10984,7 +10984,7 @@ type GetAnalyticProgramResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetAnalyticProgramResponseData(program string, label string, range_ FromTo2, kpis []GetAnalyticProgramResponseDataKpis, trend GetAnalyticProgramResponseDataTrend, breakdown GetAnalyticProgramResponseDataBreakdown, notes []string) *GetAnalyticProgramResponseData {
+func NewGetAnalyticProgramResponseData(program string, label string, range_ CreateListingTagRenameRequest, kpis []GetAnalyticProgramResponseDataKpis, trend GetAnalyticProgramResponseDataTrend, breakdown GetAnalyticProgramResponseDataBreakdown, notes []string) *GetAnalyticProgramResponseData {
 	this := GetAnalyticProgramResponseData{}
 	this.Program = program
 	this.Label = label
@@ -11053,9 +11053,9 @@ func (o *GetAnalyticProgramResponseData) SetLabel(v string) {
 }
 
 // GetRange returns the Range field value
-func (o *GetAnalyticProgramResponseData) GetRange() FromTo2 {
+func (o *GetAnalyticProgramResponseData) GetRange() CreateListingTagRenameRequest {
 	if o == nil {
-		var ret FromTo2
+		var ret CreateListingTagRenameRequest
 		return ret
 	}
 
@@ -11064,7 +11064,7 @@ func (o *GetAnalyticProgramResponseData) GetRange() FromTo2 {
 
 // GetRangeOk returns a tuple with the Range field value
 // and a boolean to check if the value has been set.
-func (o *GetAnalyticProgramResponseData) GetRangeOk() (*FromTo2, bool) {
+func (o *GetAnalyticProgramResponseData) GetRangeOk() (*CreateListingTagRenameRequest, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -11072,7 +11072,7 @@ func (o *GetAnalyticProgramResponseData) GetRangeOk() (*FromTo2, bool) {
 }
 
 // SetRange sets field value
-func (o *GetAnalyticProgramResponseData) SetRange(v FromTo2) {
+func (o *GetAnalyticProgramResponseData) SetRange(v CreateListingTagRenameRequest) {
 	o.Range = v
 }
 

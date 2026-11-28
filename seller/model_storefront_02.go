@@ -12,8 +12,767 @@ package crossly
 
 import (
 	"encoding/json"
+	"fmt"
 	"time"
 )
+
+// GetStorefrontResponseDataTheme struct for GetStorefrontResponseDataTheme
+type GetStorefrontResponseDataTheme struct {
+	PrimaryColor NullableString `json:"primaryColor,omitempty"`
+	AccentColor NullableString `json:"accentColor,omitempty"`
+	BackgroundColor NullableString `json:"backgroundColor,omitempty"`
+	TextColor NullableString `json:"textColor,omitempty"`
+	Font NullableString `json:"font,omitempty"`
+	Density NullableString `json:"density,omitempty"`
+	ButtonStyle NullableString `json:"buttonStyle,omitempty"`
+}
+
+// NewGetStorefrontResponseDataTheme instantiates a new GetStorefrontResponseDataTheme object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetStorefrontResponseDataTheme() *GetStorefrontResponseDataTheme {
+	this := GetStorefrontResponseDataTheme{}
+	return &this
+}
+
+// NewGetStorefrontResponseDataThemeWithDefaults instantiates a new GetStorefrontResponseDataTheme object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetStorefrontResponseDataThemeWithDefaults() *GetStorefrontResponseDataTheme {
+	this := GetStorefrontResponseDataTheme{}
+	return &this
+}
+
+// GetPrimaryColor returns the PrimaryColor field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetStorefrontResponseDataTheme) GetPrimaryColor() string {
+	if o == nil || o.PrimaryColor.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PrimaryColor.Get()
+}
+
+// GetPrimaryColorOk returns a tuple with the PrimaryColor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetStorefrontResponseDataTheme) GetPrimaryColorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PrimaryColor.Get(), o.PrimaryColor.IsSet()
+}
+
+// HasPrimaryColor returns a boolean if a field has been set.
+func (o *GetStorefrontResponseDataTheme) HasPrimaryColor() bool {
+	if o != nil && o.PrimaryColor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrimaryColor gets a reference to the given NullableString and assigns it to the PrimaryColor field.
+func (o *GetStorefrontResponseDataTheme) SetPrimaryColor(v string) {
+	o.PrimaryColor.Set(&v)
+}
+// SetPrimaryColorNil sets the value for PrimaryColor to be an explicit nil
+func (o *GetStorefrontResponseDataTheme) SetPrimaryColorNil() {
+	o.PrimaryColor.Set(nil)
+}
+
+// UnsetPrimaryColor ensures that no value is present for PrimaryColor, not even an explicit nil
+func (o *GetStorefrontResponseDataTheme) UnsetPrimaryColor() {
+	o.PrimaryColor.Unset()
+}
+
+// GetAccentColor returns the AccentColor field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetStorefrontResponseDataTheme) GetAccentColor() string {
+	if o == nil || o.AccentColor.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.AccentColor.Get()
+}
+
+// GetAccentColorOk returns a tuple with the AccentColor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetStorefrontResponseDataTheme) GetAccentColorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AccentColor.Get(), o.AccentColor.IsSet()
+}
+
+// HasAccentColor returns a boolean if a field has been set.
+func (o *GetStorefrontResponseDataTheme) HasAccentColor() bool {
+	if o != nil && o.AccentColor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccentColor gets a reference to the given NullableString and assigns it to the AccentColor field.
+func (o *GetStorefrontResponseDataTheme) SetAccentColor(v string) {
+	o.AccentColor.Set(&v)
+}
+// SetAccentColorNil sets the value for AccentColor to be an explicit nil
+func (o *GetStorefrontResponseDataTheme) SetAccentColorNil() {
+	o.AccentColor.Set(nil)
+}
+
+// UnsetAccentColor ensures that no value is present for AccentColor, not even an explicit nil
+func (o *GetStorefrontResponseDataTheme) UnsetAccentColor() {
+	o.AccentColor.Unset()
+}
+
+// GetBackgroundColor returns the BackgroundColor field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetStorefrontResponseDataTheme) GetBackgroundColor() string {
+	if o == nil || o.BackgroundColor.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BackgroundColor.Get()
+}
+
+// GetBackgroundColorOk returns a tuple with the BackgroundColor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetStorefrontResponseDataTheme) GetBackgroundColorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BackgroundColor.Get(), o.BackgroundColor.IsSet()
+}
+
+// HasBackgroundColor returns a boolean if a field has been set.
+func (o *GetStorefrontResponseDataTheme) HasBackgroundColor() bool {
+	if o != nil && o.BackgroundColor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBackgroundColor gets a reference to the given NullableString and assigns it to the BackgroundColor field.
+func (o *GetStorefrontResponseDataTheme) SetBackgroundColor(v string) {
+	o.BackgroundColor.Set(&v)
+}
+// SetBackgroundColorNil sets the value for BackgroundColor to be an explicit nil
+func (o *GetStorefrontResponseDataTheme) SetBackgroundColorNil() {
+	o.BackgroundColor.Set(nil)
+}
+
+// UnsetBackgroundColor ensures that no value is present for BackgroundColor, not even an explicit nil
+func (o *GetStorefrontResponseDataTheme) UnsetBackgroundColor() {
+	o.BackgroundColor.Unset()
+}
+
+// GetTextColor returns the TextColor field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetStorefrontResponseDataTheme) GetTextColor() string {
+	if o == nil || o.TextColor.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.TextColor.Get()
+}
+
+// GetTextColorOk returns a tuple with the TextColor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetStorefrontResponseDataTheme) GetTextColorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TextColor.Get(), o.TextColor.IsSet()
+}
+
+// HasTextColor returns a boolean if a field has been set.
+func (o *GetStorefrontResponseDataTheme) HasTextColor() bool {
+	if o != nil && o.TextColor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTextColor gets a reference to the given NullableString and assigns it to the TextColor field.
+func (o *GetStorefrontResponseDataTheme) SetTextColor(v string) {
+	o.TextColor.Set(&v)
+}
+// SetTextColorNil sets the value for TextColor to be an explicit nil
+func (o *GetStorefrontResponseDataTheme) SetTextColorNil() {
+	o.TextColor.Set(nil)
+}
+
+// UnsetTextColor ensures that no value is present for TextColor, not even an explicit nil
+func (o *GetStorefrontResponseDataTheme) UnsetTextColor() {
+	o.TextColor.Unset()
+}
+
+// GetFont returns the Font field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetStorefrontResponseDataTheme) GetFont() string {
+	if o == nil || o.Font.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Font.Get()
+}
+
+// GetFontOk returns a tuple with the Font field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetStorefrontResponseDataTheme) GetFontOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Font.Get(), o.Font.IsSet()
+}
+
+// HasFont returns a boolean if a field has been set.
+func (o *GetStorefrontResponseDataTheme) HasFont() bool {
+	if o != nil && o.Font.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFont gets a reference to the given NullableString and assigns it to the Font field.
+func (o *GetStorefrontResponseDataTheme) SetFont(v string) {
+	o.Font.Set(&v)
+}
+// SetFontNil sets the value for Font to be an explicit nil
+func (o *GetStorefrontResponseDataTheme) SetFontNil() {
+	o.Font.Set(nil)
+}
+
+// UnsetFont ensures that no value is present for Font, not even an explicit nil
+func (o *GetStorefrontResponseDataTheme) UnsetFont() {
+	o.Font.Unset()
+}
+
+// GetDensity returns the Density field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetStorefrontResponseDataTheme) GetDensity() string {
+	if o == nil || o.Density.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Density.Get()
+}
+
+// GetDensityOk returns a tuple with the Density field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetStorefrontResponseDataTheme) GetDensityOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Density.Get(), o.Density.IsSet()
+}
+
+// HasDensity returns a boolean if a field has been set.
+func (o *GetStorefrontResponseDataTheme) HasDensity() bool {
+	if o != nil && o.Density.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDensity gets a reference to the given NullableString and assigns it to the Density field.
+func (o *GetStorefrontResponseDataTheme) SetDensity(v string) {
+	o.Density.Set(&v)
+}
+// SetDensityNil sets the value for Density to be an explicit nil
+func (o *GetStorefrontResponseDataTheme) SetDensityNil() {
+	o.Density.Set(nil)
+}
+
+// UnsetDensity ensures that no value is present for Density, not even an explicit nil
+func (o *GetStorefrontResponseDataTheme) UnsetDensity() {
+	o.Density.Unset()
+}
+
+// GetButtonStyle returns the ButtonStyle field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetStorefrontResponseDataTheme) GetButtonStyle() string {
+	if o == nil || o.ButtonStyle.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ButtonStyle.Get()
+}
+
+// GetButtonStyleOk returns a tuple with the ButtonStyle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetStorefrontResponseDataTheme) GetButtonStyleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ButtonStyle.Get(), o.ButtonStyle.IsSet()
+}
+
+// HasButtonStyle returns a boolean if a field has been set.
+func (o *GetStorefrontResponseDataTheme) HasButtonStyle() bool {
+	if o != nil && o.ButtonStyle.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetButtonStyle gets a reference to the given NullableString and assigns it to the ButtonStyle field.
+func (o *GetStorefrontResponseDataTheme) SetButtonStyle(v string) {
+	o.ButtonStyle.Set(&v)
+}
+// SetButtonStyleNil sets the value for ButtonStyle to be an explicit nil
+func (o *GetStorefrontResponseDataTheme) SetButtonStyleNil() {
+	o.ButtonStyle.Set(nil)
+}
+
+// UnsetButtonStyle ensures that no value is present for ButtonStyle, not even an explicit nil
+func (o *GetStorefrontResponseDataTheme) UnsetButtonStyle() {
+	o.ButtonStyle.Unset()
+}
+
+func (o GetStorefrontResponseDataTheme) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.PrimaryColor.IsSet() {
+		toSerialize["primaryColor"] = o.PrimaryColor.Get()
+	}
+	if o.AccentColor.IsSet() {
+		toSerialize["accentColor"] = o.AccentColor.Get()
+	}
+	if o.BackgroundColor.IsSet() {
+		toSerialize["backgroundColor"] = o.BackgroundColor.Get()
+	}
+	if o.TextColor.IsSet() {
+		toSerialize["textColor"] = o.TextColor.Get()
+	}
+	if o.Font.IsSet() {
+		toSerialize["font"] = o.Font.Get()
+	}
+	if o.Density.IsSet() {
+		toSerialize["density"] = o.Density.Get()
+	}
+	if o.ButtonStyle.IsSet() {
+		toSerialize["buttonStyle"] = o.ButtonStyle.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetStorefrontResponseDataTheme struct {
+	value *GetStorefrontResponseDataTheme
+	isSet bool
+}
+
+func (v NullableGetStorefrontResponseDataTheme) Get() *GetStorefrontResponseDataTheme {
+	return v.value
+}
+
+func (v *NullableGetStorefrontResponseDataTheme) Set(val *GetStorefrontResponseDataTheme) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetStorefrontResponseDataTheme) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetStorefrontResponseDataTheme) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetStorefrontResponseDataTheme(val *GetStorefrontResponseDataTheme) *NullableGetStorefrontResponseDataTheme {
+	return &NullableGetStorefrontResponseDataTheme{value: val, isSet: true}
+}
+
+func (v NullableGetStorefrontResponseDataTheme) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetStorefrontResponseDataTheme) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetStorefrontSettingResponse struct for GetStorefrontSettingResponse
+type GetStorefrontSettingResponse struct {
+	Data NullableUpdateStorefrontSettingResponseData `json:"data,omitempty"`
+}
+
+// NewGetStorefrontSettingResponse instantiates a new GetStorefrontSettingResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetStorefrontSettingResponse() *GetStorefrontSettingResponse {
+	this := GetStorefrontSettingResponse{}
+	return &this
+}
+
+// NewGetStorefrontSettingResponseWithDefaults instantiates a new GetStorefrontSettingResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetStorefrontSettingResponseWithDefaults() *GetStorefrontSettingResponse {
+	this := GetStorefrontSettingResponse{}
+	return &this
+}
+
+// GetData returns the Data field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetStorefrontSettingResponse) GetData() UpdateStorefrontSettingResponseData {
+	if o == nil || o.Data.Get() == nil {
+		var ret UpdateStorefrontSettingResponseData
+		return ret
+	}
+	return *o.Data.Get()
+}
+
+// GetDataOk returns a tuple with the Data field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetStorefrontSettingResponse) GetDataOk() (*UpdateStorefrontSettingResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data.Get(), o.Data.IsSet()
+}
+
+// HasData returns a boolean if a field has been set.
+func (o *GetStorefrontSettingResponse) HasData() bool {
+	if o != nil && o.Data.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetData gets a reference to the given NullableUpdateStorefrontSettingResponseData and assigns it to the Data field.
+func (o *GetStorefrontSettingResponse) SetData(v UpdateStorefrontSettingResponseData) {
+	o.Data.Set(&v)
+}
+// SetDataNil sets the value for Data to be an explicit nil
+func (o *GetStorefrontSettingResponse) SetDataNil() {
+	o.Data.Set(nil)
+}
+
+// UnsetData ensures that no value is present for Data, not even an explicit nil
+func (o *GetStorefrontSettingResponse) UnsetData() {
+	o.Data.Unset()
+}
+
+func (o GetStorefrontSettingResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Data.IsSet() {
+		toSerialize["data"] = o.Data.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetStorefrontSettingResponse struct {
+	value *GetStorefrontSettingResponse
+	isSet bool
+}
+
+func (v NullableGetStorefrontSettingResponse) Get() *GetStorefrontSettingResponse {
+	return v.value
+}
+
+func (v *NullableGetStorefrontSettingResponse) Set(val *GetStorefrontSettingResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetStorefrontSettingResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetStorefrontSettingResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetStorefrontSettingResponse(val *GetStorefrontSettingResponse) *NullableGetStorefrontSettingResponse {
+	return &NullableGetStorefrontSettingResponse{value: val, isSet: true}
+}
+
+func (v NullableGetStorefrontSettingResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetStorefrontSettingResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetStorefrontShippingResponse struct for GetStorefrontShippingResponse
+type GetStorefrontShippingResponse struct {
+	Data GetStorefrontShippingResponseData `json:"data"`
+}
+
+// NewGetStorefrontShippingResponse instantiates a new GetStorefrontShippingResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetStorefrontShippingResponse(data GetStorefrontShippingResponseData) *GetStorefrontShippingResponse {
+	this := GetStorefrontShippingResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetStorefrontShippingResponseWithDefaults instantiates a new GetStorefrontShippingResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetStorefrontShippingResponseWithDefaults() *GetStorefrontShippingResponse {
+	this := GetStorefrontShippingResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetStorefrontShippingResponse) GetData() GetStorefrontShippingResponseData {
+	if o == nil {
+		var ret GetStorefrontShippingResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetStorefrontShippingResponse) GetDataOk() (*GetStorefrontShippingResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetStorefrontShippingResponse) SetData(v GetStorefrontShippingResponseData) {
+	o.Data = v
+}
+
+func (o GetStorefrontShippingResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetStorefrontShippingResponse struct {
+	value *GetStorefrontShippingResponse
+	isSet bool
+}
+
+func (v NullableGetStorefrontShippingResponse) Get() *GetStorefrontShippingResponse {
+	return v.value
+}
+
+func (v *NullableGetStorefrontShippingResponse) Set(val *GetStorefrontShippingResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetStorefrontShippingResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetStorefrontShippingResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetStorefrontShippingResponse(val *GetStorefrontShippingResponse) *NullableGetStorefrontShippingResponse {
+	return &NullableGetStorefrontShippingResponse{value: val, isSet: true}
+}
+
+func (v NullableGetStorefrontShippingResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetStorefrontShippingResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetStorefrontShippingResponseData struct for GetStorefrontShippingResponseData
+type GetStorefrontShippingResponseData struct {
+	// The shipping policy buyers get on a listing with no explicit preset — the seller's resolved default (services/policies/resolve.ts) — or null when there is none (Crossly's $5/item default applies).
+	ShippingPolicy map[string]interface{} `json:"shippingPolicy,omitempty"`
+	ShippingPolicySummary SummaryIncomplete `json:"shippingPolicySummary"`
+	ShipFrom NullableGetStorefrontShippingResponseDataShipFrom `json:"shipFrom,omitempty"`
+}
+
+// NewGetStorefrontShippingResponseData instantiates a new GetStorefrontShippingResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetStorefrontShippingResponseData(shippingPolicySummary SummaryIncomplete) *GetStorefrontShippingResponseData {
+	this := GetStorefrontShippingResponseData{}
+	this.ShippingPolicySummary = shippingPolicySummary
+	return &this
+}
+
+// NewGetStorefrontShippingResponseDataWithDefaults instantiates a new GetStorefrontShippingResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetStorefrontShippingResponseDataWithDefaults() *GetStorefrontShippingResponseData {
+	this := GetStorefrontShippingResponseData{}
+	return &this
+}
+
+// GetShippingPolicy returns the ShippingPolicy field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetStorefrontShippingResponseData) GetShippingPolicy() map[string]interface{} {
+	if o == nil  {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.ShippingPolicy
+}
+
+// GetShippingPolicyOk returns a tuple with the ShippingPolicy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetStorefrontShippingResponseData) GetShippingPolicyOk() (map[string]interface{}, bool) {
+	if o == nil || o.ShippingPolicy == nil {
+		return nil, false
+	}
+	return o.ShippingPolicy, true
+}
+
+// HasShippingPolicy returns a boolean if a field has been set.
+func (o *GetStorefrontShippingResponseData) HasShippingPolicy() bool {
+	if o != nil && o.ShippingPolicy != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetShippingPolicy gets a reference to the given map[string]interface{} and assigns it to the ShippingPolicy field.
+func (o *GetStorefrontShippingResponseData) SetShippingPolicy(v map[string]interface{}) {
+	o.ShippingPolicy = v
+}
+
+// GetShippingPolicySummary returns the ShippingPolicySummary field value
+func (o *GetStorefrontShippingResponseData) GetShippingPolicySummary() SummaryIncomplete {
+	if o == nil {
+		var ret SummaryIncomplete
+		return ret
+	}
+
+	return o.ShippingPolicySummary
+}
+
+// GetShippingPolicySummaryOk returns a tuple with the ShippingPolicySummary field value
+// and a boolean to check if the value has been set.
+func (o *GetStorefrontShippingResponseData) GetShippingPolicySummaryOk() (*SummaryIncomplete, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ShippingPolicySummary, true
+}
+
+// SetShippingPolicySummary sets field value
+func (o *GetStorefrontShippingResponseData) SetShippingPolicySummary(v SummaryIncomplete) {
+	o.ShippingPolicySummary = v
+}
+
+// GetShipFrom returns the ShipFrom field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetStorefrontShippingResponseData) GetShipFrom() GetStorefrontShippingResponseDataShipFrom {
+	if o == nil || o.ShipFrom.Get() == nil {
+		var ret GetStorefrontShippingResponseDataShipFrom
+		return ret
+	}
+	return *o.ShipFrom.Get()
+}
+
+// GetShipFromOk returns a tuple with the ShipFrom field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetStorefrontShippingResponseData) GetShipFromOk() (*GetStorefrontShippingResponseDataShipFrom, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ShipFrom.Get(), o.ShipFrom.IsSet()
+}
+
+// HasShipFrom returns a boolean if a field has been set.
+func (o *GetStorefrontShippingResponseData) HasShipFrom() bool {
+	if o != nil && o.ShipFrom.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetShipFrom gets a reference to the given NullableGetStorefrontShippingResponseDataShipFrom and assigns it to the ShipFrom field.
+func (o *GetStorefrontShippingResponseData) SetShipFrom(v GetStorefrontShippingResponseDataShipFrom) {
+	o.ShipFrom.Set(&v)
+}
+// SetShipFromNil sets the value for ShipFrom to be an explicit nil
+func (o *GetStorefrontShippingResponseData) SetShipFromNil() {
+	o.ShipFrom.Set(nil)
+}
+
+// UnsetShipFrom ensures that no value is present for ShipFrom, not even an explicit nil
+func (o *GetStorefrontShippingResponseData) UnsetShipFrom() {
+	o.ShipFrom.Unset()
+}
+
+func (o GetStorefrontShippingResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ShippingPolicy != nil {
+		toSerialize["shippingPolicy"] = o.ShippingPolicy
+	}
+	if true {
+		toSerialize["shippingPolicySummary"] = o.ShippingPolicySummary
+	}
+	if o.ShipFrom.IsSet() {
+		toSerialize["shipFrom"] = o.ShipFrom.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetStorefrontShippingResponseData struct {
+	value *GetStorefrontShippingResponseData
+	isSet bool
+}
+
+func (v NullableGetStorefrontShippingResponseData) Get() *GetStorefrontShippingResponseData {
+	return v.value
+}
+
+func (v *NullableGetStorefrontShippingResponseData) Set(val *GetStorefrontShippingResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetStorefrontShippingResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetStorefrontShippingResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetStorefrontShippingResponseData(val *GetStorefrontShippingResponseData) *NullableGetStorefrontShippingResponseData {
+	return &NullableGetStorefrontShippingResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetStorefrontShippingResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetStorefrontShippingResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
 
 // GetStorefrontShippingResponseDataShipFrom The default ship-from address, or null. Its country decides what counts as domestic.
 type GetStorefrontShippingResponseDataShipFrom struct {
@@ -1835,11 +2594,11 @@ type ListStorefrontSectionsItem struct {
 	CreatedAt time.Time `json:"createdAt"`
 	UpdatedAt time.Time `json:"updatedAt"`
 	UserId string `json:"userId"`
-	Title string `json:"title"`
 	StorefrontId NullableString `json:"storefrontId,omitempty"`
+	Kind string `json:"kind"`
+	Title string `json:"title"`
 	Visible bool `json:"visible"`
 	Position float32 `json:"position"`
-	Kind string `json:"kind"`
 	ListingIds []string `json:"listingIds"`
 }
 
@@ -1847,16 +2606,16 @@ type ListStorefrontSectionsItem struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListStorefrontSectionsItem(id string, createdAt time.Time, updatedAt time.Time, userId string, title string, visible bool, position float32, kind string, listingIds []string) *ListStorefrontSectionsItem {
+func NewListStorefrontSectionsItem(id string, createdAt time.Time, updatedAt time.Time, userId string, kind string, title string, visible bool, position float32, listingIds []string) *ListStorefrontSectionsItem {
 	this := ListStorefrontSectionsItem{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
 	this.UserId = userId
+	this.Kind = kind
 	this.Title = title
 	this.Visible = visible
 	this.Position = position
-	this.Kind = kind
 	this.ListingIds = listingIds
 	return &this
 }
@@ -1965,30 +2724,6 @@ func (o *ListStorefrontSectionsItem) SetUserId(v string) {
 	o.UserId = v
 }
 
-// GetTitle returns the Title field value
-func (o *ListStorefrontSectionsItem) GetTitle() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Title
-}
-
-// GetTitleOk returns a tuple with the Title field value
-// and a boolean to check if the value has been set.
-func (o *ListStorefrontSectionsItem) GetTitleOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Title, true
-}
-
-// SetTitle sets field value
-func (o *ListStorefrontSectionsItem) SetTitle(v string) {
-	o.Title = v
-}
-
 // GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ListStorefrontSectionsItem) GetStorefrontId() string {
 	if o == nil || o.StorefrontId.Get() == nil {
@@ -2029,6 +2764,54 @@ func (o *ListStorefrontSectionsItem) SetStorefrontIdNil() {
 // UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
 func (o *ListStorefrontSectionsItem) UnsetStorefrontId() {
 	o.StorefrontId.Unset()
+}
+
+// GetKind returns the Kind field value
+func (o *ListStorefrontSectionsItem) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *ListStorefrontSectionsItem) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *ListStorefrontSectionsItem) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetTitle returns the Title field value
+func (o *ListStorefrontSectionsItem) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *ListStorefrontSectionsItem) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *ListStorefrontSectionsItem) SetTitle(v string) {
+	o.Title = v
 }
 
 // GetVisible returns the Visible field value
@@ -2079,30 +2862,6 @@ func (o *ListStorefrontSectionsItem) SetPosition(v float32) {
 	o.Position = v
 }
 
-// GetKind returns the Kind field value
-func (o *ListStorefrontSectionsItem) GetKind() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Kind
-}
-
-// GetKindOk returns a tuple with the Kind field value
-// and a boolean to check if the value has been set.
-func (o *ListStorefrontSectionsItem) GetKindOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Kind, true
-}
-
-// SetKind sets field value
-func (o *ListStorefrontSectionsItem) SetKind(v string) {
-	o.Kind = v
-}
-
 // GetListingIds returns the ListingIds field value
 func (o *ListStorefrontSectionsItem) GetListingIds() []string {
 	if o == nil {
@@ -2141,20 +2900,20 @@ func (o ListStorefrontSectionsItem) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["userId"] = o.UserId
 	}
-	if true {
-		toSerialize["title"] = o.Title
-	}
 	if o.StorefrontId.IsSet() {
 		toSerialize["storefrontId"] = o.StorefrontId.Get()
+	}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["title"] = o.Title
 	}
 	if true {
 		toSerialize["visible"] = o.Visible
 	}
 	if true {
 		toSerialize["position"] = o.Position
-	}
-	if true {
-		toSerialize["kind"] = o.Kind
 	}
 	if true {
 		toSerialize["listingIds"] = o.ListingIds
@@ -3149,19 +3908,23 @@ type ListStorefrontTeamAccessItem struct {
 	OwnerUserId string `json:"ownerUserId"`
 	StorefrontId NullableString `json:"storefrontId,omitempty"`
 	MemberUserId string `json:"memberUserId"`
+	SpendingCapCents NullableFloat32 `json:"spendingCapCents,omitempty"`
+	Limits map[string]interface{} `json:"limits"`
+	UpdatedByUserId NullableString `json:"updatedByUserId,omitempty"`
 }
 
 // NewListStorefrontTeamAccessItem instantiates a new ListStorefrontTeamAccessItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListStorefrontTeamAccessItem(id string, createdAt time.Time, scopes []string, ownerUserId string, memberUserId string) *ListStorefrontTeamAccessItem {
+func NewListStorefrontTeamAccessItem(id string, createdAt time.Time, scopes []string, ownerUserId string, memberUserId string, limits map[string]interface{}) *ListStorefrontTeamAccessItem {
 	this := ListStorefrontTeamAccessItem{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.Scopes = scopes
 	this.OwnerUserId = ownerUserId
 	this.MemberUserId = memberUserId
+	this.Limits = limits
 	return &this
 }
 
@@ -3377,6 +4140,114 @@ func (o *ListStorefrontTeamAccessItem) SetMemberUserId(v string) {
 	o.MemberUserId = v
 }
 
+// GetSpendingCapCents returns the SpendingCapCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListStorefrontTeamAccessItem) GetSpendingCapCents() float32 {
+	if o == nil || o.SpendingCapCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.SpendingCapCents.Get()
+}
+
+// GetSpendingCapCentsOk returns a tuple with the SpendingCapCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListStorefrontTeamAccessItem) GetSpendingCapCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SpendingCapCents.Get(), o.SpendingCapCents.IsSet()
+}
+
+// HasSpendingCapCents returns a boolean if a field has been set.
+func (o *ListStorefrontTeamAccessItem) HasSpendingCapCents() bool {
+	if o != nil && o.SpendingCapCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSpendingCapCents gets a reference to the given NullableFloat32 and assigns it to the SpendingCapCents field.
+func (o *ListStorefrontTeamAccessItem) SetSpendingCapCents(v float32) {
+	o.SpendingCapCents.Set(&v)
+}
+// SetSpendingCapCentsNil sets the value for SpendingCapCents to be an explicit nil
+func (o *ListStorefrontTeamAccessItem) SetSpendingCapCentsNil() {
+	o.SpendingCapCents.Set(nil)
+}
+
+// UnsetSpendingCapCents ensures that no value is present for SpendingCapCents, not even an explicit nil
+func (o *ListStorefrontTeamAccessItem) UnsetSpendingCapCents() {
+	o.SpendingCapCents.Unset()
+}
+
+// GetLimits returns the Limits field value
+func (o *ListStorefrontTeamAccessItem) GetLimits() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Limits
+}
+
+// GetLimitsOk returns a tuple with the Limits field value
+// and a boolean to check if the value has been set.
+func (o *ListStorefrontTeamAccessItem) GetLimitsOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Limits, true
+}
+
+// SetLimits sets field value
+func (o *ListStorefrontTeamAccessItem) SetLimits(v map[string]interface{}) {
+	o.Limits = v
+}
+
+// GetUpdatedByUserId returns the UpdatedByUserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListStorefrontTeamAccessItem) GetUpdatedByUserId() string {
+	if o == nil || o.UpdatedByUserId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.UpdatedByUserId.Get()
+}
+
+// GetUpdatedByUserIdOk returns a tuple with the UpdatedByUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListStorefrontTeamAccessItem) GetUpdatedByUserIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UpdatedByUserId.Get(), o.UpdatedByUserId.IsSet()
+}
+
+// HasUpdatedByUserId returns a boolean if a field has been set.
+func (o *ListStorefrontTeamAccessItem) HasUpdatedByUserId() bool {
+	if o != nil && o.UpdatedByUserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUpdatedByUserId gets a reference to the given NullableString and assigns it to the UpdatedByUserId field.
+func (o *ListStorefrontTeamAccessItem) SetUpdatedByUserId(v string) {
+	o.UpdatedByUserId.Set(&v)
+}
+// SetUpdatedByUserIdNil sets the value for UpdatedByUserId to be an explicit nil
+func (o *ListStorefrontTeamAccessItem) SetUpdatedByUserIdNil() {
+	o.UpdatedByUserId.Set(nil)
+}
+
+// UnsetUpdatedByUserId ensures that no value is present for UpdatedByUserId, not even an explicit nil
+func (o *ListStorefrontTeamAccessItem) UnsetUpdatedByUserId() {
+	o.UpdatedByUserId.Unset()
+}
+
 func (o ListStorefrontTeamAccessItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -3399,6 +4270,15 @@ func (o ListStorefrontTeamAccessItem) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["memberUserId"] = o.MemberUserId
+	}
+	if o.SpendingCapCents.IsSet() {
+		toSerialize["spendingCapCents"] = o.SpendingCapCents.Get()
+	}
+	if true {
+		toSerialize["limits"] = o.Limits
+	}
+	if o.UpdatedByUserId.IsSet() {
+		toSerialize["updatedByUserId"] = o.UpdatedByUserId.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -3616,6 +4496,7 @@ type ListStorefrontsItem struct {
 	Slug string `json:"slug"`
 	NameAuto bool `json:"nameAuto"`
 	OnboardedAt NullableTime `json:"onboardedAt,omitempty"`
+	Currency NullableString `json:"currency,omitempty"`
 }
 
 // NewListStorefrontsItem instantiates a new ListStorefrontsItem object
@@ -3902,6 +4783,48 @@ func (o *ListStorefrontsItem) UnsetOnboardedAt() {
 	o.OnboardedAt.Unset()
 }
 
+// GetCurrency returns the Currency field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListStorefrontsItem) GetCurrency() string {
+	if o == nil || o.Currency.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Currency.Get()
+}
+
+// GetCurrencyOk returns a tuple with the Currency field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListStorefrontsItem) GetCurrencyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Currency.Get(), o.Currency.IsSet()
+}
+
+// HasCurrency returns a boolean if a field has been set.
+func (o *ListStorefrontsItem) HasCurrency() bool {
+	if o != nil && o.Currency.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCurrency gets a reference to the given NullableString and assigns it to the Currency field.
+func (o *ListStorefrontsItem) SetCurrency(v string) {
+	o.Currency.Set(&v)
+}
+// SetCurrencyNil sets the value for Currency to be an explicit nil
+func (o *ListStorefrontsItem) SetCurrencyNil() {
+	o.Currency.Set(nil)
+}
+
+// UnsetCurrency ensures that no value is present for Currency, not even an explicit nil
+func (o *ListStorefrontsItem) UnsetCurrency() {
+	o.Currency.Unset()
+}
+
 func (o ListStorefrontsItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -3933,6 +4856,9 @@ func (o ListStorefrontsItem) MarshalJSON() ([]byte, error) {
 	}
 	if o.OnboardedAt.IsSet() {
 		toSerialize["onboardedAt"] = o.OnboardedAt.Get()
+	}
+	if o.Currency.IsSet() {
+		toSerialize["currency"] = o.Currency.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -4134,6 +5060,150 @@ func (v NullableListStorefrontsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListStorefrontsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateStorefrontHighlightRequest struct for UpdateStorefrontHighlightRequest
+type UpdateStorefrontHighlightRequest struct {
+	Title *string `json:"title,omitempty"`
+	CoverUrl NullableString `json:"coverUrl,omitempty"`
+}
+
+// NewUpdateStorefrontHighlightRequest instantiates a new UpdateStorefrontHighlightRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateStorefrontHighlightRequest() *UpdateStorefrontHighlightRequest {
+	this := UpdateStorefrontHighlightRequest{}
+	return &this
+}
+
+// NewUpdateStorefrontHighlightRequestWithDefaults instantiates a new UpdateStorefrontHighlightRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateStorefrontHighlightRequestWithDefaults() *UpdateStorefrontHighlightRequest {
+	this := UpdateStorefrontHighlightRequest{}
+	return &this
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise.
+func (o *UpdateStorefrontHighlightRequest) GetTitle() string {
+	if o == nil || o.Title == nil {
+		var ret string
+		return ret
+	}
+	return *o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontHighlightRequest) GetTitleOk() (*string, bool) {
+	if o == nil || o.Title == nil {
+		return nil, false
+	}
+	return o.Title, true
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *UpdateStorefrontHighlightRequest) HasTitle() bool {
+	if o != nil && o.Title != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given string and assigns it to the Title field.
+func (o *UpdateStorefrontHighlightRequest) SetTitle(v string) {
+	o.Title = &v
+}
+
+// GetCoverUrl returns the CoverUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontHighlightRequest) GetCoverUrl() string {
+	if o == nil || o.CoverUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CoverUrl.Get()
+}
+
+// GetCoverUrlOk returns a tuple with the CoverUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontHighlightRequest) GetCoverUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CoverUrl.Get(), o.CoverUrl.IsSet()
+}
+
+// HasCoverUrl returns a boolean if a field has been set.
+func (o *UpdateStorefrontHighlightRequest) HasCoverUrl() bool {
+	if o != nil && o.CoverUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCoverUrl gets a reference to the given NullableString and assigns it to the CoverUrl field.
+func (o *UpdateStorefrontHighlightRequest) SetCoverUrl(v string) {
+	o.CoverUrl.Set(&v)
+}
+// SetCoverUrlNil sets the value for CoverUrl to be an explicit nil
+func (o *UpdateStorefrontHighlightRequest) SetCoverUrlNil() {
+	o.CoverUrl.Set(nil)
+}
+
+// UnsetCoverUrl ensures that no value is present for CoverUrl, not even an explicit nil
+func (o *UpdateStorefrontHighlightRequest) UnsetCoverUrl() {
+	o.CoverUrl.Unset()
+}
+
+func (o UpdateStorefrontHighlightRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Title != nil {
+		toSerialize["title"] = o.Title
+	}
+	if o.CoverUrl.IsSet() {
+		toSerialize["coverUrl"] = o.CoverUrl.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateStorefrontHighlightRequest struct {
+	value *UpdateStorefrontHighlightRequest
+	isSet bool
+}
+
+func (v NullableUpdateStorefrontHighlightRequest) Get() *UpdateStorefrontHighlightRequest {
+	return v.value
+}
+
+func (v *NullableUpdateStorefrontHighlightRequest) Set(val *UpdateStorefrontHighlightRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateStorefrontHighlightRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateStorefrontHighlightRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateStorefrontHighlightRequest(val *UpdateStorefrontHighlightRequest) *NullableUpdateStorefrontHighlightRequest {
+	return &NullableUpdateStorefrontHighlightRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateStorefrontHighlightRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateStorefrontHighlightRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -4739,6 +5809,1028 @@ func (v *NullableUpdateStorefrontProfileResponseDataProfile) UnmarshalJSON(src [
 	return json.Unmarshal(src, &v.value)
 }
 
+// UpdateStorefrontRequest struct for UpdateStorefrontRequest
+type UpdateStorefrontRequest struct {
+	BannerImageUrl NullableString `json:"bannerImageUrl,omitempty"`
+	LogoImageUrl NullableString `json:"logoImageUrl,omitempty"`
+	Tagline NullableString `json:"tagline,omitempty"`
+	Bio NullableString `json:"bio,omitempty"`
+	Theme NullableUpdateStorefrontRequestTheme `json:"theme,omitempty"`
+	SeoTitle NullableString `json:"seoTitle,omitempty"`
+	SeoDescription NullableString `json:"seoDescription,omitempty"`
+	SocialLinks NullableGetStorefrontResponseDataSocialLinks `json:"socialLinks,omitempty"`
+	Published *bool `json:"published,omitempty"`
+}
+
+// NewUpdateStorefrontRequest instantiates a new UpdateStorefrontRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateStorefrontRequest() *UpdateStorefrontRequest {
+	this := UpdateStorefrontRequest{}
+	return &this
+}
+
+// NewUpdateStorefrontRequestWithDefaults instantiates a new UpdateStorefrontRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateStorefrontRequestWithDefaults() *UpdateStorefrontRequest {
+	this := UpdateStorefrontRequest{}
+	return &this
+}
+
+// GetBannerImageUrl returns the BannerImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontRequest) GetBannerImageUrl() string {
+	if o == nil || o.BannerImageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.BannerImageUrl.Get()
+}
+
+// GetBannerImageUrlOk returns a tuple with the BannerImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontRequest) GetBannerImageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BannerImageUrl.Get(), o.BannerImageUrl.IsSet()
+}
+
+// HasBannerImageUrl returns a boolean if a field has been set.
+func (o *UpdateStorefrontRequest) HasBannerImageUrl() bool {
+	if o != nil && o.BannerImageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBannerImageUrl gets a reference to the given NullableString and assigns it to the BannerImageUrl field.
+func (o *UpdateStorefrontRequest) SetBannerImageUrl(v string) {
+	o.BannerImageUrl.Set(&v)
+}
+// SetBannerImageUrlNil sets the value for BannerImageUrl to be an explicit nil
+func (o *UpdateStorefrontRequest) SetBannerImageUrlNil() {
+	o.BannerImageUrl.Set(nil)
+}
+
+// UnsetBannerImageUrl ensures that no value is present for BannerImageUrl, not even an explicit nil
+func (o *UpdateStorefrontRequest) UnsetBannerImageUrl() {
+	o.BannerImageUrl.Unset()
+}
+
+// GetLogoImageUrl returns the LogoImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontRequest) GetLogoImageUrl() string {
+	if o == nil || o.LogoImageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LogoImageUrl.Get()
+}
+
+// GetLogoImageUrlOk returns a tuple with the LogoImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontRequest) GetLogoImageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LogoImageUrl.Get(), o.LogoImageUrl.IsSet()
+}
+
+// HasLogoImageUrl returns a boolean if a field has been set.
+func (o *UpdateStorefrontRequest) HasLogoImageUrl() bool {
+	if o != nil && o.LogoImageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLogoImageUrl gets a reference to the given NullableString and assigns it to the LogoImageUrl field.
+func (o *UpdateStorefrontRequest) SetLogoImageUrl(v string) {
+	o.LogoImageUrl.Set(&v)
+}
+// SetLogoImageUrlNil sets the value for LogoImageUrl to be an explicit nil
+func (o *UpdateStorefrontRequest) SetLogoImageUrlNil() {
+	o.LogoImageUrl.Set(nil)
+}
+
+// UnsetLogoImageUrl ensures that no value is present for LogoImageUrl, not even an explicit nil
+func (o *UpdateStorefrontRequest) UnsetLogoImageUrl() {
+	o.LogoImageUrl.Unset()
+}
+
+// GetTagline returns the Tagline field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontRequest) GetTagline() string {
+	if o == nil || o.Tagline.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Tagline.Get()
+}
+
+// GetTaglineOk returns a tuple with the Tagline field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontRequest) GetTaglineOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Tagline.Get(), o.Tagline.IsSet()
+}
+
+// HasTagline returns a boolean if a field has been set.
+func (o *UpdateStorefrontRequest) HasTagline() bool {
+	if o != nil && o.Tagline.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTagline gets a reference to the given NullableString and assigns it to the Tagline field.
+func (o *UpdateStorefrontRequest) SetTagline(v string) {
+	o.Tagline.Set(&v)
+}
+// SetTaglineNil sets the value for Tagline to be an explicit nil
+func (o *UpdateStorefrontRequest) SetTaglineNil() {
+	o.Tagline.Set(nil)
+}
+
+// UnsetTagline ensures that no value is present for Tagline, not even an explicit nil
+func (o *UpdateStorefrontRequest) UnsetTagline() {
+	o.Tagline.Unset()
+}
+
+// GetBio returns the Bio field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontRequest) GetBio() string {
+	if o == nil || o.Bio.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Bio.Get()
+}
+
+// GetBioOk returns a tuple with the Bio field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontRequest) GetBioOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Bio.Get(), o.Bio.IsSet()
+}
+
+// HasBio returns a boolean if a field has been set.
+func (o *UpdateStorefrontRequest) HasBio() bool {
+	if o != nil && o.Bio.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBio gets a reference to the given NullableString and assigns it to the Bio field.
+func (o *UpdateStorefrontRequest) SetBio(v string) {
+	o.Bio.Set(&v)
+}
+// SetBioNil sets the value for Bio to be an explicit nil
+func (o *UpdateStorefrontRequest) SetBioNil() {
+	o.Bio.Set(nil)
+}
+
+// UnsetBio ensures that no value is present for Bio, not even an explicit nil
+func (o *UpdateStorefrontRequest) UnsetBio() {
+	o.Bio.Unset()
+}
+
+// GetTheme returns the Theme field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontRequest) GetTheme() UpdateStorefrontRequestTheme {
+	if o == nil || o.Theme.Get() == nil {
+		var ret UpdateStorefrontRequestTheme
+		return ret
+	}
+	return *o.Theme.Get()
+}
+
+// GetThemeOk returns a tuple with the Theme field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontRequest) GetThemeOk() (*UpdateStorefrontRequestTheme, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Theme.Get(), o.Theme.IsSet()
+}
+
+// HasTheme returns a boolean if a field has been set.
+func (o *UpdateStorefrontRequest) HasTheme() bool {
+	if o != nil && o.Theme.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTheme gets a reference to the given NullableUpdateStorefrontRequestTheme and assigns it to the Theme field.
+func (o *UpdateStorefrontRequest) SetTheme(v UpdateStorefrontRequestTheme) {
+	o.Theme.Set(&v)
+}
+// SetThemeNil sets the value for Theme to be an explicit nil
+func (o *UpdateStorefrontRequest) SetThemeNil() {
+	o.Theme.Set(nil)
+}
+
+// UnsetTheme ensures that no value is present for Theme, not even an explicit nil
+func (o *UpdateStorefrontRequest) UnsetTheme() {
+	o.Theme.Unset()
+}
+
+// GetSeoTitle returns the SeoTitle field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontRequest) GetSeoTitle() string {
+	if o == nil || o.SeoTitle.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SeoTitle.Get()
+}
+
+// GetSeoTitleOk returns a tuple with the SeoTitle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontRequest) GetSeoTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SeoTitle.Get(), o.SeoTitle.IsSet()
+}
+
+// HasSeoTitle returns a boolean if a field has been set.
+func (o *UpdateStorefrontRequest) HasSeoTitle() bool {
+	if o != nil && o.SeoTitle.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSeoTitle gets a reference to the given NullableString and assigns it to the SeoTitle field.
+func (o *UpdateStorefrontRequest) SetSeoTitle(v string) {
+	o.SeoTitle.Set(&v)
+}
+// SetSeoTitleNil sets the value for SeoTitle to be an explicit nil
+func (o *UpdateStorefrontRequest) SetSeoTitleNil() {
+	o.SeoTitle.Set(nil)
+}
+
+// UnsetSeoTitle ensures that no value is present for SeoTitle, not even an explicit nil
+func (o *UpdateStorefrontRequest) UnsetSeoTitle() {
+	o.SeoTitle.Unset()
+}
+
+// GetSeoDescription returns the SeoDescription field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontRequest) GetSeoDescription() string {
+	if o == nil || o.SeoDescription.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SeoDescription.Get()
+}
+
+// GetSeoDescriptionOk returns a tuple with the SeoDescription field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontRequest) GetSeoDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SeoDescription.Get(), o.SeoDescription.IsSet()
+}
+
+// HasSeoDescription returns a boolean if a field has been set.
+func (o *UpdateStorefrontRequest) HasSeoDescription() bool {
+	if o != nil && o.SeoDescription.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSeoDescription gets a reference to the given NullableString and assigns it to the SeoDescription field.
+func (o *UpdateStorefrontRequest) SetSeoDescription(v string) {
+	o.SeoDescription.Set(&v)
+}
+// SetSeoDescriptionNil sets the value for SeoDescription to be an explicit nil
+func (o *UpdateStorefrontRequest) SetSeoDescriptionNil() {
+	o.SeoDescription.Set(nil)
+}
+
+// UnsetSeoDescription ensures that no value is present for SeoDescription, not even an explicit nil
+func (o *UpdateStorefrontRequest) UnsetSeoDescription() {
+	o.SeoDescription.Unset()
+}
+
+// GetSocialLinks returns the SocialLinks field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontRequest) GetSocialLinks() GetStorefrontResponseDataSocialLinks {
+	if o == nil || o.SocialLinks.Get() == nil {
+		var ret GetStorefrontResponseDataSocialLinks
+		return ret
+	}
+	return *o.SocialLinks.Get()
+}
+
+// GetSocialLinksOk returns a tuple with the SocialLinks field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontRequest) GetSocialLinksOk() (*GetStorefrontResponseDataSocialLinks, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SocialLinks.Get(), o.SocialLinks.IsSet()
+}
+
+// HasSocialLinks returns a boolean if a field has been set.
+func (o *UpdateStorefrontRequest) HasSocialLinks() bool {
+	if o != nil && o.SocialLinks.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSocialLinks gets a reference to the given NullableGetStorefrontResponseDataSocialLinks and assigns it to the SocialLinks field.
+func (o *UpdateStorefrontRequest) SetSocialLinks(v GetStorefrontResponseDataSocialLinks) {
+	o.SocialLinks.Set(&v)
+}
+// SetSocialLinksNil sets the value for SocialLinks to be an explicit nil
+func (o *UpdateStorefrontRequest) SetSocialLinksNil() {
+	o.SocialLinks.Set(nil)
+}
+
+// UnsetSocialLinks ensures that no value is present for SocialLinks, not even an explicit nil
+func (o *UpdateStorefrontRequest) UnsetSocialLinks() {
+	o.SocialLinks.Unset()
+}
+
+// GetPublished returns the Published field value if set, zero value otherwise.
+func (o *UpdateStorefrontRequest) GetPublished() bool {
+	if o == nil || o.Published == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Published
+}
+
+// GetPublishedOk returns a tuple with the Published field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontRequest) GetPublishedOk() (*bool, bool) {
+	if o == nil || o.Published == nil {
+		return nil, false
+	}
+	return o.Published, true
+}
+
+// HasPublished returns a boolean if a field has been set.
+func (o *UpdateStorefrontRequest) HasPublished() bool {
+	if o != nil && o.Published != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPublished gets a reference to the given bool and assigns it to the Published field.
+func (o *UpdateStorefrontRequest) SetPublished(v bool) {
+	o.Published = &v
+}
+
+func (o UpdateStorefrontRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.BannerImageUrl.IsSet() {
+		toSerialize["bannerImageUrl"] = o.BannerImageUrl.Get()
+	}
+	if o.LogoImageUrl.IsSet() {
+		toSerialize["logoImageUrl"] = o.LogoImageUrl.Get()
+	}
+	if o.Tagline.IsSet() {
+		toSerialize["tagline"] = o.Tagline.Get()
+	}
+	if o.Bio.IsSet() {
+		toSerialize["bio"] = o.Bio.Get()
+	}
+	if o.Theme.IsSet() {
+		toSerialize["theme"] = o.Theme.Get()
+	}
+	if o.SeoTitle.IsSet() {
+		toSerialize["seoTitle"] = o.SeoTitle.Get()
+	}
+	if o.SeoDescription.IsSet() {
+		toSerialize["seoDescription"] = o.SeoDescription.Get()
+	}
+	if o.SocialLinks.IsSet() {
+		toSerialize["socialLinks"] = o.SocialLinks.Get()
+	}
+	if o.Published != nil {
+		toSerialize["published"] = o.Published
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateStorefrontRequest struct {
+	value *UpdateStorefrontRequest
+	isSet bool
+}
+
+func (v NullableUpdateStorefrontRequest) Get() *UpdateStorefrontRequest {
+	return v.value
+}
+
+func (v *NullableUpdateStorefrontRequest) Set(val *UpdateStorefrontRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateStorefrontRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateStorefrontRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateStorefrontRequest(val *UpdateStorefrontRequest) *NullableUpdateStorefrontRequest {
+	return &NullableUpdateStorefrontRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateStorefrontRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateStorefrontRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateStorefrontRequestTheme struct for UpdateStorefrontRequestTheme
+type UpdateStorefrontRequestTheme struct {
+	PrimaryColor *string `json:"primaryColor,omitempty"`
+	AccentColor *string `json:"accentColor,omitempty"`
+	BackgroundColor *string `json:"backgroundColor,omitempty"`
+	TextColor *string `json:"textColor,omitempty"`
+	Font *string `json:"font,omitempty"`
+	Density *string `json:"density,omitempty"`
+	ButtonStyle *string `json:"buttonStyle,omitempty"`
+}
+
+// NewUpdateStorefrontRequestTheme instantiates a new UpdateStorefrontRequestTheme object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateStorefrontRequestTheme() *UpdateStorefrontRequestTheme {
+	this := UpdateStorefrontRequestTheme{}
+	return &this
+}
+
+// NewUpdateStorefrontRequestThemeWithDefaults instantiates a new UpdateStorefrontRequestTheme object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateStorefrontRequestThemeWithDefaults() *UpdateStorefrontRequestTheme {
+	this := UpdateStorefrontRequestTheme{}
+	return &this
+}
+
+// GetPrimaryColor returns the PrimaryColor field value if set, zero value otherwise.
+func (o *UpdateStorefrontRequestTheme) GetPrimaryColor() string {
+	if o == nil || o.PrimaryColor == nil {
+		var ret string
+		return ret
+	}
+	return *o.PrimaryColor
+}
+
+// GetPrimaryColorOk returns a tuple with the PrimaryColor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontRequestTheme) GetPrimaryColorOk() (*string, bool) {
+	if o == nil || o.PrimaryColor == nil {
+		return nil, false
+	}
+	return o.PrimaryColor, true
+}
+
+// HasPrimaryColor returns a boolean if a field has been set.
+func (o *UpdateStorefrontRequestTheme) HasPrimaryColor() bool {
+	if o != nil && o.PrimaryColor != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPrimaryColor gets a reference to the given string and assigns it to the PrimaryColor field.
+func (o *UpdateStorefrontRequestTheme) SetPrimaryColor(v string) {
+	o.PrimaryColor = &v
+}
+
+// GetAccentColor returns the AccentColor field value if set, zero value otherwise.
+func (o *UpdateStorefrontRequestTheme) GetAccentColor() string {
+	if o == nil || o.AccentColor == nil {
+		var ret string
+		return ret
+	}
+	return *o.AccentColor
+}
+
+// GetAccentColorOk returns a tuple with the AccentColor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontRequestTheme) GetAccentColorOk() (*string, bool) {
+	if o == nil || o.AccentColor == nil {
+		return nil, false
+	}
+	return o.AccentColor, true
+}
+
+// HasAccentColor returns a boolean if a field has been set.
+func (o *UpdateStorefrontRequestTheme) HasAccentColor() bool {
+	if o != nil && o.AccentColor != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAccentColor gets a reference to the given string and assigns it to the AccentColor field.
+func (o *UpdateStorefrontRequestTheme) SetAccentColor(v string) {
+	o.AccentColor = &v
+}
+
+// GetBackgroundColor returns the BackgroundColor field value if set, zero value otherwise.
+func (o *UpdateStorefrontRequestTheme) GetBackgroundColor() string {
+	if o == nil || o.BackgroundColor == nil {
+		var ret string
+		return ret
+	}
+	return *o.BackgroundColor
+}
+
+// GetBackgroundColorOk returns a tuple with the BackgroundColor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontRequestTheme) GetBackgroundColorOk() (*string, bool) {
+	if o == nil || o.BackgroundColor == nil {
+		return nil, false
+	}
+	return o.BackgroundColor, true
+}
+
+// HasBackgroundColor returns a boolean if a field has been set.
+func (o *UpdateStorefrontRequestTheme) HasBackgroundColor() bool {
+	if o != nil && o.BackgroundColor != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBackgroundColor gets a reference to the given string and assigns it to the BackgroundColor field.
+func (o *UpdateStorefrontRequestTheme) SetBackgroundColor(v string) {
+	o.BackgroundColor = &v
+}
+
+// GetTextColor returns the TextColor field value if set, zero value otherwise.
+func (o *UpdateStorefrontRequestTheme) GetTextColor() string {
+	if o == nil || o.TextColor == nil {
+		var ret string
+		return ret
+	}
+	return *o.TextColor
+}
+
+// GetTextColorOk returns a tuple with the TextColor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontRequestTheme) GetTextColorOk() (*string, bool) {
+	if o == nil || o.TextColor == nil {
+		return nil, false
+	}
+	return o.TextColor, true
+}
+
+// HasTextColor returns a boolean if a field has been set.
+func (o *UpdateStorefrontRequestTheme) HasTextColor() bool {
+	if o != nil && o.TextColor != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTextColor gets a reference to the given string and assigns it to the TextColor field.
+func (o *UpdateStorefrontRequestTheme) SetTextColor(v string) {
+	o.TextColor = &v
+}
+
+// GetFont returns the Font field value if set, zero value otherwise.
+func (o *UpdateStorefrontRequestTheme) GetFont() string {
+	if o == nil || o.Font == nil {
+		var ret string
+		return ret
+	}
+	return *o.Font
+}
+
+// GetFontOk returns a tuple with the Font field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontRequestTheme) GetFontOk() (*string, bool) {
+	if o == nil || o.Font == nil {
+		return nil, false
+	}
+	return o.Font, true
+}
+
+// HasFont returns a boolean if a field has been set.
+func (o *UpdateStorefrontRequestTheme) HasFont() bool {
+	if o != nil && o.Font != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFont gets a reference to the given string and assigns it to the Font field.
+func (o *UpdateStorefrontRequestTheme) SetFont(v string) {
+	o.Font = &v
+}
+
+// GetDensity returns the Density field value if set, zero value otherwise.
+func (o *UpdateStorefrontRequestTheme) GetDensity() string {
+	if o == nil || o.Density == nil {
+		var ret string
+		return ret
+	}
+	return *o.Density
+}
+
+// GetDensityOk returns a tuple with the Density field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontRequestTheme) GetDensityOk() (*string, bool) {
+	if o == nil || o.Density == nil {
+		return nil, false
+	}
+	return o.Density, true
+}
+
+// HasDensity returns a boolean if a field has been set.
+func (o *UpdateStorefrontRequestTheme) HasDensity() bool {
+	if o != nil && o.Density != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDensity gets a reference to the given string and assigns it to the Density field.
+func (o *UpdateStorefrontRequestTheme) SetDensity(v string) {
+	o.Density = &v
+}
+
+// GetButtonStyle returns the ButtonStyle field value if set, zero value otherwise.
+func (o *UpdateStorefrontRequestTheme) GetButtonStyle() string {
+	if o == nil || o.ButtonStyle == nil {
+		var ret string
+		return ret
+	}
+	return *o.ButtonStyle
+}
+
+// GetButtonStyleOk returns a tuple with the ButtonStyle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontRequestTheme) GetButtonStyleOk() (*string, bool) {
+	if o == nil || o.ButtonStyle == nil {
+		return nil, false
+	}
+	return o.ButtonStyle, true
+}
+
+// HasButtonStyle returns a boolean if a field has been set.
+func (o *UpdateStorefrontRequestTheme) HasButtonStyle() bool {
+	if o != nil && o.ButtonStyle != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetButtonStyle gets a reference to the given string and assigns it to the ButtonStyle field.
+func (o *UpdateStorefrontRequestTheme) SetButtonStyle(v string) {
+	o.ButtonStyle = &v
+}
+
+func (o UpdateStorefrontRequestTheme) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.PrimaryColor != nil {
+		toSerialize["primaryColor"] = o.PrimaryColor
+	}
+	if o.AccentColor != nil {
+		toSerialize["accentColor"] = o.AccentColor
+	}
+	if o.BackgroundColor != nil {
+		toSerialize["backgroundColor"] = o.BackgroundColor
+	}
+	if o.TextColor != nil {
+		toSerialize["textColor"] = o.TextColor
+	}
+	if o.Font != nil {
+		toSerialize["font"] = o.Font
+	}
+	if o.Density != nil {
+		toSerialize["density"] = o.Density
+	}
+	if o.ButtonStyle != nil {
+		toSerialize["buttonStyle"] = o.ButtonStyle
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateStorefrontRequestTheme struct {
+	value *UpdateStorefrontRequestTheme
+	isSet bool
+}
+
+func (v NullableUpdateStorefrontRequestTheme) Get() *UpdateStorefrontRequestTheme {
+	return v.value
+}
+
+func (v *NullableUpdateStorefrontRequestTheme) Set(val *UpdateStorefrontRequestTheme) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateStorefrontRequestTheme) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateStorefrontRequestTheme) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateStorefrontRequestTheme(val *UpdateStorefrontRequestTheme) *NullableUpdateStorefrontRequestTheme {
+	return &NullableUpdateStorefrontRequestTheme{value: val, isSet: true}
+}
+
+func (v NullableUpdateStorefrontRequestTheme) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateStorefrontRequestTheme) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateStorefrontSectionRequest struct for UpdateStorefrontSectionRequest
+type UpdateStorefrontSectionRequest struct {
+	Title *string `json:"title,omitempty"`
+	ListingIds []string `json:"listingIds,omitempty"`
+	Visible *bool `json:"visible,omitempty"`
+	Position *float32 `json:"position,omitempty"`
+	Config map[string]interface{} `json:"config,omitempty"`
+}
+
+// NewUpdateStorefrontSectionRequest instantiates a new UpdateStorefrontSectionRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateStorefrontSectionRequest() *UpdateStorefrontSectionRequest {
+	this := UpdateStorefrontSectionRequest{}
+	return &this
+}
+
+// NewUpdateStorefrontSectionRequestWithDefaults instantiates a new UpdateStorefrontSectionRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateStorefrontSectionRequestWithDefaults() *UpdateStorefrontSectionRequest {
+	this := UpdateStorefrontSectionRequest{}
+	return &this
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise.
+func (o *UpdateStorefrontSectionRequest) GetTitle() string {
+	if o == nil || o.Title == nil {
+		var ret string
+		return ret
+	}
+	return *o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontSectionRequest) GetTitleOk() (*string, bool) {
+	if o == nil || o.Title == nil {
+		return nil, false
+	}
+	return o.Title, true
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *UpdateStorefrontSectionRequest) HasTitle() bool {
+	if o != nil && o.Title != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given string and assigns it to the Title field.
+func (o *UpdateStorefrontSectionRequest) SetTitle(v string) {
+	o.Title = &v
+}
+
+// GetListingIds returns the ListingIds field value if set, zero value otherwise.
+func (o *UpdateStorefrontSectionRequest) GetListingIds() []string {
+	if o == nil || o.ListingIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.ListingIds
+}
+
+// GetListingIdsOk returns a tuple with the ListingIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontSectionRequest) GetListingIdsOk() ([]string, bool) {
+	if o == nil || o.ListingIds == nil {
+		return nil, false
+	}
+	return o.ListingIds, true
+}
+
+// HasListingIds returns a boolean if a field has been set.
+func (o *UpdateStorefrontSectionRequest) HasListingIds() bool {
+	if o != nil && o.ListingIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetListingIds gets a reference to the given []string and assigns it to the ListingIds field.
+func (o *UpdateStorefrontSectionRequest) SetListingIds(v []string) {
+	o.ListingIds = v
+}
+
+// GetVisible returns the Visible field value if set, zero value otherwise.
+func (o *UpdateStorefrontSectionRequest) GetVisible() bool {
+	if o == nil || o.Visible == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Visible
+}
+
+// GetVisibleOk returns a tuple with the Visible field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontSectionRequest) GetVisibleOk() (*bool, bool) {
+	if o == nil || o.Visible == nil {
+		return nil, false
+	}
+	return o.Visible, true
+}
+
+// HasVisible returns a boolean if a field has been set.
+func (o *UpdateStorefrontSectionRequest) HasVisible() bool {
+	if o != nil && o.Visible != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetVisible gets a reference to the given bool and assigns it to the Visible field.
+func (o *UpdateStorefrontSectionRequest) SetVisible(v bool) {
+	o.Visible = &v
+}
+
+// GetPosition returns the Position field value if set, zero value otherwise.
+func (o *UpdateStorefrontSectionRequest) GetPosition() float32 {
+	if o == nil || o.Position == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Position
+}
+
+// GetPositionOk returns a tuple with the Position field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontSectionRequest) GetPositionOk() (*float32, bool) {
+	if o == nil || o.Position == nil {
+		return nil, false
+	}
+	return o.Position, true
+}
+
+// HasPosition returns a boolean if a field has been set.
+func (o *UpdateStorefrontSectionRequest) HasPosition() bool {
+	if o != nil && o.Position != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPosition gets a reference to the given float32 and assigns it to the Position field.
+func (o *UpdateStorefrontSectionRequest) SetPosition(v float32) {
+	o.Position = &v
+}
+
+// GetConfig returns the Config field value if set, zero value otherwise.
+func (o *UpdateStorefrontSectionRequest) GetConfig() map[string]interface{} {
+	if o == nil || o.Config == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Config
+}
+
+// GetConfigOk returns a tuple with the Config field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontSectionRequest) GetConfigOk() (map[string]interface{}, bool) {
+	if o == nil || o.Config == nil {
+		return nil, false
+	}
+	return o.Config, true
+}
+
+// HasConfig returns a boolean if a field has been set.
+func (o *UpdateStorefrontSectionRequest) HasConfig() bool {
+	if o != nil && o.Config != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetConfig gets a reference to the given map[string]interface{} and assigns it to the Config field.
+func (o *UpdateStorefrontSectionRequest) SetConfig(v map[string]interface{}) {
+	o.Config = v
+}
+
+func (o UpdateStorefrontSectionRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Title != nil {
+		toSerialize["title"] = o.Title
+	}
+	if o.ListingIds != nil {
+		toSerialize["listingIds"] = o.ListingIds
+	}
+	if o.Visible != nil {
+		toSerialize["visible"] = o.Visible
+	}
+	if o.Position != nil {
+		toSerialize["position"] = o.Position
+	}
+	if o.Config != nil {
+		toSerialize["config"] = o.Config
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateStorefrontSectionRequest struct {
+	value *UpdateStorefrontSectionRequest
+	isSet bool
+}
+
+func (v NullableUpdateStorefrontSectionRequest) Get() *UpdateStorefrontSectionRequest {
+	return v.value
+}
+
+func (v *NullableUpdateStorefrontSectionRequest) Set(val *UpdateStorefrontSectionRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateStorefrontSectionRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateStorefrontSectionRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateStorefrontSectionRequest(val *UpdateStorefrontSectionRequest) *NullableUpdateStorefrontSectionRequest {
+	return &NullableUpdateStorefrontSectionRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateStorefrontSectionRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateStorefrontSectionRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // UpdateStorefrontSettingResponse struct for UpdateStorefrontSettingResponse
 type UpdateStorefrontSettingResponse struct {
 	Data NullableUpdateStorefrontSettingResponseData `json:"data,omitempty"`
@@ -4860,23 +6952,20 @@ type UpdateStorefrontSettingResponseData struct {
 	ArrivalConditionWindowHours NullableFloat32 `json:"arrivalConditionWindowHours,omitempty"`
 	Theme map[string]interface{} `json:"theme,omitempty"`
 	UpdatedAt time.Time `json:"updatedAt"`
-	Published bool `json:"published"`
 	StorefrontId string `json:"storefrontId"`
+	Published bool `json:"published"`
 	PublishedAt NullableTime `json:"publishedAt,omitempty"`
 	Bio NullableString `json:"bio,omitempty"`
 	Tagline NullableString `json:"tagline,omitempty"`
 	BannerImageUrl NullableString `json:"bannerImageUrl,omitempty"`
 	BundleDiscountBps float32 `json:"bundleDiscountBps"`
-	ReturnPresetId NullableString `json:"returnPresetId,omitempty"`
-	ShippingPresetId NullableString `json:"shippingPresetId,omitempty"`
-	PaymentPresetId NullableString `json:"paymentPresetId,omitempty"`
-	CustomDomain NullableString `json:"customDomain,omitempty"`
 	FeaturedListingIds []string `json:"featuredListingIds,omitempty"`
 	ShipFromCity NullableString `json:"shipFromCity,omitempty"`
 	ShipFromState NullableString `json:"shipFromState,omitempty"`
 	ShipFromZip NullableString `json:"shipFromZip,omitempty"`
 	ShipFromCountry NullableString `json:"shipFromCountry,omitempty"`
 	AcceptsCustomOrders bool `json:"acceptsCustomOrders"`
+	CustomDomain NullableString `json:"customDomain,omitempty"`
 	CustomDomainVerifiedAt NullableTime `json:"customDomainVerifiedAt,omitempty"`
 	LogoImageUrl NullableString `json:"logoImageUrl,omitempty"`
 	SeoTitle NullableString `json:"seoTitle,omitempty"`
@@ -4893,6 +6982,9 @@ type UpdateStorefrontSettingResponseData struct {
 	ShipFromAddressId NullableString `json:"shipFromAddressId,omitempty"`
 	ReturnAddressId NullableString `json:"returnAddressId,omitempty"`
 	MatchOwnPrices bool `json:"matchOwnPrices"`
+	ShippingPresetId NullableString `json:"shippingPresetId,omitempty"`
+	ReturnPresetId NullableString `json:"returnPresetId,omitempty"`
+	PaymentPresetId NullableString `json:"paymentPresetId,omitempty"`
 	SitePublishedAt NullableTime `json:"sitePublishedAt,omitempty"`
 	SiteDraftUpdatedAt NullableTime `json:"siteDraftUpdatedAt,omitempty"`
 	SiteEnabled bool `json:"siteEnabled"`
@@ -4910,12 +7002,12 @@ type UpdateStorefrontSettingResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUpdateStorefrontSettingResponseData(storePolicies UpdateStorefrontSettingResponseDataStorePolicies, updatedAt time.Time, published bool, storefrontId string, bundleDiscountBps float32, acceptsCustomOrders bool, matchOwnPrices bool, siteEnabled bool, brandingDefaults map[string]interface{}, tradeSiteEnabled bool, tradeSiteGating string, policySummary UpdateStorefrontSettingResponseDataPolicySummary, policySource UpdateStorefrontSettingResponseDataPolicySource, usesOwnPolicy bool) *UpdateStorefrontSettingResponseData {
+func NewUpdateStorefrontSettingResponseData(storePolicies UpdateStorefrontSettingResponseDataStorePolicies, updatedAt time.Time, storefrontId string, published bool, bundleDiscountBps float32, acceptsCustomOrders bool, matchOwnPrices bool, siteEnabled bool, brandingDefaults map[string]interface{}, tradeSiteEnabled bool, tradeSiteGating string, policySummary UpdateStorefrontSettingResponseDataPolicySummary, policySource UpdateStorefrontSettingResponseDataPolicySource, usesOwnPolicy bool) *UpdateStorefrontSettingResponseData {
 	this := UpdateStorefrontSettingResponseData{}
 	this.StorePolicies = storePolicies
 	this.UpdatedAt = updatedAt
-	this.Published = published
 	this.StorefrontId = storefrontId
+	this.Published = published
 	this.BundleDiscountBps = bundleDiscountBps
 	this.AcceptsCustomOrders = acceptsCustomOrders
 	this.MatchOwnPrices = matchOwnPrices
@@ -5345,30 +7437,6 @@ func (o *UpdateStorefrontSettingResponseData) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt = v
 }
 
-// GetPublished returns the Published field value
-func (o *UpdateStorefrontSettingResponseData) GetPublished() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Published
-}
-
-// GetPublishedOk returns a tuple with the Published field value
-// and a boolean to check if the value has been set.
-func (o *UpdateStorefrontSettingResponseData) GetPublishedOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Published, true
-}
-
-// SetPublished sets field value
-func (o *UpdateStorefrontSettingResponseData) SetPublished(v bool) {
-	o.Published = v
-}
-
 // GetStorefrontId returns the StorefrontId field value
 func (o *UpdateStorefrontSettingResponseData) GetStorefrontId() string {
 	if o == nil {
@@ -5391,6 +7459,30 @@ func (o *UpdateStorefrontSettingResponseData) GetStorefrontIdOk() (*string, bool
 // SetStorefrontId sets field value
 func (o *UpdateStorefrontSettingResponseData) SetStorefrontId(v string) {
 	o.StorefrontId = v
+}
+
+// GetPublished returns the Published field value
+func (o *UpdateStorefrontSettingResponseData) GetPublished() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Published
+}
+
+// GetPublishedOk returns a tuple with the Published field value
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontSettingResponseData) GetPublishedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Published, true
+}
+
+// SetPublished sets field value
+func (o *UpdateStorefrontSettingResponseData) SetPublished(v bool) {
+	o.Published = v
 }
 
 // GetPublishedAt returns the PublishedAt field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -5583,174 +7675,6 @@ func (o *UpdateStorefrontSettingResponseData) GetBundleDiscountBpsOk() (*float32
 // SetBundleDiscountBps sets field value
 func (o *UpdateStorefrontSettingResponseData) SetBundleDiscountBps(v float32) {
 	o.BundleDiscountBps = v
-}
-
-// GetReturnPresetId returns the ReturnPresetId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *UpdateStorefrontSettingResponseData) GetReturnPresetId() string {
-	if o == nil || o.ReturnPresetId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ReturnPresetId.Get()
-}
-
-// GetReturnPresetIdOk returns a tuple with the ReturnPresetId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *UpdateStorefrontSettingResponseData) GetReturnPresetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ReturnPresetId.Get(), o.ReturnPresetId.IsSet()
-}
-
-// HasReturnPresetId returns a boolean if a field has been set.
-func (o *UpdateStorefrontSettingResponseData) HasReturnPresetId() bool {
-	if o != nil && o.ReturnPresetId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetReturnPresetId gets a reference to the given NullableString and assigns it to the ReturnPresetId field.
-func (o *UpdateStorefrontSettingResponseData) SetReturnPresetId(v string) {
-	o.ReturnPresetId.Set(&v)
-}
-// SetReturnPresetIdNil sets the value for ReturnPresetId to be an explicit nil
-func (o *UpdateStorefrontSettingResponseData) SetReturnPresetIdNil() {
-	o.ReturnPresetId.Set(nil)
-}
-
-// UnsetReturnPresetId ensures that no value is present for ReturnPresetId, not even an explicit nil
-func (o *UpdateStorefrontSettingResponseData) UnsetReturnPresetId() {
-	o.ReturnPresetId.Unset()
-}
-
-// GetShippingPresetId returns the ShippingPresetId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *UpdateStorefrontSettingResponseData) GetShippingPresetId() string {
-	if o == nil || o.ShippingPresetId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.ShippingPresetId.Get()
-}
-
-// GetShippingPresetIdOk returns a tuple with the ShippingPresetId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *UpdateStorefrontSettingResponseData) GetShippingPresetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.ShippingPresetId.Get(), o.ShippingPresetId.IsSet()
-}
-
-// HasShippingPresetId returns a boolean if a field has been set.
-func (o *UpdateStorefrontSettingResponseData) HasShippingPresetId() bool {
-	if o != nil && o.ShippingPresetId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetShippingPresetId gets a reference to the given NullableString and assigns it to the ShippingPresetId field.
-func (o *UpdateStorefrontSettingResponseData) SetShippingPresetId(v string) {
-	o.ShippingPresetId.Set(&v)
-}
-// SetShippingPresetIdNil sets the value for ShippingPresetId to be an explicit nil
-func (o *UpdateStorefrontSettingResponseData) SetShippingPresetIdNil() {
-	o.ShippingPresetId.Set(nil)
-}
-
-// UnsetShippingPresetId ensures that no value is present for ShippingPresetId, not even an explicit nil
-func (o *UpdateStorefrontSettingResponseData) UnsetShippingPresetId() {
-	o.ShippingPresetId.Unset()
-}
-
-// GetPaymentPresetId returns the PaymentPresetId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *UpdateStorefrontSettingResponseData) GetPaymentPresetId() string {
-	if o == nil || o.PaymentPresetId.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.PaymentPresetId.Get()
-}
-
-// GetPaymentPresetIdOk returns a tuple with the PaymentPresetId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *UpdateStorefrontSettingResponseData) GetPaymentPresetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.PaymentPresetId.Get(), o.PaymentPresetId.IsSet()
-}
-
-// HasPaymentPresetId returns a boolean if a field has been set.
-func (o *UpdateStorefrontSettingResponseData) HasPaymentPresetId() bool {
-	if o != nil && o.PaymentPresetId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetPaymentPresetId gets a reference to the given NullableString and assigns it to the PaymentPresetId field.
-func (o *UpdateStorefrontSettingResponseData) SetPaymentPresetId(v string) {
-	o.PaymentPresetId.Set(&v)
-}
-// SetPaymentPresetIdNil sets the value for PaymentPresetId to be an explicit nil
-func (o *UpdateStorefrontSettingResponseData) SetPaymentPresetIdNil() {
-	o.PaymentPresetId.Set(nil)
-}
-
-// UnsetPaymentPresetId ensures that no value is present for PaymentPresetId, not even an explicit nil
-func (o *UpdateStorefrontSettingResponseData) UnsetPaymentPresetId() {
-	o.PaymentPresetId.Unset()
-}
-
-// GetCustomDomain returns the CustomDomain field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *UpdateStorefrontSettingResponseData) GetCustomDomain() string {
-	if o == nil || o.CustomDomain.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.CustomDomain.Get()
-}
-
-// GetCustomDomainOk returns a tuple with the CustomDomain field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *UpdateStorefrontSettingResponseData) GetCustomDomainOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.CustomDomain.Get(), o.CustomDomain.IsSet()
-}
-
-// HasCustomDomain returns a boolean if a field has been set.
-func (o *UpdateStorefrontSettingResponseData) HasCustomDomain() bool {
-	if o != nil && o.CustomDomain.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCustomDomain gets a reference to the given NullableString and assigns it to the CustomDomain field.
-func (o *UpdateStorefrontSettingResponseData) SetCustomDomain(v string) {
-	o.CustomDomain.Set(&v)
-}
-// SetCustomDomainNil sets the value for CustomDomain to be an explicit nil
-func (o *UpdateStorefrontSettingResponseData) SetCustomDomainNil() {
-	o.CustomDomain.Set(nil)
-}
-
-// UnsetCustomDomain ensures that no value is present for CustomDomain, not even an explicit nil
-func (o *UpdateStorefrontSettingResponseData) UnsetCustomDomain() {
-	o.CustomDomain.Unset()
 }
 
 // GetFeaturedListingIds returns the FeaturedListingIds field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -5976,6 +7900,48 @@ func (o *UpdateStorefrontSettingResponseData) GetAcceptsCustomOrdersOk() (*bool,
 // SetAcceptsCustomOrders sets field value
 func (o *UpdateStorefrontSettingResponseData) SetAcceptsCustomOrders(v bool) {
 	o.AcceptsCustomOrders = v
+}
+
+// GetCustomDomain returns the CustomDomain field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontSettingResponseData) GetCustomDomain() string {
+	if o == nil || o.CustomDomain.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CustomDomain.Get()
+}
+
+// GetCustomDomainOk returns a tuple with the CustomDomain field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontSettingResponseData) GetCustomDomainOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CustomDomain.Get(), o.CustomDomain.IsSet()
+}
+
+// HasCustomDomain returns a boolean if a field has been set.
+func (o *UpdateStorefrontSettingResponseData) HasCustomDomain() bool {
+	if o != nil && o.CustomDomain.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomDomain gets a reference to the given NullableString and assigns it to the CustomDomain field.
+func (o *UpdateStorefrontSettingResponseData) SetCustomDomain(v string) {
+	o.CustomDomain.Set(&v)
+}
+// SetCustomDomainNil sets the value for CustomDomain to be an explicit nil
+func (o *UpdateStorefrontSettingResponseData) SetCustomDomainNil() {
+	o.CustomDomain.Set(nil)
+}
+
+// UnsetCustomDomain ensures that no value is present for CustomDomain, not even an explicit nil
+func (o *UpdateStorefrontSettingResponseData) UnsetCustomDomain() {
+	o.CustomDomain.Unset()
 }
 
 // GetCustomDomainVerifiedAt returns the CustomDomainVerifiedAt field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -6632,6 +8598,132 @@ func (o *UpdateStorefrontSettingResponseData) SetMatchOwnPrices(v bool) {
 	o.MatchOwnPrices = v
 }
 
+// GetShippingPresetId returns the ShippingPresetId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontSettingResponseData) GetShippingPresetId() string {
+	if o == nil || o.ShippingPresetId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ShippingPresetId.Get()
+}
+
+// GetShippingPresetIdOk returns a tuple with the ShippingPresetId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontSettingResponseData) GetShippingPresetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ShippingPresetId.Get(), o.ShippingPresetId.IsSet()
+}
+
+// HasShippingPresetId returns a boolean if a field has been set.
+func (o *UpdateStorefrontSettingResponseData) HasShippingPresetId() bool {
+	if o != nil && o.ShippingPresetId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetShippingPresetId gets a reference to the given NullableString and assigns it to the ShippingPresetId field.
+func (o *UpdateStorefrontSettingResponseData) SetShippingPresetId(v string) {
+	o.ShippingPresetId.Set(&v)
+}
+// SetShippingPresetIdNil sets the value for ShippingPresetId to be an explicit nil
+func (o *UpdateStorefrontSettingResponseData) SetShippingPresetIdNil() {
+	o.ShippingPresetId.Set(nil)
+}
+
+// UnsetShippingPresetId ensures that no value is present for ShippingPresetId, not even an explicit nil
+func (o *UpdateStorefrontSettingResponseData) UnsetShippingPresetId() {
+	o.ShippingPresetId.Unset()
+}
+
+// GetReturnPresetId returns the ReturnPresetId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontSettingResponseData) GetReturnPresetId() string {
+	if o == nil || o.ReturnPresetId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ReturnPresetId.Get()
+}
+
+// GetReturnPresetIdOk returns a tuple with the ReturnPresetId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontSettingResponseData) GetReturnPresetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ReturnPresetId.Get(), o.ReturnPresetId.IsSet()
+}
+
+// HasReturnPresetId returns a boolean if a field has been set.
+func (o *UpdateStorefrontSettingResponseData) HasReturnPresetId() bool {
+	if o != nil && o.ReturnPresetId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReturnPresetId gets a reference to the given NullableString and assigns it to the ReturnPresetId field.
+func (o *UpdateStorefrontSettingResponseData) SetReturnPresetId(v string) {
+	o.ReturnPresetId.Set(&v)
+}
+// SetReturnPresetIdNil sets the value for ReturnPresetId to be an explicit nil
+func (o *UpdateStorefrontSettingResponseData) SetReturnPresetIdNil() {
+	o.ReturnPresetId.Set(nil)
+}
+
+// UnsetReturnPresetId ensures that no value is present for ReturnPresetId, not even an explicit nil
+func (o *UpdateStorefrontSettingResponseData) UnsetReturnPresetId() {
+	o.ReturnPresetId.Unset()
+}
+
+// GetPaymentPresetId returns the PaymentPresetId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontSettingResponseData) GetPaymentPresetId() string {
+	if o == nil || o.PaymentPresetId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PaymentPresetId.Get()
+}
+
+// GetPaymentPresetIdOk returns a tuple with the PaymentPresetId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontSettingResponseData) GetPaymentPresetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PaymentPresetId.Get(), o.PaymentPresetId.IsSet()
+}
+
+// HasPaymentPresetId returns a boolean if a field has been set.
+func (o *UpdateStorefrontSettingResponseData) HasPaymentPresetId() bool {
+	if o != nil && o.PaymentPresetId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPaymentPresetId gets a reference to the given NullableString and assigns it to the PaymentPresetId field.
+func (o *UpdateStorefrontSettingResponseData) SetPaymentPresetId(v string) {
+	o.PaymentPresetId.Set(&v)
+}
+// SetPaymentPresetIdNil sets the value for PaymentPresetId to be an explicit nil
+func (o *UpdateStorefrontSettingResponseData) SetPaymentPresetIdNil() {
+	o.PaymentPresetId.Set(nil)
+}
+
+// UnsetPaymentPresetId ensures that no value is present for PaymentPresetId, not even an explicit nil
+func (o *UpdateStorefrontSettingResponseData) UnsetPaymentPresetId() {
+	o.PaymentPresetId.Unset()
+}
+
 // GetSitePublishedAt returns the SitePublishedAt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *UpdateStorefrontSettingResponseData) GetSitePublishedAt() time.Time {
 	if o == nil || o.SitePublishedAt.Get() == nil {
@@ -7004,10 +9096,10 @@ func (o UpdateStorefrontSettingResponseData) MarshalJSON() ([]byte, error) {
 		toSerialize["updatedAt"] = o.UpdatedAt
 	}
 	if true {
-		toSerialize["published"] = o.Published
+		toSerialize["storefrontId"] = o.StorefrontId
 	}
 	if true {
-		toSerialize["storefrontId"] = o.StorefrontId
+		toSerialize["published"] = o.Published
 	}
 	if o.PublishedAt.IsSet() {
 		toSerialize["publishedAt"] = o.PublishedAt.Get()
@@ -7023,18 +9115,6 @@ func (o UpdateStorefrontSettingResponseData) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["bundleDiscountBps"] = o.BundleDiscountBps
-	}
-	if o.ReturnPresetId.IsSet() {
-		toSerialize["returnPresetId"] = o.ReturnPresetId.Get()
-	}
-	if o.ShippingPresetId.IsSet() {
-		toSerialize["shippingPresetId"] = o.ShippingPresetId.Get()
-	}
-	if o.PaymentPresetId.IsSet() {
-		toSerialize["paymentPresetId"] = o.PaymentPresetId.Get()
-	}
-	if o.CustomDomain.IsSet() {
-		toSerialize["customDomain"] = o.CustomDomain.Get()
 	}
 	if o.FeaturedListingIds != nil {
 		toSerialize["featuredListingIds"] = o.FeaturedListingIds
@@ -7053,6 +9133,9 @@ func (o UpdateStorefrontSettingResponseData) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["acceptsCustomOrders"] = o.AcceptsCustomOrders
+	}
+	if o.CustomDomain.IsSet() {
+		toSerialize["customDomain"] = o.CustomDomain.Get()
 	}
 	if o.CustomDomainVerifiedAt.IsSet() {
 		toSerialize["customDomainVerifiedAt"] = o.CustomDomainVerifiedAt.Get()
@@ -7101,6 +9184,15 @@ func (o UpdateStorefrontSettingResponseData) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["matchOwnPrices"] = o.MatchOwnPrices
+	}
+	if o.ShippingPresetId.IsSet() {
+		toSerialize["shippingPresetId"] = o.ShippingPresetId.Get()
+	}
+	if o.ReturnPresetId.IsSet() {
+		toSerialize["returnPresetId"] = o.ReturnPresetId.Get()
+	}
+	if o.PaymentPresetId.IsSet() {
+		toSerialize["paymentPresetId"] = o.PaymentPresetId.Get()
 	}
 	if o.SitePublishedAt.IsSet() {
 		toSerialize["sitePublishedAt"] = o.SitePublishedAt.Get()
@@ -7885,6 +9977,1972 @@ func (v NullableUpdateStorefrontSettingResponseDataStorePoliciesShipping) Marsha
 }
 
 func (v *NullableUpdateStorefrontSettingResponseDataStorePoliciesShipping) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateStorefrontShippingRequest struct for UpdateStorefrontShippingRequest
+type UpdateStorefrontShippingRequest struct {
+	ShippingPolicy NullableUpdateStorefrontShippingRequestShippingPolicy `json:"shippingPolicy,omitempty"`
+	ShipFrom *UpdateStorefrontShippingRequestShipFrom `json:"shipFrom,omitempty"`
+}
+
+// NewUpdateStorefrontShippingRequest instantiates a new UpdateStorefrontShippingRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateStorefrontShippingRequest() *UpdateStorefrontShippingRequest {
+	this := UpdateStorefrontShippingRequest{}
+	return &this
+}
+
+// NewUpdateStorefrontShippingRequestWithDefaults instantiates a new UpdateStorefrontShippingRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateStorefrontShippingRequestWithDefaults() *UpdateStorefrontShippingRequest {
+	this := UpdateStorefrontShippingRequest{}
+	return &this
+}
+
+// GetShippingPolicy returns the ShippingPolicy field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontShippingRequest) GetShippingPolicy() UpdateStorefrontShippingRequestShippingPolicy {
+	if o == nil || o.ShippingPolicy.Get() == nil {
+		var ret UpdateStorefrontShippingRequestShippingPolicy
+		return ret
+	}
+	return *o.ShippingPolicy.Get()
+}
+
+// GetShippingPolicyOk returns a tuple with the ShippingPolicy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontShippingRequest) GetShippingPolicyOk() (*UpdateStorefrontShippingRequestShippingPolicy, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ShippingPolicy.Get(), o.ShippingPolicy.IsSet()
+}
+
+// HasShippingPolicy returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequest) HasShippingPolicy() bool {
+	if o != nil && o.ShippingPolicy.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetShippingPolicy gets a reference to the given NullableUpdateStorefrontShippingRequestShippingPolicy and assigns it to the ShippingPolicy field.
+func (o *UpdateStorefrontShippingRequest) SetShippingPolicy(v UpdateStorefrontShippingRequestShippingPolicy) {
+	o.ShippingPolicy.Set(&v)
+}
+// SetShippingPolicyNil sets the value for ShippingPolicy to be an explicit nil
+func (o *UpdateStorefrontShippingRequest) SetShippingPolicyNil() {
+	o.ShippingPolicy.Set(nil)
+}
+
+// UnsetShippingPolicy ensures that no value is present for ShippingPolicy, not even an explicit nil
+func (o *UpdateStorefrontShippingRequest) UnsetShippingPolicy() {
+	o.ShippingPolicy.Unset()
+}
+
+// GetShipFrom returns the ShipFrom field value if set, zero value otherwise.
+func (o *UpdateStorefrontShippingRequest) GetShipFrom() UpdateStorefrontShippingRequestShipFrom {
+	if o == nil || o.ShipFrom == nil {
+		var ret UpdateStorefrontShippingRequestShipFrom
+		return ret
+	}
+	return *o.ShipFrom
+}
+
+// GetShipFromOk returns a tuple with the ShipFrom field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequest) GetShipFromOk() (*UpdateStorefrontShippingRequestShipFrom, bool) {
+	if o == nil || o.ShipFrom == nil {
+		return nil, false
+	}
+	return o.ShipFrom, true
+}
+
+// HasShipFrom returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequest) HasShipFrom() bool {
+	if o != nil && o.ShipFrom != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetShipFrom gets a reference to the given UpdateStorefrontShippingRequestShipFrom and assigns it to the ShipFrom field.
+func (o *UpdateStorefrontShippingRequest) SetShipFrom(v UpdateStorefrontShippingRequestShipFrom) {
+	o.ShipFrom = &v
+}
+
+func (o UpdateStorefrontShippingRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ShippingPolicy.IsSet() {
+		toSerialize["shippingPolicy"] = o.ShippingPolicy.Get()
+	}
+	if o.ShipFrom != nil {
+		toSerialize["shipFrom"] = o.ShipFrom
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateStorefrontShippingRequest struct {
+	value *UpdateStorefrontShippingRequest
+	isSet bool
+}
+
+func (v NullableUpdateStorefrontShippingRequest) Get() *UpdateStorefrontShippingRequest {
+	return v.value
+}
+
+func (v *NullableUpdateStorefrontShippingRequest) Set(val *UpdateStorefrontShippingRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateStorefrontShippingRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateStorefrontShippingRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateStorefrontShippingRequest(val *UpdateStorefrontShippingRequest) *NullableUpdateStorefrontShippingRequest {
+	return &NullableUpdateStorefrontShippingRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateStorefrontShippingRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateStorefrontShippingRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateStorefrontShippingRequestShipFrom struct for UpdateStorefrontShippingRequestShipFrom
+type UpdateStorefrontShippingRequestShipFrom struct {
+	FullName string `json:"fullName"`
+	Street1 string `json:"street1"`
+	City string `json:"city"`
+	Company NullableString `json:"company,omitempty"`
+	Street2 NullableString `json:"street2,omitempty"`
+	State *string `json:"state,omitempty"`
+	Zip *string `json:"zip,omitempty"`
+	// ISO 3166-1 alpha-2; absent = US.
+	Country *string `json:"country,omitempty"`
+	Phone NullableString `json:"phone,omitempty"`
+}
+
+// NewUpdateStorefrontShippingRequestShipFrom instantiates a new UpdateStorefrontShippingRequestShipFrom object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateStorefrontShippingRequestShipFrom(fullName string, street1 string, city string) *UpdateStorefrontShippingRequestShipFrom {
+	this := UpdateStorefrontShippingRequestShipFrom{}
+	this.FullName = fullName
+	this.Street1 = street1
+	this.City = city
+	return &this
+}
+
+// NewUpdateStorefrontShippingRequestShipFromWithDefaults instantiates a new UpdateStorefrontShippingRequestShipFrom object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateStorefrontShippingRequestShipFromWithDefaults() *UpdateStorefrontShippingRequestShipFrom {
+	this := UpdateStorefrontShippingRequestShipFrom{}
+	return &this
+}
+
+// GetFullName returns the FullName field value
+func (o *UpdateStorefrontShippingRequestShipFrom) GetFullName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.FullName
+}
+
+// GetFullNameOk returns a tuple with the FullName field value
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShipFrom) GetFullNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FullName, true
+}
+
+// SetFullName sets field value
+func (o *UpdateStorefrontShippingRequestShipFrom) SetFullName(v string) {
+	o.FullName = v
+}
+
+// GetStreet1 returns the Street1 field value
+func (o *UpdateStorefrontShippingRequestShipFrom) GetStreet1() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Street1
+}
+
+// GetStreet1Ok returns a tuple with the Street1 field value
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShipFrom) GetStreet1Ok() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Street1, true
+}
+
+// SetStreet1 sets field value
+func (o *UpdateStorefrontShippingRequestShipFrom) SetStreet1(v string) {
+	o.Street1 = v
+}
+
+// GetCity returns the City field value
+func (o *UpdateStorefrontShippingRequestShipFrom) GetCity() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.City
+}
+
+// GetCityOk returns a tuple with the City field value
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShipFrom) GetCityOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.City, true
+}
+
+// SetCity sets field value
+func (o *UpdateStorefrontShippingRequestShipFrom) SetCity(v string) {
+	o.City = v
+}
+
+// GetCompany returns the Company field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontShippingRequestShipFrom) GetCompany() string {
+	if o == nil || o.Company.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Company.Get()
+}
+
+// GetCompanyOk returns a tuple with the Company field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontShippingRequestShipFrom) GetCompanyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Company.Get(), o.Company.IsSet()
+}
+
+// HasCompany returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShipFrom) HasCompany() bool {
+	if o != nil && o.Company.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCompany gets a reference to the given NullableString and assigns it to the Company field.
+func (o *UpdateStorefrontShippingRequestShipFrom) SetCompany(v string) {
+	o.Company.Set(&v)
+}
+// SetCompanyNil sets the value for Company to be an explicit nil
+func (o *UpdateStorefrontShippingRequestShipFrom) SetCompanyNil() {
+	o.Company.Set(nil)
+}
+
+// UnsetCompany ensures that no value is present for Company, not even an explicit nil
+func (o *UpdateStorefrontShippingRequestShipFrom) UnsetCompany() {
+	o.Company.Unset()
+}
+
+// GetStreet2 returns the Street2 field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontShippingRequestShipFrom) GetStreet2() string {
+	if o == nil || o.Street2.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Street2.Get()
+}
+
+// GetStreet2Ok returns a tuple with the Street2 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontShippingRequestShipFrom) GetStreet2Ok() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Street2.Get(), o.Street2.IsSet()
+}
+
+// HasStreet2 returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShipFrom) HasStreet2() bool {
+	if o != nil && o.Street2.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStreet2 gets a reference to the given NullableString and assigns it to the Street2 field.
+func (o *UpdateStorefrontShippingRequestShipFrom) SetStreet2(v string) {
+	o.Street2.Set(&v)
+}
+// SetStreet2Nil sets the value for Street2 to be an explicit nil
+func (o *UpdateStorefrontShippingRequestShipFrom) SetStreet2Nil() {
+	o.Street2.Set(nil)
+}
+
+// UnsetStreet2 ensures that no value is present for Street2, not even an explicit nil
+func (o *UpdateStorefrontShippingRequestShipFrom) UnsetStreet2() {
+	o.Street2.Unset()
+}
+
+// GetState returns the State field value if set, zero value otherwise.
+func (o *UpdateStorefrontShippingRequestShipFrom) GetState() string {
+	if o == nil || o.State == nil {
+		var ret string
+		return ret
+	}
+	return *o.State
+}
+
+// GetStateOk returns a tuple with the State field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShipFrom) GetStateOk() (*string, bool) {
+	if o == nil || o.State == nil {
+		return nil, false
+	}
+	return o.State, true
+}
+
+// HasState returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShipFrom) HasState() bool {
+	if o != nil && o.State != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetState gets a reference to the given string and assigns it to the State field.
+func (o *UpdateStorefrontShippingRequestShipFrom) SetState(v string) {
+	o.State = &v
+}
+
+// GetZip returns the Zip field value if set, zero value otherwise.
+func (o *UpdateStorefrontShippingRequestShipFrom) GetZip() string {
+	if o == nil || o.Zip == nil {
+		var ret string
+		return ret
+	}
+	return *o.Zip
+}
+
+// GetZipOk returns a tuple with the Zip field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShipFrom) GetZipOk() (*string, bool) {
+	if o == nil || o.Zip == nil {
+		return nil, false
+	}
+	return o.Zip, true
+}
+
+// HasZip returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShipFrom) HasZip() bool {
+	if o != nil && o.Zip != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetZip gets a reference to the given string and assigns it to the Zip field.
+func (o *UpdateStorefrontShippingRequestShipFrom) SetZip(v string) {
+	o.Zip = &v
+}
+
+// GetCountry returns the Country field value if set, zero value otherwise.
+func (o *UpdateStorefrontShippingRequestShipFrom) GetCountry() string {
+	if o == nil || o.Country == nil {
+		var ret string
+		return ret
+	}
+	return *o.Country
+}
+
+// GetCountryOk returns a tuple with the Country field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShipFrom) GetCountryOk() (*string, bool) {
+	if o == nil || o.Country == nil {
+		return nil, false
+	}
+	return o.Country, true
+}
+
+// HasCountry returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShipFrom) HasCountry() bool {
+	if o != nil && o.Country != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCountry gets a reference to the given string and assigns it to the Country field.
+func (o *UpdateStorefrontShippingRequestShipFrom) SetCountry(v string) {
+	o.Country = &v
+}
+
+// GetPhone returns the Phone field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontShippingRequestShipFrom) GetPhone() string {
+	if o == nil || o.Phone.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Phone.Get()
+}
+
+// GetPhoneOk returns a tuple with the Phone field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontShippingRequestShipFrom) GetPhoneOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Phone.Get(), o.Phone.IsSet()
+}
+
+// HasPhone returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShipFrom) HasPhone() bool {
+	if o != nil && o.Phone.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPhone gets a reference to the given NullableString and assigns it to the Phone field.
+func (o *UpdateStorefrontShippingRequestShipFrom) SetPhone(v string) {
+	o.Phone.Set(&v)
+}
+// SetPhoneNil sets the value for Phone to be an explicit nil
+func (o *UpdateStorefrontShippingRequestShipFrom) SetPhoneNil() {
+	o.Phone.Set(nil)
+}
+
+// UnsetPhone ensures that no value is present for Phone, not even an explicit nil
+func (o *UpdateStorefrontShippingRequestShipFrom) UnsetPhone() {
+	o.Phone.Unset()
+}
+
+func (o UpdateStorefrontShippingRequestShipFrom) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["fullName"] = o.FullName
+	}
+	if true {
+		toSerialize["street1"] = o.Street1
+	}
+	if true {
+		toSerialize["city"] = o.City
+	}
+	if o.Company.IsSet() {
+		toSerialize["company"] = o.Company.Get()
+	}
+	if o.Street2.IsSet() {
+		toSerialize["street2"] = o.Street2.Get()
+	}
+	if o.State != nil {
+		toSerialize["state"] = o.State
+	}
+	if o.Zip != nil {
+		toSerialize["zip"] = o.Zip
+	}
+	if o.Country != nil {
+		toSerialize["country"] = o.Country
+	}
+	if o.Phone.IsSet() {
+		toSerialize["phone"] = o.Phone.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateStorefrontShippingRequestShipFrom struct {
+	value *UpdateStorefrontShippingRequestShipFrom
+	isSet bool
+}
+
+func (v NullableUpdateStorefrontShippingRequestShipFrom) Get() *UpdateStorefrontShippingRequestShipFrom {
+	return v.value
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShipFrom) Set(val *UpdateStorefrontShippingRequestShipFrom) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateStorefrontShippingRequestShipFrom) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShipFrom) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateStorefrontShippingRequestShipFrom(val *UpdateStorefrontShippingRequestShipFrom) *NullableUpdateStorefrontShippingRequestShipFrom {
+	return &NullableUpdateStorefrontShippingRequestShipFrom{value: val, isSet: true}
+}
+
+func (v NullableUpdateStorefrontShippingRequestShipFrom) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShipFrom) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateStorefrontShippingRequestShippingPolicy Replaces the whole policy; null clears it.
+type UpdateStorefrontShippingRequestShippingPolicy struct {
+	HandlingTimeDays float32 `json:"handlingTimeDays"`
+	Domestic UpdateStorefrontShippingRequestShippingPolicyDomestic `json:"domestic"`
+	International UpdateStorefrontShippingRequestShippingPolicyInternational `json:"international"`
+	LocalPickup bool `json:"localPickup"`
+	// Shown to a buyer who picks local pickup (§0.1).
+	PickupInstructions NullableString `json:"pickupInstructions,omitempty"`
+	Courier *UpdateStorefrontShippingRequestShippingPolicyCourier `json:"courier,omitempty"`
+	Freight *UpdateStorefrontShippingRequestShippingPolicyFreight `json:"freight,omitempty"`
+	Origin *UpdateStorefrontShippingRequestShippingPolicyOrigin `json:"origin,omitempty"`
+	PackageInfo NullableUpdateStorefrontShippingRequestShippingPolicyPackageInfo `json:"packageInfo,omitempty"`
+	LocationRules *UpdateStorefrontShippingRequestShippingPolicyLocationRules `json:"locationRules,omitempty"`
+}
+
+// NewUpdateStorefrontShippingRequestShippingPolicy instantiates a new UpdateStorefrontShippingRequestShippingPolicy object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateStorefrontShippingRequestShippingPolicy(handlingTimeDays float32, domestic UpdateStorefrontShippingRequestShippingPolicyDomestic, international UpdateStorefrontShippingRequestShippingPolicyInternational, localPickup bool) *UpdateStorefrontShippingRequestShippingPolicy {
+	this := UpdateStorefrontShippingRequestShippingPolicy{}
+	this.HandlingTimeDays = handlingTimeDays
+	this.Domestic = domestic
+	this.International = international
+	this.LocalPickup = localPickup
+	return &this
+}
+
+// NewUpdateStorefrontShippingRequestShippingPolicyWithDefaults instantiates a new UpdateStorefrontShippingRequestShippingPolicy object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateStorefrontShippingRequestShippingPolicyWithDefaults() *UpdateStorefrontShippingRequestShippingPolicy {
+	this := UpdateStorefrontShippingRequestShippingPolicy{}
+	return &this
+}
+
+// GetHandlingTimeDays returns the HandlingTimeDays field value
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetHandlingTimeDays() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.HandlingTimeDays
+}
+
+// GetHandlingTimeDaysOk returns a tuple with the HandlingTimeDays field value
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetHandlingTimeDaysOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.HandlingTimeDays, true
+}
+
+// SetHandlingTimeDays sets field value
+func (o *UpdateStorefrontShippingRequestShippingPolicy) SetHandlingTimeDays(v float32) {
+	o.HandlingTimeDays = v
+}
+
+// GetDomestic returns the Domestic field value
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetDomestic() UpdateStorefrontShippingRequestShippingPolicyDomestic {
+	if o == nil {
+		var ret UpdateStorefrontShippingRequestShippingPolicyDomestic
+		return ret
+	}
+
+	return o.Domestic
+}
+
+// GetDomesticOk returns a tuple with the Domestic field value
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetDomesticOk() (*UpdateStorefrontShippingRequestShippingPolicyDomestic, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Domestic, true
+}
+
+// SetDomestic sets field value
+func (o *UpdateStorefrontShippingRequestShippingPolicy) SetDomestic(v UpdateStorefrontShippingRequestShippingPolicyDomestic) {
+	o.Domestic = v
+}
+
+// GetInternational returns the International field value
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetInternational() UpdateStorefrontShippingRequestShippingPolicyInternational {
+	if o == nil {
+		var ret UpdateStorefrontShippingRequestShippingPolicyInternational
+		return ret
+	}
+
+	return o.International
+}
+
+// GetInternationalOk returns a tuple with the International field value
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetInternationalOk() (*UpdateStorefrontShippingRequestShippingPolicyInternational, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.International, true
+}
+
+// SetInternational sets field value
+func (o *UpdateStorefrontShippingRequestShippingPolicy) SetInternational(v UpdateStorefrontShippingRequestShippingPolicyInternational) {
+	o.International = v
+}
+
+// GetLocalPickup returns the LocalPickup field value
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetLocalPickup() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.LocalPickup
+}
+
+// GetLocalPickupOk returns a tuple with the LocalPickup field value
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetLocalPickupOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LocalPickup, true
+}
+
+// SetLocalPickup sets field value
+func (o *UpdateStorefrontShippingRequestShippingPolicy) SetLocalPickup(v bool) {
+	o.LocalPickup = v
+}
+
+// GetPickupInstructions returns the PickupInstructions field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetPickupInstructions() string {
+	if o == nil || o.PickupInstructions.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PickupInstructions.Get()
+}
+
+// GetPickupInstructionsOk returns a tuple with the PickupInstructions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetPickupInstructionsOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PickupInstructions.Get(), o.PickupInstructions.IsSet()
+}
+
+// HasPickupInstructions returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) HasPickupInstructions() bool {
+	if o != nil && o.PickupInstructions.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPickupInstructions gets a reference to the given NullableString and assigns it to the PickupInstructions field.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) SetPickupInstructions(v string) {
+	o.PickupInstructions.Set(&v)
+}
+// SetPickupInstructionsNil sets the value for PickupInstructions to be an explicit nil
+func (o *UpdateStorefrontShippingRequestShippingPolicy) SetPickupInstructionsNil() {
+	o.PickupInstructions.Set(nil)
+}
+
+// UnsetPickupInstructions ensures that no value is present for PickupInstructions, not even an explicit nil
+func (o *UpdateStorefrontShippingRequestShippingPolicy) UnsetPickupInstructions() {
+	o.PickupInstructions.Unset()
+}
+
+// GetCourier returns the Courier field value if set, zero value otherwise.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetCourier() UpdateStorefrontShippingRequestShippingPolicyCourier {
+	if o == nil || o.Courier == nil {
+		var ret UpdateStorefrontShippingRequestShippingPolicyCourier
+		return ret
+	}
+	return *o.Courier
+}
+
+// GetCourierOk returns a tuple with the Courier field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetCourierOk() (*UpdateStorefrontShippingRequestShippingPolicyCourier, bool) {
+	if o == nil || o.Courier == nil {
+		return nil, false
+	}
+	return o.Courier, true
+}
+
+// HasCourier returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) HasCourier() bool {
+	if o != nil && o.Courier != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCourier gets a reference to the given UpdateStorefrontShippingRequestShippingPolicyCourier and assigns it to the Courier field.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) SetCourier(v UpdateStorefrontShippingRequestShippingPolicyCourier) {
+	o.Courier = &v
+}
+
+// GetFreight returns the Freight field value if set, zero value otherwise.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetFreight() UpdateStorefrontShippingRequestShippingPolicyFreight {
+	if o == nil || o.Freight == nil {
+		var ret UpdateStorefrontShippingRequestShippingPolicyFreight
+		return ret
+	}
+	return *o.Freight
+}
+
+// GetFreightOk returns a tuple with the Freight field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetFreightOk() (*UpdateStorefrontShippingRequestShippingPolicyFreight, bool) {
+	if o == nil || o.Freight == nil {
+		return nil, false
+	}
+	return o.Freight, true
+}
+
+// HasFreight returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) HasFreight() bool {
+	if o != nil && o.Freight != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFreight gets a reference to the given UpdateStorefrontShippingRequestShippingPolicyFreight and assigns it to the Freight field.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) SetFreight(v UpdateStorefrontShippingRequestShippingPolicyFreight) {
+	o.Freight = &v
+}
+
+// GetOrigin returns the Origin field value if set, zero value otherwise.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetOrigin() UpdateStorefrontShippingRequestShippingPolicyOrigin {
+	if o == nil || o.Origin == nil {
+		var ret UpdateStorefrontShippingRequestShippingPolicyOrigin
+		return ret
+	}
+	return *o.Origin
+}
+
+// GetOriginOk returns a tuple with the Origin field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetOriginOk() (*UpdateStorefrontShippingRequestShippingPolicyOrigin, bool) {
+	if o == nil || o.Origin == nil {
+		return nil, false
+	}
+	return o.Origin, true
+}
+
+// HasOrigin returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) HasOrigin() bool {
+	if o != nil && o.Origin != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetOrigin gets a reference to the given UpdateStorefrontShippingRequestShippingPolicyOrigin and assigns it to the Origin field.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) SetOrigin(v UpdateStorefrontShippingRequestShippingPolicyOrigin) {
+	o.Origin = &v
+}
+
+// GetPackageInfo returns the PackageInfo field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetPackageInfo() UpdateStorefrontShippingRequestShippingPolicyPackageInfo {
+	if o == nil || o.PackageInfo.Get() == nil {
+		var ret UpdateStorefrontShippingRequestShippingPolicyPackageInfo
+		return ret
+	}
+	return *o.PackageInfo.Get()
+}
+
+// GetPackageInfoOk returns a tuple with the PackageInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetPackageInfoOk() (*UpdateStorefrontShippingRequestShippingPolicyPackageInfo, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PackageInfo.Get(), o.PackageInfo.IsSet()
+}
+
+// HasPackageInfo returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) HasPackageInfo() bool {
+	if o != nil && o.PackageInfo.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPackageInfo gets a reference to the given NullableUpdateStorefrontShippingRequestShippingPolicyPackageInfo and assigns it to the PackageInfo field.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) SetPackageInfo(v UpdateStorefrontShippingRequestShippingPolicyPackageInfo) {
+	o.PackageInfo.Set(&v)
+}
+// SetPackageInfoNil sets the value for PackageInfo to be an explicit nil
+func (o *UpdateStorefrontShippingRequestShippingPolicy) SetPackageInfoNil() {
+	o.PackageInfo.Set(nil)
+}
+
+// UnsetPackageInfo ensures that no value is present for PackageInfo, not even an explicit nil
+func (o *UpdateStorefrontShippingRequestShippingPolicy) UnsetPackageInfo() {
+	o.PackageInfo.Unset()
+}
+
+// GetLocationRules returns the LocationRules field value if set, zero value otherwise.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetLocationRules() UpdateStorefrontShippingRequestShippingPolicyLocationRules {
+	if o == nil || o.LocationRules == nil {
+		var ret UpdateStorefrontShippingRequestShippingPolicyLocationRules
+		return ret
+	}
+	return *o.LocationRules
+}
+
+// GetLocationRulesOk returns a tuple with the LocationRules field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) GetLocationRulesOk() (*UpdateStorefrontShippingRequestShippingPolicyLocationRules, bool) {
+	if o == nil || o.LocationRules == nil {
+		return nil, false
+	}
+	return o.LocationRules, true
+}
+
+// HasLocationRules returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) HasLocationRules() bool {
+	if o != nil && o.LocationRules != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationRules gets a reference to the given UpdateStorefrontShippingRequestShippingPolicyLocationRules and assigns it to the LocationRules field.
+func (o *UpdateStorefrontShippingRequestShippingPolicy) SetLocationRules(v UpdateStorefrontShippingRequestShippingPolicyLocationRules) {
+	o.LocationRules = &v
+}
+
+func (o UpdateStorefrontShippingRequestShippingPolicy) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["handlingTimeDays"] = o.HandlingTimeDays
+	}
+	if true {
+		toSerialize["domestic"] = o.Domestic
+	}
+	if true {
+		toSerialize["international"] = o.International
+	}
+	if true {
+		toSerialize["localPickup"] = o.LocalPickup
+	}
+	if o.PickupInstructions.IsSet() {
+		toSerialize["pickupInstructions"] = o.PickupInstructions.Get()
+	}
+	if o.Courier != nil {
+		toSerialize["courier"] = o.Courier
+	}
+	if o.Freight != nil {
+		toSerialize["freight"] = o.Freight
+	}
+	if o.Origin != nil {
+		toSerialize["origin"] = o.Origin
+	}
+	if o.PackageInfo.IsSet() {
+		toSerialize["packageInfo"] = o.PackageInfo.Get()
+	}
+	if o.LocationRules != nil {
+		toSerialize["locationRules"] = o.LocationRules
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateStorefrontShippingRequestShippingPolicy struct {
+	value *UpdateStorefrontShippingRequestShippingPolicy
+	isSet bool
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicy) Get() *UpdateStorefrontShippingRequestShippingPolicy {
+	return v.value
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicy) Set(val *UpdateStorefrontShippingRequestShippingPolicy) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicy) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicy) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateStorefrontShippingRequestShippingPolicy(val *UpdateStorefrontShippingRequestShippingPolicy) *NullableUpdateStorefrontShippingRequestShippingPolicy {
+	return &NullableUpdateStorefrontShippingRequestShippingPolicy{value: val, isSet: true}
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicy) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicy) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateStorefrontShippingRequestShippingPolicyCourier Same-day local courier (api-orders services/courier.ts).
+type UpdateStorefrontShippingRequestShippingPolicyCourier struct {
+	Enabled bool `json:"enabled"`
+	RadiusMiles NullableFloat32 `json:"radiusMiles,omitempty"`
+	FeeCents NullableFloat32 `json:"feeCents,omitempty"`
+	// Last order time for same-day, the seller's local clock.
+	CutoffLocal NullableString `json:"cutoffLocal,omitempty"`
+}
+
+// NewUpdateStorefrontShippingRequestShippingPolicyCourier instantiates a new UpdateStorefrontShippingRequestShippingPolicyCourier object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateStorefrontShippingRequestShippingPolicyCourier(enabled bool) *UpdateStorefrontShippingRequestShippingPolicyCourier {
+	this := UpdateStorefrontShippingRequestShippingPolicyCourier{}
+	this.Enabled = enabled
+	return &this
+}
+
+// NewUpdateStorefrontShippingRequestShippingPolicyCourierWithDefaults instantiates a new UpdateStorefrontShippingRequestShippingPolicyCourier object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateStorefrontShippingRequestShippingPolicyCourierWithDefaults() *UpdateStorefrontShippingRequestShippingPolicyCourier {
+	this := UpdateStorefrontShippingRequestShippingPolicyCourier{}
+	return &this
+}
+
+// GetEnabled returns the Enabled field value
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) GetEnabled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) GetEnabledOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Enabled, true
+}
+
+// SetEnabled sets field value
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) SetEnabled(v bool) {
+	o.Enabled = v
+}
+
+// GetRadiusMiles returns the RadiusMiles field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) GetRadiusMiles() float32 {
+	if o == nil || o.RadiusMiles.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.RadiusMiles.Get()
+}
+
+// GetRadiusMilesOk returns a tuple with the RadiusMiles field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) GetRadiusMilesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.RadiusMiles.Get(), o.RadiusMiles.IsSet()
+}
+
+// HasRadiusMiles returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) HasRadiusMiles() bool {
+	if o != nil && o.RadiusMiles.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRadiusMiles gets a reference to the given NullableFloat32 and assigns it to the RadiusMiles field.
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) SetRadiusMiles(v float32) {
+	o.RadiusMiles.Set(&v)
+}
+// SetRadiusMilesNil sets the value for RadiusMiles to be an explicit nil
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) SetRadiusMilesNil() {
+	o.RadiusMiles.Set(nil)
+}
+
+// UnsetRadiusMiles ensures that no value is present for RadiusMiles, not even an explicit nil
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) UnsetRadiusMiles() {
+	o.RadiusMiles.Unset()
+}
+
+// GetFeeCents returns the FeeCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) GetFeeCents() float32 {
+	if o == nil || o.FeeCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.FeeCents.Get()
+}
+
+// GetFeeCentsOk returns a tuple with the FeeCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) GetFeeCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FeeCents.Get(), o.FeeCents.IsSet()
+}
+
+// HasFeeCents returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) HasFeeCents() bool {
+	if o != nil && o.FeeCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFeeCents gets a reference to the given NullableFloat32 and assigns it to the FeeCents field.
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) SetFeeCents(v float32) {
+	o.FeeCents.Set(&v)
+}
+// SetFeeCentsNil sets the value for FeeCents to be an explicit nil
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) SetFeeCentsNil() {
+	o.FeeCents.Set(nil)
+}
+
+// UnsetFeeCents ensures that no value is present for FeeCents, not even an explicit nil
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) UnsetFeeCents() {
+	o.FeeCents.Unset()
+}
+
+// GetCutoffLocal returns the CutoffLocal field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) GetCutoffLocal() string {
+	if o == nil || o.CutoffLocal.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CutoffLocal.Get()
+}
+
+// GetCutoffLocalOk returns a tuple with the CutoffLocal field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) GetCutoffLocalOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CutoffLocal.Get(), o.CutoffLocal.IsSet()
+}
+
+// HasCutoffLocal returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) HasCutoffLocal() bool {
+	if o != nil && o.CutoffLocal.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCutoffLocal gets a reference to the given NullableString and assigns it to the CutoffLocal field.
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) SetCutoffLocal(v string) {
+	o.CutoffLocal.Set(&v)
+}
+// SetCutoffLocalNil sets the value for CutoffLocal to be an explicit nil
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) SetCutoffLocalNil() {
+	o.CutoffLocal.Set(nil)
+}
+
+// UnsetCutoffLocal ensures that no value is present for CutoffLocal, not even an explicit nil
+func (o *UpdateStorefrontShippingRequestShippingPolicyCourier) UnsetCutoffLocal() {
+	o.CutoffLocal.Unset()
+}
+
+func (o UpdateStorefrontShippingRequestShippingPolicyCourier) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["enabled"] = o.Enabled
+	}
+	if o.RadiusMiles.IsSet() {
+		toSerialize["radiusMiles"] = o.RadiusMiles.Get()
+	}
+	if o.FeeCents.IsSet() {
+		toSerialize["feeCents"] = o.FeeCents.Get()
+	}
+	if o.CutoffLocal.IsSet() {
+		toSerialize["cutoffLocal"] = o.CutoffLocal.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateStorefrontShippingRequestShippingPolicyCourier struct {
+	value *UpdateStorefrontShippingRequestShippingPolicyCourier
+	isSet bool
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicyCourier) Get() *UpdateStorefrontShippingRequestShippingPolicyCourier {
+	return v.value
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicyCourier) Set(val *UpdateStorefrontShippingRequestShippingPolicyCourier) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicyCourier) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicyCourier) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateStorefrontShippingRequestShippingPolicyCourier(val *UpdateStorefrontShippingRequestShippingPolicyCourier) *NullableUpdateStorefrontShippingRequestShippingPolicyCourier {
+	return &NullableUpdateStorefrontShippingRequestShippingPolicyCourier{value: val, isSet: true}
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicyCourier) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicyCourier) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateStorefrontShippingRequestShippingPolicyDomestic struct for UpdateStorefrontShippingRequestShippingPolicyDomestic
+type UpdateStorefrontShippingRequestShippingPolicyDomestic struct {
+	CostType string `json:"costType"`
+	Carriers []UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem `json:"carriers"`
+	FlatRateCents *float32 `json:"flatRateCents,omitempty"`
+	AdditionalItemCents *float32 `json:"additionalItemCents,omitempty"`
+	Services []map[string]interface{} `json:"services,omitempty"`
+	Calculated *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated `json:"calculated,omitempty"`
+	// Free shipping once the seller's cart subtotal reaches this (cents); null = off (§0.1).
+	FreeOverCents NullableFloat32 `json:"freeOverCents,omitempty"`
+}
+
+// NewUpdateStorefrontShippingRequestShippingPolicyDomestic instantiates a new UpdateStorefrontShippingRequestShippingPolicyDomestic object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateStorefrontShippingRequestShippingPolicyDomestic(costType string, carriers []UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem) *UpdateStorefrontShippingRequestShippingPolicyDomestic {
+	this := UpdateStorefrontShippingRequestShippingPolicyDomestic{}
+	this.CostType = costType
+	this.Carriers = carriers
+	return &this
+}
+
+// NewUpdateStorefrontShippingRequestShippingPolicyDomesticWithDefaults instantiates a new UpdateStorefrontShippingRequestShippingPolicyDomestic object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateStorefrontShippingRequestShippingPolicyDomesticWithDefaults() *UpdateStorefrontShippingRequestShippingPolicyDomestic {
+	this := UpdateStorefrontShippingRequestShippingPolicyDomestic{}
+	return &this
+}
+
+// GetCostType returns the CostType field value
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) GetCostType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CostType
+}
+
+// GetCostTypeOk returns a tuple with the CostType field value
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) GetCostTypeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CostType, true
+}
+
+// SetCostType sets field value
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) SetCostType(v string) {
+	o.CostType = v
+}
+
+// GetCarriers returns the Carriers field value
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) GetCarriers() []UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem {
+	if o == nil {
+		var ret []UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem
+		return ret
+	}
+
+	return o.Carriers
+}
+
+// GetCarriersOk returns a tuple with the Carriers field value
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) GetCarriersOk() ([]UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Carriers, true
+}
+
+// SetCarriers sets field value
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) SetCarriers(v []UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem) {
+	o.Carriers = v
+}
+
+// GetFlatRateCents returns the FlatRateCents field value if set, zero value otherwise.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) GetFlatRateCents() float32 {
+	if o == nil || o.FlatRateCents == nil {
+		var ret float32
+		return ret
+	}
+	return *o.FlatRateCents
+}
+
+// GetFlatRateCentsOk returns a tuple with the FlatRateCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) GetFlatRateCentsOk() (*float32, bool) {
+	if o == nil || o.FlatRateCents == nil {
+		return nil, false
+	}
+	return o.FlatRateCents, true
+}
+
+// HasFlatRateCents returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) HasFlatRateCents() bool {
+	if o != nil && o.FlatRateCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFlatRateCents gets a reference to the given float32 and assigns it to the FlatRateCents field.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) SetFlatRateCents(v float32) {
+	o.FlatRateCents = &v
+}
+
+// GetAdditionalItemCents returns the AdditionalItemCents field value if set, zero value otherwise.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) GetAdditionalItemCents() float32 {
+	if o == nil || o.AdditionalItemCents == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AdditionalItemCents
+}
+
+// GetAdditionalItemCentsOk returns a tuple with the AdditionalItemCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) GetAdditionalItemCentsOk() (*float32, bool) {
+	if o == nil || o.AdditionalItemCents == nil {
+		return nil, false
+	}
+	return o.AdditionalItemCents, true
+}
+
+// HasAdditionalItemCents returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) HasAdditionalItemCents() bool {
+	if o != nil && o.AdditionalItemCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAdditionalItemCents gets a reference to the given float32 and assigns it to the AdditionalItemCents field.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) SetAdditionalItemCents(v float32) {
+	o.AdditionalItemCents = &v
+}
+
+// GetServices returns the Services field value if set, zero value otherwise.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) GetServices() []map[string]interface{} {
+	if o == nil || o.Services == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Services
+}
+
+// GetServicesOk returns a tuple with the Services field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) GetServicesOk() ([]map[string]interface{}, bool) {
+	if o == nil || o.Services == nil {
+		return nil, false
+	}
+	return o.Services, true
+}
+
+// HasServices returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) HasServices() bool {
+	if o != nil && o.Services != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetServices gets a reference to the given []map[string]interface{} and assigns it to the Services field.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) SetServices(v []map[string]interface{}) {
+	o.Services = v
+}
+
+// GetCalculated returns the Calculated field value if set, zero value otherwise.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) GetCalculated() UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated {
+	if o == nil || o.Calculated == nil {
+		var ret UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated
+		return ret
+	}
+	return *o.Calculated
+}
+
+// GetCalculatedOk returns a tuple with the Calculated field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) GetCalculatedOk() (*UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated, bool) {
+	if o == nil || o.Calculated == nil {
+		return nil, false
+	}
+	return o.Calculated, true
+}
+
+// HasCalculated returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) HasCalculated() bool {
+	if o != nil && o.Calculated != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCalculated gets a reference to the given UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated and assigns it to the Calculated field.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) SetCalculated(v UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) {
+	o.Calculated = &v
+}
+
+// GetFreeOverCents returns the FreeOverCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) GetFreeOverCents() float32 {
+	if o == nil || o.FreeOverCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.FreeOverCents.Get()
+}
+
+// GetFreeOverCentsOk returns a tuple with the FreeOverCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) GetFreeOverCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FreeOverCents.Get(), o.FreeOverCents.IsSet()
+}
+
+// HasFreeOverCents returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) HasFreeOverCents() bool {
+	if o != nil && o.FreeOverCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFreeOverCents gets a reference to the given NullableFloat32 and assigns it to the FreeOverCents field.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) SetFreeOverCents(v float32) {
+	o.FreeOverCents.Set(&v)
+}
+// SetFreeOverCentsNil sets the value for FreeOverCents to be an explicit nil
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) SetFreeOverCentsNil() {
+	o.FreeOverCents.Set(nil)
+}
+
+// UnsetFreeOverCents ensures that no value is present for FreeOverCents, not even an explicit nil
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomestic) UnsetFreeOverCents() {
+	o.FreeOverCents.Unset()
+}
+
+func (o UpdateStorefrontShippingRequestShippingPolicyDomestic) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["costType"] = o.CostType
+	}
+	if true {
+		toSerialize["carriers"] = o.Carriers
+	}
+	if o.FlatRateCents != nil {
+		toSerialize["flatRateCents"] = o.FlatRateCents
+	}
+	if o.AdditionalItemCents != nil {
+		toSerialize["additionalItemCents"] = o.AdditionalItemCents
+	}
+	if o.Services != nil {
+		toSerialize["services"] = o.Services
+	}
+	if o.Calculated != nil {
+		toSerialize["calculated"] = o.Calculated
+	}
+	if o.FreeOverCents.IsSet() {
+		toSerialize["freeOverCents"] = o.FreeOverCents.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateStorefrontShippingRequestShippingPolicyDomestic struct {
+	value *UpdateStorefrontShippingRequestShippingPolicyDomestic
+	isSet bool
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicyDomestic) Get() *UpdateStorefrontShippingRequestShippingPolicyDomestic {
+	return v.value
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicyDomestic) Set(val *UpdateStorefrontShippingRequestShippingPolicyDomestic) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicyDomestic) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicyDomestic) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateStorefrontShippingRequestShippingPolicyDomestic(val *UpdateStorefrontShippingRequestShippingPolicyDomestic) *NullableUpdateStorefrontShippingRequestShippingPolicyDomestic {
+	return &NullableUpdateStorefrontShippingRequestShippingPolicyDomestic{value: val, isSet: true}
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicyDomestic) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicyDomestic) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated struct for UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated
+type UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated struct {
+	Enabled bool `json:"enabled"`
+	Services []string `json:"services,omitempty"`
+	HandlingFeeCents *float32 `json:"handlingFeeCents,omitempty"`
+	AutoPurchaseLabel *bool `json:"autoPurchaseLabel,omitempty"`
+}
+
+// NewUpdateStorefrontShippingRequestShippingPolicyDomesticCalculated instantiates a new UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateStorefrontShippingRequestShippingPolicyDomesticCalculated(enabled bool) *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated {
+	this := UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated{}
+	this.Enabled = enabled
+	return &this
+}
+
+// NewUpdateStorefrontShippingRequestShippingPolicyDomesticCalculatedWithDefaults instantiates a new UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateStorefrontShippingRequestShippingPolicyDomesticCalculatedWithDefaults() *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated {
+	this := UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated{}
+	return &this
+}
+
+// GetEnabled returns the Enabled field value
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) GetEnabled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) GetEnabledOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Enabled, true
+}
+
+// SetEnabled sets field value
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) SetEnabled(v bool) {
+	o.Enabled = v
+}
+
+// GetServices returns the Services field value if set, zero value otherwise.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) GetServices() []string {
+	if o == nil || o.Services == nil {
+		var ret []string
+		return ret
+	}
+	return o.Services
+}
+
+// GetServicesOk returns a tuple with the Services field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) GetServicesOk() ([]string, bool) {
+	if o == nil || o.Services == nil {
+		return nil, false
+	}
+	return o.Services, true
+}
+
+// HasServices returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) HasServices() bool {
+	if o != nil && o.Services != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetServices gets a reference to the given []string and assigns it to the Services field.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) SetServices(v []string) {
+	o.Services = v
+}
+
+// GetHandlingFeeCents returns the HandlingFeeCents field value if set, zero value otherwise.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) GetHandlingFeeCents() float32 {
+	if o == nil || o.HandlingFeeCents == nil {
+		var ret float32
+		return ret
+	}
+	return *o.HandlingFeeCents
+}
+
+// GetHandlingFeeCentsOk returns a tuple with the HandlingFeeCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) GetHandlingFeeCentsOk() (*float32, bool) {
+	if o == nil || o.HandlingFeeCents == nil {
+		return nil, false
+	}
+	return o.HandlingFeeCents, true
+}
+
+// HasHandlingFeeCents returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) HasHandlingFeeCents() bool {
+	if o != nil && o.HandlingFeeCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetHandlingFeeCents gets a reference to the given float32 and assigns it to the HandlingFeeCents field.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) SetHandlingFeeCents(v float32) {
+	o.HandlingFeeCents = &v
+}
+
+// GetAutoPurchaseLabel returns the AutoPurchaseLabel field value if set, zero value otherwise.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) GetAutoPurchaseLabel() bool {
+	if o == nil || o.AutoPurchaseLabel == nil {
+		var ret bool
+		return ret
+	}
+	return *o.AutoPurchaseLabel
+}
+
+// GetAutoPurchaseLabelOk returns a tuple with the AutoPurchaseLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) GetAutoPurchaseLabelOk() (*bool, bool) {
+	if o == nil || o.AutoPurchaseLabel == nil {
+		return nil, false
+	}
+	return o.AutoPurchaseLabel, true
+}
+
+// HasAutoPurchaseLabel returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) HasAutoPurchaseLabel() bool {
+	if o != nil && o.AutoPurchaseLabel != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoPurchaseLabel gets a reference to the given bool and assigns it to the AutoPurchaseLabel field.
+func (o *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) SetAutoPurchaseLabel(v bool) {
+	o.AutoPurchaseLabel = &v
+}
+
+func (o UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["enabled"] = o.Enabled
+	}
+	if o.Services != nil {
+		toSerialize["services"] = o.Services
+	}
+	if o.HandlingFeeCents != nil {
+		toSerialize["handlingFeeCents"] = o.HandlingFeeCents
+	}
+	if o.AutoPurchaseLabel != nil {
+		toSerialize["autoPurchaseLabel"] = o.AutoPurchaseLabel
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCalculated struct {
+	value *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated
+	isSet bool
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) Get() *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated {
+	return v.value
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) Set(val *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateStorefrontShippingRequestShippingPolicyDomesticCalculated(val *UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) *NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCalculated {
+	return &NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCalculated{value: val, isSet: true}
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCalculated) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem the model 'UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem'
+type UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem string
+
+// List of UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem
+const (
+	UPDATESTOREFRONTSHIPPINGREQUESTSHIPPINGPOLICYDOMESTICCARRIERSITEM_USPS UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem = "USPS"
+	UPDATESTOREFRONTSHIPPINGREQUESTSHIPPINGPOLICYDOMESTICCARRIERSITEM_UPS UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem = "UPS"
+	UPDATESTOREFRONTSHIPPINGREQUESTSHIPPINGPOLICYDOMESTICCARRIERSITEM_FED_EX UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem = "FedEx"
+	UPDATESTOREFRONTSHIPPINGREQUESTSHIPPINGPOLICYDOMESTICCARRIERSITEM_DHL UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem = "DHL"
+)
+
+// All allowed values of UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem enum
+var AllowedUpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItemEnumValues = []UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem{
+	"USPS",
+	"UPS",
+	"FedEx",
+	"DHL",
+}
+
+func (v *UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem(value)
+	for _, existing := range AllowedUpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem", value)
+}
+
+// NewUpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItemFromValue returns a pointer to a valid UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewUpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItemFromValue(v string) (*UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem, error) {
+	ev := UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem: valid values are %v", v, AllowedUpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem) IsValid() bool {
+	for _, existing := range AllowedUpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem value
+func (v UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem) Ptr() *UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem {
+	return &v
+}
+
+type NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem struct {
+	value *UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem
+	isSet bool
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem) Get() *UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem {
+	return v.value
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem) Set(val *UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem(val *UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem) *NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem {
+	return &NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem{value: val, isSet: true}
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateStorefrontShippingRequestShippingPolicyFreight Wholesale LTL freight.
+type UpdateStorefrontShippingRequestShippingPolicyFreight struct {
+	Enabled bool `json:"enabled"`
+	PalletThresholdLbs NullableFloat32 `json:"palletThresholdLbs,omitempty"`
+	QuoteOnly *bool `json:"quoteOnly,omitempty"`
+}
+
+// NewUpdateStorefrontShippingRequestShippingPolicyFreight instantiates a new UpdateStorefrontShippingRequestShippingPolicyFreight object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateStorefrontShippingRequestShippingPolicyFreight(enabled bool) *UpdateStorefrontShippingRequestShippingPolicyFreight {
+	this := UpdateStorefrontShippingRequestShippingPolicyFreight{}
+	this.Enabled = enabled
+	return &this
+}
+
+// NewUpdateStorefrontShippingRequestShippingPolicyFreightWithDefaults instantiates a new UpdateStorefrontShippingRequestShippingPolicyFreight object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateStorefrontShippingRequestShippingPolicyFreightWithDefaults() *UpdateStorefrontShippingRequestShippingPolicyFreight {
+	this := UpdateStorefrontShippingRequestShippingPolicyFreight{}
+	return &this
+}
+
+// GetEnabled returns the Enabled field value
+func (o *UpdateStorefrontShippingRequestShippingPolicyFreight) GetEnabled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyFreight) GetEnabledOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Enabled, true
+}
+
+// SetEnabled sets field value
+func (o *UpdateStorefrontShippingRequestShippingPolicyFreight) SetEnabled(v bool) {
+	o.Enabled = v
+}
+
+// GetPalletThresholdLbs returns the PalletThresholdLbs field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateStorefrontShippingRequestShippingPolicyFreight) GetPalletThresholdLbs() float32 {
+	if o == nil || o.PalletThresholdLbs.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PalletThresholdLbs.Get()
+}
+
+// GetPalletThresholdLbsOk returns a tuple with the PalletThresholdLbs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateStorefrontShippingRequestShippingPolicyFreight) GetPalletThresholdLbsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PalletThresholdLbs.Get(), o.PalletThresholdLbs.IsSet()
+}
+
+// HasPalletThresholdLbs returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyFreight) HasPalletThresholdLbs() bool {
+	if o != nil && o.PalletThresholdLbs.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPalletThresholdLbs gets a reference to the given NullableFloat32 and assigns it to the PalletThresholdLbs field.
+func (o *UpdateStorefrontShippingRequestShippingPolicyFreight) SetPalletThresholdLbs(v float32) {
+	o.PalletThresholdLbs.Set(&v)
+}
+// SetPalletThresholdLbsNil sets the value for PalletThresholdLbs to be an explicit nil
+func (o *UpdateStorefrontShippingRequestShippingPolicyFreight) SetPalletThresholdLbsNil() {
+	o.PalletThresholdLbs.Set(nil)
+}
+
+// UnsetPalletThresholdLbs ensures that no value is present for PalletThresholdLbs, not even an explicit nil
+func (o *UpdateStorefrontShippingRequestShippingPolicyFreight) UnsetPalletThresholdLbs() {
+	o.PalletThresholdLbs.Unset()
+}
+
+// GetQuoteOnly returns the QuoteOnly field value if set, zero value otherwise.
+func (o *UpdateStorefrontShippingRequestShippingPolicyFreight) GetQuoteOnly() bool {
+	if o == nil || o.QuoteOnly == nil {
+		var ret bool
+		return ret
+	}
+	return *o.QuoteOnly
+}
+
+// GetQuoteOnlyOk returns a tuple with the QuoteOnly field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyFreight) GetQuoteOnlyOk() (*bool, bool) {
+	if o == nil || o.QuoteOnly == nil {
+		return nil, false
+	}
+	return o.QuoteOnly, true
+}
+
+// HasQuoteOnly returns a boolean if a field has been set.
+func (o *UpdateStorefrontShippingRequestShippingPolicyFreight) HasQuoteOnly() bool {
+	if o != nil && o.QuoteOnly != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetQuoteOnly gets a reference to the given bool and assigns it to the QuoteOnly field.
+func (o *UpdateStorefrontShippingRequestShippingPolicyFreight) SetQuoteOnly(v bool) {
+	o.QuoteOnly = &v
+}
+
+func (o UpdateStorefrontShippingRequestShippingPolicyFreight) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["enabled"] = o.Enabled
+	}
+	if o.PalletThresholdLbs.IsSet() {
+		toSerialize["palletThresholdLbs"] = o.PalletThresholdLbs.Get()
+	}
+	if o.QuoteOnly != nil {
+		toSerialize["quoteOnly"] = o.QuoteOnly
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateStorefrontShippingRequestShippingPolicyFreight struct {
+	value *UpdateStorefrontShippingRequestShippingPolicyFreight
+	isSet bool
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicyFreight) Get() *UpdateStorefrontShippingRequestShippingPolicyFreight {
+	return v.value
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicyFreight) Set(val *UpdateStorefrontShippingRequestShippingPolicyFreight) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicyFreight) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicyFreight) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateStorefrontShippingRequestShippingPolicyFreight(val *UpdateStorefrontShippingRequestShippingPolicyFreight) *NullableUpdateStorefrontShippingRequestShippingPolicyFreight {
+	return &NullableUpdateStorefrontShippingRequestShippingPolicyFreight{value: val, isSet: true}
+}
+
+func (v NullableUpdateStorefrontShippingRequestShippingPolicyFreight) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateStorefrontShippingRequestShippingPolicyFreight) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

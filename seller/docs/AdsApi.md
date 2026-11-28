@@ -46,7 +46,7 @@ Method | HTTP request | Description
 
 ## CreateAdOffsiteCampaign
 
-> CreateAdOffsiteCampaignResponse CreateAdOffsiteCampaign(ctx).Execute()
+> CreateAdOffsiteCampaignResponse CreateAdOffsiteCampaign(ctx).CreateAdOffsiteCampaignRequest(createAdOffsiteCampaignRequest).Execute()
 
 Launch an offsite campaign for an item.
 
@@ -65,10 +65,11 @@ import (
 )
 
 func main() {
+    createAdOffsiteCampaignRequest := *openapiclient.NewCreateAdOffsiteCampaignRequest("Network_example", "Category_example", "Title_example", float32(123), "LandingUrl_example", float32(123)) // CreateAdOffsiteCampaignRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.CreateAdOffsiteCampaign(context.Background()).Execute()
+    resp, r, err := apiClient.AdsApi.CreateAdOffsiteCampaign(context.Background()).CreateAdOffsiteCampaignRequest(createAdOffsiteCampaignRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.CreateAdOffsiteCampaign``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -80,12 +81,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateAdOffsiteCampaignRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAdOffsiteCampaignRequest** | **CreateAdOffsiteCampaignRequest** |  | 
 
 ### Return type
 
@@ -97,7 +102,7 @@ Other parameters are passed through a pointer to a apiCreateAdOffsiteCampaignReq
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -166,7 +171,7 @@ Other parameters are passed through a pointer to a apiCreateAdOffsiteResumeReque
 
 ## CreateListingAdBulkAdd
 
-> CreateListingAdBulkAddResponse CreateListingAdBulkAdd(ctx).Execute()
+> CreateListingAdBulkAddResponse CreateListingAdBulkAdd(ctx).CreateListingAdBulkAddRequest(createListingAdBulkAddRequest).Execute()
 
 Add listings to a campaign by master listing id: each listing's live row on `platform` joins campaignId (a Crossly campaign uuid, or the marketplace's campaign id). A listing not live there is its own failed result.
 
@@ -183,10 +188,11 @@ import (
 )
 
 func main() {
+    createListingAdBulkAddRequest := *openapiclient.NewCreateListingAdBulkAddRequest("Platform_example", "CampaignId_example", []string{"ListingIds_example"}) // CreateListingAdBulkAddRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.CreateListingAdBulkAdd(context.Background()).Execute()
+    resp, r, err := apiClient.AdsApi.CreateListingAdBulkAdd(context.Background()).CreateListingAdBulkAddRequest(createListingAdBulkAddRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.CreateListingAdBulkAdd``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -198,12 +204,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateListingAdBulkAddRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingAdBulkAddRequest** | **CreateListingAdBulkAddRequest** |  | 
 
 ### Return type
 
@@ -215,7 +225,7 @@ Other parameters are passed through a pointer to a apiCreateListingAdBulkAddRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -224,7 +234,7 @@ Other parameters are passed through a pointer to a apiCreateListingAdBulkAddRequ
 
 ## CreateListingAdCampaign
 
-> CreateListingAdCampaignResponse CreateListingAdCampaign(ctx, platform).Execute()
+> CreateListingAdCampaignResponse CreateListingAdCampaign(ctx, platform).CreateListingAdCampaignRequest(createListingAdCampaignRequest).Execute()
 
 Create a campaign on the marketplace: program (promoted_listing_rate = eBay General, a % of the sale; cpc_campaign = eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
 
@@ -242,10 +252,11 @@ import (
 
 func main() {
     platform := "platform_example" // string | 
+    createListingAdCampaignRequest := *openapiclient.NewCreateListingAdCampaignRequest("Program_example", "Name_example") // CreateListingAdCampaignRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.CreateListingAdCampaign(context.Background(), platform).Execute()
+    resp, r, err := apiClient.AdsApi.CreateListingAdCampaign(context.Background(), platform).CreateListingAdCampaignRequest(createListingAdCampaignRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.CreateListingAdCampaign``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -271,6 +282,7 @@ Other parameters are passed through a pointer to a apiCreateListingAdCampaignReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createListingAdCampaignRequest** | **CreateListingAdCampaignRequest** |  | 
 
 ### Return type
 
@@ -282,7 +294,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -291,7 +303,7 @@ Name | Type | Description  | Notes
 
 ## CreateListingAdCampaignListing
 
-> CreateListingAdCampaignListingResponse CreateListingAdCampaignListing(ctx, platform, campaignId).Execute()
+> CreateListingAdCampaignListingResponse CreateListingAdCampaignListing(ctx, platform, campaignId).CreateListingAdCampaignListingRequest(createListingAdCampaignListingRequest).Execute()
 
 Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing.
 
@@ -310,10 +322,11 @@ import (
 func main() {
     platform := "platform_example" // string | 
     campaignId := "campaignId_example" // string | 
+    createListingAdCampaignListingRequest := *openapiclient.NewCreateListingAdCampaignListingRequest([]string{"PlatformListingIds_example"}) // CreateListingAdCampaignListingRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.CreateListingAdCampaignListing(context.Background(), platform, campaignId).Execute()
+    resp, r, err := apiClient.AdsApi.CreateListingAdCampaignListing(context.Background(), platform, campaignId).CreateListingAdCampaignListingRequest(createListingAdCampaignListingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.CreateListingAdCampaignListing``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -341,6 +354,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createListingAdCampaignListingRequest** | **CreateListingAdCampaignListingRequest** |  | 
 
 ### Return type
 
@@ -352,7 +366,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -361,7 +375,7 @@ Name | Type | Description  | Notes
 
 ## CreateListingAdCampaignListingRemove
 
-> CreateListingAdCampaignListingResponse CreateListingAdCampaignListingRemove(ctx, platform, campaignId).Execute()
+> CreateListingAdCampaignListingResponse CreateListingAdCampaignListingRemove(ctx, platform, campaignId).UpdateLiveStreamLineupRequest(updateLiveStreamLineupRequest).Execute()
 
 Stop promoting listings in a marketplace campaign. One result per listing.
 
@@ -380,10 +394,11 @@ import (
 func main() {
     platform := "platform_example" // string | 
     campaignId := "campaignId_example" // string | 
+    updateLiveStreamLineupRequest := *openapiclient.NewUpdateLiveStreamLineupRequest([]string{"PlatformListingIds_example"}) // UpdateLiveStreamLineupRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.CreateListingAdCampaignListingRemove(context.Background(), platform, campaignId).Execute()
+    resp, r, err := apiClient.AdsApi.CreateListingAdCampaignListingRemove(context.Background(), platform, campaignId).UpdateLiveStreamLineupRequest(updateLiveStreamLineupRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.CreateListingAdCampaignListingRemove``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -411,6 +426,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateLiveStreamLineupRequest** | **UpdateLiveStreamLineupRequest** |  | 
 
 ### Return type
 
@@ -422,7 +438,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -431,7 +447,7 @@ Name | Type | Description  | Notes
 
 ## CreateSponsoredAdBillingTopupLink
 
-> CreateSponsoredAdBillingTopupLinkResponse CreateSponsoredAdBillingTopupLink(ctx).Execute()
+> CreateSponsoredAdBillingTopupLinkResponse CreateSponsoredAdBillingTopupLink(ctx).CreateSponsoredAdBillingTopupLinkRequest(createSponsoredAdBillingTopupLinkRequest).Execute()
 
 A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
 
@@ -448,10 +464,11 @@ import (
 )
 
 func main() {
+    createSponsoredAdBillingTopupLinkRequest := *openapiclient.NewCreateSponsoredAdBillingTopupLinkRequest(float32(123)) // CreateSponsoredAdBillingTopupLinkRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.CreateSponsoredAdBillingTopupLink(context.Background()).Execute()
+    resp, r, err := apiClient.AdsApi.CreateSponsoredAdBillingTopupLink(context.Background()).CreateSponsoredAdBillingTopupLinkRequest(createSponsoredAdBillingTopupLinkRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.CreateSponsoredAdBillingTopupLink``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -463,12 +480,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateSponsoredAdBillingTopupLinkRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSponsoredAdBillingTopupLinkRequest** | **CreateSponsoredAdBillingTopupLinkRequest** |  | 
 
 ### Return type
 
@@ -480,7 +501,7 @@ Other parameters are passed through a pointer to a apiCreateSponsoredAdBillingTo
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -489,7 +510,7 @@ Other parameters are passed through a pointer to a apiCreateSponsoredAdBillingTo
 
 ## CreateSponsoredAdBoostRemove
 
-> CreateSponsoredAdBoostRemoveResponse CreateSponsoredAdBoostRemove(ctx).Execute()
+> CreateSponsoredAdBoostRemoveResponse CreateSponsoredAdBoostRemove(ctx).UpdateLiveStreamLineupRequest(updateLiveStreamLineupRequest).Execute()
 
 Stop boosting listings in bulk.
 
@@ -506,10 +527,11 @@ import (
 )
 
 func main() {
+    updateLiveStreamLineupRequest := *openapiclient.NewUpdateLiveStreamLineupRequest([]string{"PlatformListingIds_example"}) // UpdateLiveStreamLineupRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.CreateSponsoredAdBoostRemove(context.Background()).Execute()
+    resp, r, err := apiClient.AdsApi.CreateSponsoredAdBoostRemove(context.Background()).UpdateLiveStreamLineupRequest(updateLiveStreamLineupRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.CreateSponsoredAdBoostRemove``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -521,12 +543,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateSponsoredAdBoostRemoveRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateLiveStreamLineupRequest** | **UpdateLiveStreamLineupRequest** |  | 
 
 ### Return type
 
@@ -538,7 +564,7 @@ Other parameters are passed through a pointer to a apiCreateSponsoredAdBoostRemo
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -799,7 +825,7 @@ Other parameters are passed through a pointer to a apiGetAdOffsiteRequest struct
 
 ## GetAdOffsiteEligibility
 
-> GetAdOffsiteEligibilityResponse GetAdOffsiteEligibility(ctx).Execute()
+> GetAdOffsiteEligibilityResponse GetAdOffsiteEligibility(ctx).Network(network).Category(category).Execute()
 
 Whether an item can run offsite, and why not.
 
@@ -818,10 +844,12 @@ import (
 )
 
 func main() {
+    network := "network_example" // string | 
+    category := "category_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.GetAdOffsiteEligibility(context.Background()).Execute()
+    resp, r, err := apiClient.AdsApi.GetAdOffsiteEligibility(context.Background()).Network(network).Category(category).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.GetAdOffsiteEligibility``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -833,12 +861,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetAdOffsiteEligibilityRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **network** | **string** |  | 
+ **category** | **string** |  | 
 
 ### Return type
 
@@ -986,7 +1019,7 @@ Name | Type | Description  | Notes
 
 ## GetSponsoredAdBilling
 
-> GetSponsoredAdBillingResponse GetSponsoredAdBilling(ctx).Execute()
+> GetSponsoredAdBillingResponse GetSponsoredAdBilling(ctx).Refresh(refresh).Execute()
 
 What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh=true re-reads the balance.
 
@@ -1003,10 +1036,11 @@ import (
 )
 
 func main() {
+    refresh := "refresh_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.GetSponsoredAdBilling(context.Background()).Execute()
+    resp, r, err := apiClient.AdsApi.GetSponsoredAdBilling(context.Background()).Refresh(refresh).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.GetSponsoredAdBilling``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1018,12 +1052,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetSponsoredAdBillingRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **refresh** | **string** |  | 
 
 ### Return type
 
@@ -1245,7 +1283,7 @@ Name | Type | Description  | Notes
 
 ## GetSponsoredAdCampaign
 
-> SponsoredAdCampaignResponse GetSponsoredAdCampaign(ctx, id).Execute()
+> SponsoredAdCampaignResponse GetSponsoredAdCampaign(ctx, id).From(from).To(to).Execute()
 
 One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has `catalogs`: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
 
@@ -1263,10 +1301,12 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    from := "from_example" // string |  (optional)
+    to := "to_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.GetSponsoredAdCampaign(context.Background(), id).Execute()
+    resp, r, err := apiClient.AdsApi.GetSponsoredAdCampaign(context.Background(), id).From(from).To(to).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.GetSponsoredAdCampaign``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1292,6 +1332,8 @@ Other parameters are passed through a pointer to a apiGetSponsoredAdCampaignRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **from** | **string** |  | 
+ **to** | **string** |  | 
 
 ### Return type
 
@@ -1312,7 +1354,7 @@ Name | Type | Description  | Notes
 
 ## GetSponsoredAdFund
 
-> GetSponsoredAdFundResponse GetSponsoredAdFund(ctx).Execute()
+> GetSponsoredAdFundResponse GetSponsoredAdFund(ctx).Refresh(refresh).Execute()
 
 What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh=true re-reads CBX.
 
@@ -1329,10 +1371,11 @@ import (
 )
 
 func main() {
+    refresh := "refresh_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.GetSponsoredAdFund(context.Background()).Execute()
+    resp, r, err := apiClient.AdsApi.GetSponsoredAdFund(context.Background()).Refresh(refresh).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.GetSponsoredAdFund``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1344,12 +1387,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetSponsoredAdFundRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **refresh** | **string** |  | 
 
 ### Return type
 
@@ -1370,7 +1417,7 @@ Other parameters are passed through a pointer to a apiGetSponsoredAdFundRequest 
 
 ## GetSponsoredAdReport
 
-> GetSponsoredAdReportResponse GetSponsoredAdReport(ctx).Execute()
+> GetSponsoredAdReportResponse GetSponsoredAdReport(ctx).From(from).To(to).Execute()
 
 Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and `catalogs`, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day.
 
@@ -1387,10 +1434,12 @@ import (
 )
 
 func main() {
+    from := "from_example" // string |  (optional)
+    to := "to_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.GetSponsoredAdReport(context.Background()).Execute()
+    resp, r, err := apiClient.AdsApi.GetSponsoredAdReport(context.Background()).From(from).To(to).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.GetSponsoredAdReport``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1402,12 +1451,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetSponsoredAdReportRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **string** |  | 
+ **to** | **string** |  | 
 
 ### Return type
 
@@ -1486,7 +1540,7 @@ Other parameters are passed through a pointer to a apiGetSponsoredAdSettingReque
 
 ## ListListingAdCampaigns
 
-> ListListingAdCampaignsResponse ListListingAdCampaigns(ctx, platform).Execute()
+> ListListingAdCampaignsResponse ListListingAdCampaigns(ctx, platform).Refresh(refresh).Execute()
 
 Your ad campaigns on one marketplace (cached up to 15 minutes; refresh=true asks the marketplace now).
 
@@ -1504,10 +1558,11 @@ import (
 
 func main() {
     platform := "platform_example" // string | 
+    refresh := "refresh_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.ListListingAdCampaigns(context.Background(), platform).Execute()
+    resp, r, err := apiClient.AdsApi.ListListingAdCampaigns(context.Background(), platform).Refresh(refresh).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.ListListingAdCampaigns``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1533,6 +1588,7 @@ Other parameters are passed through a pointer to a apiListListingAdCampaignsRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **refresh** | **string** |  | 
 
 ### Return type
 
@@ -1611,7 +1667,7 @@ Other parameters are passed through a pointer to a apiListListingAdPlatformsRequ
 
 ## ListSponsoredAdBillingHistory
 
-> ListSponsoredAdBillingHistoryResponse ListSponsoredAdBillingHistory(ctx).Execute()
+> ListSponsoredAdBillingHistoryResponse ListSponsoredAdBillingHistory(ctx).Kind(kind).Before(before).Limit(limit).Execute()
 
 Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
 
@@ -1628,10 +1684,13 @@ import (
 )
 
 func main() {
+    kind := "kind_example" // string |  (optional)
+    before := "before_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.ListSponsoredAdBillingHistory(context.Background()).Execute()
+    resp, r, err := apiClient.AdsApi.ListSponsoredAdBillingHistory(context.Background()).Kind(kind).Before(before).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.ListSponsoredAdBillingHistory``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1643,12 +1702,18 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListSponsoredAdBillingHistoryRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **string** |  | 
+ **before** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -1785,7 +1850,7 @@ Other parameters are passed through a pointer to a apiListSponsoredAdBoostsReque
 
 ## ListSponsoredAdCampaigns
 
-> ListSponsoredAdCampaignsResponse ListSponsoredAdCampaigns(ctx).Execute()
+> ListSponsoredAdCampaignsResponse ListSponsoredAdCampaigns(ctx).From(from).To(to).Execute()
 
 Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days).
 
@@ -1802,10 +1867,12 @@ import (
 )
 
 func main() {
+    from := "from_example" // string |  (optional)
+    to := "to_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.ListSponsoredAdCampaigns(context.Background()).Execute()
+    resp, r, err := apiClient.AdsApi.ListSponsoredAdCampaigns(context.Background()).From(from).To(to).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.ListSponsoredAdCampaigns``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1817,12 +1884,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListSponsoredAdCampaignsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **string** |  | 
+ **to** | **string** |  | 
 
 ### Return type
 
@@ -1843,7 +1915,7 @@ Other parameters are passed through a pointer to a apiListSponsoredAdCampaignsRe
 
 ## ListSponsoredAdListings
 
-> ListSponsoredAdListingsResponse ListSponsoredAdListings(ctx).Execute()
+> ListSponsoredAdListingsResponse ListSponsoredAdListings(ctx).From(from).To(to).Execute()
 
 Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid.
 
@@ -1860,10 +1932,12 @@ import (
 )
 
 func main() {
+    from := "from_example" // string |  (optional)
+    to := "to_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.ListSponsoredAdListings(context.Background()).Execute()
+    resp, r, err := apiClient.AdsApi.ListSponsoredAdListings(context.Background()).From(from).To(to).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.ListSponsoredAdListings``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1875,12 +1949,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListSponsoredAdListingsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **string** |  | 
+ **to** | **string** |  | 
 
 ### Return type
 
@@ -1901,7 +1980,7 @@ Other parameters are passed through a pointer to a apiListSponsoredAdListingsReq
 
 ## UpdateAdOffsite
 
-> UpdateAdOffsiteResponse UpdateAdOffsite(ctx).Execute()
+> UpdateAdOffsiteResponse UpdateAdOffsite(ctx).UpdateAdOffsiteRequest(updateAdOffsiteRequest).Execute()
 
 Turn offsite ads on or off. Yours alone to set.
 
@@ -1920,10 +1999,11 @@ import (
 )
 
 func main() {
+    updateAdOffsiteRequest := *openapiclient.NewUpdateAdOffsiteRequest(false) // UpdateAdOffsiteRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.UpdateAdOffsite(context.Background()).Execute()
+    resp, r, err := apiClient.AdsApi.UpdateAdOffsite(context.Background()).UpdateAdOffsiteRequest(updateAdOffsiteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.UpdateAdOffsite``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1935,12 +2015,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateAdOffsiteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAdOffsiteRequest** | **UpdateAdOffsiteRequest** |  | 
 
 ### Return type
 
@@ -1952,7 +2036,7 @@ Other parameters are passed through a pointer to a apiUpdateAdOffsiteRequest str
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1961,7 +2045,7 @@ Other parameters are passed through a pointer to a apiUpdateAdOffsiteRequest str
 
 ## UpdateListingAdCampaign
 
-> CreateListingAdCampaignResponse UpdateListingAdCampaign(ctx, platform, campaignId).Execute()
+> CreateListingAdCampaignResponse UpdateListingAdCampaign(ctx, platform, campaignId).UpdateListingAdCampaignRequest(updateListingAdCampaignRequest).Execute()
 
 Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended.
 
@@ -1980,10 +2064,11 @@ import (
 func main() {
     platform := "platform_example" // string | 
     campaignId := "campaignId_example" // string | 
+    updateListingAdCampaignRequest := *openapiclient.NewUpdateListingAdCampaignRequest() // UpdateListingAdCampaignRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.UpdateListingAdCampaign(context.Background(), platform, campaignId).Execute()
+    resp, r, err := apiClient.AdsApi.UpdateListingAdCampaign(context.Background(), platform, campaignId).UpdateListingAdCampaignRequest(updateListingAdCampaignRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.UpdateListingAdCampaign``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2011,6 +2096,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateListingAdCampaignRequest** | **UpdateListingAdCampaignRequest** |  | 
 
 ### Return type
 
@@ -2022,7 +2108,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2031,7 +2117,7 @@ Name | Type | Description  | Notes
 
 ## UpdateListingAdListingRate
 
-> UpdateListingAdListingRateResponse UpdateListingAdListingRate(ctx, platform, platformListingId).Execute()
+> UpdateListingAdListingRateResponse UpdateListingAdListingRate(ctx, platform, platformListingId).UpdateListingAdListingRateRequest(updateListingAdListingRateRequest).Execute()
 
 Change one promoted listing's ad rate (percent of the sale) in the campaign it is in.
 
@@ -2050,10 +2136,11 @@ import (
 func main() {
     platform := "platform_example" // string | 
     platformListingId := "platformListingId_example" // string | 
+    updateListingAdListingRateRequest := *openapiclient.NewUpdateListingAdListingRateRequest(float32(123)) // UpdateListingAdListingRateRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.UpdateListingAdListingRate(context.Background(), platform, platformListingId).Execute()
+    resp, r, err := apiClient.AdsApi.UpdateListingAdListingRate(context.Background(), platform, platformListingId).UpdateListingAdListingRateRequest(updateListingAdListingRateRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.UpdateListingAdListingRate``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2081,6 +2168,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateListingAdListingRateRequest** | **UpdateListingAdListingRateRequest** |  | 
 
 ### Return type
 
@@ -2092,7 +2180,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2101,7 +2189,7 @@ Name | Type | Description  | Notes
 
 ## UpdateSponsoredAdBillingAutoTopup
 
-> SponsoredAdResponse UpdateSponsoredAdBillingAutoTopup(ctx).Execute()
+> SponsoredAdResponse UpdateSponsoredAdBillingAutoTopup(ctx).UpdateSponsoredAdBillingAutoTopupRequest(updateSponsoredAdBillingAutoTopupRequest).Execute()
 
 Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
 
@@ -2118,10 +2206,11 @@ import (
 )
 
 func main() {
+    updateSponsoredAdBillingAutoTopupRequest := *openapiclient.NewUpdateSponsoredAdBillingAutoTopupRequest(false) // UpdateSponsoredAdBillingAutoTopupRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.UpdateSponsoredAdBillingAutoTopup(context.Background()).Execute()
+    resp, r, err := apiClient.AdsApi.UpdateSponsoredAdBillingAutoTopup(context.Background()).UpdateSponsoredAdBillingAutoTopupRequest(updateSponsoredAdBillingAutoTopupRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.UpdateSponsoredAdBillingAutoTopup``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2133,12 +2222,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateSponsoredAdBillingAutoTopupRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateSponsoredAdBillingAutoTopupRequest** | **UpdateSponsoredAdBillingAutoTopupRequest** |  | 
 
 ### Return type
 
@@ -2150,7 +2243,7 @@ Other parameters are passed through a pointer to a apiUpdateSponsoredAdBillingAu
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2159,7 +2252,7 @@ Other parameters are passed through a pointer to a apiUpdateSponsoredAdBillingAu
 
 ## UpdateSponsoredAdBoost
 
-> UpdateSponsoredAdBoostResponse UpdateSponsoredAdBoost(ctx).Execute()
+> UpdateSponsoredAdBoostResponse UpdateSponsoredAdBoost(ctx).UpdateSponsoredAdBoostRequest(updateSponsoredAdBoostRequest).Execute()
 
 Boost listings in bulk (platformListingIds, upliftBps 100–2000 = 1–20%), or change their rate. Your own live Crossly listings only.
 
@@ -2176,10 +2269,11 @@ import (
 )
 
 func main() {
+    updateSponsoredAdBoostRequest := *openapiclient.NewUpdateSponsoredAdBoostRequest([]string{"PlatformListingIds_example"}, float32(123)) // UpdateSponsoredAdBoostRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AdsApi.UpdateSponsoredAdBoost(context.Background()).Execute()
+    resp, r, err := apiClient.AdsApi.UpdateSponsoredAdBoost(context.Background()).UpdateSponsoredAdBoostRequest(updateSponsoredAdBoostRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AdsApi.UpdateSponsoredAdBoost``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2191,12 +2285,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateSponsoredAdBoostRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateSponsoredAdBoostRequest** | **UpdateSponsoredAdBoostRequest** |  | 
 
 ### Return type
 
@@ -2208,7 +2306,7 @@ Other parameters are passed through a pointer to a apiUpdateSponsoredAdBoostRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

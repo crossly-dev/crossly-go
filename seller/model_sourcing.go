@@ -15,6 +15,312 @@ import (
 	"time"
 )
 
+// CreateSourcingReceiptRequest struct for CreateSourcingReceiptRequest
+type CreateSourcingReceiptRequest struct {
+	Vendor NullableString `json:"vendor"`
+	DateIso NullableString `json:"dateIso"`
+	Items []CreateSourcingReceiptRequestItems `json:"items"`
+	SourceImageUrl NullableString `json:"sourceImageUrl"`
+}
+
+// NewCreateSourcingReceiptRequest instantiates a new CreateSourcingReceiptRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateSourcingReceiptRequest(vendor NullableString, dateIso NullableString, items []CreateSourcingReceiptRequestItems, sourceImageUrl NullableString) *CreateSourcingReceiptRequest {
+	this := CreateSourcingReceiptRequest{}
+	this.Vendor = vendor
+	this.DateIso = dateIso
+	this.Items = items
+	this.SourceImageUrl = sourceImageUrl
+	return &this
+}
+
+// NewCreateSourcingReceiptRequestWithDefaults instantiates a new CreateSourcingReceiptRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateSourcingReceiptRequestWithDefaults() *CreateSourcingReceiptRequest {
+	this := CreateSourcingReceiptRequest{}
+	return &this
+}
+
+// GetVendor returns the Vendor field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *CreateSourcingReceiptRequest) GetVendor() string {
+	if o == nil || o.Vendor.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Vendor.Get()
+}
+
+// GetVendorOk returns a tuple with the Vendor field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateSourcingReceiptRequest) GetVendorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Vendor.Get(), o.Vendor.IsSet()
+}
+
+// SetVendor sets field value
+func (o *CreateSourcingReceiptRequest) SetVendor(v string) {
+	o.Vendor.Set(&v)
+}
+
+// GetDateIso returns the DateIso field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *CreateSourcingReceiptRequest) GetDateIso() string {
+	if o == nil || o.DateIso.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.DateIso.Get()
+}
+
+// GetDateIsoOk returns a tuple with the DateIso field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateSourcingReceiptRequest) GetDateIsoOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DateIso.Get(), o.DateIso.IsSet()
+}
+
+// SetDateIso sets field value
+func (o *CreateSourcingReceiptRequest) SetDateIso(v string) {
+	o.DateIso.Set(&v)
+}
+
+// GetItems returns the Items field value
+func (o *CreateSourcingReceiptRequest) GetItems() []CreateSourcingReceiptRequestItems {
+	if o == nil {
+		var ret []CreateSourcingReceiptRequestItems
+		return ret
+	}
+
+	return o.Items
+}
+
+// GetItemsOk returns a tuple with the Items field value
+// and a boolean to check if the value has been set.
+func (o *CreateSourcingReceiptRequest) GetItemsOk() ([]CreateSourcingReceiptRequestItems, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Items, true
+}
+
+// SetItems sets field value
+func (o *CreateSourcingReceiptRequest) SetItems(v []CreateSourcingReceiptRequestItems) {
+	o.Items = v
+}
+
+// GetSourceImageUrl returns the SourceImageUrl field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *CreateSourcingReceiptRequest) GetSourceImageUrl() string {
+	if o == nil || o.SourceImageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.SourceImageUrl.Get()
+}
+
+// GetSourceImageUrlOk returns a tuple with the SourceImageUrl field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateSourcingReceiptRequest) GetSourceImageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SourceImageUrl.Get(), o.SourceImageUrl.IsSet()
+}
+
+// SetSourceImageUrl sets field value
+func (o *CreateSourcingReceiptRequest) SetSourceImageUrl(v string) {
+	o.SourceImageUrl.Set(&v)
+}
+
+func (o CreateSourcingReceiptRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["vendor"] = o.Vendor.Get()
+	}
+	if true {
+		toSerialize["dateIso"] = o.DateIso.Get()
+	}
+	if true {
+		toSerialize["items"] = o.Items
+	}
+	if true {
+		toSerialize["sourceImageUrl"] = o.SourceImageUrl.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateSourcingReceiptRequest struct {
+	value *CreateSourcingReceiptRequest
+	isSet bool
+}
+
+func (v NullableCreateSourcingReceiptRequest) Get() *CreateSourcingReceiptRequest {
+	return v.value
+}
+
+func (v *NullableCreateSourcingReceiptRequest) Set(val *CreateSourcingReceiptRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSourcingReceiptRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSourcingReceiptRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSourcingReceiptRequest(val *CreateSourcingReceiptRequest) *NullableCreateSourcingReceiptRequest {
+	return &NullableCreateSourcingReceiptRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateSourcingReceiptRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSourcingReceiptRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateSourcingReceiptRequestItems struct for CreateSourcingReceiptRequestItems
+type CreateSourcingReceiptRequestItems struct {
+	Description string `json:"description"`
+	PriceCents interface{} `json:"priceCents"`
+}
+
+// NewCreateSourcingReceiptRequestItems instantiates a new CreateSourcingReceiptRequestItems object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateSourcingReceiptRequestItems(description string, priceCents interface{}) *CreateSourcingReceiptRequestItems {
+	this := CreateSourcingReceiptRequestItems{}
+	this.Description = description
+	this.PriceCents = priceCents
+	return &this
+}
+
+// NewCreateSourcingReceiptRequestItemsWithDefaults instantiates a new CreateSourcingReceiptRequestItems object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateSourcingReceiptRequestItemsWithDefaults() *CreateSourcingReceiptRequestItems {
+	this := CreateSourcingReceiptRequestItems{}
+	return &this
+}
+
+// GetDescription returns the Description field value
+func (o *CreateSourcingReceiptRequestItems) GetDescription() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value
+// and a boolean to check if the value has been set.
+func (o *CreateSourcingReceiptRequestItems) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Description, true
+}
+
+// SetDescription sets field value
+func (o *CreateSourcingReceiptRequestItems) SetDescription(v string) {
+	o.Description = v
+}
+
+// GetPriceCents returns the PriceCents field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *CreateSourcingReceiptRequestItems) GetPriceCents() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+
+	return o.PriceCents
+}
+
+// GetPriceCentsOk returns a tuple with the PriceCents field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateSourcingReceiptRequestItems) GetPriceCentsOk() (*interface{}, bool) {
+	if o == nil || o.PriceCents == nil {
+		return nil, false
+	}
+	return &o.PriceCents, true
+}
+
+// SetPriceCents sets field value
+func (o *CreateSourcingReceiptRequestItems) SetPriceCents(v interface{}) {
+	o.PriceCents = v
+}
+
+func (o CreateSourcingReceiptRequestItems) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["description"] = o.Description
+	}
+	if o.PriceCents != nil {
+		toSerialize["priceCents"] = o.PriceCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateSourcingReceiptRequestItems struct {
+	value *CreateSourcingReceiptRequestItems
+	isSet bool
+}
+
+func (v NullableCreateSourcingReceiptRequestItems) Get() *CreateSourcingReceiptRequestItems {
+	return v.value
+}
+
+func (v *NullableCreateSourcingReceiptRequestItems) Set(val *CreateSourcingReceiptRequestItems) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSourcingReceiptRequestItems) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSourcingReceiptRequestItems) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSourcingReceiptRequestItems(val *CreateSourcingReceiptRequestItems) *NullableCreateSourcingReceiptRequestItems {
+	return &NullableCreateSourcingReceiptRequestItems{value: val, isSet: true}
+}
+
+func (v NullableCreateSourcingReceiptRequestItems) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSourcingReceiptRequestItems) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateSourcingReceiptResponse struct for CreateSourcingReceiptResponse
 type CreateSourcingReceiptResponse struct {
 	Ok bool `json:"ok"`

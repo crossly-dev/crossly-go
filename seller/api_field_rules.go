@@ -30,8 +30,13 @@ type FieldRulesApiService service
 type ApiCreateFieldRuleRequest struct {
 	ctx context.Context
 	ApiService *FieldRulesApiService
+	createFieldRuleRequest *CreateFieldRuleRequest
 }
 
+func (r ApiCreateFieldRuleRequest) CreateFieldRuleRequest(createFieldRuleRequest CreateFieldRuleRequest) ApiCreateFieldRuleRequest {
+	r.createFieldRuleRequest = &createFieldRuleRequest
+	return r
+}
 
 func (r ApiCreateFieldRuleRequest) Execute() (*ListFieldRulesItem, *http.Response, error) {
 	return r.ApiService.CreateFieldRuleExecute(r)
@@ -70,9 +75,12 @@ func (a *FieldRulesApiService) CreateFieldRuleExecute(r ApiCreateFieldRuleReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createFieldRuleRequest == nil {
+		return localVarReturnValue, nil, reportError("createFieldRuleRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +96,8 @@ func (a *FieldRulesApiService) CreateFieldRuleExecute(r ApiCreateFieldRuleReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createFieldRuleRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -187,8 +197,13 @@ func (a *FieldRulesApiService) CreateFieldRuleExecute(r ApiCreateFieldRuleReques
 type ApiCreateFieldRulePreviewRequest struct {
 	ctx context.Context
 	ApiService *FieldRulesApiService
+	createFieldRulePreviewRequest *CreateFieldRulePreviewRequest
 }
 
+func (r ApiCreateFieldRulePreviewRequest) CreateFieldRulePreviewRequest(createFieldRulePreviewRequest CreateFieldRulePreviewRequest) ApiCreateFieldRulePreviewRequest {
+	r.createFieldRulePreviewRequest = &createFieldRulePreviewRequest
+	return r
+}
 
 func (r ApiCreateFieldRulePreviewRequest) Execute() (*CreateFieldRulePreviewResponse, *http.Response, error) {
 	return r.ApiService.CreateFieldRulePreviewExecute(r)
@@ -227,9 +242,12 @@ func (a *FieldRulesApiService) CreateFieldRulePreviewExecute(r ApiCreateFieldRul
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createFieldRulePreviewRequest == nil {
+		return localVarReturnValue, nil, reportError("createFieldRulePreviewRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -245,6 +263,8 @@ func (a *FieldRulesApiService) CreateFieldRulePreviewExecute(r ApiCreateFieldRul
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createFieldRulePreviewRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -344,8 +364,13 @@ func (a *FieldRulesApiService) CreateFieldRulePreviewExecute(r ApiCreateFieldRul
 type ApiCreateFieldRuleReorderRequest struct {
 	ctx context.Context
 	ApiService *FieldRulesApiService
+	createFieldRuleReorderRequest *CreateFieldRuleReorderRequest
 }
 
+func (r ApiCreateFieldRuleReorderRequest) CreateFieldRuleReorderRequest(createFieldRuleReorderRequest CreateFieldRuleReorderRequest) ApiCreateFieldRuleReorderRequest {
+	r.createFieldRuleReorderRequest = &createFieldRuleReorderRequest
+	return r
+}
 
 func (r ApiCreateFieldRuleReorderRequest) Execute() (*OkResponse, *http.Response, error) {
 	return r.ApiService.CreateFieldRuleReorderExecute(r)
@@ -384,9 +409,12 @@ func (a *FieldRulesApiService) CreateFieldRuleReorderExecute(r ApiCreateFieldRul
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createFieldRuleReorderRequest == nil {
+		return localVarReturnValue, nil, reportError("createFieldRuleReorderRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -402,6 +430,8 @@ func (a *FieldRulesApiService) CreateFieldRuleReorderExecute(r ApiCreateFieldRul
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createFieldRuleReorderRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -989,8 +1019,13 @@ type ApiUpdateFieldRuleRequest struct {
 	ctx context.Context
 	ApiService *FieldRulesApiService
 	id string
+	updateFieldRuleRequest *UpdateFieldRuleRequest
 }
 
+func (r ApiUpdateFieldRuleRequest) UpdateFieldRuleRequest(updateFieldRuleRequest UpdateFieldRuleRequest) ApiUpdateFieldRuleRequest {
+	r.updateFieldRuleRequest = &updateFieldRuleRequest
+	return r
+}
 
 func (r ApiUpdateFieldRuleRequest) Execute() (*ListFieldRulesItem, *http.Response, error) {
 	return r.ApiService.UpdateFieldRuleExecute(r)
@@ -1032,9 +1067,12 @@ func (a *FieldRulesApiService) UpdateFieldRuleExecute(r ApiUpdateFieldRuleReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateFieldRuleRequest == nil {
+		return localVarReturnValue, nil, reportError("updateFieldRuleRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1050,6 +1088,8 @@ func (a *FieldRulesApiService) UpdateFieldRuleExecute(r ApiUpdateFieldRuleReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateFieldRuleRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

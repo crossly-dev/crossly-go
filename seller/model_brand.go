@@ -15,6 +15,254 @@ import (
 	"time"
 )
 
+// CreateBrandDropRequest struct for CreateBrandDropRequest
+type CreateBrandDropRequest struct {
+	Name string `json:"name"`
+	DropAt string `json:"dropAt"`
+	Description NullableString `json:"description,omitempty"`
+	CoverImageUrl NullableString `json:"coverImageUrl,omitempty"`
+	PlatformListingIds []string `json:"platformListingIds,omitempty"`
+}
+
+// NewCreateBrandDropRequest instantiates a new CreateBrandDropRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBrandDropRequest(name string, dropAt string) *CreateBrandDropRequest {
+	this := CreateBrandDropRequest{}
+	this.Name = name
+	this.DropAt = dropAt
+	return &this
+}
+
+// NewCreateBrandDropRequestWithDefaults instantiates a new CreateBrandDropRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBrandDropRequestWithDefaults() *CreateBrandDropRequest {
+	this := CreateBrandDropRequest{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateBrandDropRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateBrandDropRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateBrandDropRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetDropAt returns the DropAt field value
+func (o *CreateBrandDropRequest) GetDropAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.DropAt
+}
+
+// GetDropAtOk returns a tuple with the DropAt field value
+// and a boolean to check if the value has been set.
+func (o *CreateBrandDropRequest) GetDropAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DropAt, true
+}
+
+// SetDropAt sets field value
+func (o *CreateBrandDropRequest) SetDropAt(v string) {
+	o.DropAt = v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBrandDropRequest) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBrandDropRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateBrandDropRequest) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *CreateBrandDropRequest) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *CreateBrandDropRequest) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *CreateBrandDropRequest) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetCoverImageUrl returns the CoverImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBrandDropRequest) GetCoverImageUrl() string {
+	if o == nil || o.CoverImageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CoverImageUrl.Get()
+}
+
+// GetCoverImageUrlOk returns a tuple with the CoverImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBrandDropRequest) GetCoverImageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CoverImageUrl.Get(), o.CoverImageUrl.IsSet()
+}
+
+// HasCoverImageUrl returns a boolean if a field has been set.
+func (o *CreateBrandDropRequest) HasCoverImageUrl() bool {
+	if o != nil && o.CoverImageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCoverImageUrl gets a reference to the given NullableString and assigns it to the CoverImageUrl field.
+func (o *CreateBrandDropRequest) SetCoverImageUrl(v string) {
+	o.CoverImageUrl.Set(&v)
+}
+// SetCoverImageUrlNil sets the value for CoverImageUrl to be an explicit nil
+func (o *CreateBrandDropRequest) SetCoverImageUrlNil() {
+	o.CoverImageUrl.Set(nil)
+}
+
+// UnsetCoverImageUrl ensures that no value is present for CoverImageUrl, not even an explicit nil
+func (o *CreateBrandDropRequest) UnsetCoverImageUrl() {
+	o.CoverImageUrl.Unset()
+}
+
+// GetPlatformListingIds returns the PlatformListingIds field value if set, zero value otherwise.
+func (o *CreateBrandDropRequest) GetPlatformListingIds() []string {
+	if o == nil || o.PlatformListingIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.PlatformListingIds
+}
+
+// GetPlatformListingIdsOk returns a tuple with the PlatformListingIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBrandDropRequest) GetPlatformListingIdsOk() ([]string, bool) {
+	if o == nil || o.PlatformListingIds == nil {
+		return nil, false
+	}
+	return o.PlatformListingIds, true
+}
+
+// HasPlatformListingIds returns a boolean if a field has been set.
+func (o *CreateBrandDropRequest) HasPlatformListingIds() bool {
+	if o != nil && o.PlatformListingIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPlatformListingIds gets a reference to the given []string and assigns it to the PlatformListingIds field.
+func (o *CreateBrandDropRequest) SetPlatformListingIds(v []string) {
+	o.PlatformListingIds = v
+}
+
+func (o CreateBrandDropRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["dropAt"] = o.DropAt
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if o.CoverImageUrl.IsSet() {
+		toSerialize["coverImageUrl"] = o.CoverImageUrl.Get()
+	}
+	if o.PlatformListingIds != nil {
+		toSerialize["platformListingIds"] = o.PlatformListingIds
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBrandDropRequest struct {
+	value *CreateBrandDropRequest
+	isSet bool
+}
+
+func (v NullableCreateBrandDropRequest) Get() *CreateBrandDropRequest {
+	return v.value
+}
+
+func (v *NullableCreateBrandDropRequest) Set(val *CreateBrandDropRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBrandDropRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBrandDropRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBrandDropRequest(val *CreateBrandDropRequest) *NullableCreateBrandDropRequest {
+	return &NullableCreateBrandDropRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBrandDropRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBrandDropRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // GetBrandDropPartnerResponse struct for GetBrandDropPartnerResponse
 type GetBrandDropPartnerResponse struct {
 	Data GetBrandDropPartnerResponseData `json:"data"`
@@ -1575,8 +1823,8 @@ type ListBrandDropsItem struct {
 	Description NullableString `json:"description,omitempty"`
 	Status string `json:"status"`
 	ReleasedAt NullableTime `json:"releasedAt,omitempty"`
-	Published bool `json:"published"`
 	StorefrontId NullableString `json:"storefrontId,omitempty"`
+	Published bool `json:"published"`
 	EndsAt NullableTime `json:"endsAt,omitempty"`
 	EventId NullableString `json:"eventId,omitempty"`
 	Format string `json:"format"`
@@ -1850,30 +2098,6 @@ func (o *ListBrandDropsItem) UnsetReleasedAt() {
 	o.ReleasedAt.Unset()
 }
 
-// GetPublished returns the Published field value
-func (o *ListBrandDropsItem) GetPublished() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Published
-}
-
-// GetPublishedOk returns a tuple with the Published field value
-// and a boolean to check if the value has been set.
-func (o *ListBrandDropsItem) GetPublishedOk() (*bool, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Published, true
-}
-
-// SetPublished sets field value
-func (o *ListBrandDropsItem) SetPublished(v bool) {
-	o.Published = v
-}
-
 // GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ListBrandDropsItem) GetStorefrontId() string {
 	if o == nil || o.StorefrontId.Get() == nil {
@@ -1914,6 +2138,30 @@ func (o *ListBrandDropsItem) SetStorefrontIdNil() {
 // UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
 func (o *ListBrandDropsItem) UnsetStorefrontId() {
 	o.StorefrontId.Unset()
+}
+
+// GetPublished returns the Published field value
+func (o *ListBrandDropsItem) GetPublished() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Published
+}
+
+// GetPublishedOk returns a tuple with the Published field value
+// and a boolean to check if the value has been set.
+func (o *ListBrandDropsItem) GetPublishedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Published, true
+}
+
+// SetPublished sets field value
+func (o *ListBrandDropsItem) SetPublished(v bool) {
+	o.Published = v
 }
 
 // GetEndsAt returns the EndsAt field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -3238,11 +3486,11 @@ func (o ListBrandDropsItem) MarshalJSON() ([]byte, error) {
 	if o.ReleasedAt.IsSet() {
 		toSerialize["releasedAt"] = o.ReleasedAt.Get()
 	}
-	if true {
-		toSerialize["published"] = o.Published
-	}
 	if o.StorefrontId.IsSet() {
 		toSerialize["storefrontId"] = o.StorefrontId.Get()
+	}
+	if true {
+		toSerialize["published"] = o.Published
 	}
 	if o.EndsAt.IsSet() {
 		toSerialize["endsAt"] = o.EndsAt.Get()
@@ -3549,6 +3797,533 @@ func (v NullableListBrandDropsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListBrandDropsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateBrandDropListingRequest struct for UpdateBrandDropListingRequest
+type UpdateBrandDropListingRequest struct {
+	ListingIds []string `json:"listingIds"`
+}
+
+// NewUpdateBrandDropListingRequest instantiates a new UpdateBrandDropListingRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateBrandDropListingRequest(listingIds []string) *UpdateBrandDropListingRequest {
+	this := UpdateBrandDropListingRequest{}
+	this.ListingIds = listingIds
+	return &this
+}
+
+// NewUpdateBrandDropListingRequestWithDefaults instantiates a new UpdateBrandDropListingRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateBrandDropListingRequestWithDefaults() *UpdateBrandDropListingRequest {
+	this := UpdateBrandDropListingRequest{}
+	return &this
+}
+
+// GetListingIds returns the ListingIds field value
+func (o *UpdateBrandDropListingRequest) GetListingIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.ListingIds
+}
+
+// GetListingIdsOk returns a tuple with the ListingIds field value
+// and a boolean to check if the value has been set.
+func (o *UpdateBrandDropListingRequest) GetListingIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ListingIds, true
+}
+
+// SetListingIds sets field value
+func (o *UpdateBrandDropListingRequest) SetListingIds(v []string) {
+	o.ListingIds = v
+}
+
+func (o UpdateBrandDropListingRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["listingIds"] = o.ListingIds
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateBrandDropListingRequest struct {
+	value *UpdateBrandDropListingRequest
+	isSet bool
+}
+
+func (v NullableUpdateBrandDropListingRequest) Get() *UpdateBrandDropListingRequest {
+	return v.value
+}
+
+func (v *NullableUpdateBrandDropListingRequest) Set(val *UpdateBrandDropListingRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateBrandDropListingRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateBrandDropListingRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateBrandDropListingRequest(val *UpdateBrandDropListingRequest) *NullableUpdateBrandDropListingRequest {
+	return &NullableUpdateBrandDropListingRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateBrandDropListingRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateBrandDropListingRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateBrandDropRequest struct for UpdateBrandDropRequest
+type UpdateBrandDropRequest struct {
+	Name *string `json:"name,omitempty"`
+	Description NullableString `json:"description,omitempty"`
+	CoverImageUrl NullableString `json:"coverImageUrl,omitempty"`
+	DropAt *string `json:"dropAt,omitempty"`
+	BuyerApiEnabled *bool `json:"buyerApiEnabled,omitempty"`
+	PerCustomerLimit NullableFloat32 `json:"perCustomerLimit,omitempty"`
+	PreviewFrom NullableString `json:"previewFrom,omitempty"`
+	EndsAt NullableString `json:"endsAt,omitempty"`
+	Status *string `json:"status,omitempty"`
+}
+
+// NewUpdateBrandDropRequest instantiates a new UpdateBrandDropRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateBrandDropRequest() *UpdateBrandDropRequest {
+	this := UpdateBrandDropRequest{}
+	return &this
+}
+
+// NewUpdateBrandDropRequestWithDefaults instantiates a new UpdateBrandDropRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateBrandDropRequestWithDefaults() *UpdateBrandDropRequest {
+	this := UpdateBrandDropRequest{}
+	return &this
+}
+
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *UpdateBrandDropRequest) GetName() string {
+	if o == nil || o.Name == nil {
+		var ret string
+		return ret
+	}
+	return *o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBrandDropRequest) GetNameOk() (*string, bool) {
+	if o == nil || o.Name == nil {
+		return nil, false
+	}
+	return o.Name, true
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *UpdateBrandDropRequest) HasName() bool {
+	if o != nil && o.Name != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *UpdateBrandDropRequest) SetName(v string) {
+	o.Name = &v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBrandDropRequest) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBrandDropRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *UpdateBrandDropRequest) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *UpdateBrandDropRequest) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *UpdateBrandDropRequest) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *UpdateBrandDropRequest) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetCoverImageUrl returns the CoverImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBrandDropRequest) GetCoverImageUrl() string {
+	if o == nil || o.CoverImageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CoverImageUrl.Get()
+}
+
+// GetCoverImageUrlOk returns a tuple with the CoverImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBrandDropRequest) GetCoverImageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CoverImageUrl.Get(), o.CoverImageUrl.IsSet()
+}
+
+// HasCoverImageUrl returns a boolean if a field has been set.
+func (o *UpdateBrandDropRequest) HasCoverImageUrl() bool {
+	if o != nil && o.CoverImageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCoverImageUrl gets a reference to the given NullableString and assigns it to the CoverImageUrl field.
+func (o *UpdateBrandDropRequest) SetCoverImageUrl(v string) {
+	o.CoverImageUrl.Set(&v)
+}
+// SetCoverImageUrlNil sets the value for CoverImageUrl to be an explicit nil
+func (o *UpdateBrandDropRequest) SetCoverImageUrlNil() {
+	o.CoverImageUrl.Set(nil)
+}
+
+// UnsetCoverImageUrl ensures that no value is present for CoverImageUrl, not even an explicit nil
+func (o *UpdateBrandDropRequest) UnsetCoverImageUrl() {
+	o.CoverImageUrl.Unset()
+}
+
+// GetDropAt returns the DropAt field value if set, zero value otherwise.
+func (o *UpdateBrandDropRequest) GetDropAt() string {
+	if o == nil || o.DropAt == nil {
+		var ret string
+		return ret
+	}
+	return *o.DropAt
+}
+
+// GetDropAtOk returns a tuple with the DropAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBrandDropRequest) GetDropAtOk() (*string, bool) {
+	if o == nil || o.DropAt == nil {
+		return nil, false
+	}
+	return o.DropAt, true
+}
+
+// HasDropAt returns a boolean if a field has been set.
+func (o *UpdateBrandDropRequest) HasDropAt() bool {
+	if o != nil && o.DropAt != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDropAt gets a reference to the given string and assigns it to the DropAt field.
+func (o *UpdateBrandDropRequest) SetDropAt(v string) {
+	o.DropAt = &v
+}
+
+// GetBuyerApiEnabled returns the BuyerApiEnabled field value if set, zero value otherwise.
+func (o *UpdateBrandDropRequest) GetBuyerApiEnabled() bool {
+	if o == nil || o.BuyerApiEnabled == nil {
+		var ret bool
+		return ret
+	}
+	return *o.BuyerApiEnabled
+}
+
+// GetBuyerApiEnabledOk returns a tuple with the BuyerApiEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBrandDropRequest) GetBuyerApiEnabledOk() (*bool, bool) {
+	if o == nil || o.BuyerApiEnabled == nil {
+		return nil, false
+	}
+	return o.BuyerApiEnabled, true
+}
+
+// HasBuyerApiEnabled returns a boolean if a field has been set.
+func (o *UpdateBrandDropRequest) HasBuyerApiEnabled() bool {
+	if o != nil && o.BuyerApiEnabled != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBuyerApiEnabled gets a reference to the given bool and assigns it to the BuyerApiEnabled field.
+func (o *UpdateBrandDropRequest) SetBuyerApiEnabled(v bool) {
+	o.BuyerApiEnabled = &v
+}
+
+// GetPerCustomerLimit returns the PerCustomerLimit field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBrandDropRequest) GetPerCustomerLimit() float32 {
+	if o == nil || o.PerCustomerLimit.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PerCustomerLimit.Get()
+}
+
+// GetPerCustomerLimitOk returns a tuple with the PerCustomerLimit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBrandDropRequest) GetPerCustomerLimitOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PerCustomerLimit.Get(), o.PerCustomerLimit.IsSet()
+}
+
+// HasPerCustomerLimit returns a boolean if a field has been set.
+func (o *UpdateBrandDropRequest) HasPerCustomerLimit() bool {
+	if o != nil && o.PerCustomerLimit.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPerCustomerLimit gets a reference to the given NullableFloat32 and assigns it to the PerCustomerLimit field.
+func (o *UpdateBrandDropRequest) SetPerCustomerLimit(v float32) {
+	o.PerCustomerLimit.Set(&v)
+}
+// SetPerCustomerLimitNil sets the value for PerCustomerLimit to be an explicit nil
+func (o *UpdateBrandDropRequest) SetPerCustomerLimitNil() {
+	o.PerCustomerLimit.Set(nil)
+}
+
+// UnsetPerCustomerLimit ensures that no value is present for PerCustomerLimit, not even an explicit nil
+func (o *UpdateBrandDropRequest) UnsetPerCustomerLimit() {
+	o.PerCustomerLimit.Unset()
+}
+
+// GetPreviewFrom returns the PreviewFrom field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBrandDropRequest) GetPreviewFrom() string {
+	if o == nil || o.PreviewFrom.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PreviewFrom.Get()
+}
+
+// GetPreviewFromOk returns a tuple with the PreviewFrom field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBrandDropRequest) GetPreviewFromOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PreviewFrom.Get(), o.PreviewFrom.IsSet()
+}
+
+// HasPreviewFrom returns a boolean if a field has been set.
+func (o *UpdateBrandDropRequest) HasPreviewFrom() bool {
+	if o != nil && o.PreviewFrom.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPreviewFrom gets a reference to the given NullableString and assigns it to the PreviewFrom field.
+func (o *UpdateBrandDropRequest) SetPreviewFrom(v string) {
+	o.PreviewFrom.Set(&v)
+}
+// SetPreviewFromNil sets the value for PreviewFrom to be an explicit nil
+func (o *UpdateBrandDropRequest) SetPreviewFromNil() {
+	o.PreviewFrom.Set(nil)
+}
+
+// UnsetPreviewFrom ensures that no value is present for PreviewFrom, not even an explicit nil
+func (o *UpdateBrandDropRequest) UnsetPreviewFrom() {
+	o.PreviewFrom.Unset()
+}
+
+// GetEndsAt returns the EndsAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateBrandDropRequest) GetEndsAt() string {
+	if o == nil || o.EndsAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.EndsAt.Get()
+}
+
+// GetEndsAtOk returns a tuple with the EndsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateBrandDropRequest) GetEndsAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EndsAt.Get(), o.EndsAt.IsSet()
+}
+
+// HasEndsAt returns a boolean if a field has been set.
+func (o *UpdateBrandDropRequest) HasEndsAt() bool {
+	if o != nil && o.EndsAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndsAt gets a reference to the given NullableString and assigns it to the EndsAt field.
+func (o *UpdateBrandDropRequest) SetEndsAt(v string) {
+	o.EndsAt.Set(&v)
+}
+// SetEndsAtNil sets the value for EndsAt to be an explicit nil
+func (o *UpdateBrandDropRequest) SetEndsAtNil() {
+	o.EndsAt.Set(nil)
+}
+
+// UnsetEndsAt ensures that no value is present for EndsAt, not even an explicit nil
+func (o *UpdateBrandDropRequest) UnsetEndsAt() {
+	o.EndsAt.Unset()
+}
+
+// GetStatus returns the Status field value if set, zero value otherwise.
+func (o *UpdateBrandDropRequest) GetStatus() string {
+	if o == nil || o.Status == nil {
+		var ret string
+		return ret
+	}
+	return *o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateBrandDropRequest) GetStatusOk() (*string, bool) {
+	if o == nil || o.Status == nil {
+		return nil, false
+	}
+	return o.Status, true
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *UpdateBrandDropRequest) HasStatus() bool {
+	if o != nil && o.Status != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given string and assigns it to the Status field.
+func (o *UpdateBrandDropRequest) SetStatus(v string) {
+	o.Status = &v
+}
+
+func (o UpdateBrandDropRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Name != nil {
+		toSerialize["name"] = o.Name
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if o.CoverImageUrl.IsSet() {
+		toSerialize["coverImageUrl"] = o.CoverImageUrl.Get()
+	}
+	if o.DropAt != nil {
+		toSerialize["dropAt"] = o.DropAt
+	}
+	if o.BuyerApiEnabled != nil {
+		toSerialize["buyerApiEnabled"] = o.BuyerApiEnabled
+	}
+	if o.PerCustomerLimit.IsSet() {
+		toSerialize["perCustomerLimit"] = o.PerCustomerLimit.Get()
+	}
+	if o.PreviewFrom.IsSet() {
+		toSerialize["previewFrom"] = o.PreviewFrom.Get()
+	}
+	if o.EndsAt.IsSet() {
+		toSerialize["endsAt"] = o.EndsAt.Get()
+	}
+	if o.Status != nil {
+		toSerialize["status"] = o.Status
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateBrandDropRequest struct {
+	value *UpdateBrandDropRequest
+	isSet bool
+}
+
+func (v NullableUpdateBrandDropRequest) Get() *UpdateBrandDropRequest {
+	return v.value
+}
+
+func (v *NullableUpdateBrandDropRequest) Set(val *UpdateBrandDropRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateBrandDropRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateBrandDropRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateBrandDropRequest(val *UpdateBrandDropRequest) *NullableUpdateBrandDropRequest {
+	return &NullableUpdateBrandDropRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateBrandDropRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateBrandDropRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

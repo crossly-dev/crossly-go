@@ -14,6 +14,140 @@ import (
 	"encoding/json"
 )
 
+// CreateBuyerPassportClaimRequest struct for CreateBuyerPassportClaimRequest
+type CreateBuyerPassportClaimRequest struct {
+	TagUid *string `json:"tagUid,omitempty"`
+	TransferCode *string `json:"transferCode,omitempty"`
+}
+
+// NewCreateBuyerPassportClaimRequest instantiates a new CreateBuyerPassportClaimRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerPassportClaimRequest() *CreateBuyerPassportClaimRequest {
+	this := CreateBuyerPassportClaimRequest{}
+	return &this
+}
+
+// NewCreateBuyerPassportClaimRequestWithDefaults instantiates a new CreateBuyerPassportClaimRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerPassportClaimRequestWithDefaults() *CreateBuyerPassportClaimRequest {
+	this := CreateBuyerPassportClaimRequest{}
+	return &this
+}
+
+// GetTagUid returns the TagUid field value if set, zero value otherwise.
+func (o *CreateBuyerPassportClaimRequest) GetTagUid() string {
+	if o == nil || o.TagUid == nil {
+		var ret string
+		return ret
+	}
+	return *o.TagUid
+}
+
+// GetTagUidOk returns a tuple with the TagUid field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerPassportClaimRequest) GetTagUidOk() (*string, bool) {
+	if o == nil || o.TagUid == nil {
+		return nil, false
+	}
+	return o.TagUid, true
+}
+
+// HasTagUid returns a boolean if a field has been set.
+func (o *CreateBuyerPassportClaimRequest) HasTagUid() bool {
+	if o != nil && o.TagUid != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTagUid gets a reference to the given string and assigns it to the TagUid field.
+func (o *CreateBuyerPassportClaimRequest) SetTagUid(v string) {
+	o.TagUid = &v
+}
+
+// GetTransferCode returns the TransferCode field value if set, zero value otherwise.
+func (o *CreateBuyerPassportClaimRequest) GetTransferCode() string {
+	if o == nil || o.TransferCode == nil {
+		var ret string
+		return ret
+	}
+	return *o.TransferCode
+}
+
+// GetTransferCodeOk returns a tuple with the TransferCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerPassportClaimRequest) GetTransferCodeOk() (*string, bool) {
+	if o == nil || o.TransferCode == nil {
+		return nil, false
+	}
+	return o.TransferCode, true
+}
+
+// HasTransferCode returns a boolean if a field has been set.
+func (o *CreateBuyerPassportClaimRequest) HasTransferCode() bool {
+	if o != nil && o.TransferCode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTransferCode gets a reference to the given string and assigns it to the TransferCode field.
+func (o *CreateBuyerPassportClaimRequest) SetTransferCode(v string) {
+	o.TransferCode = &v
+}
+
+func (o CreateBuyerPassportClaimRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.TagUid != nil {
+		toSerialize["tagUid"] = o.TagUid
+	}
+	if o.TransferCode != nil {
+		toSerialize["transferCode"] = o.TransferCode
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerPassportClaimRequest struct {
+	value *CreateBuyerPassportClaimRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerPassportClaimRequest) Get() *CreateBuyerPassportClaimRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerPassportClaimRequest) Set(val *CreateBuyerPassportClaimRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerPassportClaimRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerPassportClaimRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerPassportClaimRequest(val *CreateBuyerPassportClaimRequest) *NullableCreateBuyerPassportClaimRequest {
+	return &NullableCreateBuyerPassportClaimRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerPassportClaimRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerPassportClaimRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // GetBuyerPassportResponse struct for GetBuyerPassportResponse
 type GetBuyerPassportResponse struct {
 	Data GetBuyerPassportResponseData `json:"data"`

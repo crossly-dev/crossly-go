@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 ## CreateGroupBuy
 
-> CreateBreakResponse CreateGroupBuy(ctx).Execute()
+> CreateBreakResponse CreateGroupBuy(ctx).CreateGroupBuyRequest(createGroupBuyRequest).Execute()
 
 Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
 
@@ -35,10 +35,11 @@ import (
 )
 
 func main() {
+    createGroupBuyRequest := *openapiclient.NewCreateGroupBuyRequest("ListingSlug_example", []openapiclient.CreateGroupBuyRequestTiers{*openapiclient.NewCreateGroupBuyRequestTiers(float32(123), float32(123))}, float32(123), float32(123)) // CreateGroupBuyRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.GroupBuysApi.CreateGroupBuy(context.Background()).Execute()
+    resp, r, err := apiClient.GroupBuysApi.CreateGroupBuy(context.Background()).CreateGroupBuyRequest(createGroupBuyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `GroupBuysApi.CreateGroupBuy``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -50,12 +51,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateGroupBuyRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createGroupBuyRequest** | **CreateGroupBuyRequest** |  | 
 
 ### Return type
 
@@ -67,7 +72,7 @@ Other parameters are passed through a pointer to a apiCreateGroupBuyRequest stru
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -210,7 +215,7 @@ Name | Type | Description  | Notes
 
 ## CreateGroupBuyExtend
 
-> CreateGroupBuyExtendResponse CreateGroupBuyExtend(ctx, id).Execute()
+> CreateGroupBuyExtendResponse CreateGroupBuyExtend(ctx, id).CreateGroupBuyExtendRequest(createGroupBuyExtendRequest).Execute()
 
 Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
 
@@ -228,10 +233,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createGroupBuyExtendRequest := *openapiclient.NewCreateGroupBuyExtendRequest(float32(123)) // CreateGroupBuyExtendRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.GroupBuysApi.CreateGroupBuyExtend(context.Background(), id).Execute()
+    resp, r, err := apiClient.GroupBuysApi.CreateGroupBuyExtend(context.Background(), id).CreateGroupBuyExtendRequest(createGroupBuyExtendRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `GroupBuysApi.CreateGroupBuyExtend``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -257,6 +263,7 @@ Other parameters are passed through a pointer to a apiCreateGroupBuyExtendReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createGroupBuyExtendRequest** | **CreateGroupBuyExtendRequest** |  | 
 
 ### Return type
 
@@ -268,7 +275,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -277,7 +284,7 @@ Name | Type | Description  | Notes
 
 ## CreateGroupBuyMessage
 
-> CreateGroupBuyMessageResponse CreateGroupBuyMessage(ctx, id).Execute()
+> CreateGroupBuyMessageResponse CreateGroupBuyMessage(ctx, id).CreateGroupBuyMessageRequest(createGroupBuyMessageRequest).Execute()
 
 Send a notification to every buyer committed to the group buy.
 
@@ -295,10 +302,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createGroupBuyMessageRequest := *openapiclient.NewCreateGroupBuyMessageRequest("Title_example", "Body_example") // CreateGroupBuyMessageRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.GroupBuysApi.CreateGroupBuyMessage(context.Background(), id).Execute()
+    resp, r, err := apiClient.GroupBuysApi.CreateGroupBuyMessage(context.Background(), id).CreateGroupBuyMessageRequest(createGroupBuyMessageRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `GroupBuysApi.CreateGroupBuyMessage``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -324,6 +332,7 @@ Other parameters are passed through a pointer to a apiCreateGroupBuyMessageReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createGroupBuyMessageRequest** | **CreateGroupBuyMessageRequest** |  | 
 
 ### Return type
 
@@ -335,7 +344,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -536,7 +545,7 @@ Other parameters are passed through a pointer to a apiListGroupBuysRequest struc
 
 ## UpdateGroupBuy
 
-> UpdateGroupBuyResponse UpdateGroupBuy(ctx, id).Execute()
+> UpdateGroupBuyResponse UpdateGroupBuy(ctx, id).UpdateGroupBuyRequest(updateGroupBuyRequest).Execute()
 
 Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
 
@@ -554,10 +563,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    updateGroupBuyRequest := *openapiclient.NewUpdateGroupBuyRequest() // UpdateGroupBuyRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.GroupBuysApi.UpdateGroupBuy(context.Background(), id).Execute()
+    resp, r, err := apiClient.GroupBuysApi.UpdateGroupBuy(context.Background(), id).UpdateGroupBuyRequest(updateGroupBuyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `GroupBuysApi.UpdateGroupBuy``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -583,6 +593,7 @@ Other parameters are passed through a pointer to a apiUpdateGroupBuyRequest stru
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateGroupBuyRequest** | **UpdateGroupBuyRequest** |  | 
 
 ### Return type
 
@@ -594,7 +605,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

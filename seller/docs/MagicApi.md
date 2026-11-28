@@ -8,7 +8,7 @@ Method | HTTP request | Description
 [**CreateMagicAutoItem**](MagicApi.md#CreateMagicAutoItem) | **Post** /v1/magic/auto/items | Scan one item and match it automatically (drafts only, never publishes).
 [**CreateMagicAutoRun**](MagicApi.md#CreateMagicAutoRun) | **Post** /v1/magic/auto/runs/{runId} | Score a Magic List run automatically; a confident match in auto mode becomes a draft.
 [**CreateMagicAutoRunSwipe**](MagicApi.md#CreateMagicAutoRunSwipe) | **Post** /v1/magic/auto/runs/{runId}/swipes | Record a seller swipe session (kept and rejected match keys) for a Magic List run.
-[**CreateMagicScan**](MagicApi.md#CreateMagicScan) | **Post** /v1/magic/scan | Run a Magic List image scan.
+[**CreateMagicScan**](MagicApi.md#CreateMagicScan) | **Post** /v1/magic/scan | Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan&#39;s automated matching; omitted &#x3D; your remembered default.
 [**CreateMagicScanSynthesize**](MagicApi.md#CreateMagicScanSynthesize) | **Post** /v1/magic/scan/{runId}/synthesize | Synthesize a draft from confirmed matches.
 [**GetMagicAutoSetting**](MagicApi.md#GetMagicAutoSetting) | **Get** /v1/magic/auto/settings | The seller’s Magic List automated-matching mode.
 [**GetMagicDraft**](MagicApi.md#GetMagicDraft) | **Get** /v1/magic/drafts/{draftId} | Get a synthesized Magic List draft.
@@ -87,7 +87,7 @@ Name | Type | Description  | Notes
 
 ## CreateMagicAutoItem
 
-> CreateMagicAutoItemResponse CreateMagicAutoItem(ctx).Execute()
+> CreateMagicAutoItemResponse CreateMagicAutoItem(ctx).CreateMagicAutoItemRequest(createMagicAutoItemRequest).Execute()
 
 Scan one item and match it automatically (drafts only, never publishes).
 
@@ -104,10 +104,11 @@ import (
 )
 
 func main() {
+    createMagicAutoItemRequest := *openapiclient.NewCreateMagicAutoItemRequest([]string{"ImageUrls_example"}) // CreateMagicAutoItemRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.MagicApi.CreateMagicAutoItem(context.Background()).Execute()
+    resp, r, err := apiClient.MagicApi.CreateMagicAutoItem(context.Background()).CreateMagicAutoItemRequest(createMagicAutoItemRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `MagicApi.CreateMagicAutoItem``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -119,12 +120,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateMagicAutoItemRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMagicAutoItemRequest** | **CreateMagicAutoItemRequest** |  | 
 
 ### Return type
 
@@ -136,7 +141,7 @@ Other parameters are passed through a pointer to a apiCreateMagicAutoItemRequest
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -145,7 +150,7 @@ Other parameters are passed through a pointer to a apiCreateMagicAutoItemRequest
 
 ## CreateMagicAutoRun
 
-> CreateMagicAutoRunResponse CreateMagicAutoRun(ctx, runId).Execute()
+> CreateMagicAutoRunResponse CreateMagicAutoRun(ctx, runId).CreateMagicAutoRunRequest(createMagicAutoRunRequest).Execute()
 
 Score a Magic List run automatically; a confident match in auto mode becomes a draft.
 
@@ -163,10 +168,11 @@ import (
 
 func main() {
     runId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createMagicAutoRunRequest := *openapiclient.NewCreateMagicAutoRunRequest() // CreateMagicAutoRunRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.MagicApi.CreateMagicAutoRun(context.Background(), runId).Execute()
+    resp, r, err := apiClient.MagicApi.CreateMagicAutoRun(context.Background(), runId).CreateMagicAutoRunRequest(createMagicAutoRunRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `MagicApi.CreateMagicAutoRun``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -192,6 +198,7 @@ Other parameters are passed through a pointer to a apiCreateMagicAutoRunRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createMagicAutoRunRequest** | **CreateMagicAutoRunRequest** |  | 
 
 ### Return type
 
@@ -203,7 +210,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -212,7 +219,7 @@ Name | Type | Description  | Notes
 
 ## CreateMagicAutoRunSwipe
 
-> CreateMagicAutoRunSwipeResponse CreateMagicAutoRunSwipe(ctx, runId).Execute()
+> CreateMagicAutoRunSwipeResponse CreateMagicAutoRunSwipe(ctx, runId).CreateMagicAutoRunSwipeRequest(createMagicAutoRunSwipeRequest).Execute()
 
 Record a seller swipe session (kept and rejected match keys) for a Magic List run.
 
@@ -230,10 +237,11 @@ import (
 
 func main() {
     runId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createMagicAutoRunSwipeRequest := *openapiclient.NewCreateMagicAutoRunSwipeRequest() // CreateMagicAutoRunSwipeRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.MagicApi.CreateMagicAutoRunSwipe(context.Background(), runId).Execute()
+    resp, r, err := apiClient.MagicApi.CreateMagicAutoRunSwipe(context.Background(), runId).CreateMagicAutoRunSwipeRequest(createMagicAutoRunSwipeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `MagicApi.CreateMagicAutoRunSwipe``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -259,6 +267,7 @@ Other parameters are passed through a pointer to a apiCreateMagicAutoRunSwipeReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createMagicAutoRunSwipeRequest** | **CreateMagicAutoRunSwipeRequest** |  | 
 
 ### Return type
 
@@ -270,7 +279,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -279,9 +288,9 @@ Name | Type | Description  | Notes
 
 ## CreateMagicScan
 
-> CreateMagicScanResponse CreateMagicScan(ctx).Execute()
+> CreateMagicScanResponse CreateMagicScan(ctx).CreateMagicScanRequest(createMagicScanRequest).Execute()
 
-Run a Magic List image scan.
+Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.
 
 ### Example
 
@@ -296,10 +305,11 @@ import (
 )
 
 func main() {
+    createMagicScanRequest := *openapiclient.NewCreateMagicScanRequest() // CreateMagicScanRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.MagicApi.CreateMagicScan(context.Background()).Execute()
+    resp, r, err := apiClient.MagicApi.CreateMagicScan(context.Background()).CreateMagicScanRequest(createMagicScanRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `MagicApi.CreateMagicScan``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -311,12 +321,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateMagicScanRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMagicScanRequest** | **CreateMagicScanRequest** |  | 
 
 ### Return type
 
@@ -328,7 +342,7 @@ Other parameters are passed through a pointer to a apiCreateMagicScanRequest str
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -337,7 +351,7 @@ Other parameters are passed through a pointer to a apiCreateMagicScanRequest str
 
 ## CreateMagicScanSynthesize
 
-> CreateMagicScanSynthesizeResponse CreateMagicScanSynthesize(ctx, runId).Execute()
+> CreateMagicScanSynthesizeResponse CreateMagicScanSynthesize(ctx, runId).CreateMagicScanSynthesizeRequest(createMagicScanSynthesizeRequest).Execute()
 
 Synthesize a draft from confirmed matches.
 
@@ -355,10 +369,11 @@ import (
 
 func main() {
     runId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createMagicScanSynthesizeRequest := *openapiclient.NewCreateMagicScanSynthesizeRequest() // CreateMagicScanSynthesizeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.MagicApi.CreateMagicScanSynthesize(context.Background(), runId).Execute()
+    resp, r, err := apiClient.MagicApi.CreateMagicScanSynthesize(context.Background(), runId).CreateMagicScanSynthesizeRequest(createMagicScanSynthesizeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `MagicApi.CreateMagicScanSynthesize``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -384,6 +399,7 @@ Other parameters are passed through a pointer to a apiCreateMagicScanSynthesizeR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createMagicScanSynthesizeRequest** | **CreateMagicScanSynthesizeRequest** |  | 
 
 ### Return type
 
@@ -395,7 +411,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

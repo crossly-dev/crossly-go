@@ -5646,7 +5646,7 @@ func (v *NullableGetAnalyticDashboardResponseSellThrough) UnmarshalJSON(src []by
 
 // GetAnalyticDashboardResponseSellThroughCohort struct for GetAnalyticDashboardResponseSellThroughCohort
 type GetAnalyticDashboardResponseSellThroughCohort struct {
-	Window FromTo2 `json:"window"`
+	Window CreateListingTagRenameRequest `json:"window"`
 	MaturityDays float32 `json:"maturityDays"`
 	Rate NullableFloat32 `json:"rate,omitempty"`
 	Sold float32 `json:"sold"`
@@ -5660,7 +5660,7 @@ type GetAnalyticDashboardResponseSellThroughCohort struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetAnalyticDashboardResponseSellThroughCohort(window FromTo2, maturityDays float32, sold float32, n float32, immature float32, delta GetAnalyticOverviewResponseDataKpisNetSalesDelta) *GetAnalyticDashboardResponseSellThroughCohort {
+func NewGetAnalyticDashboardResponseSellThroughCohort(window CreateListingTagRenameRequest, maturityDays float32, sold float32, n float32, immature float32, delta GetAnalyticOverviewResponseDataKpisNetSalesDelta) *GetAnalyticDashboardResponseSellThroughCohort {
 	this := GetAnalyticDashboardResponseSellThroughCohort{}
 	this.Window = window
 	this.MaturityDays = maturityDays
@@ -5680,9 +5680,9 @@ func NewGetAnalyticDashboardResponseSellThroughCohortWithDefaults() *GetAnalytic
 }
 
 // GetWindow returns the Window field value
-func (o *GetAnalyticDashboardResponseSellThroughCohort) GetWindow() FromTo2 {
+func (o *GetAnalyticDashboardResponseSellThroughCohort) GetWindow() CreateListingTagRenameRequest {
 	if o == nil {
-		var ret FromTo2
+		var ret CreateListingTagRenameRequest
 		return ret
 	}
 
@@ -5691,7 +5691,7 @@ func (o *GetAnalyticDashboardResponseSellThroughCohort) GetWindow() FromTo2 {
 
 // GetWindowOk returns a tuple with the Window field value
 // and a boolean to check if the value has been set.
-func (o *GetAnalyticDashboardResponseSellThroughCohort) GetWindowOk() (*FromTo2, bool) {
+func (o *GetAnalyticDashboardResponseSellThroughCohort) GetWindowOk() (*CreateListingTagRenameRequest, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -5699,7 +5699,7 @@ func (o *GetAnalyticDashboardResponseSellThroughCohort) GetWindowOk() (*FromTo2,
 }
 
 // SetWindow sets field value
-func (o *GetAnalyticDashboardResponseSellThroughCohort) SetWindow(v FromTo2) {
+func (o *GetAnalyticDashboardResponseSellThroughCohort) SetWindow(v CreateListingTagRenameRequest) {
 	o.Window = v
 }
 
@@ -6699,9 +6699,9 @@ type GetAnalyticExperimentByIdResponseData struct {
 	Id string `json:"id"`
 	Name string `json:"name"`
 	Status string `json:"status"`
+	Kind string `json:"kind"`
 	Field string `json:"field"`
 	StartedAt NullableString `json:"startedAt,omitempty"`
-	Kind string `json:"kind"`
 	Verdict string `json:"verdict"`
 	PrimaryMetric string `json:"primaryMetric"`
 	DaysRunning float32 `json:"daysRunning"`
@@ -6712,7 +6712,7 @@ type GetAnalyticExperimentByIdResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetAnalyticExperimentByIdResponseData(arms []GetAnalyticExperimentByIdResponseDataArms, primary []GetAnalyticExperimentByIdResponseDataPrimary, guardrails []GetAnalyticExperimentByIdResponseDataPrimary, daily []AnalyticExperimentResponseDataDaily, recommendation AnalyticExperimentResponseDataRecommendation, id string, name string, status string, field string, kind string, verdict string, primaryMetric string, daysRunning float32) *GetAnalyticExperimentByIdResponseData {
+func NewGetAnalyticExperimentByIdResponseData(arms []GetAnalyticExperimentByIdResponseDataArms, primary []GetAnalyticExperimentByIdResponseDataPrimary, guardrails []GetAnalyticExperimentByIdResponseDataPrimary, daily []AnalyticExperimentResponseDataDaily, recommendation AnalyticExperimentResponseDataRecommendation, id string, name string, status string, kind string, field string, verdict string, primaryMetric string, daysRunning float32) *GetAnalyticExperimentByIdResponseData {
 	this := GetAnalyticExperimentByIdResponseData{}
 	this.Arms = arms
 	this.Primary = primary
@@ -6722,8 +6722,8 @@ func NewGetAnalyticExperimentByIdResponseData(arms []GetAnalyticExperimentByIdRe
 	this.Id = id
 	this.Name = name
 	this.Status = status
-	this.Field = field
 	this.Kind = kind
+	this.Field = field
 	this.Verdict = verdict
 	this.PrimaryMetric = primaryMetric
 	this.DaysRunning = daysRunning
@@ -7224,6 +7224,30 @@ func (o *GetAnalyticExperimentByIdResponseData) SetStatus(v string) {
 	o.Status = v
 }
 
+// GetKind returns the Kind field value
+func (o *GetAnalyticExperimentByIdResponseData) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *GetAnalyticExperimentByIdResponseData) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *GetAnalyticExperimentByIdResponseData) SetKind(v string) {
+	o.Kind = v
+}
+
 // GetField returns the Field field value
 func (o *GetAnalyticExperimentByIdResponseData) GetField() string {
 	if o == nil {
@@ -7288,30 +7312,6 @@ func (o *GetAnalyticExperimentByIdResponseData) SetStartedAtNil() {
 // UnsetStartedAt ensures that no value is present for StartedAt, not even an explicit nil
 func (o *GetAnalyticExperimentByIdResponseData) UnsetStartedAt() {
 	o.StartedAt.Unset()
-}
-
-// GetKind returns the Kind field value
-func (o *GetAnalyticExperimentByIdResponseData) GetKind() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Kind
-}
-
-// GetKindOk returns a tuple with the Kind field value
-// and a boolean to check if the value has been set.
-func (o *GetAnalyticExperimentByIdResponseData) GetKindOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Kind, true
-}
-
-// SetKind sets field value
-func (o *GetAnalyticExperimentByIdResponseData) SetKind(v string) {
-	o.Kind = v
 }
 
 // GetVerdict returns the Verdict field value
@@ -7476,13 +7476,13 @@ func (o GetAnalyticExperimentByIdResponseData) MarshalJSON() ([]byte, error) {
 		toSerialize["status"] = o.Status
 	}
 	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
 		toSerialize["field"] = o.Field
 	}
 	if o.StartedAt.IsSet() {
 		toSerialize["startedAt"] = o.StartedAt.Get()
-	}
-	if true {
-		toSerialize["kind"] = o.Kind
 	}
 	if true {
 		toSerialize["verdict"] = o.Verdict

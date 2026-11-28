@@ -15,6 +15,1115 @@ import (
 	"time"
 )
 
+// CreateAutomationRuleImportRequest struct for CreateAutomationRuleImportRequest
+type CreateAutomationRuleImportRequest struct {
+	SchemaVersion float32 `json:"schemaVersion"`
+	Name *string `json:"name,omitempty"`
+	Trigger *CreateAutomationRuleImportRequestOneOfTrigger `json:"trigger,omitempty"`
+	Action *CreateAutomationRuleImportRequestOneOfTrigger `json:"action,omitempty"`
+	Schema *string `json:"$schema,omitempty"`
+	Description *string `json:"description,omitempty"`
+	Condition *CreateAutomationRuleImportRequestOneOfTrigger `json:"condition,omitempty"`
+	Platforms []string `json:"platforms,omitempty"`
+	Metadata *CreateAutomationRuleImportRequestOneOfMetadata `json:"metadata,omitempty"`
+	Recipes []CreateAutomationRuleImportRequestOneOf1Recipes `json:"recipes,omitempty"`
+	ExportedAt *string `json:"exportedAt,omitempty"`
+}
+
+// NewCreateAutomationRuleImportRequest instantiates a new CreateAutomationRuleImportRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAutomationRuleImportRequest(schemaVersion float32) *CreateAutomationRuleImportRequest {
+	this := CreateAutomationRuleImportRequest{}
+	this.SchemaVersion = schemaVersion
+	return &this
+}
+
+// NewCreateAutomationRuleImportRequestWithDefaults instantiates a new CreateAutomationRuleImportRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAutomationRuleImportRequestWithDefaults() *CreateAutomationRuleImportRequest {
+	this := CreateAutomationRuleImportRequest{}
+	return &this
+}
+
+// GetSchemaVersion returns the SchemaVersion field value
+func (o *CreateAutomationRuleImportRequest) GetSchemaVersion() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.SchemaVersion
+}
+
+// GetSchemaVersionOk returns a tuple with the SchemaVersion field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequest) GetSchemaVersionOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SchemaVersion, true
+}
+
+// SetSchemaVersion sets field value
+func (o *CreateAutomationRuleImportRequest) SetSchemaVersion(v float32) {
+	o.SchemaVersion = v
+}
+
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequest) GetName() string {
+	if o == nil || o.Name == nil {
+		var ret string
+		return ret
+	}
+	return *o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequest) GetNameOk() (*string, bool) {
+	if o == nil || o.Name == nil {
+		return nil, false
+	}
+	return o.Name, true
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequest) HasName() bool {
+	if o != nil && o.Name != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *CreateAutomationRuleImportRequest) SetName(v string) {
+	o.Name = &v
+}
+
+// GetTrigger returns the Trigger field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequest) GetTrigger() CreateAutomationRuleImportRequestOneOfTrigger {
+	if o == nil || o.Trigger == nil {
+		var ret CreateAutomationRuleImportRequestOneOfTrigger
+		return ret
+	}
+	return *o.Trigger
+}
+
+// GetTriggerOk returns a tuple with the Trigger field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequest) GetTriggerOk() (*CreateAutomationRuleImportRequestOneOfTrigger, bool) {
+	if o == nil || o.Trigger == nil {
+		return nil, false
+	}
+	return o.Trigger, true
+}
+
+// HasTrigger returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequest) HasTrigger() bool {
+	if o != nil && o.Trigger != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTrigger gets a reference to the given CreateAutomationRuleImportRequestOneOfTrigger and assigns it to the Trigger field.
+func (o *CreateAutomationRuleImportRequest) SetTrigger(v CreateAutomationRuleImportRequestOneOfTrigger) {
+	o.Trigger = &v
+}
+
+// GetAction returns the Action field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequest) GetAction() CreateAutomationRuleImportRequestOneOfTrigger {
+	if o == nil || o.Action == nil {
+		var ret CreateAutomationRuleImportRequestOneOfTrigger
+		return ret
+	}
+	return *o.Action
+}
+
+// GetActionOk returns a tuple with the Action field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequest) GetActionOk() (*CreateAutomationRuleImportRequestOneOfTrigger, bool) {
+	if o == nil || o.Action == nil {
+		return nil, false
+	}
+	return o.Action, true
+}
+
+// HasAction returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequest) HasAction() bool {
+	if o != nil && o.Action != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAction gets a reference to the given CreateAutomationRuleImportRequestOneOfTrigger and assigns it to the Action field.
+func (o *CreateAutomationRuleImportRequest) SetAction(v CreateAutomationRuleImportRequestOneOfTrigger) {
+	o.Action = &v
+}
+
+// GetSchema returns the Schema field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequest) GetSchema() string {
+	if o == nil || o.Schema == nil {
+		var ret string
+		return ret
+	}
+	return *o.Schema
+}
+
+// GetSchemaOk returns a tuple with the Schema field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequest) GetSchemaOk() (*string, bool) {
+	if o == nil || o.Schema == nil {
+		return nil, false
+	}
+	return o.Schema, true
+}
+
+// HasSchema returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequest) HasSchema() bool {
+	if o != nil && o.Schema != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSchema gets a reference to the given string and assigns it to the Schema field.
+func (o *CreateAutomationRuleImportRequest) SetSchema(v string) {
+	o.Schema = &v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequest) GetDescription() string {
+	if o == nil || o.Description == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil || o.Description == nil {
+		return nil, false
+	}
+	return o.Description, true
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequest) HasDescription() bool {
+	if o != nil && o.Description != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given string and assigns it to the Description field.
+func (o *CreateAutomationRuleImportRequest) SetDescription(v string) {
+	o.Description = &v
+}
+
+// GetCondition returns the Condition field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequest) GetCondition() CreateAutomationRuleImportRequestOneOfTrigger {
+	if o == nil || o.Condition == nil {
+		var ret CreateAutomationRuleImportRequestOneOfTrigger
+		return ret
+	}
+	return *o.Condition
+}
+
+// GetConditionOk returns a tuple with the Condition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequest) GetConditionOk() (*CreateAutomationRuleImportRequestOneOfTrigger, bool) {
+	if o == nil || o.Condition == nil {
+		return nil, false
+	}
+	return o.Condition, true
+}
+
+// HasCondition returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequest) HasCondition() bool {
+	if o != nil && o.Condition != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCondition gets a reference to the given CreateAutomationRuleImportRequestOneOfTrigger and assigns it to the Condition field.
+func (o *CreateAutomationRuleImportRequest) SetCondition(v CreateAutomationRuleImportRequestOneOfTrigger) {
+	o.Condition = &v
+}
+
+// GetPlatforms returns the Platforms field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequest) GetPlatforms() []string {
+	if o == nil || o.Platforms == nil {
+		var ret []string
+		return ret
+	}
+	return o.Platforms
+}
+
+// GetPlatformsOk returns a tuple with the Platforms field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequest) GetPlatformsOk() ([]string, bool) {
+	if o == nil || o.Platforms == nil {
+		return nil, false
+	}
+	return o.Platforms, true
+}
+
+// HasPlatforms returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequest) HasPlatforms() bool {
+	if o != nil && o.Platforms != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPlatforms gets a reference to the given []string and assigns it to the Platforms field.
+func (o *CreateAutomationRuleImportRequest) SetPlatforms(v []string) {
+	o.Platforms = v
+}
+
+// GetMetadata returns the Metadata field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequest) GetMetadata() CreateAutomationRuleImportRequestOneOfMetadata {
+	if o == nil || o.Metadata == nil {
+		var ret CreateAutomationRuleImportRequestOneOfMetadata
+		return ret
+	}
+	return *o.Metadata
+}
+
+// GetMetadataOk returns a tuple with the Metadata field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequest) GetMetadataOk() (*CreateAutomationRuleImportRequestOneOfMetadata, bool) {
+	if o == nil || o.Metadata == nil {
+		return nil, false
+	}
+	return o.Metadata, true
+}
+
+// HasMetadata returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequest) HasMetadata() bool {
+	if o != nil && o.Metadata != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMetadata gets a reference to the given CreateAutomationRuleImportRequestOneOfMetadata and assigns it to the Metadata field.
+func (o *CreateAutomationRuleImportRequest) SetMetadata(v CreateAutomationRuleImportRequestOneOfMetadata) {
+	o.Metadata = &v
+}
+
+// GetRecipes returns the Recipes field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequest) GetRecipes() []CreateAutomationRuleImportRequestOneOf1Recipes {
+	if o == nil || o.Recipes == nil {
+		var ret []CreateAutomationRuleImportRequestOneOf1Recipes
+		return ret
+	}
+	return o.Recipes
+}
+
+// GetRecipesOk returns a tuple with the Recipes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequest) GetRecipesOk() ([]CreateAutomationRuleImportRequestOneOf1Recipes, bool) {
+	if o == nil || o.Recipes == nil {
+		return nil, false
+	}
+	return o.Recipes, true
+}
+
+// HasRecipes returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequest) HasRecipes() bool {
+	if o != nil && o.Recipes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRecipes gets a reference to the given []CreateAutomationRuleImportRequestOneOf1Recipes and assigns it to the Recipes field.
+func (o *CreateAutomationRuleImportRequest) SetRecipes(v []CreateAutomationRuleImportRequestOneOf1Recipes) {
+	o.Recipes = v
+}
+
+// GetExportedAt returns the ExportedAt field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequest) GetExportedAt() string {
+	if o == nil || o.ExportedAt == nil {
+		var ret string
+		return ret
+	}
+	return *o.ExportedAt
+}
+
+// GetExportedAtOk returns a tuple with the ExportedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequest) GetExportedAtOk() (*string, bool) {
+	if o == nil || o.ExportedAt == nil {
+		return nil, false
+	}
+	return o.ExportedAt, true
+}
+
+// HasExportedAt returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequest) HasExportedAt() bool {
+	if o != nil && o.ExportedAt != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExportedAt gets a reference to the given string and assigns it to the ExportedAt field.
+func (o *CreateAutomationRuleImportRequest) SetExportedAt(v string) {
+	o.ExportedAt = &v
+}
+
+func (o CreateAutomationRuleImportRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["schemaVersion"] = o.SchemaVersion
+	}
+	if o.Name != nil {
+		toSerialize["name"] = o.Name
+	}
+	if o.Trigger != nil {
+		toSerialize["trigger"] = o.Trigger
+	}
+	if o.Action != nil {
+		toSerialize["action"] = o.Action
+	}
+	if o.Schema != nil {
+		toSerialize["$schema"] = o.Schema
+	}
+	if o.Description != nil {
+		toSerialize["description"] = o.Description
+	}
+	if o.Condition != nil {
+		toSerialize["condition"] = o.Condition
+	}
+	if o.Platforms != nil {
+		toSerialize["platforms"] = o.Platforms
+	}
+	if o.Metadata != nil {
+		toSerialize["metadata"] = o.Metadata
+	}
+	if o.Recipes != nil {
+		toSerialize["recipes"] = o.Recipes
+	}
+	if o.ExportedAt != nil {
+		toSerialize["exportedAt"] = o.ExportedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAutomationRuleImportRequest struct {
+	value *CreateAutomationRuleImportRequest
+	isSet bool
+}
+
+func (v NullableCreateAutomationRuleImportRequest) Get() *CreateAutomationRuleImportRequest {
+	return v.value
+}
+
+func (v *NullableCreateAutomationRuleImportRequest) Set(val *CreateAutomationRuleImportRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAutomationRuleImportRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAutomationRuleImportRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAutomationRuleImportRequest(val *CreateAutomationRuleImportRequest) *NullableCreateAutomationRuleImportRequest {
+	return &NullableCreateAutomationRuleImportRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateAutomationRuleImportRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAutomationRuleImportRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateAutomationRuleImportRequestOneOf1Recipes struct for CreateAutomationRuleImportRequestOneOf1Recipes
+type CreateAutomationRuleImportRequestOneOf1Recipes struct {
+	SchemaVersion float32 `json:"schemaVersion"`
+	Name string `json:"name"`
+	Trigger map[string]interface{} `json:"trigger"`
+	Action map[string]interface{} `json:"action"`
+	// Optional reference to the public schema URL — purely cosmetic.
+	Schema *string `json:"$schema,omitempty"`
+	Description *string `json:"description,omitempty"`
+	// Omit or set `type: 'none'` to fire on every match.
+	Condition map[string]interface{} `json:"condition,omitempty"`
+	Platforms []string `json:"platforms,omitempty"`
+	// Community-library metadata. Server ignores; UI may render.
+	Metadata map[string]interface{} `json:"metadata,omitempty"`
+}
+
+// NewCreateAutomationRuleImportRequestOneOf1Recipes instantiates a new CreateAutomationRuleImportRequestOneOf1Recipes object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAutomationRuleImportRequestOneOf1Recipes(schemaVersion float32, name string, trigger map[string]interface{}, action map[string]interface{}) *CreateAutomationRuleImportRequestOneOf1Recipes {
+	this := CreateAutomationRuleImportRequestOneOf1Recipes{}
+	this.SchemaVersion = schemaVersion
+	this.Name = name
+	this.Trigger = trigger
+	this.Action = action
+	return &this
+}
+
+// NewCreateAutomationRuleImportRequestOneOf1RecipesWithDefaults instantiates a new CreateAutomationRuleImportRequestOneOf1Recipes object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAutomationRuleImportRequestOneOf1RecipesWithDefaults() *CreateAutomationRuleImportRequestOneOf1Recipes {
+	this := CreateAutomationRuleImportRequestOneOf1Recipes{}
+	return &this
+}
+
+// GetSchemaVersion returns the SchemaVersion field value
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetSchemaVersion() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.SchemaVersion
+}
+
+// GetSchemaVersionOk returns a tuple with the SchemaVersion field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetSchemaVersionOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SchemaVersion, true
+}
+
+// SetSchemaVersion sets field value
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) SetSchemaVersion(v float32) {
+	o.SchemaVersion = v
+}
+
+// GetName returns the Name field value
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) SetName(v string) {
+	o.Name = v
+}
+
+// GetTrigger returns the Trigger field value
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetTrigger() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Trigger
+}
+
+// GetTriggerOk returns a tuple with the Trigger field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetTriggerOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Trigger, true
+}
+
+// SetTrigger sets field value
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) SetTrigger(v map[string]interface{}) {
+	o.Trigger = v
+}
+
+// GetAction returns the Action field value
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetAction() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Action
+}
+
+// GetActionOk returns a tuple with the Action field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetActionOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Action, true
+}
+
+// SetAction sets field value
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) SetAction(v map[string]interface{}) {
+	o.Action = v
+}
+
+// GetSchema returns the Schema field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetSchema() string {
+	if o == nil || o.Schema == nil {
+		var ret string
+		return ret
+	}
+	return *o.Schema
+}
+
+// GetSchemaOk returns a tuple with the Schema field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetSchemaOk() (*string, bool) {
+	if o == nil || o.Schema == nil {
+		return nil, false
+	}
+	return o.Schema, true
+}
+
+// HasSchema returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) HasSchema() bool {
+	if o != nil && o.Schema != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSchema gets a reference to the given string and assigns it to the Schema field.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) SetSchema(v string) {
+	o.Schema = &v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetDescription() string {
+	if o == nil || o.Description == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetDescriptionOk() (*string, bool) {
+	if o == nil || o.Description == nil {
+		return nil, false
+	}
+	return o.Description, true
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) HasDescription() bool {
+	if o != nil && o.Description != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given string and assigns it to the Description field.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) SetDescription(v string) {
+	o.Description = &v
+}
+
+// GetCondition returns the Condition field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetCondition() map[string]interface{} {
+	if o == nil || o.Condition == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Condition
+}
+
+// GetConditionOk returns a tuple with the Condition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetConditionOk() (map[string]interface{}, bool) {
+	if o == nil || o.Condition == nil {
+		return nil, false
+	}
+	return o.Condition, true
+}
+
+// HasCondition returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) HasCondition() bool {
+	if o != nil && o.Condition != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCondition gets a reference to the given map[string]interface{} and assigns it to the Condition field.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) SetCondition(v map[string]interface{}) {
+	o.Condition = v
+}
+
+// GetPlatforms returns the Platforms field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetPlatforms() []string {
+	if o == nil || o.Platforms == nil {
+		var ret []string
+		return ret
+	}
+	return o.Platforms
+}
+
+// GetPlatformsOk returns a tuple with the Platforms field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetPlatformsOk() ([]string, bool) {
+	if o == nil || o.Platforms == nil {
+		return nil, false
+	}
+	return o.Platforms, true
+}
+
+// HasPlatforms returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) HasPlatforms() bool {
+	if o != nil && o.Platforms != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPlatforms gets a reference to the given []string and assigns it to the Platforms field.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) SetPlatforms(v []string) {
+	o.Platforms = v
+}
+
+// GetMetadata returns the Metadata field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetMetadata() map[string]interface{} {
+	if o == nil || o.Metadata == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Metadata
+}
+
+// GetMetadataOk returns a tuple with the Metadata field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) GetMetadataOk() (map[string]interface{}, bool) {
+	if o == nil || o.Metadata == nil {
+		return nil, false
+	}
+	return o.Metadata, true
+}
+
+// HasMetadata returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) HasMetadata() bool {
+	if o != nil && o.Metadata != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMetadata gets a reference to the given map[string]interface{} and assigns it to the Metadata field.
+func (o *CreateAutomationRuleImportRequestOneOf1Recipes) SetMetadata(v map[string]interface{}) {
+	o.Metadata = v
+}
+
+func (o CreateAutomationRuleImportRequestOneOf1Recipes) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["schemaVersion"] = o.SchemaVersion
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["trigger"] = o.Trigger
+	}
+	if true {
+		toSerialize["action"] = o.Action
+	}
+	if o.Schema != nil {
+		toSerialize["$schema"] = o.Schema
+	}
+	if o.Description != nil {
+		toSerialize["description"] = o.Description
+	}
+	if o.Condition != nil {
+		toSerialize["condition"] = o.Condition
+	}
+	if o.Platforms != nil {
+		toSerialize["platforms"] = o.Platforms
+	}
+	if o.Metadata != nil {
+		toSerialize["metadata"] = o.Metadata
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAutomationRuleImportRequestOneOf1Recipes struct {
+	value *CreateAutomationRuleImportRequestOneOf1Recipes
+	isSet bool
+}
+
+func (v NullableCreateAutomationRuleImportRequestOneOf1Recipes) Get() *CreateAutomationRuleImportRequestOneOf1Recipes {
+	return v.value
+}
+
+func (v *NullableCreateAutomationRuleImportRequestOneOf1Recipes) Set(val *CreateAutomationRuleImportRequestOneOf1Recipes) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAutomationRuleImportRequestOneOf1Recipes) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAutomationRuleImportRequestOneOf1Recipes) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAutomationRuleImportRequestOneOf1Recipes(val *CreateAutomationRuleImportRequestOneOf1Recipes) *NullableCreateAutomationRuleImportRequestOneOf1Recipes {
+	return &NullableCreateAutomationRuleImportRequestOneOf1Recipes{value: val, isSet: true}
+}
+
+func (v NullableCreateAutomationRuleImportRequestOneOf1Recipes) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAutomationRuleImportRequestOneOf1Recipes) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateAutomationRuleImportRequestOneOfMetadata Community-library metadata. Server ignores; UI may render.
+type CreateAutomationRuleImportRequestOneOfMetadata struct {
+	Author *string `json:"author,omitempty"`
+	SourceUrl *string `json:"sourceUrl,omitempty"`
+	Tags []string `json:"tags,omitempty"`
+}
+
+// NewCreateAutomationRuleImportRequestOneOfMetadata instantiates a new CreateAutomationRuleImportRequestOneOfMetadata object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAutomationRuleImportRequestOneOfMetadata() *CreateAutomationRuleImportRequestOneOfMetadata {
+	this := CreateAutomationRuleImportRequestOneOfMetadata{}
+	return &this
+}
+
+// NewCreateAutomationRuleImportRequestOneOfMetadataWithDefaults instantiates a new CreateAutomationRuleImportRequestOneOfMetadata object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAutomationRuleImportRequestOneOfMetadataWithDefaults() *CreateAutomationRuleImportRequestOneOfMetadata {
+	this := CreateAutomationRuleImportRequestOneOfMetadata{}
+	return &this
+}
+
+// GetAuthor returns the Author field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequestOneOfMetadata) GetAuthor() string {
+	if o == nil || o.Author == nil {
+		var ret string
+		return ret
+	}
+	return *o.Author
+}
+
+// GetAuthorOk returns a tuple with the Author field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequestOneOfMetadata) GetAuthorOk() (*string, bool) {
+	if o == nil || o.Author == nil {
+		return nil, false
+	}
+	return o.Author, true
+}
+
+// HasAuthor returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequestOneOfMetadata) HasAuthor() bool {
+	if o != nil && o.Author != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthor gets a reference to the given string and assigns it to the Author field.
+func (o *CreateAutomationRuleImportRequestOneOfMetadata) SetAuthor(v string) {
+	o.Author = &v
+}
+
+// GetSourceUrl returns the SourceUrl field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequestOneOfMetadata) GetSourceUrl() string {
+	if o == nil || o.SourceUrl == nil {
+		var ret string
+		return ret
+	}
+	return *o.SourceUrl
+}
+
+// GetSourceUrlOk returns a tuple with the SourceUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequestOneOfMetadata) GetSourceUrlOk() (*string, bool) {
+	if o == nil || o.SourceUrl == nil {
+		return nil, false
+	}
+	return o.SourceUrl, true
+}
+
+// HasSourceUrl returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequestOneOfMetadata) HasSourceUrl() bool {
+	if o != nil && o.SourceUrl != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceUrl gets a reference to the given string and assigns it to the SourceUrl field.
+func (o *CreateAutomationRuleImportRequestOneOfMetadata) SetSourceUrl(v string) {
+	o.SourceUrl = &v
+}
+
+// GetTags returns the Tags field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequestOneOfMetadata) GetTags() []string {
+	if o == nil || o.Tags == nil {
+		var ret []string
+		return ret
+	}
+	return o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequestOneOfMetadata) GetTagsOk() ([]string, bool) {
+	if o == nil || o.Tags == nil {
+		return nil, false
+	}
+	return o.Tags, true
+}
+
+// HasTags returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequestOneOfMetadata) HasTags() bool {
+	if o != nil && o.Tags != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTags gets a reference to the given []string and assigns it to the Tags field.
+func (o *CreateAutomationRuleImportRequestOneOfMetadata) SetTags(v []string) {
+	o.Tags = v
+}
+
+func (o CreateAutomationRuleImportRequestOneOfMetadata) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Author != nil {
+		toSerialize["author"] = o.Author
+	}
+	if o.SourceUrl != nil {
+		toSerialize["sourceUrl"] = o.SourceUrl
+	}
+	if o.Tags != nil {
+		toSerialize["tags"] = o.Tags
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAutomationRuleImportRequestOneOfMetadata struct {
+	value *CreateAutomationRuleImportRequestOneOfMetadata
+	isSet bool
+}
+
+func (v NullableCreateAutomationRuleImportRequestOneOfMetadata) Get() *CreateAutomationRuleImportRequestOneOfMetadata {
+	return v.value
+}
+
+func (v *NullableCreateAutomationRuleImportRequestOneOfMetadata) Set(val *CreateAutomationRuleImportRequestOneOfMetadata) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAutomationRuleImportRequestOneOfMetadata) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAutomationRuleImportRequestOneOfMetadata) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAutomationRuleImportRequestOneOfMetadata(val *CreateAutomationRuleImportRequestOneOfMetadata) *NullableCreateAutomationRuleImportRequestOneOfMetadata {
+	return &NullableCreateAutomationRuleImportRequestOneOfMetadata{value: val, isSet: true}
+}
+
+func (v NullableCreateAutomationRuleImportRequestOneOfMetadata) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAutomationRuleImportRequestOneOfMetadata) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateAutomationRuleImportRequestOneOfTrigger struct for CreateAutomationRuleImportRequestOneOfTrigger
+type CreateAutomationRuleImportRequestOneOfTrigger struct {
+	Type string `json:"type"`
+	Config map[string]interface{} `json:"config,omitempty"`
+}
+
+// NewCreateAutomationRuleImportRequestOneOfTrigger instantiates a new CreateAutomationRuleImportRequestOneOfTrigger object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAutomationRuleImportRequestOneOfTrigger(type_ string) *CreateAutomationRuleImportRequestOneOfTrigger {
+	this := CreateAutomationRuleImportRequestOneOfTrigger{}
+	this.Type = type_
+	return &this
+}
+
+// NewCreateAutomationRuleImportRequestOneOfTriggerWithDefaults instantiates a new CreateAutomationRuleImportRequestOneOfTrigger object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAutomationRuleImportRequestOneOfTriggerWithDefaults() *CreateAutomationRuleImportRequestOneOfTrigger {
+	this := CreateAutomationRuleImportRequestOneOfTrigger{}
+	return &this
+}
+
+// GetType returns the Type field value
+func (o *CreateAutomationRuleImportRequestOneOfTrigger) GetType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequestOneOfTrigger) GetTypeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Type, true
+}
+
+// SetType sets field value
+func (o *CreateAutomationRuleImportRequestOneOfTrigger) SetType(v string) {
+	o.Type = v
+}
+
+// GetConfig returns the Config field value if set, zero value otherwise.
+func (o *CreateAutomationRuleImportRequestOneOfTrigger) GetConfig() map[string]interface{} {
+	if o == nil || o.Config == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Config
+}
+
+// GetConfigOk returns a tuple with the Config field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleImportRequestOneOfTrigger) GetConfigOk() (map[string]interface{}, bool) {
+	if o == nil || o.Config == nil {
+		return nil, false
+	}
+	return o.Config, true
+}
+
+// HasConfig returns a boolean if a field has been set.
+func (o *CreateAutomationRuleImportRequestOneOfTrigger) HasConfig() bool {
+	if o != nil && o.Config != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetConfig gets a reference to the given map[string]interface{} and assigns it to the Config field.
+func (o *CreateAutomationRuleImportRequestOneOfTrigger) SetConfig(v map[string]interface{}) {
+	o.Config = v
+}
+
+func (o CreateAutomationRuleImportRequestOneOfTrigger) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["type"] = o.Type
+	}
+	if o.Config != nil {
+		toSerialize["config"] = o.Config
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAutomationRuleImportRequestOneOfTrigger struct {
+	value *CreateAutomationRuleImportRequestOneOfTrigger
+	isSet bool
+}
+
+func (v NullableCreateAutomationRuleImportRequestOneOfTrigger) Get() *CreateAutomationRuleImportRequestOneOfTrigger {
+	return v.value
+}
+
+func (v *NullableCreateAutomationRuleImportRequestOneOfTrigger) Set(val *CreateAutomationRuleImportRequestOneOfTrigger) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAutomationRuleImportRequestOneOfTrigger) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAutomationRuleImportRequestOneOfTrigger) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAutomationRuleImportRequestOneOfTrigger(val *CreateAutomationRuleImportRequestOneOfTrigger) *NullableCreateAutomationRuleImportRequestOneOfTrigger {
+	return &NullableCreateAutomationRuleImportRequestOneOfTrigger{value: val, isSet: true}
+}
+
+func (v NullableCreateAutomationRuleImportRequestOneOfTrigger) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAutomationRuleImportRequestOneOfTrigger) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateAutomationRuleImportResponse struct for CreateAutomationRuleImportResponse
 type CreateAutomationRuleImportResponse struct {
 	Created []IdName `json:"created"`
@@ -371,6 +1480,457 @@ func (v NullableCreateAutomationRuleRunNowResponse) MarshalJSON() ([]byte, error
 }
 
 func (v *NullableCreateAutomationRuleRunNowResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateAutomationRuleValidateRecipeRequest struct for CreateAutomationRuleValidateRecipeRequest
+type CreateAutomationRuleValidateRecipeRequest struct {
+	SchemaVersion float32 `json:"schemaVersion"`
+	Name *string `json:"name,omitempty"`
+	Trigger *CreateAutomationRuleImportRequestOneOfTrigger `json:"trigger,omitempty"`
+	Action *CreateAutomationRuleImportRequestOneOfTrigger `json:"action,omitempty"`
+	Schema *string `json:"$schema,omitempty"`
+	Description *string `json:"description,omitempty"`
+	Condition *CreateAutomationRuleImportRequestOneOfTrigger `json:"condition,omitempty"`
+	Platforms []string `json:"platforms,omitempty"`
+	Metadata *CreateAutomationRuleImportRequestOneOfMetadata `json:"metadata,omitempty"`
+	Recipes []CreateAutomationRuleImportRequestOneOf1Recipes `json:"recipes,omitempty"`
+	ExportedAt *string `json:"exportedAt,omitempty"`
+}
+
+// NewCreateAutomationRuleValidateRecipeRequest instantiates a new CreateAutomationRuleValidateRecipeRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateAutomationRuleValidateRecipeRequest(schemaVersion float32) *CreateAutomationRuleValidateRecipeRequest {
+	this := CreateAutomationRuleValidateRecipeRequest{}
+	this.SchemaVersion = schemaVersion
+	return &this
+}
+
+// NewCreateAutomationRuleValidateRecipeRequestWithDefaults instantiates a new CreateAutomationRuleValidateRecipeRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateAutomationRuleValidateRecipeRequestWithDefaults() *CreateAutomationRuleValidateRecipeRequest {
+	this := CreateAutomationRuleValidateRecipeRequest{}
+	return &this
+}
+
+// GetSchemaVersion returns the SchemaVersion field value
+func (o *CreateAutomationRuleValidateRecipeRequest) GetSchemaVersion() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.SchemaVersion
+}
+
+// GetSchemaVersionOk returns a tuple with the SchemaVersion field value
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetSchemaVersionOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SchemaVersion, true
+}
+
+// SetSchemaVersion sets field value
+func (o *CreateAutomationRuleValidateRecipeRequest) SetSchemaVersion(v float32) {
+	o.SchemaVersion = v
+}
+
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetName() string {
+	if o == nil || o.Name == nil {
+		var ret string
+		return ret
+	}
+	return *o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetNameOk() (*string, bool) {
+	if o == nil || o.Name == nil {
+		return nil, false
+	}
+	return o.Name, true
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) HasName() bool {
+	if o != nil && o.Name != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *CreateAutomationRuleValidateRecipeRequest) SetName(v string) {
+	o.Name = &v
+}
+
+// GetTrigger returns the Trigger field value if set, zero value otherwise.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetTrigger() CreateAutomationRuleImportRequestOneOfTrigger {
+	if o == nil || o.Trigger == nil {
+		var ret CreateAutomationRuleImportRequestOneOfTrigger
+		return ret
+	}
+	return *o.Trigger
+}
+
+// GetTriggerOk returns a tuple with the Trigger field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetTriggerOk() (*CreateAutomationRuleImportRequestOneOfTrigger, bool) {
+	if o == nil || o.Trigger == nil {
+		return nil, false
+	}
+	return o.Trigger, true
+}
+
+// HasTrigger returns a boolean if a field has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) HasTrigger() bool {
+	if o != nil && o.Trigger != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTrigger gets a reference to the given CreateAutomationRuleImportRequestOneOfTrigger and assigns it to the Trigger field.
+func (o *CreateAutomationRuleValidateRecipeRequest) SetTrigger(v CreateAutomationRuleImportRequestOneOfTrigger) {
+	o.Trigger = &v
+}
+
+// GetAction returns the Action field value if set, zero value otherwise.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetAction() CreateAutomationRuleImportRequestOneOfTrigger {
+	if o == nil || o.Action == nil {
+		var ret CreateAutomationRuleImportRequestOneOfTrigger
+		return ret
+	}
+	return *o.Action
+}
+
+// GetActionOk returns a tuple with the Action field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetActionOk() (*CreateAutomationRuleImportRequestOneOfTrigger, bool) {
+	if o == nil || o.Action == nil {
+		return nil, false
+	}
+	return o.Action, true
+}
+
+// HasAction returns a boolean if a field has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) HasAction() bool {
+	if o != nil && o.Action != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAction gets a reference to the given CreateAutomationRuleImportRequestOneOfTrigger and assigns it to the Action field.
+func (o *CreateAutomationRuleValidateRecipeRequest) SetAction(v CreateAutomationRuleImportRequestOneOfTrigger) {
+	o.Action = &v
+}
+
+// GetSchema returns the Schema field value if set, zero value otherwise.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetSchema() string {
+	if o == nil || o.Schema == nil {
+		var ret string
+		return ret
+	}
+	return *o.Schema
+}
+
+// GetSchemaOk returns a tuple with the Schema field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetSchemaOk() (*string, bool) {
+	if o == nil || o.Schema == nil {
+		return nil, false
+	}
+	return o.Schema, true
+}
+
+// HasSchema returns a boolean if a field has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) HasSchema() bool {
+	if o != nil && o.Schema != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSchema gets a reference to the given string and assigns it to the Schema field.
+func (o *CreateAutomationRuleValidateRecipeRequest) SetSchema(v string) {
+	o.Schema = &v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetDescription() string {
+	if o == nil || o.Description == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil || o.Description == nil {
+		return nil, false
+	}
+	return o.Description, true
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) HasDescription() bool {
+	if o != nil && o.Description != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given string and assigns it to the Description field.
+func (o *CreateAutomationRuleValidateRecipeRequest) SetDescription(v string) {
+	o.Description = &v
+}
+
+// GetCondition returns the Condition field value if set, zero value otherwise.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetCondition() CreateAutomationRuleImportRequestOneOfTrigger {
+	if o == nil || o.Condition == nil {
+		var ret CreateAutomationRuleImportRequestOneOfTrigger
+		return ret
+	}
+	return *o.Condition
+}
+
+// GetConditionOk returns a tuple with the Condition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetConditionOk() (*CreateAutomationRuleImportRequestOneOfTrigger, bool) {
+	if o == nil || o.Condition == nil {
+		return nil, false
+	}
+	return o.Condition, true
+}
+
+// HasCondition returns a boolean if a field has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) HasCondition() bool {
+	if o != nil && o.Condition != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCondition gets a reference to the given CreateAutomationRuleImportRequestOneOfTrigger and assigns it to the Condition field.
+func (o *CreateAutomationRuleValidateRecipeRequest) SetCondition(v CreateAutomationRuleImportRequestOneOfTrigger) {
+	o.Condition = &v
+}
+
+// GetPlatforms returns the Platforms field value if set, zero value otherwise.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetPlatforms() []string {
+	if o == nil || o.Platforms == nil {
+		var ret []string
+		return ret
+	}
+	return o.Platforms
+}
+
+// GetPlatformsOk returns a tuple with the Platforms field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetPlatformsOk() ([]string, bool) {
+	if o == nil || o.Platforms == nil {
+		return nil, false
+	}
+	return o.Platforms, true
+}
+
+// HasPlatforms returns a boolean if a field has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) HasPlatforms() bool {
+	if o != nil && o.Platforms != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPlatforms gets a reference to the given []string and assigns it to the Platforms field.
+func (o *CreateAutomationRuleValidateRecipeRequest) SetPlatforms(v []string) {
+	o.Platforms = v
+}
+
+// GetMetadata returns the Metadata field value if set, zero value otherwise.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetMetadata() CreateAutomationRuleImportRequestOneOfMetadata {
+	if o == nil || o.Metadata == nil {
+		var ret CreateAutomationRuleImportRequestOneOfMetadata
+		return ret
+	}
+	return *o.Metadata
+}
+
+// GetMetadataOk returns a tuple with the Metadata field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetMetadataOk() (*CreateAutomationRuleImportRequestOneOfMetadata, bool) {
+	if o == nil || o.Metadata == nil {
+		return nil, false
+	}
+	return o.Metadata, true
+}
+
+// HasMetadata returns a boolean if a field has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) HasMetadata() bool {
+	if o != nil && o.Metadata != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMetadata gets a reference to the given CreateAutomationRuleImportRequestOneOfMetadata and assigns it to the Metadata field.
+func (o *CreateAutomationRuleValidateRecipeRequest) SetMetadata(v CreateAutomationRuleImportRequestOneOfMetadata) {
+	o.Metadata = &v
+}
+
+// GetRecipes returns the Recipes field value if set, zero value otherwise.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetRecipes() []CreateAutomationRuleImportRequestOneOf1Recipes {
+	if o == nil || o.Recipes == nil {
+		var ret []CreateAutomationRuleImportRequestOneOf1Recipes
+		return ret
+	}
+	return o.Recipes
+}
+
+// GetRecipesOk returns a tuple with the Recipes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetRecipesOk() ([]CreateAutomationRuleImportRequestOneOf1Recipes, bool) {
+	if o == nil || o.Recipes == nil {
+		return nil, false
+	}
+	return o.Recipes, true
+}
+
+// HasRecipes returns a boolean if a field has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) HasRecipes() bool {
+	if o != nil && o.Recipes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRecipes gets a reference to the given []CreateAutomationRuleImportRequestOneOf1Recipes and assigns it to the Recipes field.
+func (o *CreateAutomationRuleValidateRecipeRequest) SetRecipes(v []CreateAutomationRuleImportRequestOneOf1Recipes) {
+	o.Recipes = v
+}
+
+// GetExportedAt returns the ExportedAt field value if set, zero value otherwise.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetExportedAt() string {
+	if o == nil || o.ExportedAt == nil {
+		var ret string
+		return ret
+	}
+	return *o.ExportedAt
+}
+
+// GetExportedAtOk returns a tuple with the ExportedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) GetExportedAtOk() (*string, bool) {
+	if o == nil || o.ExportedAt == nil {
+		return nil, false
+	}
+	return o.ExportedAt, true
+}
+
+// HasExportedAt returns a boolean if a field has been set.
+func (o *CreateAutomationRuleValidateRecipeRequest) HasExportedAt() bool {
+	if o != nil && o.ExportedAt != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExportedAt gets a reference to the given string and assigns it to the ExportedAt field.
+func (o *CreateAutomationRuleValidateRecipeRequest) SetExportedAt(v string) {
+	o.ExportedAt = &v
+}
+
+func (o CreateAutomationRuleValidateRecipeRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["schemaVersion"] = o.SchemaVersion
+	}
+	if o.Name != nil {
+		toSerialize["name"] = o.Name
+	}
+	if o.Trigger != nil {
+		toSerialize["trigger"] = o.Trigger
+	}
+	if o.Action != nil {
+		toSerialize["action"] = o.Action
+	}
+	if o.Schema != nil {
+		toSerialize["$schema"] = o.Schema
+	}
+	if o.Description != nil {
+		toSerialize["description"] = o.Description
+	}
+	if o.Condition != nil {
+		toSerialize["condition"] = o.Condition
+	}
+	if o.Platforms != nil {
+		toSerialize["platforms"] = o.Platforms
+	}
+	if o.Metadata != nil {
+		toSerialize["metadata"] = o.Metadata
+	}
+	if o.Recipes != nil {
+		toSerialize["recipes"] = o.Recipes
+	}
+	if o.ExportedAt != nil {
+		toSerialize["exportedAt"] = o.ExportedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateAutomationRuleValidateRecipeRequest struct {
+	value *CreateAutomationRuleValidateRecipeRequest
+	isSet bool
+}
+
+func (v NullableCreateAutomationRuleValidateRecipeRequest) Get() *CreateAutomationRuleValidateRecipeRequest {
+	return v.value
+}
+
+func (v *NullableCreateAutomationRuleValidateRecipeRequest) Set(val *CreateAutomationRuleValidateRecipeRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateAutomationRuleValidateRecipeRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateAutomationRuleValidateRecipeRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateAutomationRuleValidateRecipeRequest(val *CreateAutomationRuleValidateRecipeRequest) *NullableCreateAutomationRuleValidateRecipeRequest {
+	return &NullableCreateAutomationRuleValidateRecipeRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateAutomationRuleValidateRecipeRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateAutomationRuleValidateRecipeRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

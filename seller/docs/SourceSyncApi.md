@@ -272,7 +272,7 @@ Name | Type | Description  | Notes
 
 ## UpdateSourceSync
 
-> ListSourceSyncItem UpdateSourceSync(ctx, platform).Execute()
+> ListSourceSyncItem UpdateSourceSync(ctx, platform).UpdateSourceSyncRequest(updateSourceSyncRequest).Execute()
 
 Update a store's source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
 
@@ -290,10 +290,11 @@ import (
 
 func main() {
     platform := "platform_example" // string | 
+    updateSourceSyncRequest := *openapiclient.NewUpdateSourceSyncRequest() // UpdateSourceSyncRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.SourceSyncApi.UpdateSourceSync(context.Background(), platform).Execute()
+    resp, r, err := apiClient.SourceSyncApi.UpdateSourceSync(context.Background(), platform).UpdateSourceSyncRequest(updateSourceSyncRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `SourceSyncApi.UpdateSourceSync``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -319,6 +320,7 @@ Other parameters are passed through a pointer to a apiUpdateSourceSyncRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateSourceSyncRequest** | **UpdateSourceSyncRequest** |  | 
 
 ### Return type
 
@@ -330,7 +332,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

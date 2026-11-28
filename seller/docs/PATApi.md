@@ -7,13 +7,13 @@ Method | HTTP request | Description
 [**CreatePat**](PATApi.md#CreatePat) | **Post** /v1/pat | Mint a new PAT. Full token returned ONCE — store it on the client.
 [**DeletePat**](PATApi.md#DeletePat) | **Delete** /v1/pat/{id} | Revoke a PAT by id.
 [**GetPatScope**](PATApi.md#GetPatScope) | **Get** /v1/pat/scopes | List the canonical scope catalog.
-[**ListPat**](PATApi.md#ListPat) | **Get** /v1/pat | List the caller&#39;s PATs (preview only).
+[**ListPat**](PATApi.md#ListPat) | **Get** /v1/pat | List the caller&#39;s PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
 
 
 
 ## CreatePat
 
-> CreatePatResponse CreatePat(ctx).Execute()
+> CreatePatResponse CreatePat(ctx).CreatePatRequest(createPatRequest).Execute()
 
 Mint a new PAT. Full token returned ONCE — store it on the client.
 
@@ -30,10 +30,11 @@ import (
 )
 
 func main() {
+    createPatRequest := *openapiclient.NewCreatePatRequest("Name_example", []string{"Scopes_example"}) // CreatePatRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.PATApi.CreatePat(context.Background()).Execute()
+    resp, r, err := apiClient.PATApi.CreatePat(context.Background()).CreatePatRequest(createPatRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `PATApi.CreatePat``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -45,12 +46,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreatePatRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createPatRequest** | **CreatePatRequest** |  | 
 
 ### Return type
 
@@ -62,7 +67,7 @@ Other parameters are passed through a pointer to a apiCreatePatRequest struct vi
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -198,7 +203,7 @@ Other parameters are passed through a pointer to a apiGetPatScopeRequest struct 
 
 > ListPatResponse ListPat(ctx).Execute()
 
-List the caller's PATs (preview only).
+List the caller's PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
 
 ### Example
 

@@ -11,13 +11,14 @@ Method | HTTP request | Description
 [**CreateDaoProposalVote**](DAOApi.md#CreateDaoProposalVote) | **Post** /v1/dao/proposals/{id}/vote | Cast or change a vote while the window is open.
 [**DeleteDaoProposal**](DAOApi.md#DeleteDaoProposal) | **Delete** /v1/dao/proposals/{id} | Withdraw your own DRAFT.
 [**GetDaoProposalTally**](DAOApi.md#GetDaoProposalTally) | **Get** /v1/dao/proposals/{id}/tally | The live count.
+[**GetDaoSubjectParticipation**](DAOApi.md#GetDaoSubjectParticipation) | **Get** /v1/dao/subjects/{subjectId}/participation | One holder&#39;s participation: votes, voting power over time, share.
 [**ListDaoProposals**](DAOApi.md#ListDaoProposals) | **Get** /v1/dao/proposals | The proposal queue.
 
 
 
 ## CreateDaoProposal
 
-> CreateDaoProposalResponse CreateDaoProposal(ctx).Execute()
+> CreateDaoProposalResponse CreateDaoProposal(ctx).CreateDaoProposalRequest(createDaoProposalRequest).Execute()
 
 Raise a proposal. Starts as a draft.
 
@@ -36,10 +37,11 @@ import (
 )
 
 func main() {
+    createDaoProposalRequest := *openapiclient.NewCreateDaoProposalRequest("SubjectId_example", "Title_example", "Body_example", "BeneficiaryKind_example") // CreateDaoProposalRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.DAOApi.CreateDaoProposal(context.Background()).Execute()
+    resp, r, err := apiClient.DAOApi.CreateDaoProposal(context.Background()).CreateDaoProposalRequest(createDaoProposalRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `DAOApi.CreateDaoProposal``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -51,12 +53,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateDaoProposalRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createDaoProposalRequest** | **CreateDaoProposalRequest** |  | 
 
 ### Return type
 
@@ -68,7 +74,7 @@ Other parameters are passed through a pointer to a apiCreateDaoProposalRequest s
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -146,7 +152,7 @@ Name | Type | Description  | Notes
 
 ## CreateDaoProposalOpen
 
-> CreateDaoProposalOpenResponse CreateDaoProposalOpen(ctx, id).Execute()
+> CreateDaoProposalOpenResponse CreateDaoProposalOpen(ctx, id).CreateDaoProposalOpenRequest(createDaoProposalOpenRequest).Execute()
 
 Put your draft to a vote. Snapshots voting power.
 
@@ -166,10 +172,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createDaoProposalOpenRequest := *openapiclient.NewCreateDaoProposalOpenRequest("SubjectId_example") // CreateDaoProposalOpenRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.DAOApi.CreateDaoProposalOpen(context.Background(), id).Execute()
+    resp, r, err := apiClient.DAOApi.CreateDaoProposalOpen(context.Background(), id).CreateDaoProposalOpenRequest(createDaoProposalOpenRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `DAOApi.CreateDaoProposalOpen``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -195,6 +202,7 @@ Other parameters are passed through a pointer to a apiCreateDaoProposalOpenReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createDaoProposalOpenRequest** | **CreateDaoProposalOpenRequest** |  | 
 
 ### Return type
 
@@ -206,7 +214,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -215,7 +223,7 @@ Name | Type | Description  | Notes
 
 ## CreateDaoProposalVeto
 
-> CreateDaoProposalVetoResponse CreateDaoProposalVeto(ctx, id).Execute()
+> CreateDaoProposalVetoResponse CreateDaoProposalVeto(ctx, id).CreateDaoProposalVetoRequest(createDaoProposalVetoRequest).Execute()
 
 Operator block. There is no matching power to PASS.
 
@@ -235,10 +243,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createDaoProposalVetoRequest := *openapiclient.NewCreateDaoProposalVetoRequest("Reason_example", "VetoedByUserId_example") // CreateDaoProposalVetoRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.DAOApi.CreateDaoProposalVeto(context.Background(), id).Execute()
+    resp, r, err := apiClient.DAOApi.CreateDaoProposalVeto(context.Background(), id).CreateDaoProposalVetoRequest(createDaoProposalVetoRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `DAOApi.CreateDaoProposalVeto``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -264,6 +273,7 @@ Other parameters are passed through a pointer to a apiCreateDaoProposalVetoReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createDaoProposalVetoRequest** | **CreateDaoProposalVetoRequest** |  | 
 
 ### Return type
 
@@ -275,7 +285,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -284,7 +294,7 @@ Name | Type | Description  | Notes
 
 ## CreateDaoProposalVote
 
-> CreateDaoProposalVoteResponse CreateDaoProposalVote(ctx, id).Execute()
+> CreateDaoProposalVoteResponse CreateDaoProposalVote(ctx, id).CreateDaoProposalVoteRequest(createDaoProposalVoteRequest).Execute()
 
 Cast or change a vote while the window is open.
 
@@ -304,10 +314,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createDaoProposalVoteRequest := *openapiclient.NewCreateDaoProposalVoteRequest("SubjectId_example", "Choice_example") // CreateDaoProposalVoteRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.DAOApi.CreateDaoProposalVote(context.Background(), id).Execute()
+    resp, r, err := apiClient.DAOApi.CreateDaoProposalVote(context.Background(), id).CreateDaoProposalVoteRequest(createDaoProposalVoteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `DAOApi.CreateDaoProposalVote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -333,6 +344,7 @@ Other parameters are passed through a pointer to a apiCreateDaoProposalVoteReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createDaoProposalVoteRequest** | **CreateDaoProposalVoteRequest** |  | 
 
 ### Return type
 
@@ -344,7 +356,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -353,7 +365,7 @@ Name | Type | Description  | Notes
 
 ## DeleteDaoProposal
 
-> DeleteDaoProposalResponse DeleteDaoProposal(ctx, id).Execute()
+> DeleteDaoProposalResponse DeleteDaoProposal(ctx, id).SubjectIdRequest(subjectIdRequest).Execute()
 
 Withdraw your own DRAFT.
 
@@ -373,10 +385,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    subjectIdRequest := *openapiclient.NewSubjectIdRequest("SubjectId_example") // SubjectIdRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.DAOApi.DeleteDaoProposal(context.Background(), id).Execute()
+    resp, r, err := apiClient.DAOApi.DeleteDaoProposal(context.Background(), id).SubjectIdRequest(subjectIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `DAOApi.DeleteDaoProposal``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -402,6 +415,7 @@ Other parameters are passed through a pointer to a apiDeleteDaoProposalRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **subjectIdRequest** | **SubjectIdRequest** |  | 
 
 ### Return type
 
@@ -413,7 +427,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -489,9 +503,78 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetDaoSubjectParticipation
+
+> GetDaoSubjectParticipationResponse GetDaoSubjectParticipation(ctx, subjectId).Execute()
+
+One holder's participation: votes, voting power over time, share.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    subjectId := "subjectId_example" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.DAOApi.GetDaoSubjectParticipation(context.Background(), subjectId).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `DAOApi.GetDaoSubjectParticipation``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetDaoSubjectParticipation`: GetDaoSubjectParticipationResponse
+    fmt.Fprintf(os.Stdout, "Response from `DAOApi.GetDaoSubjectParticipation`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**subjectId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetDaoSubjectParticipationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**GetDaoSubjectParticipationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## ListDaoProposals
 
-> ListDaoProposalsResponse ListDaoProposals(ctx).Execute()
+> ListDaoProposalsResponse ListDaoProposals(ctx).Status(status).Limit(limit).Execute()
 
 The proposal queue.
 
@@ -510,10 +593,12 @@ import (
 )
 
 func main() {
+    status := "status_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.DAOApi.ListDaoProposals(context.Background()).Execute()
+    resp, r, err := apiClient.DAOApi.ListDaoProposals(context.Background()).Status(status).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `DAOApi.ListDaoProposals``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -525,12 +610,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListDaoProposalsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 

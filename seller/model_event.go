@@ -197,6 +197,822 @@ func (v *NullableCreateEventPolicyDecisionConfirmResponseData) UnmarshalJSON(src
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateEventRequest struct for CreateEventRequest
+type CreateEventRequest struct {
+	Kind string `json:"kind"`
+	Title string `json:"title"`
+	StartsAt string `json:"startsAt"`
+	Publish *bool `json:"publish,omitempty"`
+	Description NullableString `json:"description,omitempty"`
+	CoverImageUrl NullableString `json:"coverImageUrl,omitempty"`
+	EndsAt NullableString `json:"endsAt,omitempty"`
+	LocationType *string `json:"locationType,omitempty"`
+	LocationText NullableString `json:"locationText,omitempty"`
+	LocationUrl NullableString `json:"locationUrl,omitempty"`
+	RsvpEnabled *bool `json:"rsvpEnabled,omitempty"`
+	Capacity NullableFloat32 `json:"capacity,omitempty"`
+	ListingIds []string `json:"listingIds,omitempty"`
+	LiveStreamId NullableString `json:"liveStreamId,omitempty"`
+	DropRef NullableTypeId2 `json:"dropRef,omitempty"`
+	DiscountCodeId NullableString `json:"discountCodeId,omitempty"`
+	FeatureOnStorefront *bool `json:"featureOnStorefront,omitempty"`
+	NotifyFollowers *bool `json:"notifyFollowers,omitempty"`
+	// A World type's own settings (its configZ in shared branding/event-types.ts); refused on a standard kind.
+	WorldConfig map[string]interface{} `json:"worldConfig,omitempty"`
+}
+
+// NewCreateEventRequest instantiates a new CreateEventRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateEventRequest(kind string, title string, startsAt string) *CreateEventRequest {
+	this := CreateEventRequest{}
+	this.Kind = kind
+	this.Title = title
+	this.StartsAt = startsAt
+	return &this
+}
+
+// NewCreateEventRequestWithDefaults instantiates a new CreateEventRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateEventRequestWithDefaults() *CreateEventRequest {
+	this := CreateEventRequest{}
+	return &this
+}
+
+// GetKind returns the Kind field value
+func (o *CreateEventRequest) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *CreateEventRequest) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *CreateEventRequest) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetTitle returns the Title field value
+func (o *CreateEventRequest) GetTitle() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value
+// and a boolean to check if the value has been set.
+func (o *CreateEventRequest) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Title, true
+}
+
+// SetTitle sets field value
+func (o *CreateEventRequest) SetTitle(v string) {
+	o.Title = v
+}
+
+// GetStartsAt returns the StartsAt field value
+func (o *CreateEventRequest) GetStartsAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.StartsAt
+}
+
+// GetStartsAtOk returns a tuple with the StartsAt field value
+// and a boolean to check if the value has been set.
+func (o *CreateEventRequest) GetStartsAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.StartsAt, true
+}
+
+// SetStartsAt sets field value
+func (o *CreateEventRequest) SetStartsAt(v string) {
+	o.StartsAt = v
+}
+
+// GetPublish returns the Publish field value if set, zero value otherwise.
+func (o *CreateEventRequest) GetPublish() bool {
+	if o == nil || o.Publish == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Publish
+}
+
+// GetPublishOk returns a tuple with the Publish field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateEventRequest) GetPublishOk() (*bool, bool) {
+	if o == nil || o.Publish == nil {
+		return nil, false
+	}
+	return o.Publish, true
+}
+
+// HasPublish returns a boolean if a field has been set.
+func (o *CreateEventRequest) HasPublish() bool {
+	if o != nil && o.Publish != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPublish gets a reference to the given bool and assigns it to the Publish field.
+func (o *CreateEventRequest) SetPublish(v bool) {
+	o.Publish = &v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateEventRequest) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateEventRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateEventRequest) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *CreateEventRequest) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *CreateEventRequest) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *CreateEventRequest) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetCoverImageUrl returns the CoverImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateEventRequest) GetCoverImageUrl() string {
+	if o == nil || o.CoverImageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CoverImageUrl.Get()
+}
+
+// GetCoverImageUrlOk returns a tuple with the CoverImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateEventRequest) GetCoverImageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CoverImageUrl.Get(), o.CoverImageUrl.IsSet()
+}
+
+// HasCoverImageUrl returns a boolean if a field has been set.
+func (o *CreateEventRequest) HasCoverImageUrl() bool {
+	if o != nil && o.CoverImageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCoverImageUrl gets a reference to the given NullableString and assigns it to the CoverImageUrl field.
+func (o *CreateEventRequest) SetCoverImageUrl(v string) {
+	o.CoverImageUrl.Set(&v)
+}
+// SetCoverImageUrlNil sets the value for CoverImageUrl to be an explicit nil
+func (o *CreateEventRequest) SetCoverImageUrlNil() {
+	o.CoverImageUrl.Set(nil)
+}
+
+// UnsetCoverImageUrl ensures that no value is present for CoverImageUrl, not even an explicit nil
+func (o *CreateEventRequest) UnsetCoverImageUrl() {
+	o.CoverImageUrl.Unset()
+}
+
+// GetEndsAt returns the EndsAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateEventRequest) GetEndsAt() string {
+	if o == nil || o.EndsAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.EndsAt.Get()
+}
+
+// GetEndsAtOk returns a tuple with the EndsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateEventRequest) GetEndsAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EndsAt.Get(), o.EndsAt.IsSet()
+}
+
+// HasEndsAt returns a boolean if a field has been set.
+func (o *CreateEventRequest) HasEndsAt() bool {
+	if o != nil && o.EndsAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndsAt gets a reference to the given NullableString and assigns it to the EndsAt field.
+func (o *CreateEventRequest) SetEndsAt(v string) {
+	o.EndsAt.Set(&v)
+}
+// SetEndsAtNil sets the value for EndsAt to be an explicit nil
+func (o *CreateEventRequest) SetEndsAtNil() {
+	o.EndsAt.Set(nil)
+}
+
+// UnsetEndsAt ensures that no value is present for EndsAt, not even an explicit nil
+func (o *CreateEventRequest) UnsetEndsAt() {
+	o.EndsAt.Unset()
+}
+
+// GetLocationType returns the LocationType field value if set, zero value otherwise.
+func (o *CreateEventRequest) GetLocationType() string {
+	if o == nil || o.LocationType == nil {
+		var ret string
+		return ret
+	}
+	return *o.LocationType
+}
+
+// GetLocationTypeOk returns a tuple with the LocationType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateEventRequest) GetLocationTypeOk() (*string, bool) {
+	if o == nil || o.LocationType == nil {
+		return nil, false
+	}
+	return o.LocationType, true
+}
+
+// HasLocationType returns a boolean if a field has been set.
+func (o *CreateEventRequest) HasLocationType() bool {
+	if o != nil && o.LocationType != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationType gets a reference to the given string and assigns it to the LocationType field.
+func (o *CreateEventRequest) SetLocationType(v string) {
+	o.LocationType = &v
+}
+
+// GetLocationText returns the LocationText field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateEventRequest) GetLocationText() string {
+	if o == nil || o.LocationText.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LocationText.Get()
+}
+
+// GetLocationTextOk returns a tuple with the LocationText field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateEventRequest) GetLocationTextOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LocationText.Get(), o.LocationText.IsSet()
+}
+
+// HasLocationText returns a boolean if a field has been set.
+func (o *CreateEventRequest) HasLocationText() bool {
+	if o != nil && o.LocationText.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationText gets a reference to the given NullableString and assigns it to the LocationText field.
+func (o *CreateEventRequest) SetLocationText(v string) {
+	o.LocationText.Set(&v)
+}
+// SetLocationTextNil sets the value for LocationText to be an explicit nil
+func (o *CreateEventRequest) SetLocationTextNil() {
+	o.LocationText.Set(nil)
+}
+
+// UnsetLocationText ensures that no value is present for LocationText, not even an explicit nil
+func (o *CreateEventRequest) UnsetLocationText() {
+	o.LocationText.Unset()
+}
+
+// GetLocationUrl returns the LocationUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateEventRequest) GetLocationUrl() string {
+	if o == nil || o.LocationUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LocationUrl.Get()
+}
+
+// GetLocationUrlOk returns a tuple with the LocationUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateEventRequest) GetLocationUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LocationUrl.Get(), o.LocationUrl.IsSet()
+}
+
+// HasLocationUrl returns a boolean if a field has been set.
+func (o *CreateEventRequest) HasLocationUrl() bool {
+	if o != nil && o.LocationUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationUrl gets a reference to the given NullableString and assigns it to the LocationUrl field.
+func (o *CreateEventRequest) SetLocationUrl(v string) {
+	o.LocationUrl.Set(&v)
+}
+// SetLocationUrlNil sets the value for LocationUrl to be an explicit nil
+func (o *CreateEventRequest) SetLocationUrlNil() {
+	o.LocationUrl.Set(nil)
+}
+
+// UnsetLocationUrl ensures that no value is present for LocationUrl, not even an explicit nil
+func (o *CreateEventRequest) UnsetLocationUrl() {
+	o.LocationUrl.Unset()
+}
+
+// GetRsvpEnabled returns the RsvpEnabled field value if set, zero value otherwise.
+func (o *CreateEventRequest) GetRsvpEnabled() bool {
+	if o == nil || o.RsvpEnabled == nil {
+		var ret bool
+		return ret
+	}
+	return *o.RsvpEnabled
+}
+
+// GetRsvpEnabledOk returns a tuple with the RsvpEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateEventRequest) GetRsvpEnabledOk() (*bool, bool) {
+	if o == nil || o.RsvpEnabled == nil {
+		return nil, false
+	}
+	return o.RsvpEnabled, true
+}
+
+// HasRsvpEnabled returns a boolean if a field has been set.
+func (o *CreateEventRequest) HasRsvpEnabled() bool {
+	if o != nil && o.RsvpEnabled != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRsvpEnabled gets a reference to the given bool and assigns it to the RsvpEnabled field.
+func (o *CreateEventRequest) SetRsvpEnabled(v bool) {
+	o.RsvpEnabled = &v
+}
+
+// GetCapacity returns the Capacity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateEventRequest) GetCapacity() float32 {
+	if o == nil || o.Capacity.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Capacity.Get()
+}
+
+// GetCapacityOk returns a tuple with the Capacity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateEventRequest) GetCapacityOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Capacity.Get(), o.Capacity.IsSet()
+}
+
+// HasCapacity returns a boolean if a field has been set.
+func (o *CreateEventRequest) HasCapacity() bool {
+	if o != nil && o.Capacity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCapacity gets a reference to the given NullableFloat32 and assigns it to the Capacity field.
+func (o *CreateEventRequest) SetCapacity(v float32) {
+	o.Capacity.Set(&v)
+}
+// SetCapacityNil sets the value for Capacity to be an explicit nil
+func (o *CreateEventRequest) SetCapacityNil() {
+	o.Capacity.Set(nil)
+}
+
+// UnsetCapacity ensures that no value is present for Capacity, not even an explicit nil
+func (o *CreateEventRequest) UnsetCapacity() {
+	o.Capacity.Unset()
+}
+
+// GetListingIds returns the ListingIds field value if set, zero value otherwise.
+func (o *CreateEventRequest) GetListingIds() []string {
+	if o == nil || o.ListingIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.ListingIds
+}
+
+// GetListingIdsOk returns a tuple with the ListingIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateEventRequest) GetListingIdsOk() ([]string, bool) {
+	if o == nil || o.ListingIds == nil {
+		return nil, false
+	}
+	return o.ListingIds, true
+}
+
+// HasListingIds returns a boolean if a field has been set.
+func (o *CreateEventRequest) HasListingIds() bool {
+	if o != nil && o.ListingIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetListingIds gets a reference to the given []string and assigns it to the ListingIds field.
+func (o *CreateEventRequest) SetListingIds(v []string) {
+	o.ListingIds = v
+}
+
+// GetLiveStreamId returns the LiveStreamId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateEventRequest) GetLiveStreamId() string {
+	if o == nil || o.LiveStreamId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LiveStreamId.Get()
+}
+
+// GetLiveStreamIdOk returns a tuple with the LiveStreamId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateEventRequest) GetLiveStreamIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LiveStreamId.Get(), o.LiveStreamId.IsSet()
+}
+
+// HasLiveStreamId returns a boolean if a field has been set.
+func (o *CreateEventRequest) HasLiveStreamId() bool {
+	if o != nil && o.LiveStreamId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLiveStreamId gets a reference to the given NullableString and assigns it to the LiveStreamId field.
+func (o *CreateEventRequest) SetLiveStreamId(v string) {
+	o.LiveStreamId.Set(&v)
+}
+// SetLiveStreamIdNil sets the value for LiveStreamId to be an explicit nil
+func (o *CreateEventRequest) SetLiveStreamIdNil() {
+	o.LiveStreamId.Set(nil)
+}
+
+// UnsetLiveStreamId ensures that no value is present for LiveStreamId, not even an explicit nil
+func (o *CreateEventRequest) UnsetLiveStreamId() {
+	o.LiveStreamId.Unset()
+}
+
+// GetDropRef returns the DropRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateEventRequest) GetDropRef() TypeId2 {
+	if o == nil || o.DropRef.Get() == nil {
+		var ret TypeId2
+		return ret
+	}
+	return *o.DropRef.Get()
+}
+
+// GetDropRefOk returns a tuple with the DropRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateEventRequest) GetDropRefOk() (*TypeId2, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DropRef.Get(), o.DropRef.IsSet()
+}
+
+// HasDropRef returns a boolean if a field has been set.
+func (o *CreateEventRequest) HasDropRef() bool {
+	if o != nil && o.DropRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDropRef gets a reference to the given NullableTypeId2 and assigns it to the DropRef field.
+func (o *CreateEventRequest) SetDropRef(v TypeId2) {
+	o.DropRef.Set(&v)
+}
+// SetDropRefNil sets the value for DropRef to be an explicit nil
+func (o *CreateEventRequest) SetDropRefNil() {
+	o.DropRef.Set(nil)
+}
+
+// UnsetDropRef ensures that no value is present for DropRef, not even an explicit nil
+func (o *CreateEventRequest) UnsetDropRef() {
+	o.DropRef.Unset()
+}
+
+// GetDiscountCodeId returns the DiscountCodeId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateEventRequest) GetDiscountCodeId() string {
+	if o == nil || o.DiscountCodeId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DiscountCodeId.Get()
+}
+
+// GetDiscountCodeIdOk returns a tuple with the DiscountCodeId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateEventRequest) GetDiscountCodeIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DiscountCodeId.Get(), o.DiscountCodeId.IsSet()
+}
+
+// HasDiscountCodeId returns a boolean if a field has been set.
+func (o *CreateEventRequest) HasDiscountCodeId() bool {
+	if o != nil && o.DiscountCodeId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDiscountCodeId gets a reference to the given NullableString and assigns it to the DiscountCodeId field.
+func (o *CreateEventRequest) SetDiscountCodeId(v string) {
+	o.DiscountCodeId.Set(&v)
+}
+// SetDiscountCodeIdNil sets the value for DiscountCodeId to be an explicit nil
+func (o *CreateEventRequest) SetDiscountCodeIdNil() {
+	o.DiscountCodeId.Set(nil)
+}
+
+// UnsetDiscountCodeId ensures that no value is present for DiscountCodeId, not even an explicit nil
+func (o *CreateEventRequest) UnsetDiscountCodeId() {
+	o.DiscountCodeId.Unset()
+}
+
+// GetFeatureOnStorefront returns the FeatureOnStorefront field value if set, zero value otherwise.
+func (o *CreateEventRequest) GetFeatureOnStorefront() bool {
+	if o == nil || o.FeatureOnStorefront == nil {
+		var ret bool
+		return ret
+	}
+	return *o.FeatureOnStorefront
+}
+
+// GetFeatureOnStorefrontOk returns a tuple with the FeatureOnStorefront field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateEventRequest) GetFeatureOnStorefrontOk() (*bool, bool) {
+	if o == nil || o.FeatureOnStorefront == nil {
+		return nil, false
+	}
+	return o.FeatureOnStorefront, true
+}
+
+// HasFeatureOnStorefront returns a boolean if a field has been set.
+func (o *CreateEventRequest) HasFeatureOnStorefront() bool {
+	if o != nil && o.FeatureOnStorefront != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFeatureOnStorefront gets a reference to the given bool and assigns it to the FeatureOnStorefront field.
+func (o *CreateEventRequest) SetFeatureOnStorefront(v bool) {
+	o.FeatureOnStorefront = &v
+}
+
+// GetNotifyFollowers returns the NotifyFollowers field value if set, zero value otherwise.
+func (o *CreateEventRequest) GetNotifyFollowers() bool {
+	if o == nil || o.NotifyFollowers == nil {
+		var ret bool
+		return ret
+	}
+	return *o.NotifyFollowers
+}
+
+// GetNotifyFollowersOk returns a tuple with the NotifyFollowers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateEventRequest) GetNotifyFollowersOk() (*bool, bool) {
+	if o == nil || o.NotifyFollowers == nil {
+		return nil, false
+	}
+	return o.NotifyFollowers, true
+}
+
+// HasNotifyFollowers returns a boolean if a field has been set.
+func (o *CreateEventRequest) HasNotifyFollowers() bool {
+	if o != nil && o.NotifyFollowers != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetNotifyFollowers gets a reference to the given bool and assigns it to the NotifyFollowers field.
+func (o *CreateEventRequest) SetNotifyFollowers(v bool) {
+	o.NotifyFollowers = &v
+}
+
+// GetWorldConfig returns the WorldConfig field value if set, zero value otherwise.
+func (o *CreateEventRequest) GetWorldConfig() map[string]interface{} {
+	if o == nil || o.WorldConfig == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.WorldConfig
+}
+
+// GetWorldConfigOk returns a tuple with the WorldConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateEventRequest) GetWorldConfigOk() (map[string]interface{}, bool) {
+	if o == nil || o.WorldConfig == nil {
+		return nil, false
+	}
+	return o.WorldConfig, true
+}
+
+// HasWorldConfig returns a boolean if a field has been set.
+func (o *CreateEventRequest) HasWorldConfig() bool {
+	if o != nil && o.WorldConfig != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetWorldConfig gets a reference to the given map[string]interface{} and assigns it to the WorldConfig field.
+func (o *CreateEventRequest) SetWorldConfig(v map[string]interface{}) {
+	o.WorldConfig = v
+}
+
+func (o CreateEventRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["title"] = o.Title
+	}
+	if true {
+		toSerialize["startsAt"] = o.StartsAt
+	}
+	if o.Publish != nil {
+		toSerialize["publish"] = o.Publish
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if o.CoverImageUrl.IsSet() {
+		toSerialize["coverImageUrl"] = o.CoverImageUrl.Get()
+	}
+	if o.EndsAt.IsSet() {
+		toSerialize["endsAt"] = o.EndsAt.Get()
+	}
+	if o.LocationType != nil {
+		toSerialize["locationType"] = o.LocationType
+	}
+	if o.LocationText.IsSet() {
+		toSerialize["locationText"] = o.LocationText.Get()
+	}
+	if o.LocationUrl.IsSet() {
+		toSerialize["locationUrl"] = o.LocationUrl.Get()
+	}
+	if o.RsvpEnabled != nil {
+		toSerialize["rsvpEnabled"] = o.RsvpEnabled
+	}
+	if o.Capacity.IsSet() {
+		toSerialize["capacity"] = o.Capacity.Get()
+	}
+	if o.ListingIds != nil {
+		toSerialize["listingIds"] = o.ListingIds
+	}
+	if o.LiveStreamId.IsSet() {
+		toSerialize["liveStreamId"] = o.LiveStreamId.Get()
+	}
+	if o.DropRef.IsSet() {
+		toSerialize["dropRef"] = o.DropRef.Get()
+	}
+	if o.DiscountCodeId.IsSet() {
+		toSerialize["discountCodeId"] = o.DiscountCodeId.Get()
+	}
+	if o.FeatureOnStorefront != nil {
+		toSerialize["featureOnStorefront"] = o.FeatureOnStorefront
+	}
+	if o.NotifyFollowers != nil {
+		toSerialize["notifyFollowers"] = o.NotifyFollowers
+	}
+	if o.WorldConfig != nil {
+		toSerialize["worldConfig"] = o.WorldConfig
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateEventRequest struct {
+	value *CreateEventRequest
+	isSet bool
+}
+
+func (v NullableCreateEventRequest) Get() *CreateEventRequest {
+	return v.value
+}
+
+func (v *NullableCreateEventRequest) Set(val *CreateEventRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateEventRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateEventRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateEventRequest(val *CreateEventRequest) *NullableCreateEventRequest {
+	return &NullableCreateEventRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateEventRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateEventRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // DeleteEventResponse struct for DeleteEventResponse
 type DeleteEventResponse struct {
 	Data DeleteEventResponseData `json:"data"`
@@ -444,7 +1260,7 @@ type DeleteEventResponseDataEvent struct {
 	Capacity NullableFloat32 `json:"capacity,omitempty"`
 	ListingIds []string `json:"listingIds"`
 	LiveStreamId NullableString `json:"liveStreamId,omitempty"`
-	DropRef NullableListEventsItemDropRef `json:"dropRef,omitempty"`
+	DropRef NullableTypeId2 `json:"dropRef,omitempty"`
 	DiscountCodeId NullableString `json:"discountCodeId,omitempty"`
 	FeatureOnStorefront bool `json:"featureOnStorefront"`
 	NotifyFollowers bool `json:"notifyFollowers"`
@@ -1025,9 +1841,9 @@ func (o *DeleteEventResponseDataEvent) UnsetLiveStreamId() {
 }
 
 // GetDropRef returns the DropRef field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *DeleteEventResponseDataEvent) GetDropRef() ListEventsItemDropRef {
+func (o *DeleteEventResponseDataEvent) GetDropRef() TypeId2 {
 	if o == nil || o.DropRef.Get() == nil {
-		var ret ListEventsItemDropRef
+		var ret TypeId2
 		return ret
 	}
 	return *o.DropRef.Get()
@@ -1036,7 +1852,7 @@ func (o *DeleteEventResponseDataEvent) GetDropRef() ListEventsItemDropRef {
 // GetDropRefOk returns a tuple with the DropRef field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *DeleteEventResponseDataEvent) GetDropRefOk() (*ListEventsItemDropRef, bool) {
+func (o *DeleteEventResponseDataEvent) GetDropRefOk() (*TypeId2, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1052,8 +1868,8 @@ func (o *DeleteEventResponseDataEvent) HasDropRef() bool {
 	return false
 }
 
-// SetDropRef gets a reference to the given NullableListEventsItemDropRef and assigns it to the DropRef field.
-func (o *DeleteEventResponseDataEvent) SetDropRef(v ListEventsItemDropRef) {
+// SetDropRef gets a reference to the given NullableTypeId2 and assigns it to the DropRef field.
+func (o *DeleteEventResponseDataEvent) SetDropRef(v TypeId2) {
 	o.DropRef.Set(&v)
 }
 // SetDropRefNil sets the value for DropRef to be an explicit nil
@@ -4395,7 +5211,7 @@ type ListEventsItem struct {
 	Capacity NullableFloat32 `json:"capacity,omitempty"`
 	ListingIds []string `json:"listingIds"`
 	LiveStreamId NullableString `json:"liveStreamId,omitempty"`
-	DropRef NullableListEventsItemDropRef `json:"dropRef,omitempty"`
+	DropRef NullableTypeId2 `json:"dropRef,omitempty"`
 	DiscountCodeId NullableString `json:"discountCodeId,omitempty"`
 	FeatureOnStorefront bool `json:"featureOnStorefront"`
 	NotifyFollowers bool `json:"notifyFollowers"`
@@ -4976,9 +5792,9 @@ func (o *ListEventsItem) UnsetLiveStreamId() {
 }
 
 // GetDropRef returns the DropRef field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListEventsItem) GetDropRef() ListEventsItemDropRef {
+func (o *ListEventsItem) GetDropRef() TypeId2 {
 	if o == nil || o.DropRef.Get() == nil {
-		var ret ListEventsItemDropRef
+		var ret TypeId2
 		return ret
 	}
 	return *o.DropRef.Get()
@@ -4987,7 +5803,7 @@ func (o *ListEventsItem) GetDropRef() ListEventsItemDropRef {
 // GetDropRefOk returns a tuple with the DropRef field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListEventsItem) GetDropRefOk() (*ListEventsItemDropRef, bool) {
+func (o *ListEventsItem) GetDropRefOk() (*TypeId2, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -5003,8 +5819,8 @@ func (o *ListEventsItem) HasDropRef() bool {
 	return false
 }
 
-// SetDropRef gets a reference to the given NullableListEventsItemDropRef and assigns it to the DropRef field.
-func (o *ListEventsItem) SetDropRef(v ListEventsItemDropRef) {
+// SetDropRef gets a reference to the given NullableTypeId2 and assigns it to the DropRef field.
+func (o *ListEventsItem) SetDropRef(v TypeId2) {
 	o.DropRef.Set(&v)
 }
 // SetDropRefNil sets the value for DropRef to be an explicit nil
@@ -5387,126 +6203,6 @@ func (v NullableListEventsItem) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListEventsItem) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListEventsItemDropRef struct for ListEventsItemDropRef
-type ListEventsItemDropRef struct {
-	Type string `json:"type"`
-	Id string `json:"id"`
-}
-
-// NewListEventsItemDropRef instantiates a new ListEventsItemDropRef object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListEventsItemDropRef(type_ string, id string) *ListEventsItemDropRef {
-	this := ListEventsItemDropRef{}
-	this.Type = type_
-	this.Id = id
-	return &this
-}
-
-// NewListEventsItemDropRefWithDefaults instantiates a new ListEventsItemDropRef object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListEventsItemDropRefWithDefaults() *ListEventsItemDropRef {
-	this := ListEventsItemDropRef{}
-	return &this
-}
-
-// GetType returns the Type field value
-func (o *ListEventsItemDropRef) GetType() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Type
-}
-
-// GetTypeOk returns a tuple with the Type field value
-// and a boolean to check if the value has been set.
-func (o *ListEventsItemDropRef) GetTypeOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Type, true
-}
-
-// SetType sets field value
-func (o *ListEventsItemDropRef) SetType(v string) {
-	o.Type = v
-}
-
-// GetId returns the Id field value
-func (o *ListEventsItemDropRef) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *ListEventsItemDropRef) GetIdOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *ListEventsItemDropRef) SetId(v string) {
-	o.Id = v
-}
-
-func (o ListEventsItemDropRef) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["type"] = o.Type
-	}
-	if true {
-		toSerialize["id"] = o.Id
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListEventsItemDropRef struct {
-	value *ListEventsItemDropRef
-	isSet bool
-}
-
-func (v NullableListEventsItemDropRef) Get() *ListEventsItemDropRef {
-	return v.value
-}
-
-func (v *NullableListEventsItemDropRef) Set(val *ListEventsItemDropRef) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListEventsItemDropRef) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListEventsItemDropRef) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListEventsItemDropRef(val *ListEventsItemDropRef) *NullableListEventsItemDropRef {
-	return &NullableListEventsItemDropRef{value: val, isSet: true}
-}
-
-func (v NullableListEventsItemDropRef) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListEventsItemDropRef) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -5987,6 +6683,807 @@ func (v NullableUpdateEventPolicyRuleResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableUpdateEventPolicyRuleResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateEventRequest struct for UpdateEventRequest
+type UpdateEventRequest struct {
+	Kind *string `json:"kind,omitempty"`
+	Title *string `json:"title,omitempty"`
+	Description NullableString `json:"description,omitempty"`
+	CoverImageUrl NullableString `json:"coverImageUrl,omitempty"`
+	StartsAt *string `json:"startsAt,omitempty"`
+	EndsAt NullableString `json:"endsAt,omitempty"`
+	LocationType *string `json:"locationType,omitempty"`
+	LocationText NullableString `json:"locationText,omitempty"`
+	LocationUrl NullableString `json:"locationUrl,omitempty"`
+	RsvpEnabled *bool `json:"rsvpEnabled,omitempty"`
+	Capacity NullableFloat32 `json:"capacity,omitempty"`
+	ListingIds []string `json:"listingIds,omitempty"`
+	LiveStreamId NullableString `json:"liveStreamId,omitempty"`
+	DropRef NullableTypeId2 `json:"dropRef,omitempty"`
+	DiscountCodeId NullableString `json:"discountCodeId,omitempty"`
+	FeatureOnStorefront *bool `json:"featureOnStorefront,omitempty"`
+	NotifyFollowers *bool `json:"notifyFollowers,omitempty"`
+	// A World type's own settings (its configZ in shared branding/event-types.ts); refused on a standard kind.
+	WorldConfig map[string]interface{} `json:"worldConfig,omitempty"`
+}
+
+// NewUpdateEventRequest instantiates a new UpdateEventRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateEventRequest() *UpdateEventRequest {
+	this := UpdateEventRequest{}
+	return &this
+}
+
+// NewUpdateEventRequestWithDefaults instantiates a new UpdateEventRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateEventRequestWithDefaults() *UpdateEventRequest {
+	this := UpdateEventRequest{}
+	return &this
+}
+
+// GetKind returns the Kind field value if set, zero value otherwise.
+func (o *UpdateEventRequest) GetKind() string {
+	if o == nil || o.Kind == nil {
+		var ret string
+		return ret
+	}
+	return *o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateEventRequest) GetKindOk() (*string, bool) {
+	if o == nil || o.Kind == nil {
+		return nil, false
+	}
+	return o.Kind, true
+}
+
+// HasKind returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasKind() bool {
+	if o != nil && o.Kind != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetKind gets a reference to the given string and assigns it to the Kind field.
+func (o *UpdateEventRequest) SetKind(v string) {
+	o.Kind = &v
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise.
+func (o *UpdateEventRequest) GetTitle() string {
+	if o == nil || o.Title == nil {
+		var ret string
+		return ret
+	}
+	return *o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateEventRequest) GetTitleOk() (*string, bool) {
+	if o == nil || o.Title == nil {
+		return nil, false
+	}
+	return o.Title, true
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasTitle() bool {
+	if o != nil && o.Title != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given string and assigns it to the Title field.
+func (o *UpdateEventRequest) SetTitle(v string) {
+	o.Title = &v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateEventRequest) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateEventRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *UpdateEventRequest) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *UpdateEventRequest) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *UpdateEventRequest) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetCoverImageUrl returns the CoverImageUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateEventRequest) GetCoverImageUrl() string {
+	if o == nil || o.CoverImageUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CoverImageUrl.Get()
+}
+
+// GetCoverImageUrlOk returns a tuple with the CoverImageUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateEventRequest) GetCoverImageUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CoverImageUrl.Get(), o.CoverImageUrl.IsSet()
+}
+
+// HasCoverImageUrl returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasCoverImageUrl() bool {
+	if o != nil && o.CoverImageUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCoverImageUrl gets a reference to the given NullableString and assigns it to the CoverImageUrl field.
+func (o *UpdateEventRequest) SetCoverImageUrl(v string) {
+	o.CoverImageUrl.Set(&v)
+}
+// SetCoverImageUrlNil sets the value for CoverImageUrl to be an explicit nil
+func (o *UpdateEventRequest) SetCoverImageUrlNil() {
+	o.CoverImageUrl.Set(nil)
+}
+
+// UnsetCoverImageUrl ensures that no value is present for CoverImageUrl, not even an explicit nil
+func (o *UpdateEventRequest) UnsetCoverImageUrl() {
+	o.CoverImageUrl.Unset()
+}
+
+// GetStartsAt returns the StartsAt field value if set, zero value otherwise.
+func (o *UpdateEventRequest) GetStartsAt() string {
+	if o == nil || o.StartsAt == nil {
+		var ret string
+		return ret
+	}
+	return *o.StartsAt
+}
+
+// GetStartsAtOk returns a tuple with the StartsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateEventRequest) GetStartsAtOk() (*string, bool) {
+	if o == nil || o.StartsAt == nil {
+		return nil, false
+	}
+	return o.StartsAt, true
+}
+
+// HasStartsAt returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasStartsAt() bool {
+	if o != nil && o.StartsAt != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStartsAt gets a reference to the given string and assigns it to the StartsAt field.
+func (o *UpdateEventRequest) SetStartsAt(v string) {
+	o.StartsAt = &v
+}
+
+// GetEndsAt returns the EndsAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateEventRequest) GetEndsAt() string {
+	if o == nil || o.EndsAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.EndsAt.Get()
+}
+
+// GetEndsAtOk returns a tuple with the EndsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateEventRequest) GetEndsAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.EndsAt.Get(), o.EndsAt.IsSet()
+}
+
+// HasEndsAt returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasEndsAt() bool {
+	if o != nil && o.EndsAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndsAt gets a reference to the given NullableString and assigns it to the EndsAt field.
+func (o *UpdateEventRequest) SetEndsAt(v string) {
+	o.EndsAt.Set(&v)
+}
+// SetEndsAtNil sets the value for EndsAt to be an explicit nil
+func (o *UpdateEventRequest) SetEndsAtNil() {
+	o.EndsAt.Set(nil)
+}
+
+// UnsetEndsAt ensures that no value is present for EndsAt, not even an explicit nil
+func (o *UpdateEventRequest) UnsetEndsAt() {
+	o.EndsAt.Unset()
+}
+
+// GetLocationType returns the LocationType field value if set, zero value otherwise.
+func (o *UpdateEventRequest) GetLocationType() string {
+	if o == nil || o.LocationType == nil {
+		var ret string
+		return ret
+	}
+	return *o.LocationType
+}
+
+// GetLocationTypeOk returns a tuple with the LocationType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateEventRequest) GetLocationTypeOk() (*string, bool) {
+	if o == nil || o.LocationType == nil {
+		return nil, false
+	}
+	return o.LocationType, true
+}
+
+// HasLocationType returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasLocationType() bool {
+	if o != nil && o.LocationType != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationType gets a reference to the given string and assigns it to the LocationType field.
+func (o *UpdateEventRequest) SetLocationType(v string) {
+	o.LocationType = &v
+}
+
+// GetLocationText returns the LocationText field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateEventRequest) GetLocationText() string {
+	if o == nil || o.LocationText.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LocationText.Get()
+}
+
+// GetLocationTextOk returns a tuple with the LocationText field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateEventRequest) GetLocationTextOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LocationText.Get(), o.LocationText.IsSet()
+}
+
+// HasLocationText returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasLocationText() bool {
+	if o != nil && o.LocationText.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationText gets a reference to the given NullableString and assigns it to the LocationText field.
+func (o *UpdateEventRequest) SetLocationText(v string) {
+	o.LocationText.Set(&v)
+}
+// SetLocationTextNil sets the value for LocationText to be an explicit nil
+func (o *UpdateEventRequest) SetLocationTextNil() {
+	o.LocationText.Set(nil)
+}
+
+// UnsetLocationText ensures that no value is present for LocationText, not even an explicit nil
+func (o *UpdateEventRequest) UnsetLocationText() {
+	o.LocationText.Unset()
+}
+
+// GetLocationUrl returns the LocationUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateEventRequest) GetLocationUrl() string {
+	if o == nil || o.LocationUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LocationUrl.Get()
+}
+
+// GetLocationUrlOk returns a tuple with the LocationUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateEventRequest) GetLocationUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LocationUrl.Get(), o.LocationUrl.IsSet()
+}
+
+// HasLocationUrl returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasLocationUrl() bool {
+	if o != nil && o.LocationUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocationUrl gets a reference to the given NullableString and assigns it to the LocationUrl field.
+func (o *UpdateEventRequest) SetLocationUrl(v string) {
+	o.LocationUrl.Set(&v)
+}
+// SetLocationUrlNil sets the value for LocationUrl to be an explicit nil
+func (o *UpdateEventRequest) SetLocationUrlNil() {
+	o.LocationUrl.Set(nil)
+}
+
+// UnsetLocationUrl ensures that no value is present for LocationUrl, not even an explicit nil
+func (o *UpdateEventRequest) UnsetLocationUrl() {
+	o.LocationUrl.Unset()
+}
+
+// GetRsvpEnabled returns the RsvpEnabled field value if set, zero value otherwise.
+func (o *UpdateEventRequest) GetRsvpEnabled() bool {
+	if o == nil || o.RsvpEnabled == nil {
+		var ret bool
+		return ret
+	}
+	return *o.RsvpEnabled
+}
+
+// GetRsvpEnabledOk returns a tuple with the RsvpEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateEventRequest) GetRsvpEnabledOk() (*bool, bool) {
+	if o == nil || o.RsvpEnabled == nil {
+		return nil, false
+	}
+	return o.RsvpEnabled, true
+}
+
+// HasRsvpEnabled returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasRsvpEnabled() bool {
+	if o != nil && o.RsvpEnabled != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRsvpEnabled gets a reference to the given bool and assigns it to the RsvpEnabled field.
+func (o *UpdateEventRequest) SetRsvpEnabled(v bool) {
+	o.RsvpEnabled = &v
+}
+
+// GetCapacity returns the Capacity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateEventRequest) GetCapacity() float32 {
+	if o == nil || o.Capacity.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Capacity.Get()
+}
+
+// GetCapacityOk returns a tuple with the Capacity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateEventRequest) GetCapacityOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Capacity.Get(), o.Capacity.IsSet()
+}
+
+// HasCapacity returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasCapacity() bool {
+	if o != nil && o.Capacity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCapacity gets a reference to the given NullableFloat32 and assigns it to the Capacity field.
+func (o *UpdateEventRequest) SetCapacity(v float32) {
+	o.Capacity.Set(&v)
+}
+// SetCapacityNil sets the value for Capacity to be an explicit nil
+func (o *UpdateEventRequest) SetCapacityNil() {
+	o.Capacity.Set(nil)
+}
+
+// UnsetCapacity ensures that no value is present for Capacity, not even an explicit nil
+func (o *UpdateEventRequest) UnsetCapacity() {
+	o.Capacity.Unset()
+}
+
+// GetListingIds returns the ListingIds field value if set, zero value otherwise.
+func (o *UpdateEventRequest) GetListingIds() []string {
+	if o == nil || o.ListingIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.ListingIds
+}
+
+// GetListingIdsOk returns a tuple with the ListingIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateEventRequest) GetListingIdsOk() ([]string, bool) {
+	if o == nil || o.ListingIds == nil {
+		return nil, false
+	}
+	return o.ListingIds, true
+}
+
+// HasListingIds returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasListingIds() bool {
+	if o != nil && o.ListingIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetListingIds gets a reference to the given []string and assigns it to the ListingIds field.
+func (o *UpdateEventRequest) SetListingIds(v []string) {
+	o.ListingIds = v
+}
+
+// GetLiveStreamId returns the LiveStreamId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateEventRequest) GetLiveStreamId() string {
+	if o == nil || o.LiveStreamId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LiveStreamId.Get()
+}
+
+// GetLiveStreamIdOk returns a tuple with the LiveStreamId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateEventRequest) GetLiveStreamIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LiveStreamId.Get(), o.LiveStreamId.IsSet()
+}
+
+// HasLiveStreamId returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasLiveStreamId() bool {
+	if o != nil && o.LiveStreamId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLiveStreamId gets a reference to the given NullableString and assigns it to the LiveStreamId field.
+func (o *UpdateEventRequest) SetLiveStreamId(v string) {
+	o.LiveStreamId.Set(&v)
+}
+// SetLiveStreamIdNil sets the value for LiveStreamId to be an explicit nil
+func (o *UpdateEventRequest) SetLiveStreamIdNil() {
+	o.LiveStreamId.Set(nil)
+}
+
+// UnsetLiveStreamId ensures that no value is present for LiveStreamId, not even an explicit nil
+func (o *UpdateEventRequest) UnsetLiveStreamId() {
+	o.LiveStreamId.Unset()
+}
+
+// GetDropRef returns the DropRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateEventRequest) GetDropRef() TypeId2 {
+	if o == nil || o.DropRef.Get() == nil {
+		var ret TypeId2
+		return ret
+	}
+	return *o.DropRef.Get()
+}
+
+// GetDropRefOk returns a tuple with the DropRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateEventRequest) GetDropRefOk() (*TypeId2, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DropRef.Get(), o.DropRef.IsSet()
+}
+
+// HasDropRef returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasDropRef() bool {
+	if o != nil && o.DropRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDropRef gets a reference to the given NullableTypeId2 and assigns it to the DropRef field.
+func (o *UpdateEventRequest) SetDropRef(v TypeId2) {
+	o.DropRef.Set(&v)
+}
+// SetDropRefNil sets the value for DropRef to be an explicit nil
+func (o *UpdateEventRequest) SetDropRefNil() {
+	o.DropRef.Set(nil)
+}
+
+// UnsetDropRef ensures that no value is present for DropRef, not even an explicit nil
+func (o *UpdateEventRequest) UnsetDropRef() {
+	o.DropRef.Unset()
+}
+
+// GetDiscountCodeId returns the DiscountCodeId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateEventRequest) GetDiscountCodeId() string {
+	if o == nil || o.DiscountCodeId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DiscountCodeId.Get()
+}
+
+// GetDiscountCodeIdOk returns a tuple with the DiscountCodeId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateEventRequest) GetDiscountCodeIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DiscountCodeId.Get(), o.DiscountCodeId.IsSet()
+}
+
+// HasDiscountCodeId returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasDiscountCodeId() bool {
+	if o != nil && o.DiscountCodeId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDiscountCodeId gets a reference to the given NullableString and assigns it to the DiscountCodeId field.
+func (o *UpdateEventRequest) SetDiscountCodeId(v string) {
+	o.DiscountCodeId.Set(&v)
+}
+// SetDiscountCodeIdNil sets the value for DiscountCodeId to be an explicit nil
+func (o *UpdateEventRequest) SetDiscountCodeIdNil() {
+	o.DiscountCodeId.Set(nil)
+}
+
+// UnsetDiscountCodeId ensures that no value is present for DiscountCodeId, not even an explicit nil
+func (o *UpdateEventRequest) UnsetDiscountCodeId() {
+	o.DiscountCodeId.Unset()
+}
+
+// GetFeatureOnStorefront returns the FeatureOnStorefront field value if set, zero value otherwise.
+func (o *UpdateEventRequest) GetFeatureOnStorefront() bool {
+	if o == nil || o.FeatureOnStorefront == nil {
+		var ret bool
+		return ret
+	}
+	return *o.FeatureOnStorefront
+}
+
+// GetFeatureOnStorefrontOk returns a tuple with the FeatureOnStorefront field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateEventRequest) GetFeatureOnStorefrontOk() (*bool, bool) {
+	if o == nil || o.FeatureOnStorefront == nil {
+		return nil, false
+	}
+	return o.FeatureOnStorefront, true
+}
+
+// HasFeatureOnStorefront returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasFeatureOnStorefront() bool {
+	if o != nil && o.FeatureOnStorefront != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFeatureOnStorefront gets a reference to the given bool and assigns it to the FeatureOnStorefront field.
+func (o *UpdateEventRequest) SetFeatureOnStorefront(v bool) {
+	o.FeatureOnStorefront = &v
+}
+
+// GetNotifyFollowers returns the NotifyFollowers field value if set, zero value otherwise.
+func (o *UpdateEventRequest) GetNotifyFollowers() bool {
+	if o == nil || o.NotifyFollowers == nil {
+		var ret bool
+		return ret
+	}
+	return *o.NotifyFollowers
+}
+
+// GetNotifyFollowersOk returns a tuple with the NotifyFollowers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateEventRequest) GetNotifyFollowersOk() (*bool, bool) {
+	if o == nil || o.NotifyFollowers == nil {
+		return nil, false
+	}
+	return o.NotifyFollowers, true
+}
+
+// HasNotifyFollowers returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasNotifyFollowers() bool {
+	if o != nil && o.NotifyFollowers != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetNotifyFollowers gets a reference to the given bool and assigns it to the NotifyFollowers field.
+func (o *UpdateEventRequest) SetNotifyFollowers(v bool) {
+	o.NotifyFollowers = &v
+}
+
+// GetWorldConfig returns the WorldConfig field value if set, zero value otherwise.
+func (o *UpdateEventRequest) GetWorldConfig() map[string]interface{} {
+	if o == nil || o.WorldConfig == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.WorldConfig
+}
+
+// GetWorldConfigOk returns a tuple with the WorldConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateEventRequest) GetWorldConfigOk() (map[string]interface{}, bool) {
+	if o == nil || o.WorldConfig == nil {
+		return nil, false
+	}
+	return o.WorldConfig, true
+}
+
+// HasWorldConfig returns a boolean if a field has been set.
+func (o *UpdateEventRequest) HasWorldConfig() bool {
+	if o != nil && o.WorldConfig != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetWorldConfig gets a reference to the given map[string]interface{} and assigns it to the WorldConfig field.
+func (o *UpdateEventRequest) SetWorldConfig(v map[string]interface{}) {
+	o.WorldConfig = v
+}
+
+func (o UpdateEventRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Kind != nil {
+		toSerialize["kind"] = o.Kind
+	}
+	if o.Title != nil {
+		toSerialize["title"] = o.Title
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if o.CoverImageUrl.IsSet() {
+		toSerialize["coverImageUrl"] = o.CoverImageUrl.Get()
+	}
+	if o.StartsAt != nil {
+		toSerialize["startsAt"] = o.StartsAt
+	}
+	if o.EndsAt.IsSet() {
+		toSerialize["endsAt"] = o.EndsAt.Get()
+	}
+	if o.LocationType != nil {
+		toSerialize["locationType"] = o.LocationType
+	}
+	if o.LocationText.IsSet() {
+		toSerialize["locationText"] = o.LocationText.Get()
+	}
+	if o.LocationUrl.IsSet() {
+		toSerialize["locationUrl"] = o.LocationUrl.Get()
+	}
+	if o.RsvpEnabled != nil {
+		toSerialize["rsvpEnabled"] = o.RsvpEnabled
+	}
+	if o.Capacity.IsSet() {
+		toSerialize["capacity"] = o.Capacity.Get()
+	}
+	if o.ListingIds != nil {
+		toSerialize["listingIds"] = o.ListingIds
+	}
+	if o.LiveStreamId.IsSet() {
+		toSerialize["liveStreamId"] = o.LiveStreamId.Get()
+	}
+	if o.DropRef.IsSet() {
+		toSerialize["dropRef"] = o.DropRef.Get()
+	}
+	if o.DiscountCodeId.IsSet() {
+		toSerialize["discountCodeId"] = o.DiscountCodeId.Get()
+	}
+	if o.FeatureOnStorefront != nil {
+		toSerialize["featureOnStorefront"] = o.FeatureOnStorefront
+	}
+	if o.NotifyFollowers != nil {
+		toSerialize["notifyFollowers"] = o.NotifyFollowers
+	}
+	if o.WorldConfig != nil {
+		toSerialize["worldConfig"] = o.WorldConfig
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateEventRequest struct {
+	value *UpdateEventRequest
+	isSet bool
+}
+
+func (v NullableUpdateEventRequest) Get() *UpdateEventRequest {
+	return v.value
+}
+
+func (v *NullableUpdateEventRequest) Set(val *UpdateEventRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateEventRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateEventRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateEventRequest(val *UpdateEventRequest) *NullableUpdateEventRequest {
+	return &NullableUpdateEventRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateEventRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateEventRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

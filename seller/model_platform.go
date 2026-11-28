@@ -14,6 +14,105 @@ import (
 	"encoding/json"
 )
 
+// CreatePlatformAccountConnectRequest struct for CreatePlatformAccountConnectRequest
+type CreatePlatformAccountConnectRequest struct {
+	// Reconnect this EXACT row instead of \"whichever archived/needs_reauth row on this platform comes first\" — see the parity note on the internal /api/platform-accounts/:platform/connect handler.
+	AccountId *string `json:"accountId,omitempty"`
+}
+
+// NewCreatePlatformAccountConnectRequest instantiates a new CreatePlatformAccountConnectRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreatePlatformAccountConnectRequest() *CreatePlatformAccountConnectRequest {
+	this := CreatePlatformAccountConnectRequest{}
+	return &this
+}
+
+// NewCreatePlatformAccountConnectRequestWithDefaults instantiates a new CreatePlatformAccountConnectRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreatePlatformAccountConnectRequestWithDefaults() *CreatePlatformAccountConnectRequest {
+	this := CreatePlatformAccountConnectRequest{}
+	return &this
+}
+
+// GetAccountId returns the AccountId field value if set, zero value otherwise.
+func (o *CreatePlatformAccountConnectRequest) GetAccountId() string {
+	if o == nil || o.AccountId == nil {
+		var ret string
+		return ret
+	}
+	return *o.AccountId
+}
+
+// GetAccountIdOk returns a tuple with the AccountId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePlatformAccountConnectRequest) GetAccountIdOk() (*string, bool) {
+	if o == nil || o.AccountId == nil {
+		return nil, false
+	}
+	return o.AccountId, true
+}
+
+// HasAccountId returns a boolean if a field has been set.
+func (o *CreatePlatformAccountConnectRequest) HasAccountId() bool {
+	if o != nil && o.AccountId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountId gets a reference to the given string and assigns it to the AccountId field.
+func (o *CreatePlatformAccountConnectRequest) SetAccountId(v string) {
+	o.AccountId = &v
+}
+
+func (o CreatePlatformAccountConnectRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.AccountId != nil {
+		toSerialize["accountId"] = o.AccountId
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreatePlatformAccountConnectRequest struct {
+	value *CreatePlatformAccountConnectRequest
+	isSet bool
+}
+
+func (v NullableCreatePlatformAccountConnectRequest) Get() *CreatePlatformAccountConnectRequest {
+	return v.value
+}
+
+func (v *NullableCreatePlatformAccountConnectRequest) Set(val *CreatePlatformAccountConnectRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreatePlatformAccountConnectRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreatePlatformAccountConnectRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreatePlatformAccountConnectRequest(val *CreatePlatformAccountConnectRequest) *NullableCreatePlatformAccountConnectRequest {
+	return &NullableCreatePlatformAccountConnectRequest{value: val, isSet: true}
+}
+
+func (v NullableCreatePlatformAccountConnectRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreatePlatformAccountConnectRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreatePlatformAccountConnectResponse struct for CreatePlatformAccountConnectResponse
 type CreatePlatformAccountConnectResponse struct {
 	Status string `json:"status"`
@@ -258,6 +357,8 @@ func (v *NullableCreatePlatformAccountDisconnectResponse) UnmarshalJSON(src []by
 type CreatePlatformAccountHistoryImportRequest struct {
 	// null = All time (no limit); 0 = None; a positive integer = days.
 	Days NullableInt32 `json:"days"`
+	// The platform account to save it on (GET /api/v1/connections). Omitted = every pending account.
+	AccountId *string `json:"accountId,omitempty"`
 }
 
 // NewCreatePlatformAccountHistoryImportRequest instantiates a new CreatePlatformAccountHistoryImportRequest object
@@ -304,10 +405,45 @@ func (o *CreatePlatformAccountHistoryImportRequest) SetDays(v int32) {
 	o.Days.Set(&v)
 }
 
+// GetAccountId returns the AccountId field value if set, zero value otherwise.
+func (o *CreatePlatformAccountHistoryImportRequest) GetAccountId() string {
+	if o == nil || o.AccountId == nil {
+		var ret string
+		return ret
+	}
+	return *o.AccountId
+}
+
+// GetAccountIdOk returns a tuple with the AccountId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePlatformAccountHistoryImportRequest) GetAccountIdOk() (*string, bool) {
+	if o == nil || o.AccountId == nil {
+		return nil, false
+	}
+	return o.AccountId, true
+}
+
+// HasAccountId returns a boolean if a field has been set.
+func (o *CreatePlatformAccountHistoryImportRequest) HasAccountId() bool {
+	if o != nil && o.AccountId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountId gets a reference to the given string and assigns it to the AccountId field.
+func (o *CreatePlatformAccountHistoryImportRequest) SetAccountId(v string) {
+	o.AccountId = &v
+}
+
 func (o CreatePlatformAccountHistoryImportRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
 		toSerialize["days"] = o.Days.Get()
+	}
+	if o.AccountId != nil {
+		toSerialize["accountId"] = o.AccountId
 	}
 	return json.Marshal(toSerialize)
 }
@@ -351,8 +487,11 @@ func (v *NullableCreatePlatformAccountHistoryImportRequest) UnmarshalJSON(src []
 // CreatePlatformAccountHistoryImportResponse struct for CreatePlatformAccountHistoryImportResponse
 type CreatePlatformAccountHistoryImportResponse struct {
 	PendingAccounts float32 `json:"pendingAccounts"`
+	// The account rows the window was saved on (user_platform_accounts / platform_connections ids).
+	AccountIds []string `json:"accountIds,omitempty"`
 	LedgerFired bool `json:"ledgerFired"`
 	ListingsFired bool `json:"listingsFired"`
+	MessagesFired NullableBool `json:"messagesFired,omitempty"`
 	Ok bool `json:"ok"`
 }
 
@@ -399,6 +538,39 @@ func (o *CreatePlatformAccountHistoryImportResponse) GetPendingAccountsOk() (*fl
 // SetPendingAccounts sets field value
 func (o *CreatePlatformAccountHistoryImportResponse) SetPendingAccounts(v float32) {
 	o.PendingAccounts = v
+}
+
+// GetAccountIds returns the AccountIds field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreatePlatformAccountHistoryImportResponse) GetAccountIds() []string {
+	if o == nil  {
+		var ret []string
+		return ret
+	}
+	return o.AccountIds
+}
+
+// GetAccountIdsOk returns a tuple with the AccountIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreatePlatformAccountHistoryImportResponse) GetAccountIdsOk() ([]string, bool) {
+	if o == nil || o.AccountIds == nil {
+		return nil, false
+	}
+	return o.AccountIds, true
+}
+
+// HasAccountIds returns a boolean if a field has been set.
+func (o *CreatePlatformAccountHistoryImportResponse) HasAccountIds() bool {
+	if o != nil && o.AccountIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountIds gets a reference to the given []string and assigns it to the AccountIds field.
+func (o *CreatePlatformAccountHistoryImportResponse) SetAccountIds(v []string) {
+	o.AccountIds = v
 }
 
 // GetLedgerFired returns the LedgerFired field value
@@ -449,6 +621,48 @@ func (o *CreatePlatformAccountHistoryImportResponse) SetListingsFired(v bool) {
 	o.ListingsFired = v
 }
 
+// GetMessagesFired returns the MessagesFired field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreatePlatformAccountHistoryImportResponse) GetMessagesFired() bool {
+	if o == nil || o.MessagesFired.Get() == nil {
+		var ret bool
+		return ret
+	}
+	return *o.MessagesFired.Get()
+}
+
+// GetMessagesFiredOk returns a tuple with the MessagesFired field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreatePlatformAccountHistoryImportResponse) GetMessagesFiredOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.MessagesFired.Get(), o.MessagesFired.IsSet()
+}
+
+// HasMessagesFired returns a boolean if a field has been set.
+func (o *CreatePlatformAccountHistoryImportResponse) HasMessagesFired() bool {
+	if o != nil && o.MessagesFired.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMessagesFired gets a reference to the given NullableBool and assigns it to the MessagesFired field.
+func (o *CreatePlatformAccountHistoryImportResponse) SetMessagesFired(v bool) {
+	o.MessagesFired.Set(&v)
+}
+// SetMessagesFiredNil sets the value for MessagesFired to be an explicit nil
+func (o *CreatePlatformAccountHistoryImportResponse) SetMessagesFiredNil() {
+	o.MessagesFired.Set(nil)
+}
+
+// UnsetMessagesFired ensures that no value is present for MessagesFired, not even an explicit nil
+func (o *CreatePlatformAccountHistoryImportResponse) UnsetMessagesFired() {
+	o.MessagesFired.Unset()
+}
+
 // GetOk returns the Ok field value
 func (o *CreatePlatformAccountHistoryImportResponse) GetOk() bool {
 	if o == nil {
@@ -478,11 +692,17 @@ func (o CreatePlatformAccountHistoryImportResponse) MarshalJSON() ([]byte, error
 	if true {
 		toSerialize["pendingAccounts"] = o.PendingAccounts
 	}
+	if o.AccountIds != nil {
+		toSerialize["accountIds"] = o.AccountIds
+	}
 	if true {
 		toSerialize["ledgerFired"] = o.LedgerFired
 	}
 	if true {
 		toSerialize["listingsFired"] = o.ListingsFired
+	}
+	if o.MessagesFired.IsSet() {
+		toSerialize["messagesFired"] = o.MessagesFired.Get()
 	}
 	if true {
 		toSerialize["ok"] = o.Ok
@@ -622,6 +842,7 @@ type CreatePlatformAccountRefreshStatusResponseResults struct {
 	Id string `json:"id"`
 	Platform string `json:"platform"`
 	Status string `json:"status"`
+	// A probe ran and the platform answered (false: no healthcheck action, archived, or the call never got through).
 	Checked bool `json:"checked"`
 }
 
@@ -1801,6 +2022,806 @@ func (v NullableGetPlatformLimitResponseEtsy) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableGetPlatformLimitResponseEtsy) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListPlatformsItem struct for ListPlatformsItem
+type ListPlatformsItem struct {
+	Id string `json:"id"`
+	Name string `json:"name"`
+	Track string `json:"track"`
+	Availability string `json:"availability"`
+	Action string `json:"action"`
+	Chips []ListPlatformsItemChips `json:"chips"`
+	MultiAccount bool `json:"multiAccount"`
+	OwnApp NullableString `json:"ownApp,omitempty"`
+	ConnectFlow string `json:"connectFlow"`
+}
+
+// NewListPlatformsItem instantiates a new ListPlatformsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListPlatformsItem(id string, name string, track string, availability string, action string, chips []ListPlatformsItemChips, multiAccount bool, connectFlow string) *ListPlatformsItem {
+	this := ListPlatformsItem{}
+	this.Id = id
+	this.Name = name
+	this.Track = track
+	this.Availability = availability
+	this.Action = action
+	this.Chips = chips
+	this.MultiAccount = multiAccount
+	this.ConnectFlow = connectFlow
+	return &this
+}
+
+// NewListPlatformsItemWithDefaults instantiates a new ListPlatformsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListPlatformsItemWithDefaults() *ListPlatformsItem {
+	this := ListPlatformsItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListPlatformsItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListPlatformsItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListPlatformsItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetName returns the Name field value
+func (o *ListPlatformsItem) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *ListPlatformsItem) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *ListPlatformsItem) SetName(v string) {
+	o.Name = v
+}
+
+// GetTrack returns the Track field value
+func (o *ListPlatformsItem) GetTrack() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Track
+}
+
+// GetTrackOk returns a tuple with the Track field value
+// and a boolean to check if the value has been set.
+func (o *ListPlatformsItem) GetTrackOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Track, true
+}
+
+// SetTrack sets field value
+func (o *ListPlatformsItem) SetTrack(v string) {
+	o.Track = v
+}
+
+// GetAvailability returns the Availability field value
+func (o *ListPlatformsItem) GetAvailability() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Availability
+}
+
+// GetAvailabilityOk returns a tuple with the Availability field value
+// and a boolean to check if the value has been set.
+func (o *ListPlatformsItem) GetAvailabilityOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Availability, true
+}
+
+// SetAvailability sets field value
+func (o *ListPlatformsItem) SetAvailability(v string) {
+	o.Availability = v
+}
+
+// GetAction returns the Action field value
+func (o *ListPlatformsItem) GetAction() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Action
+}
+
+// GetActionOk returns a tuple with the Action field value
+// and a boolean to check if the value has been set.
+func (o *ListPlatformsItem) GetActionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Action, true
+}
+
+// SetAction sets field value
+func (o *ListPlatformsItem) SetAction(v string) {
+	o.Action = v
+}
+
+// GetChips returns the Chips field value
+func (o *ListPlatformsItem) GetChips() []ListPlatformsItemChips {
+	if o == nil {
+		var ret []ListPlatformsItemChips
+		return ret
+	}
+
+	return o.Chips
+}
+
+// GetChipsOk returns a tuple with the Chips field value
+// and a boolean to check if the value has been set.
+func (o *ListPlatformsItem) GetChipsOk() ([]ListPlatformsItemChips, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Chips, true
+}
+
+// SetChips sets field value
+func (o *ListPlatformsItem) SetChips(v []ListPlatformsItemChips) {
+	o.Chips = v
+}
+
+// GetMultiAccount returns the MultiAccount field value
+func (o *ListPlatformsItem) GetMultiAccount() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.MultiAccount
+}
+
+// GetMultiAccountOk returns a tuple with the MultiAccount field value
+// and a boolean to check if the value has been set.
+func (o *ListPlatformsItem) GetMultiAccountOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MultiAccount, true
+}
+
+// SetMultiAccount sets field value
+func (o *ListPlatformsItem) SetMultiAccount(v bool) {
+	o.MultiAccount = v
+}
+
+// GetOwnApp returns the OwnApp field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListPlatformsItem) GetOwnApp() string {
+	if o == nil || o.OwnApp.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OwnApp.Get()
+}
+
+// GetOwnAppOk returns a tuple with the OwnApp field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListPlatformsItem) GetOwnAppOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OwnApp.Get(), o.OwnApp.IsSet()
+}
+
+// HasOwnApp returns a boolean if a field has been set.
+func (o *ListPlatformsItem) HasOwnApp() bool {
+	if o != nil && o.OwnApp.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOwnApp gets a reference to the given NullableString and assigns it to the OwnApp field.
+func (o *ListPlatformsItem) SetOwnApp(v string) {
+	o.OwnApp.Set(&v)
+}
+// SetOwnAppNil sets the value for OwnApp to be an explicit nil
+func (o *ListPlatformsItem) SetOwnAppNil() {
+	o.OwnApp.Set(nil)
+}
+
+// UnsetOwnApp ensures that no value is present for OwnApp, not even an explicit nil
+func (o *ListPlatformsItem) UnsetOwnApp() {
+	o.OwnApp.Unset()
+}
+
+// GetConnectFlow returns the ConnectFlow field value
+func (o *ListPlatformsItem) GetConnectFlow() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ConnectFlow
+}
+
+// GetConnectFlowOk returns a tuple with the ConnectFlow field value
+// and a boolean to check if the value has been set.
+func (o *ListPlatformsItem) GetConnectFlowOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ConnectFlow, true
+}
+
+// SetConnectFlow sets field value
+func (o *ListPlatformsItem) SetConnectFlow(v string) {
+	o.ConnectFlow = v
+}
+
+func (o ListPlatformsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["track"] = o.Track
+	}
+	if true {
+		toSerialize["availability"] = o.Availability
+	}
+	if true {
+		toSerialize["action"] = o.Action
+	}
+	if true {
+		toSerialize["chips"] = o.Chips
+	}
+	if true {
+		toSerialize["multiAccount"] = o.MultiAccount
+	}
+	if o.OwnApp.IsSet() {
+		toSerialize["ownApp"] = o.OwnApp.Get()
+	}
+	if true {
+		toSerialize["connectFlow"] = o.ConnectFlow
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListPlatformsItem struct {
+	value *ListPlatformsItem
+	isSet bool
+}
+
+func (v NullableListPlatformsItem) Get() *ListPlatformsItem {
+	return v.value
+}
+
+func (v *NullableListPlatformsItem) Set(val *ListPlatformsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListPlatformsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListPlatformsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListPlatformsItem(val *ListPlatformsItem) *NullableListPlatformsItem {
+	return &NullableListPlatformsItem{value: val, isSet: true}
+}
+
+func (v NullableListPlatformsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListPlatformsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListPlatformsItemChips struct for ListPlatformsItemChips
+type ListPlatformsItemChips struct {
+	Id string `json:"id"`
+	// Two or three words, shown in the chip.
+	Label string `json:"label"`
+	// The sentence shown on hover / tap. Seller-facing, never developer text.
+	Detail string `json:"detail"`
+}
+
+// NewListPlatformsItemChips instantiates a new ListPlatformsItemChips object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListPlatformsItemChips(id string, label string, detail string) *ListPlatformsItemChips {
+	this := ListPlatformsItemChips{}
+	this.Id = id
+	this.Label = label
+	this.Detail = detail
+	return &this
+}
+
+// NewListPlatformsItemChipsWithDefaults instantiates a new ListPlatformsItemChips object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListPlatformsItemChipsWithDefaults() *ListPlatformsItemChips {
+	this := ListPlatformsItemChips{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListPlatformsItemChips) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListPlatformsItemChips) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListPlatformsItemChips) SetId(v string) {
+	o.Id = v
+}
+
+// GetLabel returns the Label field value
+func (o *ListPlatformsItemChips) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *ListPlatformsItemChips) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *ListPlatformsItemChips) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetDetail returns the Detail field value
+func (o *ListPlatformsItemChips) GetDetail() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Detail
+}
+
+// GetDetailOk returns a tuple with the Detail field value
+// and a boolean to check if the value has been set.
+func (o *ListPlatformsItemChips) GetDetailOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Detail, true
+}
+
+// SetDetail sets field value
+func (o *ListPlatformsItemChips) SetDetail(v string) {
+	o.Detail = v
+}
+
+func (o ListPlatformsItemChips) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if true {
+		toSerialize["detail"] = o.Detail
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListPlatformsItemChips struct {
+	value *ListPlatformsItemChips
+	isSet bool
+}
+
+func (v NullableListPlatformsItemChips) Get() *ListPlatformsItemChips {
+	return v.value
+}
+
+func (v *NullableListPlatformsItemChips) Set(val *ListPlatformsItemChips) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListPlatformsItemChips) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListPlatformsItemChips) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListPlatformsItemChips(val *ListPlatformsItemChips) *NullableListPlatformsItemChips {
+	return &NullableListPlatformsItemChips{value: val, isSet: true}
+}
+
+func (v NullableListPlatformsItemChips) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListPlatformsItemChips) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListPlatformsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListPlatformsResponse struct {
+	// The rows.
+	Data []ListPlatformsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListPlatformsResponse instantiates a new ListPlatformsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListPlatformsResponse(data []ListPlatformsItem) *ListPlatformsResponse {
+	this := ListPlatformsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListPlatformsResponseWithDefaults instantiates a new ListPlatformsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListPlatformsResponseWithDefaults() *ListPlatformsResponse {
+	this := ListPlatformsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListPlatformsResponse) GetData() []ListPlatformsItem {
+	if o == nil {
+		var ret []ListPlatformsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListPlatformsResponse) GetDataOk() ([]ListPlatformsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListPlatformsResponse) SetData(v []ListPlatformsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListPlatformsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListPlatformsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListPlatformsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListPlatformsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListPlatformsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListPlatformsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListPlatformsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListPlatformsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListPlatformsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListPlatformsResponse struct {
+	value *ListPlatformsResponse
+	isSet bool
+}
+
+func (v NullableListPlatformsResponse) Get() *ListPlatformsResponse {
+	return v.value
+}
+
+func (v *NullableListPlatformsResponse) Set(val *ListPlatformsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListPlatformsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListPlatformsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListPlatformsResponse(val *ListPlatformsResponse) *NullableListPlatformsResponse {
+	return &NullableListPlatformsResponse{value: val, isSet: true}
+}
+
+func (v NullableListPlatformsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListPlatformsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdatePlatformPreferenceRequest struct for UpdatePlatformPreferenceRequest
+type UpdatePlatformPreferenceRequest struct {
+	FreeListingTier NullableFloat32 `json:"freeListingTier,omitempty"`
+	RespectFreeQuota *bool `json:"respectFreeQuota,omitempty"`
+}
+
+// NewUpdatePlatformPreferenceRequest instantiates a new UpdatePlatformPreferenceRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdatePlatformPreferenceRequest() *UpdatePlatformPreferenceRequest {
+	this := UpdatePlatformPreferenceRequest{}
+	return &this
+}
+
+// NewUpdatePlatformPreferenceRequestWithDefaults instantiates a new UpdatePlatformPreferenceRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdatePlatformPreferenceRequestWithDefaults() *UpdatePlatformPreferenceRequest {
+	this := UpdatePlatformPreferenceRequest{}
+	return &this
+}
+
+// GetFreeListingTier returns the FreeListingTier field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdatePlatformPreferenceRequest) GetFreeListingTier() float32 {
+	if o == nil || o.FreeListingTier.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.FreeListingTier.Get()
+}
+
+// GetFreeListingTierOk returns a tuple with the FreeListingTier field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdatePlatformPreferenceRequest) GetFreeListingTierOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FreeListingTier.Get(), o.FreeListingTier.IsSet()
+}
+
+// HasFreeListingTier returns a boolean if a field has been set.
+func (o *UpdatePlatformPreferenceRequest) HasFreeListingTier() bool {
+	if o != nil && o.FreeListingTier.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFreeListingTier gets a reference to the given NullableFloat32 and assigns it to the FreeListingTier field.
+func (o *UpdatePlatformPreferenceRequest) SetFreeListingTier(v float32) {
+	o.FreeListingTier.Set(&v)
+}
+// SetFreeListingTierNil sets the value for FreeListingTier to be an explicit nil
+func (o *UpdatePlatformPreferenceRequest) SetFreeListingTierNil() {
+	o.FreeListingTier.Set(nil)
+}
+
+// UnsetFreeListingTier ensures that no value is present for FreeListingTier, not even an explicit nil
+func (o *UpdatePlatformPreferenceRequest) UnsetFreeListingTier() {
+	o.FreeListingTier.Unset()
+}
+
+// GetRespectFreeQuota returns the RespectFreeQuota field value if set, zero value otherwise.
+func (o *UpdatePlatformPreferenceRequest) GetRespectFreeQuota() bool {
+	if o == nil || o.RespectFreeQuota == nil {
+		var ret bool
+		return ret
+	}
+	return *o.RespectFreeQuota
+}
+
+// GetRespectFreeQuotaOk returns a tuple with the RespectFreeQuota field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePlatformPreferenceRequest) GetRespectFreeQuotaOk() (*bool, bool) {
+	if o == nil || o.RespectFreeQuota == nil {
+		return nil, false
+	}
+	return o.RespectFreeQuota, true
+}
+
+// HasRespectFreeQuota returns a boolean if a field has been set.
+func (o *UpdatePlatformPreferenceRequest) HasRespectFreeQuota() bool {
+	if o != nil && o.RespectFreeQuota != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRespectFreeQuota gets a reference to the given bool and assigns it to the RespectFreeQuota field.
+func (o *UpdatePlatformPreferenceRequest) SetRespectFreeQuota(v bool) {
+	o.RespectFreeQuota = &v
+}
+
+func (o UpdatePlatformPreferenceRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.FreeListingTier.IsSet() {
+		toSerialize["freeListingTier"] = o.FreeListingTier.Get()
+	}
+	if o.RespectFreeQuota != nil {
+		toSerialize["respectFreeQuota"] = o.RespectFreeQuota
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdatePlatformPreferenceRequest struct {
+	value *UpdatePlatformPreferenceRequest
+	isSet bool
+}
+
+func (v NullableUpdatePlatformPreferenceRequest) Get() *UpdatePlatformPreferenceRequest {
+	return v.value
+}
+
+func (v *NullableUpdatePlatformPreferenceRequest) Set(val *UpdatePlatformPreferenceRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdatePlatformPreferenceRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdatePlatformPreferenceRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdatePlatformPreferenceRequest(val *UpdatePlatformPreferenceRequest) *NullableUpdatePlatformPreferenceRequest {
+	return &NullableUpdatePlatformPreferenceRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdatePlatformPreferenceRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdatePlatformPreferenceRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

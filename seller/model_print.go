@@ -15,6 +15,1111 @@ import (
 	"time"
 )
 
+// CreatePrintMailCredentialRequest struct for CreatePrintMailCredentialRequest
+type CreatePrintMailCredentialRequest struct {
+	Provider string `json:"provider"`
+	ApiKey string `json:"apiKey"`
+	Label *string `json:"label,omitempty"`
+	ReturnAddress map[string]interface{} `json:"returnAddress,omitempty"`
+	PiecePriceCents map[string]interface{} `json:"piecePriceCents,omitempty"`
+}
+
+// NewCreatePrintMailCredentialRequest instantiates a new CreatePrintMailCredentialRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreatePrintMailCredentialRequest(provider string, apiKey string) *CreatePrintMailCredentialRequest {
+	this := CreatePrintMailCredentialRequest{}
+	this.Provider = provider
+	this.ApiKey = apiKey
+	return &this
+}
+
+// NewCreatePrintMailCredentialRequestWithDefaults instantiates a new CreatePrintMailCredentialRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreatePrintMailCredentialRequestWithDefaults() *CreatePrintMailCredentialRequest {
+	this := CreatePrintMailCredentialRequest{}
+	return &this
+}
+
+// GetProvider returns the Provider field value
+func (o *CreatePrintMailCredentialRequest) GetProvider() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Provider
+}
+
+// GetProviderOk returns a tuple with the Provider field value
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailCredentialRequest) GetProviderOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Provider, true
+}
+
+// SetProvider sets field value
+func (o *CreatePrintMailCredentialRequest) SetProvider(v string) {
+	o.Provider = v
+}
+
+// GetApiKey returns the ApiKey field value
+func (o *CreatePrintMailCredentialRequest) GetApiKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ApiKey
+}
+
+// GetApiKeyOk returns a tuple with the ApiKey field value
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailCredentialRequest) GetApiKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ApiKey, true
+}
+
+// SetApiKey sets field value
+func (o *CreatePrintMailCredentialRequest) SetApiKey(v string) {
+	o.ApiKey = v
+}
+
+// GetLabel returns the Label field value if set, zero value otherwise.
+func (o *CreatePrintMailCredentialRequest) GetLabel() string {
+	if o == nil || o.Label == nil {
+		var ret string
+		return ret
+	}
+	return *o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailCredentialRequest) GetLabelOk() (*string, bool) {
+	if o == nil || o.Label == nil {
+		return nil, false
+	}
+	return o.Label, true
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *CreatePrintMailCredentialRequest) HasLabel() bool {
+	if o != nil && o.Label != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given string and assigns it to the Label field.
+func (o *CreatePrintMailCredentialRequest) SetLabel(v string) {
+	o.Label = &v
+}
+
+// GetReturnAddress returns the ReturnAddress field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreatePrintMailCredentialRequest) GetReturnAddress() map[string]interface{} {
+	if o == nil  {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.ReturnAddress
+}
+
+// GetReturnAddressOk returns a tuple with the ReturnAddress field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreatePrintMailCredentialRequest) GetReturnAddressOk() (map[string]interface{}, bool) {
+	if o == nil || o.ReturnAddress == nil {
+		return nil, false
+	}
+	return o.ReturnAddress, true
+}
+
+// HasReturnAddress returns a boolean if a field has been set.
+func (o *CreatePrintMailCredentialRequest) HasReturnAddress() bool {
+	if o != nil && o.ReturnAddress != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReturnAddress gets a reference to the given map[string]interface{} and assigns it to the ReturnAddress field.
+func (o *CreatePrintMailCredentialRequest) SetReturnAddress(v map[string]interface{}) {
+	o.ReturnAddress = v
+}
+
+// GetPiecePriceCents returns the PiecePriceCents field value if set, zero value otherwise.
+func (o *CreatePrintMailCredentialRequest) GetPiecePriceCents() map[string]interface{} {
+	if o == nil || o.PiecePriceCents == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.PiecePriceCents
+}
+
+// GetPiecePriceCentsOk returns a tuple with the PiecePriceCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailCredentialRequest) GetPiecePriceCentsOk() (map[string]interface{}, bool) {
+	if o == nil || o.PiecePriceCents == nil {
+		return nil, false
+	}
+	return o.PiecePriceCents, true
+}
+
+// HasPiecePriceCents returns a boolean if a field has been set.
+func (o *CreatePrintMailCredentialRequest) HasPiecePriceCents() bool {
+	if o != nil && o.PiecePriceCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPiecePriceCents gets a reference to the given map[string]interface{} and assigns it to the PiecePriceCents field.
+func (o *CreatePrintMailCredentialRequest) SetPiecePriceCents(v map[string]interface{}) {
+	o.PiecePriceCents = v
+}
+
+func (o CreatePrintMailCredentialRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["provider"] = o.Provider
+	}
+	if true {
+		toSerialize["apiKey"] = o.ApiKey
+	}
+	if o.Label != nil {
+		toSerialize["label"] = o.Label
+	}
+	if o.ReturnAddress != nil {
+		toSerialize["returnAddress"] = o.ReturnAddress
+	}
+	if o.PiecePriceCents != nil {
+		toSerialize["piecePriceCents"] = o.PiecePriceCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreatePrintMailCredentialRequest struct {
+	value *CreatePrintMailCredentialRequest
+	isSet bool
+}
+
+func (v NullableCreatePrintMailCredentialRequest) Get() *CreatePrintMailCredentialRequest {
+	return v.value
+}
+
+func (v *NullableCreatePrintMailCredentialRequest) Set(val *CreatePrintMailCredentialRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreatePrintMailCredentialRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreatePrintMailCredentialRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreatePrintMailCredentialRequest(val *CreatePrintMailCredentialRequest) *NullableCreatePrintMailCredentialRequest {
+	return &NullableCreatePrintMailCredentialRequest{value: val, isSet: true}
+}
+
+func (v NullableCreatePrintMailCredentialRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreatePrintMailCredentialRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreatePrintMailCredentialResponse struct for CreatePrintMailCredentialResponse
+type CreatePrintMailCredentialResponse struct {
+	Data ListPrintMailCredentialsItem `json:"data"`
+}
+
+// NewCreatePrintMailCredentialResponse instantiates a new CreatePrintMailCredentialResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreatePrintMailCredentialResponse(data ListPrintMailCredentialsItem) *CreatePrintMailCredentialResponse {
+	this := CreatePrintMailCredentialResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreatePrintMailCredentialResponseWithDefaults instantiates a new CreatePrintMailCredentialResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreatePrintMailCredentialResponseWithDefaults() *CreatePrintMailCredentialResponse {
+	this := CreatePrintMailCredentialResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreatePrintMailCredentialResponse) GetData() ListPrintMailCredentialsItem {
+	if o == nil {
+		var ret ListPrintMailCredentialsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailCredentialResponse) GetDataOk() (*ListPrintMailCredentialsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreatePrintMailCredentialResponse) SetData(v ListPrintMailCredentialsItem) {
+	o.Data = v
+}
+
+func (o CreatePrintMailCredentialResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreatePrintMailCredentialResponse struct {
+	value *CreatePrintMailCredentialResponse
+	isSet bool
+}
+
+func (v NullableCreatePrintMailCredentialResponse) Get() *CreatePrintMailCredentialResponse {
+	return v.value
+}
+
+func (v *NullableCreatePrintMailCredentialResponse) Set(val *CreatePrintMailCredentialResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreatePrintMailCredentialResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreatePrintMailCredentialResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreatePrintMailCredentialResponse(val *CreatePrintMailCredentialResponse) *NullableCreatePrintMailCredentialResponse {
+	return &NullableCreatePrintMailCredentialResponse{value: val, isSet: true}
+}
+
+func (v NullableCreatePrintMailCredentialResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreatePrintMailCredentialResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreatePrintMailCredentialTestByIdResponse struct for CreatePrintMailCredentialTestByIdResponse
+type CreatePrintMailCredentialTestByIdResponse struct {
+	Data CreatePrintMailCredentialTestByIdResponseData `json:"data"`
+}
+
+// NewCreatePrintMailCredentialTestByIdResponse instantiates a new CreatePrintMailCredentialTestByIdResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreatePrintMailCredentialTestByIdResponse(data CreatePrintMailCredentialTestByIdResponseData) *CreatePrintMailCredentialTestByIdResponse {
+	this := CreatePrintMailCredentialTestByIdResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreatePrintMailCredentialTestByIdResponseWithDefaults instantiates a new CreatePrintMailCredentialTestByIdResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreatePrintMailCredentialTestByIdResponseWithDefaults() *CreatePrintMailCredentialTestByIdResponse {
+	this := CreatePrintMailCredentialTestByIdResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreatePrintMailCredentialTestByIdResponse) GetData() CreatePrintMailCredentialTestByIdResponseData {
+	if o == nil {
+		var ret CreatePrintMailCredentialTestByIdResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailCredentialTestByIdResponse) GetDataOk() (*CreatePrintMailCredentialTestByIdResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreatePrintMailCredentialTestByIdResponse) SetData(v CreatePrintMailCredentialTestByIdResponseData) {
+	o.Data = v
+}
+
+func (o CreatePrintMailCredentialTestByIdResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreatePrintMailCredentialTestByIdResponse struct {
+	value *CreatePrintMailCredentialTestByIdResponse
+	isSet bool
+}
+
+func (v NullableCreatePrintMailCredentialTestByIdResponse) Get() *CreatePrintMailCredentialTestByIdResponse {
+	return v.value
+}
+
+func (v *NullableCreatePrintMailCredentialTestByIdResponse) Set(val *CreatePrintMailCredentialTestByIdResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreatePrintMailCredentialTestByIdResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreatePrintMailCredentialTestByIdResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreatePrintMailCredentialTestByIdResponse(val *CreatePrintMailCredentialTestByIdResponse) *NullableCreatePrintMailCredentialTestByIdResponse {
+	return &NullableCreatePrintMailCredentialTestByIdResponse{value: val, isSet: true}
+}
+
+func (v NullableCreatePrintMailCredentialTestByIdResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreatePrintMailCredentialTestByIdResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreatePrintMailCredentialTestByIdResponseData struct for CreatePrintMailCredentialTestByIdResponseData
+type CreatePrintMailCredentialTestByIdResponseData struct {
+	Ok bool `json:"ok"`
+	Mode NullableString `json:"mode,omitempty"`
+	// One sanitized line (spec SE4).
+	Message string `json:"message"`
+	Credential ListPrintMailCredentialsItem `json:"credential"`
+}
+
+// NewCreatePrintMailCredentialTestByIdResponseData instantiates a new CreatePrintMailCredentialTestByIdResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreatePrintMailCredentialTestByIdResponseData(ok bool, message string, credential ListPrintMailCredentialsItem) *CreatePrintMailCredentialTestByIdResponseData {
+	this := CreatePrintMailCredentialTestByIdResponseData{}
+	this.Ok = ok
+	this.Message = message
+	this.Credential = credential
+	return &this
+}
+
+// NewCreatePrintMailCredentialTestByIdResponseDataWithDefaults instantiates a new CreatePrintMailCredentialTestByIdResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreatePrintMailCredentialTestByIdResponseDataWithDefaults() *CreatePrintMailCredentialTestByIdResponseData {
+	this := CreatePrintMailCredentialTestByIdResponseData{}
+	return &this
+}
+
+// GetOk returns the Ok field value
+func (o *CreatePrintMailCredentialTestByIdResponseData) GetOk() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Ok
+}
+
+// GetOkOk returns a tuple with the Ok field value
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailCredentialTestByIdResponseData) GetOkOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Ok, true
+}
+
+// SetOk sets field value
+func (o *CreatePrintMailCredentialTestByIdResponseData) SetOk(v bool) {
+	o.Ok = v
+}
+
+// GetMode returns the Mode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreatePrintMailCredentialTestByIdResponseData) GetMode() string {
+	if o == nil || o.Mode.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Mode.Get()
+}
+
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreatePrintMailCredentialTestByIdResponseData) GetModeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Mode.Get(), o.Mode.IsSet()
+}
+
+// HasMode returns a boolean if a field has been set.
+func (o *CreatePrintMailCredentialTestByIdResponseData) HasMode() bool {
+	if o != nil && o.Mode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given NullableString and assigns it to the Mode field.
+func (o *CreatePrintMailCredentialTestByIdResponseData) SetMode(v string) {
+	o.Mode.Set(&v)
+}
+// SetModeNil sets the value for Mode to be an explicit nil
+func (o *CreatePrintMailCredentialTestByIdResponseData) SetModeNil() {
+	o.Mode.Set(nil)
+}
+
+// UnsetMode ensures that no value is present for Mode, not even an explicit nil
+func (o *CreatePrintMailCredentialTestByIdResponseData) UnsetMode() {
+	o.Mode.Unset()
+}
+
+// GetMessage returns the Message field value
+func (o *CreatePrintMailCredentialTestByIdResponseData) GetMessage() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Message
+}
+
+// GetMessageOk returns a tuple with the Message field value
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailCredentialTestByIdResponseData) GetMessageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Message, true
+}
+
+// SetMessage sets field value
+func (o *CreatePrintMailCredentialTestByIdResponseData) SetMessage(v string) {
+	o.Message = v
+}
+
+// GetCredential returns the Credential field value
+func (o *CreatePrintMailCredentialTestByIdResponseData) GetCredential() ListPrintMailCredentialsItem {
+	if o == nil {
+		var ret ListPrintMailCredentialsItem
+		return ret
+	}
+
+	return o.Credential
+}
+
+// GetCredentialOk returns a tuple with the Credential field value
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailCredentialTestByIdResponseData) GetCredentialOk() (*ListPrintMailCredentialsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Credential, true
+}
+
+// SetCredential sets field value
+func (o *CreatePrintMailCredentialTestByIdResponseData) SetCredential(v ListPrintMailCredentialsItem) {
+	o.Credential = v
+}
+
+func (o CreatePrintMailCredentialTestByIdResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["ok"] = o.Ok
+	}
+	if o.Mode.IsSet() {
+		toSerialize["mode"] = o.Mode.Get()
+	}
+	if true {
+		toSerialize["message"] = o.Message
+	}
+	if true {
+		toSerialize["credential"] = o.Credential
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreatePrintMailCredentialTestByIdResponseData struct {
+	value *CreatePrintMailCredentialTestByIdResponseData
+	isSet bool
+}
+
+func (v NullableCreatePrintMailCredentialTestByIdResponseData) Get() *CreatePrintMailCredentialTestByIdResponseData {
+	return v.value
+}
+
+func (v *NullableCreatePrintMailCredentialTestByIdResponseData) Set(val *CreatePrintMailCredentialTestByIdResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreatePrintMailCredentialTestByIdResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreatePrintMailCredentialTestByIdResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreatePrintMailCredentialTestByIdResponseData(val *CreatePrintMailCredentialTestByIdResponseData) *NullableCreatePrintMailCredentialTestByIdResponseData {
+	return &NullableCreatePrintMailCredentialTestByIdResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreatePrintMailCredentialTestByIdResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreatePrintMailCredentialTestByIdResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreatePrintMailCredentialTestRequest struct for CreatePrintMailCredentialTestRequest
+type CreatePrintMailCredentialTestRequest struct {
+	Provider string `json:"provider"`
+	ApiKey string `json:"apiKey"`
+}
+
+// NewCreatePrintMailCredentialTestRequest instantiates a new CreatePrintMailCredentialTestRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreatePrintMailCredentialTestRequest(provider string, apiKey string) *CreatePrintMailCredentialTestRequest {
+	this := CreatePrintMailCredentialTestRequest{}
+	this.Provider = provider
+	this.ApiKey = apiKey
+	return &this
+}
+
+// NewCreatePrintMailCredentialTestRequestWithDefaults instantiates a new CreatePrintMailCredentialTestRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreatePrintMailCredentialTestRequestWithDefaults() *CreatePrintMailCredentialTestRequest {
+	this := CreatePrintMailCredentialTestRequest{}
+	return &this
+}
+
+// GetProvider returns the Provider field value
+func (o *CreatePrintMailCredentialTestRequest) GetProvider() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Provider
+}
+
+// GetProviderOk returns a tuple with the Provider field value
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailCredentialTestRequest) GetProviderOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Provider, true
+}
+
+// SetProvider sets field value
+func (o *CreatePrintMailCredentialTestRequest) SetProvider(v string) {
+	o.Provider = v
+}
+
+// GetApiKey returns the ApiKey field value
+func (o *CreatePrintMailCredentialTestRequest) GetApiKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ApiKey
+}
+
+// GetApiKeyOk returns a tuple with the ApiKey field value
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailCredentialTestRequest) GetApiKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ApiKey, true
+}
+
+// SetApiKey sets field value
+func (o *CreatePrintMailCredentialTestRequest) SetApiKey(v string) {
+	o.ApiKey = v
+}
+
+func (o CreatePrintMailCredentialTestRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["provider"] = o.Provider
+	}
+	if true {
+		toSerialize["apiKey"] = o.ApiKey
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreatePrintMailCredentialTestRequest struct {
+	value *CreatePrintMailCredentialTestRequest
+	isSet bool
+}
+
+func (v NullableCreatePrintMailCredentialTestRequest) Get() *CreatePrintMailCredentialTestRequest {
+	return v.value
+}
+
+func (v *NullableCreatePrintMailCredentialTestRequest) Set(val *CreatePrintMailCredentialTestRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreatePrintMailCredentialTestRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreatePrintMailCredentialTestRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreatePrintMailCredentialTestRequest(val *CreatePrintMailCredentialTestRequest) *NullableCreatePrintMailCredentialTestRequest {
+	return &NullableCreatePrintMailCredentialTestRequest{value: val, isSet: true}
+}
+
+func (v NullableCreatePrintMailCredentialTestRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreatePrintMailCredentialTestRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreatePrintMailCredentialTestResponse struct for CreatePrintMailCredentialTestResponse
+type CreatePrintMailCredentialTestResponse struct {
+	Data CreatePrintMailCredentialTestResponseData `json:"data"`
+}
+
+// NewCreatePrintMailCredentialTestResponse instantiates a new CreatePrintMailCredentialTestResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreatePrintMailCredentialTestResponse(data CreatePrintMailCredentialTestResponseData) *CreatePrintMailCredentialTestResponse {
+	this := CreatePrintMailCredentialTestResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreatePrintMailCredentialTestResponseWithDefaults instantiates a new CreatePrintMailCredentialTestResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreatePrintMailCredentialTestResponseWithDefaults() *CreatePrintMailCredentialTestResponse {
+	this := CreatePrintMailCredentialTestResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreatePrintMailCredentialTestResponse) GetData() CreatePrintMailCredentialTestResponseData {
+	if o == nil {
+		var ret CreatePrintMailCredentialTestResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailCredentialTestResponse) GetDataOk() (*CreatePrintMailCredentialTestResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreatePrintMailCredentialTestResponse) SetData(v CreatePrintMailCredentialTestResponseData) {
+	o.Data = v
+}
+
+func (o CreatePrintMailCredentialTestResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreatePrintMailCredentialTestResponse struct {
+	value *CreatePrintMailCredentialTestResponse
+	isSet bool
+}
+
+func (v NullableCreatePrintMailCredentialTestResponse) Get() *CreatePrintMailCredentialTestResponse {
+	return v.value
+}
+
+func (v *NullableCreatePrintMailCredentialTestResponse) Set(val *CreatePrintMailCredentialTestResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreatePrintMailCredentialTestResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreatePrintMailCredentialTestResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreatePrintMailCredentialTestResponse(val *CreatePrintMailCredentialTestResponse) *NullableCreatePrintMailCredentialTestResponse {
+	return &NullableCreatePrintMailCredentialTestResponse{value: val, isSet: true}
+}
+
+func (v NullableCreatePrintMailCredentialTestResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreatePrintMailCredentialTestResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreatePrintMailCredentialTestResponseData struct for CreatePrintMailCredentialTestResponseData
+type CreatePrintMailCredentialTestResponseData struct {
+	Ok bool `json:"ok"`
+	Mode NullableString `json:"mode,omitempty"`
+	// One sanitized line (spec SE4).
+	Message string `json:"message"`
+}
+
+// NewCreatePrintMailCredentialTestResponseData instantiates a new CreatePrintMailCredentialTestResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreatePrintMailCredentialTestResponseData(ok bool, message string) *CreatePrintMailCredentialTestResponseData {
+	this := CreatePrintMailCredentialTestResponseData{}
+	this.Ok = ok
+	this.Message = message
+	return &this
+}
+
+// NewCreatePrintMailCredentialTestResponseDataWithDefaults instantiates a new CreatePrintMailCredentialTestResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreatePrintMailCredentialTestResponseDataWithDefaults() *CreatePrintMailCredentialTestResponseData {
+	this := CreatePrintMailCredentialTestResponseData{}
+	return &this
+}
+
+// GetOk returns the Ok field value
+func (o *CreatePrintMailCredentialTestResponseData) GetOk() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Ok
+}
+
+// GetOkOk returns a tuple with the Ok field value
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailCredentialTestResponseData) GetOkOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Ok, true
+}
+
+// SetOk sets field value
+func (o *CreatePrintMailCredentialTestResponseData) SetOk(v bool) {
+	o.Ok = v
+}
+
+// GetMode returns the Mode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreatePrintMailCredentialTestResponseData) GetMode() string {
+	if o == nil || o.Mode.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Mode.Get()
+}
+
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreatePrintMailCredentialTestResponseData) GetModeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Mode.Get(), o.Mode.IsSet()
+}
+
+// HasMode returns a boolean if a field has been set.
+func (o *CreatePrintMailCredentialTestResponseData) HasMode() bool {
+	if o != nil && o.Mode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given NullableString and assigns it to the Mode field.
+func (o *CreatePrintMailCredentialTestResponseData) SetMode(v string) {
+	o.Mode.Set(&v)
+}
+// SetModeNil sets the value for Mode to be an explicit nil
+func (o *CreatePrintMailCredentialTestResponseData) SetModeNil() {
+	o.Mode.Set(nil)
+}
+
+// UnsetMode ensures that no value is present for Mode, not even an explicit nil
+func (o *CreatePrintMailCredentialTestResponseData) UnsetMode() {
+	o.Mode.Unset()
+}
+
+// GetMessage returns the Message field value
+func (o *CreatePrintMailCredentialTestResponseData) GetMessage() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Message
+}
+
+// GetMessageOk returns a tuple with the Message field value
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailCredentialTestResponseData) GetMessageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Message, true
+}
+
+// SetMessage sets field value
+func (o *CreatePrintMailCredentialTestResponseData) SetMessage(v string) {
+	o.Message = v
+}
+
+func (o CreatePrintMailCredentialTestResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["ok"] = o.Ok
+	}
+	if o.Mode.IsSet() {
+		toSerialize["mode"] = o.Mode.Get()
+	}
+	if true {
+		toSerialize["message"] = o.Message
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreatePrintMailCredentialTestResponseData struct {
+	value *CreatePrintMailCredentialTestResponseData
+	isSet bool
+}
+
+func (v NullableCreatePrintMailCredentialTestResponseData) Get() *CreatePrintMailCredentialTestResponseData {
+	return v.value
+}
+
+func (v *NullableCreatePrintMailCredentialTestResponseData) Set(val *CreatePrintMailCredentialTestResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreatePrintMailCredentialTestResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreatePrintMailCredentialTestResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreatePrintMailCredentialTestResponseData(val *CreatePrintMailCredentialTestResponseData) *NullableCreatePrintMailCredentialTestResponseData {
+	return &NullableCreatePrintMailCredentialTestResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreatePrintMailCredentialTestResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreatePrintMailCredentialTestResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreatePrintMailJobConfirmRequest struct for CreatePrintMailJobConfirmRequest
+type CreatePrintMailJobConfirmRequest struct {
+	AcknowledgeCharges bool `json:"acknowledgeCharges"`
+	Pieces float32 `json:"pieces"`
+}
+
+// NewCreatePrintMailJobConfirmRequest instantiates a new CreatePrintMailJobConfirmRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreatePrintMailJobConfirmRequest(acknowledgeCharges bool, pieces float32) *CreatePrintMailJobConfirmRequest {
+	this := CreatePrintMailJobConfirmRequest{}
+	this.AcknowledgeCharges = acknowledgeCharges
+	this.Pieces = pieces
+	return &this
+}
+
+// NewCreatePrintMailJobConfirmRequestWithDefaults instantiates a new CreatePrintMailJobConfirmRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreatePrintMailJobConfirmRequestWithDefaults() *CreatePrintMailJobConfirmRequest {
+	this := CreatePrintMailJobConfirmRequest{}
+	return &this
+}
+
+// GetAcknowledgeCharges returns the AcknowledgeCharges field value
+func (o *CreatePrintMailJobConfirmRequest) GetAcknowledgeCharges() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.AcknowledgeCharges
+}
+
+// GetAcknowledgeChargesOk returns a tuple with the AcknowledgeCharges field value
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailJobConfirmRequest) GetAcknowledgeChargesOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AcknowledgeCharges, true
+}
+
+// SetAcknowledgeCharges sets field value
+func (o *CreatePrintMailJobConfirmRequest) SetAcknowledgeCharges(v bool) {
+	o.AcknowledgeCharges = v
+}
+
+// GetPieces returns the Pieces field value
+func (o *CreatePrintMailJobConfirmRequest) GetPieces() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Pieces
+}
+
+// GetPiecesOk returns a tuple with the Pieces field value
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailJobConfirmRequest) GetPiecesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Pieces, true
+}
+
+// SetPieces sets field value
+func (o *CreatePrintMailJobConfirmRequest) SetPieces(v float32) {
+	o.Pieces = v
+}
+
+func (o CreatePrintMailJobConfirmRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["acknowledgeCharges"] = o.AcknowledgeCharges
+	}
+	if true {
+		toSerialize["pieces"] = o.Pieces
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreatePrintMailJobConfirmRequest struct {
+	value *CreatePrintMailJobConfirmRequest
+	isSet bool
+}
+
+func (v NullableCreatePrintMailJobConfirmRequest) Get() *CreatePrintMailJobConfirmRequest {
+	return v.value
+}
+
+func (v *NullableCreatePrintMailJobConfirmRequest) Set(val *CreatePrintMailJobConfirmRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreatePrintMailJobConfirmRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreatePrintMailJobConfirmRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreatePrintMailJobConfirmRequest(val *CreatePrintMailJobConfirmRequest) *NullableCreatePrintMailJobConfirmRequest {
+	return &NullableCreatePrintMailJobConfirmRequest{value: val, isSet: true}
+}
+
+func (v NullableCreatePrintMailJobConfirmRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreatePrintMailJobConfirmRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreatePrintMailJobConfirmResponse struct for CreatePrintMailJobConfirmResponse
 type CreatePrintMailJobConfirmResponse struct {
 	Data ListPrintMailJobsItem `json:"data"`
@@ -102,6 +1207,263 @@ func (v NullableCreatePrintMailJobConfirmResponse) MarshalJSON() ([]byte, error)
 }
 
 func (v *NullableCreatePrintMailJobConfirmResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreatePrintMailJobRequest struct for CreatePrintMailJobRequest
+type CreatePrintMailJobRequest struct {
+	CollectionId string `json:"collectionId"`
+	CredentialId string `json:"credentialId"`
+	Format string `json:"format"`
+	Handles []string `json:"handles,omitempty"`
+	Addresses []map[string]interface{} `json:"addresses,omitempty"`
+	AttestAddresses *bool `json:"attestAddresses,omitempty"`
+}
+
+// NewCreatePrintMailJobRequest instantiates a new CreatePrintMailJobRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreatePrintMailJobRequest(collectionId string, credentialId string, format string) *CreatePrintMailJobRequest {
+	this := CreatePrintMailJobRequest{}
+	this.CollectionId = collectionId
+	this.CredentialId = credentialId
+	this.Format = format
+	return &this
+}
+
+// NewCreatePrintMailJobRequestWithDefaults instantiates a new CreatePrintMailJobRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreatePrintMailJobRequestWithDefaults() *CreatePrintMailJobRequest {
+	this := CreatePrintMailJobRequest{}
+	return &this
+}
+
+// GetCollectionId returns the CollectionId field value
+func (o *CreatePrintMailJobRequest) GetCollectionId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CollectionId
+}
+
+// GetCollectionIdOk returns a tuple with the CollectionId field value
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailJobRequest) GetCollectionIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CollectionId, true
+}
+
+// SetCollectionId sets field value
+func (o *CreatePrintMailJobRequest) SetCollectionId(v string) {
+	o.CollectionId = v
+}
+
+// GetCredentialId returns the CredentialId field value
+func (o *CreatePrintMailJobRequest) GetCredentialId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CredentialId
+}
+
+// GetCredentialIdOk returns a tuple with the CredentialId field value
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailJobRequest) GetCredentialIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CredentialId, true
+}
+
+// SetCredentialId sets field value
+func (o *CreatePrintMailJobRequest) SetCredentialId(v string) {
+	o.CredentialId = v
+}
+
+// GetFormat returns the Format field value
+func (o *CreatePrintMailJobRequest) GetFormat() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Format
+}
+
+// GetFormatOk returns a tuple with the Format field value
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailJobRequest) GetFormatOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Format, true
+}
+
+// SetFormat sets field value
+func (o *CreatePrintMailJobRequest) SetFormat(v string) {
+	o.Format = v
+}
+
+// GetHandles returns the Handles field value if set, zero value otherwise.
+func (o *CreatePrintMailJobRequest) GetHandles() []string {
+	if o == nil || o.Handles == nil {
+		var ret []string
+		return ret
+	}
+	return o.Handles
+}
+
+// GetHandlesOk returns a tuple with the Handles field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailJobRequest) GetHandlesOk() ([]string, bool) {
+	if o == nil || o.Handles == nil {
+		return nil, false
+	}
+	return o.Handles, true
+}
+
+// HasHandles returns a boolean if a field has been set.
+func (o *CreatePrintMailJobRequest) HasHandles() bool {
+	if o != nil && o.Handles != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetHandles gets a reference to the given []string and assigns it to the Handles field.
+func (o *CreatePrintMailJobRequest) SetHandles(v []string) {
+	o.Handles = v
+}
+
+// GetAddresses returns the Addresses field value if set, zero value otherwise.
+func (o *CreatePrintMailJobRequest) GetAddresses() []map[string]interface{} {
+	if o == nil || o.Addresses == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Addresses
+}
+
+// GetAddressesOk returns a tuple with the Addresses field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailJobRequest) GetAddressesOk() ([]map[string]interface{}, bool) {
+	if o == nil || o.Addresses == nil {
+		return nil, false
+	}
+	return o.Addresses, true
+}
+
+// HasAddresses returns a boolean if a field has been set.
+func (o *CreatePrintMailJobRequest) HasAddresses() bool {
+	if o != nil && o.Addresses != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAddresses gets a reference to the given []map[string]interface{} and assigns it to the Addresses field.
+func (o *CreatePrintMailJobRequest) SetAddresses(v []map[string]interface{}) {
+	o.Addresses = v
+}
+
+// GetAttestAddresses returns the AttestAddresses field value if set, zero value otherwise.
+func (o *CreatePrintMailJobRequest) GetAttestAddresses() bool {
+	if o == nil || o.AttestAddresses == nil {
+		var ret bool
+		return ret
+	}
+	return *o.AttestAddresses
+}
+
+// GetAttestAddressesOk returns a tuple with the AttestAddresses field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePrintMailJobRequest) GetAttestAddressesOk() (*bool, bool) {
+	if o == nil || o.AttestAddresses == nil {
+		return nil, false
+	}
+	return o.AttestAddresses, true
+}
+
+// HasAttestAddresses returns a boolean if a field has been set.
+func (o *CreatePrintMailJobRequest) HasAttestAddresses() bool {
+	if o != nil && o.AttestAddresses != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAttestAddresses gets a reference to the given bool and assigns it to the AttestAddresses field.
+func (o *CreatePrintMailJobRequest) SetAttestAddresses(v bool) {
+	o.AttestAddresses = &v
+}
+
+func (o CreatePrintMailJobRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["collectionId"] = o.CollectionId
+	}
+	if true {
+		toSerialize["credentialId"] = o.CredentialId
+	}
+	if true {
+		toSerialize["format"] = o.Format
+	}
+	if o.Handles != nil {
+		toSerialize["handles"] = o.Handles
+	}
+	if o.Addresses != nil {
+		toSerialize["addresses"] = o.Addresses
+	}
+	if o.AttestAddresses != nil {
+		toSerialize["attestAddresses"] = o.AttestAddresses
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreatePrintMailJobRequest struct {
+	value *CreatePrintMailJobRequest
+	isSet bool
+}
+
+func (v NullableCreatePrintMailJobRequest) Get() *CreatePrintMailJobRequest {
+	return v.value
+}
+
+func (v *NullableCreatePrintMailJobRequest) Set(val *CreatePrintMailJobRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreatePrintMailJobRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreatePrintMailJobRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreatePrintMailJobRequest(val *CreatePrintMailJobRequest) *NullableCreatePrintMailJobRequest {
+	return &NullableCreatePrintMailJobRequest{value: val, isSet: true}
+}
+
+func (v NullableCreatePrintMailJobRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreatePrintMailJobRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -732,6 +2094,1801 @@ func (v NullableCreatePrintMailJobResponseDataSkipped) MarshalJSON() ([]byte, er
 }
 
 func (v *NullableCreatePrintMailJobResponseDataSkipped) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetPrintMailEstimateResponse struct for GetPrintMailEstimateResponse
+type GetPrintMailEstimateResponse struct {
+	Data GetPrintMailEstimateResponseData `json:"data"`
+}
+
+// NewGetPrintMailEstimateResponse instantiates a new GetPrintMailEstimateResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetPrintMailEstimateResponse(data GetPrintMailEstimateResponseData) *GetPrintMailEstimateResponse {
+	this := GetPrintMailEstimateResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetPrintMailEstimateResponseWithDefaults instantiates a new GetPrintMailEstimateResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetPrintMailEstimateResponseWithDefaults() *GetPrintMailEstimateResponse {
+	this := GetPrintMailEstimateResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetPrintMailEstimateResponse) GetData() GetPrintMailEstimateResponseData {
+	if o == nil {
+		var ret GetPrintMailEstimateResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetPrintMailEstimateResponse) GetDataOk() (*GetPrintMailEstimateResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetPrintMailEstimateResponse) SetData(v GetPrintMailEstimateResponseData) {
+	o.Data = v
+}
+
+func (o GetPrintMailEstimateResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetPrintMailEstimateResponse struct {
+	value *GetPrintMailEstimateResponse
+	isSet bool
+}
+
+func (v NullableGetPrintMailEstimateResponse) Get() *GetPrintMailEstimateResponse {
+	return v.value
+}
+
+func (v *NullableGetPrintMailEstimateResponse) Set(val *GetPrintMailEstimateResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetPrintMailEstimateResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetPrintMailEstimateResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetPrintMailEstimateResponse(val *GetPrintMailEstimateResponse) *NullableGetPrintMailEstimateResponse {
+	return &NullableGetPrintMailEstimateResponse{value: val, isSet: true}
+}
+
+func (v NullableGetPrintMailEstimateResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetPrintMailEstimateResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetPrintMailEstimateResponseData struct for GetPrintMailEstimateResponseData
+type GetPrintMailEstimateResponseData struct {
+	LookbookId string `json:"lookbookId"`
+	Pieces float32 `json:"pieces"`
+	Credential NullableGetPrintMailEstimateResponseDataCredential `json:"credential,omitempty"`
+	// One per format the account's provider prints (or the one asked for).
+	Estimates []GetPrintMailEstimateResponseDataEstimates `json:"estimates"`
+	// Why the numbers are estimates, in one line.
+	Basis string `json:"basis"`
+}
+
+// NewGetPrintMailEstimateResponseData instantiates a new GetPrintMailEstimateResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetPrintMailEstimateResponseData(lookbookId string, pieces float32, estimates []GetPrintMailEstimateResponseDataEstimates, basis string) *GetPrintMailEstimateResponseData {
+	this := GetPrintMailEstimateResponseData{}
+	this.LookbookId = lookbookId
+	this.Pieces = pieces
+	this.Estimates = estimates
+	this.Basis = basis
+	return &this
+}
+
+// NewGetPrintMailEstimateResponseDataWithDefaults instantiates a new GetPrintMailEstimateResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetPrintMailEstimateResponseDataWithDefaults() *GetPrintMailEstimateResponseData {
+	this := GetPrintMailEstimateResponseData{}
+	return &this
+}
+
+// GetLookbookId returns the LookbookId field value
+func (o *GetPrintMailEstimateResponseData) GetLookbookId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.LookbookId
+}
+
+// GetLookbookIdOk returns a tuple with the LookbookId field value
+// and a boolean to check if the value has been set.
+func (o *GetPrintMailEstimateResponseData) GetLookbookIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.LookbookId, true
+}
+
+// SetLookbookId sets field value
+func (o *GetPrintMailEstimateResponseData) SetLookbookId(v string) {
+	o.LookbookId = v
+}
+
+// GetPieces returns the Pieces field value
+func (o *GetPrintMailEstimateResponseData) GetPieces() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Pieces
+}
+
+// GetPiecesOk returns a tuple with the Pieces field value
+// and a boolean to check if the value has been set.
+func (o *GetPrintMailEstimateResponseData) GetPiecesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Pieces, true
+}
+
+// SetPieces sets field value
+func (o *GetPrintMailEstimateResponseData) SetPieces(v float32) {
+	o.Pieces = v
+}
+
+// GetCredential returns the Credential field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPrintMailEstimateResponseData) GetCredential() GetPrintMailEstimateResponseDataCredential {
+	if o == nil || o.Credential.Get() == nil {
+		var ret GetPrintMailEstimateResponseDataCredential
+		return ret
+	}
+	return *o.Credential.Get()
+}
+
+// GetCredentialOk returns a tuple with the Credential field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPrintMailEstimateResponseData) GetCredentialOk() (*GetPrintMailEstimateResponseDataCredential, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Credential.Get(), o.Credential.IsSet()
+}
+
+// HasCredential returns a boolean if a field has been set.
+func (o *GetPrintMailEstimateResponseData) HasCredential() bool {
+	if o != nil && o.Credential.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCredential gets a reference to the given NullableGetPrintMailEstimateResponseDataCredential and assigns it to the Credential field.
+func (o *GetPrintMailEstimateResponseData) SetCredential(v GetPrintMailEstimateResponseDataCredential) {
+	o.Credential.Set(&v)
+}
+// SetCredentialNil sets the value for Credential to be an explicit nil
+func (o *GetPrintMailEstimateResponseData) SetCredentialNil() {
+	o.Credential.Set(nil)
+}
+
+// UnsetCredential ensures that no value is present for Credential, not even an explicit nil
+func (o *GetPrintMailEstimateResponseData) UnsetCredential() {
+	o.Credential.Unset()
+}
+
+// GetEstimates returns the Estimates field value
+func (o *GetPrintMailEstimateResponseData) GetEstimates() []GetPrintMailEstimateResponseDataEstimates {
+	if o == nil {
+		var ret []GetPrintMailEstimateResponseDataEstimates
+		return ret
+	}
+
+	return o.Estimates
+}
+
+// GetEstimatesOk returns a tuple with the Estimates field value
+// and a boolean to check if the value has been set.
+func (o *GetPrintMailEstimateResponseData) GetEstimatesOk() ([]GetPrintMailEstimateResponseDataEstimates, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Estimates, true
+}
+
+// SetEstimates sets field value
+func (o *GetPrintMailEstimateResponseData) SetEstimates(v []GetPrintMailEstimateResponseDataEstimates) {
+	o.Estimates = v
+}
+
+// GetBasis returns the Basis field value
+func (o *GetPrintMailEstimateResponseData) GetBasis() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Basis
+}
+
+// GetBasisOk returns a tuple with the Basis field value
+// and a boolean to check if the value has been set.
+func (o *GetPrintMailEstimateResponseData) GetBasisOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Basis, true
+}
+
+// SetBasis sets field value
+func (o *GetPrintMailEstimateResponseData) SetBasis(v string) {
+	o.Basis = v
+}
+
+func (o GetPrintMailEstimateResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["lookbookId"] = o.LookbookId
+	}
+	if true {
+		toSerialize["pieces"] = o.Pieces
+	}
+	if o.Credential.IsSet() {
+		toSerialize["credential"] = o.Credential.Get()
+	}
+	if true {
+		toSerialize["estimates"] = o.Estimates
+	}
+	if true {
+		toSerialize["basis"] = o.Basis
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetPrintMailEstimateResponseData struct {
+	value *GetPrintMailEstimateResponseData
+	isSet bool
+}
+
+func (v NullableGetPrintMailEstimateResponseData) Get() *GetPrintMailEstimateResponseData {
+	return v.value
+}
+
+func (v *NullableGetPrintMailEstimateResponseData) Set(val *GetPrintMailEstimateResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetPrintMailEstimateResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetPrintMailEstimateResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetPrintMailEstimateResponseData(val *GetPrintMailEstimateResponseData) *NullableGetPrintMailEstimateResponseData {
+	return &NullableGetPrintMailEstimateResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetPrintMailEstimateResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetPrintMailEstimateResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetPrintMailEstimateResponseDataCredential struct for GetPrintMailEstimateResponseDataCredential
+type GetPrintMailEstimateResponseDataCredential struct {
+	Id string `json:"id"`
+	Mode string `json:"mode"`
+	Label string `json:"label"`
+	Provider string `json:"provider"`
+	ProviderLabel string `json:"providerLabel"`
+}
+
+// NewGetPrintMailEstimateResponseDataCredential instantiates a new GetPrintMailEstimateResponseDataCredential object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetPrintMailEstimateResponseDataCredential(id string, mode string, label string, provider string, providerLabel string) *GetPrintMailEstimateResponseDataCredential {
+	this := GetPrintMailEstimateResponseDataCredential{}
+	this.Id = id
+	this.Mode = mode
+	this.Label = label
+	this.Provider = provider
+	this.ProviderLabel = providerLabel
+	return &this
+}
+
+// NewGetPrintMailEstimateResponseDataCredentialWithDefaults instantiates a new GetPrintMailEstimateResponseDataCredential object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetPrintMailEstimateResponseDataCredentialWithDefaults() *GetPrintMailEstimateResponseDataCredential {
+	this := GetPrintMailEstimateResponseDataCredential{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetPrintMailEstimateResponseDataCredential) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetPrintMailEstimateResponseDataCredential) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetPrintMailEstimateResponseDataCredential) SetId(v string) {
+	o.Id = v
+}
+
+// GetMode returns the Mode field value
+func (o *GetPrintMailEstimateResponseDataCredential) GetMode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value
+// and a boolean to check if the value has been set.
+func (o *GetPrintMailEstimateResponseDataCredential) GetModeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mode, true
+}
+
+// SetMode sets field value
+func (o *GetPrintMailEstimateResponseDataCredential) SetMode(v string) {
+	o.Mode = v
+}
+
+// GetLabel returns the Label field value
+func (o *GetPrintMailEstimateResponseDataCredential) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *GetPrintMailEstimateResponseDataCredential) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *GetPrintMailEstimateResponseDataCredential) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetProvider returns the Provider field value
+func (o *GetPrintMailEstimateResponseDataCredential) GetProvider() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Provider
+}
+
+// GetProviderOk returns a tuple with the Provider field value
+// and a boolean to check if the value has been set.
+func (o *GetPrintMailEstimateResponseDataCredential) GetProviderOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Provider, true
+}
+
+// SetProvider sets field value
+func (o *GetPrintMailEstimateResponseDataCredential) SetProvider(v string) {
+	o.Provider = v
+}
+
+// GetProviderLabel returns the ProviderLabel field value
+func (o *GetPrintMailEstimateResponseDataCredential) GetProviderLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ProviderLabel
+}
+
+// GetProviderLabelOk returns a tuple with the ProviderLabel field value
+// and a boolean to check if the value has been set.
+func (o *GetPrintMailEstimateResponseDataCredential) GetProviderLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ProviderLabel, true
+}
+
+// SetProviderLabel sets field value
+func (o *GetPrintMailEstimateResponseDataCredential) SetProviderLabel(v string) {
+	o.ProviderLabel = v
+}
+
+func (o GetPrintMailEstimateResponseDataCredential) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["mode"] = o.Mode
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if true {
+		toSerialize["provider"] = o.Provider
+	}
+	if true {
+		toSerialize["providerLabel"] = o.ProviderLabel
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetPrintMailEstimateResponseDataCredential struct {
+	value *GetPrintMailEstimateResponseDataCredential
+	isSet bool
+}
+
+func (v NullableGetPrintMailEstimateResponseDataCredential) Get() *GetPrintMailEstimateResponseDataCredential {
+	return v.value
+}
+
+func (v *NullableGetPrintMailEstimateResponseDataCredential) Set(val *GetPrintMailEstimateResponseDataCredential) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetPrintMailEstimateResponseDataCredential) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetPrintMailEstimateResponseDataCredential) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetPrintMailEstimateResponseDataCredential(val *GetPrintMailEstimateResponseDataCredential) *NullableGetPrintMailEstimateResponseDataCredential {
+	return &NullableGetPrintMailEstimateResponseDataCredential{value: val, isSet: true}
+}
+
+func (v NullableGetPrintMailEstimateResponseDataCredential) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetPrintMailEstimateResponseDataCredential) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetPrintMailEstimateResponseDataEstimates struct for GetPrintMailEstimateResponseDataEstimates
+type GetPrintMailEstimateResponseDataEstimates struct {
+	Pieces float32 `json:"pieces"`
+	PerPieceCents NullableFloat32 `json:"perPieceCents,omitempty"`
+	TotalCents NullableFloat32 `json:"totalCents,omitempty"`
+	Basis string `json:"basis"`
+	ProviderQuote bool `json:"providerQuote"`
+	FormatId string `json:"formatId"`
+	FormatLabel string `json:"formatLabel"`
+}
+
+// NewGetPrintMailEstimateResponseDataEstimates instantiates a new GetPrintMailEstimateResponseDataEstimates object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetPrintMailEstimateResponseDataEstimates(pieces float32, basis string, providerQuote bool, formatId string, formatLabel string) *GetPrintMailEstimateResponseDataEstimates {
+	this := GetPrintMailEstimateResponseDataEstimates{}
+	this.Pieces = pieces
+	this.Basis = basis
+	this.ProviderQuote = providerQuote
+	this.FormatId = formatId
+	this.FormatLabel = formatLabel
+	return &this
+}
+
+// NewGetPrintMailEstimateResponseDataEstimatesWithDefaults instantiates a new GetPrintMailEstimateResponseDataEstimates object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetPrintMailEstimateResponseDataEstimatesWithDefaults() *GetPrintMailEstimateResponseDataEstimates {
+	this := GetPrintMailEstimateResponseDataEstimates{}
+	return &this
+}
+
+// GetPieces returns the Pieces field value
+func (o *GetPrintMailEstimateResponseDataEstimates) GetPieces() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Pieces
+}
+
+// GetPiecesOk returns a tuple with the Pieces field value
+// and a boolean to check if the value has been set.
+func (o *GetPrintMailEstimateResponseDataEstimates) GetPiecesOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Pieces, true
+}
+
+// SetPieces sets field value
+func (o *GetPrintMailEstimateResponseDataEstimates) SetPieces(v float32) {
+	o.Pieces = v
+}
+
+// GetPerPieceCents returns the PerPieceCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPrintMailEstimateResponseDataEstimates) GetPerPieceCents() float32 {
+	if o == nil || o.PerPieceCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PerPieceCents.Get()
+}
+
+// GetPerPieceCentsOk returns a tuple with the PerPieceCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPrintMailEstimateResponseDataEstimates) GetPerPieceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PerPieceCents.Get(), o.PerPieceCents.IsSet()
+}
+
+// HasPerPieceCents returns a boolean if a field has been set.
+func (o *GetPrintMailEstimateResponseDataEstimates) HasPerPieceCents() bool {
+	if o != nil && o.PerPieceCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPerPieceCents gets a reference to the given NullableFloat32 and assigns it to the PerPieceCents field.
+func (o *GetPrintMailEstimateResponseDataEstimates) SetPerPieceCents(v float32) {
+	o.PerPieceCents.Set(&v)
+}
+// SetPerPieceCentsNil sets the value for PerPieceCents to be an explicit nil
+func (o *GetPrintMailEstimateResponseDataEstimates) SetPerPieceCentsNil() {
+	o.PerPieceCents.Set(nil)
+}
+
+// UnsetPerPieceCents ensures that no value is present for PerPieceCents, not even an explicit nil
+func (o *GetPrintMailEstimateResponseDataEstimates) UnsetPerPieceCents() {
+	o.PerPieceCents.Unset()
+}
+
+// GetTotalCents returns the TotalCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPrintMailEstimateResponseDataEstimates) GetTotalCents() float32 {
+	if o == nil || o.TotalCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.TotalCents.Get()
+}
+
+// GetTotalCentsOk returns a tuple with the TotalCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPrintMailEstimateResponseDataEstimates) GetTotalCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TotalCents.Get(), o.TotalCents.IsSet()
+}
+
+// HasTotalCents returns a boolean if a field has been set.
+func (o *GetPrintMailEstimateResponseDataEstimates) HasTotalCents() bool {
+	if o != nil && o.TotalCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTotalCents gets a reference to the given NullableFloat32 and assigns it to the TotalCents field.
+func (o *GetPrintMailEstimateResponseDataEstimates) SetTotalCents(v float32) {
+	o.TotalCents.Set(&v)
+}
+// SetTotalCentsNil sets the value for TotalCents to be an explicit nil
+func (o *GetPrintMailEstimateResponseDataEstimates) SetTotalCentsNil() {
+	o.TotalCents.Set(nil)
+}
+
+// UnsetTotalCents ensures that no value is present for TotalCents, not even an explicit nil
+func (o *GetPrintMailEstimateResponseDataEstimates) UnsetTotalCents() {
+	o.TotalCents.Unset()
+}
+
+// GetBasis returns the Basis field value
+func (o *GetPrintMailEstimateResponseDataEstimates) GetBasis() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Basis
+}
+
+// GetBasisOk returns a tuple with the Basis field value
+// and a boolean to check if the value has been set.
+func (o *GetPrintMailEstimateResponseDataEstimates) GetBasisOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Basis, true
+}
+
+// SetBasis sets field value
+func (o *GetPrintMailEstimateResponseDataEstimates) SetBasis(v string) {
+	o.Basis = v
+}
+
+// GetProviderQuote returns the ProviderQuote field value
+func (o *GetPrintMailEstimateResponseDataEstimates) GetProviderQuote() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ProviderQuote
+}
+
+// GetProviderQuoteOk returns a tuple with the ProviderQuote field value
+// and a boolean to check if the value has been set.
+func (o *GetPrintMailEstimateResponseDataEstimates) GetProviderQuoteOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ProviderQuote, true
+}
+
+// SetProviderQuote sets field value
+func (o *GetPrintMailEstimateResponseDataEstimates) SetProviderQuote(v bool) {
+	o.ProviderQuote = v
+}
+
+// GetFormatId returns the FormatId field value
+func (o *GetPrintMailEstimateResponseDataEstimates) GetFormatId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.FormatId
+}
+
+// GetFormatIdOk returns a tuple with the FormatId field value
+// and a boolean to check if the value has been set.
+func (o *GetPrintMailEstimateResponseDataEstimates) GetFormatIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FormatId, true
+}
+
+// SetFormatId sets field value
+func (o *GetPrintMailEstimateResponseDataEstimates) SetFormatId(v string) {
+	o.FormatId = v
+}
+
+// GetFormatLabel returns the FormatLabel field value
+func (o *GetPrintMailEstimateResponseDataEstimates) GetFormatLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.FormatLabel
+}
+
+// GetFormatLabelOk returns a tuple with the FormatLabel field value
+// and a boolean to check if the value has been set.
+func (o *GetPrintMailEstimateResponseDataEstimates) GetFormatLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FormatLabel, true
+}
+
+// SetFormatLabel sets field value
+func (o *GetPrintMailEstimateResponseDataEstimates) SetFormatLabel(v string) {
+	o.FormatLabel = v
+}
+
+func (o GetPrintMailEstimateResponseDataEstimates) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["pieces"] = o.Pieces
+	}
+	if o.PerPieceCents.IsSet() {
+		toSerialize["perPieceCents"] = o.PerPieceCents.Get()
+	}
+	if o.TotalCents.IsSet() {
+		toSerialize["totalCents"] = o.TotalCents.Get()
+	}
+	if true {
+		toSerialize["basis"] = o.Basis
+	}
+	if true {
+		toSerialize["providerQuote"] = o.ProviderQuote
+	}
+	if true {
+		toSerialize["formatId"] = o.FormatId
+	}
+	if true {
+		toSerialize["formatLabel"] = o.FormatLabel
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetPrintMailEstimateResponseDataEstimates struct {
+	value *GetPrintMailEstimateResponseDataEstimates
+	isSet bool
+}
+
+func (v NullableGetPrintMailEstimateResponseDataEstimates) Get() *GetPrintMailEstimateResponseDataEstimates {
+	return v.value
+}
+
+func (v *NullableGetPrintMailEstimateResponseDataEstimates) Set(val *GetPrintMailEstimateResponseDataEstimates) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetPrintMailEstimateResponseDataEstimates) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetPrintMailEstimateResponseDataEstimates) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetPrintMailEstimateResponseDataEstimates(val *GetPrintMailEstimateResponseDataEstimates) *NullableGetPrintMailEstimateResponseDataEstimates {
+	return &NullableGetPrintMailEstimateResponseDataEstimates{value: val, isSet: true}
+}
+
+func (v NullableGetPrintMailEstimateResponseDataEstimates) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetPrintMailEstimateResponseDataEstimates) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListPrintMailCredentialsItem struct for ListPrintMailCredentialsItem
+type ListPrintMailCredentialsItem struct {
+	Id string `json:"id"`
+	Provider string `json:"provider"`
+	ProviderLabel string `json:"providerLabel"`
+	Mode string `json:"mode"`
+	Label string `json:"label"`
+	KeyLast4 string `json:"keyLast4"`
+	ReturnAddress NullableListPrintMailCredentialsItemReturnAddress `json:"returnAddress,omitempty"`
+	PiecePriceCents map[string]interface{} `json:"piecePriceCents"`
+	StorefrontId NullableString `json:"storefrontId,omitempty"`
+	LastTestedAt NullableTime `json:"lastTestedAt,omitempty"`
+	LastTestOk NullableBool `json:"lastTestOk,omitempty"`
+	CreatedAt time.Time `json:"createdAt"`
+}
+
+// NewListPrintMailCredentialsItem instantiates a new ListPrintMailCredentialsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListPrintMailCredentialsItem(id string, provider string, providerLabel string, mode string, label string, keyLast4 string, piecePriceCents map[string]interface{}, createdAt time.Time) *ListPrintMailCredentialsItem {
+	this := ListPrintMailCredentialsItem{}
+	this.Id = id
+	this.Provider = provider
+	this.ProviderLabel = providerLabel
+	this.Mode = mode
+	this.Label = label
+	this.KeyLast4 = keyLast4
+	this.PiecePriceCents = piecePriceCents
+	this.CreatedAt = createdAt
+	return &this
+}
+
+// NewListPrintMailCredentialsItemWithDefaults instantiates a new ListPrintMailCredentialsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListPrintMailCredentialsItemWithDefaults() *ListPrintMailCredentialsItem {
+	this := ListPrintMailCredentialsItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListPrintMailCredentialsItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListPrintMailCredentialsItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListPrintMailCredentialsItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetProvider returns the Provider field value
+func (o *ListPrintMailCredentialsItem) GetProvider() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Provider
+}
+
+// GetProviderOk returns a tuple with the Provider field value
+// and a boolean to check if the value has been set.
+func (o *ListPrintMailCredentialsItem) GetProviderOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Provider, true
+}
+
+// SetProvider sets field value
+func (o *ListPrintMailCredentialsItem) SetProvider(v string) {
+	o.Provider = v
+}
+
+// GetProviderLabel returns the ProviderLabel field value
+func (o *ListPrintMailCredentialsItem) GetProviderLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ProviderLabel
+}
+
+// GetProviderLabelOk returns a tuple with the ProviderLabel field value
+// and a boolean to check if the value has been set.
+func (o *ListPrintMailCredentialsItem) GetProviderLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ProviderLabel, true
+}
+
+// SetProviderLabel sets field value
+func (o *ListPrintMailCredentialsItem) SetProviderLabel(v string) {
+	o.ProviderLabel = v
+}
+
+// GetMode returns the Mode field value
+func (o *ListPrintMailCredentialsItem) GetMode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value
+// and a boolean to check if the value has been set.
+func (o *ListPrintMailCredentialsItem) GetModeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mode, true
+}
+
+// SetMode sets field value
+func (o *ListPrintMailCredentialsItem) SetMode(v string) {
+	o.Mode = v
+}
+
+// GetLabel returns the Label field value
+func (o *ListPrintMailCredentialsItem) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *ListPrintMailCredentialsItem) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *ListPrintMailCredentialsItem) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetKeyLast4 returns the KeyLast4 field value
+func (o *ListPrintMailCredentialsItem) GetKeyLast4() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.KeyLast4
+}
+
+// GetKeyLast4Ok returns a tuple with the KeyLast4 field value
+// and a boolean to check if the value has been set.
+func (o *ListPrintMailCredentialsItem) GetKeyLast4Ok() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.KeyLast4, true
+}
+
+// SetKeyLast4 sets field value
+func (o *ListPrintMailCredentialsItem) SetKeyLast4(v string) {
+	o.KeyLast4 = v
+}
+
+// GetReturnAddress returns the ReturnAddress field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListPrintMailCredentialsItem) GetReturnAddress() ListPrintMailCredentialsItemReturnAddress {
+	if o == nil || o.ReturnAddress.Get() == nil {
+		var ret ListPrintMailCredentialsItemReturnAddress
+		return ret
+	}
+	return *o.ReturnAddress.Get()
+}
+
+// GetReturnAddressOk returns a tuple with the ReturnAddress field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListPrintMailCredentialsItem) GetReturnAddressOk() (*ListPrintMailCredentialsItemReturnAddress, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ReturnAddress.Get(), o.ReturnAddress.IsSet()
+}
+
+// HasReturnAddress returns a boolean if a field has been set.
+func (o *ListPrintMailCredentialsItem) HasReturnAddress() bool {
+	if o != nil && o.ReturnAddress.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReturnAddress gets a reference to the given NullableListPrintMailCredentialsItemReturnAddress and assigns it to the ReturnAddress field.
+func (o *ListPrintMailCredentialsItem) SetReturnAddress(v ListPrintMailCredentialsItemReturnAddress) {
+	o.ReturnAddress.Set(&v)
+}
+// SetReturnAddressNil sets the value for ReturnAddress to be an explicit nil
+func (o *ListPrintMailCredentialsItem) SetReturnAddressNil() {
+	o.ReturnAddress.Set(nil)
+}
+
+// UnsetReturnAddress ensures that no value is present for ReturnAddress, not even an explicit nil
+func (o *ListPrintMailCredentialsItem) UnsetReturnAddress() {
+	o.ReturnAddress.Unset()
+}
+
+// GetPiecePriceCents returns the PiecePriceCents field value
+func (o *ListPrintMailCredentialsItem) GetPiecePriceCents() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.PiecePriceCents
+}
+
+// GetPiecePriceCentsOk returns a tuple with the PiecePriceCents field value
+// and a boolean to check if the value has been set.
+func (o *ListPrintMailCredentialsItem) GetPiecePriceCentsOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PiecePriceCents, true
+}
+
+// SetPiecePriceCents sets field value
+func (o *ListPrintMailCredentialsItem) SetPiecePriceCents(v map[string]interface{}) {
+	o.PiecePriceCents = v
+}
+
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListPrintMailCredentialsItem) GetStorefrontId() string {
+	if o == nil || o.StorefrontId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId.Get()
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListPrintMailCredentialsItem) GetStorefrontIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *ListPrintMailCredentialsItem) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
+func (o *ListPrintMailCredentialsItem) SetStorefrontId(v string) {
+	o.StorefrontId.Set(&v)
+}
+// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
+func (o *ListPrintMailCredentialsItem) SetStorefrontIdNil() {
+	o.StorefrontId.Set(nil)
+}
+
+// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
+func (o *ListPrintMailCredentialsItem) UnsetStorefrontId() {
+	o.StorefrontId.Unset()
+}
+
+// GetLastTestedAt returns the LastTestedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListPrintMailCredentialsItem) GetLastTestedAt() time.Time {
+	if o == nil || o.LastTestedAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.LastTestedAt.Get()
+}
+
+// GetLastTestedAtOk returns a tuple with the LastTestedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListPrintMailCredentialsItem) GetLastTestedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastTestedAt.Get(), o.LastTestedAt.IsSet()
+}
+
+// HasLastTestedAt returns a boolean if a field has been set.
+func (o *ListPrintMailCredentialsItem) HasLastTestedAt() bool {
+	if o != nil && o.LastTestedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastTestedAt gets a reference to the given NullableTime and assigns it to the LastTestedAt field.
+func (o *ListPrintMailCredentialsItem) SetLastTestedAt(v time.Time) {
+	o.LastTestedAt.Set(&v)
+}
+// SetLastTestedAtNil sets the value for LastTestedAt to be an explicit nil
+func (o *ListPrintMailCredentialsItem) SetLastTestedAtNil() {
+	o.LastTestedAt.Set(nil)
+}
+
+// UnsetLastTestedAt ensures that no value is present for LastTestedAt, not even an explicit nil
+func (o *ListPrintMailCredentialsItem) UnsetLastTestedAt() {
+	o.LastTestedAt.Unset()
+}
+
+// GetLastTestOk returns the LastTestOk field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListPrintMailCredentialsItem) GetLastTestOk() bool {
+	if o == nil || o.LastTestOk.Get() == nil {
+		var ret bool
+		return ret
+	}
+	return *o.LastTestOk.Get()
+}
+
+// GetLastTestOkOk returns a tuple with the LastTestOk field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListPrintMailCredentialsItem) GetLastTestOkOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastTestOk.Get(), o.LastTestOk.IsSet()
+}
+
+// HasLastTestOk returns a boolean if a field has been set.
+func (o *ListPrintMailCredentialsItem) HasLastTestOk() bool {
+	if o != nil && o.LastTestOk.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastTestOk gets a reference to the given NullableBool and assigns it to the LastTestOk field.
+func (o *ListPrintMailCredentialsItem) SetLastTestOk(v bool) {
+	o.LastTestOk.Set(&v)
+}
+// SetLastTestOkNil sets the value for LastTestOk to be an explicit nil
+func (o *ListPrintMailCredentialsItem) SetLastTestOkNil() {
+	o.LastTestOk.Set(nil)
+}
+
+// UnsetLastTestOk ensures that no value is present for LastTestOk, not even an explicit nil
+func (o *ListPrintMailCredentialsItem) UnsetLastTestOk() {
+	o.LastTestOk.Unset()
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *ListPrintMailCredentialsItem) GetCreatedAt() time.Time {
+	if o == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *ListPrintMailCredentialsItem) GetCreatedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *ListPrintMailCredentialsItem) SetCreatedAt(v time.Time) {
+	o.CreatedAt = v
+}
+
+func (o ListPrintMailCredentialsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["provider"] = o.Provider
+	}
+	if true {
+		toSerialize["providerLabel"] = o.ProviderLabel
+	}
+	if true {
+		toSerialize["mode"] = o.Mode
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if true {
+		toSerialize["keyLast4"] = o.KeyLast4
+	}
+	if o.ReturnAddress.IsSet() {
+		toSerialize["returnAddress"] = o.ReturnAddress.Get()
+	}
+	if true {
+		toSerialize["piecePriceCents"] = o.PiecePriceCents
+	}
+	if o.StorefrontId.IsSet() {
+		toSerialize["storefrontId"] = o.StorefrontId.Get()
+	}
+	if o.LastTestedAt.IsSet() {
+		toSerialize["lastTestedAt"] = o.LastTestedAt.Get()
+	}
+	if o.LastTestOk.IsSet() {
+		toSerialize["lastTestOk"] = o.LastTestOk.Get()
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListPrintMailCredentialsItem struct {
+	value *ListPrintMailCredentialsItem
+	isSet bool
+}
+
+func (v NullableListPrintMailCredentialsItem) Get() *ListPrintMailCredentialsItem {
+	return v.value
+}
+
+func (v *NullableListPrintMailCredentialsItem) Set(val *ListPrintMailCredentialsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListPrintMailCredentialsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListPrintMailCredentialsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListPrintMailCredentialsItem(val *ListPrintMailCredentialsItem) *NullableListPrintMailCredentialsItem {
+	return &NullableListPrintMailCredentialsItem{value: val, isSet: true}
+}
+
+func (v NullableListPrintMailCredentialsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListPrintMailCredentialsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListPrintMailCredentialsItemReturnAddress struct for ListPrintMailCredentialsItemReturnAddress
+type ListPrintMailCredentialsItemReturnAddress struct {
+	Name string `json:"name"`
+	Company NullableString `json:"company,omitempty"`
+	Line1 string `json:"line1"`
+	Line2 NullableString `json:"line2,omitempty"`
+	City string `json:"city"`
+	State string `json:"state"`
+	Zip string `json:"zip"`
+	// ISO 3166-1 alpha-2.
+	Country string `json:"country"`
+}
+
+// NewListPrintMailCredentialsItemReturnAddress instantiates a new ListPrintMailCredentialsItemReturnAddress object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListPrintMailCredentialsItemReturnAddress(name string, line1 string, city string, state string, zip string, country string) *ListPrintMailCredentialsItemReturnAddress {
+	this := ListPrintMailCredentialsItemReturnAddress{}
+	this.Name = name
+	this.Line1 = line1
+	this.City = city
+	this.State = state
+	this.Zip = zip
+	this.Country = country
+	return &this
+}
+
+// NewListPrintMailCredentialsItemReturnAddressWithDefaults instantiates a new ListPrintMailCredentialsItemReturnAddress object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListPrintMailCredentialsItemReturnAddressWithDefaults() *ListPrintMailCredentialsItemReturnAddress {
+	this := ListPrintMailCredentialsItemReturnAddress{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *ListPrintMailCredentialsItemReturnAddress) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *ListPrintMailCredentialsItemReturnAddress) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *ListPrintMailCredentialsItemReturnAddress) SetName(v string) {
+	o.Name = v
+}
+
+// GetCompany returns the Company field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListPrintMailCredentialsItemReturnAddress) GetCompany() string {
+	if o == nil || o.Company.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Company.Get()
+}
+
+// GetCompanyOk returns a tuple with the Company field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListPrintMailCredentialsItemReturnAddress) GetCompanyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Company.Get(), o.Company.IsSet()
+}
+
+// HasCompany returns a boolean if a field has been set.
+func (o *ListPrintMailCredentialsItemReturnAddress) HasCompany() bool {
+	if o != nil && o.Company.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCompany gets a reference to the given NullableString and assigns it to the Company field.
+func (o *ListPrintMailCredentialsItemReturnAddress) SetCompany(v string) {
+	o.Company.Set(&v)
+}
+// SetCompanyNil sets the value for Company to be an explicit nil
+func (o *ListPrintMailCredentialsItemReturnAddress) SetCompanyNil() {
+	o.Company.Set(nil)
+}
+
+// UnsetCompany ensures that no value is present for Company, not even an explicit nil
+func (o *ListPrintMailCredentialsItemReturnAddress) UnsetCompany() {
+	o.Company.Unset()
+}
+
+// GetLine1 returns the Line1 field value
+func (o *ListPrintMailCredentialsItemReturnAddress) GetLine1() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Line1
+}
+
+// GetLine1Ok returns a tuple with the Line1 field value
+// and a boolean to check if the value has been set.
+func (o *ListPrintMailCredentialsItemReturnAddress) GetLine1Ok() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Line1, true
+}
+
+// SetLine1 sets field value
+func (o *ListPrintMailCredentialsItemReturnAddress) SetLine1(v string) {
+	o.Line1 = v
+}
+
+// GetLine2 returns the Line2 field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListPrintMailCredentialsItemReturnAddress) GetLine2() string {
+	if o == nil || o.Line2.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Line2.Get()
+}
+
+// GetLine2Ok returns a tuple with the Line2 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListPrintMailCredentialsItemReturnAddress) GetLine2Ok() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Line2.Get(), o.Line2.IsSet()
+}
+
+// HasLine2 returns a boolean if a field has been set.
+func (o *ListPrintMailCredentialsItemReturnAddress) HasLine2() bool {
+	if o != nil && o.Line2.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLine2 gets a reference to the given NullableString and assigns it to the Line2 field.
+func (o *ListPrintMailCredentialsItemReturnAddress) SetLine2(v string) {
+	o.Line2.Set(&v)
+}
+// SetLine2Nil sets the value for Line2 to be an explicit nil
+func (o *ListPrintMailCredentialsItemReturnAddress) SetLine2Nil() {
+	o.Line2.Set(nil)
+}
+
+// UnsetLine2 ensures that no value is present for Line2, not even an explicit nil
+func (o *ListPrintMailCredentialsItemReturnAddress) UnsetLine2() {
+	o.Line2.Unset()
+}
+
+// GetCity returns the City field value
+func (o *ListPrintMailCredentialsItemReturnAddress) GetCity() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.City
+}
+
+// GetCityOk returns a tuple with the City field value
+// and a boolean to check if the value has been set.
+func (o *ListPrintMailCredentialsItemReturnAddress) GetCityOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.City, true
+}
+
+// SetCity sets field value
+func (o *ListPrintMailCredentialsItemReturnAddress) SetCity(v string) {
+	o.City = v
+}
+
+// GetState returns the State field value
+func (o *ListPrintMailCredentialsItemReturnAddress) GetState() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.State
+}
+
+// GetStateOk returns a tuple with the State field value
+// and a boolean to check if the value has been set.
+func (o *ListPrintMailCredentialsItemReturnAddress) GetStateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.State, true
+}
+
+// SetState sets field value
+func (o *ListPrintMailCredentialsItemReturnAddress) SetState(v string) {
+	o.State = v
+}
+
+// GetZip returns the Zip field value
+func (o *ListPrintMailCredentialsItemReturnAddress) GetZip() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Zip
+}
+
+// GetZipOk returns a tuple with the Zip field value
+// and a boolean to check if the value has been set.
+func (o *ListPrintMailCredentialsItemReturnAddress) GetZipOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Zip, true
+}
+
+// SetZip sets field value
+func (o *ListPrintMailCredentialsItemReturnAddress) SetZip(v string) {
+	o.Zip = v
+}
+
+// GetCountry returns the Country field value
+func (o *ListPrintMailCredentialsItemReturnAddress) GetCountry() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Country
+}
+
+// GetCountryOk returns a tuple with the Country field value
+// and a boolean to check if the value has been set.
+func (o *ListPrintMailCredentialsItemReturnAddress) GetCountryOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Country, true
+}
+
+// SetCountry sets field value
+func (o *ListPrintMailCredentialsItemReturnAddress) SetCountry(v string) {
+	o.Country = v
+}
+
+func (o ListPrintMailCredentialsItemReturnAddress) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if o.Company.IsSet() {
+		toSerialize["company"] = o.Company.Get()
+	}
+	if true {
+		toSerialize["line1"] = o.Line1
+	}
+	if o.Line2.IsSet() {
+		toSerialize["line2"] = o.Line2.Get()
+	}
+	if true {
+		toSerialize["city"] = o.City
+	}
+	if true {
+		toSerialize["state"] = o.State
+	}
+	if true {
+		toSerialize["zip"] = o.Zip
+	}
+	if true {
+		toSerialize["country"] = o.Country
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListPrintMailCredentialsItemReturnAddress struct {
+	value *ListPrintMailCredentialsItemReturnAddress
+	isSet bool
+}
+
+func (v NullableListPrintMailCredentialsItemReturnAddress) Get() *ListPrintMailCredentialsItemReturnAddress {
+	return v.value
+}
+
+func (v *NullableListPrintMailCredentialsItemReturnAddress) Set(val *ListPrintMailCredentialsItemReturnAddress) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListPrintMailCredentialsItemReturnAddress) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListPrintMailCredentialsItemReturnAddress) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListPrintMailCredentialsItemReturnAddress(val *ListPrintMailCredentialsItemReturnAddress) *NullableListPrintMailCredentialsItemReturnAddress {
+	return &NullableListPrintMailCredentialsItemReturnAddress{value: val, isSet: true}
+}
+
+func (v NullableListPrintMailCredentialsItemReturnAddress) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListPrintMailCredentialsItemReturnAddress) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListPrintMailCredentialsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListPrintMailCredentialsResponse struct {
+	// The rows.
+	Data []ListPrintMailCredentialsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListPrintMailCredentialsResponse instantiates a new ListPrintMailCredentialsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListPrintMailCredentialsResponse(data []ListPrintMailCredentialsItem) *ListPrintMailCredentialsResponse {
+	this := ListPrintMailCredentialsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListPrintMailCredentialsResponseWithDefaults instantiates a new ListPrintMailCredentialsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListPrintMailCredentialsResponseWithDefaults() *ListPrintMailCredentialsResponse {
+	this := ListPrintMailCredentialsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListPrintMailCredentialsResponse) GetData() []ListPrintMailCredentialsItem {
+	if o == nil {
+		var ret []ListPrintMailCredentialsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListPrintMailCredentialsResponse) GetDataOk() ([]ListPrintMailCredentialsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListPrintMailCredentialsResponse) SetData(v []ListPrintMailCredentialsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListPrintMailCredentialsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListPrintMailCredentialsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListPrintMailCredentialsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListPrintMailCredentialsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListPrintMailCredentialsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListPrintMailCredentialsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListPrintMailCredentialsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListPrintMailCredentialsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListPrintMailCredentialsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListPrintMailCredentialsResponse struct {
+	value *ListPrintMailCredentialsResponse
+	isSet bool
+}
+
+func (v NullableListPrintMailCredentialsResponse) Get() *ListPrintMailCredentialsResponse {
+	return v.value
+}
+
+func (v *NullableListPrintMailCredentialsResponse) Set(val *ListPrintMailCredentialsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListPrintMailCredentialsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListPrintMailCredentialsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListPrintMailCredentialsResponse(val *ListPrintMailCredentialsResponse) *NullableListPrintMailCredentialsResponse {
+	return &NullableListPrintMailCredentialsResponse{value: val, isSet: true}
+}
+
+func (v NullableListPrintMailCredentialsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListPrintMailCredentialsResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1600,6 +4757,177 @@ func (v NullableListPrintMailJobsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListPrintMailJobsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdatePrintMailCredentialRequest struct for UpdatePrintMailCredentialRequest
+type UpdatePrintMailCredentialRequest struct {
+	Label *string `json:"label,omitempty"`
+	ReturnAddress map[string]interface{} `json:"returnAddress,omitempty"`
+	PiecePriceCents map[string]interface{} `json:"piecePriceCents,omitempty"`
+}
+
+// NewUpdatePrintMailCredentialRequest instantiates a new UpdatePrintMailCredentialRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdatePrintMailCredentialRequest() *UpdatePrintMailCredentialRequest {
+	this := UpdatePrintMailCredentialRequest{}
+	return &this
+}
+
+// NewUpdatePrintMailCredentialRequestWithDefaults instantiates a new UpdatePrintMailCredentialRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdatePrintMailCredentialRequestWithDefaults() *UpdatePrintMailCredentialRequest {
+	this := UpdatePrintMailCredentialRequest{}
+	return &this
+}
+
+// GetLabel returns the Label field value if set, zero value otherwise.
+func (o *UpdatePrintMailCredentialRequest) GetLabel() string {
+	if o == nil || o.Label == nil {
+		var ret string
+		return ret
+	}
+	return *o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePrintMailCredentialRequest) GetLabelOk() (*string, bool) {
+	if o == nil || o.Label == nil {
+		return nil, false
+	}
+	return o.Label, true
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *UpdatePrintMailCredentialRequest) HasLabel() bool {
+	if o != nil && o.Label != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given string and assigns it to the Label field.
+func (o *UpdatePrintMailCredentialRequest) SetLabel(v string) {
+	o.Label = &v
+}
+
+// GetReturnAddress returns the ReturnAddress field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdatePrintMailCredentialRequest) GetReturnAddress() map[string]interface{} {
+	if o == nil  {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.ReturnAddress
+}
+
+// GetReturnAddressOk returns a tuple with the ReturnAddress field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdatePrintMailCredentialRequest) GetReturnAddressOk() (map[string]interface{}, bool) {
+	if o == nil || o.ReturnAddress == nil {
+		return nil, false
+	}
+	return o.ReturnAddress, true
+}
+
+// HasReturnAddress returns a boolean if a field has been set.
+func (o *UpdatePrintMailCredentialRequest) HasReturnAddress() bool {
+	if o != nil && o.ReturnAddress != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReturnAddress gets a reference to the given map[string]interface{} and assigns it to the ReturnAddress field.
+func (o *UpdatePrintMailCredentialRequest) SetReturnAddress(v map[string]interface{}) {
+	o.ReturnAddress = v
+}
+
+// GetPiecePriceCents returns the PiecePriceCents field value if set, zero value otherwise.
+func (o *UpdatePrintMailCredentialRequest) GetPiecePriceCents() map[string]interface{} {
+	if o == nil || o.PiecePriceCents == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.PiecePriceCents
+}
+
+// GetPiecePriceCentsOk returns a tuple with the PiecePriceCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdatePrintMailCredentialRequest) GetPiecePriceCentsOk() (map[string]interface{}, bool) {
+	if o == nil || o.PiecePriceCents == nil {
+		return nil, false
+	}
+	return o.PiecePriceCents, true
+}
+
+// HasPiecePriceCents returns a boolean if a field has been set.
+func (o *UpdatePrintMailCredentialRequest) HasPiecePriceCents() bool {
+	if o != nil && o.PiecePriceCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPiecePriceCents gets a reference to the given map[string]interface{} and assigns it to the PiecePriceCents field.
+func (o *UpdatePrintMailCredentialRequest) SetPiecePriceCents(v map[string]interface{}) {
+	o.PiecePriceCents = v
+}
+
+func (o UpdatePrintMailCredentialRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Label != nil {
+		toSerialize["label"] = o.Label
+	}
+	if o.ReturnAddress != nil {
+		toSerialize["returnAddress"] = o.ReturnAddress
+	}
+	if o.PiecePriceCents != nil {
+		toSerialize["piecePriceCents"] = o.PiecePriceCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdatePrintMailCredentialRequest struct {
+	value *UpdatePrintMailCredentialRequest
+	isSet bool
+}
+
+func (v NullableUpdatePrintMailCredentialRequest) Get() *UpdatePrintMailCredentialRequest {
+	return v.value
+}
+
+func (v *NullableUpdatePrintMailCredentialRequest) Set(val *UpdatePrintMailCredentialRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdatePrintMailCredentialRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdatePrintMailCredentialRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdatePrintMailCredentialRequest(val *UpdatePrintMailCredentialRequest) *NullableUpdatePrintMailCredentialRequest {
+	return &NullableUpdatePrintMailCredentialRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdatePrintMailCredentialRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdatePrintMailCredentialRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

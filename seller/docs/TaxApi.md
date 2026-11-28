@@ -6,22 +6,19 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateMileage**](TaxApi.md#CreateMileage) | **Post** /v1/mileage | Create a mileage entry.
 [**DeleteMileage**](TaxApi.md#DeleteMileage) | **Delete** /v1/mileage/{id} | Delete a mileage entry.
-[**GetBookTaxProfile**](TaxApi.md#GetBookTaxProfile) | **Get** /v1/books/tax-profile | Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
 [**GetMileageSummary**](TaxApi.md#GetMileageSummary) | **Get** /v1/mileage/summary | Annual mileage totals + IRS deduction. Each trip is priced at the IRS rate on its own date (2026 has two rates, listed in &#x60;rates&#x60;); &#x60;ratePerMile&#x60; is the January rate.
-[**GetOrderSalesTax**](TaxApi.md#GetOrderSalesTax) | **Get** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
 [**GetTaxSalesTax**](TaxApi.md#GetTaxSalesTax) | **Get** /v1/tax/sales-tax | Crossly marketplace sales Crossly did not collect sales tax on, by jurisdiction.
 [**GetTaxScheduleC**](TaxApi.md#GetTaxScheduleC) | **Get** /v1/tax/schedule-c | Schedule C JSON for a tax year (default the current year), from the same P&amp;L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&amp;L by period.
 [**ListMileage**](TaxApi.md#ListMileage) | **Get** /v1/mileage | List mileage entries, newest trip first, paged (limit up to 500). Narrow by year and/or an inclusive from/to date range.
 [**ListTaxCrosslyCollects**](TaxApi.md#ListTaxCrosslyCollects) | **Get** /v1/tax/crossly-collects | Where Crossly collects sales tax today (its active Stripe Tax registrations).
 [**ListTaxSalesTaxNotCollected**](TaxApi.md#ListTaxSalesTaxNotCollected) | **Get** /v1/tax/sales-tax/not-collected | The individual Crossly sales Crossly did not collect sales tax on, newest first.
-[**UpdateBookTaxProfile**](TaxApi.md#UpdateBookTaxProfile) | **Put** /v1/books/tax-profile | Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
 [**UpdateMileage**](TaxApi.md#UpdateMileage) | **Patch** /v1/mileage/{id} | Update a mileage entry.
 
 
 
 ## CreateMileage
 
-> CreateMileageResponse CreateMileage(ctx).Execute()
+> CreateMileageResponse CreateMileage(ctx).CreateMileageRequest(createMileageRequest).Execute()
 
 Create a mileage entry.
 
@@ -38,10 +35,11 @@ import (
 )
 
 func main() {
+    createMileageRequest := *openapiclient.NewCreateMileageRequest("Date_example", interface{}(123), "Purpose_example") // CreateMileageRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TaxApi.CreateMileage(context.Background()).Execute()
+    resp, r, err := apiClient.TaxApi.CreateMileage(context.Background()).CreateMileageRequest(createMileageRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TaxApi.CreateMileage``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -53,12 +51,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateMileageRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMileageRequest** | **CreateMileageRequest** |  | 
 
 ### Return type
 
@@ -70,7 +72,7 @@ Other parameters are passed through a pointer to a apiCreateMileageRequest struc
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -144,64 +146,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetBookTaxProfile
-
-> GetBookTaxProfileResponse GetBookTaxProfile(ctx).Execute()
-
-Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
-
-### Example
-
-```go
-package main
-
-import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "./openapi"
-)
-
-func main() {
-
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TaxApi.GetBookTaxProfile(context.Background()).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `TaxApi.GetBookTaxProfile``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `GetBookTaxProfile`: GetBookTaxProfileResponse
-    fmt.Fprintf(os.Stdout, "Response from `TaxApi.GetBookTaxProfile`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-This endpoint does not need any parameter.
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetBookTaxProfileRequest struct via the builder pattern
-
-
-### Return type
-
-**GetBookTaxProfileResponse**
-
-### Authorization
-
-[PersonalAccessToken](../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to README]](../README.md)
-
-
 ## GetMileageSummary
 
 > GetMileageSummaryResponse GetMileageSummary(ctx).Year(year).Execute()
@@ -251,73 +195,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetMileageSummaryResponse**
-
-### Authorization
-
-[PersonalAccessToken](../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to README]](../README.md)
-
-
-## GetOrderSalesTax
-
-> GetOrderSalesTaxResponse GetOrderSalesTax(ctx, id).Execute()
-
-Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
-
-### Example
-
-```go
-package main
-
-import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "./openapi"
-)
-
-func main() {
-    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
-
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TaxApi.GetOrderSalesTax(context.Background(), id).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `TaxApi.GetOrderSalesTax``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `GetOrderSalesTax`: GetOrderSalesTaxResponse
-    fmt.Fprintf(os.Stdout, "Response from `TaxApi.GetOrderSalesTax`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** |  | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetOrderSalesTaxRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-### Return type
-
-**GetOrderSalesTaxResponse**
 
 ### Authorization
 
@@ -399,7 +276,7 @@ Name | Type | Description  | Notes
 
 ## GetTaxScheduleC
 
-> GetTaxScheduleCResponse GetTaxScheduleC(ctx).Execute()
+> GetTaxScheduleCResponse GetTaxScheduleC(ctx).Year(year).Execute()
 
 Schedule C JSON for a tax year (default the current year), from the same P&L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&L by period.
 
@@ -416,10 +293,11 @@ import (
 )
 
 func main() {
+    year := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TaxApi.GetTaxScheduleC(context.Background()).Execute()
+    resp, r, err := apiClient.TaxApi.GetTaxScheduleC(context.Background()).Year(year).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TaxApi.GetTaxScheduleC``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -431,12 +309,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetTaxScheduleCRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **year** | **float32** |  | 
 
 ### Return type
 
@@ -653,67 +535,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## UpdateBookTaxProfile
-
-> GetBookTaxProfileResponse UpdateBookTaxProfile(ctx).Execute()
-
-Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
-
-### Example
-
-```go
-package main
-
-import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "./openapi"
-)
-
-func main() {
-
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TaxApi.UpdateBookTaxProfile(context.Background()).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `TaxApi.UpdateBookTaxProfile``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `UpdateBookTaxProfile`: GetBookTaxProfileResponse
-    fmt.Fprintf(os.Stdout, "Response from `TaxApi.UpdateBookTaxProfile`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-This endpoint does not need any parameter.
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiUpdateBookTaxProfileRequest struct via the builder pattern
-
-
-### Return type
-
-**GetBookTaxProfileResponse**
-
-### Authorization
-
-[PersonalAccessToken](../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to README]](../README.md)
-
-
 ## UpdateMileage
 
-> CreateMileageResponse UpdateMileage(ctx, id).Execute()
+> CreateMileageResponse UpdateMileage(ctx, id).UpdateMileageRequest(updateMileageRequest).Execute()
 
 Update a mileage entry.
 
@@ -731,10 +555,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateMileageRequest := *openapiclient.NewUpdateMileageRequest() // UpdateMileageRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TaxApi.UpdateMileage(context.Background(), id).Execute()
+    resp, r, err := apiClient.TaxApi.UpdateMileage(context.Background(), id).UpdateMileageRequest(updateMileageRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TaxApi.UpdateMileage``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -760,6 +585,7 @@ Other parameters are passed through a pointer to a apiUpdateMileageRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateMileageRequest** | **UpdateMileageRequest** |  | 
 
 ### Return type
 
@@ -771,7 +597,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

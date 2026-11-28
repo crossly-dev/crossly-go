@@ -30,8 +30,13 @@ type BuyerCatalogApiService service
 type ApiCreateBuyerIdentifyRequest struct {
 	ctx context.Context
 	ApiService *BuyerCatalogApiService
+	createBuyerIdentifyRequest *CreateBuyerIdentifyRequest
 }
 
+func (r ApiCreateBuyerIdentifyRequest) CreateBuyerIdentifyRequest(createBuyerIdentifyRequest CreateBuyerIdentifyRequest) ApiCreateBuyerIdentifyRequest {
+	r.createBuyerIdentifyRequest = &createBuyerIdentifyRequest
+	return r
+}
 
 func (r ApiCreateBuyerIdentifyRequest) Execute() (*CreateBuyerIdentifyResponse, *http.Response, error) {
 	return r.ApiService.CreateBuyerIdentifyExecute(r)
@@ -72,9 +77,12 @@ func (a *BuyerCatalogApiService) CreateBuyerIdentifyExecute(r ApiCreateBuyerIden
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createBuyerIdentifyRequest == nil {
+		return localVarReturnValue, nil, reportError("createBuyerIdentifyRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -90,6 +98,8 @@ func (a *BuyerCatalogApiService) CreateBuyerIdentifyExecute(r ApiCreateBuyerIden
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBuyerIdentifyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -189,8 +199,13 @@ func (a *BuyerCatalogApiService) CreateBuyerIdentifyExecute(r ApiCreateBuyerIden
 type ApiCreateBuyerLockonRequest struct {
 	ctx context.Context
 	ApiService *BuyerCatalogApiService
+	createBuyerLockonRequest *CreateBuyerLockonRequest
 }
 
+func (r ApiCreateBuyerLockonRequest) CreateBuyerLockonRequest(createBuyerLockonRequest CreateBuyerLockonRequest) ApiCreateBuyerLockonRequest {
+	r.createBuyerLockonRequest = &createBuyerLockonRequest
+	return r
+}
 
 func (r ApiCreateBuyerLockonRequest) Execute() (*CreateBuyerLockonResponse, *http.Response, error) {
 	return r.ApiService.CreateBuyerLockonExecute(r)
@@ -231,9 +246,12 @@ func (a *BuyerCatalogApiService) CreateBuyerLockonExecute(r ApiCreateBuyerLockon
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createBuyerLockonRequest == nil {
+		return localVarReturnValue, nil, reportError("createBuyerLockonRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -249,6 +267,8 @@ func (a *BuyerCatalogApiService) CreateBuyerLockonExecute(r ApiCreateBuyerLockon
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBuyerLockonRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -349,8 +369,13 @@ type ApiCreateBuyerLockonConfirmRequest struct {
 	ctx context.Context
 	ApiService *BuyerCatalogApiService
 	id string
+	createBuyerLockonConfirmRequest *CreateBuyerLockonConfirmRequest
 }
 
+func (r ApiCreateBuyerLockonConfirmRequest) CreateBuyerLockonConfirmRequest(createBuyerLockonConfirmRequest CreateBuyerLockonConfirmRequest) ApiCreateBuyerLockonConfirmRequest {
+	r.createBuyerLockonConfirmRequest = &createBuyerLockonConfirmRequest
+	return r
+}
 
 func (r ApiCreateBuyerLockonConfirmRequest) Execute() (*CreateBuyerLockonConfirmResponse, *http.Response, error) {
 	return r.ApiService.CreateBuyerLockonConfirmExecute(r)
@@ -394,9 +419,12 @@ func (a *BuyerCatalogApiService) CreateBuyerLockonConfirmExecute(r ApiCreateBuye
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createBuyerLockonConfirmRequest == nil {
+		return localVarReturnValue, nil, reportError("createBuyerLockonConfirmRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -412,6 +440,8 @@ func (a *BuyerCatalogApiService) CreateBuyerLockonConfirmExecute(r ApiCreateBuye
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBuyerLockonConfirmRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -512,8 +542,13 @@ type ApiCreateBuyerLockonObserveRequest struct {
 	ctx context.Context
 	ApiService *BuyerCatalogApiService
 	id string
+	createBuyerLockonObserveRequest *CreateBuyerLockonObserveRequest
 }
 
+func (r ApiCreateBuyerLockonObserveRequest) CreateBuyerLockonObserveRequest(createBuyerLockonObserveRequest CreateBuyerLockonObserveRequest) ApiCreateBuyerLockonObserveRequest {
+	r.createBuyerLockonObserveRequest = &createBuyerLockonObserveRequest
+	return r
+}
 
 func (r ApiCreateBuyerLockonObserveRequest) Execute() (*CreateBuyerLockonConfirmResponse, *http.Response, error) {
 	return r.ApiService.CreateBuyerLockonObserveExecute(r)
@@ -559,7 +594,7 @@ func (a *BuyerCatalogApiService) CreateBuyerLockonObserveExecute(r ApiCreateBuye
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -575,6 +610,8 @@ func (a *BuyerCatalogApiService) CreateBuyerLockonObserveExecute(r ApiCreateBuye
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBuyerLockonObserveRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -674,8 +711,13 @@ func (a *BuyerCatalogApiService) CreateBuyerLockonObserveExecute(r ApiCreateBuye
 type ApiCreateBuyerScanRequest struct {
 	ctx context.Context
 	ApiService *BuyerCatalogApiService
+	createBuyerScanRequest *CreateBuyerScanRequest
 }
 
+func (r ApiCreateBuyerScanRequest) CreateBuyerScanRequest(createBuyerScanRequest CreateBuyerScanRequest) ApiCreateBuyerScanRequest {
+	r.createBuyerScanRequest = &createBuyerScanRequest
+	return r
+}
 
 func (r ApiCreateBuyerScanRequest) Execute() (*CreateBuyerScanResponse, *http.Response, error) {
 	return r.ApiService.CreateBuyerScanExecute(r)
@@ -716,9 +758,12 @@ func (a *BuyerCatalogApiService) CreateBuyerScanExecute(r ApiCreateBuyerScanRequ
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createBuyerScanRequest == nil {
+		return localVarReturnValue, nil, reportError("createBuyerScanRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -734,6 +779,8 @@ func (a *BuyerCatalogApiService) CreateBuyerScanExecute(r ApiCreateBuyerScanRequ
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBuyerScanRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -833,8 +880,13 @@ func (a *BuyerCatalogApiService) CreateBuyerScanExecute(r ApiCreateBuyerScanRequ
 type ApiCreateBuyerScanSessionRequest struct {
 	ctx context.Context
 	ApiService *BuyerCatalogApiService
+	createBuyerScanSessionRequest *CreateBuyerScanSessionRequest
 }
 
+func (r ApiCreateBuyerScanSessionRequest) CreateBuyerScanSessionRequest(createBuyerScanSessionRequest CreateBuyerScanSessionRequest) ApiCreateBuyerScanSessionRequest {
+	r.createBuyerScanSessionRequest = &createBuyerScanSessionRequest
+	return r
+}
 
 func (r ApiCreateBuyerScanSessionRequest) Execute() (*CreateBuyerScanSessionResponse, *http.Response, error) {
 	return r.ApiService.CreateBuyerScanSessionExecute(r)
@@ -877,7 +929,7 @@ func (a *BuyerCatalogApiService) CreateBuyerScanSessionExecute(r ApiCreateBuyerS
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -893,6 +945,8 @@ func (a *BuyerCatalogApiService) CreateBuyerScanSessionExecute(r ApiCreateBuyerS
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBuyerScanSessionRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1153,8 +1207,30 @@ func (a *BuyerCatalogApiService) CreateBuyerScanSessionEndExecute(r ApiCreateBuy
 type ApiGetBuyerAnywhereRequest struct {
 	ctx context.Context
 	ApiService *BuyerCatalogApiService
+	ns *string
+	value *string
+	pagePriceCents *float32
+	currency *string
 }
 
+// An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting.
+func (r ApiGetBuyerAnywhereRequest) Ns(ns string) ApiGetBuyerAnywhereRequest {
+	r.ns = &ns
+	return r
+}
+func (r ApiGetBuyerAnywhereRequest) Value(value string) ApiGetBuyerAnywhereRequest {
+	r.value = &value
+	return r
+}
+// What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT.
+func (r ApiGetBuyerAnywhereRequest) PagePriceCents(pagePriceCents float32) ApiGetBuyerAnywhereRequest {
+	r.pagePriceCents = &pagePriceCents
+	return r
+}
+func (r ApiGetBuyerAnywhereRequest) Currency(currency string) ApiGetBuyerAnywhereRequest {
+	r.currency = &currency
+	return r
+}
 
 func (r ApiGetBuyerAnywhereRequest) Execute() (*GetBuyerAnywhereResponse, *http.Response, error) {
 	return r.ApiService.GetBuyerAnywhereExecute(r)
@@ -1195,7 +1271,21 @@ func (a *BuyerCatalogApiService) GetBuyerAnywhereExecute(r ApiGetBuyerAnywhereRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.ns == nil {
+		return localVarReturnValue, nil, reportError("ns is required and must be specified")
+	}
+	if r.value == nil {
+		return localVarReturnValue, nil, reportError("value is required and must be specified")
+	}
 
+	localVarQueryParams.Add("ns", parameterToString(*r.ns, ""))
+	localVarQueryParams.Add("value", parameterToString(*r.value, ""))
+	if r.pagePriceCents != nil {
+		localVarQueryParams.Add("pagePriceCents", parameterToString(*r.pagePriceCents, ""))
+	}
+	if r.currency != nil {
+		localVarQueryParams.Add("currency", parameterToString(*r.currency, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2518,6 +2608,15 @@ type ApiListBuyerCatalogBrowseRequest struct {
 	maxPriceCents *int32
 	page *int32
 	limit *int32
+	brand *string
+	condition *string
+	category *string
+	subcategory *string
+	freeShipping *string
+	localPickup *string
+	deals *string
+	state *string
+	zip *string
 }
 
 // Free text; every word must appear in the title or brand.
@@ -2578,6 +2677,42 @@ func (r ApiListBuyerCatalogBrowseRequest) Page(page int32) ApiListBuyerCatalogBr
 // Rows per page.
 func (r ApiListBuyerCatalogBrowseRequest) Limit(limit int32) ApiListBuyerCatalogBrowseRequest {
 	r.limit = &limit
+	return r
+}
+func (r ApiListBuyerCatalogBrowseRequest) Brand(brand string) ApiListBuyerCatalogBrowseRequest {
+	r.brand = &brand
+	return r
+}
+func (r ApiListBuyerCatalogBrowseRequest) Condition(condition string) ApiListBuyerCatalogBrowseRequest {
+	r.condition = &condition
+	return r
+}
+func (r ApiListBuyerCatalogBrowseRequest) Category(category string) ApiListBuyerCatalogBrowseRequest {
+	r.category = &category
+	return r
+}
+func (r ApiListBuyerCatalogBrowseRequest) Subcategory(subcategory string) ApiListBuyerCatalogBrowseRequest {
+	r.subcategory = &subcategory
+	return r
+}
+func (r ApiListBuyerCatalogBrowseRequest) FreeShipping(freeShipping string) ApiListBuyerCatalogBrowseRequest {
+	r.freeShipping = &freeShipping
+	return r
+}
+func (r ApiListBuyerCatalogBrowseRequest) LocalPickup(localPickup string) ApiListBuyerCatalogBrowseRequest {
+	r.localPickup = &localPickup
+	return r
+}
+func (r ApiListBuyerCatalogBrowseRequest) Deals(deals string) ApiListBuyerCatalogBrowseRequest {
+	r.deals = &deals
+	return r
+}
+func (r ApiListBuyerCatalogBrowseRequest) State(state string) ApiListBuyerCatalogBrowseRequest {
+	r.state = &state
+	return r
+}
+func (r ApiListBuyerCatalogBrowseRequest) Zip(zip string) ApiListBuyerCatalogBrowseRequest {
+	r.zip = &zip
 	return r
 }
 
@@ -2656,6 +2791,33 @@ func (a *BuyerCatalogApiService) ListBuyerCatalogBrowseExecute(r ApiListBuyerCat
 	}
 	if r.limit != nil {
 		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
+	if r.brand != nil {
+		localVarQueryParams.Add("brand", parameterToString(*r.brand, ""))
+	}
+	if r.condition != nil {
+		localVarQueryParams.Add("condition", parameterToString(*r.condition, ""))
+	}
+	if r.category != nil {
+		localVarQueryParams.Add("category", parameterToString(*r.category, ""))
+	}
+	if r.subcategory != nil {
+		localVarQueryParams.Add("subcategory", parameterToString(*r.subcategory, ""))
+	}
+	if r.freeShipping != nil {
+		localVarQueryParams.Add("freeShipping", parameterToString(*r.freeShipping, ""))
+	}
+	if r.localPickup != nil {
+		localVarQueryParams.Add("localPickup", parameterToString(*r.localPickup, ""))
+	}
+	if r.deals != nil {
+		localVarQueryParams.Add("deals", parameterToString(*r.deals, ""))
+	}
+	if r.state != nil {
+		localVarQueryParams.Add("state", parameterToString(*r.state, ""))
+	}
+	if r.zip != nil {
+		localVarQueryParams.Add("zip", parameterToString(*r.zip, ""))
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -2936,8 +3098,68 @@ func (a *BuyerCatalogApiService) ListBuyerCatalogListingSoldHistoryExecute(r Api
 type ApiListBuyerCatalogSearchRequest struct {
 	ctx context.Context
 	ApiService *BuyerCatalogApiService
+	q *string
+	brand *string
+	category *string
+	condition *string
+	seller *string
+	minPriceCents *float32
+	maxPriceCents *float32
+	listedAfter *string
+	inStockOnly *string
+	sort *string
+	limit *float32
+	cursor *string
 }
 
+func (r ApiListBuyerCatalogSearchRequest) Q(q string) ApiListBuyerCatalogSearchRequest {
+	r.q = &q
+	return r
+}
+func (r ApiListBuyerCatalogSearchRequest) Brand(brand string) ApiListBuyerCatalogSearchRequest {
+	r.brand = &brand
+	return r
+}
+func (r ApiListBuyerCatalogSearchRequest) Category(category string) ApiListBuyerCatalogSearchRequest {
+	r.category = &category
+	return r
+}
+func (r ApiListBuyerCatalogSearchRequest) Condition(condition string) ApiListBuyerCatalogSearchRequest {
+	r.condition = &condition
+	return r
+}
+func (r ApiListBuyerCatalogSearchRequest) Seller(seller string) ApiListBuyerCatalogSearchRequest {
+	r.seller = &seller
+	return r
+}
+func (r ApiListBuyerCatalogSearchRequest) MinPriceCents(minPriceCents float32) ApiListBuyerCatalogSearchRequest {
+	r.minPriceCents = &minPriceCents
+	return r
+}
+func (r ApiListBuyerCatalogSearchRequest) MaxPriceCents(maxPriceCents float32) ApiListBuyerCatalogSearchRequest {
+	r.maxPriceCents = &maxPriceCents
+	return r
+}
+func (r ApiListBuyerCatalogSearchRequest) ListedAfter(listedAfter string) ApiListBuyerCatalogSearchRequest {
+	r.listedAfter = &listedAfter
+	return r
+}
+func (r ApiListBuyerCatalogSearchRequest) InStockOnly(inStockOnly string) ApiListBuyerCatalogSearchRequest {
+	r.inStockOnly = &inStockOnly
+	return r
+}
+func (r ApiListBuyerCatalogSearchRequest) Sort(sort string) ApiListBuyerCatalogSearchRequest {
+	r.sort = &sort
+	return r
+}
+func (r ApiListBuyerCatalogSearchRequest) Limit(limit float32) ApiListBuyerCatalogSearchRequest {
+	r.limit = &limit
+	return r
+}
+func (r ApiListBuyerCatalogSearchRequest) Cursor(cursor string) ApiListBuyerCatalogSearchRequest {
+	r.cursor = &cursor
+	return r
+}
 
 func (r ApiListBuyerCatalogSearchRequest) Execute() (*ListBuyerCatalogSearchResponse, *http.Response, error) {
 	return r.ApiService.ListBuyerCatalogSearchExecute(r)
@@ -2979,6 +3201,42 @@ func (a *BuyerCatalogApiService) ListBuyerCatalogSearchExecute(r ApiListBuyerCat
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.q != nil {
+		localVarQueryParams.Add("q", parameterToString(*r.q, ""))
+	}
+	if r.brand != nil {
+		localVarQueryParams.Add("brand", parameterToString(*r.brand, ""))
+	}
+	if r.category != nil {
+		localVarQueryParams.Add("category", parameterToString(*r.category, ""))
+	}
+	if r.condition != nil {
+		localVarQueryParams.Add("condition", parameterToString(*r.condition, ""))
+	}
+	if r.seller != nil {
+		localVarQueryParams.Add("seller", parameterToString(*r.seller, ""))
+	}
+	if r.minPriceCents != nil {
+		localVarQueryParams.Add("minPriceCents", parameterToString(*r.minPriceCents, ""))
+	}
+	if r.maxPriceCents != nil {
+		localVarQueryParams.Add("maxPriceCents", parameterToString(*r.maxPriceCents, ""))
+	}
+	if r.listedAfter != nil {
+		localVarQueryParams.Add("listedAfter", parameterToString(*r.listedAfter, ""))
+	}
+	if r.inStockOnly != nil {
+		localVarQueryParams.Add("inStockOnly", parameterToString(*r.inStockOnly, ""))
+	}
+	if r.sort != nil {
+		localVarQueryParams.Add("sort", parameterToString(*r.sort, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
+	if r.cursor != nil {
+		localVarQueryParams.Add("cursor", parameterToString(*r.cursor, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

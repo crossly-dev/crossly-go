@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## CreateSaleBulkDelete
 
-> CreateSaleBulkDeleteResponse CreateSaleBulkDelete(ctx).Execute()
+> CreateSaleBulkDeleteResponse CreateSaleBulkDelete(ctx).CreateListingByIdRequest(createListingByIdRequest).Execute()
 
 Bulk soft-delete sales rows.
 
@@ -28,10 +28,11 @@ import (
 )
 
 func main() {
+    createListingByIdRequest := *openapiclient.NewCreateListingByIdRequest([]string{"Ids_example"}) // CreateListingByIdRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.SalesApi.CreateSaleBulkDelete(context.Background()).Execute()
+    resp, r, err := apiClient.SalesApi.CreateSaleBulkDelete(context.Background()).CreateListingByIdRequest(createListingByIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `SalesApi.CreateSaleBulkDelete``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -43,12 +44,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateSaleBulkDeleteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingByIdRequest** | **CreateListingByIdRequest** |  | 
 
 ### Return type
 
@@ -60,7 +65,7 @@ Other parameters are passed through a pointer to a apiCreateSaleBulkDeleteReques
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -69,7 +74,7 @@ Other parameters are passed through a pointer to a apiCreateSaleBulkDeleteReques
 
 ## ListSales
 
-> ListSalesResponse ListSales(ctx).Execute()
+> ListSalesResponse ListSales(ctx).Page(page).Limit(limit).Execute()
 
 List sales (each unique sale event).
 
@@ -86,10 +91,12 @@ import (
 )
 
 func main() {
+    page := int32(56) // int32 |  (optional) (default to 1)
+    limit := int32(56) // int32 |  (optional) (default to 25)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.SalesApi.ListSales(context.Background()).Execute()
+    resp, r, err := apiClient.SalesApi.ListSales(context.Background()).Page(page).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `SalesApi.ListSales``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -101,12 +108,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListSalesRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **int32** |  | [default to 1]
+ **limit** | **int32** |  | [default to 25]
 
 ### Return type
 

@@ -12,6 +12,7 @@ package crossly
 
 import (
 	"encoding/json"
+	"fmt"
 	"time"
 )
 
@@ -279,6 +280,3937 @@ func (v *NullableCreateEmailEventConfirmResponse) UnmarshalJSON(src []byte) erro
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateEmailProviderRequest struct for CreateEmailProviderRequest
+type CreateEmailProviderRequest struct {
+	Provider string `json:"provider"`
+	FromEmail string `json:"fromEmail"`
+	Label *string `json:"label,omitempty"`
+	FromName NullableString `json:"fromName,omitempty"`
+	ReplyTo NullableString `json:"replyTo,omitempty"`
+	Config map[string]interface{} `json:"config,omitempty"`
+	MakeDefault *bool `json:"makeDefault,omitempty"`
+}
+
+// NewCreateEmailProviderRequest instantiates a new CreateEmailProviderRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateEmailProviderRequest(provider string, fromEmail string) *CreateEmailProviderRequest {
+	this := CreateEmailProviderRequest{}
+	this.Provider = provider
+	this.FromEmail = fromEmail
+	return &this
+}
+
+// NewCreateEmailProviderRequestWithDefaults instantiates a new CreateEmailProviderRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateEmailProviderRequestWithDefaults() *CreateEmailProviderRequest {
+	this := CreateEmailProviderRequest{}
+	return &this
+}
+
+// GetProvider returns the Provider field value
+func (o *CreateEmailProviderRequest) GetProvider() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Provider
+}
+
+// GetProviderOk returns a tuple with the Provider field value
+// and a boolean to check if the value has been set.
+func (o *CreateEmailProviderRequest) GetProviderOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Provider, true
+}
+
+// SetProvider sets field value
+func (o *CreateEmailProviderRequest) SetProvider(v string) {
+	o.Provider = v
+}
+
+// GetFromEmail returns the FromEmail field value
+func (o *CreateEmailProviderRequest) GetFromEmail() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.FromEmail
+}
+
+// GetFromEmailOk returns a tuple with the FromEmail field value
+// and a boolean to check if the value has been set.
+func (o *CreateEmailProviderRequest) GetFromEmailOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.FromEmail, true
+}
+
+// SetFromEmail sets field value
+func (o *CreateEmailProviderRequest) SetFromEmail(v string) {
+	o.FromEmail = v
+}
+
+// GetLabel returns the Label field value if set, zero value otherwise.
+func (o *CreateEmailProviderRequest) GetLabel() string {
+	if o == nil || o.Label == nil {
+		var ret string
+		return ret
+	}
+	return *o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateEmailProviderRequest) GetLabelOk() (*string, bool) {
+	if o == nil || o.Label == nil {
+		return nil, false
+	}
+	return o.Label, true
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *CreateEmailProviderRequest) HasLabel() bool {
+	if o != nil && o.Label != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given string and assigns it to the Label field.
+func (o *CreateEmailProviderRequest) SetLabel(v string) {
+	o.Label = &v
+}
+
+// GetFromName returns the FromName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateEmailProviderRequest) GetFromName() string {
+	if o == nil || o.FromName.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FromName.Get()
+}
+
+// GetFromNameOk returns a tuple with the FromName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateEmailProviderRequest) GetFromNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FromName.Get(), o.FromName.IsSet()
+}
+
+// HasFromName returns a boolean if a field has been set.
+func (o *CreateEmailProviderRequest) HasFromName() bool {
+	if o != nil && o.FromName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFromName gets a reference to the given NullableString and assigns it to the FromName field.
+func (o *CreateEmailProviderRequest) SetFromName(v string) {
+	o.FromName.Set(&v)
+}
+// SetFromNameNil sets the value for FromName to be an explicit nil
+func (o *CreateEmailProviderRequest) SetFromNameNil() {
+	o.FromName.Set(nil)
+}
+
+// UnsetFromName ensures that no value is present for FromName, not even an explicit nil
+func (o *CreateEmailProviderRequest) UnsetFromName() {
+	o.FromName.Unset()
+}
+
+// GetReplyTo returns the ReplyTo field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateEmailProviderRequest) GetReplyTo() string {
+	if o == nil || o.ReplyTo.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ReplyTo.Get()
+}
+
+// GetReplyToOk returns a tuple with the ReplyTo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateEmailProviderRequest) GetReplyToOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ReplyTo.Get(), o.ReplyTo.IsSet()
+}
+
+// HasReplyTo returns a boolean if a field has been set.
+func (o *CreateEmailProviderRequest) HasReplyTo() bool {
+	if o != nil && o.ReplyTo.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReplyTo gets a reference to the given NullableString and assigns it to the ReplyTo field.
+func (o *CreateEmailProviderRequest) SetReplyTo(v string) {
+	o.ReplyTo.Set(&v)
+}
+// SetReplyToNil sets the value for ReplyTo to be an explicit nil
+func (o *CreateEmailProviderRequest) SetReplyToNil() {
+	o.ReplyTo.Set(nil)
+}
+
+// UnsetReplyTo ensures that no value is present for ReplyTo, not even an explicit nil
+func (o *CreateEmailProviderRequest) UnsetReplyTo() {
+	o.ReplyTo.Unset()
+}
+
+// GetConfig returns the Config field value if set, zero value otherwise.
+func (o *CreateEmailProviderRequest) GetConfig() map[string]interface{} {
+	if o == nil || o.Config == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Config
+}
+
+// GetConfigOk returns a tuple with the Config field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateEmailProviderRequest) GetConfigOk() (map[string]interface{}, bool) {
+	if o == nil || o.Config == nil {
+		return nil, false
+	}
+	return o.Config, true
+}
+
+// HasConfig returns a boolean if a field has been set.
+func (o *CreateEmailProviderRequest) HasConfig() bool {
+	if o != nil && o.Config != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetConfig gets a reference to the given map[string]interface{} and assigns it to the Config field.
+func (o *CreateEmailProviderRequest) SetConfig(v map[string]interface{}) {
+	o.Config = v
+}
+
+// GetMakeDefault returns the MakeDefault field value if set, zero value otherwise.
+func (o *CreateEmailProviderRequest) GetMakeDefault() bool {
+	if o == nil || o.MakeDefault == nil {
+		var ret bool
+		return ret
+	}
+	return *o.MakeDefault
+}
+
+// GetMakeDefaultOk returns a tuple with the MakeDefault field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateEmailProviderRequest) GetMakeDefaultOk() (*bool, bool) {
+	if o == nil || o.MakeDefault == nil {
+		return nil, false
+	}
+	return o.MakeDefault, true
+}
+
+// HasMakeDefault returns a boolean if a field has been set.
+func (o *CreateEmailProviderRequest) HasMakeDefault() bool {
+	if o != nil && o.MakeDefault != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMakeDefault gets a reference to the given bool and assigns it to the MakeDefault field.
+func (o *CreateEmailProviderRequest) SetMakeDefault(v bool) {
+	o.MakeDefault = &v
+}
+
+func (o CreateEmailProviderRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["provider"] = o.Provider
+	}
+	if true {
+		toSerialize["fromEmail"] = o.FromEmail
+	}
+	if o.Label != nil {
+		toSerialize["label"] = o.Label
+	}
+	if o.FromName.IsSet() {
+		toSerialize["fromName"] = o.FromName.Get()
+	}
+	if o.ReplyTo.IsSet() {
+		toSerialize["replyTo"] = o.ReplyTo.Get()
+	}
+	if o.Config != nil {
+		toSerialize["config"] = o.Config
+	}
+	if o.MakeDefault != nil {
+		toSerialize["makeDefault"] = o.MakeDefault
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateEmailProviderRequest struct {
+	value *CreateEmailProviderRequest
+	isSet bool
+}
+
+func (v NullableCreateEmailProviderRequest) Get() *CreateEmailProviderRequest {
+	return v.value
+}
+
+func (v *NullableCreateEmailProviderRequest) Set(val *CreateEmailProviderRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateEmailProviderRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateEmailProviderRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateEmailProviderRequest(val *CreateEmailProviderRequest) *NullableCreateEmailProviderRequest {
+	return &NullableCreateEmailProviderRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateEmailProviderRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateEmailProviderRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateEmailProviderResponse struct for CreateEmailProviderResponse
+type CreateEmailProviderResponse struct {
+	Data CreateEmailProviderResponseData `json:"data"`
+}
+
+// NewCreateEmailProviderResponse instantiates a new CreateEmailProviderResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateEmailProviderResponse(data CreateEmailProviderResponseData) *CreateEmailProviderResponse {
+	this := CreateEmailProviderResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateEmailProviderResponseWithDefaults instantiates a new CreateEmailProviderResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateEmailProviderResponseWithDefaults() *CreateEmailProviderResponse {
+	this := CreateEmailProviderResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateEmailProviderResponse) GetData() CreateEmailProviderResponseData {
+	if o == nil {
+		var ret CreateEmailProviderResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateEmailProviderResponse) GetDataOk() (*CreateEmailProviderResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateEmailProviderResponse) SetData(v CreateEmailProviderResponseData) {
+	o.Data = v
+}
+
+func (o CreateEmailProviderResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateEmailProviderResponse struct {
+	value *CreateEmailProviderResponse
+	isSet bool
+}
+
+func (v NullableCreateEmailProviderResponse) Get() *CreateEmailProviderResponse {
+	return v.value
+}
+
+func (v *NullableCreateEmailProviderResponse) Set(val *CreateEmailProviderResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateEmailProviderResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateEmailProviderResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateEmailProviderResponse(val *CreateEmailProviderResponse) *NullableCreateEmailProviderResponse {
+	return &NullableCreateEmailProviderResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateEmailProviderResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateEmailProviderResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateEmailProviderResponseData struct for CreateEmailProviderResponseData
+type CreateEmailProviderResponseData struct {
+	Credential ListEmailProvidersItem `json:"credential"`
+	WebhookUrl string `json:"webhookUrl"`
+}
+
+// NewCreateEmailProviderResponseData instantiates a new CreateEmailProviderResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateEmailProviderResponseData(credential ListEmailProvidersItem, webhookUrl string) *CreateEmailProviderResponseData {
+	this := CreateEmailProviderResponseData{}
+	this.Credential = credential
+	this.WebhookUrl = webhookUrl
+	return &this
+}
+
+// NewCreateEmailProviderResponseDataWithDefaults instantiates a new CreateEmailProviderResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateEmailProviderResponseDataWithDefaults() *CreateEmailProviderResponseData {
+	this := CreateEmailProviderResponseData{}
+	return &this
+}
+
+// GetCredential returns the Credential field value
+func (o *CreateEmailProviderResponseData) GetCredential() ListEmailProvidersItem {
+	if o == nil {
+		var ret ListEmailProvidersItem
+		return ret
+	}
+
+	return o.Credential
+}
+
+// GetCredentialOk returns a tuple with the Credential field value
+// and a boolean to check if the value has been set.
+func (o *CreateEmailProviderResponseData) GetCredentialOk() (*ListEmailProvidersItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Credential, true
+}
+
+// SetCredential sets field value
+func (o *CreateEmailProviderResponseData) SetCredential(v ListEmailProvidersItem) {
+	o.Credential = v
+}
+
+// GetWebhookUrl returns the WebhookUrl field value
+func (o *CreateEmailProviderResponseData) GetWebhookUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.WebhookUrl
+}
+
+// GetWebhookUrlOk returns a tuple with the WebhookUrl field value
+// and a boolean to check if the value has been set.
+func (o *CreateEmailProviderResponseData) GetWebhookUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.WebhookUrl, true
+}
+
+// SetWebhookUrl sets field value
+func (o *CreateEmailProviderResponseData) SetWebhookUrl(v string) {
+	o.WebhookUrl = v
+}
+
+func (o CreateEmailProviderResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["credential"] = o.Credential
+	}
+	if true {
+		toSerialize["webhookUrl"] = o.WebhookUrl
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateEmailProviderResponseData struct {
+	value *CreateEmailProviderResponseData
+	isSet bool
+}
+
+func (v NullableCreateEmailProviderResponseData) Get() *CreateEmailProviderResponseData {
+	return v.value
+}
+
+func (v *NullableCreateEmailProviderResponseData) Set(val *CreateEmailProviderResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateEmailProviderResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateEmailProviderResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateEmailProviderResponseData(val *CreateEmailProviderResponseData) *NullableCreateEmailProviderResponseData {
+	return &NullableCreateEmailProviderResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateEmailProviderResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateEmailProviderResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateEmailProviderTestRequest struct for CreateEmailProviderTestRequest
+type CreateEmailProviderTestRequest struct {
+	To string `json:"to"`
+}
+
+// NewCreateEmailProviderTestRequest instantiates a new CreateEmailProviderTestRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateEmailProviderTestRequest(to string) *CreateEmailProviderTestRequest {
+	this := CreateEmailProviderTestRequest{}
+	this.To = to
+	return &this
+}
+
+// NewCreateEmailProviderTestRequestWithDefaults instantiates a new CreateEmailProviderTestRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateEmailProviderTestRequestWithDefaults() *CreateEmailProviderTestRequest {
+	this := CreateEmailProviderTestRequest{}
+	return &this
+}
+
+// GetTo returns the To field value
+func (o *CreateEmailProviderTestRequest) GetTo() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.To
+}
+
+// GetToOk returns a tuple with the To field value
+// and a boolean to check if the value has been set.
+func (o *CreateEmailProviderTestRequest) GetToOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.To, true
+}
+
+// SetTo sets field value
+func (o *CreateEmailProviderTestRequest) SetTo(v string) {
+	o.To = v
+}
+
+func (o CreateEmailProviderTestRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["to"] = o.To
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateEmailProviderTestRequest struct {
+	value *CreateEmailProviderTestRequest
+	isSet bool
+}
+
+func (v NullableCreateEmailProviderTestRequest) Get() *CreateEmailProviderTestRequest {
+	return v.value
+}
+
+func (v *NullableCreateEmailProviderTestRequest) Set(val *CreateEmailProviderTestRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateEmailProviderTestRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateEmailProviderTestRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateEmailProviderTestRequest(val *CreateEmailProviderTestRequest) *NullableCreateEmailProviderTestRequest {
+	return &NullableCreateEmailProviderTestRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateEmailProviderTestRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateEmailProviderTestRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateEmailProviderTestResponse struct for CreateEmailProviderTestResponse
+type CreateEmailProviderTestResponse struct {
+	Data CreateEmailProviderTestResponseData `json:"data"`
+}
+
+// NewCreateEmailProviderTestResponse instantiates a new CreateEmailProviderTestResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateEmailProviderTestResponse(data CreateEmailProviderTestResponseData) *CreateEmailProviderTestResponse {
+	this := CreateEmailProviderTestResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateEmailProviderTestResponseWithDefaults instantiates a new CreateEmailProviderTestResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateEmailProviderTestResponseWithDefaults() *CreateEmailProviderTestResponse {
+	this := CreateEmailProviderTestResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateEmailProviderTestResponse) GetData() CreateEmailProviderTestResponseData {
+	if o == nil {
+		var ret CreateEmailProviderTestResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateEmailProviderTestResponse) GetDataOk() (*CreateEmailProviderTestResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateEmailProviderTestResponse) SetData(v CreateEmailProviderTestResponseData) {
+	o.Data = v
+}
+
+func (o CreateEmailProviderTestResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateEmailProviderTestResponse struct {
+	value *CreateEmailProviderTestResponse
+	isSet bool
+}
+
+func (v NullableCreateEmailProviderTestResponse) Get() *CreateEmailProviderTestResponse {
+	return v.value
+}
+
+func (v *NullableCreateEmailProviderTestResponse) Set(val *CreateEmailProviderTestResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateEmailProviderTestResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateEmailProviderTestResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateEmailProviderTestResponse(val *CreateEmailProviderTestResponse) *NullableCreateEmailProviderTestResponse {
+	return &NullableCreateEmailProviderTestResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateEmailProviderTestResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateEmailProviderTestResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateEmailProviderTestResponseData struct for CreateEmailProviderTestResponseData
+type CreateEmailProviderTestResponseData struct {
+	Ok bool `json:"ok"`
+	// One sanitized line.
+	Message string `json:"message"`
+	// Kept for older clients: the same sanitized line when it failed.
+	Error NullableString `json:"error,omitempty"`
+}
+
+// NewCreateEmailProviderTestResponseData instantiates a new CreateEmailProviderTestResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateEmailProviderTestResponseData(ok bool, message string) *CreateEmailProviderTestResponseData {
+	this := CreateEmailProviderTestResponseData{}
+	this.Ok = ok
+	this.Message = message
+	return &this
+}
+
+// NewCreateEmailProviderTestResponseDataWithDefaults instantiates a new CreateEmailProviderTestResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateEmailProviderTestResponseDataWithDefaults() *CreateEmailProviderTestResponseData {
+	this := CreateEmailProviderTestResponseData{}
+	return &this
+}
+
+// GetOk returns the Ok field value
+func (o *CreateEmailProviderTestResponseData) GetOk() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Ok
+}
+
+// GetOkOk returns a tuple with the Ok field value
+// and a boolean to check if the value has been set.
+func (o *CreateEmailProviderTestResponseData) GetOkOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Ok, true
+}
+
+// SetOk sets field value
+func (o *CreateEmailProviderTestResponseData) SetOk(v bool) {
+	o.Ok = v
+}
+
+// GetMessage returns the Message field value
+func (o *CreateEmailProviderTestResponseData) GetMessage() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Message
+}
+
+// GetMessageOk returns a tuple with the Message field value
+// and a boolean to check if the value has been set.
+func (o *CreateEmailProviderTestResponseData) GetMessageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Message, true
+}
+
+// SetMessage sets field value
+func (o *CreateEmailProviderTestResponseData) SetMessage(v string) {
+	o.Message = v
+}
+
+// GetError returns the Error field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateEmailProviderTestResponseData) GetError() string {
+	if o == nil || o.Error.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Error.Get()
+}
+
+// GetErrorOk returns a tuple with the Error field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateEmailProviderTestResponseData) GetErrorOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Error.Get(), o.Error.IsSet()
+}
+
+// HasError returns a boolean if a field has been set.
+func (o *CreateEmailProviderTestResponseData) HasError() bool {
+	if o != nil && o.Error.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetError gets a reference to the given NullableString and assigns it to the Error field.
+func (o *CreateEmailProviderTestResponseData) SetError(v string) {
+	o.Error.Set(&v)
+}
+// SetErrorNil sets the value for Error to be an explicit nil
+func (o *CreateEmailProviderTestResponseData) SetErrorNil() {
+	o.Error.Set(nil)
+}
+
+// UnsetError ensures that no value is present for Error, not even an explicit nil
+func (o *CreateEmailProviderTestResponseData) UnsetError() {
+	o.Error.Unset()
+}
+
+func (o CreateEmailProviderTestResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["ok"] = o.Ok
+	}
+	if true {
+		toSerialize["message"] = o.Message
+	}
+	if o.Error.IsSet() {
+		toSerialize["error"] = o.Error.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateEmailProviderTestResponseData struct {
+	value *CreateEmailProviderTestResponseData
+	isSet bool
+}
+
+func (v NullableCreateEmailProviderTestResponseData) Get() *CreateEmailProviderTestResponseData {
+	return v.value
+}
+
+func (v *NullableCreateEmailProviderTestResponseData) Set(val *CreateEmailProviderTestResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateEmailProviderTestResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateEmailProviderTestResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateEmailProviderTestResponseData(val *CreateEmailProviderTestResponseData) *NullableCreateEmailProviderTestResponseData {
+	return &NullableCreateEmailProviderTestResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateEmailProviderTestResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateEmailProviderTestResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateEmailProviderWebhookUrlResponse struct for CreateEmailProviderWebhookUrlResponse
+type CreateEmailProviderWebhookUrlResponse struct {
+	Data CreateEmailProviderWebhookUrlResponseData `json:"data"`
+}
+
+// NewCreateEmailProviderWebhookUrlResponse instantiates a new CreateEmailProviderWebhookUrlResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateEmailProviderWebhookUrlResponse(data CreateEmailProviderWebhookUrlResponseData) *CreateEmailProviderWebhookUrlResponse {
+	this := CreateEmailProviderWebhookUrlResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateEmailProviderWebhookUrlResponseWithDefaults instantiates a new CreateEmailProviderWebhookUrlResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateEmailProviderWebhookUrlResponseWithDefaults() *CreateEmailProviderWebhookUrlResponse {
+	this := CreateEmailProviderWebhookUrlResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateEmailProviderWebhookUrlResponse) GetData() CreateEmailProviderWebhookUrlResponseData {
+	if o == nil {
+		var ret CreateEmailProviderWebhookUrlResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateEmailProviderWebhookUrlResponse) GetDataOk() (*CreateEmailProviderWebhookUrlResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateEmailProviderWebhookUrlResponse) SetData(v CreateEmailProviderWebhookUrlResponseData) {
+	o.Data = v
+}
+
+func (o CreateEmailProviderWebhookUrlResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateEmailProviderWebhookUrlResponse struct {
+	value *CreateEmailProviderWebhookUrlResponse
+	isSet bool
+}
+
+func (v NullableCreateEmailProviderWebhookUrlResponse) Get() *CreateEmailProviderWebhookUrlResponse {
+	return v.value
+}
+
+func (v *NullableCreateEmailProviderWebhookUrlResponse) Set(val *CreateEmailProviderWebhookUrlResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateEmailProviderWebhookUrlResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateEmailProviderWebhookUrlResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateEmailProviderWebhookUrlResponse(val *CreateEmailProviderWebhookUrlResponse) *NullableCreateEmailProviderWebhookUrlResponse {
+	return &NullableCreateEmailProviderWebhookUrlResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateEmailProviderWebhookUrlResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateEmailProviderWebhookUrlResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateEmailProviderWebhookUrlResponseData struct for CreateEmailProviderWebhookUrlResponseData
+type CreateEmailProviderWebhookUrlResponseData struct {
+	WebhookUrl string `json:"webhookUrl"`
+}
+
+// NewCreateEmailProviderWebhookUrlResponseData instantiates a new CreateEmailProviderWebhookUrlResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateEmailProviderWebhookUrlResponseData(webhookUrl string) *CreateEmailProviderWebhookUrlResponseData {
+	this := CreateEmailProviderWebhookUrlResponseData{}
+	this.WebhookUrl = webhookUrl
+	return &this
+}
+
+// NewCreateEmailProviderWebhookUrlResponseDataWithDefaults instantiates a new CreateEmailProviderWebhookUrlResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateEmailProviderWebhookUrlResponseDataWithDefaults() *CreateEmailProviderWebhookUrlResponseData {
+	this := CreateEmailProviderWebhookUrlResponseData{}
+	return &this
+}
+
+// GetWebhookUrl returns the WebhookUrl field value
+func (o *CreateEmailProviderWebhookUrlResponseData) GetWebhookUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.WebhookUrl
+}
+
+// GetWebhookUrlOk returns a tuple with the WebhookUrl field value
+// and a boolean to check if the value has been set.
+func (o *CreateEmailProviderWebhookUrlResponseData) GetWebhookUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.WebhookUrl, true
+}
+
+// SetWebhookUrl sets field value
+func (o *CreateEmailProviderWebhookUrlResponseData) SetWebhookUrl(v string) {
+	o.WebhookUrl = v
+}
+
+func (o CreateEmailProviderWebhookUrlResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["webhookUrl"] = o.WebhookUrl
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateEmailProviderWebhookUrlResponseData struct {
+	value *CreateEmailProviderWebhookUrlResponseData
+	isSet bool
+}
+
+func (v NullableCreateEmailProviderWebhookUrlResponseData) Get() *CreateEmailProviderWebhookUrlResponseData {
+	return v.value
+}
+
+func (v *NullableCreateEmailProviderWebhookUrlResponseData) Set(val *CreateEmailProviderWebhookUrlResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateEmailProviderWebhookUrlResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateEmailProviderWebhookUrlResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateEmailProviderWebhookUrlResponseData(val *CreateEmailProviderWebhookUrlResponseData) *NullableCreateEmailProviderWebhookUrlResponseData {
+	return &NullableCreateEmailProviderWebhookUrlResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateEmailProviderWebhookUrlResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateEmailProviderWebhookUrlResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetEmailEventPreviewResponse struct for GetEmailEventPreviewResponse
+type GetEmailEventPreviewResponse struct {
+	Data GetEmailEventPreviewResponseData `json:"data"`
+}
+
+// NewGetEmailEventPreviewResponse instantiates a new GetEmailEventPreviewResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetEmailEventPreviewResponse(data GetEmailEventPreviewResponseData) *GetEmailEventPreviewResponse {
+	this := GetEmailEventPreviewResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetEmailEventPreviewResponseWithDefaults instantiates a new GetEmailEventPreviewResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetEmailEventPreviewResponseWithDefaults() *GetEmailEventPreviewResponse {
+	this := GetEmailEventPreviewResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetEmailEventPreviewResponse) GetData() GetEmailEventPreviewResponseData {
+	if o == nil {
+		var ret GetEmailEventPreviewResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventPreviewResponse) GetDataOk() (*GetEmailEventPreviewResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetEmailEventPreviewResponse) SetData(v GetEmailEventPreviewResponseData) {
+	o.Data = v
+}
+
+func (o GetEmailEventPreviewResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetEmailEventPreviewResponse struct {
+	value *GetEmailEventPreviewResponse
+	isSet bool
+}
+
+func (v NullableGetEmailEventPreviewResponse) Get() *GetEmailEventPreviewResponse {
+	return v.value
+}
+
+func (v *NullableGetEmailEventPreviewResponse) Set(val *GetEmailEventPreviewResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetEmailEventPreviewResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetEmailEventPreviewResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetEmailEventPreviewResponse(val *GetEmailEventPreviewResponse) *NullableGetEmailEventPreviewResponse {
+	return &NullableGetEmailEventPreviewResponse{value: val, isSet: true}
+}
+
+func (v NullableGetEmailEventPreviewResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetEmailEventPreviewResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetEmailEventPreviewResponseData struct for GetEmailEventPreviewResponseData
+type GetEmailEventPreviewResponseData struct {
+	From string `json:"from"`
+	To NullableString `json:"to,omitempty"`
+	Subject string `json:"subject"`
+	Date NullableString `json:"date,omitempty"`
+	Text string `json:"text"`
+	Truncated bool `json:"truncated"`
+	Links []GetEmailEventPreviewResponseDataLinks `json:"links"`
+	Attachments []GetEmailEventPreviewResponseDataAttachments `json:"attachments"`
+	// How many address lines, email addresses and phone numbers were hidden.
+	Redactions float32 `json:"redactions"`
+}
+
+// NewGetEmailEventPreviewResponseData instantiates a new GetEmailEventPreviewResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetEmailEventPreviewResponseData(from string, subject string, text string, truncated bool, links []GetEmailEventPreviewResponseDataLinks, attachments []GetEmailEventPreviewResponseDataAttachments, redactions float32) *GetEmailEventPreviewResponseData {
+	this := GetEmailEventPreviewResponseData{}
+	this.From = from
+	this.Subject = subject
+	this.Text = text
+	this.Truncated = truncated
+	this.Links = links
+	this.Attachments = attachments
+	this.Redactions = redactions
+	return &this
+}
+
+// NewGetEmailEventPreviewResponseDataWithDefaults instantiates a new GetEmailEventPreviewResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetEmailEventPreviewResponseDataWithDefaults() *GetEmailEventPreviewResponseData {
+	this := GetEmailEventPreviewResponseData{}
+	return &this
+}
+
+// GetFrom returns the From field value
+func (o *GetEmailEventPreviewResponseData) GetFrom() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.From
+}
+
+// GetFromOk returns a tuple with the From field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventPreviewResponseData) GetFromOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.From, true
+}
+
+// SetFrom sets field value
+func (o *GetEmailEventPreviewResponseData) SetFrom(v string) {
+	o.From = v
+}
+
+// GetTo returns the To field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventPreviewResponseData) GetTo() string {
+	if o == nil || o.To.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.To.Get()
+}
+
+// GetToOk returns a tuple with the To field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventPreviewResponseData) GetToOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.To.Get(), o.To.IsSet()
+}
+
+// HasTo returns a boolean if a field has been set.
+func (o *GetEmailEventPreviewResponseData) HasTo() bool {
+	if o != nil && o.To.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTo gets a reference to the given NullableString and assigns it to the To field.
+func (o *GetEmailEventPreviewResponseData) SetTo(v string) {
+	o.To.Set(&v)
+}
+// SetToNil sets the value for To to be an explicit nil
+func (o *GetEmailEventPreviewResponseData) SetToNil() {
+	o.To.Set(nil)
+}
+
+// UnsetTo ensures that no value is present for To, not even an explicit nil
+func (o *GetEmailEventPreviewResponseData) UnsetTo() {
+	o.To.Unset()
+}
+
+// GetSubject returns the Subject field value
+func (o *GetEmailEventPreviewResponseData) GetSubject() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Subject
+}
+
+// GetSubjectOk returns a tuple with the Subject field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventPreviewResponseData) GetSubjectOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Subject, true
+}
+
+// SetSubject sets field value
+func (o *GetEmailEventPreviewResponseData) SetSubject(v string) {
+	o.Subject = v
+}
+
+// GetDate returns the Date field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventPreviewResponseData) GetDate() string {
+	if o == nil || o.Date.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Date.Get()
+}
+
+// GetDateOk returns a tuple with the Date field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventPreviewResponseData) GetDateOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Date.Get(), o.Date.IsSet()
+}
+
+// HasDate returns a boolean if a field has been set.
+func (o *GetEmailEventPreviewResponseData) HasDate() bool {
+	if o != nil && o.Date.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDate gets a reference to the given NullableString and assigns it to the Date field.
+func (o *GetEmailEventPreviewResponseData) SetDate(v string) {
+	o.Date.Set(&v)
+}
+// SetDateNil sets the value for Date to be an explicit nil
+func (o *GetEmailEventPreviewResponseData) SetDateNil() {
+	o.Date.Set(nil)
+}
+
+// UnsetDate ensures that no value is present for Date, not even an explicit nil
+func (o *GetEmailEventPreviewResponseData) UnsetDate() {
+	o.Date.Unset()
+}
+
+// GetText returns the Text field value
+func (o *GetEmailEventPreviewResponseData) GetText() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Text
+}
+
+// GetTextOk returns a tuple with the Text field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventPreviewResponseData) GetTextOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Text, true
+}
+
+// SetText sets field value
+func (o *GetEmailEventPreviewResponseData) SetText(v string) {
+	o.Text = v
+}
+
+// GetTruncated returns the Truncated field value
+func (o *GetEmailEventPreviewResponseData) GetTruncated() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Truncated
+}
+
+// GetTruncatedOk returns a tuple with the Truncated field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventPreviewResponseData) GetTruncatedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Truncated, true
+}
+
+// SetTruncated sets field value
+func (o *GetEmailEventPreviewResponseData) SetTruncated(v bool) {
+	o.Truncated = v
+}
+
+// GetLinks returns the Links field value
+func (o *GetEmailEventPreviewResponseData) GetLinks() []GetEmailEventPreviewResponseDataLinks {
+	if o == nil {
+		var ret []GetEmailEventPreviewResponseDataLinks
+		return ret
+	}
+
+	return o.Links
+}
+
+// GetLinksOk returns a tuple with the Links field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventPreviewResponseData) GetLinksOk() ([]GetEmailEventPreviewResponseDataLinks, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Links, true
+}
+
+// SetLinks sets field value
+func (o *GetEmailEventPreviewResponseData) SetLinks(v []GetEmailEventPreviewResponseDataLinks) {
+	o.Links = v
+}
+
+// GetAttachments returns the Attachments field value
+func (o *GetEmailEventPreviewResponseData) GetAttachments() []GetEmailEventPreviewResponseDataAttachments {
+	if o == nil {
+		var ret []GetEmailEventPreviewResponseDataAttachments
+		return ret
+	}
+
+	return o.Attachments
+}
+
+// GetAttachmentsOk returns a tuple with the Attachments field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventPreviewResponseData) GetAttachmentsOk() ([]GetEmailEventPreviewResponseDataAttachments, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Attachments, true
+}
+
+// SetAttachments sets field value
+func (o *GetEmailEventPreviewResponseData) SetAttachments(v []GetEmailEventPreviewResponseDataAttachments) {
+	o.Attachments = v
+}
+
+// GetRedactions returns the Redactions field value
+func (o *GetEmailEventPreviewResponseData) GetRedactions() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Redactions
+}
+
+// GetRedactionsOk returns a tuple with the Redactions field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventPreviewResponseData) GetRedactionsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Redactions, true
+}
+
+// SetRedactions sets field value
+func (o *GetEmailEventPreviewResponseData) SetRedactions(v float32) {
+	o.Redactions = v
+}
+
+func (o GetEmailEventPreviewResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["from"] = o.From
+	}
+	if o.To.IsSet() {
+		toSerialize["to"] = o.To.Get()
+	}
+	if true {
+		toSerialize["subject"] = o.Subject
+	}
+	if o.Date.IsSet() {
+		toSerialize["date"] = o.Date.Get()
+	}
+	if true {
+		toSerialize["text"] = o.Text
+	}
+	if true {
+		toSerialize["truncated"] = o.Truncated
+	}
+	if true {
+		toSerialize["links"] = o.Links
+	}
+	if true {
+		toSerialize["attachments"] = o.Attachments
+	}
+	if true {
+		toSerialize["redactions"] = o.Redactions
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetEmailEventPreviewResponseData struct {
+	value *GetEmailEventPreviewResponseData
+	isSet bool
+}
+
+func (v NullableGetEmailEventPreviewResponseData) Get() *GetEmailEventPreviewResponseData {
+	return v.value
+}
+
+func (v *NullableGetEmailEventPreviewResponseData) Set(val *GetEmailEventPreviewResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetEmailEventPreviewResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetEmailEventPreviewResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetEmailEventPreviewResponseData(val *GetEmailEventPreviewResponseData) *NullableGetEmailEventPreviewResponseData {
+	return &NullableGetEmailEventPreviewResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetEmailEventPreviewResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetEmailEventPreviewResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetEmailEventPreviewResponseDataAttachments struct for GetEmailEventPreviewResponseDataAttachments
+type GetEmailEventPreviewResponseDataAttachments struct {
+	Filename string `json:"filename"`
+	ContentType string `json:"contentType"`
+	Size float32 `json:"size"`
+}
+
+// NewGetEmailEventPreviewResponseDataAttachments instantiates a new GetEmailEventPreviewResponseDataAttachments object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetEmailEventPreviewResponseDataAttachments(filename string, contentType string, size float32) *GetEmailEventPreviewResponseDataAttachments {
+	this := GetEmailEventPreviewResponseDataAttachments{}
+	this.Filename = filename
+	this.ContentType = contentType
+	this.Size = size
+	return &this
+}
+
+// NewGetEmailEventPreviewResponseDataAttachmentsWithDefaults instantiates a new GetEmailEventPreviewResponseDataAttachments object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetEmailEventPreviewResponseDataAttachmentsWithDefaults() *GetEmailEventPreviewResponseDataAttachments {
+	this := GetEmailEventPreviewResponseDataAttachments{}
+	return &this
+}
+
+// GetFilename returns the Filename field value
+func (o *GetEmailEventPreviewResponseDataAttachments) GetFilename() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Filename
+}
+
+// GetFilenameOk returns a tuple with the Filename field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventPreviewResponseDataAttachments) GetFilenameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Filename, true
+}
+
+// SetFilename sets field value
+func (o *GetEmailEventPreviewResponseDataAttachments) SetFilename(v string) {
+	o.Filename = v
+}
+
+// GetContentType returns the ContentType field value
+func (o *GetEmailEventPreviewResponseDataAttachments) GetContentType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ContentType
+}
+
+// GetContentTypeOk returns a tuple with the ContentType field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventPreviewResponseDataAttachments) GetContentTypeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ContentType, true
+}
+
+// SetContentType sets field value
+func (o *GetEmailEventPreviewResponseDataAttachments) SetContentType(v string) {
+	o.ContentType = v
+}
+
+// GetSize returns the Size field value
+func (o *GetEmailEventPreviewResponseDataAttachments) GetSize() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Size
+}
+
+// GetSizeOk returns a tuple with the Size field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventPreviewResponseDataAttachments) GetSizeOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Size, true
+}
+
+// SetSize sets field value
+func (o *GetEmailEventPreviewResponseDataAttachments) SetSize(v float32) {
+	o.Size = v
+}
+
+func (o GetEmailEventPreviewResponseDataAttachments) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["filename"] = o.Filename
+	}
+	if true {
+		toSerialize["contentType"] = o.ContentType
+	}
+	if true {
+		toSerialize["size"] = o.Size
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetEmailEventPreviewResponseDataAttachments struct {
+	value *GetEmailEventPreviewResponseDataAttachments
+	isSet bool
+}
+
+func (v NullableGetEmailEventPreviewResponseDataAttachments) Get() *GetEmailEventPreviewResponseDataAttachments {
+	return v.value
+}
+
+func (v *NullableGetEmailEventPreviewResponseDataAttachments) Set(val *GetEmailEventPreviewResponseDataAttachments) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetEmailEventPreviewResponseDataAttachments) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetEmailEventPreviewResponseDataAttachments) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetEmailEventPreviewResponseDataAttachments(val *GetEmailEventPreviewResponseDataAttachments) *NullableGetEmailEventPreviewResponseDataAttachments {
+	return &NullableGetEmailEventPreviewResponseDataAttachments{value: val, isSet: true}
+}
+
+func (v NullableGetEmailEventPreviewResponseDataAttachments) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetEmailEventPreviewResponseDataAttachments) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetEmailEventPreviewResponseDataLinks struct for GetEmailEventPreviewResponseDataLinks
+type GetEmailEventPreviewResponseDataLinks struct {
+	Host string `json:"host"`
+	Url string `json:"url"`
+}
+
+// NewGetEmailEventPreviewResponseDataLinks instantiates a new GetEmailEventPreviewResponseDataLinks object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetEmailEventPreviewResponseDataLinks(host string, url string) *GetEmailEventPreviewResponseDataLinks {
+	this := GetEmailEventPreviewResponseDataLinks{}
+	this.Host = host
+	this.Url = url
+	return &this
+}
+
+// NewGetEmailEventPreviewResponseDataLinksWithDefaults instantiates a new GetEmailEventPreviewResponseDataLinks object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetEmailEventPreviewResponseDataLinksWithDefaults() *GetEmailEventPreviewResponseDataLinks {
+	this := GetEmailEventPreviewResponseDataLinks{}
+	return &this
+}
+
+// GetHost returns the Host field value
+func (o *GetEmailEventPreviewResponseDataLinks) GetHost() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Host
+}
+
+// GetHostOk returns a tuple with the Host field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventPreviewResponseDataLinks) GetHostOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Host, true
+}
+
+// SetHost sets field value
+func (o *GetEmailEventPreviewResponseDataLinks) SetHost(v string) {
+	o.Host = v
+}
+
+// GetUrl returns the Url field value
+func (o *GetEmailEventPreviewResponseDataLinks) GetUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Url
+}
+
+// GetUrlOk returns a tuple with the Url field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventPreviewResponseDataLinks) GetUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Url, true
+}
+
+// SetUrl sets field value
+func (o *GetEmailEventPreviewResponseDataLinks) SetUrl(v string) {
+	o.Url = v
+}
+
+func (o GetEmailEventPreviewResponseDataLinks) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["host"] = o.Host
+	}
+	if true {
+		toSerialize["url"] = o.Url
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetEmailEventPreviewResponseDataLinks struct {
+	value *GetEmailEventPreviewResponseDataLinks
+	isSet bool
+}
+
+func (v NullableGetEmailEventPreviewResponseDataLinks) Get() *GetEmailEventPreviewResponseDataLinks {
+	return v.value
+}
+
+func (v *NullableGetEmailEventPreviewResponseDataLinks) Set(val *GetEmailEventPreviewResponseDataLinks) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetEmailEventPreviewResponseDataLinks) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetEmailEventPreviewResponseDataLinks) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetEmailEventPreviewResponseDataLinks(val *GetEmailEventPreviewResponseDataLinks) *NullableGetEmailEventPreviewResponseDataLinks {
+	return &NullableGetEmailEventPreviewResponseDataLinks{value: val, isSet: true}
+}
+
+func (v NullableGetEmailEventPreviewResponseDataLinks) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetEmailEventPreviewResponseDataLinks) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetEmailEventResponse struct for GetEmailEventResponse
+type GetEmailEventResponse struct {
+	Data GetEmailEventResponseData `json:"data"`
+}
+
+// NewGetEmailEventResponse instantiates a new GetEmailEventResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetEmailEventResponse(data GetEmailEventResponseData) *GetEmailEventResponse {
+	this := GetEmailEventResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetEmailEventResponseWithDefaults instantiates a new GetEmailEventResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetEmailEventResponseWithDefaults() *GetEmailEventResponse {
+	this := GetEmailEventResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetEmailEventResponse) GetData() GetEmailEventResponseData {
+	if o == nil {
+		var ret GetEmailEventResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponse) GetDataOk() (*GetEmailEventResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetEmailEventResponse) SetData(v GetEmailEventResponseData) {
+	o.Data = v
+}
+
+func (o GetEmailEventResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetEmailEventResponse struct {
+	value *GetEmailEventResponse
+	isSet bool
+}
+
+func (v NullableGetEmailEventResponse) Get() *GetEmailEventResponse {
+	return v.value
+}
+
+func (v *NullableGetEmailEventResponse) Set(val *GetEmailEventResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetEmailEventResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetEmailEventResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetEmailEventResponse(val *GetEmailEventResponse) *NullableGetEmailEventResponse {
+	return &NullableGetEmailEventResponse{value: val, isSet: true}
+}
+
+func (v NullableGetEmailEventResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetEmailEventResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetEmailEventResponseData struct for GetEmailEventResponseData
+type GetEmailEventResponseData struct {
+	Fields map[string]interface{} `json:"fields"`
+	Mailbox NullableGetEmailEventResponseDataMailbox `json:"mailbox,omitempty"`
+	Receiver string `json:"receiver"`
+	Id string `json:"id"`
+	Subject string `json:"subject"`
+	FromDomain NullableString `json:"fromDomain,omitempty"`
+	Platform NullableString `json:"platform,omitempty"`
+	Event NullableString `json:"event,omitempty"`
+	Type NullableString `json:"type,omitempty"`
+	Status string `json:"status"`
+	Matched bool `json:"matched"`
+	Outcome GetEmailEventResponseDataOutcome `json:"outcome"`
+	Title NullableString `json:"title,omitempty"`
+	OrderId NullableString `json:"orderId,omitempty"`
+	Price NullableAmountCurrency `json:"price,omitempty"`
+	ReceivedAt NullableString `json:"receivedAt,omitempty"`
+	CreatedAt string `json:"createdAt"`
+	ReprocessCount float32 `json:"reprocessCount"`
+	ReprocessedAt NullableString `json:"reprocessedAt,omitempty"`
+	PreviewAvailable bool `json:"previewAvailable"`
+	CanReprocess bool `json:"canReprocess"`
+}
+
+// NewGetEmailEventResponseData instantiates a new GetEmailEventResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetEmailEventResponseData(fields map[string]interface{}, receiver string, id string, subject string, status string, matched bool, outcome GetEmailEventResponseDataOutcome, createdAt string, reprocessCount float32, previewAvailable bool, canReprocess bool) *GetEmailEventResponseData {
+	this := GetEmailEventResponseData{}
+	this.Fields = fields
+	this.Receiver = receiver
+	this.Id = id
+	this.Subject = subject
+	this.Status = status
+	this.Matched = matched
+	this.Outcome = outcome
+	this.CreatedAt = createdAt
+	this.ReprocessCount = reprocessCount
+	this.PreviewAvailable = previewAvailable
+	this.CanReprocess = canReprocess
+	return &this
+}
+
+// NewGetEmailEventResponseDataWithDefaults instantiates a new GetEmailEventResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetEmailEventResponseDataWithDefaults() *GetEmailEventResponseData {
+	this := GetEmailEventResponseData{}
+	return &this
+}
+
+// GetFields returns the Fields field value
+func (o *GetEmailEventResponseData) GetFields() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Fields
+}
+
+// GetFieldsOk returns a tuple with the Fields field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseData) GetFieldsOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Fields, true
+}
+
+// SetFields sets field value
+func (o *GetEmailEventResponseData) SetFields(v map[string]interface{}) {
+	o.Fields = v
+}
+
+// GetMailbox returns the Mailbox field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseData) GetMailbox() GetEmailEventResponseDataMailbox {
+	if o == nil || o.Mailbox.Get() == nil {
+		var ret GetEmailEventResponseDataMailbox
+		return ret
+	}
+	return *o.Mailbox.Get()
+}
+
+// GetMailboxOk returns a tuple with the Mailbox field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseData) GetMailboxOk() (*GetEmailEventResponseDataMailbox, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Mailbox.Get(), o.Mailbox.IsSet()
+}
+
+// HasMailbox returns a boolean if a field has been set.
+func (o *GetEmailEventResponseData) HasMailbox() bool {
+	if o != nil && o.Mailbox.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMailbox gets a reference to the given NullableGetEmailEventResponseDataMailbox and assigns it to the Mailbox field.
+func (o *GetEmailEventResponseData) SetMailbox(v GetEmailEventResponseDataMailbox) {
+	o.Mailbox.Set(&v)
+}
+// SetMailboxNil sets the value for Mailbox to be an explicit nil
+func (o *GetEmailEventResponseData) SetMailboxNil() {
+	o.Mailbox.Set(nil)
+}
+
+// UnsetMailbox ensures that no value is present for Mailbox, not even an explicit nil
+func (o *GetEmailEventResponseData) UnsetMailbox() {
+	o.Mailbox.Unset()
+}
+
+// GetReceiver returns the Receiver field value
+func (o *GetEmailEventResponseData) GetReceiver() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Receiver
+}
+
+// GetReceiverOk returns a tuple with the Receiver field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseData) GetReceiverOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Receiver, true
+}
+
+// SetReceiver sets field value
+func (o *GetEmailEventResponseData) SetReceiver(v string) {
+	o.Receiver = v
+}
+
+// GetId returns the Id field value
+func (o *GetEmailEventResponseData) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseData) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetEmailEventResponseData) SetId(v string) {
+	o.Id = v
+}
+
+// GetSubject returns the Subject field value
+func (o *GetEmailEventResponseData) GetSubject() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Subject
+}
+
+// GetSubjectOk returns a tuple with the Subject field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseData) GetSubjectOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Subject, true
+}
+
+// SetSubject sets field value
+func (o *GetEmailEventResponseData) SetSubject(v string) {
+	o.Subject = v
+}
+
+// GetFromDomain returns the FromDomain field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseData) GetFromDomain() string {
+	if o == nil || o.FromDomain.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FromDomain.Get()
+}
+
+// GetFromDomainOk returns a tuple with the FromDomain field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseData) GetFromDomainOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FromDomain.Get(), o.FromDomain.IsSet()
+}
+
+// HasFromDomain returns a boolean if a field has been set.
+func (o *GetEmailEventResponseData) HasFromDomain() bool {
+	if o != nil && o.FromDomain.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFromDomain gets a reference to the given NullableString and assigns it to the FromDomain field.
+func (o *GetEmailEventResponseData) SetFromDomain(v string) {
+	o.FromDomain.Set(&v)
+}
+// SetFromDomainNil sets the value for FromDomain to be an explicit nil
+func (o *GetEmailEventResponseData) SetFromDomainNil() {
+	o.FromDomain.Set(nil)
+}
+
+// UnsetFromDomain ensures that no value is present for FromDomain, not even an explicit nil
+func (o *GetEmailEventResponseData) UnsetFromDomain() {
+	o.FromDomain.Unset()
+}
+
+// GetPlatform returns the Platform field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseData) GetPlatform() string {
+	if o == nil || o.Platform.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Platform.Get()
+}
+
+// GetPlatformOk returns a tuple with the Platform field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseData) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Platform.Get(), o.Platform.IsSet()
+}
+
+// HasPlatform returns a boolean if a field has been set.
+func (o *GetEmailEventResponseData) HasPlatform() bool {
+	if o != nil && o.Platform.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPlatform gets a reference to the given NullableString and assigns it to the Platform field.
+func (o *GetEmailEventResponseData) SetPlatform(v string) {
+	o.Platform.Set(&v)
+}
+// SetPlatformNil sets the value for Platform to be an explicit nil
+func (o *GetEmailEventResponseData) SetPlatformNil() {
+	o.Platform.Set(nil)
+}
+
+// UnsetPlatform ensures that no value is present for Platform, not even an explicit nil
+func (o *GetEmailEventResponseData) UnsetPlatform() {
+	o.Platform.Unset()
+}
+
+// GetEvent returns the Event field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseData) GetEvent() string {
+	if o == nil || o.Event.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Event.Get()
+}
+
+// GetEventOk returns a tuple with the Event field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseData) GetEventOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Event.Get(), o.Event.IsSet()
+}
+
+// HasEvent returns a boolean if a field has been set.
+func (o *GetEmailEventResponseData) HasEvent() bool {
+	if o != nil && o.Event.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEvent gets a reference to the given NullableString and assigns it to the Event field.
+func (o *GetEmailEventResponseData) SetEvent(v string) {
+	o.Event.Set(&v)
+}
+// SetEventNil sets the value for Event to be an explicit nil
+func (o *GetEmailEventResponseData) SetEventNil() {
+	o.Event.Set(nil)
+}
+
+// UnsetEvent ensures that no value is present for Event, not even an explicit nil
+func (o *GetEmailEventResponseData) UnsetEvent() {
+	o.Event.Unset()
+}
+
+// GetType returns the Type field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseData) GetType() string {
+	if o == nil || o.Type.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Type.Get()
+}
+
+// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseData) GetTypeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Type.Get(), o.Type.IsSet()
+}
+
+// HasType returns a boolean if a field has been set.
+func (o *GetEmailEventResponseData) HasType() bool {
+	if o != nil && o.Type.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetType gets a reference to the given NullableString and assigns it to the Type field.
+func (o *GetEmailEventResponseData) SetType(v string) {
+	o.Type.Set(&v)
+}
+// SetTypeNil sets the value for Type to be an explicit nil
+func (o *GetEmailEventResponseData) SetTypeNil() {
+	o.Type.Set(nil)
+}
+
+// UnsetType ensures that no value is present for Type, not even an explicit nil
+func (o *GetEmailEventResponseData) UnsetType() {
+	o.Type.Unset()
+}
+
+// GetStatus returns the Status field value
+func (o *GetEmailEventResponseData) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseData) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *GetEmailEventResponseData) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetMatched returns the Matched field value
+func (o *GetEmailEventResponseData) GetMatched() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Matched
+}
+
+// GetMatchedOk returns a tuple with the Matched field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseData) GetMatchedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Matched, true
+}
+
+// SetMatched sets field value
+func (o *GetEmailEventResponseData) SetMatched(v bool) {
+	o.Matched = v
+}
+
+// GetOutcome returns the Outcome field value
+func (o *GetEmailEventResponseData) GetOutcome() GetEmailEventResponseDataOutcome {
+	if o == nil {
+		var ret GetEmailEventResponseDataOutcome
+		return ret
+	}
+
+	return o.Outcome
+}
+
+// GetOutcomeOk returns a tuple with the Outcome field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseData) GetOutcomeOk() (*GetEmailEventResponseDataOutcome, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Outcome, true
+}
+
+// SetOutcome sets field value
+func (o *GetEmailEventResponseData) SetOutcome(v GetEmailEventResponseDataOutcome) {
+	o.Outcome = v
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseData) GetTitle() string {
+	if o == nil || o.Title.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Title.Get()
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseData) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Title.Get(), o.Title.IsSet()
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *GetEmailEventResponseData) HasTitle() bool {
+	if o != nil && o.Title.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given NullableString and assigns it to the Title field.
+func (o *GetEmailEventResponseData) SetTitle(v string) {
+	o.Title.Set(&v)
+}
+// SetTitleNil sets the value for Title to be an explicit nil
+func (o *GetEmailEventResponseData) SetTitleNil() {
+	o.Title.Set(nil)
+}
+
+// UnsetTitle ensures that no value is present for Title, not even an explicit nil
+func (o *GetEmailEventResponseData) UnsetTitle() {
+	o.Title.Unset()
+}
+
+// GetOrderId returns the OrderId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseData) GetOrderId() string {
+	if o == nil || o.OrderId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.OrderId.Get()
+}
+
+// GetOrderIdOk returns a tuple with the OrderId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseData) GetOrderIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.OrderId.Get(), o.OrderId.IsSet()
+}
+
+// HasOrderId returns a boolean if a field has been set.
+func (o *GetEmailEventResponseData) HasOrderId() bool {
+	if o != nil && o.OrderId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOrderId gets a reference to the given NullableString and assigns it to the OrderId field.
+func (o *GetEmailEventResponseData) SetOrderId(v string) {
+	o.OrderId.Set(&v)
+}
+// SetOrderIdNil sets the value for OrderId to be an explicit nil
+func (o *GetEmailEventResponseData) SetOrderIdNil() {
+	o.OrderId.Set(nil)
+}
+
+// UnsetOrderId ensures that no value is present for OrderId, not even an explicit nil
+func (o *GetEmailEventResponseData) UnsetOrderId() {
+	o.OrderId.Unset()
+}
+
+// GetPrice returns the Price field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseData) GetPrice() AmountCurrency {
+	if o == nil || o.Price.Get() == nil {
+		var ret AmountCurrency
+		return ret
+	}
+	return *o.Price.Get()
+}
+
+// GetPriceOk returns a tuple with the Price field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseData) GetPriceOk() (*AmountCurrency, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Price.Get(), o.Price.IsSet()
+}
+
+// HasPrice returns a boolean if a field has been set.
+func (o *GetEmailEventResponseData) HasPrice() bool {
+	if o != nil && o.Price.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrice gets a reference to the given NullableAmountCurrency and assigns it to the Price field.
+func (o *GetEmailEventResponseData) SetPrice(v AmountCurrency) {
+	o.Price.Set(&v)
+}
+// SetPriceNil sets the value for Price to be an explicit nil
+func (o *GetEmailEventResponseData) SetPriceNil() {
+	o.Price.Set(nil)
+}
+
+// UnsetPrice ensures that no value is present for Price, not even an explicit nil
+func (o *GetEmailEventResponseData) UnsetPrice() {
+	o.Price.Unset()
+}
+
+// GetReceivedAt returns the ReceivedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseData) GetReceivedAt() string {
+	if o == nil || o.ReceivedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ReceivedAt.Get()
+}
+
+// GetReceivedAtOk returns a tuple with the ReceivedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseData) GetReceivedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ReceivedAt.Get(), o.ReceivedAt.IsSet()
+}
+
+// HasReceivedAt returns a boolean if a field has been set.
+func (o *GetEmailEventResponseData) HasReceivedAt() bool {
+	if o != nil && o.ReceivedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReceivedAt gets a reference to the given NullableString and assigns it to the ReceivedAt field.
+func (o *GetEmailEventResponseData) SetReceivedAt(v string) {
+	o.ReceivedAt.Set(&v)
+}
+// SetReceivedAtNil sets the value for ReceivedAt to be an explicit nil
+func (o *GetEmailEventResponseData) SetReceivedAtNil() {
+	o.ReceivedAt.Set(nil)
+}
+
+// UnsetReceivedAt ensures that no value is present for ReceivedAt, not even an explicit nil
+func (o *GetEmailEventResponseData) UnsetReceivedAt() {
+	o.ReceivedAt.Unset()
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *GetEmailEventResponseData) GetCreatedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseData) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *GetEmailEventResponseData) SetCreatedAt(v string) {
+	o.CreatedAt = v
+}
+
+// GetReprocessCount returns the ReprocessCount field value
+func (o *GetEmailEventResponseData) GetReprocessCount() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.ReprocessCount
+}
+
+// GetReprocessCountOk returns a tuple with the ReprocessCount field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseData) GetReprocessCountOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ReprocessCount, true
+}
+
+// SetReprocessCount sets field value
+func (o *GetEmailEventResponseData) SetReprocessCount(v float32) {
+	o.ReprocessCount = v
+}
+
+// GetReprocessedAt returns the ReprocessedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseData) GetReprocessedAt() string {
+	if o == nil || o.ReprocessedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ReprocessedAt.Get()
+}
+
+// GetReprocessedAtOk returns a tuple with the ReprocessedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseData) GetReprocessedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ReprocessedAt.Get(), o.ReprocessedAt.IsSet()
+}
+
+// HasReprocessedAt returns a boolean if a field has been set.
+func (o *GetEmailEventResponseData) HasReprocessedAt() bool {
+	if o != nil && o.ReprocessedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReprocessedAt gets a reference to the given NullableString and assigns it to the ReprocessedAt field.
+func (o *GetEmailEventResponseData) SetReprocessedAt(v string) {
+	o.ReprocessedAt.Set(&v)
+}
+// SetReprocessedAtNil sets the value for ReprocessedAt to be an explicit nil
+func (o *GetEmailEventResponseData) SetReprocessedAtNil() {
+	o.ReprocessedAt.Set(nil)
+}
+
+// UnsetReprocessedAt ensures that no value is present for ReprocessedAt, not even an explicit nil
+func (o *GetEmailEventResponseData) UnsetReprocessedAt() {
+	o.ReprocessedAt.Unset()
+}
+
+// GetPreviewAvailable returns the PreviewAvailable field value
+func (o *GetEmailEventResponseData) GetPreviewAvailable() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.PreviewAvailable
+}
+
+// GetPreviewAvailableOk returns a tuple with the PreviewAvailable field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseData) GetPreviewAvailableOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PreviewAvailable, true
+}
+
+// SetPreviewAvailable sets field value
+func (o *GetEmailEventResponseData) SetPreviewAvailable(v bool) {
+	o.PreviewAvailable = v
+}
+
+// GetCanReprocess returns the CanReprocess field value
+func (o *GetEmailEventResponseData) GetCanReprocess() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.CanReprocess
+}
+
+// GetCanReprocessOk returns a tuple with the CanReprocess field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseData) GetCanReprocessOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CanReprocess, true
+}
+
+// SetCanReprocess sets field value
+func (o *GetEmailEventResponseData) SetCanReprocess(v bool) {
+	o.CanReprocess = v
+}
+
+func (o GetEmailEventResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["fields"] = o.Fields
+	}
+	if o.Mailbox.IsSet() {
+		toSerialize["mailbox"] = o.Mailbox.Get()
+	}
+	if true {
+		toSerialize["receiver"] = o.Receiver
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["subject"] = o.Subject
+	}
+	if o.FromDomain.IsSet() {
+		toSerialize["fromDomain"] = o.FromDomain.Get()
+	}
+	if o.Platform.IsSet() {
+		toSerialize["platform"] = o.Platform.Get()
+	}
+	if o.Event.IsSet() {
+		toSerialize["event"] = o.Event.Get()
+	}
+	if o.Type.IsSet() {
+		toSerialize["type"] = o.Type.Get()
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if true {
+		toSerialize["matched"] = o.Matched
+	}
+	if true {
+		toSerialize["outcome"] = o.Outcome
+	}
+	if o.Title.IsSet() {
+		toSerialize["title"] = o.Title.Get()
+	}
+	if o.OrderId.IsSet() {
+		toSerialize["orderId"] = o.OrderId.Get()
+	}
+	if o.Price.IsSet() {
+		toSerialize["price"] = o.Price.Get()
+	}
+	if o.ReceivedAt.IsSet() {
+		toSerialize["receivedAt"] = o.ReceivedAt.Get()
+	}
+	if true {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
+	if true {
+		toSerialize["reprocessCount"] = o.ReprocessCount
+	}
+	if o.ReprocessedAt.IsSet() {
+		toSerialize["reprocessedAt"] = o.ReprocessedAt.Get()
+	}
+	if true {
+		toSerialize["previewAvailable"] = o.PreviewAvailable
+	}
+	if true {
+		toSerialize["canReprocess"] = o.CanReprocess
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetEmailEventResponseData struct {
+	value *GetEmailEventResponseData
+	isSet bool
+}
+
+func (v NullableGetEmailEventResponseData) Get() *GetEmailEventResponseData {
+	return v.value
+}
+
+func (v *NullableGetEmailEventResponseData) Set(val *GetEmailEventResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetEmailEventResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetEmailEventResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetEmailEventResponseData(val *GetEmailEventResponseData) *NullableGetEmailEventResponseData {
+	return &NullableGetEmailEventResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetEmailEventResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetEmailEventResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetEmailEventResponseDataMailbox struct for GetEmailEventResponseDataMailbox
+type GetEmailEventResponseDataMailbox struct {
+	Id string `json:"id"`
+	Provider string `json:"provider"`
+	Email string `json:"email"`
+	Label NullableString `json:"label,omitempty"`
+	Host NullableString `json:"host,omitempty"`
+	Port NullableFloat32 `json:"port,omitempty"`
+	ImapPreset NullableString `json:"imapPreset,omitempty"`
+	StorefrontId NullableString `json:"storefrontId,omitempty"`
+	IsActive bool `json:"isActive"`
+	Paused bool `json:"paused"`
+	PausedAt NullableString `json:"pausedAt,omitempty"`
+	// null = every marketplace Crossly reads email from.
+	WatchedPlatforms []string `json:"watchedPlatforms,omitempty"`
+	Health string `json:"health"`
+	// A sentence of ours (never the server's text), null when healthy.
+	HealthMessage NullableString `json:"healthMessage,omitempty"`
+	NeedsReconnect bool `json:"needsReconnect"`
+	// Push notifications live (Gmail Pub/Sub, Outlook Graph); else polled every 10 minutes.
+	Push bool `json:"push"`
+	LastSyncedAt NullableString `json:"lastSyncedAt,omitempty"`
+	LastScanAt NullableString `json:"lastScanAt,omitempty"`
+	LastScanFound NullableFloat32 `json:"lastScanFound,omitempty"`
+	LastErrorAt NullableString `json:"lastErrorAt,omitempty"`
+	CreatedAt NullableString `json:"createdAt,omitempty"`
+}
+
+// NewGetEmailEventResponseDataMailbox instantiates a new GetEmailEventResponseDataMailbox object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetEmailEventResponseDataMailbox(id string, provider string, email string, isActive bool, paused bool, health string, needsReconnect bool, push bool) *GetEmailEventResponseDataMailbox {
+	this := GetEmailEventResponseDataMailbox{}
+	this.Id = id
+	this.Provider = provider
+	this.Email = email
+	this.IsActive = isActive
+	this.Paused = paused
+	this.Health = health
+	this.NeedsReconnect = needsReconnect
+	this.Push = push
+	return &this
+}
+
+// NewGetEmailEventResponseDataMailboxWithDefaults instantiates a new GetEmailEventResponseDataMailbox object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetEmailEventResponseDataMailboxWithDefaults() *GetEmailEventResponseDataMailbox {
+	this := GetEmailEventResponseDataMailbox{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetEmailEventResponseDataMailbox) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseDataMailbox) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetEmailEventResponseDataMailbox) SetId(v string) {
+	o.Id = v
+}
+
+// GetProvider returns the Provider field value
+func (o *GetEmailEventResponseDataMailbox) GetProvider() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Provider
+}
+
+// GetProviderOk returns a tuple with the Provider field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseDataMailbox) GetProviderOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Provider, true
+}
+
+// SetProvider sets field value
+func (o *GetEmailEventResponseDataMailbox) SetProvider(v string) {
+	o.Provider = v
+}
+
+// GetEmail returns the Email field value
+func (o *GetEmailEventResponseDataMailbox) GetEmail() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Email
+}
+
+// GetEmailOk returns a tuple with the Email field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseDataMailbox) GetEmailOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Email, true
+}
+
+// SetEmail sets field value
+func (o *GetEmailEventResponseDataMailbox) SetEmail(v string) {
+	o.Email = v
+}
+
+// GetLabel returns the Label field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseDataMailbox) GetLabel() string {
+	if o == nil || o.Label.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Label.Get()
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseDataMailbox) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Label.Get(), o.Label.IsSet()
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *GetEmailEventResponseDataMailbox) HasLabel() bool {
+	if o != nil && o.Label.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given NullableString and assigns it to the Label field.
+func (o *GetEmailEventResponseDataMailbox) SetLabel(v string) {
+	o.Label.Set(&v)
+}
+// SetLabelNil sets the value for Label to be an explicit nil
+func (o *GetEmailEventResponseDataMailbox) SetLabelNil() {
+	o.Label.Set(nil)
+}
+
+// UnsetLabel ensures that no value is present for Label, not even an explicit nil
+func (o *GetEmailEventResponseDataMailbox) UnsetLabel() {
+	o.Label.Unset()
+}
+
+// GetHost returns the Host field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseDataMailbox) GetHost() string {
+	if o == nil || o.Host.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Host.Get()
+}
+
+// GetHostOk returns a tuple with the Host field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseDataMailbox) GetHostOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Host.Get(), o.Host.IsSet()
+}
+
+// HasHost returns a boolean if a field has been set.
+func (o *GetEmailEventResponseDataMailbox) HasHost() bool {
+	if o != nil && o.Host.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHost gets a reference to the given NullableString and assigns it to the Host field.
+func (o *GetEmailEventResponseDataMailbox) SetHost(v string) {
+	o.Host.Set(&v)
+}
+// SetHostNil sets the value for Host to be an explicit nil
+func (o *GetEmailEventResponseDataMailbox) SetHostNil() {
+	o.Host.Set(nil)
+}
+
+// UnsetHost ensures that no value is present for Host, not even an explicit nil
+func (o *GetEmailEventResponseDataMailbox) UnsetHost() {
+	o.Host.Unset()
+}
+
+// GetPort returns the Port field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseDataMailbox) GetPort() float32 {
+	if o == nil || o.Port.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Port.Get()
+}
+
+// GetPortOk returns a tuple with the Port field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseDataMailbox) GetPortOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Port.Get(), o.Port.IsSet()
+}
+
+// HasPort returns a boolean if a field has been set.
+func (o *GetEmailEventResponseDataMailbox) HasPort() bool {
+	if o != nil && o.Port.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPort gets a reference to the given NullableFloat32 and assigns it to the Port field.
+func (o *GetEmailEventResponseDataMailbox) SetPort(v float32) {
+	o.Port.Set(&v)
+}
+// SetPortNil sets the value for Port to be an explicit nil
+func (o *GetEmailEventResponseDataMailbox) SetPortNil() {
+	o.Port.Set(nil)
+}
+
+// UnsetPort ensures that no value is present for Port, not even an explicit nil
+func (o *GetEmailEventResponseDataMailbox) UnsetPort() {
+	o.Port.Unset()
+}
+
+// GetImapPreset returns the ImapPreset field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseDataMailbox) GetImapPreset() string {
+	if o == nil || o.ImapPreset.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ImapPreset.Get()
+}
+
+// GetImapPresetOk returns a tuple with the ImapPreset field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseDataMailbox) GetImapPresetOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ImapPreset.Get(), o.ImapPreset.IsSet()
+}
+
+// HasImapPreset returns a boolean if a field has been set.
+func (o *GetEmailEventResponseDataMailbox) HasImapPreset() bool {
+	if o != nil && o.ImapPreset.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetImapPreset gets a reference to the given NullableString and assigns it to the ImapPreset field.
+func (o *GetEmailEventResponseDataMailbox) SetImapPreset(v string) {
+	o.ImapPreset.Set(&v)
+}
+// SetImapPresetNil sets the value for ImapPreset to be an explicit nil
+func (o *GetEmailEventResponseDataMailbox) SetImapPresetNil() {
+	o.ImapPreset.Set(nil)
+}
+
+// UnsetImapPreset ensures that no value is present for ImapPreset, not even an explicit nil
+func (o *GetEmailEventResponseDataMailbox) UnsetImapPreset() {
+	o.ImapPreset.Unset()
+}
+
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseDataMailbox) GetStorefrontId() string {
+	if o == nil || o.StorefrontId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId.Get()
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseDataMailbox) GetStorefrontIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *GetEmailEventResponseDataMailbox) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
+func (o *GetEmailEventResponseDataMailbox) SetStorefrontId(v string) {
+	o.StorefrontId.Set(&v)
+}
+// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
+func (o *GetEmailEventResponseDataMailbox) SetStorefrontIdNil() {
+	o.StorefrontId.Set(nil)
+}
+
+// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
+func (o *GetEmailEventResponseDataMailbox) UnsetStorefrontId() {
+	o.StorefrontId.Unset()
+}
+
+// GetIsActive returns the IsActive field value
+func (o *GetEmailEventResponseDataMailbox) GetIsActive() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsActive
+}
+
+// GetIsActiveOk returns a tuple with the IsActive field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseDataMailbox) GetIsActiveOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.IsActive, true
+}
+
+// SetIsActive sets field value
+func (o *GetEmailEventResponseDataMailbox) SetIsActive(v bool) {
+	o.IsActive = v
+}
+
+// GetPaused returns the Paused field value
+func (o *GetEmailEventResponseDataMailbox) GetPaused() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Paused
+}
+
+// GetPausedOk returns a tuple with the Paused field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseDataMailbox) GetPausedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Paused, true
+}
+
+// SetPaused sets field value
+func (o *GetEmailEventResponseDataMailbox) SetPaused(v bool) {
+	o.Paused = v
+}
+
+// GetPausedAt returns the PausedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseDataMailbox) GetPausedAt() string {
+	if o == nil || o.PausedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PausedAt.Get()
+}
+
+// GetPausedAtOk returns a tuple with the PausedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseDataMailbox) GetPausedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PausedAt.Get(), o.PausedAt.IsSet()
+}
+
+// HasPausedAt returns a boolean if a field has been set.
+func (o *GetEmailEventResponseDataMailbox) HasPausedAt() bool {
+	if o != nil && o.PausedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPausedAt gets a reference to the given NullableString and assigns it to the PausedAt field.
+func (o *GetEmailEventResponseDataMailbox) SetPausedAt(v string) {
+	o.PausedAt.Set(&v)
+}
+// SetPausedAtNil sets the value for PausedAt to be an explicit nil
+func (o *GetEmailEventResponseDataMailbox) SetPausedAtNil() {
+	o.PausedAt.Set(nil)
+}
+
+// UnsetPausedAt ensures that no value is present for PausedAt, not even an explicit nil
+func (o *GetEmailEventResponseDataMailbox) UnsetPausedAt() {
+	o.PausedAt.Unset()
+}
+
+// GetWatchedPlatforms returns the WatchedPlatforms field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseDataMailbox) GetWatchedPlatforms() []string {
+	if o == nil  {
+		var ret []string
+		return ret
+	}
+	return o.WatchedPlatforms
+}
+
+// GetWatchedPlatformsOk returns a tuple with the WatchedPlatforms field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseDataMailbox) GetWatchedPlatformsOk() ([]string, bool) {
+	if o == nil || o.WatchedPlatforms == nil {
+		return nil, false
+	}
+	return o.WatchedPlatforms, true
+}
+
+// HasWatchedPlatforms returns a boolean if a field has been set.
+func (o *GetEmailEventResponseDataMailbox) HasWatchedPlatforms() bool {
+	if o != nil && o.WatchedPlatforms != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetWatchedPlatforms gets a reference to the given []string and assigns it to the WatchedPlatforms field.
+func (o *GetEmailEventResponseDataMailbox) SetWatchedPlatforms(v []string) {
+	o.WatchedPlatforms = v
+}
+
+// GetHealth returns the Health field value
+func (o *GetEmailEventResponseDataMailbox) GetHealth() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Health
+}
+
+// GetHealthOk returns a tuple with the Health field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseDataMailbox) GetHealthOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Health, true
+}
+
+// SetHealth sets field value
+func (o *GetEmailEventResponseDataMailbox) SetHealth(v string) {
+	o.Health = v
+}
+
+// GetHealthMessage returns the HealthMessage field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseDataMailbox) GetHealthMessage() string {
+	if o == nil || o.HealthMessage.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.HealthMessage.Get()
+}
+
+// GetHealthMessageOk returns a tuple with the HealthMessage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseDataMailbox) GetHealthMessageOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.HealthMessage.Get(), o.HealthMessage.IsSet()
+}
+
+// HasHealthMessage returns a boolean if a field has been set.
+func (o *GetEmailEventResponseDataMailbox) HasHealthMessage() bool {
+	if o != nil && o.HealthMessage.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHealthMessage gets a reference to the given NullableString and assigns it to the HealthMessage field.
+func (o *GetEmailEventResponseDataMailbox) SetHealthMessage(v string) {
+	o.HealthMessage.Set(&v)
+}
+// SetHealthMessageNil sets the value for HealthMessage to be an explicit nil
+func (o *GetEmailEventResponseDataMailbox) SetHealthMessageNil() {
+	o.HealthMessage.Set(nil)
+}
+
+// UnsetHealthMessage ensures that no value is present for HealthMessage, not even an explicit nil
+func (o *GetEmailEventResponseDataMailbox) UnsetHealthMessage() {
+	o.HealthMessage.Unset()
+}
+
+// GetNeedsReconnect returns the NeedsReconnect field value
+func (o *GetEmailEventResponseDataMailbox) GetNeedsReconnect() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.NeedsReconnect
+}
+
+// GetNeedsReconnectOk returns a tuple with the NeedsReconnect field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseDataMailbox) GetNeedsReconnectOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.NeedsReconnect, true
+}
+
+// SetNeedsReconnect sets field value
+func (o *GetEmailEventResponseDataMailbox) SetNeedsReconnect(v bool) {
+	o.NeedsReconnect = v
+}
+
+// GetPush returns the Push field value
+func (o *GetEmailEventResponseDataMailbox) GetPush() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Push
+}
+
+// GetPushOk returns a tuple with the Push field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseDataMailbox) GetPushOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Push, true
+}
+
+// SetPush sets field value
+func (o *GetEmailEventResponseDataMailbox) SetPush(v bool) {
+	o.Push = v
+}
+
+// GetLastSyncedAt returns the LastSyncedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseDataMailbox) GetLastSyncedAt() string {
+	if o == nil || o.LastSyncedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LastSyncedAt.Get()
+}
+
+// GetLastSyncedAtOk returns a tuple with the LastSyncedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseDataMailbox) GetLastSyncedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastSyncedAt.Get(), o.LastSyncedAt.IsSet()
+}
+
+// HasLastSyncedAt returns a boolean if a field has been set.
+func (o *GetEmailEventResponseDataMailbox) HasLastSyncedAt() bool {
+	if o != nil && o.LastSyncedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastSyncedAt gets a reference to the given NullableString and assigns it to the LastSyncedAt field.
+func (o *GetEmailEventResponseDataMailbox) SetLastSyncedAt(v string) {
+	o.LastSyncedAt.Set(&v)
+}
+// SetLastSyncedAtNil sets the value for LastSyncedAt to be an explicit nil
+func (o *GetEmailEventResponseDataMailbox) SetLastSyncedAtNil() {
+	o.LastSyncedAt.Set(nil)
+}
+
+// UnsetLastSyncedAt ensures that no value is present for LastSyncedAt, not even an explicit nil
+func (o *GetEmailEventResponseDataMailbox) UnsetLastSyncedAt() {
+	o.LastSyncedAt.Unset()
+}
+
+// GetLastScanAt returns the LastScanAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseDataMailbox) GetLastScanAt() string {
+	if o == nil || o.LastScanAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LastScanAt.Get()
+}
+
+// GetLastScanAtOk returns a tuple with the LastScanAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseDataMailbox) GetLastScanAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastScanAt.Get(), o.LastScanAt.IsSet()
+}
+
+// HasLastScanAt returns a boolean if a field has been set.
+func (o *GetEmailEventResponseDataMailbox) HasLastScanAt() bool {
+	if o != nil && o.LastScanAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastScanAt gets a reference to the given NullableString and assigns it to the LastScanAt field.
+func (o *GetEmailEventResponseDataMailbox) SetLastScanAt(v string) {
+	o.LastScanAt.Set(&v)
+}
+// SetLastScanAtNil sets the value for LastScanAt to be an explicit nil
+func (o *GetEmailEventResponseDataMailbox) SetLastScanAtNil() {
+	o.LastScanAt.Set(nil)
+}
+
+// UnsetLastScanAt ensures that no value is present for LastScanAt, not even an explicit nil
+func (o *GetEmailEventResponseDataMailbox) UnsetLastScanAt() {
+	o.LastScanAt.Unset()
+}
+
+// GetLastScanFound returns the LastScanFound field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseDataMailbox) GetLastScanFound() float32 {
+	if o == nil || o.LastScanFound.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.LastScanFound.Get()
+}
+
+// GetLastScanFoundOk returns a tuple with the LastScanFound field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseDataMailbox) GetLastScanFoundOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastScanFound.Get(), o.LastScanFound.IsSet()
+}
+
+// HasLastScanFound returns a boolean if a field has been set.
+func (o *GetEmailEventResponseDataMailbox) HasLastScanFound() bool {
+	if o != nil && o.LastScanFound.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastScanFound gets a reference to the given NullableFloat32 and assigns it to the LastScanFound field.
+func (o *GetEmailEventResponseDataMailbox) SetLastScanFound(v float32) {
+	o.LastScanFound.Set(&v)
+}
+// SetLastScanFoundNil sets the value for LastScanFound to be an explicit nil
+func (o *GetEmailEventResponseDataMailbox) SetLastScanFoundNil() {
+	o.LastScanFound.Set(nil)
+}
+
+// UnsetLastScanFound ensures that no value is present for LastScanFound, not even an explicit nil
+func (o *GetEmailEventResponseDataMailbox) UnsetLastScanFound() {
+	o.LastScanFound.Unset()
+}
+
+// GetLastErrorAt returns the LastErrorAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseDataMailbox) GetLastErrorAt() string {
+	if o == nil || o.LastErrorAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.LastErrorAt.Get()
+}
+
+// GetLastErrorAtOk returns a tuple with the LastErrorAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseDataMailbox) GetLastErrorAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastErrorAt.Get(), o.LastErrorAt.IsSet()
+}
+
+// HasLastErrorAt returns a boolean if a field has been set.
+func (o *GetEmailEventResponseDataMailbox) HasLastErrorAt() bool {
+	if o != nil && o.LastErrorAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastErrorAt gets a reference to the given NullableString and assigns it to the LastErrorAt field.
+func (o *GetEmailEventResponseDataMailbox) SetLastErrorAt(v string) {
+	o.LastErrorAt.Set(&v)
+}
+// SetLastErrorAtNil sets the value for LastErrorAt to be an explicit nil
+func (o *GetEmailEventResponseDataMailbox) SetLastErrorAtNil() {
+	o.LastErrorAt.Set(nil)
+}
+
+// UnsetLastErrorAt ensures that no value is present for LastErrorAt, not even an explicit nil
+func (o *GetEmailEventResponseDataMailbox) UnsetLastErrorAt() {
+	o.LastErrorAt.Unset()
+}
+
+// GetCreatedAt returns the CreatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseDataMailbox) GetCreatedAt() string {
+	if o == nil || o.CreatedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CreatedAt.Get()
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseDataMailbox) GetCreatedAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CreatedAt.Get(), o.CreatedAt.IsSet()
+}
+
+// HasCreatedAt returns a boolean if a field has been set.
+func (o *GetEmailEventResponseDataMailbox) HasCreatedAt() bool {
+	if o != nil && o.CreatedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCreatedAt gets a reference to the given NullableString and assigns it to the CreatedAt field.
+func (o *GetEmailEventResponseDataMailbox) SetCreatedAt(v string) {
+	o.CreatedAt.Set(&v)
+}
+// SetCreatedAtNil sets the value for CreatedAt to be an explicit nil
+func (o *GetEmailEventResponseDataMailbox) SetCreatedAtNil() {
+	o.CreatedAt.Set(nil)
+}
+
+// UnsetCreatedAt ensures that no value is present for CreatedAt, not even an explicit nil
+func (o *GetEmailEventResponseDataMailbox) UnsetCreatedAt() {
+	o.CreatedAt.Unset()
+}
+
+func (o GetEmailEventResponseDataMailbox) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["provider"] = o.Provider
+	}
+	if true {
+		toSerialize["email"] = o.Email
+	}
+	if o.Label.IsSet() {
+		toSerialize["label"] = o.Label.Get()
+	}
+	if o.Host.IsSet() {
+		toSerialize["host"] = o.Host.Get()
+	}
+	if o.Port.IsSet() {
+		toSerialize["port"] = o.Port.Get()
+	}
+	if o.ImapPreset.IsSet() {
+		toSerialize["imapPreset"] = o.ImapPreset.Get()
+	}
+	if o.StorefrontId.IsSet() {
+		toSerialize["storefrontId"] = o.StorefrontId.Get()
+	}
+	if true {
+		toSerialize["isActive"] = o.IsActive
+	}
+	if true {
+		toSerialize["paused"] = o.Paused
+	}
+	if o.PausedAt.IsSet() {
+		toSerialize["pausedAt"] = o.PausedAt.Get()
+	}
+	if o.WatchedPlatforms != nil {
+		toSerialize["watchedPlatforms"] = o.WatchedPlatforms
+	}
+	if true {
+		toSerialize["health"] = o.Health
+	}
+	if o.HealthMessage.IsSet() {
+		toSerialize["healthMessage"] = o.HealthMessage.Get()
+	}
+	if true {
+		toSerialize["needsReconnect"] = o.NeedsReconnect
+	}
+	if true {
+		toSerialize["push"] = o.Push
+	}
+	if o.LastSyncedAt.IsSet() {
+		toSerialize["lastSyncedAt"] = o.LastSyncedAt.Get()
+	}
+	if o.LastScanAt.IsSet() {
+		toSerialize["lastScanAt"] = o.LastScanAt.Get()
+	}
+	if o.LastScanFound.IsSet() {
+		toSerialize["lastScanFound"] = o.LastScanFound.Get()
+	}
+	if o.LastErrorAt.IsSet() {
+		toSerialize["lastErrorAt"] = o.LastErrorAt.Get()
+	}
+	if o.CreatedAt.IsSet() {
+		toSerialize["createdAt"] = o.CreatedAt.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetEmailEventResponseDataMailbox struct {
+	value *GetEmailEventResponseDataMailbox
+	isSet bool
+}
+
+func (v NullableGetEmailEventResponseDataMailbox) Get() *GetEmailEventResponseDataMailbox {
+	return v.value
+}
+
+func (v *NullableGetEmailEventResponseDataMailbox) Set(val *GetEmailEventResponseDataMailbox) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetEmailEventResponseDataMailbox) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetEmailEventResponseDataMailbox) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetEmailEventResponseDataMailbox(val *GetEmailEventResponseDataMailbox) *NullableGetEmailEventResponseDataMailbox {
+	return &NullableGetEmailEventResponseDataMailbox{value: val, isSet: true}
+}
+
+func (v NullableGetEmailEventResponseDataMailbox) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetEmailEventResponseDataMailbox) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetEmailEventResponseDataOutcome struct for GetEmailEventResponseDataOutcome
+type GetEmailEventResponseDataOutcome struct {
+	Kind string `json:"kind"`
+	Label string `json:"label"`
+	Reason NullableString `json:"reason,omitempty"`
+	Ref NullableGetEmailEventResponseDataOutcomeRef `json:"ref,omitempty"`
+}
+
+// NewGetEmailEventResponseDataOutcome instantiates a new GetEmailEventResponseDataOutcome object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetEmailEventResponseDataOutcome(kind string, label string) *GetEmailEventResponseDataOutcome {
+	this := GetEmailEventResponseDataOutcome{}
+	this.Kind = kind
+	this.Label = label
+	return &this
+}
+
+// NewGetEmailEventResponseDataOutcomeWithDefaults instantiates a new GetEmailEventResponseDataOutcome object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetEmailEventResponseDataOutcomeWithDefaults() *GetEmailEventResponseDataOutcome {
+	this := GetEmailEventResponseDataOutcome{}
+	return &this
+}
+
+// GetKind returns the Kind field value
+func (o *GetEmailEventResponseDataOutcome) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseDataOutcome) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *GetEmailEventResponseDataOutcome) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetLabel returns the Label field value
+func (o *GetEmailEventResponseDataOutcome) GetLabel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseDataOutcome) GetLabelOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Label, true
+}
+
+// SetLabel sets field value
+func (o *GetEmailEventResponseDataOutcome) SetLabel(v string) {
+	o.Label = v
+}
+
+// GetReason returns the Reason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseDataOutcome) GetReason() string {
+	if o == nil || o.Reason.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Reason.Get()
+}
+
+// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseDataOutcome) GetReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Reason.Get(), o.Reason.IsSet()
+}
+
+// HasReason returns a boolean if a field has been set.
+func (o *GetEmailEventResponseDataOutcome) HasReason() bool {
+	if o != nil && o.Reason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReason gets a reference to the given NullableString and assigns it to the Reason field.
+func (o *GetEmailEventResponseDataOutcome) SetReason(v string) {
+	o.Reason.Set(&v)
+}
+// SetReasonNil sets the value for Reason to be an explicit nil
+func (o *GetEmailEventResponseDataOutcome) SetReasonNil() {
+	o.Reason.Set(nil)
+}
+
+// UnsetReason ensures that no value is present for Reason, not even an explicit nil
+func (o *GetEmailEventResponseDataOutcome) UnsetReason() {
+	o.Reason.Unset()
+}
+
+// GetRef returns the Ref field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetEmailEventResponseDataOutcome) GetRef() GetEmailEventResponseDataOutcomeRef {
+	if o == nil || o.Ref.Get() == nil {
+		var ret GetEmailEventResponseDataOutcomeRef
+		return ret
+	}
+	return *o.Ref.Get()
+}
+
+// GetRefOk returns a tuple with the Ref field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetEmailEventResponseDataOutcome) GetRefOk() (*GetEmailEventResponseDataOutcomeRef, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Ref.Get(), o.Ref.IsSet()
+}
+
+// HasRef returns a boolean if a field has been set.
+func (o *GetEmailEventResponseDataOutcome) HasRef() bool {
+	if o != nil && o.Ref.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRef gets a reference to the given NullableGetEmailEventResponseDataOutcomeRef and assigns it to the Ref field.
+func (o *GetEmailEventResponseDataOutcome) SetRef(v GetEmailEventResponseDataOutcomeRef) {
+	o.Ref.Set(&v)
+}
+// SetRefNil sets the value for Ref to be an explicit nil
+func (o *GetEmailEventResponseDataOutcome) SetRefNil() {
+	o.Ref.Set(nil)
+}
+
+// UnsetRef ensures that no value is present for Ref, not even an explicit nil
+func (o *GetEmailEventResponseDataOutcome) UnsetRef() {
+	o.Ref.Unset()
+}
+
+func (o GetEmailEventResponseDataOutcome) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["label"] = o.Label
+	}
+	if o.Reason.IsSet() {
+		toSerialize["reason"] = o.Reason.Get()
+	}
+	if o.Ref.IsSet() {
+		toSerialize["ref"] = o.Ref.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetEmailEventResponseDataOutcome struct {
+	value *GetEmailEventResponseDataOutcome
+	isSet bool
+}
+
+func (v NullableGetEmailEventResponseDataOutcome) Get() *GetEmailEventResponseDataOutcome {
+	return v.value
+}
+
+func (v *NullableGetEmailEventResponseDataOutcome) Set(val *GetEmailEventResponseDataOutcome) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetEmailEventResponseDataOutcome) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetEmailEventResponseDataOutcome) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetEmailEventResponseDataOutcome(val *GetEmailEventResponseDataOutcome) *NullableGetEmailEventResponseDataOutcome {
+	return &NullableGetEmailEventResponseDataOutcome{value: val, isSet: true}
+}
+
+func (v NullableGetEmailEventResponseDataOutcome) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetEmailEventResponseDataOutcome) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetEmailEventResponseDataOutcomeRef struct for GetEmailEventResponseDataOutcomeRef
+type GetEmailEventResponseDataOutcomeRef struct {
+	Type string `json:"type"`
+	Id string `json:"id"`
+}
+
+// NewGetEmailEventResponseDataOutcomeRef instantiates a new GetEmailEventResponseDataOutcomeRef object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetEmailEventResponseDataOutcomeRef(type_ string, id string) *GetEmailEventResponseDataOutcomeRef {
+	this := GetEmailEventResponseDataOutcomeRef{}
+	this.Type = type_
+	this.Id = id
+	return &this
+}
+
+// NewGetEmailEventResponseDataOutcomeRefWithDefaults instantiates a new GetEmailEventResponseDataOutcomeRef object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetEmailEventResponseDataOutcomeRefWithDefaults() *GetEmailEventResponseDataOutcomeRef {
+	this := GetEmailEventResponseDataOutcomeRef{}
+	return &this
+}
+
+// GetType returns the Type field value
+func (o *GetEmailEventResponseDataOutcomeRef) GetType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseDataOutcomeRef) GetTypeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Type, true
+}
+
+// SetType sets field value
+func (o *GetEmailEventResponseDataOutcomeRef) SetType(v string) {
+	o.Type = v
+}
+
+// GetId returns the Id field value
+func (o *GetEmailEventResponseDataOutcomeRef) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetEmailEventResponseDataOutcomeRef) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetEmailEventResponseDataOutcomeRef) SetId(v string) {
+	o.Id = v
+}
+
+func (o GetEmailEventResponseDataOutcomeRef) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["type"] = o.Type
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetEmailEventResponseDataOutcomeRef struct {
+	value *GetEmailEventResponseDataOutcomeRef
+	isSet bool
+}
+
+func (v NullableGetEmailEventResponseDataOutcomeRef) Get() *GetEmailEventResponseDataOutcomeRef {
+	return v.value
+}
+
+func (v *NullableGetEmailEventResponseDataOutcomeRef) Set(val *GetEmailEventResponseDataOutcomeRef) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetEmailEventResponseDataOutcomeRef) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetEmailEventResponseDataOutcomeRef) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetEmailEventResponseDataOutcomeRef(val *GetEmailEventResponseDataOutcomeRef) *NullableGetEmailEventResponseDataOutcomeRef {
+	return &NullableGetEmailEventResponseDataOutcomeRef{value: val, isSet: true}
+}
+
+func (v NullableGetEmailEventResponseDataOutcomeRef) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetEmailEventResponseDataOutcomeRef) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // ListEmailEventsItem struct for ListEmailEventsItem
 type ListEmailEventsItem struct {
 	Id string `json:"id"`
@@ -286,11 +4218,13 @@ type ListEmailEventsItem struct {
 	Event NullableString `json:"event,omitempty"`
 	// What the email said, for the card line (\"Possible sale on Grailed: <title>, $15\").
 	Title NullableString `json:"title,omitempty"`
-	Price NullableListEmailEventsItemPrice `json:"price,omitempty"`
+	Price NullableAmountCurrency `json:"price,omitempty"`
 	Detail NullableString `json:"detail,omitempty"`
 	CreatedAt string `json:"createdAt"`
 	// The seller's listings it could be about. One = obvious; several = the seller picks.
 	Candidates []ListEmailEventsItemCandidates `json:"candidates"`
+	// The detected event the email was reported as (email_events.detected_event_id): the card's \"Open in History\".
+	DetectedEventId NullableString `json:"detectedEventId,omitempty"`
 }
 
 // NewListEmailEventsItem instantiates a new ListEmailEventsItem object
@@ -464,9 +4398,9 @@ func (o *ListEmailEventsItem) UnsetTitle() {
 }
 
 // GetPrice returns the Price field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ListEmailEventsItem) GetPrice() ListEmailEventsItemPrice {
+func (o *ListEmailEventsItem) GetPrice() AmountCurrency {
 	if o == nil || o.Price.Get() == nil {
-		var ret ListEmailEventsItemPrice
+		var ret AmountCurrency
 		return ret
 	}
 	return *o.Price.Get()
@@ -475,7 +4409,7 @@ func (o *ListEmailEventsItem) GetPrice() ListEmailEventsItemPrice {
 // GetPriceOk returns a tuple with the Price field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ListEmailEventsItem) GetPriceOk() (*ListEmailEventsItemPrice, bool) {
+func (o *ListEmailEventsItem) GetPriceOk() (*AmountCurrency, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -491,8 +4425,8 @@ func (o *ListEmailEventsItem) HasPrice() bool {
 	return false
 }
 
-// SetPrice gets a reference to the given NullableListEmailEventsItemPrice and assigns it to the Price field.
-func (o *ListEmailEventsItem) SetPrice(v ListEmailEventsItemPrice) {
+// SetPrice gets a reference to the given NullableAmountCurrency and assigns it to the Price field.
+func (o *ListEmailEventsItem) SetPrice(v AmountCurrency) {
 	o.Price.Set(&v)
 }
 // SetPriceNil sets the value for Price to be an explicit nil
@@ -595,6 +4529,48 @@ func (o *ListEmailEventsItem) SetCandidates(v []ListEmailEventsItemCandidates) {
 	o.Candidates = v
 }
 
+// GetDetectedEventId returns the DetectedEventId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListEmailEventsItem) GetDetectedEventId() string {
+	if o == nil || o.DetectedEventId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DetectedEventId.Get()
+}
+
+// GetDetectedEventIdOk returns a tuple with the DetectedEventId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListEmailEventsItem) GetDetectedEventIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DetectedEventId.Get(), o.DetectedEventId.IsSet()
+}
+
+// HasDetectedEventId returns a boolean if a field has been set.
+func (o *ListEmailEventsItem) HasDetectedEventId() bool {
+	if o != nil && o.DetectedEventId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDetectedEventId gets a reference to the given NullableString and assigns it to the DetectedEventId field.
+func (o *ListEmailEventsItem) SetDetectedEventId(v string) {
+	o.DetectedEventId.Set(&v)
+}
+// SetDetectedEventIdNil sets the value for DetectedEventId to be an explicit nil
+func (o *ListEmailEventsItem) SetDetectedEventIdNil() {
+	o.DetectedEventId.Set(nil)
+}
+
+// UnsetDetectedEventId ensures that no value is present for DetectedEventId, not even an explicit nil
+func (o *ListEmailEventsItem) UnsetDetectedEventId() {
+	o.DetectedEventId.Unset()
+}
+
 func (o ListEmailEventsItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -620,6 +4596,9 @@ func (o ListEmailEventsItem) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["candidates"] = o.Candidates
+	}
+	if o.DetectedEventId.IsSet() {
+		toSerialize["detectedEventId"] = o.DetectedEventId.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -809,126 +4788,6 @@ func (v *NullableListEmailEventsItemCandidates) UnmarshalJSON(src []byte) error 
 	return json.Unmarshal(src, &v.value)
 }
 
-// ListEmailEventsItemPrice struct for ListEmailEventsItemPrice
-type ListEmailEventsItemPrice struct {
-	Amount float32 `json:"amount"`
-	Currency string `json:"currency"`
-}
-
-// NewListEmailEventsItemPrice instantiates a new ListEmailEventsItemPrice object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListEmailEventsItemPrice(amount float32, currency string) *ListEmailEventsItemPrice {
-	this := ListEmailEventsItemPrice{}
-	this.Amount = amount
-	this.Currency = currency
-	return &this
-}
-
-// NewListEmailEventsItemPriceWithDefaults instantiates a new ListEmailEventsItemPrice object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListEmailEventsItemPriceWithDefaults() *ListEmailEventsItemPrice {
-	this := ListEmailEventsItemPrice{}
-	return &this
-}
-
-// GetAmount returns the Amount field value
-func (o *ListEmailEventsItemPrice) GetAmount() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.Amount
-}
-
-// GetAmountOk returns a tuple with the Amount field value
-// and a boolean to check if the value has been set.
-func (o *ListEmailEventsItemPrice) GetAmountOk() (*float32, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Amount, true
-}
-
-// SetAmount sets field value
-func (o *ListEmailEventsItemPrice) SetAmount(v float32) {
-	o.Amount = v
-}
-
-// GetCurrency returns the Currency field value
-func (o *ListEmailEventsItemPrice) GetCurrency() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Currency
-}
-
-// GetCurrencyOk returns a tuple with the Currency field value
-// and a boolean to check if the value has been set.
-func (o *ListEmailEventsItemPrice) GetCurrencyOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Currency, true
-}
-
-// SetCurrency sets field value
-func (o *ListEmailEventsItemPrice) SetCurrency(v string) {
-	o.Currency = v
-}
-
-func (o ListEmailEventsItemPrice) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["amount"] = o.Amount
-	}
-	if true {
-		toSerialize["currency"] = o.Currency
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListEmailEventsItemPrice struct {
-	value *ListEmailEventsItemPrice
-	isSet bool
-}
-
-func (v NullableListEmailEventsItemPrice) Get() *ListEmailEventsItemPrice {
-	return v.value
-}
-
-func (v *NullableListEmailEventsItemPrice) Set(val *ListEmailEventsItemPrice) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListEmailEventsItemPrice) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListEmailEventsItemPrice) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListEmailEventsItemPrice(val *ListEmailEventsItemPrice) *NullableListEmailEventsItemPrice {
-	return &NullableListEmailEventsItemPrice{value: val, isSet: true}
-}
-
-func (v NullableListEmailEventsItemPrice) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListEmailEventsItemPrice) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
 // ListEmailEventsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
 type ListEmailEventsResponse struct {
 	// The rows.
@@ -1107,7 +4966,12 @@ type ListEmailProvidersItem struct {
 	IsDefault bool `json:"isDefault"`
 	LastTestedAt NullableTime `json:"lastTestedAt,omitempty"`
 	LastTestOk NullableBool `json:"lastTestOk,omitempty"`
+	// A sanitized line (spec SE4), never the provider's own text.
 	LastTestError NullableString `json:"lastTestError,omitempty"`
+	StorefrontId NullableString `json:"storefrontId,omitempty"`
+	LastUsedAt NullableTime `json:"lastUsedAt,omitempty"`
+	// What it sends (migration 1483; store-send.ts EMAIL_SENDER_USES): lookbooks, and on request invoices, receipts.
+	Uses []string `json:"uses"`
 	CreatedAt time.Time `json:"createdAt"`
 }
 
@@ -1115,7 +4979,7 @@ type ListEmailProvidersItem struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListEmailProvidersItem(id string, provider string, providerLabel string, label string, fromEmail string, configPreview map[string]interface{}, isDefault bool, createdAt time.Time) *ListEmailProvidersItem {
+func NewListEmailProvidersItem(id string, provider string, providerLabel string, label string, fromEmail string, configPreview map[string]interface{}, isDefault bool, uses []string, createdAt time.Time) *ListEmailProvidersItem {
 	this := ListEmailProvidersItem{}
 	this.Id = id
 	this.Provider = provider
@@ -1124,6 +4988,7 @@ func NewListEmailProvidersItem(id string, provider string, providerLabel string,
 	this.FromEmail = fromEmail
 	this.ConfigPreview = configPreview
 	this.IsDefault = isDefault
+	this.Uses = uses
 	this.CreatedAt = createdAt
 	return &this
 }
@@ -1514,6 +5379,114 @@ func (o *ListEmailProvidersItem) UnsetLastTestError() {
 	o.LastTestError.Unset()
 }
 
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListEmailProvidersItem) GetStorefrontId() string {
+	if o == nil || o.StorefrontId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId.Get()
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListEmailProvidersItem) GetStorefrontIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *ListEmailProvidersItem) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
+func (o *ListEmailProvidersItem) SetStorefrontId(v string) {
+	o.StorefrontId.Set(&v)
+}
+// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
+func (o *ListEmailProvidersItem) SetStorefrontIdNil() {
+	o.StorefrontId.Set(nil)
+}
+
+// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
+func (o *ListEmailProvidersItem) UnsetStorefrontId() {
+	o.StorefrontId.Unset()
+}
+
+// GetLastUsedAt returns the LastUsedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListEmailProvidersItem) GetLastUsedAt() time.Time {
+	if o == nil || o.LastUsedAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.LastUsedAt.Get()
+}
+
+// GetLastUsedAtOk returns a tuple with the LastUsedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListEmailProvidersItem) GetLastUsedAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.LastUsedAt.Get(), o.LastUsedAt.IsSet()
+}
+
+// HasLastUsedAt returns a boolean if a field has been set.
+func (o *ListEmailProvidersItem) HasLastUsedAt() bool {
+	if o != nil && o.LastUsedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastUsedAt gets a reference to the given NullableTime and assigns it to the LastUsedAt field.
+func (o *ListEmailProvidersItem) SetLastUsedAt(v time.Time) {
+	o.LastUsedAt.Set(&v)
+}
+// SetLastUsedAtNil sets the value for LastUsedAt to be an explicit nil
+func (o *ListEmailProvidersItem) SetLastUsedAtNil() {
+	o.LastUsedAt.Set(nil)
+}
+
+// UnsetLastUsedAt ensures that no value is present for LastUsedAt, not even an explicit nil
+func (o *ListEmailProvidersItem) UnsetLastUsedAt() {
+	o.LastUsedAt.Unset()
+}
+
+// GetUses returns the Uses field value
+func (o *ListEmailProvidersItem) GetUses() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Uses
+}
+
+// GetUsesOk returns a tuple with the Uses field value
+// and a boolean to check if the value has been set.
+func (o *ListEmailProvidersItem) GetUsesOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Uses, true
+}
+
+// SetUses sets field value
+func (o *ListEmailProvidersItem) SetUses(v []string) {
+	o.Uses = v
+}
+
 // GetCreatedAt returns the CreatedAt field value
 func (o *ListEmailProvidersItem) GetCreatedAt() time.Time {
 	if o == nil {
@@ -1575,6 +5548,15 @@ func (o ListEmailProvidersItem) MarshalJSON() ([]byte, error) {
 	}
 	if o.LastTestError.IsSet() {
 		toSerialize["lastTestError"] = o.LastTestError.Get()
+	}
+	if o.StorefrontId.IsSet() {
+		toSerialize["storefrontId"] = o.StorefrontId.Get()
+	}
+	if o.LastUsedAt.IsSet() {
+		toSerialize["lastUsedAt"] = o.LastUsedAt.Get()
+	}
+	if true {
+		toSerialize["uses"] = o.Uses
 	}
 	if true {
 		toSerialize["createdAt"] = o.CreatedAt
@@ -1779,6 +5761,925 @@ func (v NullableListEmailProvidersResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListEmailProvidersResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateEmailProviderRequest struct for UpdateEmailProviderRequest
+type UpdateEmailProviderRequest struct {
+	Provider *string `json:"provider,omitempty"`
+	Label *string `json:"label,omitempty"`
+	FromEmail *string `json:"fromEmail,omitempty"`
+	FromName NullableString `json:"fromName,omitempty"`
+	ReplyTo NullableString `json:"replyTo,omitempty"`
+	Config map[string]interface{} `json:"config,omitempty"`
+	MakeDefault *bool `json:"makeDefault,omitempty"`
+}
+
+// NewUpdateEmailProviderRequest instantiates a new UpdateEmailProviderRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateEmailProviderRequest() *UpdateEmailProviderRequest {
+	this := UpdateEmailProviderRequest{}
+	return &this
+}
+
+// NewUpdateEmailProviderRequestWithDefaults instantiates a new UpdateEmailProviderRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateEmailProviderRequestWithDefaults() *UpdateEmailProviderRequest {
+	this := UpdateEmailProviderRequest{}
+	return &this
+}
+
+// GetProvider returns the Provider field value if set, zero value otherwise.
+func (o *UpdateEmailProviderRequest) GetProvider() string {
+	if o == nil || o.Provider == nil {
+		var ret string
+		return ret
+	}
+	return *o.Provider
+}
+
+// GetProviderOk returns a tuple with the Provider field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateEmailProviderRequest) GetProviderOk() (*string, bool) {
+	if o == nil || o.Provider == nil {
+		return nil, false
+	}
+	return o.Provider, true
+}
+
+// HasProvider returns a boolean if a field has been set.
+func (o *UpdateEmailProviderRequest) HasProvider() bool {
+	if o != nil && o.Provider != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetProvider gets a reference to the given string and assigns it to the Provider field.
+func (o *UpdateEmailProviderRequest) SetProvider(v string) {
+	o.Provider = &v
+}
+
+// GetLabel returns the Label field value if set, zero value otherwise.
+func (o *UpdateEmailProviderRequest) GetLabel() string {
+	if o == nil || o.Label == nil {
+		var ret string
+		return ret
+	}
+	return *o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateEmailProviderRequest) GetLabelOk() (*string, bool) {
+	if o == nil || o.Label == nil {
+		return nil, false
+	}
+	return o.Label, true
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *UpdateEmailProviderRequest) HasLabel() bool {
+	if o != nil && o.Label != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given string and assigns it to the Label field.
+func (o *UpdateEmailProviderRequest) SetLabel(v string) {
+	o.Label = &v
+}
+
+// GetFromEmail returns the FromEmail field value if set, zero value otherwise.
+func (o *UpdateEmailProviderRequest) GetFromEmail() string {
+	if o == nil || o.FromEmail == nil {
+		var ret string
+		return ret
+	}
+	return *o.FromEmail
+}
+
+// GetFromEmailOk returns a tuple with the FromEmail field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateEmailProviderRequest) GetFromEmailOk() (*string, bool) {
+	if o == nil || o.FromEmail == nil {
+		return nil, false
+	}
+	return o.FromEmail, true
+}
+
+// HasFromEmail returns a boolean if a field has been set.
+func (o *UpdateEmailProviderRequest) HasFromEmail() bool {
+	if o != nil && o.FromEmail != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetFromEmail gets a reference to the given string and assigns it to the FromEmail field.
+func (o *UpdateEmailProviderRequest) SetFromEmail(v string) {
+	o.FromEmail = &v
+}
+
+// GetFromName returns the FromName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateEmailProviderRequest) GetFromName() string {
+	if o == nil || o.FromName.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FromName.Get()
+}
+
+// GetFromNameOk returns a tuple with the FromName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateEmailProviderRequest) GetFromNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FromName.Get(), o.FromName.IsSet()
+}
+
+// HasFromName returns a boolean if a field has been set.
+func (o *UpdateEmailProviderRequest) HasFromName() bool {
+	if o != nil && o.FromName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFromName gets a reference to the given NullableString and assigns it to the FromName field.
+func (o *UpdateEmailProviderRequest) SetFromName(v string) {
+	o.FromName.Set(&v)
+}
+// SetFromNameNil sets the value for FromName to be an explicit nil
+func (o *UpdateEmailProviderRequest) SetFromNameNil() {
+	o.FromName.Set(nil)
+}
+
+// UnsetFromName ensures that no value is present for FromName, not even an explicit nil
+func (o *UpdateEmailProviderRequest) UnsetFromName() {
+	o.FromName.Unset()
+}
+
+// GetReplyTo returns the ReplyTo field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateEmailProviderRequest) GetReplyTo() string {
+	if o == nil || o.ReplyTo.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ReplyTo.Get()
+}
+
+// GetReplyToOk returns a tuple with the ReplyTo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateEmailProviderRequest) GetReplyToOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ReplyTo.Get(), o.ReplyTo.IsSet()
+}
+
+// HasReplyTo returns a boolean if a field has been set.
+func (o *UpdateEmailProviderRequest) HasReplyTo() bool {
+	if o != nil && o.ReplyTo.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReplyTo gets a reference to the given NullableString and assigns it to the ReplyTo field.
+func (o *UpdateEmailProviderRequest) SetReplyTo(v string) {
+	o.ReplyTo.Set(&v)
+}
+// SetReplyToNil sets the value for ReplyTo to be an explicit nil
+func (o *UpdateEmailProviderRequest) SetReplyToNil() {
+	o.ReplyTo.Set(nil)
+}
+
+// UnsetReplyTo ensures that no value is present for ReplyTo, not even an explicit nil
+func (o *UpdateEmailProviderRequest) UnsetReplyTo() {
+	o.ReplyTo.Unset()
+}
+
+// GetConfig returns the Config field value if set, zero value otherwise.
+func (o *UpdateEmailProviderRequest) GetConfig() map[string]interface{} {
+	if o == nil || o.Config == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Config
+}
+
+// GetConfigOk returns a tuple with the Config field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateEmailProviderRequest) GetConfigOk() (map[string]interface{}, bool) {
+	if o == nil || o.Config == nil {
+		return nil, false
+	}
+	return o.Config, true
+}
+
+// HasConfig returns a boolean if a field has been set.
+func (o *UpdateEmailProviderRequest) HasConfig() bool {
+	if o != nil && o.Config != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetConfig gets a reference to the given map[string]interface{} and assigns it to the Config field.
+func (o *UpdateEmailProviderRequest) SetConfig(v map[string]interface{}) {
+	o.Config = v
+}
+
+// GetMakeDefault returns the MakeDefault field value if set, zero value otherwise.
+func (o *UpdateEmailProviderRequest) GetMakeDefault() bool {
+	if o == nil || o.MakeDefault == nil {
+		var ret bool
+		return ret
+	}
+	return *o.MakeDefault
+}
+
+// GetMakeDefaultOk returns a tuple with the MakeDefault field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateEmailProviderRequest) GetMakeDefaultOk() (*bool, bool) {
+	if o == nil || o.MakeDefault == nil {
+		return nil, false
+	}
+	return o.MakeDefault, true
+}
+
+// HasMakeDefault returns a boolean if a field has been set.
+func (o *UpdateEmailProviderRequest) HasMakeDefault() bool {
+	if o != nil && o.MakeDefault != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMakeDefault gets a reference to the given bool and assigns it to the MakeDefault field.
+func (o *UpdateEmailProviderRequest) SetMakeDefault(v bool) {
+	o.MakeDefault = &v
+}
+
+func (o UpdateEmailProviderRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Provider != nil {
+		toSerialize["provider"] = o.Provider
+	}
+	if o.Label != nil {
+		toSerialize["label"] = o.Label
+	}
+	if o.FromEmail != nil {
+		toSerialize["fromEmail"] = o.FromEmail
+	}
+	if o.FromName.IsSet() {
+		toSerialize["fromName"] = o.FromName.Get()
+	}
+	if o.ReplyTo.IsSet() {
+		toSerialize["replyTo"] = o.ReplyTo.Get()
+	}
+	if o.Config != nil {
+		toSerialize["config"] = o.Config
+	}
+	if o.MakeDefault != nil {
+		toSerialize["makeDefault"] = o.MakeDefault
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateEmailProviderRequest struct {
+	value *UpdateEmailProviderRequest
+	isSet bool
+}
+
+func (v NullableUpdateEmailProviderRequest) Get() *UpdateEmailProviderRequest {
+	return v.value
+}
+
+func (v *NullableUpdateEmailProviderRequest) Set(val *UpdateEmailProviderRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateEmailProviderRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateEmailProviderRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateEmailProviderRequest(val *UpdateEmailProviderRequest) *NullableUpdateEmailProviderRequest {
+	return &NullableUpdateEmailProviderRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateEmailProviderRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateEmailProviderRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateEmailProviderResponse struct for UpdateEmailProviderResponse
+type UpdateEmailProviderResponse struct {
+	Data ListEmailProvidersItem `json:"data"`
+}
+
+// NewUpdateEmailProviderResponse instantiates a new UpdateEmailProviderResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateEmailProviderResponse(data ListEmailProvidersItem) *UpdateEmailProviderResponse {
+	this := UpdateEmailProviderResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewUpdateEmailProviderResponseWithDefaults instantiates a new UpdateEmailProviderResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateEmailProviderResponseWithDefaults() *UpdateEmailProviderResponse {
+	this := UpdateEmailProviderResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *UpdateEmailProviderResponse) GetData() ListEmailProvidersItem {
+	if o == nil {
+		var ret ListEmailProvidersItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *UpdateEmailProviderResponse) GetDataOk() (*ListEmailProvidersItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *UpdateEmailProviderResponse) SetData(v ListEmailProvidersItem) {
+	o.Data = v
+}
+
+func (o UpdateEmailProviderResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateEmailProviderResponse struct {
+	value *UpdateEmailProviderResponse
+	isSet bool
+}
+
+func (v NullableUpdateEmailProviderResponse) Get() *UpdateEmailProviderResponse {
+	return v.value
+}
+
+func (v *NullableUpdateEmailProviderResponse) Set(val *UpdateEmailProviderResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateEmailProviderResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateEmailProviderResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateEmailProviderResponse(val *UpdateEmailProviderResponse) *NullableUpdateEmailProviderResponse {
+	return &NullableUpdateEmailProviderResponse{value: val, isSet: true}
+}
+
+func (v NullableUpdateEmailProviderResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateEmailProviderResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateEmailProviderUsRequest struct for UpdateEmailProviderUsRequest
+type UpdateEmailProviderUsRequest struct {
+	Uses []UpdateEmailProviderUsRequestUsesItem `json:"uses"`
+}
+
+// NewUpdateEmailProviderUsRequest instantiates a new UpdateEmailProviderUsRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateEmailProviderUsRequest(uses []UpdateEmailProviderUsRequestUsesItem) *UpdateEmailProviderUsRequest {
+	this := UpdateEmailProviderUsRequest{}
+	this.Uses = uses
+	return &this
+}
+
+// NewUpdateEmailProviderUsRequestWithDefaults instantiates a new UpdateEmailProviderUsRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateEmailProviderUsRequestWithDefaults() *UpdateEmailProviderUsRequest {
+	this := UpdateEmailProviderUsRequest{}
+	return &this
+}
+
+// GetUses returns the Uses field value
+func (o *UpdateEmailProviderUsRequest) GetUses() []UpdateEmailProviderUsRequestUsesItem {
+	if o == nil {
+		var ret []UpdateEmailProviderUsRequestUsesItem
+		return ret
+	}
+
+	return o.Uses
+}
+
+// GetUsesOk returns a tuple with the Uses field value
+// and a boolean to check if the value has been set.
+func (o *UpdateEmailProviderUsRequest) GetUsesOk() ([]UpdateEmailProviderUsRequestUsesItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Uses, true
+}
+
+// SetUses sets field value
+func (o *UpdateEmailProviderUsRequest) SetUses(v []UpdateEmailProviderUsRequestUsesItem) {
+	o.Uses = v
+}
+
+func (o UpdateEmailProviderUsRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["uses"] = o.Uses
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateEmailProviderUsRequest struct {
+	value *UpdateEmailProviderUsRequest
+	isSet bool
+}
+
+func (v NullableUpdateEmailProviderUsRequest) Get() *UpdateEmailProviderUsRequest {
+	return v.value
+}
+
+func (v *NullableUpdateEmailProviderUsRequest) Set(val *UpdateEmailProviderUsRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateEmailProviderUsRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateEmailProviderUsRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateEmailProviderUsRequest(val *UpdateEmailProviderUsRequest) *NullableUpdateEmailProviderUsRequest {
+	return &NullableUpdateEmailProviderUsRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateEmailProviderUsRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateEmailProviderUsRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateEmailProviderUsRequestUsesItem the model 'UpdateEmailProviderUsRequestUsesItem'
+type UpdateEmailProviderUsRequestUsesItem string
+
+// List of UpdateEmailProviderUsRequestUsesItem
+const (
+	UPDATEEMAILPROVIDERUSREQUESTUSESITEM_INVOICES UpdateEmailProviderUsRequestUsesItem = "invoices"
+	UPDATEEMAILPROVIDERUSREQUESTUSESITEM_LOOKBOOKS UpdateEmailProviderUsRequestUsesItem = "lookbooks"
+	UPDATEEMAILPROVIDERUSREQUESTUSESITEM_RECEIPTS UpdateEmailProviderUsRequestUsesItem = "receipts"
+)
+
+// All allowed values of UpdateEmailProviderUsRequestUsesItem enum
+var AllowedUpdateEmailProviderUsRequestUsesItemEnumValues = []UpdateEmailProviderUsRequestUsesItem{
+	"invoices",
+	"lookbooks",
+	"receipts",
+}
+
+func (v *UpdateEmailProviderUsRequestUsesItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := UpdateEmailProviderUsRequestUsesItem(value)
+	for _, existing := range AllowedUpdateEmailProviderUsRequestUsesItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid UpdateEmailProviderUsRequestUsesItem", value)
+}
+
+// NewUpdateEmailProviderUsRequestUsesItemFromValue returns a pointer to a valid UpdateEmailProviderUsRequestUsesItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewUpdateEmailProviderUsRequestUsesItemFromValue(v string) (*UpdateEmailProviderUsRequestUsesItem, error) {
+	ev := UpdateEmailProviderUsRequestUsesItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for UpdateEmailProviderUsRequestUsesItem: valid values are %v", v, AllowedUpdateEmailProviderUsRequestUsesItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v UpdateEmailProviderUsRequestUsesItem) IsValid() bool {
+	for _, existing := range AllowedUpdateEmailProviderUsRequestUsesItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to UpdateEmailProviderUsRequestUsesItem value
+func (v UpdateEmailProviderUsRequestUsesItem) Ptr() *UpdateEmailProviderUsRequestUsesItem {
+	return &v
+}
+
+type NullableUpdateEmailProviderUsRequestUsesItem struct {
+	value *UpdateEmailProviderUsRequestUsesItem
+	isSet bool
+}
+
+func (v NullableUpdateEmailProviderUsRequestUsesItem) Get() *UpdateEmailProviderUsRequestUsesItem {
+	return v.value
+}
+
+func (v *NullableUpdateEmailProviderUsRequestUsesItem) Set(val *UpdateEmailProviderUsRequestUsesItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateEmailProviderUsRequestUsesItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateEmailProviderUsRequestUsesItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateEmailProviderUsRequestUsesItem(val *UpdateEmailProviderUsRequestUsesItem) *NullableUpdateEmailProviderUsRequestUsesItem {
+	return &NullableUpdateEmailProviderUsRequestUsesItem{value: val, isSet: true}
+}
+
+func (v NullableUpdateEmailProviderUsRequestUsesItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateEmailProviderUsRequestUsesItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateEmailProviderUsResponse struct for UpdateEmailProviderUsResponse
+type UpdateEmailProviderUsResponse struct {
+	Data UpdateEmailProviderUsResponseData `json:"data"`
+}
+
+// NewUpdateEmailProviderUsResponse instantiates a new UpdateEmailProviderUsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateEmailProviderUsResponse(data UpdateEmailProviderUsResponseData) *UpdateEmailProviderUsResponse {
+	this := UpdateEmailProviderUsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewUpdateEmailProviderUsResponseWithDefaults instantiates a new UpdateEmailProviderUsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateEmailProviderUsResponseWithDefaults() *UpdateEmailProviderUsResponse {
+	this := UpdateEmailProviderUsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *UpdateEmailProviderUsResponse) GetData() UpdateEmailProviderUsResponseData {
+	if o == nil {
+		var ret UpdateEmailProviderUsResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *UpdateEmailProviderUsResponse) GetDataOk() (*UpdateEmailProviderUsResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *UpdateEmailProviderUsResponse) SetData(v UpdateEmailProviderUsResponseData) {
+	o.Data = v
+}
+
+func (o UpdateEmailProviderUsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateEmailProviderUsResponse struct {
+	value *UpdateEmailProviderUsResponse
+	isSet bool
+}
+
+func (v NullableUpdateEmailProviderUsResponse) Get() *UpdateEmailProviderUsResponse {
+	return v.value
+}
+
+func (v *NullableUpdateEmailProviderUsResponse) Set(val *UpdateEmailProviderUsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateEmailProviderUsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateEmailProviderUsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateEmailProviderUsResponse(val *UpdateEmailProviderUsResponse) *NullableUpdateEmailProviderUsResponse {
+	return &NullableUpdateEmailProviderUsResponse{value: val, isSet: true}
+}
+
+func (v NullableUpdateEmailProviderUsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateEmailProviderUsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateEmailProviderUsResponseData struct for UpdateEmailProviderUsResponseData
+type UpdateEmailProviderUsResponseData struct {
+	Id string `json:"id"`
+	Uses []UpdateEmailProviderUsResponseDataUsesItem `json:"uses"`
+}
+
+// NewUpdateEmailProviderUsResponseData instantiates a new UpdateEmailProviderUsResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateEmailProviderUsResponseData(id string, uses []UpdateEmailProviderUsResponseDataUsesItem) *UpdateEmailProviderUsResponseData {
+	this := UpdateEmailProviderUsResponseData{}
+	this.Id = id
+	this.Uses = uses
+	return &this
+}
+
+// NewUpdateEmailProviderUsResponseDataWithDefaults instantiates a new UpdateEmailProviderUsResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateEmailProviderUsResponseDataWithDefaults() *UpdateEmailProviderUsResponseData {
+	this := UpdateEmailProviderUsResponseData{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *UpdateEmailProviderUsResponseData) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *UpdateEmailProviderUsResponseData) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *UpdateEmailProviderUsResponseData) SetId(v string) {
+	o.Id = v
+}
+
+// GetUses returns the Uses field value
+func (o *UpdateEmailProviderUsResponseData) GetUses() []UpdateEmailProviderUsResponseDataUsesItem {
+	if o == nil {
+		var ret []UpdateEmailProviderUsResponseDataUsesItem
+		return ret
+	}
+
+	return o.Uses
+}
+
+// GetUsesOk returns a tuple with the Uses field value
+// and a boolean to check if the value has been set.
+func (o *UpdateEmailProviderUsResponseData) GetUsesOk() ([]UpdateEmailProviderUsResponseDataUsesItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Uses, true
+}
+
+// SetUses sets field value
+func (o *UpdateEmailProviderUsResponseData) SetUses(v []UpdateEmailProviderUsResponseDataUsesItem) {
+	o.Uses = v
+}
+
+func (o UpdateEmailProviderUsResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["uses"] = o.Uses
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateEmailProviderUsResponseData struct {
+	value *UpdateEmailProviderUsResponseData
+	isSet bool
+}
+
+func (v NullableUpdateEmailProviderUsResponseData) Get() *UpdateEmailProviderUsResponseData {
+	return v.value
+}
+
+func (v *NullableUpdateEmailProviderUsResponseData) Set(val *UpdateEmailProviderUsResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateEmailProviderUsResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateEmailProviderUsResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateEmailProviderUsResponseData(val *UpdateEmailProviderUsResponseData) *NullableUpdateEmailProviderUsResponseData {
+	return &NullableUpdateEmailProviderUsResponseData{value: val, isSet: true}
+}
+
+func (v NullableUpdateEmailProviderUsResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateEmailProviderUsResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateEmailProviderUsResponseDataUsesItem the model 'UpdateEmailProviderUsResponseDataUsesItem'
+type UpdateEmailProviderUsResponseDataUsesItem string
+
+// List of UpdateEmailProviderUsResponseDataUsesItem
+const (
+	UPDATEEMAILPROVIDERUSRESPONSEDATAUSESITEM_INVOICES UpdateEmailProviderUsResponseDataUsesItem = "invoices"
+	UPDATEEMAILPROVIDERUSRESPONSEDATAUSESITEM_LOOKBOOKS UpdateEmailProviderUsResponseDataUsesItem = "lookbooks"
+	UPDATEEMAILPROVIDERUSRESPONSEDATAUSESITEM_RECEIPTS UpdateEmailProviderUsResponseDataUsesItem = "receipts"
+)
+
+// All allowed values of UpdateEmailProviderUsResponseDataUsesItem enum
+var AllowedUpdateEmailProviderUsResponseDataUsesItemEnumValues = []UpdateEmailProviderUsResponseDataUsesItem{
+	"invoices",
+	"lookbooks",
+	"receipts",
+}
+
+func (v *UpdateEmailProviderUsResponseDataUsesItem) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
+	}
+	enumTypeValue := UpdateEmailProviderUsResponseDataUsesItem(value)
+	for _, existing := range AllowedUpdateEmailProviderUsResponseDataUsesItemEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
+	}
+
+	return fmt.Errorf("%+v is not a valid UpdateEmailProviderUsResponseDataUsesItem", value)
+}
+
+// NewUpdateEmailProviderUsResponseDataUsesItemFromValue returns a pointer to a valid UpdateEmailProviderUsResponseDataUsesItem
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewUpdateEmailProviderUsResponseDataUsesItemFromValue(v string) (*UpdateEmailProviderUsResponseDataUsesItem, error) {
+	ev := UpdateEmailProviderUsResponseDataUsesItem(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for UpdateEmailProviderUsResponseDataUsesItem: valid values are %v", v, AllowedUpdateEmailProviderUsResponseDataUsesItemEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v UpdateEmailProviderUsResponseDataUsesItem) IsValid() bool {
+	for _, existing := range AllowedUpdateEmailProviderUsResponseDataUsesItemEnumValues {
+		if existing == v {
+			return true
+		}
+	}
+	return false
+}
+
+// Ptr returns reference to UpdateEmailProviderUsResponseDataUsesItem value
+func (v UpdateEmailProviderUsResponseDataUsesItem) Ptr() *UpdateEmailProviderUsResponseDataUsesItem {
+	return &v
+}
+
+type NullableUpdateEmailProviderUsResponseDataUsesItem struct {
+	value *UpdateEmailProviderUsResponseDataUsesItem
+	isSet bool
+}
+
+func (v NullableUpdateEmailProviderUsResponseDataUsesItem) Get() *UpdateEmailProviderUsResponseDataUsesItem {
+	return v.value
+}
+
+func (v *NullableUpdateEmailProviderUsResponseDataUsesItem) Set(val *UpdateEmailProviderUsResponseDataUsesItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateEmailProviderUsResponseDataUsesItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateEmailProviderUsResponseDataUsesItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateEmailProviderUsResponseDataUsesItem(val *UpdateEmailProviderUsResponseDataUsesItem) *NullableUpdateEmailProviderUsResponseDataUsesItem {
+	return &NullableUpdateEmailProviderUsResponseDataUsesItem{value: val, isSet: true}
+}
+
+func (v NullableUpdateEmailProviderUsResponseDataUsesItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateEmailProviderUsResponseDataUsesItem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

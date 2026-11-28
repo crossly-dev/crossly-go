@@ -30,8 +30,13 @@ type BuyerMonitorsApiService service
 type ApiCreateBuyerMonitorRequest struct {
 	ctx context.Context
 	ApiService *BuyerMonitorsApiService
+	createBuyerMonitorRequest *CreateBuyerMonitorRequest
 }
 
+func (r ApiCreateBuyerMonitorRequest) CreateBuyerMonitorRequest(createBuyerMonitorRequest CreateBuyerMonitorRequest) ApiCreateBuyerMonitorRequest {
+	r.createBuyerMonitorRequest = &createBuyerMonitorRequest
+	return r
+}
 
 func (r ApiCreateBuyerMonitorRequest) Execute() (*ListBuyerMonitorsItem, *http.Response, error) {
 	return r.ApiService.CreateBuyerMonitorExecute(r)
@@ -72,9 +77,12 @@ func (a *BuyerMonitorsApiService) CreateBuyerMonitorExecute(r ApiCreateBuyerMoni
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createBuyerMonitorRequest == nil {
+		return localVarReturnValue, nil, reportError("createBuyerMonitorRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -90,6 +98,8 @@ func (a *BuyerMonitorsApiService) CreateBuyerMonitorExecute(r ApiCreateBuyerMoni
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBuyerMonitorRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -660,8 +670,13 @@ type ApiUpdateBuyerMonitorRequest struct {
 	ctx context.Context
 	ApiService *BuyerMonitorsApiService
 	id string
+	updateBuyerMonitorRequest *UpdateBuyerMonitorRequest
 }
 
+func (r ApiUpdateBuyerMonitorRequest) UpdateBuyerMonitorRequest(updateBuyerMonitorRequest UpdateBuyerMonitorRequest) ApiUpdateBuyerMonitorRequest {
+	r.updateBuyerMonitorRequest = &updateBuyerMonitorRequest
+	return r
+}
 
 func (r ApiUpdateBuyerMonitorRequest) Execute() (*ListBuyerMonitorsItem, *http.Response, error) {
 	return r.ApiService.UpdateBuyerMonitorExecute(r)
@@ -705,7 +720,7 @@ func (a *BuyerMonitorsApiService) UpdateBuyerMonitorExecute(r ApiUpdateBuyerMoni
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -721,6 +736,8 @@ func (a *BuyerMonitorsApiService) UpdateBuyerMonitorExecute(r ApiUpdateBuyerMoni
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateBuyerMonitorRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

@@ -15,6 +15,134 @@ import (
 	"fmt"
 )
 
+// CreateSponsoredAdBillingTopupLinkRequest struct for CreateSponsoredAdBillingTopupLinkRequest
+type CreateSponsoredAdBillingTopupLinkRequest struct {
+	AmountCents float32 `json:"amountCents"`
+	// Where Checkout returns to (a crossly.net URL or the app scheme); default Ads › Billing.
+	ReturnUrl *string `json:"returnUrl,omitempty"`
+}
+
+// NewCreateSponsoredAdBillingTopupLinkRequest instantiates a new CreateSponsoredAdBillingTopupLinkRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateSponsoredAdBillingTopupLinkRequest(amountCents float32) *CreateSponsoredAdBillingTopupLinkRequest {
+	this := CreateSponsoredAdBillingTopupLinkRequest{}
+	this.AmountCents = amountCents
+	return &this
+}
+
+// NewCreateSponsoredAdBillingTopupLinkRequestWithDefaults instantiates a new CreateSponsoredAdBillingTopupLinkRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateSponsoredAdBillingTopupLinkRequestWithDefaults() *CreateSponsoredAdBillingTopupLinkRequest {
+	this := CreateSponsoredAdBillingTopupLinkRequest{}
+	return &this
+}
+
+// GetAmountCents returns the AmountCents field value
+func (o *CreateSponsoredAdBillingTopupLinkRequest) GetAmountCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AmountCents
+}
+
+// GetAmountCentsOk returns a tuple with the AmountCents field value
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdBillingTopupLinkRequest) GetAmountCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AmountCents, true
+}
+
+// SetAmountCents sets field value
+func (o *CreateSponsoredAdBillingTopupLinkRequest) SetAmountCents(v float32) {
+	o.AmountCents = v
+}
+
+// GetReturnUrl returns the ReturnUrl field value if set, zero value otherwise.
+func (o *CreateSponsoredAdBillingTopupLinkRequest) GetReturnUrl() string {
+	if o == nil || o.ReturnUrl == nil {
+		var ret string
+		return ret
+	}
+	return *o.ReturnUrl
+}
+
+// GetReturnUrlOk returns a tuple with the ReturnUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSponsoredAdBillingTopupLinkRequest) GetReturnUrlOk() (*string, bool) {
+	if o == nil || o.ReturnUrl == nil {
+		return nil, false
+	}
+	return o.ReturnUrl, true
+}
+
+// HasReturnUrl returns a boolean if a field has been set.
+func (o *CreateSponsoredAdBillingTopupLinkRequest) HasReturnUrl() bool {
+	if o != nil && o.ReturnUrl != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReturnUrl gets a reference to the given string and assigns it to the ReturnUrl field.
+func (o *CreateSponsoredAdBillingTopupLinkRequest) SetReturnUrl(v string) {
+	o.ReturnUrl = &v
+}
+
+func (o CreateSponsoredAdBillingTopupLinkRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["amountCents"] = o.AmountCents
+	}
+	if o.ReturnUrl != nil {
+		toSerialize["returnUrl"] = o.ReturnUrl
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateSponsoredAdBillingTopupLinkRequest struct {
+	value *CreateSponsoredAdBillingTopupLinkRequest
+	isSet bool
+}
+
+func (v NullableCreateSponsoredAdBillingTopupLinkRequest) Get() *CreateSponsoredAdBillingTopupLinkRequest {
+	return v.value
+}
+
+func (v *NullableCreateSponsoredAdBillingTopupLinkRequest) Set(val *CreateSponsoredAdBillingTopupLinkRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateSponsoredAdBillingTopupLinkRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateSponsoredAdBillingTopupLinkRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateSponsoredAdBillingTopupLinkRequest(val *CreateSponsoredAdBillingTopupLinkRequest) *NullableCreateSponsoredAdBillingTopupLinkRequest {
+	return &NullableCreateSponsoredAdBillingTopupLinkRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateSponsoredAdBillingTopupLinkRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateSponsoredAdBillingTopupLinkRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateSponsoredAdBillingTopupLinkResponse struct for CreateSponsoredAdBillingTopupLinkResponse
 type CreateSponsoredAdBillingTopupLinkResponse struct {
 	Data CreateSponsoredAdBillingTopupLinkResponseData `json:"data"`
@@ -5205,7 +5333,7 @@ func (v *NullableGetSponsoredAdReportResponse) UnmarshalJSON(src []byte) error {
 
 // GetSponsoredAdReportResponseData struct for GetSponsoredAdReportResponseData
 type GetSponsoredAdReportResponseData struct {
-	Range FromTo2 `json:"range"`
+	Range CreateListingTagRenameRequest `json:"range"`
 	Totals SponsoredAdCampaignResponseDataStats `json:"totals"`
 	Daily []GetSponsoredAdReportResponseDataDaily `json:"daily"`
 	Campaigns []GetSponsoredAdReportResponseDataCampaignsItem `json:"campaigns"`
@@ -5217,7 +5345,7 @@ type GetSponsoredAdReportResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetSponsoredAdReportResponseData(range_ FromTo2, totals SponsoredAdCampaignResponseDataStats, daily []GetSponsoredAdReportResponseDataDaily, campaigns []GetSponsoredAdReportResponseDataCampaignsItem, catalogs []GetSponsoredAdReportResponseDataCatalogs) *GetSponsoredAdReportResponseData {
+func NewGetSponsoredAdReportResponseData(range_ CreateListingTagRenameRequest, totals SponsoredAdCampaignResponseDataStats, daily []GetSponsoredAdReportResponseDataDaily, campaigns []GetSponsoredAdReportResponseDataCampaignsItem, catalogs []GetSponsoredAdReportResponseDataCatalogs) *GetSponsoredAdReportResponseData {
 	this := GetSponsoredAdReportResponseData{}
 	this.Range = range_
 	this.Totals = totals
@@ -5236,9 +5364,9 @@ func NewGetSponsoredAdReportResponseDataWithDefaults() *GetSponsoredAdReportResp
 }
 
 // GetRange returns the Range field value
-func (o *GetSponsoredAdReportResponseData) GetRange() FromTo2 {
+func (o *GetSponsoredAdReportResponseData) GetRange() CreateListingTagRenameRequest {
 	if o == nil {
-		var ret FromTo2
+		var ret CreateListingTagRenameRequest
 		return ret
 	}
 
@@ -5247,7 +5375,7 @@ func (o *GetSponsoredAdReportResponseData) GetRange() FromTo2 {
 
 // GetRangeOk returns a tuple with the Range field value
 // and a boolean to check if the value has been set.
-func (o *GetSponsoredAdReportResponseData) GetRangeOk() (*FromTo2, bool) {
+func (o *GetSponsoredAdReportResponseData) GetRangeOk() (*CreateListingTagRenameRequest, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -5255,7 +5383,7 @@ func (o *GetSponsoredAdReportResponseData) GetRangeOk() (*FromTo2, bool) {
 }
 
 // SetRange sets field value
-func (o *GetSponsoredAdReportResponseData) SetRange(v FromTo2) {
+func (o *GetSponsoredAdReportResponseData) SetRange(v CreateListingTagRenameRequest) {
 	o.Range = v
 }
 
@@ -9909,6 +10037,289 @@ func (v NullableListSponsoredAdListingsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListSponsoredAdListingsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateSponsoredAdBillingAutoTopupRequest struct for UpdateSponsoredAdBillingAutoTopupRequest
+type UpdateSponsoredAdBillingAutoTopupRequest struct {
+	Enabled bool `json:"enabled"`
+	ThresholdCents *float32 `json:"thresholdCents,omitempty"`
+	AmountCents *float32 `json:"amountCents,omitempty"`
+}
+
+// NewUpdateSponsoredAdBillingAutoTopupRequest instantiates a new UpdateSponsoredAdBillingAutoTopupRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateSponsoredAdBillingAutoTopupRequest(enabled bool) *UpdateSponsoredAdBillingAutoTopupRequest {
+	this := UpdateSponsoredAdBillingAutoTopupRequest{}
+	this.Enabled = enabled
+	return &this
+}
+
+// NewUpdateSponsoredAdBillingAutoTopupRequestWithDefaults instantiates a new UpdateSponsoredAdBillingAutoTopupRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateSponsoredAdBillingAutoTopupRequestWithDefaults() *UpdateSponsoredAdBillingAutoTopupRequest {
+	this := UpdateSponsoredAdBillingAutoTopupRequest{}
+	return &this
+}
+
+// GetEnabled returns the Enabled field value
+func (o *UpdateSponsoredAdBillingAutoTopupRequest) GetEnabled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value
+// and a boolean to check if the value has been set.
+func (o *UpdateSponsoredAdBillingAutoTopupRequest) GetEnabledOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Enabled, true
+}
+
+// SetEnabled sets field value
+func (o *UpdateSponsoredAdBillingAutoTopupRequest) SetEnabled(v bool) {
+	o.Enabled = v
+}
+
+// GetThresholdCents returns the ThresholdCents field value if set, zero value otherwise.
+func (o *UpdateSponsoredAdBillingAutoTopupRequest) GetThresholdCents() float32 {
+	if o == nil || o.ThresholdCents == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ThresholdCents
+}
+
+// GetThresholdCentsOk returns a tuple with the ThresholdCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateSponsoredAdBillingAutoTopupRequest) GetThresholdCentsOk() (*float32, bool) {
+	if o == nil || o.ThresholdCents == nil {
+		return nil, false
+	}
+	return o.ThresholdCents, true
+}
+
+// HasThresholdCents returns a boolean if a field has been set.
+func (o *UpdateSponsoredAdBillingAutoTopupRequest) HasThresholdCents() bool {
+	if o != nil && o.ThresholdCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetThresholdCents gets a reference to the given float32 and assigns it to the ThresholdCents field.
+func (o *UpdateSponsoredAdBillingAutoTopupRequest) SetThresholdCents(v float32) {
+	o.ThresholdCents = &v
+}
+
+// GetAmountCents returns the AmountCents field value if set, zero value otherwise.
+func (o *UpdateSponsoredAdBillingAutoTopupRequest) GetAmountCents() float32 {
+	if o == nil || o.AmountCents == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AmountCents
+}
+
+// GetAmountCentsOk returns a tuple with the AmountCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateSponsoredAdBillingAutoTopupRequest) GetAmountCentsOk() (*float32, bool) {
+	if o == nil || o.AmountCents == nil {
+		return nil, false
+	}
+	return o.AmountCents, true
+}
+
+// HasAmountCents returns a boolean if a field has been set.
+func (o *UpdateSponsoredAdBillingAutoTopupRequest) HasAmountCents() bool {
+	if o != nil && o.AmountCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAmountCents gets a reference to the given float32 and assigns it to the AmountCents field.
+func (o *UpdateSponsoredAdBillingAutoTopupRequest) SetAmountCents(v float32) {
+	o.AmountCents = &v
+}
+
+func (o UpdateSponsoredAdBillingAutoTopupRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["enabled"] = o.Enabled
+	}
+	if o.ThresholdCents != nil {
+		toSerialize["thresholdCents"] = o.ThresholdCents
+	}
+	if o.AmountCents != nil {
+		toSerialize["amountCents"] = o.AmountCents
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateSponsoredAdBillingAutoTopupRequest struct {
+	value *UpdateSponsoredAdBillingAutoTopupRequest
+	isSet bool
+}
+
+func (v NullableUpdateSponsoredAdBillingAutoTopupRequest) Get() *UpdateSponsoredAdBillingAutoTopupRequest {
+	return v.value
+}
+
+func (v *NullableUpdateSponsoredAdBillingAutoTopupRequest) Set(val *UpdateSponsoredAdBillingAutoTopupRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateSponsoredAdBillingAutoTopupRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateSponsoredAdBillingAutoTopupRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateSponsoredAdBillingAutoTopupRequest(val *UpdateSponsoredAdBillingAutoTopupRequest) *NullableUpdateSponsoredAdBillingAutoTopupRequest {
+	return &NullableUpdateSponsoredAdBillingAutoTopupRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateSponsoredAdBillingAutoTopupRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateSponsoredAdBillingAutoTopupRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateSponsoredAdBoostRequest struct for UpdateSponsoredAdBoostRequest
+type UpdateSponsoredAdBoostRequest struct {
+	PlatformListingIds []string `json:"platformListingIds"`
+	UpliftBps float32 `json:"upliftBps"`
+}
+
+// NewUpdateSponsoredAdBoostRequest instantiates a new UpdateSponsoredAdBoostRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateSponsoredAdBoostRequest(platformListingIds []string, upliftBps float32) *UpdateSponsoredAdBoostRequest {
+	this := UpdateSponsoredAdBoostRequest{}
+	this.PlatformListingIds = platformListingIds
+	this.UpliftBps = upliftBps
+	return &this
+}
+
+// NewUpdateSponsoredAdBoostRequestWithDefaults instantiates a new UpdateSponsoredAdBoostRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateSponsoredAdBoostRequestWithDefaults() *UpdateSponsoredAdBoostRequest {
+	this := UpdateSponsoredAdBoostRequest{}
+	return &this
+}
+
+// GetPlatformListingIds returns the PlatformListingIds field value
+func (o *UpdateSponsoredAdBoostRequest) GetPlatformListingIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.PlatformListingIds
+}
+
+// GetPlatformListingIdsOk returns a tuple with the PlatformListingIds field value
+// and a boolean to check if the value has been set.
+func (o *UpdateSponsoredAdBoostRequest) GetPlatformListingIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PlatformListingIds, true
+}
+
+// SetPlatformListingIds sets field value
+func (o *UpdateSponsoredAdBoostRequest) SetPlatformListingIds(v []string) {
+	o.PlatformListingIds = v
+}
+
+// GetUpliftBps returns the UpliftBps field value
+func (o *UpdateSponsoredAdBoostRequest) GetUpliftBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.UpliftBps
+}
+
+// GetUpliftBpsOk returns a tuple with the UpliftBps field value
+// and a boolean to check if the value has been set.
+func (o *UpdateSponsoredAdBoostRequest) GetUpliftBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.UpliftBps, true
+}
+
+// SetUpliftBps sets field value
+func (o *UpdateSponsoredAdBoostRequest) SetUpliftBps(v float32) {
+	o.UpliftBps = v
+}
+
+func (o UpdateSponsoredAdBoostRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platformListingIds"] = o.PlatformListingIds
+	}
+	if true {
+		toSerialize["upliftBps"] = o.UpliftBps
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateSponsoredAdBoostRequest struct {
+	value *UpdateSponsoredAdBoostRequest
+	isSet bool
+}
+
+func (v NullableUpdateSponsoredAdBoostRequest) Get() *UpdateSponsoredAdBoostRequest {
+	return v.value
+}
+
+func (v *NullableUpdateSponsoredAdBoostRequest) Set(val *UpdateSponsoredAdBoostRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateSponsoredAdBoostRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateSponsoredAdBoostRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateSponsoredAdBoostRequest(val *UpdateSponsoredAdBoostRequest) *NullableUpdateSponsoredAdBoostRequest {
+	return &NullableUpdateSponsoredAdBoostRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateSponsoredAdBoostRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateSponsoredAdBoostRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

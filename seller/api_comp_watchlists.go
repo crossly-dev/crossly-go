@@ -30,8 +30,13 @@ type CompWatchlistsApiService service
 type ApiCreateCompWatchlistRequest struct {
 	ctx context.Context
 	ApiService *CompWatchlistsApiService
+	createCompWatchlistRequest *CreateCompWatchlistRequest
 }
 
+func (r ApiCreateCompWatchlistRequest) CreateCompWatchlistRequest(createCompWatchlistRequest CreateCompWatchlistRequest) ApiCreateCompWatchlistRequest {
+	r.createCompWatchlistRequest = &createCompWatchlistRequest
+	return r
+}
 
 func (r ApiCreateCompWatchlistRequest) Execute() (*ListCompWatchlistsItem, *http.Response, error) {
 	return r.ApiService.CreateCompWatchlistExecute(r)
@@ -70,9 +75,12 @@ func (a *CompWatchlistsApiService) CreateCompWatchlistExecute(r ApiCreateCompWat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCompWatchlistRequest == nil {
+		return localVarReturnValue, nil, reportError("createCompWatchlistRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +96,8 @@ func (a *CompWatchlistsApiService) CreateCompWatchlistExecute(r ApiCreateCompWat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCompWatchlistRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

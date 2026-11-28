@@ -27,6 +27,167 @@ var (
 // ChannelInventoryApiService ChannelInventoryApi service
 type ChannelInventoryApiService service
 
+type ApiDeleteChannelAccountSettingRequest struct {
+	ctx context.Context
+	ApiService *ChannelInventoryApiService
+	accountId string
+}
+
+
+func (r ApiDeleteChannelAccountSettingRequest) Execute() (*ListChannelAccountsItem, *http.Response, error) {
+	return r.ApiService.DeleteChannelAccountSettingExecute(r)
+}
+
+/*
+DeleteChannelAccountSetting Reset a platform account's settings in the store to the defaults (no cap, no buffer, sync on, end on sell-out, republish automatically).
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param accountId
+ @return ApiDeleteChannelAccountSettingRequest
+*/
+func (a *ChannelInventoryApiService) DeleteChannelAccountSetting(ctx context.Context, accountId string) ApiDeleteChannelAccountSettingRequest {
+	return ApiDeleteChannelAccountSettingRequest{
+		ApiService: a,
+		ctx: ctx,
+		accountId: accountId,
+	}
+}
+
+// Execute executes the request
+//  @return ListChannelAccountsItem
+func (a *ChannelInventoryApiService) DeleteChannelAccountSettingExecute(r ApiDeleteChannelAccountSettingRequest) (*ListChannelAccountsItem, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListChannelAccountsItem
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ChannelInventoryApiService.DeleteChannelAccountSetting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/channel-accounts/{accountId}/settings"
+	localVarPath = strings.Replace(localVarPath, "{"+"accountId"+"}", url.PathEscape(parameterToString(r.accountId, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiDeleteChannelInventoryRequest struct {
 	ctx context.Context
 	ApiService *ChannelInventoryApiService
@@ -35,17 +196,19 @@ type ApiDeleteChannelInventoryRequest struct {
 }
 
 
-func (r ApiDeleteChannelInventoryRequest) Execute() (*ListChannelInventoryItem, *http.Response, error) {
+func (r ApiDeleteChannelInventoryRequest) Execute() (*ListChannelAccountsItem, *http.Response, error) {
 	return r.ApiService.DeleteChannelInventoryExecute(r)
 }
 
 /*
-DeleteChannelInventory Reset a channel's inventory controls to the default (no cap, no buffer, sync on, end on sell-out).
+DeleteChannelInventory Deprecated alias of DELETE /api/v1/channel-accounts/:accountId/settings (removed next release).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param platform
  @param slot
  @return ApiDeleteChannelInventoryRequest
+
+Deprecated
 */
 func (a *ChannelInventoryApiService) DeleteChannelInventory(ctx context.Context, platform string, slot int32) ApiDeleteChannelInventoryRequest {
 	return ApiDeleteChannelInventoryRequest{
@@ -57,13 +220,14 @@ func (a *ChannelInventoryApiService) DeleteChannelInventory(ctx context.Context,
 }
 
 // Execute executes the request
-//  @return ListChannelInventoryItem
-func (a *ChannelInventoryApiService) DeleteChannelInventoryExecute(r ApiDeleteChannelInventoryRequest) (*ListChannelInventoryItem, *http.Response, error) {
+//  @return ListChannelAccountsItem
+// Deprecated
+func (a *ChannelInventoryApiService) DeleteChannelInventoryExecute(r ApiDeleteChannelInventoryRequest) (*ListChannelAccountsItem, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ListChannelInventoryItem
+		localVarReturnValue  *ListChannelAccountsItem
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ChannelInventoryApiService.DeleteChannelInventory")
@@ -195,6 +359,167 @@ func (a *ChannelInventoryApiService) DeleteChannelInventoryExecute(r ApiDeleteCh
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiGetChannelAccountSettingRequest struct {
+	ctx context.Context
+	ApiService *ChannelInventoryApiService
+	accountId string
+}
+
+
+func (r ApiGetChannelAccountSettingRequest) Execute() (*ListChannelAccountsItem, *http.Response, error) {
+	return r.ApiService.GetChannelAccountSettingExecute(r)
+}
+
+/*
+GetChannelAccountSetting Get one platform account's inventory and restock settings in the store.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param accountId
+ @return ApiGetChannelAccountSettingRequest
+*/
+func (a *ChannelInventoryApiService) GetChannelAccountSetting(ctx context.Context, accountId string) ApiGetChannelAccountSettingRequest {
+	return ApiGetChannelAccountSettingRequest{
+		ApiService: a,
+		ctx: ctx,
+		accountId: accountId,
+	}
+}
+
+// Execute executes the request
+//  @return ListChannelAccountsItem
+func (a *ChannelInventoryApiService) GetChannelAccountSettingExecute(r ApiGetChannelAccountSettingRequest) (*ListChannelAccountsItem, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListChannelAccountsItem
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ChannelInventoryApiService.GetChannelAccountSetting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/channel-accounts/{accountId}/settings"
+	localVarPath = strings.Replace(localVarPath, "{"+"accountId"+"}", url.PathEscape(parameterToString(r.accountId, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiGetChannelInventoryRequest struct {
 	ctx context.Context
 	ApiService *ChannelInventoryApiService
@@ -203,17 +528,19 @@ type ApiGetChannelInventoryRequest struct {
 }
 
 
-func (r ApiGetChannelInventoryRequest) Execute() (*ListChannelInventoryItem, *http.Response, error) {
+func (r ApiGetChannelInventoryRequest) Execute() (*ListChannelAccountsItem, *http.Response, error) {
 	return r.ApiService.GetChannelInventoryExecute(r)
 }
 
 /*
-GetChannelInventory Get one channel's inventory controls.
+GetChannelInventory Deprecated alias of GET /api/v1/channel-accounts/:accountId/settings (removed next release).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param platform
  @param slot
  @return ApiGetChannelInventoryRequest
+
+Deprecated
 */
 func (a *ChannelInventoryApiService) GetChannelInventory(ctx context.Context, platform string, slot int32) ApiGetChannelInventoryRequest {
 	return ApiGetChannelInventoryRequest{
@@ -225,13 +552,14 @@ func (a *ChannelInventoryApiService) GetChannelInventory(ctx context.Context, pl
 }
 
 // Execute executes the request
-//  @return ListChannelInventoryItem
-func (a *ChannelInventoryApiService) GetChannelInventoryExecute(r ApiGetChannelInventoryRequest) (*ListChannelInventoryItem, *http.Response, error) {
+//  @return ListChannelAccountsItem
+// Deprecated
+func (a *ChannelInventoryApiService) GetChannelInventoryExecute(r ApiGetChannelInventoryRequest) (*ListChannelAccountsItem, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ListChannelInventoryItem
+		localVarReturnValue  *ListChannelAccountsItem
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ChannelInventoryApiService.GetChannelInventory")
@@ -363,21 +691,180 @@ func (a *ChannelInventoryApiService) GetChannelInventoryExecute(r ApiGetChannelI
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiListChannelAccountsRequest struct {
+	ctx context.Context
+	ApiService *ChannelInventoryApiService
+}
+
+
+func (r ApiListChannelAccountsRequest) Execute() (*ListChannelAccountsResponse, *http.Response, error) {
+	return r.ApiService.ListChannelAccountsExecute(r)
+}
+
+/*
+ListChannelAccounts List every platform account of the store with its inventory and restock settings.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiListChannelAccountsRequest
+*/
+func (a *ChannelInventoryApiService) ListChannelAccounts(ctx context.Context) ApiListChannelAccountsRequest {
+	return ApiListChannelAccountsRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return ListChannelAccountsResponse
+func (a *ChannelInventoryApiService) ListChannelAccountsExecute(r ApiListChannelAccountsRequest) (*ListChannelAccountsResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListChannelAccountsResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ChannelInventoryApiService.ListChannelAccounts")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/channel-accounts"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiListChannelInventoryRequest struct {
 	ctx context.Context
 	ApiService *ChannelInventoryApiService
 }
 
 
-func (r ApiListChannelInventoryRequest) Execute() (*ListChannelInventoryResponse, *http.Response, error) {
+func (r ApiListChannelInventoryRequest) Execute() (*ListChannelAccountsResponse, *http.Response, error) {
 	return r.ApiService.ListChannelInventoryExecute(r)
 }
 
 /*
-ListChannelInventory List every sales channel with its inventory controls (cap, buffer, sync, out-of-stock action, exclusions).
+ListChannelInventory Deprecated alias of GET /api/v1/channel-accounts (removed next release).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiListChannelInventoryRequest
+
+Deprecated
 */
 func (a *ChannelInventoryApiService) ListChannelInventory(ctx context.Context) ApiListChannelInventoryRequest {
 	return ApiListChannelInventoryRequest{
@@ -387,13 +874,14 @@ func (a *ChannelInventoryApiService) ListChannelInventory(ctx context.Context) A
 }
 
 // Execute executes the request
-//  @return ListChannelInventoryResponse
-func (a *ChannelInventoryApiService) ListChannelInventoryExecute(r ApiListChannelInventoryRequest) (*ListChannelInventoryResponse, *http.Response, error) {
+//  @return ListChannelAccountsResponse
+// Deprecated
+func (a *ChannelInventoryApiService) ListChannelInventoryExecute(r ApiListChannelInventoryRequest) (*ListChannelAccountsResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ListChannelInventoryResponse
+		localVarReturnValue  *ListChannelAccountsResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ChannelInventoryApiService.ListChannelInventory")
@@ -520,25 +1008,203 @@ func (a *ChannelInventoryApiService) ListChannelInventoryExecute(r ApiListChanne
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiUpdateChannelAccountSettingRequest struct {
+	ctx context.Context
+	ApiService *ChannelInventoryApiService
+	accountId string
+	updateChannelInventoryRequest *UpdateChannelInventoryRequest
+}
+
+func (r ApiUpdateChannelAccountSettingRequest) UpdateChannelInventoryRequest(updateChannelInventoryRequest UpdateChannelInventoryRequest) ApiUpdateChannelAccountSettingRequest {
+	r.updateChannelInventoryRequest = &updateChannelInventoryRequest
+	return r
+}
+
+func (r ApiUpdateChannelAccountSettingRequest) Execute() (*ListChannelAccountsItem, *http.Response, error) {
+	return r.ApiService.UpdateChannelAccountSettingExecute(r)
+}
+
+/*
+UpdateChannelAccountSetting Set a platform account's quantity cap, buffer, sync toggle, out-of-stock action, exclusions and restock auto-republish in the store (merge write).
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param accountId
+ @return ApiUpdateChannelAccountSettingRequest
+*/
+func (a *ChannelInventoryApiService) UpdateChannelAccountSetting(ctx context.Context, accountId string) ApiUpdateChannelAccountSettingRequest {
+	return ApiUpdateChannelAccountSettingRequest{
+		ApiService: a,
+		ctx: ctx,
+		accountId: accountId,
+	}
+}
+
+// Execute executes the request
+//  @return ListChannelAccountsItem
+func (a *ChannelInventoryApiService) UpdateChannelAccountSettingExecute(r ApiUpdateChannelAccountSettingRequest) (*ListChannelAccountsItem, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListChannelAccountsItem
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ChannelInventoryApiService.UpdateChannelAccountSetting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/channel-accounts/{accountId}/settings"
+	localVarPath = strings.Replace(localVarPath, "{"+"accountId"+"}", url.PathEscape(parameterToString(r.accountId, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.updateChannelInventoryRequest == nil {
+		return localVarReturnValue, nil, reportError("updateChannelInventoryRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.updateChannelInventoryRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiUpdateChannelInventoryRequest struct {
 	ctx context.Context
 	ApiService *ChannelInventoryApiService
 	platform string
 	slot int32
+	updateChannelInventoryRequest *UpdateChannelInventoryRequest
 }
 
+func (r ApiUpdateChannelInventoryRequest) UpdateChannelInventoryRequest(updateChannelInventoryRequest UpdateChannelInventoryRequest) ApiUpdateChannelInventoryRequest {
+	r.updateChannelInventoryRequest = &updateChannelInventoryRequest
+	return r
+}
 
-func (r ApiUpdateChannelInventoryRequest) Execute() (*ListChannelInventoryItem, *http.Response, error) {
+func (r ApiUpdateChannelInventoryRequest) Execute() (*ListChannelAccountsItem, *http.Response, error) {
 	return r.ApiService.UpdateChannelInventoryExecute(r)
 }
 
 /*
-UpdateChannelInventory Set a channel's quantity cap, buffer, sync toggle, out-of-stock action and exclusion lists (merge write).
+UpdateChannelInventory Deprecated alias of PUT /api/v1/channel-accounts/:accountId/settings (removed next release).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param platform
  @param slot
  @return ApiUpdateChannelInventoryRequest
+
+Deprecated
 */
 func (a *ChannelInventoryApiService) UpdateChannelInventory(ctx context.Context, platform string, slot int32) ApiUpdateChannelInventoryRequest {
 	return ApiUpdateChannelInventoryRequest{
@@ -550,13 +1216,14 @@ func (a *ChannelInventoryApiService) UpdateChannelInventory(ctx context.Context,
 }
 
 // Execute executes the request
-//  @return ListChannelInventoryItem
-func (a *ChannelInventoryApiService) UpdateChannelInventoryExecute(r ApiUpdateChannelInventoryRequest) (*ListChannelInventoryItem, *http.Response, error) {
+//  @return ListChannelAccountsItem
+// Deprecated
+func (a *ChannelInventoryApiService) UpdateChannelInventoryExecute(r ApiUpdateChannelInventoryRequest) (*ListChannelAccountsItem, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ListChannelInventoryItem
+		localVarReturnValue  *ListChannelAccountsItem
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ChannelInventoryApiService.UpdateChannelInventory")
@@ -574,9 +1241,12 @@ func (a *ChannelInventoryApiService) UpdateChannelInventoryExecute(r ApiUpdateCh
 	if r.slot < 1 {
 		return localVarReturnValue, nil, reportError("slot must be greater than 1")
 	}
+	if r.updateChannelInventoryRequest == nil {
+		return localVarReturnValue, nil, reportError("updateChannelInventoryRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -592,6 +1262,8 @@ func (a *ChannelInventoryApiService) UpdateChannelInventoryExecute(r ApiUpdateCh
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateChannelInventoryRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

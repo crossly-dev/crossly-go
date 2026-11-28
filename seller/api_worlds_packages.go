@@ -32,8 +32,13 @@ type ApiCreateWorldExperiencePlacePackageRequest struct {
 	ApiService *WorldsPackagesApiService
 	experienceId string
 	placeId string
+	createWorldExperiencePlacePackageRequest *CreateWorldExperiencePlacePackageRequest
 }
 
+func (r ApiCreateWorldExperiencePlacePackageRequest) CreateWorldExperiencePlacePackageRequest(createWorldExperiencePlacePackageRequest CreateWorldExperiencePlacePackageRequest) ApiCreateWorldExperiencePlacePackageRequest {
+	r.createWorldExperiencePlacePackageRequest = &createWorldExperiencePlacePackageRequest
+	return r
+}
 
 func (r ApiCreateWorldExperiencePlacePackageRequest) Execute() (*CreateWorldExperiencePlacePackageResponse, *http.Response, error) {
 	return r.ApiService.CreateWorldExperiencePlacePackageExecute(r)
@@ -80,7 +85,7 @@ func (a *WorldsPackagesApiService) CreateWorldExperiencePlacePackageExecute(r Ap
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -96,6 +101,8 @@ func (a *WorldsPackagesApiService) CreateWorldExperiencePlacePackageExecute(r Ap
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWorldExperiencePlacePackageRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -198,8 +205,13 @@ type ApiCreateWorldExperiencePlacePackageUpdateRequest struct {
 	experienceId string
 	placeId string
 	nodeId string
+	createWorldExperiencePlacePackageUpdateRequest *CreateWorldExperiencePlacePackageUpdateRequest
 }
 
+func (r ApiCreateWorldExperiencePlacePackageUpdateRequest) CreateWorldExperiencePlacePackageUpdateRequest(createWorldExperiencePlacePackageUpdateRequest CreateWorldExperiencePlacePackageUpdateRequest) ApiCreateWorldExperiencePlacePackageUpdateRequest {
+	r.createWorldExperiencePlacePackageUpdateRequest = &createWorldExperiencePlacePackageUpdateRequest
+	return r
+}
 
 func (r ApiCreateWorldExperiencePlacePackageUpdateRequest) Execute() (*CreateWorldExperiencePlacePackageUpdateResponse, *http.Response, error) {
 	return r.ApiService.CreateWorldExperiencePlacePackageUpdateExecute(r)
@@ -249,7 +261,7 @@ func (a *WorldsPackagesApiService) CreateWorldExperiencePlacePackageUpdateExecut
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -265,6 +277,8 @@ func (a *WorldsPackagesApiService) CreateWorldExperiencePlacePackageUpdateExecut
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWorldExperiencePlacePackageUpdateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -364,8 +378,13 @@ func (a *WorldsPackagesApiService) CreateWorldExperiencePlacePackageUpdateExecut
 type ApiCreateWorldPackageRequest struct {
 	ctx context.Context
 	ApiService *WorldsPackagesApiService
+	createWorldPackageRequest *CreateWorldPackageRequest
 }
 
+func (r ApiCreateWorldPackageRequest) CreateWorldPackageRequest(createWorldPackageRequest CreateWorldPackageRequest) ApiCreateWorldPackageRequest {
+	r.createWorldPackageRequest = &createWorldPackageRequest
+	return r
+}
 
 func (r ApiCreateWorldPackageRequest) Execute() (*GetWorldPackageResponse, *http.Response, error) {
 	return r.ApiService.CreateWorldPackageExecute(r)
@@ -406,7 +425,7 @@ func (a *WorldsPackagesApiService) CreateWorldPackageExecute(r ApiCreateWorldPac
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -422,6 +441,8 @@ func (a *WorldsPackagesApiService) CreateWorldPackageExecute(r ApiCreateWorldPac
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWorldPackageRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -522,8 +543,13 @@ type ApiCreateWorldPackageToolboxRequest struct {
 	ctx context.Context
 	ApiService *WorldsPackagesApiService
 	packageId string
+	createWorldPackageToolboxRequest *CreateWorldPackageToolboxRequest
 }
 
+func (r ApiCreateWorldPackageToolboxRequest) CreateWorldPackageToolboxRequest(createWorldPackageToolboxRequest CreateWorldPackageToolboxRequest) ApiCreateWorldPackageToolboxRequest {
+	r.createWorldPackageToolboxRequest = &createWorldPackageToolboxRequest
+	return r
+}
 
 func (r ApiCreateWorldPackageToolboxRequest) Execute() (*CreateWorldPackageToolboxResponse, *http.Response, error) {
 	return r.ApiService.CreateWorldPackageToolboxExecute(r)
@@ -567,7 +593,7 @@ func (a *WorldsPackagesApiService) CreateWorldPackageToolboxExecute(r ApiCreateW
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -583,6 +609,8 @@ func (a *WorldsPackagesApiService) CreateWorldPackageToolboxExecute(r ApiCreateW
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWorldPackageToolboxRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -683,8 +711,13 @@ type ApiCreateWorldPackageVersionRequest struct {
 	ctx context.Context
 	ApiService *WorldsPackagesApiService
 	packageId string
+	createWorldPackageVersionRequest *CreateWorldPackageVersionRequest
 }
 
+func (r ApiCreateWorldPackageVersionRequest) CreateWorldPackageVersionRequest(createWorldPackageVersionRequest CreateWorldPackageVersionRequest) ApiCreateWorldPackageVersionRequest {
+	r.createWorldPackageVersionRequest = &createWorldPackageVersionRequest
+	return r
+}
 
 func (r ApiCreateWorldPackageVersionRequest) Execute() (*CreateWorldPackageVersionResponse, *http.Response, error) {
 	return r.ApiService.CreateWorldPackageVersionExecute(r)
@@ -728,7 +761,7 @@ func (a *WorldsPackagesApiService) CreateWorldPackageVersionExecute(r ApiCreateW
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -744,6 +777,8 @@ func (a *WorldsPackagesApiService) CreateWorldPackageVersionExecute(r ApiCreateW
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWorldPackageVersionRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1495,8 +1530,13 @@ func (a *WorldsPackagesApiService) ListWorldExperiencePlacePackagesExecute(r Api
 type ApiListWorldPackagesRequest struct {
 	ctx context.Context
 	ApiService *WorldsPackagesApiService
+	archived *string
 }
 
+func (r ApiListWorldPackagesRequest) Archived(archived string) ApiListWorldPackagesRequest {
+	r.archived = &archived
+	return r
+}
 
 func (r ApiListWorldPackagesRequest) Execute() (*ListWorldPackagesResponse, *http.Response, error) {
 	return r.ApiService.ListWorldPackagesExecute(r)
@@ -1536,6 +1576,9 @@ func (a *WorldsPackagesApiService) ListWorldPackagesExecute(r ApiListWorldPackag
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.archived != nil {
+		localVarQueryParams.Add("archived", parameterToString(*r.archived, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1655,8 +1698,13 @@ type ApiUpdateWorldExperiencePlacePackageRequest struct {
 	experienceId string
 	placeId string
 	nodeId string
+	updateWorldExperiencePlacePackageRequest *UpdateWorldExperiencePlacePackageRequest
 }
 
+func (r ApiUpdateWorldExperiencePlacePackageRequest) UpdateWorldExperiencePlacePackageRequest(updateWorldExperiencePlacePackageRequest UpdateWorldExperiencePlacePackageRequest) ApiUpdateWorldExperiencePlacePackageRequest {
+	r.updateWorldExperiencePlacePackageRequest = &updateWorldExperiencePlacePackageRequest
+	return r
+}
 
 func (r ApiUpdateWorldExperiencePlacePackageRequest) Execute() (*UpdateWorldExperiencePlacePackageResponse, *http.Response, error) {
 	return r.ApiService.UpdateWorldExperiencePlacePackageExecute(r)
@@ -1706,7 +1754,7 @@ func (a *WorldsPackagesApiService) UpdateWorldExperiencePlacePackageExecute(r Ap
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1722,6 +1770,8 @@ func (a *WorldsPackagesApiService) UpdateWorldExperiencePlacePackageExecute(r Ap
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWorldExperiencePlacePackageRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1822,8 +1872,13 @@ type ApiUpdateWorldPackageRequest struct {
 	ctx context.Context
 	ApiService *WorldsPackagesApiService
 	packageId string
+	updateWorldPackageRequest *UpdateWorldPackageRequest
 }
 
+func (r ApiUpdateWorldPackageRequest) UpdateWorldPackageRequest(updateWorldPackageRequest UpdateWorldPackageRequest) ApiUpdateWorldPackageRequest {
+	r.updateWorldPackageRequest = &updateWorldPackageRequest
+	return r
+}
 
 func (r ApiUpdateWorldPackageRequest) Execute() (*DeleteWorldPackageResponse, *http.Response, error) {
 	return r.ApiService.UpdateWorldPackageExecute(r)
@@ -1867,7 +1922,7 @@ func (a *WorldsPackagesApiService) UpdateWorldPackageExecute(r ApiUpdateWorldPac
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1883,6 +1938,8 @@ func (a *WorldsPackagesApiService) UpdateWorldPackageExecute(r ApiUpdateWorldPac
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateWorldPackageRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

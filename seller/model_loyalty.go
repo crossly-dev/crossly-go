@@ -586,6 +586,231 @@ func (v *NullableCreateLoyaltyAirdropPrepareResponseDataOneOfTxs) UnmarshalJSON(
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateLoyaltyAirdropSubmitRequest struct for CreateLoyaltyAirdropSubmitRequest
+type CreateLoyaltyAirdropSubmitRequest struct {
+	TxHash *string `json:"txHash,omitempty"`
+	Signatures []string `json:"signatures,omitempty"`
+}
+
+// NewCreateLoyaltyAirdropSubmitRequest instantiates a new CreateLoyaltyAirdropSubmitRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateLoyaltyAirdropSubmitRequest() *CreateLoyaltyAirdropSubmitRequest {
+	this := CreateLoyaltyAirdropSubmitRequest{}
+	return &this
+}
+
+// NewCreateLoyaltyAirdropSubmitRequestWithDefaults instantiates a new CreateLoyaltyAirdropSubmitRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateLoyaltyAirdropSubmitRequestWithDefaults() *CreateLoyaltyAirdropSubmitRequest {
+	this := CreateLoyaltyAirdropSubmitRequest{}
+	return &this
+}
+
+// GetTxHash returns the TxHash field value if set, zero value otherwise.
+func (o *CreateLoyaltyAirdropSubmitRequest) GetTxHash() string {
+	if o == nil || o.TxHash == nil {
+		var ret string
+		return ret
+	}
+	return *o.TxHash
+}
+
+// GetTxHashOk returns a tuple with the TxHash field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateLoyaltyAirdropSubmitRequest) GetTxHashOk() (*string, bool) {
+	if o == nil || o.TxHash == nil {
+		return nil, false
+	}
+	return o.TxHash, true
+}
+
+// HasTxHash returns a boolean if a field has been set.
+func (o *CreateLoyaltyAirdropSubmitRequest) HasTxHash() bool {
+	if o != nil && o.TxHash != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTxHash gets a reference to the given string and assigns it to the TxHash field.
+func (o *CreateLoyaltyAirdropSubmitRequest) SetTxHash(v string) {
+	o.TxHash = &v
+}
+
+// GetSignatures returns the Signatures field value if set, zero value otherwise.
+func (o *CreateLoyaltyAirdropSubmitRequest) GetSignatures() []string {
+	if o == nil || o.Signatures == nil {
+		var ret []string
+		return ret
+	}
+	return o.Signatures
+}
+
+// GetSignaturesOk returns a tuple with the Signatures field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateLoyaltyAirdropSubmitRequest) GetSignaturesOk() ([]string, bool) {
+	if o == nil || o.Signatures == nil {
+		return nil, false
+	}
+	return o.Signatures, true
+}
+
+// HasSignatures returns a boolean if a field has been set.
+func (o *CreateLoyaltyAirdropSubmitRequest) HasSignatures() bool {
+	if o != nil && o.Signatures != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSignatures gets a reference to the given []string and assigns it to the Signatures field.
+func (o *CreateLoyaltyAirdropSubmitRequest) SetSignatures(v []string) {
+	o.Signatures = v
+}
+
+func (o CreateLoyaltyAirdropSubmitRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.TxHash != nil {
+		toSerialize["txHash"] = o.TxHash
+	}
+	if o.Signatures != nil {
+		toSerialize["signatures"] = o.Signatures
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateLoyaltyAirdropSubmitRequest struct {
+	value *CreateLoyaltyAirdropSubmitRequest
+	isSet bool
+}
+
+func (v NullableCreateLoyaltyAirdropSubmitRequest) Get() *CreateLoyaltyAirdropSubmitRequest {
+	return v.value
+}
+
+func (v *NullableCreateLoyaltyAirdropSubmitRequest) Set(val *CreateLoyaltyAirdropSubmitRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateLoyaltyAirdropSubmitRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateLoyaltyAirdropSubmitRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateLoyaltyAirdropSubmitRequest(val *CreateLoyaltyAirdropSubmitRequest) *NullableCreateLoyaltyAirdropSubmitRequest {
+	return &NullableCreateLoyaltyAirdropSubmitRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateLoyaltyAirdropSubmitRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateLoyaltyAirdropSubmitRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateLoyaltyProgramInviteRequest struct for CreateLoyaltyProgramInviteRequest
+type CreateLoyaltyProgramInviteRequest struct {
+	BuyerUserIds []string `json:"buyerUserIds"`
+}
+
+// NewCreateLoyaltyProgramInviteRequest instantiates a new CreateLoyaltyProgramInviteRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateLoyaltyProgramInviteRequest(buyerUserIds []string) *CreateLoyaltyProgramInviteRequest {
+	this := CreateLoyaltyProgramInviteRequest{}
+	this.BuyerUserIds = buyerUserIds
+	return &this
+}
+
+// NewCreateLoyaltyProgramInviteRequestWithDefaults instantiates a new CreateLoyaltyProgramInviteRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateLoyaltyProgramInviteRequestWithDefaults() *CreateLoyaltyProgramInviteRequest {
+	this := CreateLoyaltyProgramInviteRequest{}
+	return &this
+}
+
+// GetBuyerUserIds returns the BuyerUserIds field value
+func (o *CreateLoyaltyProgramInviteRequest) GetBuyerUserIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.BuyerUserIds
+}
+
+// GetBuyerUserIdsOk returns a tuple with the BuyerUserIds field value
+// and a boolean to check if the value has been set.
+func (o *CreateLoyaltyProgramInviteRequest) GetBuyerUserIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.BuyerUserIds, true
+}
+
+// SetBuyerUserIds sets field value
+func (o *CreateLoyaltyProgramInviteRequest) SetBuyerUserIds(v []string) {
+	o.BuyerUserIds = v
+}
+
+func (o CreateLoyaltyProgramInviteRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["buyerUserIds"] = o.BuyerUserIds
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateLoyaltyProgramInviteRequest struct {
+	value *CreateLoyaltyProgramInviteRequest
+	isSet bool
+}
+
+func (v NullableCreateLoyaltyProgramInviteRequest) Get() *CreateLoyaltyProgramInviteRequest {
+	return v.value
+}
+
+func (v *NullableCreateLoyaltyProgramInviteRequest) Set(val *CreateLoyaltyProgramInviteRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateLoyaltyProgramInviteRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateLoyaltyProgramInviteRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateLoyaltyProgramInviteRequest(val *CreateLoyaltyProgramInviteRequest) *NullableCreateLoyaltyProgramInviteRequest {
+	return &NullableCreateLoyaltyProgramInviteRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateLoyaltyProgramInviteRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateLoyaltyProgramInviteRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateLoyaltyProgramInviteResponse struct for CreateLoyaltyProgramInviteResponse
 type CreateLoyaltyProgramInviteResponse struct {
 	Data CreateLoyaltyProgramInviteResponseData `json:"data"`
@@ -764,6 +989,534 @@ func (v NullableCreateLoyaltyProgramInviteResponseData) MarshalJSON() ([]byte, e
 }
 
 func (v *NullableCreateLoyaltyProgramInviteResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateLoyaltyProgramMemberOverrideRequest struct for CreateLoyaltyProgramMemberOverrideRequest
+type CreateLoyaltyProgramMemberOverrideRequest struct {
+	TierId NullableString `json:"tierId"`
+	Reason NullableString `json:"reason,omitempty"`
+}
+
+// NewCreateLoyaltyProgramMemberOverrideRequest instantiates a new CreateLoyaltyProgramMemberOverrideRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateLoyaltyProgramMemberOverrideRequest(tierId NullableString) *CreateLoyaltyProgramMemberOverrideRequest {
+	this := CreateLoyaltyProgramMemberOverrideRequest{}
+	this.TierId = tierId
+	return &this
+}
+
+// NewCreateLoyaltyProgramMemberOverrideRequestWithDefaults instantiates a new CreateLoyaltyProgramMemberOverrideRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateLoyaltyProgramMemberOverrideRequestWithDefaults() *CreateLoyaltyProgramMemberOverrideRequest {
+	this := CreateLoyaltyProgramMemberOverrideRequest{}
+	return &this
+}
+
+// GetTierId returns the TierId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *CreateLoyaltyProgramMemberOverrideRequest) GetTierId() string {
+	if o == nil || o.TierId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.TierId.Get()
+}
+
+// GetTierIdOk returns a tuple with the TierId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateLoyaltyProgramMemberOverrideRequest) GetTierIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.TierId.Get(), o.TierId.IsSet()
+}
+
+// SetTierId sets field value
+func (o *CreateLoyaltyProgramMemberOverrideRequest) SetTierId(v string) {
+	o.TierId.Set(&v)
+}
+
+// GetReason returns the Reason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateLoyaltyProgramMemberOverrideRequest) GetReason() string {
+	if o == nil || o.Reason.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Reason.Get()
+}
+
+// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateLoyaltyProgramMemberOverrideRequest) GetReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Reason.Get(), o.Reason.IsSet()
+}
+
+// HasReason returns a boolean if a field has been set.
+func (o *CreateLoyaltyProgramMemberOverrideRequest) HasReason() bool {
+	if o != nil && o.Reason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReason gets a reference to the given NullableString and assigns it to the Reason field.
+func (o *CreateLoyaltyProgramMemberOverrideRequest) SetReason(v string) {
+	o.Reason.Set(&v)
+}
+// SetReasonNil sets the value for Reason to be an explicit nil
+func (o *CreateLoyaltyProgramMemberOverrideRequest) SetReasonNil() {
+	o.Reason.Set(nil)
+}
+
+// UnsetReason ensures that no value is present for Reason, not even an explicit nil
+func (o *CreateLoyaltyProgramMemberOverrideRequest) UnsetReason() {
+	o.Reason.Unset()
+}
+
+func (o CreateLoyaltyProgramMemberOverrideRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["tierId"] = o.TierId.Get()
+	}
+	if o.Reason.IsSet() {
+		toSerialize["reason"] = o.Reason.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateLoyaltyProgramMemberOverrideRequest struct {
+	value *CreateLoyaltyProgramMemberOverrideRequest
+	isSet bool
+}
+
+func (v NullableCreateLoyaltyProgramMemberOverrideRequest) Get() *CreateLoyaltyProgramMemberOverrideRequest {
+	return v.value
+}
+
+func (v *NullableCreateLoyaltyProgramMemberOverrideRequest) Set(val *CreateLoyaltyProgramMemberOverrideRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateLoyaltyProgramMemberOverrideRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateLoyaltyProgramMemberOverrideRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateLoyaltyProgramMemberOverrideRequest(val *CreateLoyaltyProgramMemberOverrideRequest) *NullableCreateLoyaltyProgramMemberOverrideRequest {
+	return &NullableCreateLoyaltyProgramMemberOverrideRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateLoyaltyProgramMemberOverrideRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateLoyaltyProgramMemberOverrideRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateLoyaltyProgramMemberPointRequest struct for CreateLoyaltyProgramMemberPointRequest
+type CreateLoyaltyProgramMemberPointRequest struct {
+	Points float32 `json:"points"`
+}
+
+// NewCreateLoyaltyProgramMemberPointRequest instantiates a new CreateLoyaltyProgramMemberPointRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateLoyaltyProgramMemberPointRequest(points float32) *CreateLoyaltyProgramMemberPointRequest {
+	this := CreateLoyaltyProgramMemberPointRequest{}
+	this.Points = points
+	return &this
+}
+
+// NewCreateLoyaltyProgramMemberPointRequestWithDefaults instantiates a new CreateLoyaltyProgramMemberPointRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateLoyaltyProgramMemberPointRequestWithDefaults() *CreateLoyaltyProgramMemberPointRequest {
+	this := CreateLoyaltyProgramMemberPointRequest{}
+	return &this
+}
+
+// GetPoints returns the Points field value
+func (o *CreateLoyaltyProgramMemberPointRequest) GetPoints() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Points
+}
+
+// GetPointsOk returns a tuple with the Points field value
+// and a boolean to check if the value has been set.
+func (o *CreateLoyaltyProgramMemberPointRequest) GetPointsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Points, true
+}
+
+// SetPoints sets field value
+func (o *CreateLoyaltyProgramMemberPointRequest) SetPoints(v float32) {
+	o.Points = v
+}
+
+func (o CreateLoyaltyProgramMemberPointRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["points"] = o.Points
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateLoyaltyProgramMemberPointRequest struct {
+	value *CreateLoyaltyProgramMemberPointRequest
+	isSet bool
+}
+
+func (v NullableCreateLoyaltyProgramMemberPointRequest) Get() *CreateLoyaltyProgramMemberPointRequest {
+	return v.value
+}
+
+func (v *NullableCreateLoyaltyProgramMemberPointRequest) Set(val *CreateLoyaltyProgramMemberPointRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateLoyaltyProgramMemberPointRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateLoyaltyProgramMemberPointRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateLoyaltyProgramMemberPointRequest(val *CreateLoyaltyProgramMemberPointRequest) *NullableCreateLoyaltyProgramMemberPointRequest {
+	return &NullableCreateLoyaltyProgramMemberPointRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateLoyaltyProgramMemberPointRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateLoyaltyProgramMemberPointRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateLoyaltyProgramMemberPointResponse struct for CreateLoyaltyProgramMemberPointResponse
+type CreateLoyaltyProgramMemberPointResponse struct {
+	Data CreateLoyaltyProgramMemberPointResponseData `json:"data"`
+}
+
+// NewCreateLoyaltyProgramMemberPointResponse instantiates a new CreateLoyaltyProgramMemberPointResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateLoyaltyProgramMemberPointResponse(data CreateLoyaltyProgramMemberPointResponseData) *CreateLoyaltyProgramMemberPointResponse {
+	this := CreateLoyaltyProgramMemberPointResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewCreateLoyaltyProgramMemberPointResponseWithDefaults instantiates a new CreateLoyaltyProgramMemberPointResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateLoyaltyProgramMemberPointResponseWithDefaults() *CreateLoyaltyProgramMemberPointResponse {
+	this := CreateLoyaltyProgramMemberPointResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *CreateLoyaltyProgramMemberPointResponse) GetData() CreateLoyaltyProgramMemberPointResponseData {
+	if o == nil {
+		var ret CreateLoyaltyProgramMemberPointResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *CreateLoyaltyProgramMemberPointResponse) GetDataOk() (*CreateLoyaltyProgramMemberPointResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *CreateLoyaltyProgramMemberPointResponse) SetData(v CreateLoyaltyProgramMemberPointResponseData) {
+	o.Data = v
+}
+
+func (o CreateLoyaltyProgramMemberPointResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateLoyaltyProgramMemberPointResponse struct {
+	value *CreateLoyaltyProgramMemberPointResponse
+	isSet bool
+}
+
+func (v NullableCreateLoyaltyProgramMemberPointResponse) Get() *CreateLoyaltyProgramMemberPointResponse {
+	return v.value
+}
+
+func (v *NullableCreateLoyaltyProgramMemberPointResponse) Set(val *CreateLoyaltyProgramMemberPointResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateLoyaltyProgramMemberPointResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateLoyaltyProgramMemberPointResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateLoyaltyProgramMemberPointResponse(val *CreateLoyaltyProgramMemberPointResponse) *NullableCreateLoyaltyProgramMemberPointResponse {
+	return &NullableCreateLoyaltyProgramMemberPointResponse{value: val, isSet: true}
+}
+
+func (v NullableCreateLoyaltyProgramMemberPointResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateLoyaltyProgramMemberPointResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateLoyaltyProgramMemberPointResponseData struct for CreateLoyaltyProgramMemberPointResponseData
+type CreateLoyaltyProgramMemberPointResponseData struct {
+	Awarded bool `json:"awarded"`
+	ClubId string `json:"clubId"`
+	MemberId string `json:"memberId"`
+	Points float32 `json:"points"`
+	Balance float32 `json:"balance"`
+}
+
+// NewCreateLoyaltyProgramMemberPointResponseData instantiates a new CreateLoyaltyProgramMemberPointResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateLoyaltyProgramMemberPointResponseData(awarded bool, clubId string, memberId string, points float32, balance float32) *CreateLoyaltyProgramMemberPointResponseData {
+	this := CreateLoyaltyProgramMemberPointResponseData{}
+	this.Awarded = awarded
+	this.ClubId = clubId
+	this.MemberId = memberId
+	this.Points = points
+	this.Balance = balance
+	return &this
+}
+
+// NewCreateLoyaltyProgramMemberPointResponseDataWithDefaults instantiates a new CreateLoyaltyProgramMemberPointResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateLoyaltyProgramMemberPointResponseDataWithDefaults() *CreateLoyaltyProgramMemberPointResponseData {
+	this := CreateLoyaltyProgramMemberPointResponseData{}
+	return &this
+}
+
+// GetAwarded returns the Awarded field value
+func (o *CreateLoyaltyProgramMemberPointResponseData) GetAwarded() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Awarded
+}
+
+// GetAwardedOk returns a tuple with the Awarded field value
+// and a boolean to check if the value has been set.
+func (o *CreateLoyaltyProgramMemberPointResponseData) GetAwardedOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Awarded, true
+}
+
+// SetAwarded sets field value
+func (o *CreateLoyaltyProgramMemberPointResponseData) SetAwarded(v bool) {
+	o.Awarded = v
+}
+
+// GetClubId returns the ClubId field value
+func (o *CreateLoyaltyProgramMemberPointResponseData) GetClubId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ClubId
+}
+
+// GetClubIdOk returns a tuple with the ClubId field value
+// and a boolean to check if the value has been set.
+func (o *CreateLoyaltyProgramMemberPointResponseData) GetClubIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ClubId, true
+}
+
+// SetClubId sets field value
+func (o *CreateLoyaltyProgramMemberPointResponseData) SetClubId(v string) {
+	o.ClubId = v
+}
+
+// GetMemberId returns the MemberId field value
+func (o *CreateLoyaltyProgramMemberPointResponseData) GetMemberId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.MemberId
+}
+
+// GetMemberIdOk returns a tuple with the MemberId field value
+// and a boolean to check if the value has been set.
+func (o *CreateLoyaltyProgramMemberPointResponseData) GetMemberIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MemberId, true
+}
+
+// SetMemberId sets field value
+func (o *CreateLoyaltyProgramMemberPointResponseData) SetMemberId(v string) {
+	o.MemberId = v
+}
+
+// GetPoints returns the Points field value
+func (o *CreateLoyaltyProgramMemberPointResponseData) GetPoints() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Points
+}
+
+// GetPointsOk returns a tuple with the Points field value
+// and a boolean to check if the value has been set.
+func (o *CreateLoyaltyProgramMemberPointResponseData) GetPointsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Points, true
+}
+
+// SetPoints sets field value
+func (o *CreateLoyaltyProgramMemberPointResponseData) SetPoints(v float32) {
+	o.Points = v
+}
+
+// GetBalance returns the Balance field value
+func (o *CreateLoyaltyProgramMemberPointResponseData) GetBalance() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Balance
+}
+
+// GetBalanceOk returns a tuple with the Balance field value
+// and a boolean to check if the value has been set.
+func (o *CreateLoyaltyProgramMemberPointResponseData) GetBalanceOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Balance, true
+}
+
+// SetBalance sets field value
+func (o *CreateLoyaltyProgramMemberPointResponseData) SetBalance(v float32) {
+	o.Balance = v
+}
+
+func (o CreateLoyaltyProgramMemberPointResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["awarded"] = o.Awarded
+	}
+	if true {
+		toSerialize["clubId"] = o.ClubId
+	}
+	if true {
+		toSerialize["memberId"] = o.MemberId
+	}
+	if true {
+		toSerialize["points"] = o.Points
+	}
+	if true {
+		toSerialize["balance"] = o.Balance
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateLoyaltyProgramMemberPointResponseData struct {
+	value *CreateLoyaltyProgramMemberPointResponseData
+	isSet bool
+}
+
+func (v NullableCreateLoyaltyProgramMemberPointResponseData) Get() *CreateLoyaltyProgramMemberPointResponseData {
+	return v.value
+}
+
+func (v *NullableCreateLoyaltyProgramMemberPointResponseData) Set(val *CreateLoyaltyProgramMemberPointResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateLoyaltyProgramMemberPointResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateLoyaltyProgramMemberPointResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateLoyaltyProgramMemberPointResponseData(val *CreateLoyaltyProgramMemberPointResponseData) *NullableCreateLoyaltyProgramMemberPointResponseData {
+	return &NullableCreateLoyaltyProgramMemberPointResponseData{value: val, isSet: true}
+}
+
+func (v NullableCreateLoyaltyProgramMemberPointResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateLoyaltyProgramMemberPointResponseData) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1254,6 +2007,7 @@ type CreateLoyaltyTierResponseDataPerksItem struct {
 	ItemId *string `json:"itemId,omitempty"`
 	EventId *string `json:"eventId,omitempty"`
 	BonusBps *float32 `json:"bonusBps,omitempty"`
+	Days *float32 `json:"days,omitempty"`
 }
 
 // NewCreateLoyaltyTierResponseDataPerksItem instantiates a new CreateLoyaltyTierResponseDataPerksItem object
@@ -2078,6 +2832,38 @@ func (o *CreateLoyaltyTierResponseDataPerksItem) SetBonusBps(v float32) {
 	o.BonusBps = &v
 }
 
+// GetDays returns the Days field value if set, zero value otherwise.
+func (o *CreateLoyaltyTierResponseDataPerksItem) GetDays() float32 {
+	if o == nil || o.Days == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Days
+}
+
+// GetDaysOk returns a tuple with the Days field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateLoyaltyTierResponseDataPerksItem) GetDaysOk() (*float32, bool) {
+	if o == nil || o.Days == nil {
+		return nil, false
+	}
+	return o.Days, true
+}
+
+// HasDays returns a boolean if a field has been set.
+func (o *CreateLoyaltyTierResponseDataPerksItem) HasDays() bool {
+	if o != nil && o.Days != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDays gets a reference to the given float32 and assigns it to the Days field.
+func (o *CreateLoyaltyTierResponseDataPerksItem) SetDays(v float32) {
+	o.Days = &v
+}
+
 func (o CreateLoyaltyTierResponseDataPerksItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -2151,6 +2937,9 @@ func (o CreateLoyaltyTierResponseDataPerksItem) MarshalJSON() ([]byte, error) {
 	}
 	if o.BonusBps != nil {
 		toSerialize["bonusBps"] = o.BonusBps
+	}
+	if o.Days != nil {
+		toSerialize["days"] = o.Days
 	}
 	return json.Marshal(toSerialize)
 }
@@ -4101,17 +4890,19 @@ type GetLoyaltyProgramMemberResponseDataStanding struct {
 	SpendCents float32 `json:"spendCents"`
 	Orders float32 `json:"orders"`
 	Points float32 `json:"points"`
+	Balance float32 `json:"balance"`
 }
 
 // NewGetLoyaltyProgramMemberResponseDataStanding instantiates a new GetLoyaltyProgramMemberResponseDataStanding object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetLoyaltyProgramMemberResponseDataStanding(spendCents float32, orders float32, points float32) *GetLoyaltyProgramMemberResponseDataStanding {
+func NewGetLoyaltyProgramMemberResponseDataStanding(spendCents float32, orders float32, points float32, balance float32) *GetLoyaltyProgramMemberResponseDataStanding {
 	this := GetLoyaltyProgramMemberResponseDataStanding{}
 	this.SpendCents = spendCents
 	this.Orders = orders
 	this.Points = points
+	this.Balance = balance
 	return &this
 }
 
@@ -4195,6 +4986,30 @@ func (o *GetLoyaltyProgramMemberResponseDataStanding) SetPoints(v float32) {
 	o.Points = v
 }
 
+// GetBalance returns the Balance field value
+func (o *GetLoyaltyProgramMemberResponseDataStanding) GetBalance() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Balance
+}
+
+// GetBalanceOk returns a tuple with the Balance field value
+// and a boolean to check if the value has been set.
+func (o *GetLoyaltyProgramMemberResponseDataStanding) GetBalanceOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Balance, true
+}
+
+// SetBalance sets field value
+func (o *GetLoyaltyProgramMemberResponseDataStanding) SetBalance(v float32) {
+	o.Balance = v
+}
+
 func (o GetLoyaltyProgramMemberResponseDataStanding) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -4205,6 +5020,9 @@ func (o GetLoyaltyProgramMemberResponseDataStanding) MarshalJSON() ([]byte, erro
 	}
 	if true {
 		toSerialize["points"] = o.Points
+	}
+	if true {
+		toSerialize["balance"] = o.Balance
 	}
 	return json.Marshal(toSerialize)
 }
@@ -4735,6 +5553,9 @@ type GetLoyaltyProgramResponseData struct {
 	Downgrade string `json:"downgrade"`
 	GraceDays float32 `json:"graceDays"`
 	PaidMembership GetLoyaltyProgramResponseDataPaidMembership `json:"paidMembership"`
+	EarnRules GetLoyaltyProgramResponseDataEarnRules `json:"earnRules"`
+	// E3: the rewards shelf (edited on its own page, saved by ./rewards.ts).
+	Rewards []GetLoyaltyProgramResponseDataRewards `json:"rewards"`
 	EvaluatedAt NullableString `json:"evaluatedAt,omitempty"`
 	MemberCount float32 `json:"memberCount"`
 	Tiers []GetLoyaltyProgramResponseDataTiers `json:"tiers"`
@@ -4744,7 +5565,7 @@ type GetLoyaltyProgramResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetLoyaltyProgramResponseData(id string, name string, active bool, qualification string, window string, pointsPerDollar float32, joinMode string, downgrade string, graceDays float32, paidMembership GetLoyaltyProgramResponseDataPaidMembership, memberCount float32, tiers []GetLoyaltyProgramResponseDataTiers) *GetLoyaltyProgramResponseData {
+func NewGetLoyaltyProgramResponseData(id string, name string, active bool, qualification string, window string, pointsPerDollar float32, joinMode string, downgrade string, graceDays float32, paidMembership GetLoyaltyProgramResponseDataPaidMembership, earnRules GetLoyaltyProgramResponseDataEarnRules, rewards []GetLoyaltyProgramResponseDataRewards, memberCount float32, tiers []GetLoyaltyProgramResponseDataTiers) *GetLoyaltyProgramResponseData {
 	this := GetLoyaltyProgramResponseData{}
 	this.Id = id
 	this.Name = name
@@ -4756,6 +5577,8 @@ func NewGetLoyaltyProgramResponseData(id string, name string, active bool, quali
 	this.Downgrade = downgrade
 	this.GraceDays = graceDays
 	this.PaidMembership = paidMembership
+	this.EarnRules = earnRules
+	this.Rewards = rewards
 	this.MemberCount = memberCount
 	this.Tiers = tiers
 	return &this
@@ -5051,6 +5874,54 @@ func (o *GetLoyaltyProgramResponseData) SetPaidMembership(v GetLoyaltyProgramRes
 	o.PaidMembership = v
 }
 
+// GetEarnRules returns the EarnRules field value
+func (o *GetLoyaltyProgramResponseData) GetEarnRules() GetLoyaltyProgramResponseDataEarnRules {
+	if o == nil {
+		var ret GetLoyaltyProgramResponseDataEarnRules
+		return ret
+	}
+
+	return o.EarnRules
+}
+
+// GetEarnRulesOk returns a tuple with the EarnRules field value
+// and a boolean to check if the value has been set.
+func (o *GetLoyaltyProgramResponseData) GetEarnRulesOk() (*GetLoyaltyProgramResponseDataEarnRules, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EarnRules, true
+}
+
+// SetEarnRules sets field value
+func (o *GetLoyaltyProgramResponseData) SetEarnRules(v GetLoyaltyProgramResponseDataEarnRules) {
+	o.EarnRules = v
+}
+
+// GetRewards returns the Rewards field value
+func (o *GetLoyaltyProgramResponseData) GetRewards() []GetLoyaltyProgramResponseDataRewards {
+	if o == nil {
+		var ret []GetLoyaltyProgramResponseDataRewards
+		return ret
+	}
+
+	return o.Rewards
+}
+
+// GetRewardsOk returns a tuple with the Rewards field value
+// and a boolean to check if the value has been set.
+func (o *GetLoyaltyProgramResponseData) GetRewardsOk() ([]GetLoyaltyProgramResponseDataRewards, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Rewards, true
+}
+
+// SetRewards sets field value
+func (o *GetLoyaltyProgramResponseData) SetRewards(v []GetLoyaltyProgramResponseDataRewards) {
+	o.Rewards = v
+}
+
 // GetEvaluatedAt returns the EvaluatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *GetLoyaltyProgramResponseData) GetEvaluatedAt() string {
 	if o == nil || o.EvaluatedAt.Get() == nil {
@@ -5176,6 +6047,12 @@ func (o GetLoyaltyProgramResponseData) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["paidMembership"] = o.PaidMembership
 	}
+	if true {
+		toSerialize["earnRules"] = o.EarnRules
+	}
+	if true {
+		toSerialize["rewards"] = o.Rewards
+	}
 	if o.EvaluatedAt.IsSet() {
 		toSerialize["evaluatedAt"] = o.EvaluatedAt.Get()
 	}
@@ -5220,6 +6097,188 @@ func (v NullableGetLoyaltyProgramResponseData) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableGetLoyaltyProgramResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetLoyaltyProgramResponseDataEarnRules E2: points outside checkout.
+type GetLoyaltyProgramResponseDataEarnRules struct {
+	// Points for checking in at one of the seller's events (once per ticket).
+	CheckIn float32 `json:"checkIn"`
+	// Points for a verified purchase review with at least one photo (once per purchase).
+	PhotoReview float32 `json:"photoReview"`
+	// Points for each captured group-buy commitment (once per commitment).
+	GroupBuyCapture float32 `json:"groupBuyCapture"`
+	// Scavenger hunts may pay their prizes in this club's points.
+	HuntEnabled bool `json:"huntEnabled"`
+}
+
+// NewGetLoyaltyProgramResponseDataEarnRules instantiates a new GetLoyaltyProgramResponseDataEarnRules object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetLoyaltyProgramResponseDataEarnRules(checkIn float32, photoReview float32, groupBuyCapture float32, huntEnabled bool) *GetLoyaltyProgramResponseDataEarnRules {
+	this := GetLoyaltyProgramResponseDataEarnRules{}
+	this.CheckIn = checkIn
+	this.PhotoReview = photoReview
+	this.GroupBuyCapture = groupBuyCapture
+	this.HuntEnabled = huntEnabled
+	return &this
+}
+
+// NewGetLoyaltyProgramResponseDataEarnRulesWithDefaults instantiates a new GetLoyaltyProgramResponseDataEarnRules object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetLoyaltyProgramResponseDataEarnRulesWithDefaults() *GetLoyaltyProgramResponseDataEarnRules {
+	this := GetLoyaltyProgramResponseDataEarnRules{}
+	return &this
+}
+
+// GetCheckIn returns the CheckIn field value
+func (o *GetLoyaltyProgramResponseDataEarnRules) GetCheckIn() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.CheckIn
+}
+
+// GetCheckInOk returns a tuple with the CheckIn field value
+// and a boolean to check if the value has been set.
+func (o *GetLoyaltyProgramResponseDataEarnRules) GetCheckInOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CheckIn, true
+}
+
+// SetCheckIn sets field value
+func (o *GetLoyaltyProgramResponseDataEarnRules) SetCheckIn(v float32) {
+	o.CheckIn = v
+}
+
+// GetPhotoReview returns the PhotoReview field value
+func (o *GetLoyaltyProgramResponseDataEarnRules) GetPhotoReview() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PhotoReview
+}
+
+// GetPhotoReviewOk returns a tuple with the PhotoReview field value
+// and a boolean to check if the value has been set.
+func (o *GetLoyaltyProgramResponseDataEarnRules) GetPhotoReviewOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PhotoReview, true
+}
+
+// SetPhotoReview sets field value
+func (o *GetLoyaltyProgramResponseDataEarnRules) SetPhotoReview(v float32) {
+	o.PhotoReview = v
+}
+
+// GetGroupBuyCapture returns the GroupBuyCapture field value
+func (o *GetLoyaltyProgramResponseDataEarnRules) GetGroupBuyCapture() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.GroupBuyCapture
+}
+
+// GetGroupBuyCaptureOk returns a tuple with the GroupBuyCapture field value
+// and a boolean to check if the value has been set.
+func (o *GetLoyaltyProgramResponseDataEarnRules) GetGroupBuyCaptureOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.GroupBuyCapture, true
+}
+
+// SetGroupBuyCapture sets field value
+func (o *GetLoyaltyProgramResponseDataEarnRules) SetGroupBuyCapture(v float32) {
+	o.GroupBuyCapture = v
+}
+
+// GetHuntEnabled returns the HuntEnabled field value
+func (o *GetLoyaltyProgramResponseDataEarnRules) GetHuntEnabled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.HuntEnabled
+}
+
+// GetHuntEnabledOk returns a tuple with the HuntEnabled field value
+// and a boolean to check if the value has been set.
+func (o *GetLoyaltyProgramResponseDataEarnRules) GetHuntEnabledOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.HuntEnabled, true
+}
+
+// SetHuntEnabled sets field value
+func (o *GetLoyaltyProgramResponseDataEarnRules) SetHuntEnabled(v bool) {
+	o.HuntEnabled = v
+}
+
+func (o GetLoyaltyProgramResponseDataEarnRules) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["checkIn"] = o.CheckIn
+	}
+	if true {
+		toSerialize["photoReview"] = o.PhotoReview
+	}
+	if true {
+		toSerialize["groupBuyCapture"] = o.GroupBuyCapture
+	}
+	if true {
+		toSerialize["huntEnabled"] = o.HuntEnabled
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetLoyaltyProgramResponseDataEarnRules struct {
+	value *GetLoyaltyProgramResponseDataEarnRules
+	isSet bool
+}
+
+func (v NullableGetLoyaltyProgramResponseDataEarnRules) Get() *GetLoyaltyProgramResponseDataEarnRules {
+	return v.value
+}
+
+func (v *NullableGetLoyaltyProgramResponseDataEarnRules) Set(val *GetLoyaltyProgramResponseDataEarnRules) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetLoyaltyProgramResponseDataEarnRules) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetLoyaltyProgramResponseDataEarnRules) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetLoyaltyProgramResponseDataEarnRules(val *GetLoyaltyProgramResponseDataEarnRules) *NullableGetLoyaltyProgramResponseDataEarnRules {
+	return &NullableGetLoyaltyProgramResponseDataEarnRules{value: val, isSet: true}
+}
+
+func (v NullableGetLoyaltyProgramResponseDataEarnRules) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetLoyaltyProgramResponseDataEarnRules) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -5357,6 +6416,249 @@ func (v NullableGetLoyaltyProgramResponseDataPaidMembership) MarshalJSON() ([]by
 }
 
 func (v *NullableGetLoyaltyProgramResponseDataPaidMembership) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetLoyaltyProgramResponseDataRewards struct for GetLoyaltyProgramResponseDataRewards
+type GetLoyaltyProgramResponseDataRewards struct {
+	Id string `json:"id"`
+	PointsCost float32 `json:"pointsCost"`
+	// How many times one member may redeem it (null = no limit).
+	PerMemberLimit NullableFloat32 `json:"perMemberLimit,omitempty"`
+	// How many are left across every member (null = unlimited).
+	Stock NullableFloat32 `json:"stock,omitempty"`
+	Active bool `json:"active"`
+}
+
+// NewGetLoyaltyProgramResponseDataRewards instantiates a new GetLoyaltyProgramResponseDataRewards object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetLoyaltyProgramResponseDataRewards(id string, pointsCost float32, active bool) *GetLoyaltyProgramResponseDataRewards {
+	this := GetLoyaltyProgramResponseDataRewards{}
+	this.Id = id
+	this.PointsCost = pointsCost
+	this.Active = active
+	return &this
+}
+
+// NewGetLoyaltyProgramResponseDataRewardsWithDefaults instantiates a new GetLoyaltyProgramResponseDataRewards object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetLoyaltyProgramResponseDataRewardsWithDefaults() *GetLoyaltyProgramResponseDataRewards {
+	this := GetLoyaltyProgramResponseDataRewards{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *GetLoyaltyProgramResponseDataRewards) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *GetLoyaltyProgramResponseDataRewards) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *GetLoyaltyProgramResponseDataRewards) SetId(v string) {
+	o.Id = v
+}
+
+// GetPointsCost returns the PointsCost field value
+func (o *GetLoyaltyProgramResponseDataRewards) GetPointsCost() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PointsCost
+}
+
+// GetPointsCostOk returns a tuple with the PointsCost field value
+// and a boolean to check if the value has been set.
+func (o *GetLoyaltyProgramResponseDataRewards) GetPointsCostOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PointsCost, true
+}
+
+// SetPointsCost sets field value
+func (o *GetLoyaltyProgramResponseDataRewards) SetPointsCost(v float32) {
+	o.PointsCost = v
+}
+
+// GetPerMemberLimit returns the PerMemberLimit field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetLoyaltyProgramResponseDataRewards) GetPerMemberLimit() float32 {
+	if o == nil || o.PerMemberLimit.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PerMemberLimit.Get()
+}
+
+// GetPerMemberLimitOk returns a tuple with the PerMemberLimit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetLoyaltyProgramResponseDataRewards) GetPerMemberLimitOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PerMemberLimit.Get(), o.PerMemberLimit.IsSet()
+}
+
+// HasPerMemberLimit returns a boolean if a field has been set.
+func (o *GetLoyaltyProgramResponseDataRewards) HasPerMemberLimit() bool {
+	if o != nil && o.PerMemberLimit.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPerMemberLimit gets a reference to the given NullableFloat32 and assigns it to the PerMemberLimit field.
+func (o *GetLoyaltyProgramResponseDataRewards) SetPerMemberLimit(v float32) {
+	o.PerMemberLimit.Set(&v)
+}
+// SetPerMemberLimitNil sets the value for PerMemberLimit to be an explicit nil
+func (o *GetLoyaltyProgramResponseDataRewards) SetPerMemberLimitNil() {
+	o.PerMemberLimit.Set(nil)
+}
+
+// UnsetPerMemberLimit ensures that no value is present for PerMemberLimit, not even an explicit nil
+func (o *GetLoyaltyProgramResponseDataRewards) UnsetPerMemberLimit() {
+	o.PerMemberLimit.Unset()
+}
+
+// GetStock returns the Stock field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetLoyaltyProgramResponseDataRewards) GetStock() float32 {
+	if o == nil || o.Stock.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Stock.Get()
+}
+
+// GetStockOk returns a tuple with the Stock field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetLoyaltyProgramResponseDataRewards) GetStockOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Stock.Get(), o.Stock.IsSet()
+}
+
+// HasStock returns a boolean if a field has been set.
+func (o *GetLoyaltyProgramResponseDataRewards) HasStock() bool {
+	if o != nil && o.Stock.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStock gets a reference to the given NullableFloat32 and assigns it to the Stock field.
+func (o *GetLoyaltyProgramResponseDataRewards) SetStock(v float32) {
+	o.Stock.Set(&v)
+}
+// SetStockNil sets the value for Stock to be an explicit nil
+func (o *GetLoyaltyProgramResponseDataRewards) SetStockNil() {
+	o.Stock.Set(nil)
+}
+
+// UnsetStock ensures that no value is present for Stock, not even an explicit nil
+func (o *GetLoyaltyProgramResponseDataRewards) UnsetStock() {
+	o.Stock.Unset()
+}
+
+// GetActive returns the Active field value
+func (o *GetLoyaltyProgramResponseDataRewards) GetActive() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Active
+}
+
+// GetActiveOk returns a tuple with the Active field value
+// and a boolean to check if the value has been set.
+func (o *GetLoyaltyProgramResponseDataRewards) GetActiveOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Active, true
+}
+
+// SetActive sets field value
+func (o *GetLoyaltyProgramResponseDataRewards) SetActive(v bool) {
+	o.Active = v
+}
+
+func (o GetLoyaltyProgramResponseDataRewards) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["pointsCost"] = o.PointsCost
+	}
+	if o.PerMemberLimit.IsSet() {
+		toSerialize["perMemberLimit"] = o.PerMemberLimit.Get()
+	}
+	if o.Stock.IsSet() {
+		toSerialize["stock"] = o.Stock.Get()
+	}
+	if true {
+		toSerialize["active"] = o.Active
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetLoyaltyProgramResponseDataRewards struct {
+	value *GetLoyaltyProgramResponseDataRewards
+	isSet bool
+}
+
+func (v NullableGetLoyaltyProgramResponseDataRewards) Get() *GetLoyaltyProgramResponseDataRewards {
+	return v.value
+}
+
+func (v *NullableGetLoyaltyProgramResponseDataRewards) Set(val *GetLoyaltyProgramResponseDataRewards) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetLoyaltyProgramResponseDataRewards) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetLoyaltyProgramResponseDataRewards) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetLoyaltyProgramResponseDataRewards(val *GetLoyaltyProgramResponseDataRewards) *NullableGetLoyaltyProgramResponseDataRewards {
+	return &NullableGetLoyaltyProgramResponseDataRewards{value: val, isSet: true}
+}
+
+func (v NullableGetLoyaltyProgramResponseDataRewards) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetLoyaltyProgramResponseDataRewards) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -7422,6 +8724,378 @@ func (v *NullableListLoyaltyProgramInviteCandidatesResponse) UnmarshalJSON(src [
 	return json.Unmarshal(src, &v.value)
 }
 
+// ListLoyaltyProgramMemberPointsItem struct for ListLoyaltyProgramMemberPointsItem
+type ListLoyaltyProgramMemberPointsItem struct {
+	Id string `json:"id"`
+	Source string `json:"source"`
+	Points float32 `json:"points"`
+	Line string `json:"line"`
+	At string `json:"at"`
+}
+
+// NewListLoyaltyProgramMemberPointsItem instantiates a new ListLoyaltyProgramMemberPointsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListLoyaltyProgramMemberPointsItem(id string, source string, points float32, line string, at string) *ListLoyaltyProgramMemberPointsItem {
+	this := ListLoyaltyProgramMemberPointsItem{}
+	this.Id = id
+	this.Source = source
+	this.Points = points
+	this.Line = line
+	this.At = at
+	return &this
+}
+
+// NewListLoyaltyProgramMemberPointsItemWithDefaults instantiates a new ListLoyaltyProgramMemberPointsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListLoyaltyProgramMemberPointsItemWithDefaults() *ListLoyaltyProgramMemberPointsItem {
+	this := ListLoyaltyProgramMemberPointsItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListLoyaltyProgramMemberPointsItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyProgramMemberPointsItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListLoyaltyProgramMemberPointsItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetSource returns the Source field value
+func (o *ListLoyaltyProgramMemberPointsItem) GetSource() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyProgramMemberPointsItem) GetSourceOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Source, true
+}
+
+// SetSource sets field value
+func (o *ListLoyaltyProgramMemberPointsItem) SetSource(v string) {
+	o.Source = v
+}
+
+// GetPoints returns the Points field value
+func (o *ListLoyaltyProgramMemberPointsItem) GetPoints() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Points
+}
+
+// GetPointsOk returns a tuple with the Points field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyProgramMemberPointsItem) GetPointsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Points, true
+}
+
+// SetPoints sets field value
+func (o *ListLoyaltyProgramMemberPointsItem) SetPoints(v float32) {
+	o.Points = v
+}
+
+// GetLine returns the Line field value
+func (o *ListLoyaltyProgramMemberPointsItem) GetLine() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Line
+}
+
+// GetLineOk returns a tuple with the Line field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyProgramMemberPointsItem) GetLineOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Line, true
+}
+
+// SetLine sets field value
+func (o *ListLoyaltyProgramMemberPointsItem) SetLine(v string) {
+	o.Line = v
+}
+
+// GetAt returns the At field value
+func (o *ListLoyaltyProgramMemberPointsItem) GetAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.At
+}
+
+// GetAtOk returns a tuple with the At field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyProgramMemberPointsItem) GetAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.At, true
+}
+
+// SetAt sets field value
+func (o *ListLoyaltyProgramMemberPointsItem) SetAt(v string) {
+	o.At = v
+}
+
+func (o ListLoyaltyProgramMemberPointsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["source"] = o.Source
+	}
+	if true {
+		toSerialize["points"] = o.Points
+	}
+	if true {
+		toSerialize["line"] = o.Line
+	}
+	if true {
+		toSerialize["at"] = o.At
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListLoyaltyProgramMemberPointsItem struct {
+	value *ListLoyaltyProgramMemberPointsItem
+	isSet bool
+}
+
+func (v NullableListLoyaltyProgramMemberPointsItem) Get() *ListLoyaltyProgramMemberPointsItem {
+	return v.value
+}
+
+func (v *NullableListLoyaltyProgramMemberPointsItem) Set(val *ListLoyaltyProgramMemberPointsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListLoyaltyProgramMemberPointsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListLoyaltyProgramMemberPointsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListLoyaltyProgramMemberPointsItem(val *ListLoyaltyProgramMemberPointsItem) *NullableListLoyaltyProgramMemberPointsItem {
+	return &NullableListLoyaltyProgramMemberPointsItem{value: val, isSet: true}
+}
+
+func (v NullableListLoyaltyProgramMemberPointsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListLoyaltyProgramMemberPointsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListLoyaltyProgramMemberPointsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListLoyaltyProgramMemberPointsResponse struct {
+	// The rows.
+	Data []ListLoyaltyProgramMemberPointsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListLoyaltyProgramMemberPointsResponse instantiates a new ListLoyaltyProgramMemberPointsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListLoyaltyProgramMemberPointsResponse(data []ListLoyaltyProgramMemberPointsItem) *ListLoyaltyProgramMemberPointsResponse {
+	this := ListLoyaltyProgramMemberPointsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListLoyaltyProgramMemberPointsResponseWithDefaults instantiates a new ListLoyaltyProgramMemberPointsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListLoyaltyProgramMemberPointsResponseWithDefaults() *ListLoyaltyProgramMemberPointsResponse {
+	this := ListLoyaltyProgramMemberPointsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListLoyaltyProgramMemberPointsResponse) GetData() []ListLoyaltyProgramMemberPointsItem {
+	if o == nil {
+		var ret []ListLoyaltyProgramMemberPointsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyProgramMemberPointsResponse) GetDataOk() ([]ListLoyaltyProgramMemberPointsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListLoyaltyProgramMemberPointsResponse) SetData(v []ListLoyaltyProgramMemberPointsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListLoyaltyProgramMemberPointsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyProgramMemberPointsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListLoyaltyProgramMemberPointsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListLoyaltyProgramMemberPointsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListLoyaltyProgramMemberPointsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyProgramMemberPointsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListLoyaltyProgramMemberPointsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListLoyaltyProgramMemberPointsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListLoyaltyProgramMemberPointsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListLoyaltyProgramMemberPointsResponse struct {
+	value *ListLoyaltyProgramMemberPointsResponse
+	isSet bool
+}
+
+func (v NullableListLoyaltyProgramMemberPointsResponse) Get() *ListLoyaltyProgramMemberPointsResponse {
+	return v.value
+}
+
+func (v *NullableListLoyaltyProgramMemberPointsResponse) Set(val *ListLoyaltyProgramMemberPointsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListLoyaltyProgramMemberPointsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListLoyaltyProgramMemberPointsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListLoyaltyProgramMemberPointsResponse(val *ListLoyaltyProgramMemberPointsResponse) *NullableListLoyaltyProgramMemberPointsResponse {
+	return &NullableListLoyaltyProgramMemberPointsResponse{value: val, isSet: true}
+}
+
+func (v NullableListLoyaltyProgramMemberPointsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListLoyaltyProgramMemberPointsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // ListLoyaltyProgramMembersItem struct for ListLoyaltyProgramMembersItem
 type ListLoyaltyProgramMembersItem struct {
 	Id string `json:"id"`
@@ -8019,6 +9693,2356 @@ func (v *NullableListLoyaltyProgramMembersResponse) UnmarshalJSON(src []byte) er
 	return json.Unmarshal(src, &v.value)
 }
 
+// ListLoyaltyRewardsItem struct for ListLoyaltyRewardsItem
+type ListLoyaltyRewardsItem struct {
+	Redeemed float32 `json:"redeemed"`
+	// Stock left (null = unlimited).
+	Left NullableFloat32 `json:"left,omitempty"`
+	Id string `json:"id"`
+	Perk ListLoyaltyRewardsItemPerk `json:"perk"`
+	PointsCost float32 `json:"pointsCost"`
+	// How many times one member may redeem it (null = no limit).
+	PerMemberLimit NullableFloat32 `json:"perMemberLimit,omitempty"`
+	// How many are left across every member (null = unlimited).
+	Stock NullableFloat32 `json:"stock,omitempty"`
+	Active bool `json:"active"`
+}
+
+// NewListLoyaltyRewardsItem instantiates a new ListLoyaltyRewardsItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListLoyaltyRewardsItem(redeemed float32, id string, perk ListLoyaltyRewardsItemPerk, pointsCost float32, active bool) *ListLoyaltyRewardsItem {
+	this := ListLoyaltyRewardsItem{}
+	this.Redeemed = redeemed
+	this.Id = id
+	this.Perk = perk
+	this.PointsCost = pointsCost
+	this.Active = active
+	return &this
+}
+
+// NewListLoyaltyRewardsItemWithDefaults instantiates a new ListLoyaltyRewardsItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListLoyaltyRewardsItemWithDefaults() *ListLoyaltyRewardsItem {
+	this := ListLoyaltyRewardsItem{}
+	return &this
+}
+
+// GetRedeemed returns the Redeemed field value
+func (o *ListLoyaltyRewardsItem) GetRedeemed() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Redeemed
+}
+
+// GetRedeemedOk returns a tuple with the Redeemed field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItem) GetRedeemedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Redeemed, true
+}
+
+// SetRedeemed sets field value
+func (o *ListLoyaltyRewardsItem) SetRedeemed(v float32) {
+	o.Redeemed = v
+}
+
+// GetLeft returns the Left field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListLoyaltyRewardsItem) GetLeft() float32 {
+	if o == nil || o.Left.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Left.Get()
+}
+
+// GetLeftOk returns a tuple with the Left field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListLoyaltyRewardsItem) GetLeftOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Left.Get(), o.Left.IsSet()
+}
+
+// HasLeft returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItem) HasLeft() bool {
+	if o != nil && o.Left.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLeft gets a reference to the given NullableFloat32 and assigns it to the Left field.
+func (o *ListLoyaltyRewardsItem) SetLeft(v float32) {
+	o.Left.Set(&v)
+}
+// SetLeftNil sets the value for Left to be an explicit nil
+func (o *ListLoyaltyRewardsItem) SetLeftNil() {
+	o.Left.Set(nil)
+}
+
+// UnsetLeft ensures that no value is present for Left, not even an explicit nil
+func (o *ListLoyaltyRewardsItem) UnsetLeft() {
+	o.Left.Unset()
+}
+
+// GetId returns the Id field value
+func (o *ListLoyaltyRewardsItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListLoyaltyRewardsItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetPerk returns the Perk field value
+func (o *ListLoyaltyRewardsItem) GetPerk() ListLoyaltyRewardsItemPerk {
+	if o == nil {
+		var ret ListLoyaltyRewardsItemPerk
+		return ret
+	}
+
+	return o.Perk
+}
+
+// GetPerkOk returns a tuple with the Perk field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItem) GetPerkOk() (*ListLoyaltyRewardsItemPerk, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Perk, true
+}
+
+// SetPerk sets field value
+func (o *ListLoyaltyRewardsItem) SetPerk(v ListLoyaltyRewardsItemPerk) {
+	o.Perk = v
+}
+
+// GetPointsCost returns the PointsCost field value
+func (o *ListLoyaltyRewardsItem) GetPointsCost() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PointsCost
+}
+
+// GetPointsCostOk returns a tuple with the PointsCost field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItem) GetPointsCostOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PointsCost, true
+}
+
+// SetPointsCost sets field value
+func (o *ListLoyaltyRewardsItem) SetPointsCost(v float32) {
+	o.PointsCost = v
+}
+
+// GetPerMemberLimit returns the PerMemberLimit field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListLoyaltyRewardsItem) GetPerMemberLimit() float32 {
+	if o == nil || o.PerMemberLimit.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PerMemberLimit.Get()
+}
+
+// GetPerMemberLimitOk returns a tuple with the PerMemberLimit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListLoyaltyRewardsItem) GetPerMemberLimitOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PerMemberLimit.Get(), o.PerMemberLimit.IsSet()
+}
+
+// HasPerMemberLimit returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItem) HasPerMemberLimit() bool {
+	if o != nil && o.PerMemberLimit.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPerMemberLimit gets a reference to the given NullableFloat32 and assigns it to the PerMemberLimit field.
+func (o *ListLoyaltyRewardsItem) SetPerMemberLimit(v float32) {
+	o.PerMemberLimit.Set(&v)
+}
+// SetPerMemberLimitNil sets the value for PerMemberLimit to be an explicit nil
+func (o *ListLoyaltyRewardsItem) SetPerMemberLimitNil() {
+	o.PerMemberLimit.Set(nil)
+}
+
+// UnsetPerMemberLimit ensures that no value is present for PerMemberLimit, not even an explicit nil
+func (o *ListLoyaltyRewardsItem) UnsetPerMemberLimit() {
+	o.PerMemberLimit.Unset()
+}
+
+// GetStock returns the Stock field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListLoyaltyRewardsItem) GetStock() float32 {
+	if o == nil || o.Stock.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Stock.Get()
+}
+
+// GetStockOk returns a tuple with the Stock field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListLoyaltyRewardsItem) GetStockOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Stock.Get(), o.Stock.IsSet()
+}
+
+// HasStock returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItem) HasStock() bool {
+	if o != nil && o.Stock.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStock gets a reference to the given NullableFloat32 and assigns it to the Stock field.
+func (o *ListLoyaltyRewardsItem) SetStock(v float32) {
+	o.Stock.Set(&v)
+}
+// SetStockNil sets the value for Stock to be an explicit nil
+func (o *ListLoyaltyRewardsItem) SetStockNil() {
+	o.Stock.Set(nil)
+}
+
+// UnsetStock ensures that no value is present for Stock, not even an explicit nil
+func (o *ListLoyaltyRewardsItem) UnsetStock() {
+	o.Stock.Unset()
+}
+
+// GetActive returns the Active field value
+func (o *ListLoyaltyRewardsItem) GetActive() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Active
+}
+
+// GetActiveOk returns a tuple with the Active field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItem) GetActiveOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Active, true
+}
+
+// SetActive sets field value
+func (o *ListLoyaltyRewardsItem) SetActive(v bool) {
+	o.Active = v
+}
+
+func (o ListLoyaltyRewardsItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["redeemed"] = o.Redeemed
+	}
+	if o.Left.IsSet() {
+		toSerialize["left"] = o.Left.Get()
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if true {
+		toSerialize["perk"] = o.Perk
+	}
+	if true {
+		toSerialize["pointsCost"] = o.PointsCost
+	}
+	if o.PerMemberLimit.IsSet() {
+		toSerialize["perMemberLimit"] = o.PerMemberLimit.Get()
+	}
+	if o.Stock.IsSet() {
+		toSerialize["stock"] = o.Stock.Get()
+	}
+	if true {
+		toSerialize["active"] = o.Active
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListLoyaltyRewardsItem struct {
+	value *ListLoyaltyRewardsItem
+	isSet bool
+}
+
+func (v NullableListLoyaltyRewardsItem) Get() *ListLoyaltyRewardsItem {
+	return v.value
+}
+
+func (v *NullableListLoyaltyRewardsItem) Set(val *ListLoyaltyRewardsItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListLoyaltyRewardsItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListLoyaltyRewardsItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListLoyaltyRewardsItem(val *ListLoyaltyRewardsItem) *NullableListLoyaltyRewardsItem {
+	return &NullableListLoyaltyRewardsItem{value: val, isSet: true}
+}
+
+func (v NullableListLoyaltyRewardsItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListLoyaltyRewardsItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListLoyaltyRewardsItemPerk What the buyer gets: a typed perk. A price perk (percent_off, amount_off, free_shipping) is a single-use code.
+type ListLoyaltyRewardsItemPerk struct {
+	Type string `json:"type"`
+	PercentBps NullableFloat32 `json:"percentBps,omitempty"`
+	Id string `json:"id"`
+	Scope NullableListLoyaltyRewardsItemPerkOneOfScope `json:"scope,omitempty"`
+	AmountCents NullableFloat32 `json:"amountCents,omitempty"`
+	MinSubtotalCents *float32 `json:"minSubtotalCents,omitempty"`
+	Hours *float32 `json:"hours,omitempty"`
+	ListingIds []string `json:"listingIds,omitempty"`
+	Tag NullableString `json:"tag,omitempty"`
+	CatalogId NullableString `json:"catalogId,omitempty"`
+	GroupId NullableString `json:"groupId,omitempty"`
+	CollectionId *string `json:"collectionId,omitempty"`
+	Quantity *float32 `json:"quantity,omitempty"`
+	MultiplierBps *float32 `json:"multiplierBps,omitempty"`
+	Cents *float32 `json:"cents,omitempty"`
+	Cadence *string `json:"cadence,omitempty"`
+	ValidDays *float32 `json:"validDays,omitempty"`
+	WindowDays *float32 `json:"windowDays,omitempty"`
+	DepositBps *float32 `json:"depositBps,omitempty"`
+	Weeks *float32 `json:"weeks,omitempty"`
+	Minutes *float32 `json:"minutes,omitempty"`
+	ItemId *string `json:"itemId,omitempty"`
+	EventId *string `json:"eventId,omitempty"`
+	BonusBps *float32 `json:"bonusBps,omitempty"`
+	Days *float32 `json:"days,omitempty"`
+}
+
+// NewListLoyaltyRewardsItemPerk instantiates a new ListLoyaltyRewardsItemPerk object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListLoyaltyRewardsItemPerk(type_ string, id string) *ListLoyaltyRewardsItemPerk {
+	this := ListLoyaltyRewardsItemPerk{}
+	this.Type = type_
+	this.Id = id
+	return &this
+}
+
+// NewListLoyaltyRewardsItemPerkWithDefaults instantiates a new ListLoyaltyRewardsItemPerk object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListLoyaltyRewardsItemPerkWithDefaults() *ListLoyaltyRewardsItemPerk {
+	this := ListLoyaltyRewardsItemPerk{}
+	return &this
+}
+
+// GetType returns the Type field value
+func (o *ListLoyaltyRewardsItemPerk) GetType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetTypeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Type, true
+}
+
+// SetType sets field value
+func (o *ListLoyaltyRewardsItemPerk) SetType(v string) {
+	o.Type = v
+}
+
+// GetPercentBps returns the PercentBps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListLoyaltyRewardsItemPerk) GetPercentBps() float32 {
+	if o == nil || o.PercentBps.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PercentBps.Get()
+}
+
+// GetPercentBpsOk returns a tuple with the PercentBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListLoyaltyRewardsItemPerk) GetPercentBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PercentBps.Get(), o.PercentBps.IsSet()
+}
+
+// HasPercentBps returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasPercentBps() bool {
+	if o != nil && o.PercentBps.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPercentBps gets a reference to the given NullableFloat32 and assigns it to the PercentBps field.
+func (o *ListLoyaltyRewardsItemPerk) SetPercentBps(v float32) {
+	o.PercentBps.Set(&v)
+}
+// SetPercentBpsNil sets the value for PercentBps to be an explicit nil
+func (o *ListLoyaltyRewardsItemPerk) SetPercentBpsNil() {
+	o.PercentBps.Set(nil)
+}
+
+// UnsetPercentBps ensures that no value is present for PercentBps, not even an explicit nil
+func (o *ListLoyaltyRewardsItemPerk) UnsetPercentBps() {
+	o.PercentBps.Unset()
+}
+
+// GetId returns the Id field value
+func (o *ListLoyaltyRewardsItemPerk) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListLoyaltyRewardsItemPerk) SetId(v string) {
+	o.Id = v
+}
+
+// GetScope returns the Scope field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListLoyaltyRewardsItemPerk) GetScope() ListLoyaltyRewardsItemPerkOneOfScope {
+	if o == nil || o.Scope.Get() == nil {
+		var ret ListLoyaltyRewardsItemPerkOneOfScope
+		return ret
+	}
+	return *o.Scope.Get()
+}
+
+// GetScopeOk returns a tuple with the Scope field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListLoyaltyRewardsItemPerk) GetScopeOk() (*ListLoyaltyRewardsItemPerkOneOfScope, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Scope.Get(), o.Scope.IsSet()
+}
+
+// HasScope returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasScope() bool {
+	if o != nil && o.Scope.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetScope gets a reference to the given NullableListLoyaltyRewardsItemPerkOneOfScope and assigns it to the Scope field.
+func (o *ListLoyaltyRewardsItemPerk) SetScope(v ListLoyaltyRewardsItemPerkOneOfScope) {
+	o.Scope.Set(&v)
+}
+// SetScopeNil sets the value for Scope to be an explicit nil
+func (o *ListLoyaltyRewardsItemPerk) SetScopeNil() {
+	o.Scope.Set(nil)
+}
+
+// UnsetScope ensures that no value is present for Scope, not even an explicit nil
+func (o *ListLoyaltyRewardsItemPerk) UnsetScope() {
+	o.Scope.Unset()
+}
+
+// GetAmountCents returns the AmountCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListLoyaltyRewardsItemPerk) GetAmountCents() float32 {
+	if o == nil || o.AmountCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AmountCents.Get()
+}
+
+// GetAmountCentsOk returns a tuple with the AmountCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListLoyaltyRewardsItemPerk) GetAmountCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.AmountCents.Get(), o.AmountCents.IsSet()
+}
+
+// HasAmountCents returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasAmountCents() bool {
+	if o != nil && o.AmountCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAmountCents gets a reference to the given NullableFloat32 and assigns it to the AmountCents field.
+func (o *ListLoyaltyRewardsItemPerk) SetAmountCents(v float32) {
+	o.AmountCents.Set(&v)
+}
+// SetAmountCentsNil sets the value for AmountCents to be an explicit nil
+func (o *ListLoyaltyRewardsItemPerk) SetAmountCentsNil() {
+	o.AmountCents.Set(nil)
+}
+
+// UnsetAmountCents ensures that no value is present for AmountCents, not even an explicit nil
+func (o *ListLoyaltyRewardsItemPerk) UnsetAmountCents() {
+	o.AmountCents.Unset()
+}
+
+// GetMinSubtotalCents returns the MinSubtotalCents field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsItemPerk) GetMinSubtotalCents() float32 {
+	if o == nil || o.MinSubtotalCents == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MinSubtotalCents
+}
+
+// GetMinSubtotalCentsOk returns a tuple with the MinSubtotalCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetMinSubtotalCentsOk() (*float32, bool) {
+	if o == nil || o.MinSubtotalCents == nil {
+		return nil, false
+	}
+	return o.MinSubtotalCents, true
+}
+
+// HasMinSubtotalCents returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasMinSubtotalCents() bool {
+	if o != nil && o.MinSubtotalCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMinSubtotalCents gets a reference to the given float32 and assigns it to the MinSubtotalCents field.
+func (o *ListLoyaltyRewardsItemPerk) SetMinSubtotalCents(v float32) {
+	o.MinSubtotalCents = &v
+}
+
+// GetHours returns the Hours field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsItemPerk) GetHours() float32 {
+	if o == nil || o.Hours == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Hours
+}
+
+// GetHoursOk returns a tuple with the Hours field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetHoursOk() (*float32, bool) {
+	if o == nil || o.Hours == nil {
+		return nil, false
+	}
+	return o.Hours, true
+}
+
+// HasHours returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasHours() bool {
+	if o != nil && o.Hours != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetHours gets a reference to the given float32 and assigns it to the Hours field.
+func (o *ListLoyaltyRewardsItemPerk) SetHours(v float32) {
+	o.Hours = &v
+}
+
+// GetListingIds returns the ListingIds field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsItemPerk) GetListingIds() []string {
+	if o == nil || o.ListingIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.ListingIds
+}
+
+// GetListingIdsOk returns a tuple with the ListingIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetListingIdsOk() ([]string, bool) {
+	if o == nil || o.ListingIds == nil {
+		return nil, false
+	}
+	return o.ListingIds, true
+}
+
+// HasListingIds returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasListingIds() bool {
+	if o != nil && o.ListingIds != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetListingIds gets a reference to the given []string and assigns it to the ListingIds field.
+func (o *ListLoyaltyRewardsItemPerk) SetListingIds(v []string) {
+	o.ListingIds = v
+}
+
+// GetTag returns the Tag field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListLoyaltyRewardsItemPerk) GetTag() string {
+	if o == nil || o.Tag.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Tag.Get()
+}
+
+// GetTagOk returns a tuple with the Tag field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListLoyaltyRewardsItemPerk) GetTagOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Tag.Get(), o.Tag.IsSet()
+}
+
+// HasTag returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasTag() bool {
+	if o != nil && o.Tag.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTag gets a reference to the given NullableString and assigns it to the Tag field.
+func (o *ListLoyaltyRewardsItemPerk) SetTag(v string) {
+	o.Tag.Set(&v)
+}
+// SetTagNil sets the value for Tag to be an explicit nil
+func (o *ListLoyaltyRewardsItemPerk) SetTagNil() {
+	o.Tag.Set(nil)
+}
+
+// UnsetTag ensures that no value is present for Tag, not even an explicit nil
+func (o *ListLoyaltyRewardsItemPerk) UnsetTag() {
+	o.Tag.Unset()
+}
+
+// GetCatalogId returns the CatalogId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListLoyaltyRewardsItemPerk) GetCatalogId() string {
+	if o == nil || o.CatalogId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.CatalogId.Get()
+}
+
+// GetCatalogIdOk returns a tuple with the CatalogId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListLoyaltyRewardsItemPerk) GetCatalogIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CatalogId.Get(), o.CatalogId.IsSet()
+}
+
+// HasCatalogId returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasCatalogId() bool {
+	if o != nil && o.CatalogId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCatalogId gets a reference to the given NullableString and assigns it to the CatalogId field.
+func (o *ListLoyaltyRewardsItemPerk) SetCatalogId(v string) {
+	o.CatalogId.Set(&v)
+}
+// SetCatalogIdNil sets the value for CatalogId to be an explicit nil
+func (o *ListLoyaltyRewardsItemPerk) SetCatalogIdNil() {
+	o.CatalogId.Set(nil)
+}
+
+// UnsetCatalogId ensures that no value is present for CatalogId, not even an explicit nil
+func (o *ListLoyaltyRewardsItemPerk) UnsetCatalogId() {
+	o.CatalogId.Unset()
+}
+
+// GetGroupId returns the GroupId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListLoyaltyRewardsItemPerk) GetGroupId() string {
+	if o == nil || o.GroupId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.GroupId.Get()
+}
+
+// GetGroupIdOk returns a tuple with the GroupId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListLoyaltyRewardsItemPerk) GetGroupIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.GroupId.Get(), o.GroupId.IsSet()
+}
+
+// HasGroupId returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasGroupId() bool {
+	if o != nil && o.GroupId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGroupId gets a reference to the given NullableString and assigns it to the GroupId field.
+func (o *ListLoyaltyRewardsItemPerk) SetGroupId(v string) {
+	o.GroupId.Set(&v)
+}
+// SetGroupIdNil sets the value for GroupId to be an explicit nil
+func (o *ListLoyaltyRewardsItemPerk) SetGroupIdNil() {
+	o.GroupId.Set(nil)
+}
+
+// UnsetGroupId ensures that no value is present for GroupId, not even an explicit nil
+func (o *ListLoyaltyRewardsItemPerk) UnsetGroupId() {
+	o.GroupId.Unset()
+}
+
+// GetCollectionId returns the CollectionId field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsItemPerk) GetCollectionId() string {
+	if o == nil || o.CollectionId == nil {
+		var ret string
+		return ret
+	}
+	return *o.CollectionId
+}
+
+// GetCollectionIdOk returns a tuple with the CollectionId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetCollectionIdOk() (*string, bool) {
+	if o == nil || o.CollectionId == nil {
+		return nil, false
+	}
+	return o.CollectionId, true
+}
+
+// HasCollectionId returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasCollectionId() bool {
+	if o != nil && o.CollectionId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCollectionId gets a reference to the given string and assigns it to the CollectionId field.
+func (o *ListLoyaltyRewardsItemPerk) SetCollectionId(v string) {
+	o.CollectionId = &v
+}
+
+// GetQuantity returns the Quantity field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsItemPerk) GetQuantity() float32 {
+	if o == nil || o.Quantity == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Quantity
+}
+
+// GetQuantityOk returns a tuple with the Quantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetQuantityOk() (*float32, bool) {
+	if o == nil || o.Quantity == nil {
+		return nil, false
+	}
+	return o.Quantity, true
+}
+
+// HasQuantity returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasQuantity() bool {
+	if o != nil && o.Quantity != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetQuantity gets a reference to the given float32 and assigns it to the Quantity field.
+func (o *ListLoyaltyRewardsItemPerk) SetQuantity(v float32) {
+	o.Quantity = &v
+}
+
+// GetMultiplierBps returns the MultiplierBps field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsItemPerk) GetMultiplierBps() float32 {
+	if o == nil || o.MultiplierBps == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MultiplierBps
+}
+
+// GetMultiplierBpsOk returns a tuple with the MultiplierBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetMultiplierBpsOk() (*float32, bool) {
+	if o == nil || o.MultiplierBps == nil {
+		return nil, false
+	}
+	return o.MultiplierBps, true
+}
+
+// HasMultiplierBps returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasMultiplierBps() bool {
+	if o != nil && o.MultiplierBps != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMultiplierBps gets a reference to the given float32 and assigns it to the MultiplierBps field.
+func (o *ListLoyaltyRewardsItemPerk) SetMultiplierBps(v float32) {
+	o.MultiplierBps = &v
+}
+
+// GetCents returns the Cents field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsItemPerk) GetCents() float32 {
+	if o == nil || o.Cents == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Cents
+}
+
+// GetCentsOk returns a tuple with the Cents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetCentsOk() (*float32, bool) {
+	if o == nil || o.Cents == nil {
+		return nil, false
+	}
+	return o.Cents, true
+}
+
+// HasCents returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasCents() bool {
+	if o != nil && o.Cents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCents gets a reference to the given float32 and assigns it to the Cents field.
+func (o *ListLoyaltyRewardsItemPerk) SetCents(v float32) {
+	o.Cents = &v
+}
+
+// GetCadence returns the Cadence field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsItemPerk) GetCadence() string {
+	if o == nil || o.Cadence == nil {
+		var ret string
+		return ret
+	}
+	return *o.Cadence
+}
+
+// GetCadenceOk returns a tuple with the Cadence field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetCadenceOk() (*string, bool) {
+	if o == nil || o.Cadence == nil {
+		return nil, false
+	}
+	return o.Cadence, true
+}
+
+// HasCadence returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasCadence() bool {
+	if o != nil && o.Cadence != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCadence gets a reference to the given string and assigns it to the Cadence field.
+func (o *ListLoyaltyRewardsItemPerk) SetCadence(v string) {
+	o.Cadence = &v
+}
+
+// GetValidDays returns the ValidDays field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsItemPerk) GetValidDays() float32 {
+	if o == nil || o.ValidDays == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ValidDays
+}
+
+// GetValidDaysOk returns a tuple with the ValidDays field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetValidDaysOk() (*float32, bool) {
+	if o == nil || o.ValidDays == nil {
+		return nil, false
+	}
+	return o.ValidDays, true
+}
+
+// HasValidDays returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasValidDays() bool {
+	if o != nil && o.ValidDays != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetValidDays gets a reference to the given float32 and assigns it to the ValidDays field.
+func (o *ListLoyaltyRewardsItemPerk) SetValidDays(v float32) {
+	o.ValidDays = &v
+}
+
+// GetWindowDays returns the WindowDays field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsItemPerk) GetWindowDays() float32 {
+	if o == nil || o.WindowDays == nil {
+		var ret float32
+		return ret
+	}
+	return *o.WindowDays
+}
+
+// GetWindowDaysOk returns a tuple with the WindowDays field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetWindowDaysOk() (*float32, bool) {
+	if o == nil || o.WindowDays == nil {
+		return nil, false
+	}
+	return o.WindowDays, true
+}
+
+// HasWindowDays returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasWindowDays() bool {
+	if o != nil && o.WindowDays != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetWindowDays gets a reference to the given float32 and assigns it to the WindowDays field.
+func (o *ListLoyaltyRewardsItemPerk) SetWindowDays(v float32) {
+	o.WindowDays = &v
+}
+
+// GetDepositBps returns the DepositBps field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsItemPerk) GetDepositBps() float32 {
+	if o == nil || o.DepositBps == nil {
+		var ret float32
+		return ret
+	}
+	return *o.DepositBps
+}
+
+// GetDepositBpsOk returns a tuple with the DepositBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetDepositBpsOk() (*float32, bool) {
+	if o == nil || o.DepositBps == nil {
+		return nil, false
+	}
+	return o.DepositBps, true
+}
+
+// HasDepositBps returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasDepositBps() bool {
+	if o != nil && o.DepositBps != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDepositBps gets a reference to the given float32 and assigns it to the DepositBps field.
+func (o *ListLoyaltyRewardsItemPerk) SetDepositBps(v float32) {
+	o.DepositBps = &v
+}
+
+// GetWeeks returns the Weeks field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsItemPerk) GetWeeks() float32 {
+	if o == nil || o.Weeks == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Weeks
+}
+
+// GetWeeksOk returns a tuple with the Weeks field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetWeeksOk() (*float32, bool) {
+	if o == nil || o.Weeks == nil {
+		return nil, false
+	}
+	return o.Weeks, true
+}
+
+// HasWeeks returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasWeeks() bool {
+	if o != nil && o.Weeks != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetWeeks gets a reference to the given float32 and assigns it to the Weeks field.
+func (o *ListLoyaltyRewardsItemPerk) SetWeeks(v float32) {
+	o.Weeks = &v
+}
+
+// GetMinutes returns the Minutes field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsItemPerk) GetMinutes() float32 {
+	if o == nil || o.Minutes == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Minutes
+}
+
+// GetMinutesOk returns a tuple with the Minutes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetMinutesOk() (*float32, bool) {
+	if o == nil || o.Minutes == nil {
+		return nil, false
+	}
+	return o.Minutes, true
+}
+
+// HasMinutes returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasMinutes() bool {
+	if o != nil && o.Minutes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMinutes gets a reference to the given float32 and assigns it to the Minutes field.
+func (o *ListLoyaltyRewardsItemPerk) SetMinutes(v float32) {
+	o.Minutes = &v
+}
+
+// GetItemId returns the ItemId field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsItemPerk) GetItemId() string {
+	if o == nil || o.ItemId == nil {
+		var ret string
+		return ret
+	}
+	return *o.ItemId
+}
+
+// GetItemIdOk returns a tuple with the ItemId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetItemIdOk() (*string, bool) {
+	if o == nil || o.ItemId == nil {
+		return nil, false
+	}
+	return o.ItemId, true
+}
+
+// HasItemId returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasItemId() bool {
+	if o != nil && o.ItemId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetItemId gets a reference to the given string and assigns it to the ItemId field.
+func (o *ListLoyaltyRewardsItemPerk) SetItemId(v string) {
+	o.ItemId = &v
+}
+
+// GetEventId returns the EventId field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsItemPerk) GetEventId() string {
+	if o == nil || o.EventId == nil {
+		var ret string
+		return ret
+	}
+	return *o.EventId
+}
+
+// GetEventIdOk returns a tuple with the EventId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetEventIdOk() (*string, bool) {
+	if o == nil || o.EventId == nil {
+		return nil, false
+	}
+	return o.EventId, true
+}
+
+// HasEventId returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasEventId() bool {
+	if o != nil && o.EventId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetEventId gets a reference to the given string and assigns it to the EventId field.
+func (o *ListLoyaltyRewardsItemPerk) SetEventId(v string) {
+	o.EventId = &v
+}
+
+// GetBonusBps returns the BonusBps field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsItemPerk) GetBonusBps() float32 {
+	if o == nil || o.BonusBps == nil {
+		var ret float32
+		return ret
+	}
+	return *o.BonusBps
+}
+
+// GetBonusBpsOk returns a tuple with the BonusBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetBonusBpsOk() (*float32, bool) {
+	if o == nil || o.BonusBps == nil {
+		return nil, false
+	}
+	return o.BonusBps, true
+}
+
+// HasBonusBps returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasBonusBps() bool {
+	if o != nil && o.BonusBps != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBonusBps gets a reference to the given float32 and assigns it to the BonusBps field.
+func (o *ListLoyaltyRewardsItemPerk) SetBonusBps(v float32) {
+	o.BonusBps = &v
+}
+
+// GetDays returns the Days field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsItemPerk) GetDays() float32 {
+	if o == nil || o.Days == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Days
+}
+
+// GetDaysOk returns a tuple with the Days field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerk) GetDaysOk() (*float32, bool) {
+	if o == nil || o.Days == nil {
+		return nil, false
+	}
+	return o.Days, true
+}
+
+// HasDays returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerk) HasDays() bool {
+	if o != nil && o.Days != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDays gets a reference to the given float32 and assigns it to the Days field.
+func (o *ListLoyaltyRewardsItemPerk) SetDays(v float32) {
+	o.Days = &v
+}
+
+func (o ListLoyaltyRewardsItemPerk) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["type"] = o.Type
+	}
+	if o.PercentBps.IsSet() {
+		toSerialize["percentBps"] = o.PercentBps.Get()
+	}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if o.Scope.IsSet() {
+		toSerialize["scope"] = o.Scope.Get()
+	}
+	if o.AmountCents.IsSet() {
+		toSerialize["amountCents"] = o.AmountCents.Get()
+	}
+	if o.MinSubtotalCents != nil {
+		toSerialize["minSubtotalCents"] = o.MinSubtotalCents
+	}
+	if o.Hours != nil {
+		toSerialize["hours"] = o.Hours
+	}
+	if o.ListingIds != nil {
+		toSerialize["listingIds"] = o.ListingIds
+	}
+	if o.Tag.IsSet() {
+		toSerialize["tag"] = o.Tag.Get()
+	}
+	if o.CatalogId.IsSet() {
+		toSerialize["catalogId"] = o.CatalogId.Get()
+	}
+	if o.GroupId.IsSet() {
+		toSerialize["groupId"] = o.GroupId.Get()
+	}
+	if o.CollectionId != nil {
+		toSerialize["collectionId"] = o.CollectionId
+	}
+	if o.Quantity != nil {
+		toSerialize["quantity"] = o.Quantity
+	}
+	if o.MultiplierBps != nil {
+		toSerialize["multiplierBps"] = o.MultiplierBps
+	}
+	if o.Cents != nil {
+		toSerialize["cents"] = o.Cents
+	}
+	if o.Cadence != nil {
+		toSerialize["cadence"] = o.Cadence
+	}
+	if o.ValidDays != nil {
+		toSerialize["validDays"] = o.ValidDays
+	}
+	if o.WindowDays != nil {
+		toSerialize["windowDays"] = o.WindowDays
+	}
+	if o.DepositBps != nil {
+		toSerialize["depositBps"] = o.DepositBps
+	}
+	if o.Weeks != nil {
+		toSerialize["weeks"] = o.Weeks
+	}
+	if o.Minutes != nil {
+		toSerialize["minutes"] = o.Minutes
+	}
+	if o.ItemId != nil {
+		toSerialize["itemId"] = o.ItemId
+	}
+	if o.EventId != nil {
+		toSerialize["eventId"] = o.EventId
+	}
+	if o.BonusBps != nil {
+		toSerialize["bonusBps"] = o.BonusBps
+	}
+	if o.Days != nil {
+		toSerialize["days"] = o.Days
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListLoyaltyRewardsItemPerk struct {
+	value *ListLoyaltyRewardsItemPerk
+	isSet bool
+}
+
+func (v NullableListLoyaltyRewardsItemPerk) Get() *ListLoyaltyRewardsItemPerk {
+	return v.value
+}
+
+func (v *NullableListLoyaltyRewardsItemPerk) Set(val *ListLoyaltyRewardsItemPerk) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListLoyaltyRewardsItemPerk) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListLoyaltyRewardsItemPerk) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListLoyaltyRewardsItemPerk(val *ListLoyaltyRewardsItemPerk) *NullableListLoyaltyRewardsItemPerk {
+	return &NullableListLoyaltyRewardsItemPerk{value: val, isSet: true}
+}
+
+func (v NullableListLoyaltyRewardsItemPerk) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListLoyaltyRewardsItemPerk) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListLoyaltyRewardsItemPerkOneOfScope struct for ListLoyaltyRewardsItemPerkOneOfScope
+type ListLoyaltyRewardsItemPerkOneOfScope struct {
+	Mode string `json:"mode"`
+	ListingIds []string `json:"listingIds"`
+	Categories []string `json:"categories"`
+	Tags []string `json:"tags"`
+	Brands []string `json:"brands"`
+	Conditions []string `json:"conditions"`
+	CollectionIds []string `json:"collectionIds"`
+	CatalogIds []string `json:"catalogIds"`
+	PriceMinCents NullableFloat32 `json:"priceMinCents,omitempty"`
+	PriceMaxCents NullableFloat32 `json:"priceMaxCents,omitempty"`
+}
+
+// NewListLoyaltyRewardsItemPerkOneOfScope instantiates a new ListLoyaltyRewardsItemPerkOneOfScope object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListLoyaltyRewardsItemPerkOneOfScope(mode string, listingIds []string, categories []string, tags []string, brands []string, conditions []string, collectionIds []string, catalogIds []string) *ListLoyaltyRewardsItemPerkOneOfScope {
+	this := ListLoyaltyRewardsItemPerkOneOfScope{}
+	this.Mode = mode
+	this.ListingIds = listingIds
+	this.Categories = categories
+	this.Tags = tags
+	this.Brands = brands
+	this.Conditions = conditions
+	this.CollectionIds = collectionIds
+	this.CatalogIds = catalogIds
+	return &this
+}
+
+// NewListLoyaltyRewardsItemPerkOneOfScopeWithDefaults instantiates a new ListLoyaltyRewardsItemPerkOneOfScope object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListLoyaltyRewardsItemPerkOneOfScopeWithDefaults() *ListLoyaltyRewardsItemPerkOneOfScope {
+	this := ListLoyaltyRewardsItemPerkOneOfScope{}
+	return &this
+}
+
+// GetMode returns the Mode field value
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetMode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetModeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Mode, true
+}
+
+// SetMode sets field value
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) SetMode(v string) {
+	o.Mode = v
+}
+
+// GetListingIds returns the ListingIds field value
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetListingIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.ListingIds
+}
+
+// GetListingIdsOk returns a tuple with the ListingIds field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetListingIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ListingIds, true
+}
+
+// SetListingIds sets field value
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) SetListingIds(v []string) {
+	o.ListingIds = v
+}
+
+// GetCategories returns the Categories field value
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetCategories() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Categories
+}
+
+// GetCategoriesOk returns a tuple with the Categories field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetCategoriesOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Categories, true
+}
+
+// SetCategories sets field value
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) SetCategories(v []string) {
+	o.Categories = v
+}
+
+// GetTags returns the Tags field value
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetTags() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetTagsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Tags, true
+}
+
+// SetTags sets field value
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) SetTags(v []string) {
+	o.Tags = v
+}
+
+// GetBrands returns the Brands field value
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetBrands() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Brands
+}
+
+// GetBrandsOk returns a tuple with the Brands field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetBrandsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Brands, true
+}
+
+// SetBrands sets field value
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) SetBrands(v []string) {
+	o.Brands = v
+}
+
+// GetConditions returns the Conditions field value
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetConditions() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Conditions
+}
+
+// GetConditionsOk returns a tuple with the Conditions field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetConditionsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Conditions, true
+}
+
+// SetConditions sets field value
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) SetConditions(v []string) {
+	o.Conditions = v
+}
+
+// GetCollectionIds returns the CollectionIds field value
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetCollectionIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.CollectionIds
+}
+
+// GetCollectionIdsOk returns a tuple with the CollectionIds field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetCollectionIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CollectionIds, true
+}
+
+// SetCollectionIds sets field value
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) SetCollectionIds(v []string) {
+	o.CollectionIds = v
+}
+
+// GetCatalogIds returns the CatalogIds field value
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetCatalogIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.CatalogIds
+}
+
+// GetCatalogIdsOk returns a tuple with the CatalogIds field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetCatalogIdsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CatalogIds, true
+}
+
+// SetCatalogIds sets field value
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) SetCatalogIds(v []string) {
+	o.CatalogIds = v
+}
+
+// GetPriceMinCents returns the PriceMinCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetPriceMinCents() float32 {
+	if o == nil || o.PriceMinCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PriceMinCents.Get()
+}
+
+// GetPriceMinCentsOk returns a tuple with the PriceMinCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetPriceMinCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PriceMinCents.Get(), o.PriceMinCents.IsSet()
+}
+
+// HasPriceMinCents returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) HasPriceMinCents() bool {
+	if o != nil && o.PriceMinCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPriceMinCents gets a reference to the given NullableFloat32 and assigns it to the PriceMinCents field.
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) SetPriceMinCents(v float32) {
+	o.PriceMinCents.Set(&v)
+}
+// SetPriceMinCentsNil sets the value for PriceMinCents to be an explicit nil
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) SetPriceMinCentsNil() {
+	o.PriceMinCents.Set(nil)
+}
+
+// UnsetPriceMinCents ensures that no value is present for PriceMinCents, not even an explicit nil
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) UnsetPriceMinCents() {
+	o.PriceMinCents.Unset()
+}
+
+// GetPriceMaxCents returns the PriceMaxCents field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetPriceMaxCents() float32 {
+	if o == nil || o.PriceMaxCents.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PriceMaxCents.Get()
+}
+
+// GetPriceMaxCentsOk returns a tuple with the PriceMaxCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) GetPriceMaxCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PriceMaxCents.Get(), o.PriceMaxCents.IsSet()
+}
+
+// HasPriceMaxCents returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) HasPriceMaxCents() bool {
+	if o != nil && o.PriceMaxCents.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPriceMaxCents gets a reference to the given NullableFloat32 and assigns it to the PriceMaxCents field.
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) SetPriceMaxCents(v float32) {
+	o.PriceMaxCents.Set(&v)
+}
+// SetPriceMaxCentsNil sets the value for PriceMaxCents to be an explicit nil
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) SetPriceMaxCentsNil() {
+	o.PriceMaxCents.Set(nil)
+}
+
+// UnsetPriceMaxCents ensures that no value is present for PriceMaxCents, not even an explicit nil
+func (o *ListLoyaltyRewardsItemPerkOneOfScope) UnsetPriceMaxCents() {
+	o.PriceMaxCents.Unset()
+}
+
+func (o ListLoyaltyRewardsItemPerkOneOfScope) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["mode"] = o.Mode
+	}
+	if true {
+		toSerialize["listingIds"] = o.ListingIds
+	}
+	if true {
+		toSerialize["categories"] = o.Categories
+	}
+	if true {
+		toSerialize["tags"] = o.Tags
+	}
+	if true {
+		toSerialize["brands"] = o.Brands
+	}
+	if true {
+		toSerialize["conditions"] = o.Conditions
+	}
+	if true {
+		toSerialize["collectionIds"] = o.CollectionIds
+	}
+	if true {
+		toSerialize["catalogIds"] = o.CatalogIds
+	}
+	if o.PriceMinCents.IsSet() {
+		toSerialize["priceMinCents"] = o.PriceMinCents.Get()
+	}
+	if o.PriceMaxCents.IsSet() {
+		toSerialize["priceMaxCents"] = o.PriceMaxCents.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListLoyaltyRewardsItemPerkOneOfScope struct {
+	value *ListLoyaltyRewardsItemPerkOneOfScope
+	isSet bool
+}
+
+func (v NullableListLoyaltyRewardsItemPerkOneOfScope) Get() *ListLoyaltyRewardsItemPerkOneOfScope {
+	return v.value
+}
+
+func (v *NullableListLoyaltyRewardsItemPerkOneOfScope) Set(val *ListLoyaltyRewardsItemPerkOneOfScope) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListLoyaltyRewardsItemPerkOneOfScope) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListLoyaltyRewardsItemPerkOneOfScope) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListLoyaltyRewardsItemPerkOneOfScope(val *ListLoyaltyRewardsItemPerkOneOfScope) *NullableListLoyaltyRewardsItemPerkOneOfScope {
+	return &NullableListLoyaltyRewardsItemPerkOneOfScope{value: val, isSet: true}
+}
+
+func (v NullableListLoyaltyRewardsItemPerkOneOfScope) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListLoyaltyRewardsItemPerkOneOfScope) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListLoyaltyRewardsResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListLoyaltyRewardsResponse struct {
+	// The rows.
+	Data []ListLoyaltyRewardsItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListLoyaltyRewardsResponse instantiates a new ListLoyaltyRewardsResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListLoyaltyRewardsResponse(data []ListLoyaltyRewardsItem) *ListLoyaltyRewardsResponse {
+	this := ListLoyaltyRewardsResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListLoyaltyRewardsResponseWithDefaults instantiates a new ListLoyaltyRewardsResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListLoyaltyRewardsResponseWithDefaults() *ListLoyaltyRewardsResponse {
+	this := ListLoyaltyRewardsResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListLoyaltyRewardsResponse) GetData() []ListLoyaltyRewardsItem {
+	if o == nil {
+		var ret []ListLoyaltyRewardsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsResponse) GetDataOk() ([]ListLoyaltyRewardsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListLoyaltyRewardsResponse) SetData(v []ListLoyaltyRewardsItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListLoyaltyRewardsResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListLoyaltyRewardsResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListLoyaltyRewardsResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListLoyaltyRewardsResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListLoyaltyRewardsResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListLoyaltyRewardsResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListLoyaltyRewardsResponse struct {
+	value *ListLoyaltyRewardsResponse
+	isSet bool
+}
+
+func (v NullableListLoyaltyRewardsResponse) Get() *ListLoyaltyRewardsResponse {
+	return v.value
+}
+
+func (v *NullableListLoyaltyRewardsResponse) Set(val *ListLoyaltyRewardsResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListLoyaltyRewardsResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListLoyaltyRewardsResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListLoyaltyRewardsResponse(val *ListLoyaltyRewardsResponse) *NullableListLoyaltyRewardsResponse {
+	return &NullableListLoyaltyRewardsResponse{value: val, isSet: true}
+}
+
+func (v NullableListLoyaltyRewardsResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListLoyaltyRewardsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateLoyaltyClubRequest struct for UpdateLoyaltyClubRequest
+type UpdateLoyaltyClubRequest struct {
+	Name string `json:"name"`
+	Tiers []UpdateLoyaltyClubRequestTiers `json:"tiers"`
+	Description NullableString `json:"description,omitempty"`
+	Active *bool `json:"active,omitempty"`
+}
+
+// NewUpdateLoyaltyClubRequest instantiates a new UpdateLoyaltyClubRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateLoyaltyClubRequest(name string, tiers []UpdateLoyaltyClubRequestTiers) *UpdateLoyaltyClubRequest {
+	this := UpdateLoyaltyClubRequest{}
+	this.Name = name
+	this.Tiers = tiers
+	return &this
+}
+
+// NewUpdateLoyaltyClubRequestWithDefaults instantiates a new UpdateLoyaltyClubRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateLoyaltyClubRequestWithDefaults() *UpdateLoyaltyClubRequest {
+	this := UpdateLoyaltyClubRequest{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *UpdateLoyaltyClubRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *UpdateLoyaltyClubRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *UpdateLoyaltyClubRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetTiers returns the Tiers field value
+func (o *UpdateLoyaltyClubRequest) GetTiers() []UpdateLoyaltyClubRequestTiers {
+	if o == nil {
+		var ret []UpdateLoyaltyClubRequestTiers
+		return ret
+	}
+
+	return o.Tiers
+}
+
+// GetTiersOk returns a tuple with the Tiers field value
+// and a boolean to check if the value has been set.
+func (o *UpdateLoyaltyClubRequest) GetTiersOk() ([]UpdateLoyaltyClubRequestTiers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Tiers, true
+}
+
+// SetTiers sets field value
+func (o *UpdateLoyaltyClubRequest) SetTiers(v []UpdateLoyaltyClubRequestTiers) {
+	o.Tiers = v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateLoyaltyClubRequest) GetDescription() string {
+	if o == nil || o.Description.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateLoyaltyClubRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *UpdateLoyaltyClubRequest) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *UpdateLoyaltyClubRequest) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *UpdateLoyaltyClubRequest) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *UpdateLoyaltyClubRequest) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetActive returns the Active field value if set, zero value otherwise.
+func (o *UpdateLoyaltyClubRequest) GetActive() bool {
+	if o == nil || o.Active == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Active
+}
+
+// GetActiveOk returns a tuple with the Active field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateLoyaltyClubRequest) GetActiveOk() (*bool, bool) {
+	if o == nil || o.Active == nil {
+		return nil, false
+	}
+	return o.Active, true
+}
+
+// HasActive returns a boolean if a field has been set.
+func (o *UpdateLoyaltyClubRequest) HasActive() bool {
+	if o != nil && o.Active != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetActive gets a reference to the given bool and assigns it to the Active field.
+func (o *UpdateLoyaltyClubRequest) SetActive(v bool) {
+	o.Active = &v
+}
+
+func (o UpdateLoyaltyClubRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["tiers"] = o.Tiers
+	}
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if o.Active != nil {
+		toSerialize["active"] = o.Active
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateLoyaltyClubRequest struct {
+	value *UpdateLoyaltyClubRequest
+	isSet bool
+}
+
+func (v NullableUpdateLoyaltyClubRequest) Get() *UpdateLoyaltyClubRequest {
+	return v.value
+}
+
+func (v *NullableUpdateLoyaltyClubRequest) Set(val *UpdateLoyaltyClubRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateLoyaltyClubRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateLoyaltyClubRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateLoyaltyClubRequest(val *UpdateLoyaltyClubRequest) *NullableUpdateLoyaltyClubRequest {
+	return &NullableUpdateLoyaltyClubRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateLoyaltyClubRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateLoyaltyClubRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateLoyaltyClubRequestTiers struct for UpdateLoyaltyClubRequestTiers
+type UpdateLoyaltyClubRequestTiers struct {
+	Name string `json:"name"`
+	MinSpendCents float32 `json:"minSpendCents"`
+	DiscountBps float32 `json:"discountBps"`
+	Id NullableString `json:"id,omitempty"`
+	Perks NullableString `json:"perks,omitempty"`
+}
+
+// NewUpdateLoyaltyClubRequestTiers instantiates a new UpdateLoyaltyClubRequestTiers object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateLoyaltyClubRequestTiers(name string, minSpendCents float32, discountBps float32) *UpdateLoyaltyClubRequestTiers {
+	this := UpdateLoyaltyClubRequestTiers{}
+	this.Name = name
+	this.MinSpendCents = minSpendCents
+	this.DiscountBps = discountBps
+	return &this
+}
+
+// NewUpdateLoyaltyClubRequestTiersWithDefaults instantiates a new UpdateLoyaltyClubRequestTiers object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateLoyaltyClubRequestTiersWithDefaults() *UpdateLoyaltyClubRequestTiers {
+	this := UpdateLoyaltyClubRequestTiers{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *UpdateLoyaltyClubRequestTiers) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *UpdateLoyaltyClubRequestTiers) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *UpdateLoyaltyClubRequestTiers) SetName(v string) {
+	o.Name = v
+}
+
+// GetMinSpendCents returns the MinSpendCents field value
+func (o *UpdateLoyaltyClubRequestTiers) GetMinSpendCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.MinSpendCents
+}
+
+// GetMinSpendCentsOk returns a tuple with the MinSpendCents field value
+// and a boolean to check if the value has been set.
+func (o *UpdateLoyaltyClubRequestTiers) GetMinSpendCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.MinSpendCents, true
+}
+
+// SetMinSpendCents sets field value
+func (o *UpdateLoyaltyClubRequestTiers) SetMinSpendCents(v float32) {
+	o.MinSpendCents = v
+}
+
+// GetDiscountBps returns the DiscountBps field value
+func (o *UpdateLoyaltyClubRequestTiers) GetDiscountBps() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.DiscountBps
+}
+
+// GetDiscountBpsOk returns a tuple with the DiscountBps field value
+// and a boolean to check if the value has been set.
+func (o *UpdateLoyaltyClubRequestTiers) GetDiscountBpsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DiscountBps, true
+}
+
+// SetDiscountBps sets field value
+func (o *UpdateLoyaltyClubRequestTiers) SetDiscountBps(v float32) {
+	o.DiscountBps = v
+}
+
+// GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateLoyaltyClubRequestTiers) GetId() string {
+	if o == nil || o.Id.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Id.Get()
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateLoyaltyClubRequestTiers) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Id.Get(), o.Id.IsSet()
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *UpdateLoyaltyClubRequestTiers) HasId() bool {
+	if o != nil && o.Id.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given NullableString and assigns it to the Id field.
+func (o *UpdateLoyaltyClubRequestTiers) SetId(v string) {
+	o.Id.Set(&v)
+}
+// SetIdNil sets the value for Id to be an explicit nil
+func (o *UpdateLoyaltyClubRequestTiers) SetIdNil() {
+	o.Id.Set(nil)
+}
+
+// UnsetId ensures that no value is present for Id, not even an explicit nil
+func (o *UpdateLoyaltyClubRequestTiers) UnsetId() {
+	o.Id.Unset()
+}
+
+// GetPerks returns the Perks field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateLoyaltyClubRequestTiers) GetPerks() string {
+	if o == nil || o.Perks.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Perks.Get()
+}
+
+// GetPerksOk returns a tuple with the Perks field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateLoyaltyClubRequestTiers) GetPerksOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Perks.Get(), o.Perks.IsSet()
+}
+
+// HasPerks returns a boolean if a field has been set.
+func (o *UpdateLoyaltyClubRequestTiers) HasPerks() bool {
+	if o != nil && o.Perks.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPerks gets a reference to the given NullableString and assigns it to the Perks field.
+func (o *UpdateLoyaltyClubRequestTiers) SetPerks(v string) {
+	o.Perks.Set(&v)
+}
+// SetPerksNil sets the value for Perks to be an explicit nil
+func (o *UpdateLoyaltyClubRequestTiers) SetPerksNil() {
+	o.Perks.Set(nil)
+}
+
+// UnsetPerks ensures that no value is present for Perks, not even an explicit nil
+func (o *UpdateLoyaltyClubRequestTiers) UnsetPerks() {
+	o.Perks.Unset()
+}
+
+func (o UpdateLoyaltyClubRequestTiers) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["minSpendCents"] = o.MinSpendCents
+	}
+	if true {
+		toSerialize["discountBps"] = o.DiscountBps
+	}
+	if o.Id.IsSet() {
+		toSerialize["id"] = o.Id.Get()
+	}
+	if o.Perks.IsSet() {
+		toSerialize["perks"] = o.Perks.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateLoyaltyClubRequestTiers struct {
+	value *UpdateLoyaltyClubRequestTiers
+	isSet bool
+}
+
+func (v NullableUpdateLoyaltyClubRequestTiers) Get() *UpdateLoyaltyClubRequestTiers {
+	return v.value
+}
+
+func (v *NullableUpdateLoyaltyClubRequestTiers) Set(val *UpdateLoyaltyClubRequestTiers) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateLoyaltyClubRequestTiers) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateLoyaltyClubRequestTiers) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateLoyaltyClubRequestTiers(val *UpdateLoyaltyClubRequestTiers) *NullableUpdateLoyaltyClubRequestTiers {
+	return &NullableUpdateLoyaltyClubRequestTiers{value: val, isSet: true}
+}
+
+func (v NullableUpdateLoyaltyClubRequestTiers) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateLoyaltyClubRequestTiers) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // UpdateLoyaltyProgramResponse struct for UpdateLoyaltyProgramResponse
 type UpdateLoyaltyProgramResponse struct {
 	Data UpdateLoyaltyProgramResponseData `json:"data"`
@@ -8123,6 +12147,9 @@ type UpdateLoyaltyProgramResponseData struct {
 	Downgrade string `json:"downgrade"`
 	GraceDays float32 `json:"graceDays"`
 	PaidMembership GetLoyaltyProgramResponseDataPaidMembership `json:"paidMembership"`
+	EarnRules GetLoyaltyProgramResponseDataEarnRules `json:"earnRules"`
+	// E3: the rewards shelf (edited on its own page, saved by ./rewards.ts).
+	Rewards []GetLoyaltyProgramResponseDataRewards `json:"rewards"`
 	EvaluatedAt NullableString `json:"evaluatedAt,omitempty"`
 	MemberCount float32 `json:"memberCount"`
 	Tiers []GetLoyaltyProgramResponseDataTiers `json:"tiers"`
@@ -8132,7 +12159,7 @@ type UpdateLoyaltyProgramResponseData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUpdateLoyaltyProgramResponseData(id string, name string, active bool, qualification string, window string, pointsPerDollar float32, joinMode string, downgrade string, graceDays float32, paidMembership GetLoyaltyProgramResponseDataPaidMembership, memberCount float32, tiers []GetLoyaltyProgramResponseDataTiers) *UpdateLoyaltyProgramResponseData {
+func NewUpdateLoyaltyProgramResponseData(id string, name string, active bool, qualification string, window string, pointsPerDollar float32, joinMode string, downgrade string, graceDays float32, paidMembership GetLoyaltyProgramResponseDataPaidMembership, earnRules GetLoyaltyProgramResponseDataEarnRules, rewards []GetLoyaltyProgramResponseDataRewards, memberCount float32, tiers []GetLoyaltyProgramResponseDataTiers) *UpdateLoyaltyProgramResponseData {
 	this := UpdateLoyaltyProgramResponseData{}
 	this.Id = id
 	this.Name = name
@@ -8144,6 +12171,8 @@ func NewUpdateLoyaltyProgramResponseData(id string, name string, active bool, qu
 	this.Downgrade = downgrade
 	this.GraceDays = graceDays
 	this.PaidMembership = paidMembership
+	this.EarnRules = earnRules
+	this.Rewards = rewards
 	this.MemberCount = memberCount
 	this.Tiers = tiers
 	return &this
@@ -8439,6 +12468,54 @@ func (o *UpdateLoyaltyProgramResponseData) SetPaidMembership(v GetLoyaltyProgram
 	o.PaidMembership = v
 }
 
+// GetEarnRules returns the EarnRules field value
+func (o *UpdateLoyaltyProgramResponseData) GetEarnRules() GetLoyaltyProgramResponseDataEarnRules {
+	if o == nil {
+		var ret GetLoyaltyProgramResponseDataEarnRules
+		return ret
+	}
+
+	return o.EarnRules
+}
+
+// GetEarnRulesOk returns a tuple with the EarnRules field value
+// and a boolean to check if the value has been set.
+func (o *UpdateLoyaltyProgramResponseData) GetEarnRulesOk() (*GetLoyaltyProgramResponseDataEarnRules, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.EarnRules, true
+}
+
+// SetEarnRules sets field value
+func (o *UpdateLoyaltyProgramResponseData) SetEarnRules(v GetLoyaltyProgramResponseDataEarnRules) {
+	o.EarnRules = v
+}
+
+// GetRewards returns the Rewards field value
+func (o *UpdateLoyaltyProgramResponseData) GetRewards() []GetLoyaltyProgramResponseDataRewards {
+	if o == nil {
+		var ret []GetLoyaltyProgramResponseDataRewards
+		return ret
+	}
+
+	return o.Rewards
+}
+
+// GetRewardsOk returns a tuple with the Rewards field value
+// and a boolean to check if the value has been set.
+func (o *UpdateLoyaltyProgramResponseData) GetRewardsOk() ([]GetLoyaltyProgramResponseDataRewards, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Rewards, true
+}
+
+// SetRewards sets field value
+func (o *UpdateLoyaltyProgramResponseData) SetRewards(v []GetLoyaltyProgramResponseDataRewards) {
+	o.Rewards = v
+}
+
 // GetEvaluatedAt returns the EvaluatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *UpdateLoyaltyProgramResponseData) GetEvaluatedAt() string {
 	if o == nil || o.EvaluatedAt.Get() == nil {
@@ -8564,6 +12641,12 @@ func (o UpdateLoyaltyProgramResponseData) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["paidMembership"] = o.PaidMembership
 	}
+	if true {
+		toSerialize["earnRules"] = o.EarnRules
+	}
+	if true {
+		toSerialize["rewards"] = o.Rewards
+	}
 	if o.EvaluatedAt.IsSet() {
 		toSerialize["evaluatedAt"] = o.EvaluatedAt.Get()
 	}
@@ -8608,6 +12691,188 @@ func (v NullableUpdateLoyaltyProgramResponseData) MarshalJSON() ([]byte, error) 
 }
 
 func (v *NullableUpdateLoyaltyProgramResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateLoyaltyRewardByRewardIdResponse struct for UpdateLoyaltyRewardByRewardIdResponse
+type UpdateLoyaltyRewardByRewardIdResponse struct {
+	Data ListLoyaltyRewardsItem `json:"data"`
+}
+
+// NewUpdateLoyaltyRewardByRewardIdResponse instantiates a new UpdateLoyaltyRewardByRewardIdResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateLoyaltyRewardByRewardIdResponse(data ListLoyaltyRewardsItem) *UpdateLoyaltyRewardByRewardIdResponse {
+	this := UpdateLoyaltyRewardByRewardIdResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewUpdateLoyaltyRewardByRewardIdResponseWithDefaults instantiates a new UpdateLoyaltyRewardByRewardIdResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateLoyaltyRewardByRewardIdResponseWithDefaults() *UpdateLoyaltyRewardByRewardIdResponse {
+	this := UpdateLoyaltyRewardByRewardIdResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *UpdateLoyaltyRewardByRewardIdResponse) GetData() ListLoyaltyRewardsItem {
+	if o == nil {
+		var ret ListLoyaltyRewardsItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *UpdateLoyaltyRewardByRewardIdResponse) GetDataOk() (*ListLoyaltyRewardsItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *UpdateLoyaltyRewardByRewardIdResponse) SetData(v ListLoyaltyRewardsItem) {
+	o.Data = v
+}
+
+func (o UpdateLoyaltyRewardByRewardIdResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateLoyaltyRewardByRewardIdResponse struct {
+	value *UpdateLoyaltyRewardByRewardIdResponse
+	isSet bool
+}
+
+func (v NullableUpdateLoyaltyRewardByRewardIdResponse) Get() *UpdateLoyaltyRewardByRewardIdResponse {
+	return v.value
+}
+
+func (v *NullableUpdateLoyaltyRewardByRewardIdResponse) Set(val *UpdateLoyaltyRewardByRewardIdResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateLoyaltyRewardByRewardIdResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateLoyaltyRewardByRewardIdResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateLoyaltyRewardByRewardIdResponse(val *UpdateLoyaltyRewardByRewardIdResponse) *NullableUpdateLoyaltyRewardByRewardIdResponse {
+	return &NullableUpdateLoyaltyRewardByRewardIdResponse{value: val, isSet: true}
+}
+
+func (v NullableUpdateLoyaltyRewardByRewardIdResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateLoyaltyRewardByRewardIdResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateLoyaltyRewardRequest struct for UpdateLoyaltyRewardRequest
+type UpdateLoyaltyRewardRequest struct {
+	Rewards []interface{} `json:"rewards"`
+}
+
+// NewUpdateLoyaltyRewardRequest instantiates a new UpdateLoyaltyRewardRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateLoyaltyRewardRequest(rewards []interface{}) *UpdateLoyaltyRewardRequest {
+	this := UpdateLoyaltyRewardRequest{}
+	this.Rewards = rewards
+	return &this
+}
+
+// NewUpdateLoyaltyRewardRequestWithDefaults instantiates a new UpdateLoyaltyRewardRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateLoyaltyRewardRequestWithDefaults() *UpdateLoyaltyRewardRequest {
+	this := UpdateLoyaltyRewardRequest{}
+	return &this
+}
+
+// GetRewards returns the Rewards field value
+func (o *UpdateLoyaltyRewardRequest) GetRewards() []interface{} {
+	if o == nil {
+		var ret []interface{}
+		return ret
+	}
+
+	return o.Rewards
+}
+
+// GetRewardsOk returns a tuple with the Rewards field value
+// and a boolean to check if the value has been set.
+func (o *UpdateLoyaltyRewardRequest) GetRewardsOk() ([]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Rewards, true
+}
+
+// SetRewards sets field value
+func (o *UpdateLoyaltyRewardRequest) SetRewards(v []interface{}) {
+	o.Rewards = v
+}
+
+func (o UpdateLoyaltyRewardRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["rewards"] = o.Rewards
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateLoyaltyRewardRequest struct {
+	value *UpdateLoyaltyRewardRequest
+	isSet bool
+}
+
+func (v NullableUpdateLoyaltyRewardRequest) Get() *UpdateLoyaltyRewardRequest {
+	return v.value
+}
+
+func (v *NullableUpdateLoyaltyRewardRequest) Set(val *UpdateLoyaltyRewardRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateLoyaltyRewardRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateLoyaltyRewardRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateLoyaltyRewardRequest(val *UpdateLoyaltyRewardRequest) *NullableUpdateLoyaltyRewardRequest {
+	return &NullableUpdateLoyaltyRewardRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateLoyaltyRewardRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateLoyaltyRewardRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

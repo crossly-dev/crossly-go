@@ -14,6 +14,97 @@ import (
 	"encoding/json"
 )
 
+// CreateBuyerPurchaseFitRequest struct for CreateBuyerPurchaseFitRequest
+type CreateBuyerPurchaseFitRequest struct {
+	Fit string `json:"fit"`
+}
+
+// NewCreateBuyerPurchaseFitRequest instantiates a new CreateBuyerPurchaseFitRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerPurchaseFitRequest(fit string) *CreateBuyerPurchaseFitRequest {
+	this := CreateBuyerPurchaseFitRequest{}
+	this.Fit = fit
+	return &this
+}
+
+// NewCreateBuyerPurchaseFitRequestWithDefaults instantiates a new CreateBuyerPurchaseFitRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerPurchaseFitRequestWithDefaults() *CreateBuyerPurchaseFitRequest {
+	this := CreateBuyerPurchaseFitRequest{}
+	return &this
+}
+
+// GetFit returns the Fit field value
+func (o *CreateBuyerPurchaseFitRequest) GetFit() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Fit
+}
+
+// GetFitOk returns a tuple with the Fit field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerPurchaseFitRequest) GetFitOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Fit, true
+}
+
+// SetFit sets field value
+func (o *CreateBuyerPurchaseFitRequest) SetFit(v string) {
+	o.Fit = v
+}
+
+func (o CreateBuyerPurchaseFitRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["fit"] = o.Fit
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerPurchaseFitRequest struct {
+	value *CreateBuyerPurchaseFitRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerPurchaseFitRequest) Get() *CreateBuyerPurchaseFitRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerPurchaseFitRequest) Set(val *CreateBuyerPurchaseFitRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerPurchaseFitRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerPurchaseFitRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerPurchaseFitRequest(val *CreateBuyerPurchaseFitRequest) *NullableCreateBuyerPurchaseFitRequest {
+	return &NullableCreateBuyerPurchaseFitRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerPurchaseFitRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerPurchaseFitRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // GetBuyerPurchaseDeliveryResponse struct for GetBuyerPurchaseDeliveryResponse
 type GetBuyerPurchaseDeliveryResponse struct {
 	Data GetBuyerPurchaseDeliveryResponseData `json:"data"`

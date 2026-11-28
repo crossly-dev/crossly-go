@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 ## CreateBreak
 
-> CreateBreakResponse CreateBreak(ctx).Execute()
+> CreateBreakResponse CreateBreak(ctx).CreateBreakRequest(createBreakRequest).Execute()
 
 Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
 
@@ -33,10 +33,11 @@ import (
 )
 
 func main() {
+    createBreakRequest := *openapiclient.NewCreateBreakRequest("ListingSlug_example", "Title_example", "Format_example", interface{}(123)) // CreateBreakRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BreaksApi.CreateBreak(context.Background()).Execute()
+    resp, r, err := apiClient.BreaksApi.CreateBreak(context.Background()).CreateBreakRequest(createBreakRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BreaksApi.CreateBreak``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -48,12 +49,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateBreakRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBreakRequest** | **CreateBreakRequest** |  | 
 
 ### Return type
 
@@ -65,7 +70,7 @@ Other parameters are passed through a pointer to a apiCreateBreakRequest struct 
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -275,7 +280,7 @@ Name | Type | Description  | Notes
 
 ## CreateBreakSpotHit
 
-> UpdateGroupBuyResponse CreateBreakSpotHit(ctx, id, spotId).Execute()
+> UpdateGroupBuyResponse CreateBreakSpotHit(ctx, id, spotId).CreateBreakSpotHitRequest(createBreakSpotHitRequest).Execute()
 
 Record what a spot pulled.
 
@@ -294,10 +299,11 @@ import (
 func main() {
     id := "id_example" // string | 
     spotId := "spotId_example" // string | 
+    createBreakSpotHitRequest := *openapiclient.NewCreateBreakSpotHitRequest("Hits_example") // CreateBreakSpotHitRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BreaksApi.CreateBreakSpotHit(context.Background(), id, spotId).Execute()
+    resp, r, err := apiClient.BreaksApi.CreateBreakSpotHit(context.Background(), id, spotId).CreateBreakSpotHitRequest(createBreakSpotHitRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BreaksApi.CreateBreakSpotHit``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -325,6 +331,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createBreakSpotHitRequest** | **CreateBreakSpotHitRequest** |  | 
 
 ### Return type
 
@@ -336,7 +343,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

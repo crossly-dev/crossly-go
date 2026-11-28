@@ -29,8 +29,13 @@ type BuyerCheckoutApiService service
 type ApiCreateBuyerCheckoutRequest struct {
 	ctx context.Context
 	ApiService *BuyerCheckoutApiService
+	createBuyerCheckoutRequest *CreateBuyerCheckoutRequest
 }
 
+func (r ApiCreateBuyerCheckoutRequest) CreateBuyerCheckoutRequest(createBuyerCheckoutRequest CreateBuyerCheckoutRequest) ApiCreateBuyerCheckoutRequest {
+	r.createBuyerCheckoutRequest = &createBuyerCheckoutRequest
+	return r
+}
 
 func (r ApiCreateBuyerCheckoutRequest) Execute() (*CreateBuyerCheckoutResponse, *http.Response, error) {
 	return r.ApiService.CreateBuyerCheckoutExecute(r)
@@ -71,9 +76,12 @@ func (a *BuyerCheckoutApiService) CreateBuyerCheckoutExecute(r ApiCreateBuyerChe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createBuyerCheckoutRequest == nil {
+		return localVarReturnValue, nil, reportError("createBuyerCheckoutRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -89,6 +97,8 @@ func (a *BuyerCheckoutApiService) CreateBuyerCheckoutExecute(r ApiCreateBuyerChe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBuyerCheckoutRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -347,8 +357,13 @@ func (a *BuyerCheckoutApiService) GetBuyerCheckoutControlExecute(r ApiGetBuyerCh
 type ApiUpdateBuyerCheckoutControlRequest struct {
 	ctx context.Context
 	ApiService *BuyerCheckoutApiService
+	updateBuyerCheckoutControlRequest *UpdateBuyerCheckoutControlRequest
 }
 
+func (r ApiUpdateBuyerCheckoutControlRequest) UpdateBuyerCheckoutControlRequest(updateBuyerCheckoutControlRequest UpdateBuyerCheckoutControlRequest) ApiUpdateBuyerCheckoutControlRequest {
+	r.updateBuyerCheckoutControlRequest = &updateBuyerCheckoutControlRequest
+	return r
+}
 
 func (r ApiUpdateBuyerCheckoutControlRequest) Execute() (*GetBuyerCheckoutControlResponse, *http.Response, error) {
 	return r.ApiService.UpdateBuyerCheckoutControlExecute(r)
@@ -389,9 +404,12 @@ func (a *BuyerCheckoutApiService) UpdateBuyerCheckoutControlExecute(r ApiUpdateB
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateBuyerCheckoutControlRequest == nil {
+		return localVarReturnValue, nil, reportError("updateBuyerCheckoutControlRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -407,6 +425,8 @@ func (a *BuyerCheckoutApiService) UpdateBuyerCheckoutControlExecute(r ApiUpdateB
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateBuyerCheckoutControlRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

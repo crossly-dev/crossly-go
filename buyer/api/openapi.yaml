@@ -499,6 +499,98 @@ paths:
         page answers 304, which is free. `sort=popular` is deliberately unavailable,
         because a cursor into a continuously-reordering list silently skips rows.'
       operationId: listBuyerCatalogSearch
+      parameters:
+      - explode: true
+        in: query
+        name: q
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: brand
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: category
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: condition
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: seller
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: minPriceCents
+        required: false
+        schema:
+          type: number
+        style: form
+      - explode: true
+        in: query
+        name: maxPriceCents
+        required: false
+        schema:
+          type: number
+        style: form
+      - explode: true
+        in: query
+        name: listedAfter
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: inStockOnly
+        required: false
+        schema:
+          enum:
+          - "true"
+          - "false"
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          enum:
+          - newest
+          - price_low
+          - price_high
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          type: number
+        style: form
+      - explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -968,6 +1060,53 @@ paths:
         postage" rather than as a delivered total. Crossly wins ties within $1; beyond
         that the honest answer wins.'
       operationId: getBuyerAnywhere
+      parameters:
+      - description: |-
+          An identifier the item actually carries. No free-text fallback, ever —
+          see docs/IDENTIFIER-FIRST.md. A title-matched "cheaper elsewhere" is a
+          claim about a different product.
+
+          The ALLOW-LIST, not a free string. `compare.ts` explains why: the
+          namespace goes straight into a query, and an open passthrough lets a
+          caller enumerate every namespace we hold — a map of the catalogue's
+          provenance. Reusing the same list here keeps the two from drifting.
+        explode: true
+        in: query
+        name: ns
+        required: true
+        schema:
+          enum:
+          - discogs
+          - tcgplayer
+          - gtin
+          - style_code
+          - lego_set
+          - asin
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: value
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: What the buyer is looking at, so "cheaper" means cheaper than
+          THAT.
+        explode: true
+        in: query
+        name: pagePriceCents
+        required: false
+        schema:
+          type: number
+        style: form
+      - explode: true
+        in: query
+        name: currency
+        required: false
+        schema:
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -4425,6 +4564,78 @@ paths:
           minimum: 1
           type: integer
         style: form
+      - explode: true
+        in: query
+        name: brand
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: condition
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: category
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: subcategory
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: freeShipping
+        required: false
+        schema:
+          enum:
+          - "true"
+          - "false"
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: localPickup
+        required: false
+        schema:
+          enum:
+          - "true"
+          - "false"
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: deals
+        required: false
+        schema:
+          enum:
+          - "true"
+          - "false"
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: state
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: zip
+        required: false
+        schema:
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -4676,6 +4887,68 @@ paths:
         schema:
           type: string
         style: simple
+      - explode: true
+        in: query
+        name: tag
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: category
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: sub
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: q
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: sort
+        required: false
+        schema:
+          enum:
+          - title
+          - newest
+          - popular
+          - price_asc
+          - price_desc
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: f
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          type: number
+        style: form
+      - explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          type: number
+        style: form
       responses:
         "200":
           content:
@@ -6817,6 +7090,12 @@ paths:
         prices it as a gift shipped to that registry. (No body JSON schema: existing
         callers POST with none.)'
       operationId: createBuyerCartQuote
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerCartQuoteRequest'
+        required: false
       responses:
         "200":
           content:
@@ -7252,6 +7531,12 @@ paths:
         has not observed a restock, and a new-listing monitor would otherwise deliver
         the entire back catalogue.'
       operationId: createBuyerMonitor
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerMonitorRequest'
+        required: true
       responses:
         "200":
           content:
@@ -7423,6 +7708,12 @@ paths:
           format: uuid
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBuyerMonitorRequest'
+        required: false
       responses:
         "200":
           content:
@@ -7691,6 +7982,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerAgentSessionTurnRequest'
+        required: true
       responses:
         "200":
           content:
@@ -7750,6 +8047,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerAgentSessionReactRequest'
+        required: true
       responses:
         "200":
           content:
@@ -7808,6 +8111,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerAgentSessionActRequest'
+        required: true
       responses:
         "200":
           content:
@@ -7912,6 +8221,12 @@ paths:
         the token already carries buyer:checkout:write. Turning it off takes effect
         immediately.
       operationId: updateBuyerCheckoutControl
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBuyerCheckoutControlRequest'
+        required: true
       responses:
         "200":
           content:
@@ -7977,6 +8292,12 @@ paths:
         Limits and maxTotalCents stay in USD cents. Pre-orders cannot be paid in another
         currency (422 currency_unavailable).'
       operationId: createBuyerCheckout
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerCheckoutRequest'
+        required: true
       responses:
         "200":
           content:
@@ -8034,6 +8355,12 @@ paths:
         product. Most second-hand items have no identifier by nature, so this is expected
         rather than a failure.'
       operationId: createBuyerScan
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerScanRequest'
+        required: true
       responses:
         "200":
           content:
@@ -8135,6 +8462,12 @@ paths:
         person is in one shop at a time, and two live sessions split a trip across
         both.
       operationId: createBuyerScanSession
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerScanSessionRequest'
+        required: false
       responses:
         "200":
           content:
@@ -8311,6 +8644,12 @@ paths:
         an identity: it names the thing so the buyer can search, and never drives
         a price comparison.'
       operationId: createBuyerIdentify
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerIdentifyRequest'
+        required: true
       responses:
         "200":
           content:
@@ -8364,6 +8703,12 @@ paths:
         as evidence arrives — the style code inside a shoe settles what the front
         of it could not.
       operationId: createBuyerLockon
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerLockonRequest'
+        required: true
       responses:
         "200":
           content:
@@ -8430,6 +8775,12 @@ paths:
           format: uuid
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerLockonObserveRequest'
+        required: false
       responses:
         "200":
           content:
@@ -8492,6 +8843,12 @@ paths:
           format: uuid
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerLockonConfirmRequest'
+        required: true
       responses:
         "200":
           content:
@@ -10862,6 +11219,65 @@ paths:
       summary: Leave a group buy and release your hold.
       tags:
       - Buyer
+  /v1/buyer/group-buys/{id}/share-link:
+    get:
+      operationId: getBuyerGroupBuyShareLink
+      parameters:
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetBuyerGroupBuyShareLinkResponse'
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+      summary: 'Share a group buy: { url (the pool with your refer-a-friend code),
+        text (how many more units unlock the next price), imageUrl (its share card),
+        refCode, next }. A friend who buys through it earns your refer-a-friend credit.'
+      tags:
+      - Buyer
   /v1/buyer/buybacks/{id}/request:
     post:
       operationId: createBuyerBuybackRequest
@@ -10979,6 +11395,12 @@ paths:
   /v1/buyer/cart-optimizer:
     post:
       operationId: createBuyerCartOptimizer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerCartOptimizerRequest'
+        required: true
       responses:
         "200":
           content:
@@ -11324,6 +11746,12 @@ paths:
   /v1/buyer/collection/sets/leaderboard:
     put:
       operationId: updateBuyerCollectionSetLeaderboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBuyerCollectionSetLeaderboardRequest'
+        required: true
       responses:
         "200":
           content:
@@ -11491,6 +11919,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerVaultListRequest'
+        required: true
       responses:
         "200":
           content:
@@ -11607,6 +12041,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerVaultWithdrawRequest'
+        required: false
       responses:
         "200":
           content:
@@ -11659,6 +12099,25 @@ paths:
   /v1/buyer/market/purchase-options:
     get:
       operationId: getBuyerMarketPurchaseOption
+      parameters:
+      - explode: true
+        in: query
+        name: variantId
+        required: true
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: condition
+        required: false
+        schema:
+          enum:
+          - DS
+          - VNDS
+          - Used
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -11811,6 +12270,12 @@ paths:
   /v1/buyer/packs/fairness/rotate:
     post:
       operationId: createBuyerPackFairnessRotate
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerPackFairnessRotateRequest'
+        required: false
       responses:
         "200":
           content:
@@ -11927,6 +12392,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerPackOpenRequest'
+        required: true
       responses:
         "200":
           content:
@@ -12152,6 +12623,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerListingTryOnRequest'
+        required: true
       responses:
         "200":
           content:
@@ -12595,6 +13072,13 @@ paths:
         schema:
           type: string
         style: simple
+      - explode: true
+        in: query
+        name: uid
+        required: false
+        schema:
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -12654,6 +13138,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerPassportClaimRequest'
+        required: false
       responses:
         "200":
           content:
@@ -13446,6 +13936,12 @@ paths:
       - Buyer
     post:
       operationId: createBuyerBoard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerBoardRequest'
+        required: true
       responses:
         "200":
           content:
@@ -13673,6 +14169,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBuyerBoardRequest'
+        required: true
       responses:
         "200":
           content:
@@ -13730,6 +14232,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBuyerBoardLayoutRequest'
+        required: true
       responses:
         "200":
           content:
@@ -13788,6 +14296,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerBoardItemRequest'
+        required: true
       responses:
         "200":
           content:
@@ -13901,6 +14415,25 @@ paths:
   /v1/buyer/hotspots:
     get:
       operationId: listBuyerHotspots
+      parameters:
+      - explode: true
+        in: query
+        name: targetType
+        required: true
+        schema:
+          enum:
+          - story
+          - collection
+          - story_v1
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: targetId
+        required: true
+        schema:
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -14222,6 +14755,12 @@ paths:
       - Buyer
     patch:
       operationId: updateBuyerHome
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBuyerHomeRequest'
+        required: false
       responses:
         "200":
           content:
@@ -14272,6 +14811,12 @@ paths:
   /v1/buyer/home/layout:
     put:
       operationId: updateBuyerHomeLayout
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBuyerHomeLayoutRequest'
+        required: false
       responses:
         "200":
           content:
@@ -14418,6 +14963,12 @@ paths:
       - Buyer
     put:
       operationId: updateBuyerHomeBuilder
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBuyerHomeBuilderRequest'
+        required: false
       responses:
         "200":
           content:
@@ -14564,6 +15115,113 @@ paths:
                 $ref: '#/components/schemas/Error'
           description: Error
       summary: The homes you co-build, to visit and arrange.
+      tags:
+      - Buyer
+  /v1/buyer/home/pets:
+    get:
+      operationId: getBuyerHomePet
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetBuyerHomePetResponse'
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+      summary: 'Your companion pets in Crossly World: every pet, whether it is yours,
+        how to earn it, and the one walking with you. Earned through quests and reputation,
+        never sold.'
+      tags:
+      - Buyer
+  /v1/buyer/home/pets/active:
+    put:
+      operationId: updateBuyerHomePetActive
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBuyerHomePetActiveRequest'
+        required: false
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateBuyerHomePetActiveResponse'
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+      summary: 'Walk one of your pets with you in the world, or none (kind: null).
+        Only a pet you have earned.'
       tags:
       - Buyer
   /v1/buyer/loyalty:
@@ -14788,6 +15446,187 @@ paths:
         Your tier and its perks are granted at once.
       tags:
       - Buyer
+  /v1/buyer/loyalty/{clubId}/points:
+    get:
+      operationId: listBuyerLoyaltyPoints
+      parameters:
+      - explode: false
+        in: path
+        name: clubId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListBuyerLoyaltyPointsResponse'
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+      summary: 'Your points history at a club: purchases, hunts, event check-ins,
+        photo reviews, group buys and rewards you redeemed.'
+      tags:
+      - Buyer
+  /v1/buyer/loyalty/{clubId}/rewards:
+    get:
+      operationId: getBuyerLoyaltyReward
+      parameters:
+      - explode: false
+        in: path
+        name: clubId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetBuyerLoyaltyRewardResponse'
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+      summary: 'A club’s rewards shelf: what each reward costs in points, whether
+        you can redeem it (and why not), stock left, and what you already redeemed.'
+      tags:
+      - Buyer
+  /v1/buyer/loyalty/{clubId}/rewards/{rewardId}/redeem:
+    post:
+      operationId: createBuyerLoyaltyRewardRedeem
+      parameters:
+      - explode: false
+        in: path
+        name: clubId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: rewardId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateBuyerLoyaltyRewardRedeemResponse'
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+      summary: 'Spend points on a reward (Idempotency-Key required: a retry answers
+        the same redemption). A price reward answers a single-use code.'
+      tags:
+      - Buyer
   /v1/buyer/catalog/listings/{slug}/price:
     get:
       operationId: getBuyerCatalogListingPrice
@@ -14921,6 +15760,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerCatalogListingVideoRequestRequest'
+        required: false
       responses:
         "200":
           content:
@@ -15126,6 +15971,12 @@ paths:
       - Buyer
     post:
       operationId: createBuyerRegistry
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerRegistryRequest'
+        required: false
       responses:
         "200":
           content:
@@ -15177,6 +16028,14 @@ paths:
   /v1/buyer/registries/search:
     get:
       operationId: listBuyerRegistrySearch
+      parameters:
+      - explode: true
+        in: query
+        name: q
+        required: false
+        schema:
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -15347,6 +16206,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerRegistryRequest'
+        required: false
       responses:
         "200":
           content:
@@ -15411,6 +16276,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBuyerRegistryItemRequest'
+        required: true
       responses:
         "200":
           content:
@@ -15533,6 +16404,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerRegistryGiftThankedRequest'
+        required: true
       responses:
         "200":
           content:
@@ -15755,6 +16632,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerLayawayPayRequest'
+        required: false
       responses:
         "200":
           content:
@@ -15915,8 +16798,10 @@ paths:
                 $ref: '#/components/schemas/Error'
           description: Error
       summary: 'Whether a listing is for rent: day and week rates, the refundable
-        deposit, length limits, the turnaround buffer, and the dates already booked.
-        null when it is not for rent.'
+        deposit, length limits, the turnaround buffer, the dates already booked, and
+        `policy`: the store return and payment policies the rental inherits (return
+        line, protections, arrival photos, claim window, accepted methods). null when
+        it is not for rent.'
       tags:
       - Buyer
     post:
@@ -15929,6 +16814,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerCatalogListingRentalRequest'
+        required: true
       responses:
         "200":
           content:
@@ -15988,6 +16879,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerCatalogListingRentalRequest'
+        required: true
       responses:
         "200":
           content:
@@ -16154,6 +17051,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerRentalClaimResponseRequest'
+        required: true
       responses:
         "200":
           content:
@@ -16313,6 +17216,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerRentalArrivalPhotoRequest'
+        required: true
       responses:
         "200":
           content:
@@ -16486,6 +17395,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerRentalReturnShippedRequest'
+        required: false
       responses:
         "200":
           content:
@@ -16543,6 +17458,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerRentalExtensionRequest'
+        required: true
       responses:
         "200":
           content:
@@ -16886,6 +17807,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerEventRsvpRequest'
+        required: false
       responses:
         "200":
           content:
@@ -17053,6 +17980,12 @@ paths:
         schema:
           type: string
         style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBuyerPurchaseFitRequest'
+        required: true
       responses:
         "200":
           content:
@@ -20569,8 +21502,8 @@ components:
         role:
           enum:
           - buyer
-          - viewer
           - owner
+          - viewer
           - accounts_payable
           type: string
         approvalLimitCents:
@@ -20599,8 +21532,8 @@ components:
         role:
           enum:
           - buyer
-          - viewer
           - owner
+          - viewer
           - accounts_payable
           type: string
         approvalLimitCents:
@@ -22669,7 +23602,7 @@ components:
             quotedUnitPriceCents: 5.962133916683182
             slug: slug
           declineReason: declineReason
-          status: accepted
+          status: expired
           poReference: poReference
           acceptedAt: acceptedAt
       properties:
@@ -22714,7 +23647,7 @@ components:
           quotedUnitPriceCents: 5.962133916683182
           slug: slug
         declineReason: declineReason
-        status: accepted
+        status: expired
         poReference: poReference
         acceptedAt: acceptedAt
       properties:
@@ -22722,9 +23655,9 @@ components:
           type: string
         status:
           enum:
+          - expired
           - accepted
           - declined
-          - expired
           - requested
           - withdrawn
           - answered
@@ -23111,6 +24044,31 @@ components:
       - priceCents
       - url
       type: object
+    CreateBuyerAgentSessionActRequest:
+      additionalProperties: false
+      example:
+        amountCents: 0.8008281904610115
+        type: price
+        slug: slug
+      properties:
+        type:
+          enum:
+          - price
+          - offer
+          - cart
+          - buy
+          - save
+          - alert
+          - registry
+          - offer_confirm
+          type: string
+        slug:
+          type: string
+        amountCents:
+          type: number
+      required:
+      - type
+      type: object
     CreateBuyerAgentSessionActResponse:
       additionalProperties: false
       example:
@@ -23485,6 +24443,24 @@ components:
       - priceCents
       - title
       type: object
+    CreateBuyerAgentSessionReactRequest:
+      additionalProperties: false
+      example:
+        reaction: like
+        slug: slug
+      properties:
+        slug:
+          type: string
+        reaction:
+          enum:
+          - like
+          - dislike
+          nullable: true
+          type: string
+      required:
+      - reaction
+      - slug
+      type: object
     CreateBuyerAgentSessionResponse:
       additionalProperties: false
       example:
@@ -23506,7 +24482,7 @@ components:
             reason: reason
             note: note
             sellerHandle: sellerHandle
-            kind: return
+            kind: cancel
             purchaseId: purchaseId
             title: title
           photo: true
@@ -23578,7 +24554,7 @@ components:
           reason: reason
           note: note
           sellerHandle: sellerHandle
-          kind: return
+          kind: cancel
           purchaseId: purchaseId
           title: title
         photo: true
@@ -23726,15 +24702,15 @@ components:
         reason: reason
         note: note
         sellerHandle: sellerHandle
-        kind: return
+        kind: cancel
         purchaseId: purchaseId
         title: title
       nullable: true
       properties:
         kind:
           enum:
-          - return
           - cancel
+          - return
           - dispute
           type: string
         purchaseId:
@@ -23754,6 +24730,19 @@ components:
       - purchaseId
       - reason
       - title
+      type: object
+    CreateBuyerAgentSessionTurnRequest:
+      additionalProperties: false
+      example:
+        imageBase64: imageBase64
+        text: text
+      properties:
+        text:
+          type: string
+        imageBase64:
+          description: '"Find me this": a photo, base64 (a data: prefix is fine).
+            Clients downscale to ~1024px first.'
+          type: string
       type: object
     CreateBuyerAgentSessionTurnResponse:
       additionalProperties: false
@@ -23776,7 +24765,7 @@ components:
             reason: reason
             note: note
             sellerHandle: sellerHandle
-            kind: return
+            kind: cancel
             purchaseId: purchaseId
             title: title
           photo: true
@@ -24119,7 +25108,7 @@ components:
           reason: reason
           note: note
           sellerHandle: sellerHandle
-          kind: return
+          kind: cancel
           purchaseId: purchaseId
           title: title
         photo: true
@@ -24474,6 +25463,32 @@ components:
       required:
       - retracted
       type: object
+    CreateBuyerBoardItemRequest:
+      additionalProperties: false
+      example:
+        slug: slug
+      properties:
+        slug:
+          type: string
+      required:
+      - slug
+      type: object
+    CreateBuyerBoardRequest:
+      additionalProperties: false
+      example:
+        description: description
+        isPublic: true
+        title: title
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        isPublic:
+          type: boolean
+      required:
+      - title
+      type: object
     CreateBuyerBoardResponse:
       additionalProperties: false
       example:
@@ -24579,6 +25594,19 @@ components:
       - id
       - quantity
       - unitPriceCents
+      type: object
+    CreateBuyerCartOptimizerRequest:
+      additionalProperties: false
+      example:
+        fewestPackages: true
+        text: text
+      properties:
+        text:
+          type: string
+        fewestPackages:
+          type: boolean
+      required:
+      - text
       type: object
     CreateBuyerCartOptimizerResponse:
       additionalProperties: false
@@ -24747,6 +25775,23 @@ components:
       - slug
       - title
       - unitCents
+      type: object
+    CreateBuyerCartQuoteRequest:
+      additionalProperties: false
+      example:
+        registryToken: registryToken
+        shippingServiceBySeller:
+          key: ""
+      properties:
+        shippingServiceBySeller:
+          additionalProperties: {}
+          description: Seller user id → shipping service id (from a previous quote's
+            shippingOptions).
+          type: object
+        registryToken:
+          description: 'A gift off a registry (GET /v1/buyer/registry/:token): ships
+            to the registrant, whose address is never returned.'
+          type: string
       type: object
     CreateBuyerCartQuoteResponse:
       additionalProperties: false
@@ -24941,8 +25986,8 @@ components:
           endDate: endDate
           needsApproval: true
           buyout:
-            creditBps: 7.143538047012306
-            priceCents: 3.0937452626664474
+            creditBps: 6.519180951018382
+            priceCents: 7.058770351582356
             enabled: true
           shippingCents: 0.8008281904610115
           damageWaiverCents: 3.616076749251911
@@ -24983,8 +26028,8 @@ components:
         endDate: endDate
         needsApproval: true
         buyout:
-          creditBps: 7.143538047012306
-          priceCents: 3.0937452626664474
+          creditBps: 6.519180951018382
+          priceCents: 7.058770351582356
           enabled: true
         shippingCents: 0.8008281904610115
         damageWaiverCents: 3.616076749251911
@@ -25081,8 +26126,8 @@ components:
     CreateBuyerCatalogListingRentalQuoteResponseDataBuyout:
       additionalProperties: false
       example:
-        creditBps: 7.143538047012306
-        priceCents: 3.0937452626664474
+        creditBps: 6.519180951018382
+        priceCents: 7.058770351582356
         enabled: true
       properties:
         enabled:
@@ -25166,6 +26211,88 @@ components:
       - cents
       - key
       - label
+      type: object
+    CreateBuyerCatalogListingRentalRequest:
+      additionalProperties: false
+      example:
+        code: code
+        days: 0.8008281904610115
+        fulfilment: ship
+        startDate: startDate
+        shipTo:
+          zip: zip
+          country: country
+          city: city
+          phone: phone
+          name: name
+          street1: street1
+          state: state
+          street2: street2
+        addressId: addressId
+        damageWaiver: true
+      properties:
+        startDate:
+          type: string
+        days:
+          type: number
+        shipTo:
+          $ref: '#/components/schemas/CreateBuyerCatalogListingRentalRequestShipTo'
+        addressId:
+          type: string
+        damageWaiver:
+          description: '1129: buy the deposit down with the seller''s damage waiver.'
+          type: boolean
+        fulfilment:
+          enum:
+          - ship
+          - pickup
+          type: string
+        code:
+          description: A discount code (track D validates it against the `rentals`
+            scope).
+          nullable: true
+          type: string
+      required:
+      - days
+      - startDate
+      type: object
+    CreateBuyerCatalogListingRentalRequestShipTo:
+      additionalProperties: false
+      example:
+        zip: zip
+        country: country
+        city: city
+        phone: phone
+        name: name
+        street1: street1
+        state: state
+        street2: street2
+      properties:
+        name:
+          type: string
+        street1:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        zip:
+          type: string
+        street2:
+          nullable: true
+          type: string
+        country:
+          nullable: true
+          type: string
+        phone:
+          nullable: true
+          type: string
+      required:
+      - city
+      - name
+      - state
+      - street1
+      - zip
       type: object
     CreateBuyerCatalogListingRentalResponse:
       additionalProperties: false
@@ -25310,6 +26437,15 @@ components:
       - rentCents
       - startDate
       type: object
+    CreateBuyerCatalogListingVideoRequestRequest:
+      additionalProperties: false
+      example:
+        note: note
+      properties:
+        note:
+          nullable: true
+          type: string
+      type: object
     CreateBuyerCatalogListingVideoRequestResponse:
       additionalProperties: false
       example:
@@ -25356,12 +26492,12 @@ components:
           type: string
         platformListingId:
           type: string
+        note:
+          nullable: true
+          type: string
         buyerUserId:
           type: string
         sellerUserId:
-          type: string
-        note:
-          nullable: true
           type: string
         answeredAt:
           format: date-time
@@ -25377,6 +26513,243 @@ components:
       - platformListingId
       - sellerUserId
       - status
+      type: object
+    CreateBuyerCheckoutRequest:
+      additionalProperties: false
+      example:
+        gift:
+          senderName: senderName
+          teaserAt: teaserAt
+          recipientName: recipientName
+          message: message
+          recipientEmail: recipientEmail
+        pickupPoint:
+          carrier: ups
+          hours: hours
+          address:
+            zip: zip
+            country: country
+            city: city
+            state: state
+            line2: line2
+            line1: line1
+          name: name
+          id: id
+          distanceMi: 0.8008281904610115
+        quantity: ""
+        payInCurrency: payInCurrency
+        maxTotalCents: ""
+        localPickup: true
+        shippingServiceId: shippingServiceId
+        paymentMethodId: paymentMethodId
+        listingSlug: listingSlug
+        listingVariantId: listingVariantId
+        protectionPlanId: protectionPlanId
+        authentication: direct
+        shipTo:
+          zip: zip
+          country: country
+          city: city
+          phone: phone
+          name: name
+          street1: street1
+          street2: street2
+          state: state
+      properties:
+        listingSlug:
+          type: string
+        paymentMethodId:
+          description: A method the buyer already saved. NOT card data — see the file
+            header.
+          type: string
+        listingVariantId:
+          description: |-
+            The option to buy, on a listing with options (GET /api/v1/buyer/catalog/listings/:slug `variants[].id`).
+            Required there: refused (400, `details.options`) naming the options when it is missing or no longer offered.
+          type: string
+        quantity: {}
+        authentication:
+          description: 'V9: ''direct'' skips a seller-required authentication on an
+            eligible item; ''add'' buys one (fee in the quote).'
+          enum:
+          - direct
+          - add
+          type: string
+        protectionPlanId:
+          description: 'V15: a protection plan id offered for the item (from the quote''s
+            protectionOptions); the premium is added to the charge.'
+          type: string
+        gift:
+          $ref: '#/components/schemas/CreateBuyerCheckoutRequestGift'
+        shipTo:
+          $ref: '#/components/schemas/CreateBuyerCheckoutRequestShipTo'
+        localPickup:
+          type: boolean
+        shippingServiceId:
+          description: |-
+            Shipping service id (e.g. `standard`, `expedited`) from
+            `GET /api/v1/buyer/catalog/listings/:slug/shipping` (or the shop
+            product-page quote). Omitted = the cheapest service. An id the seller
+            does not offer to `shipTo.country` is refused with a 400 before anything
+            is charged.
+          type: string
+        pickupPoint:
+          $ref: '#/components/schemas/CreateBuyerCheckoutRequestPickupPoint'
+        maxTotalCents:
+          description: |-
+            Refuse if the delivered total exceeds this.
+
+            The caller's own ceiling, checked against the real quote before anything
+            is charged. Distinct from the key's spend cap: this one is about THIS
+            purchase being worth making — an automated buyer that saw $40 on a monitor
+            and arrives to find $95 of shipping should not buy it, and should not have
+            to discover that from a receipt.
+        payInCurrency:
+          description: |-
+            Pay in this currency instead of US dollars (ISO 4217, e.g. 'eur'). The
+            card is charged the quote's exact converted total (incl. a 3% conversion
+            charge) at the rate quoted inside this same request. maxTotalCents and
+            every spend cap stay in USD cents. Refused (422 currency_unavailable)
+            rather than silently charged in USD when it cannot be honoured.
+          type: string
+      required:
+      - listingSlug
+      - paymentMethodId
+      type: object
+    CreateBuyerCheckoutRequestGift:
+      additionalProperties: false
+      description: 'V24: send it as a gift — the recipient is emailed a teaser (no
+        price) and it is revealed on delivery.'
+      example:
+        senderName: senderName
+        teaserAt: teaserAt
+        recipientName: recipientName
+        message: message
+        recipientEmail: recipientEmail
+      properties:
+        recipientName:
+          type: string
+        recipientEmail:
+          type: string
+        message:
+          type: string
+        teaserAt:
+          type: string
+        senderName:
+          type: string
+      required:
+      - recipientEmail
+      - recipientName
+      type: object
+    CreateBuyerCheckoutRequestPickupPoint:
+      additionalProperties: false
+      description: Hold the parcel at this carrier pickup point (GET /api/v1/buyer/pickup-points).
+        Wins over shippingServiceId.
+      example:
+        carrier: ups
+        hours: hours
+        address:
+          zip: zip
+          country: country
+          city: city
+          state: state
+          line2: line2
+          line1: line1
+        name: name
+        id: id
+        distanceMi: 0.8008281904610115
+      properties:
+        carrier:
+          enum:
+          - ups
+          - fedex
+          type: string
+        id:
+          type: string
+        name:
+          type: string
+        address:
+          $ref: '#/components/schemas/CreateBuyerCheckoutRequestPickupPointAddress'
+        distanceMi:
+          nullable: true
+          type: number
+        hours:
+          nullable: true
+          type: string
+      required:
+      - address
+      - carrier
+      - id
+      - name
+      type: object
+    CreateBuyerCheckoutRequestPickupPointAddress:
+      additionalProperties: false
+      example:
+        zip: zip
+        country: country
+        city: city
+        state: state
+        line2: line2
+        line1: line1
+      properties:
+        line1:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        zip:
+          type: string
+        country:
+          type: string
+        line2:
+          nullable: true
+          type: string
+      required:
+      - city
+      - country
+      - line1
+      - state
+      - zip
+      type: object
+    CreateBuyerCheckoutRequestShipTo:
+      additionalProperties: false
+      description: |-
+        Omitted for local pickup: nothing is being posted. `state` and `zip` are
+        required where the country needs them (US: both; GB: a postcode, no
+        state) — see GET /api/v1/reference/countries.
+      example:
+        zip: zip
+        country: country
+        city: city
+        phone: phone
+        name: name
+        street1: street1
+        street2: street2
+        state: state
+      properties:
+        name:
+          type: string
+        street1:
+          type: string
+        city:
+          type: string
+        street2:
+          type: string
+        state:
+          type: string
+        zip:
+          type: string
+        country:
+          type: string
+        phone:
+          description: Needed for a same-day courier (services/courier.ts); optional
+            otherwise.
+          type: string
+      required:
+      - city
+      - name
+      - street1
       type: object
     CreateBuyerCheckoutResponse:
       additionalProperties: false
@@ -25473,25 +26846,25 @@ components:
           type: string
         status:
           type: string
+        note:
+          nullable: true
+          type: string
         amountCents:
           type: number
-        decidedAt:
-          format: date-time
-          nullable: true
-          type: string
-        usedAt:
-          format: date-time
-          nullable: true
-          type: string
         sellerUserId:
           type: string
         poReference:
           nullable: true
           type: string
-        note:
+        decidedAt:
+          format: date-time
           nullable: true
           type: string
         decisionNote:
+          nullable: true
+          type: string
+        usedAt:
+          format: date-time
           nullable: true
           type: string
         requesterUserId:
@@ -25619,6 +26992,17 @@ components:
       required:
       - eligible
       - inLine
+      type: object
+    CreateBuyerEventRsvpRequest:
+      additionalProperties: false
+      example:
+        status: going
+      properties:
+        status:
+          enum:
+          - going
+          - interested
+          type: string
       type: object
     CreateBuyerEventRsvpResponse:
       additionalProperties: false
@@ -25988,11 +27372,43 @@ components:
       required:
       - joined
       type: object
+    CreateBuyerIdentifyRequest:
+      additionalProperties: false
+      example:
+        identifier:
+          ns: discogs
+          value: value
+        imageBase64: imageBase64
+        allowVision: true
+        currency: currency
+        sessionId: sessionId
+        pagePriceCents: ""
+      properties:
+        identifier:
+          $ref: '#/components/schemas/NsValue'
+        imageBase64:
+          description: The locked-on frame. JPEG, already cropped to the reticle by
+            the client.
+          type: string
+        pagePriceCents:
+          description: A price the buyer can see on a shelf label, so "cheaper" means
+            cheaper.
+        currency:
+          type: string
+        sessionId:
+          description: The Live Shop trip this belongs to.
+          type: string
+        allowVision:
+          description: |-
+            Opt out of the one rung that costs money. For a client on a metered
+            connection, or a buyer who would rather have a fast miss than a slow hit.
+          type: boolean
+      type: object
     CreateBuyerIdentifyResponse:
       additionalProperties: false
       example:
         identifier:
-          ns: gtin
+          ns: discogs
           value: value
         visualMatches:
         - score: 1.4658129805029452
@@ -26078,7 +27494,7 @@ components:
           title: title
           identifierNs: identifierNs
         shippingUnknown: true
-        tier: none
+        tier: vision
         savingCents: 5.637376656633329
         hud:
           confirm:
@@ -26111,10 +27527,10 @@ components:
       properties:
         tier:
           enum:
+          - vision
           - none
           - identifier
           - visual
-          - vision
           type: string
         confidence:
           type: number
@@ -26209,6 +27625,14 @@ components:
       - slug
       - title
       type: object
+    CreateBuyerLayawayPayRequest:
+      additionalProperties: false
+      example:
+        amountCents: 0.8008281904610115
+      properties:
+        amountCents:
+          type: number
+      type: object
     CreateBuyerListingSplitResponse:
       additionalProperties: false
       example:
@@ -26272,6 +27696,22 @@ components:
       - shareCents
       - token
       type: object
+    CreateBuyerListingTryOnRequest:
+      additionalProperties: false
+      example:
+        confirmSelfAdult: true
+        photo: photo
+        reuseLastPhoto: true
+      properties:
+        confirmSelfAdult:
+          type: boolean
+        photo:
+          type: string
+        reuseLastPhoto:
+          type: boolean
+      required:
+      - confirmSelfAdult
+      type: object
     CreateBuyerListingTryOnResponse:
       additionalProperties: false
       example:
@@ -26288,11 +27728,25 @@ components:
       required:
       - data
       type: object
+    CreateBuyerLockonConfirmRequest:
+      additionalProperties: false
+      example:
+        ns: ns
+        value: value
+      properties:
+        ns:
+          type: string
+        value:
+          type: string
+      required:
+      - ns
+      - value
+      type: object
     CreateBuyerLockonConfirmResponse:
       additionalProperties: false
       example:
         identifier:
-          ns: gtin
+          ns: discogs
           value: value
         offsite:
           deliveredCents: 2.3021358869347655
@@ -26826,17 +28280,17 @@ components:
     CreateBuyerLockonConfirmResponseIdentifier:
       additionalProperties: false
       example:
-        ns: gtin
+        ns: discogs
         value: value
       nullable: true
       properties:
         ns:
           enum:
+          - discogs
+          - tcgplayer
           - gtin
           - style_code
           - lego_set
-          - tcgplayer
-          - discogs
           - asin
           type: string
         value:
@@ -26913,6 +28367,76 @@ components:
       - title
       - url
       type: object
+    CreateBuyerLockonObserveRequest:
+      additionalProperties: false
+      example:
+        imageBase64: imageBase64
+        ocrText: ocrText
+        attributes:
+          colour: colour
+          size: size
+          model: model
+          tokens:
+          - tokens
+          - tokens
+          brand: brand
+        currency: currency
+        barcode:
+          ns: discogs
+          value: value
+        pagePriceCents: ""
+      properties:
+        barcode:
+          $ref: '#/components/schemas/NsValue'
+        ocrText:
+          description: Raw text the device OCR'd this frame. A style code in here
+            is identity.
+          type: string
+        attributes:
+          $ref: '#/components/schemas/CreateBuyerLockonObserveRequestAttributes'
+        imageBase64:
+          description: A frame, sent only when the cheap evidence has not settled
+            it.
+          type: string
+        pagePriceCents: {}
+        currency:
+          type: string
+      type: object
+    CreateBuyerLockonObserveRequestAttributes:
+      additionalProperties: false
+      description: Attributes the device is confident about.
+      example:
+        colour: colour
+        size: size
+        model: model
+        tokens:
+        - tokens
+        - tokens
+        brand: brand
+      properties:
+        brand:
+          type: string
+        model:
+          type: string
+        size:
+          type: string
+        colour:
+          type: string
+        tokens:
+          items:
+            type: string
+          type: array
+      type: object
+    CreateBuyerLockonRequest:
+      additionalProperties: false
+      example:
+        sessionId: sessionId
+      properties:
+        sessionId:
+          type: string
+      required:
+      - sessionId
+      type: object
     CreateBuyerLockonResponse:
       additionalProperties: false
       example:
@@ -26925,6 +28449,62 @@ components:
           type: string
       required:
       - id
+      - status
+      type: object
+    CreateBuyerLoyaltyRewardRedeemResponse:
+      additionalProperties: false
+      example:
+        data:
+          existing: true
+          rewardId: rewardId
+          grantId: grantId
+          code: code
+          balance: 6.027456183070403
+          perkType: perkType
+          pointsCost: 0.8008281904610115
+          status: status
+      properties:
+        data:
+          $ref: '#/components/schemas/CreateBuyerLoyaltyRewardRedeemResponseData'
+      required:
+      - data
+      type: object
+    CreateBuyerLoyaltyRewardRedeemResponseData:
+      additionalProperties: false
+      example:
+        existing: true
+        rewardId: rewardId
+        grantId: grantId
+        code: code
+        balance: 6.027456183070403
+        perkType: perkType
+        pointsCost: 0.8008281904610115
+        status: status
+      properties:
+        grantId:
+          type: string
+        rewardId:
+          type: string
+        pointsCost:
+          type: number
+        perkType:
+          type: string
+        status:
+          type: string
+        code:
+          nullable: true
+          type: string
+        balance:
+          type: number
+        existing:
+          type: boolean
+      required:
+      - balance
+      - existing
+      - grantId
+      - perkType
+      - pointsCost
+      - rewardId
       - status
       type: object
     CreateBuyerMarketBidResponse:
@@ -26958,6 +28538,74 @@ components:
           type: object
       required:
       - bid
+      type: object
+    CreateBuyerMonitorRequest:
+      additionalProperties: false
+      example:
+        delivery: webhook
+        kind: new_listing
+        query:
+          seller: seller
+          q: q
+          minPriceCents: 0.8008281904610115
+          maxPriceCents: 6.027456183070403
+          condition: condition
+          category: category
+          brand: brand
+          slug: slug
+        name: name
+        webhookUrl: webhookUrl
+      properties:
+        name:
+          type: string
+        kind:
+          enum:
+          - new_listing
+          - price_drop
+          - back_in_stock
+          type: string
+        query:
+          $ref: '#/components/schemas/CreateBuyerMonitorRequestQuery'
+        delivery:
+          enum:
+          - webhook
+          - poll
+          type: string
+        webhookUrl:
+          type: string
+      required:
+      - kind
+      - name
+      type: object
+    CreateBuyerMonitorRequestQuery:
+      additionalProperties: false
+      example:
+        seller: seller
+        q: q
+        minPriceCents: 0.8008281904610115
+        maxPriceCents: 6.027456183070403
+        condition: condition
+        category: category
+        brand: brand
+        slug: slug
+      properties:
+        slug:
+          description: Watch ONE listing. Required for back_in_stock — see below.
+          type: string
+        q:
+          type: string
+        brand:
+          type: string
+        category:
+          type: string
+        condition:
+          type: string
+        seller:
+          type: string
+        minPriceCents:
+          type: number
+        maxPriceCents:
+          type: number
       type: object
     CreateBuyerOfferRequest:
       example:
@@ -27234,6 +28882,28 @@ components:
       required:
       - status
       type: object
+    CreateBuyerPackFairnessRotateRequest:
+      additionalProperties: false
+      example:
+        clientSeed: clientSeed
+      properties:
+        clientSeed:
+          nullable: true
+          type: string
+      type: object
+    CreateBuyerPackOpenRequest:
+      additionalProperties: false
+      example:
+        paymentMethodId: paymentMethodId
+        confirmAdult: true
+      properties:
+        confirmAdult:
+          type: boolean
+        paymentMethodId:
+          type: string
+      required:
+      - confirmAdult
+      type: object
     CreateBuyerPackOpenResponse:
       additionalProperties: false
       example:
@@ -27281,6 +28951,17 @@ components:
       required:
       - creditCents
       type: object
+    CreateBuyerPassportClaimRequest:
+      additionalProperties: false
+      example:
+        transferCode: transferCode
+        tagUid: tagUid
+      properties:
+        tagUid:
+          type: string
+        transferCode:
+          type: string
+      type: object
     CreateBuyerProtectionPlanCancelResponse:
       additionalProperties: false
       example:
@@ -27301,6 +28982,30 @@ components:
           type: number
       required:
       - refundCents
+      type: object
+    CreateBuyerPurchaseFitRequest:
+      additionalProperties: false
+      example:
+        fit: small
+      properties:
+        fit:
+          enum:
+          - small
+          - large
+          - true_to_size
+          type: string
+      required:
+      - fit
+      type: object
+    CreateBuyerRegistryGiftThankedRequest:
+      additionalProperties: false
+      example:
+        thanked: true
+      properties:
+        thanked:
+          type: boolean
+      required:
+      - thanked
       type: object
     CreateBuyerRegistryGiftThankedResponse:
       additionalProperties: false
@@ -27327,6 +29032,36 @@ components:
       required:
       - id
       - thanked
+      type: object
+    CreateBuyerRegistryRequest:
+      additionalProperties: false
+      example:
+        kind: other
+        shipAddressId: shipAddressId
+        title: title
+        message: message
+        eventDate: eventDate
+      properties:
+        title:
+          type: string
+        kind:
+          enum:
+          - other
+          - birthday
+          - wedding
+          - baby
+          - housewarming
+          - graduation
+          type: string
+        eventDate:
+          nullable: true
+          type: string
+        message:
+          nullable: true
+          type: string
+        shipAddressId:
+          nullable: true
+          type: string
       type: object
     CreateBuyerRegistryResponse:
       additionalProperties: false
@@ -27396,6 +29131,20 @@ components:
       - updatedAt
       - wishlistId
       type: object
+    CreateBuyerRentalArrivalPhotoRequest:
+      additionalProperties: false
+      example:
+        photos:
+        - photos
+        - photos
+      properties:
+        photos:
+          items:
+            type: string
+          type: array
+      required:
+      - photos
+      type: object
     CreateBuyerRentalBuyoutResponse:
       additionalProperties: false
       example:
@@ -27437,6 +29186,16 @@ components:
       - enabled
       - priceCents
       type: object
+    CreateBuyerRentalClaimResponseRequest:
+      additionalProperties: false
+      example:
+        accept: true
+      properties:
+        accept:
+          type: boolean
+      required:
+      - accept
+      type: object
     CreateBuyerRentalExtensionPayResponse:
       additionalProperties: false
       example:
@@ -27463,10 +29222,22 @@ components:
       required:
       - cents
       type: object
+    CreateBuyerRentalExtensionRequest:
+      additionalProperties: false
+      example:
+        days: 0.8008281904610115
+      properties:
+        days:
+          type: number
+      required:
+      - days
+      type: object
     CreateBuyerRentalExtensionResponse:
       additionalProperties: false
       example:
         data:
+          note: note
+          freeDays: 6.027456183070403
           cents: 0.8008281904610115
           clientSecret: ""
           extensionId: extensionId
@@ -27491,11 +29262,51 @@ components:
       required:
       - data
       type: object
+    CreateBuyerRentalReturnShippedRequest:
+      additionalProperties: false
+      example:
+        photos:
+        - photos
+        - photos
+      properties:
+        photos:
+          items:
+            type: string
+          type: array
+      type: object
+    CreateBuyerScanRequest:
+      additionalProperties: false
+      example:
+        identifier:
+          ns: discogs
+          value: value
+        imageBase64: imageBase64
+        currency: currency
+        mimeType: mimeType
+        sessionId: sessionId
+        pagePriceCents: ""
+      properties:
+        identifier:
+          $ref: '#/components/schemas/NsValue'
+        imageBase64:
+          description: A photo. Establishes resemblance only — see the file header.
+          type: string
+        mimeType:
+          type: string
+        pagePriceCents:
+          description: What the buyer is looking at, so "cheaper" means cheaper than
+            that.
+        currency:
+          type: string
+        sessionId:
+          description: Live Shop trip this scan belongs to. Omit for a one-off lookup.
+          type: string
+      type: object
     CreateBuyerScanResponse:
       additionalProperties: false
       example:
         identifier:
-          ns: gtin
+          ns: discogs
           value: value
         visualMatches:
         - ""
@@ -27599,7 +29410,7 @@ components:
         confidence:
           type: number
         identifier:
-          $ref: '#/components/schemas/CreateBuyerScanResponseIdentifier'
+          $ref: '#/components/schemas/NsValue'
         visualMatches:
           items: {}
           type: array
@@ -27612,27 +29423,6 @@ components:
       - shippingUnknown
       - verdict
       - visualMatches
-      type: object
-    CreateBuyerScanResponseIdentifier:
-      additionalProperties: false
-      example:
-        ns: gtin
-        value: value
-      properties:
-        ns:
-          enum:
-          - gtin
-          - style_code
-          - lego_set
-          - tcgplayer
-          - discogs
-          - asin
-          type: string
-        value:
-          type: string
-      required:
-      - ns
-      - value
       type: object
     CreateBuyerScanSessionEndResponse:
       additionalProperties: false
@@ -27663,6 +29453,20 @@ components:
       - device
       - id
       - startedAt
+      type: object
+    CreateBuyerScanSessionRequest:
+      additionalProperties: false
+      example:
+        label: label
+        device: phone
+      properties:
+        device:
+          enum:
+          - phone
+          - glasses
+          type: string
+        label:
+          type: string
       type: object
     CreateBuyerScanSessionResponse:
       additionalProperties: false
@@ -27956,6 +29760,19 @@ components:
       - id
       - ok
       type: object
+    CreateBuyerVaultListRequest:
+      additionalProperties: false
+      example:
+        expiresInDays: 6.027456183070403
+        priceCents: 0.8008281904610115
+      properties:
+        priceCents:
+          type: number
+        expiresInDays:
+          type: number
+      required:
+      - priceCents
+      type: object
     CreateBuyerVaultListResponse:
       additionalProperties: false
       example:
@@ -27981,6 +29798,17 @@ components:
       required:
       - askId
       - matched
+      type: object
+    CreateBuyerVaultWithdrawRequest:
+      additionalProperties: false
+      example:
+        speed: standard
+      properties:
+        speed:
+          enum:
+          - standard
+          - expedited
+          type: string
       type: object
     CreateBuyerVaultWithdrawResponse:
       additionalProperties: false
@@ -28091,12 +29919,12 @@ components:
           type: string
         status:
           type: string
+        note:
+          nullable: true
+          type: string
         buyerUserId:
           type: string
         sellerUserId:
-          type: string
-        note:
-          nullable: true
           type: string
         lines:
           items:
@@ -28762,7 +30590,7 @@ components:
             reason: reason
             note: note
             sellerHandle: sellerHandle
-            kind: return
+            kind: cancel
             purchaseId: purchaseId
             title: title
           photo: true
@@ -29870,32 +31698,34 @@ components:
           requireApproval: true
           options:
             insurance: true
-            bufferAfterDays: 1.284659006116532
-            cleaningFeeCents: 6.683562403749608
+            bufferAfterDays: 6.778324963048013
+            cleaningFeeCents: 9.018348186070783
             seasonal:
             - start: start
               end: end
               label: label
-              adjustBps: 6.84685269835264
+              adjustBps: 1.1730742509559433
             - start: start
               end: end
               label: label
-              adjustBps: 6.84685269835264
+              adjustBps: 1.1730742509559433
             depositWaiveRepeatRenters: true
-            dailyCents: 9.301444243932576
-            bufferBeforeDays: 6.965117697638846
+            dailyCents: 2.027123023002322
+            bufferBeforeDays: 2.8841621266687802
+            photosBack:
+              count: 7.143538047012306
             lengthDiscounts:
-            - bps: 1.4894159098541704
-              minDays: 1.0246457001441578
-            - bps: 1.4894159098541704
-              minDays: 1.0246457001441578
-            weekendCents: 4.145608029883936
+            - bps: 7.457744773683766
+              minDays: 6.84685269835264
+            - bps: 7.457744773683766
+              minDays: 6.84685269835264
+            weekendCents: 1.2315135367772556
             lastMinute:
-              withinDays: 7.457744773683766
-              bps: 1.1730742509559433
+              withinDays: 4.965218492984954
+              bps: 5.025004791520295
             photosOut:
               guidance: guidance
-              count: 6.704019297950036
+              count: 3.0937452626664474
             photosArrival: true
             mode: rent_only
             blackouts:
@@ -29904,23 +31734,23 @@ components:
             - start: start
               end: end
             tierOnly: true
-            maxDays: 1.2315135367772556
+            maxDays: 1.4894159098541704
             shipping: true
             startDays:
-            - 6.878052220127876
-            - 6.878052220127876
-            lateGraceHours: 9.018348186070783
+            - 6.704019297950036
+            - 6.704019297950036
+            lateGraceHours: 3.5571952270680973
             damageWaiver:
-              feeCents: 9.965781217890562
-              depositAfterCents: 9.369310271410669
+              feeCents: 6.683562403749608
+              depositAfterCents: 8.762042012749001
               perDay: true
               enabled: true
-            newRenterMaxConcurrent: 5.944895607614016
-            quantity: 3.5571952270680973
-            ratingRequired: 7.061401241503109
-            lostItemCents: 6.438423552598547
-            approval: approval
-            leadDays: 2.8841621266687802
+            newRenterMaxConcurrent: 3.353193347011243
+            quantity: 1.284659006116532
+            ratingRequired: 3.616076749251911
+            lostItemCents: 6.965117697638846
+            approval: instant
+            leadDays: 6.878052220127876
             returnPolicy: returnPolicy
             pickup:
               address: address
@@ -29929,17 +31759,17 @@ components:
             checklist:
             - checklist
             - checklist
-            weeklyCents: 3.616076749251911
-            minDays: 7.386281948385884
+            weeklyCents: 4.145608029883936
+            minDays: 1.0246457001441578
             photosReturn: true
             buyout:
-              creditBps: 7.143538047012306
-              priceCents: 3.0937452626664474
+              creditBps: 6.519180951018382
+              priceCents: 7.058770351582356
               enabled: true
-            monthlyCents: 2.027123023002322
+            monthlyCents: 7.386281948385884
             extensions:
               allowed: true
-              perDayCents: 3.353193347011243
+              perDayCents: 0.8851374739011653
               autoApprove: true
             cancellation:
               tiers:
@@ -29947,20 +31777,34 @@ components:
               - key: ""
               preset: custom
             earlyReturn: full
-            advanceDays: 6.778324963048013
+            advanceDays: 5.944895607614016
             shippingPaidBy: seller
             deposit:
-              amountCents: 4.965218492984954
+              amountCents: 9.965781217890562
               kind: amount
-              percentBps: 5.025004791520295
+              percentBps: 9.369310271410669
             lateEscalation:
             - action: fee
-              afterDays: 0.8851374739011653
+              afterDays: 0.10263654006109402
             - action: fee
-              afterDays: 0.8851374739011653
-            lateFeePerDayCents: 8.762042012749001
+              afterDays: 0.10263654006109402
+            lateFeePerDayCents: 6.438423552598547
           depositCents: 1.4658129805029452
           rentOnly: true
+          policy:
+            returnPolicy: returnPolicy
+            protections:
+            - protections
+            - protections
+            payment: payment
+            acceptedMethods:
+            - acceptedMethods
+            - acceptedMethods
+            arrivalPhotos:
+              windowHours: 7.061401241503109
+              required: true
+            returnPolicyName: returnPolicyName
+            claimWindowDays: 9.301444243932576
       properties:
         data:
           $ref: '#/components/schemas/GetBuyerCatalogListingRentalResponseData'
@@ -29985,32 +31829,34 @@ components:
         requireApproval: true
         options:
           insurance: true
-          bufferAfterDays: 1.284659006116532
-          cleaningFeeCents: 6.683562403749608
+          bufferAfterDays: 6.778324963048013
+          cleaningFeeCents: 9.018348186070783
           seasonal:
           - start: start
             end: end
             label: label
-            adjustBps: 6.84685269835264
+            adjustBps: 1.1730742509559433
           - start: start
             end: end
             label: label
-            adjustBps: 6.84685269835264
+            adjustBps: 1.1730742509559433
           depositWaiveRepeatRenters: true
-          dailyCents: 9.301444243932576
-          bufferBeforeDays: 6.965117697638846
+          dailyCents: 2.027123023002322
+          bufferBeforeDays: 2.8841621266687802
+          photosBack:
+            count: 7.143538047012306
           lengthDiscounts:
-          - bps: 1.4894159098541704
-            minDays: 1.0246457001441578
-          - bps: 1.4894159098541704
-            minDays: 1.0246457001441578
-          weekendCents: 4.145608029883936
+          - bps: 7.457744773683766
+            minDays: 6.84685269835264
+          - bps: 7.457744773683766
+            minDays: 6.84685269835264
+          weekendCents: 1.2315135367772556
           lastMinute:
-            withinDays: 7.457744773683766
-            bps: 1.1730742509559433
+            withinDays: 4.965218492984954
+            bps: 5.025004791520295
           photosOut:
             guidance: guidance
-            count: 6.704019297950036
+            count: 3.0937452626664474
           photosArrival: true
           mode: rent_only
           blackouts:
@@ -30019,23 +31865,23 @@ components:
           - start: start
             end: end
           tierOnly: true
-          maxDays: 1.2315135367772556
+          maxDays: 1.4894159098541704
           shipping: true
           startDays:
-          - 6.878052220127876
-          - 6.878052220127876
-          lateGraceHours: 9.018348186070783
+          - 6.704019297950036
+          - 6.704019297950036
+          lateGraceHours: 3.5571952270680973
           damageWaiver:
-            feeCents: 9.965781217890562
-            depositAfterCents: 9.369310271410669
+            feeCents: 6.683562403749608
+            depositAfterCents: 8.762042012749001
             perDay: true
             enabled: true
-          newRenterMaxConcurrent: 5.944895607614016
-          quantity: 3.5571952270680973
-          ratingRequired: 7.061401241503109
-          lostItemCents: 6.438423552598547
-          approval: approval
-          leadDays: 2.8841621266687802
+          newRenterMaxConcurrent: 3.353193347011243
+          quantity: 1.284659006116532
+          ratingRequired: 3.616076749251911
+          lostItemCents: 6.965117697638846
+          approval: instant
+          leadDays: 6.878052220127876
           returnPolicy: returnPolicy
           pickup:
             address: address
@@ -30044,17 +31890,17 @@ components:
           checklist:
           - checklist
           - checklist
-          weeklyCents: 3.616076749251911
-          minDays: 7.386281948385884
+          weeklyCents: 4.145608029883936
+          minDays: 1.0246457001441578
           photosReturn: true
           buyout:
-            creditBps: 7.143538047012306
-            priceCents: 3.0937452626664474
+            creditBps: 6.519180951018382
+            priceCents: 7.058770351582356
             enabled: true
-          monthlyCents: 2.027123023002322
+          monthlyCents: 7.386281948385884
           extensions:
             allowed: true
-            perDayCents: 3.353193347011243
+            perDayCents: 0.8851374739011653
             autoApprove: true
           cancellation:
             tiers:
@@ -30062,20 +31908,34 @@ components:
             - key: ""
             preset: custom
           earlyReturn: full
-          advanceDays: 6.778324963048013
+          advanceDays: 5.944895607614016
           shippingPaidBy: seller
           deposit:
-            amountCents: 4.965218492984954
+            amountCents: 9.965781217890562
             kind: amount
-            percentBps: 5.025004791520295
+            percentBps: 9.369310271410669
           lateEscalation:
           - action: fee
-            afterDays: 0.8851374739011653
+            afterDays: 0.10263654006109402
           - action: fee
-            afterDays: 0.8851374739011653
-          lateFeePerDayCents: 8.762042012749001
+            afterDays: 0.10263654006109402
+          lateFeePerDayCents: 6.438423552598547
         depositCents: 1.4658129805029452
         rentOnly: true
+        policy:
+          returnPolicy: returnPolicy
+          protections:
+          - protections
+          - protections
+          payment: payment
+          acceptedMethods:
+          - acceptedMethods
+          - acceptedMethods
+          arrivalPhotos:
+            windowHours: 7.061401241503109
+            required: true
+          returnPolicyName: returnPolicyName
+          claimWindowDays: 9.301444243932576
       nullable: true
       properties:
         dailyCents:
@@ -30101,6 +31961,8 @@ components:
         returnPolicy:
           nullable: true
           type: string
+        policy:
+          $ref: '#/components/schemas/GetBuyerCatalogListingRentalResponseDataPolicy'
         booked:
           items:
             $ref: '#/components/schemas/GetBuyerCatalogListingRentalResponseDataBooked'
@@ -30140,32 +32002,34 @@ components:
       additionalProperties: false
       example:
         insurance: true
-        bufferAfterDays: 1.284659006116532
-        cleaningFeeCents: 6.683562403749608
+        bufferAfterDays: 6.778324963048013
+        cleaningFeeCents: 9.018348186070783
         seasonal:
         - start: start
           end: end
           label: label
-          adjustBps: 6.84685269835264
+          adjustBps: 1.1730742509559433
         - start: start
           end: end
           label: label
-          adjustBps: 6.84685269835264
+          adjustBps: 1.1730742509559433
         depositWaiveRepeatRenters: true
-        dailyCents: 9.301444243932576
-        bufferBeforeDays: 6.965117697638846
+        dailyCents: 2.027123023002322
+        bufferBeforeDays: 2.8841621266687802
+        photosBack:
+          count: 7.143538047012306
         lengthDiscounts:
-        - bps: 1.4894159098541704
-          minDays: 1.0246457001441578
-        - bps: 1.4894159098541704
-          minDays: 1.0246457001441578
-        weekendCents: 4.145608029883936
+        - bps: 7.457744773683766
+          minDays: 6.84685269835264
+        - bps: 7.457744773683766
+          minDays: 6.84685269835264
+        weekendCents: 1.2315135367772556
         lastMinute:
-          withinDays: 7.457744773683766
-          bps: 1.1730742509559433
+          withinDays: 4.965218492984954
+          bps: 5.025004791520295
         photosOut:
           guidance: guidance
-          count: 6.704019297950036
+          count: 3.0937452626664474
         photosArrival: true
         mode: rent_only
         blackouts:
@@ -30174,23 +32038,23 @@ components:
         - start: start
           end: end
         tierOnly: true
-        maxDays: 1.2315135367772556
+        maxDays: 1.4894159098541704
         shipping: true
         startDays:
-        - 6.878052220127876
-        - 6.878052220127876
-        lateGraceHours: 9.018348186070783
+        - 6.704019297950036
+        - 6.704019297950036
+        lateGraceHours: 3.5571952270680973
         damageWaiver:
-          feeCents: 9.965781217890562
-          depositAfterCents: 9.369310271410669
+          feeCents: 6.683562403749608
+          depositAfterCents: 8.762042012749001
           perDay: true
           enabled: true
-        newRenterMaxConcurrent: 5.944895607614016
-        quantity: 3.5571952270680973
-        ratingRequired: 7.061401241503109
-        lostItemCents: 6.438423552598547
-        approval: approval
-        leadDays: 2.8841621266687802
+        newRenterMaxConcurrent: 3.353193347011243
+        quantity: 1.284659006116532
+        ratingRequired: 3.616076749251911
+        lostItemCents: 6.965117697638846
+        approval: instant
+        leadDays: 6.878052220127876
         returnPolicy: returnPolicy
         pickup:
           address: address
@@ -30199,17 +32063,17 @@ components:
         checklist:
         - checklist
         - checklist
-        weeklyCents: 3.616076749251911
-        minDays: 7.386281948385884
+        weeklyCents: 4.145608029883936
+        minDays: 1.0246457001441578
         photosReturn: true
         buyout:
-          creditBps: 7.143538047012306
-          priceCents: 3.0937452626664474
+          creditBps: 6.519180951018382
+          priceCents: 7.058770351582356
           enabled: true
-        monthlyCents: 2.027123023002322
+        monthlyCents: 7.386281948385884
         extensions:
           allowed: true
-          perDayCents: 3.353193347011243
+          perDayCents: 0.8851374739011653
           autoApprove: true
         cancellation:
           tiers:
@@ -30217,18 +32081,18 @@ components:
           - key: ""
           preset: custom
         earlyReturn: full
-        advanceDays: 6.778324963048013
+        advanceDays: 5.944895607614016
         shippingPaidBy: seller
         deposit:
-          amountCents: 4.965218492984954
+          amountCents: 9.965781217890562
           kind: amount
-          percentBps: 5.025004791520295
+          percentBps: 9.369310271410669
         lateEscalation:
         - action: fee
-          afterDays: 0.8851374739011653
+          afterDays: 0.10263654006109402
         - action: fee
-          afterDays: 0.8851374739011653
-        lateFeePerDayCents: 8.762042012749001
+          afterDays: 0.10263654006109402
+        lateFeePerDayCents: 6.438423552598547
       properties:
         tierOnly:
           type: boolean
@@ -30337,8 +32201,8 @@ components:
           type: number
         approval:
           enum:
-          - approval
           - instant
+          - approval
           type: string
         photosOut:
           $ref: '#/components/schemas/GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut'
@@ -30346,6 +32210,8 @@ components:
           type: boolean
         photosReturn:
           type: boolean
+        photosBack:
+          $ref: '#/components/schemas/GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack'
         checklist:
           description: A checklist the seller ticks at inspection (e.g. "lens cap",
             "strap").
@@ -30392,6 +32258,7 @@ components:
       - mode
       - newRenterMaxConcurrent
       - photosArrival
+      - photosBack
       - photosOut
       - photosReturn
       - pickup
@@ -30431,8 +32298,8 @@ components:
       description: 'The renter can buy the deposit down: pay `feeCents` (per day when
         perDay) and the deposit drops to `depositAfterCents`.'
       example:
-        feeCents: 9.965781217890562
-        depositAfterCents: 9.369310271410669
+        feeCents: 6.683562403749608
+        depositAfterCents: 8.762042012749001
         perDay: true
         enabled: true
       properties:
@@ -30453,9 +32320,9 @@ components:
     GetBuyerCatalogListingRentalResponseDataOptionsDeposit:
       additionalProperties: false
       example:
-        amountCents: 4.965218492984954
+        amountCents: 9.965781217890562
         kind: amount
-        percentBps: 5.025004791520295
+        percentBps: 9.369310271410669
       properties:
         kind:
           enum:
@@ -30475,7 +32342,7 @@ components:
       additionalProperties: false
       example:
         allowed: true
-        perDayCents: 3.353193347011243
+        perDayCents: 0.8851374739011653
         autoApprove: true
       properties:
         allowed:
@@ -30493,8 +32360,8 @@ components:
       additionalProperties: false
       description: A booking that starts within `withinDays` of today gets `bps` off.
       example:
-        withinDays: 7.457744773683766
-        bps: 1.1730742509559433
+        withinDays: 4.965218492984954
+        bps: 5.025004791520295
       nullable: true
       properties:
         withinDays:
@@ -30509,7 +32376,7 @@ components:
       additionalProperties: false
       example:
         action: fee
-        afterDays: 0.8851374739011653
+        afterDays: 0.10263654006109402
       properties:
         afterDays:
           type: number
@@ -30527,8 +32394,8 @@ components:
     GetBuyerCatalogListingRentalResponseDataOptionsLengthDiscounts:
       additionalProperties: false
       example:
-        bps: 1.4894159098541704
-        minDays: 1.0246457001441578
+        bps: 7.457744773683766
+        minDays: 6.84685269835264
       properties:
         minDays:
           type: number
@@ -30538,11 +32405,23 @@ components:
       - bps
       - minDays
       type: object
+    GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack:
+      additionalProperties: false
+      description: 'Photos the seller takes at inspection when it comes back: at least
+        2, the same as on the way out.'
+      example:
+        count: 7.143538047012306
+      properties:
+        count:
+          type: number
+      required:
+      - count
+      type: object
     GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut:
       additionalProperties: false
       example:
         guidance: guidance
-        count: 6.704019297950036
+        count: 3.0937452626664474
       properties:
         count:
           type: number
@@ -30576,7 +32455,7 @@ components:
         start: start
         end: end
         label: label
-        adjustBps: 6.84685269835264
+        adjustBps: 1.1730742509559433
       properties:
         start:
           description: Inclusive YYYY-MM-DD.
@@ -30592,6 +32471,65 @@ components:
       - adjustBps
       - end
       - start
+      type: object
+    GetBuyerCatalogListingRentalResponseDataPolicy:
+      additionalProperties: false
+      example:
+        returnPolicy: returnPolicy
+        protections:
+        - protections
+        - protections
+        payment: payment
+        acceptedMethods:
+        - acceptedMethods
+        - acceptedMethods
+        arrivalPhotos:
+          windowHours: 7.061401241503109
+          required: true
+        returnPolicyName: returnPolicyName
+        claimWindowDays: 9.301444243932576
+      nullable: true
+      properties:
+        returnPolicy:
+          nullable: true
+          type: string
+        returnPolicyName:
+          nullable: true
+          type: string
+        protections:
+          items:
+            type: string
+          type: array
+        arrivalPhotos:
+          $ref: '#/components/schemas/GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos'
+        claimWindowDays:
+          nullable: true
+          type: number
+        payment:
+          nullable: true
+          type: string
+        acceptedMethods:
+          items:
+            type: string
+          type: array
+      required:
+      - acceptedMethods
+      - arrivalPhotos
+      - protections
+      type: object
+    GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos:
+      additionalProperties: false
+      example:
+        windowHours: 7.061401241503109
+        required: true
+      properties:
+        required:
+          type: boolean
+        windowHours:
+          type: number
+      required:
+      - required
+      - windowHours
       type: object
     GetBuyerCatalogListingResponse:
       additionalProperties: false
@@ -32190,6 +34128,187 @@ components:
       - key
       - label
       type: object
+    GetBuyerGroupBuyShareLinkResponse:
+      additionalProperties: false
+      example:
+        data:
+          next:
+            qtyNeeded: 0.8008281904610115
+            priceCents: 6.027456183070403
+          imageUrl: imageUrl
+          text: text
+          refCode: refCode
+          url: url
+      properties:
+        data:
+          $ref: '#/components/schemas/GetBuyerGroupBuyShareLinkResponseData'
+      required:
+      - data
+      type: object
+    GetBuyerGroupBuyShareLinkResponseData:
+      additionalProperties: false
+      example:
+        next:
+          qtyNeeded: 0.8008281904610115
+          priceCents: 6.027456183070403
+        imageUrl: imageUrl
+        text: text
+        refCode: refCode
+        url: url
+      properties:
+        url:
+          type: string
+        text:
+          type: string
+        imageUrl:
+          nullable: true
+          type: string
+        refCode:
+          nullable: true
+          type: string
+        next:
+          $ref: '#/components/schemas/GetBuyerGroupBuyShareLinkResponseDataNext'
+      required:
+      - text
+      - url
+      type: object
+    GetBuyerGroupBuyShareLinkResponseDataNext:
+      additionalProperties: false
+      example:
+        qtyNeeded: 0.8008281904610115
+        priceCents: 6.027456183070403
+      nullable: true
+      properties:
+        qtyNeeded:
+          type: number
+        priceCents:
+          type: number
+      required:
+      - priceCents
+      - qtyNeeded
+      type: object
+    GetBuyerHomePetResponse:
+      additionalProperties: false
+      example:
+        data:
+          pets:
+          - fromNft: true
+            earnedAt: earnedAt
+            ways:
+            - key: ""
+            - key: ""
+            kind: cat
+            owned: true
+            name: name
+            howToEarn: howToEarn
+            blurb: blurb
+          - fromNft: true
+            earnedAt: earnedAt
+            ways:
+            - key: ""
+            - key: ""
+            kind: cat
+            owned: true
+            name: name
+            howToEarn: howToEarn
+            blurb: blurb
+          active: cat
+      properties:
+        data:
+          $ref: '#/components/schemas/GetBuyerHomePetResponseData'
+      required:
+      - data
+      type: object
+    GetBuyerHomePetResponseData:
+      additionalProperties: false
+      example:
+        pets:
+        - fromNft: true
+          earnedAt: earnedAt
+          ways:
+          - key: ""
+          - key: ""
+          kind: cat
+          owned: true
+          name: name
+          howToEarn: howToEarn
+          blurb: blurb
+        - fromNft: true
+          earnedAt: earnedAt
+          ways:
+          - key: ""
+          - key: ""
+          kind: cat
+          owned: true
+          name: name
+          howToEarn: howToEarn
+          blurb: blurb
+        active: cat
+      properties:
+        pets:
+          items:
+            $ref: '#/components/schemas/GetBuyerHomePetResponseDataPets'
+          type: array
+        active:
+          enum:
+          - cat
+          - dog
+          - slab_bot
+          nullable: true
+          type: string
+      required:
+      - pets
+      type: object
+    GetBuyerHomePetResponseDataPets:
+      additionalProperties: false
+      example:
+        fromNft: true
+        earnedAt: earnedAt
+        ways:
+        - key: ""
+        - key: ""
+        kind: cat
+        owned: true
+        name: name
+        howToEarn: howToEarn
+        blurb: blurb
+      properties:
+        kind:
+          enum:
+          - cat
+          - dog
+          - slab_bot
+          type: string
+        name:
+          type: string
+        blurb:
+          type: string
+        owned:
+          type: boolean
+        earnedAt:
+          nullable: true
+          type: string
+        howToEarn:
+          description: How to earn it, in words, and which ways are already done.
+          type: string
+        ways:
+          items:
+            additionalProperties: {}
+            type: object
+          type: array
+        fromNft:
+          description: Yours while you hold an NFT whose collection declares it (a
+            `pet` capability) -- not earned, so it goes with the token.
+          nullable: true
+          type: boolean
+      required:
+      - blurb
+      - howToEarn
+      - kind
+      - name
+      - owned
+      - ways
+      type: object
     GetBuyerHomePlaceableResponse:
       additionalProperties: false
       example:
@@ -33118,6 +35237,132 @@ components:
       required:
       - id
       - minNextBidCents
+      type: object
+    GetBuyerLoyaltyRewardResponse:
+      additionalProperties: false
+      example:
+        data:
+          balance: 0.8008281904610115
+          redeemed:
+          - grantId: grantId
+          - grantId: grantId
+          clubName: clubName
+          member: true
+          clubId: clubId
+          items:
+          - perkType: perkType
+            left: 1.4658129805029452
+            why: why
+            id: id
+            label: label
+            pointsCost: 6.027456183070403
+            canRedeem: true
+          - perkType: perkType
+            left: 1.4658129805029452
+            why: why
+            id: id
+            label: label
+            pointsCost: 6.027456183070403
+            canRedeem: true
+      properties:
+        data:
+          $ref: '#/components/schemas/GetBuyerLoyaltyRewardResponseData'
+      required:
+      - data
+      type: object
+    GetBuyerLoyaltyRewardResponseData:
+      additionalProperties: false
+      example:
+        balance: 0.8008281904610115
+        redeemed:
+        - grantId: grantId
+        - grantId: grantId
+        clubName: clubName
+        member: true
+        clubId: clubId
+        items:
+        - perkType: perkType
+          left: 1.4658129805029452
+          why: why
+          id: id
+          label: label
+          pointsCost: 6.027456183070403
+          canRedeem: true
+        - perkType: perkType
+          left: 1.4658129805029452
+          why: why
+          id: id
+          label: label
+          pointsCost: 6.027456183070403
+          canRedeem: true
+      properties:
+        clubId:
+          type: string
+        clubName:
+          type: string
+        member:
+          type: boolean
+        balance:
+          type: number
+        items:
+          items:
+            $ref: '#/components/schemas/GetBuyerLoyaltyRewardResponseDataItems'
+          type: array
+        redeemed:
+          items:
+            $ref: '#/components/schemas/GetBuyerLoyaltyRewardResponseDataRedeemed'
+          type: array
+      required:
+      - balance
+      - clubId
+      - clubName
+      - items
+      - member
+      - redeemed
+      type: object
+    GetBuyerLoyaltyRewardResponseDataItems:
+      additionalProperties: false
+      example:
+        perkType: perkType
+        left: 1.4658129805029452
+        why: why
+        id: id
+        label: label
+        pointsCost: 6.027456183070403
+        canRedeem: true
+      properties:
+        id:
+          type: string
+        perkType:
+          type: string
+        label:
+          type: string
+        pointsCost:
+          type: number
+        left:
+          nullable: true
+          type: number
+        canRedeem:
+          type: boolean
+        why:
+          nullable: true
+          type: string
+      required:
+      - canRedeem
+      - id
+      - label
+      - perkType
+      - pointsCost
+      type: object
+    GetBuyerLoyaltyRewardResponseDataRedeemed:
+      additionalProperties: false
+      example:
+        grantId: grantId
+      properties:
+        grantId:
+          type: string
+      required:
+      - grantId
       type: object
     GetBuyerMarketPurchaseOptionResponse:
       additionalProperties: false
@@ -34317,18 +36562,18 @@ components:
       additionalProperties: false
       example:
         data:
-          buyoutCents: 6.778324963048013
-          cleaningFeeCents: 3.5571952270680973
+          buyoutCents: 5.944895607614016
+          cleaningFeeCents: 1.284659006116532
           conditionPhotosReturn:
           - conditionPhotosReturn
           - conditionPhotosReturn
           orderId: orderId
           endDate: endDate
-          claimCents: 8.762042012749001
+          claimCents: 6.438423552598547
           claimWindowEndsAt: claimWindowEndsAt
           threadId: threadId
           createdAt: createdAt
-          depositRefundedCents: 9.018348186070783
+          depositRefundedCents: 3.5571952270680973
           shipping:
             returnLabelUrl: returnLabelUrl
             shippedAt: shippedAt
@@ -34339,10 +36584,10 @@ components:
             outboundTracking: outboundTracking
             deliveredAt: deliveredAt
           claimDisputed: true
-          depositCents: 6.683562403749608
+          depositCents: 9.018348186070783
           id: id
           closedAt: closedAt
-          rentCents: 9.965781217890562
+          rentCents: 6.683562403749608
           events:
           - actor: actor
             at: at
@@ -34363,7 +36608,7 @@ components:
           - item: item
             ok: true
           damageWaiver: true
-          lateFeeCents: 1.284659006116532
+          lateFeeCents: 6.778324963048013
           returnShippedAt: returnShippedAt
           listingId: listingId
           approvedAt: approvedAt
@@ -34371,18 +36616,20 @@ components:
           deliveredAt: deliveredAt
           extensions:
           - createdAt: createdAt
+            freeDays: 1.4658129805029452
             decidedAt: decidedAt
             days: 0.8008281904610115
             cents: 6.027456183070403
             id: id
             status: status
           - createdAt: createdAt
+            freeDays: 1.4658129805029452
             decidedAt: decidedAt
             days: 0.8008281904610115
             cents: 6.027456183070403
             id: id
             status: status
-          unit: 6.438423552598547
+          unit: 6.965117697638846
           charges:
             key: ""
           inspectedAt: inspectedAt
@@ -34397,46 +36644,49 @@ components:
           actions:
           - actions
           - actions
-          crosslyFeeCents: 4.965218492984954
+          crosslyFeeCents: 9.965781217890562
           startDate: startDate
           status: status
           payoutTiming: payoutTiming
           extension:
             allowed: true
-            perDayCents: 1.4658129805029452
+            perDayCents: 5.962133916683182
             nextBookingStart: nextBookingStart
             autoApprove: true
           payments:
             payoutTiming: payoutTiming
-            buyoutCents: 1.1730742509559433
-            cleaningFeeCents: 2.027123023002322
-            lateFeeCents: 1.0246457001441578
-            claimCents: 1.4894159098541704
-            shippingCents: 7.386281948385884
-            damageWaiverCents: 4.145608029883936
-            depositRefundedCents: 6.84685269835264
-            rentRefundedCents: 7.457744773683766
+            buyoutCents: 5.025004791520295
+            cleaningFeeCents: 7.386281948385884
+            lateFeeCents: 6.84685269835264
+            claimCents: 7.457744773683766
+            shippingCents: 1.0246457001441578
+            damageWaiverCents: 1.2315135367772556
+            depositRefundedCents: 1.1730742509559433
+            rentRefundedCents: 4.965218492984954
             payoutReleasedAt: payoutReleasedAt
-            depositCents: 1.2315135367772556
-            rentCents: 3.616076749251911
-            crosslyFeeCents: 9.301444243932576
+            depositCents: 1.4894159098541704
+            rentCents: 4.145608029883936
+            crosslyFeeCents: 2.027123023002322
           claimNote: claimNote
           conditionPhotosIn:
           - conditionPhotosIn
           - conditionPhotosIn
           title: title
-          damageWaiverCents: 6.965117697638846
+          damageWaiverCents: 2.8841621266687802
           overdue: true
-          rentRefundedCents: 2.8841621266687802
+          rentRefundedCents: 6.878052220127876
           platformListingId: platformListingId
           imageUrl: imageUrl
           approvalDueAt: approvalDueAt
           payoutReleasedAt: payoutReleasedAt
           returnedAt: returnedAt
-          daysLeft: 7.061401241503109
+          daysLeft: 3.616076749251911
           renterName: renterName
           fulfilment: fulfilment
           outboundTracking: outboundTracking
+          policy:
+            key: ""
+          claimWindowDays: 9.301444243932576
           conditionPhotosOut:
           - conditionPhotosOut
           - conditionPhotosOut
@@ -34445,13 +36695,13 @@ components:
           - checklist
           - checklist
           buyout:
-            dueCents: 2.3021358869347655
-            creditCents: 5.637376656633329
-            priceCents: 5.962133916683182
+            dueCents: 7.061401241503109
+            creditCents: 2.3021358869347655
+            priceCents: 5.637376656633329
             enabled: true
           labelUrl: labelUrl
           statusLabel: statusLabel
-          shippingCents: 9.369310271410669
+          shippingCents: 8.762042012749001
           claimPhotos:
           - claimPhotos
           - claimPhotos
@@ -34468,7 +36718,7 @@ components:
             label: label
             done: true
             key: requested
-          days: 5.025004791520295
+          days: 9.369310271410669
           shipTo:
             key: ""
       properties:
@@ -34480,18 +36730,18 @@ components:
     GetBuyerRentalResponseData:
       additionalProperties: false
       example:
-        buyoutCents: 6.778324963048013
-        cleaningFeeCents: 3.5571952270680973
+        buyoutCents: 5.944895607614016
+        cleaningFeeCents: 1.284659006116532
         conditionPhotosReturn:
         - conditionPhotosReturn
         - conditionPhotosReturn
         orderId: orderId
         endDate: endDate
-        claimCents: 8.762042012749001
+        claimCents: 6.438423552598547
         claimWindowEndsAt: claimWindowEndsAt
         threadId: threadId
         createdAt: createdAt
-        depositRefundedCents: 9.018348186070783
+        depositRefundedCents: 3.5571952270680973
         shipping:
           returnLabelUrl: returnLabelUrl
           shippedAt: shippedAt
@@ -34502,10 +36752,10 @@ components:
           outboundTracking: outboundTracking
           deliveredAt: deliveredAt
         claimDisputed: true
-        depositCents: 6.683562403749608
+        depositCents: 9.018348186070783
         id: id
         closedAt: closedAt
-        rentCents: 9.965781217890562
+        rentCents: 6.683562403749608
         events:
         - actor: actor
           at: at
@@ -34526,7 +36776,7 @@ components:
         - item: item
           ok: true
         damageWaiver: true
-        lateFeeCents: 1.284659006116532
+        lateFeeCents: 6.778324963048013
         returnShippedAt: returnShippedAt
         listingId: listingId
         approvedAt: approvedAt
@@ -34534,18 +36784,20 @@ components:
         deliveredAt: deliveredAt
         extensions:
         - createdAt: createdAt
+          freeDays: 1.4658129805029452
           decidedAt: decidedAt
           days: 0.8008281904610115
           cents: 6.027456183070403
           id: id
           status: status
         - createdAt: createdAt
+          freeDays: 1.4658129805029452
           decidedAt: decidedAt
           days: 0.8008281904610115
           cents: 6.027456183070403
           id: id
           status: status
-        unit: 6.438423552598547
+        unit: 6.965117697638846
         charges:
           key: ""
         inspectedAt: inspectedAt
@@ -34560,46 +36812,49 @@ components:
         actions:
         - actions
         - actions
-        crosslyFeeCents: 4.965218492984954
+        crosslyFeeCents: 9.965781217890562
         startDate: startDate
         status: status
         payoutTiming: payoutTiming
         extension:
           allowed: true
-          perDayCents: 1.4658129805029452
+          perDayCents: 5.962133916683182
           nextBookingStart: nextBookingStart
           autoApprove: true
         payments:
           payoutTiming: payoutTiming
-          buyoutCents: 1.1730742509559433
-          cleaningFeeCents: 2.027123023002322
-          lateFeeCents: 1.0246457001441578
-          claimCents: 1.4894159098541704
-          shippingCents: 7.386281948385884
-          damageWaiverCents: 4.145608029883936
-          depositRefundedCents: 6.84685269835264
-          rentRefundedCents: 7.457744773683766
+          buyoutCents: 5.025004791520295
+          cleaningFeeCents: 7.386281948385884
+          lateFeeCents: 6.84685269835264
+          claimCents: 7.457744773683766
+          shippingCents: 1.0246457001441578
+          damageWaiverCents: 1.2315135367772556
+          depositRefundedCents: 1.1730742509559433
+          rentRefundedCents: 4.965218492984954
           payoutReleasedAt: payoutReleasedAt
-          depositCents: 1.2315135367772556
-          rentCents: 3.616076749251911
-          crosslyFeeCents: 9.301444243932576
+          depositCents: 1.4894159098541704
+          rentCents: 4.145608029883936
+          crosslyFeeCents: 2.027123023002322
         claimNote: claimNote
         conditionPhotosIn:
         - conditionPhotosIn
         - conditionPhotosIn
         title: title
-        damageWaiverCents: 6.965117697638846
+        damageWaiverCents: 2.8841621266687802
         overdue: true
-        rentRefundedCents: 2.8841621266687802
+        rentRefundedCents: 6.878052220127876
         platformListingId: platformListingId
         imageUrl: imageUrl
         approvalDueAt: approvalDueAt
         payoutReleasedAt: payoutReleasedAt
         returnedAt: returnedAt
-        daysLeft: 7.061401241503109
+        daysLeft: 3.616076749251911
         renterName: renterName
         fulfilment: fulfilment
         outboundTracking: outboundTracking
+        policy:
+          key: ""
+        claimWindowDays: 9.301444243932576
         conditionPhotosOut:
         - conditionPhotosOut
         - conditionPhotosOut
@@ -34608,13 +36863,13 @@ components:
         - checklist
         - checklist
         buyout:
-          dueCents: 2.3021358869347655
-          creditCents: 5.637376656633329
-          priceCents: 5.962133916683182
+          dueCents: 7.061401241503109
+          creditCents: 2.3021358869347655
+          priceCents: 5.637376656633329
           enabled: true
         labelUrl: labelUrl
         statusLabel: statusLabel
-        shippingCents: 9.369310271410669
+        shippingCents: 8.762042012749001
         claimPhotos:
         - claimPhotos
         - claimPhotos
@@ -34631,7 +36886,7 @@ components:
           label: label
           done: true
           key: requested
-        days: 5.025004791520295
+        days: 9.369310271410669
         shipTo:
           key: ""
       properties:
@@ -34685,6 +36940,12 @@ components:
         returnPolicy:
           nullable: true
           type: string
+        policy:
+          additionalProperties: {}
+          nullable: true
+          type: object
+        claimWindowDays:
+          type: number
         cancellation:
           $ref: '#/components/schemas/CreateBuyerCatalogListingRentalQuoteResponseDataCancellation'
         claimWindowEndsAt:
@@ -34833,6 +37094,7 @@ components:
       - claimCents
       - claimDisputed
       - claimPhotos
+      - claimWindowDays
       - cleaningFeeCents
       - conditionPhotosIn
       - conditionPhotosOut
@@ -34869,9 +37131,9 @@ components:
     GetBuyerRentalResponseDataBuyout:
       additionalProperties: false
       example:
-        dueCents: 2.3021358869347655
-        creditCents: 5.637376656633329
-        priceCents: 5.962133916683182
+        dueCents: 7.061401241503109
+        creditCents: 2.3021358869347655
+        priceCents: 5.637376656633329
         enabled: true
       properties:
         priceCents:
@@ -34920,7 +37182,7 @@ components:
       additionalProperties: false
       example:
         allowed: true
-        perDayCents: 1.4658129805029452
+        perDayCents: 5.962133916683182
         nextBookingStart: nextBookingStart
         autoApprove: true
       properties:
@@ -34942,6 +37204,7 @@ components:
       additionalProperties: false
       example:
         createdAt: createdAt
+        freeDays: 1.4658129805029452
         decidedAt: decidedAt
         days: 0.8008281904610115
         cents: 6.027456183070403
@@ -34954,6 +37217,8 @@ components:
           type: number
         cents:
           type: number
+        freeDays:
+          type: number
         status:
           type: string
         createdAt:
@@ -34965,6 +37230,7 @@ components:
       - cents
       - createdAt
       - days
+      - freeDays
       - id
       - status
       type: object
@@ -34972,18 +37238,18 @@ components:
       additionalProperties: false
       example:
         payoutTiming: payoutTiming
-        buyoutCents: 1.1730742509559433
-        cleaningFeeCents: 2.027123023002322
-        lateFeeCents: 1.0246457001441578
-        claimCents: 1.4894159098541704
-        shippingCents: 7.386281948385884
-        damageWaiverCents: 4.145608029883936
-        depositRefundedCents: 6.84685269835264
-        rentRefundedCents: 7.457744773683766
+        buyoutCents: 5.025004791520295
+        cleaningFeeCents: 7.386281948385884
+        lateFeeCents: 6.84685269835264
+        claimCents: 7.457744773683766
+        shippingCents: 1.0246457001441578
+        damageWaiverCents: 1.2315135367772556
+        depositRefundedCents: 1.1730742509559433
+        rentRefundedCents: 4.965218492984954
         payoutReleasedAt: payoutReleasedAt
-        depositCents: 1.2315135367772556
-        rentCents: 3.616076749251911
-        crosslyFeeCents: 9.301444243932576
+        depositCents: 1.4894159098541704
+        rentCents: 4.145608029883936
+        crosslyFeeCents: 2.027123023002322
       properties:
         crosslyFeeCents:
           nullable: true
@@ -35324,9 +37590,10 @@ components:
                 perks:
                 - key: ""
                 - key: ""
-              progressPct: 9.301444243932576
-              toNext: 7.061401241503109
+              progressPct: 3.616076749251911
+              toNext: 9.301444243932576
             standing:
+              balance: 5.637376656633329
               orders: 1.4658129805029452
               spendCents: 6.027456183070403
               points: 5.962133916683182
@@ -35335,7 +37602,7 @@ components:
               color: color
               name: name
               description: description
-              threshold: 2.3021358869347655
+              threshold: 7.061401241503109
               id: id
               perks:
               - key: ""
@@ -35350,6 +37617,7 @@ components:
               data:
                 key: ""
               kind: kind
+            id: id
             perks:
             - help: help
               note: note
@@ -35369,7 +37637,7 @@ components:
               type: type
               grantedAt: grantedAt
               status: status
-            value: 5.637376656633329
+            value: 2.3021358869347655
             graceUntil: graceUntil
           clubId: clubId
           description: description
@@ -35419,9 +37687,10 @@ components:
               perks:
               - key: ""
               - key: ""
-            progressPct: 9.301444243932576
-            toNext: 7.061401241503109
+            progressPct: 3.616076749251911
+            toNext: 9.301444243932576
           standing:
+            balance: 5.637376656633329
             orders: 1.4658129805029452
             spendCents: 6.027456183070403
             points: 5.962133916683182
@@ -35430,7 +37699,7 @@ components:
             color: color
             name: name
             description: description
-            threshold: 2.3021358869347655
+            threshold: 7.061401241503109
             id: id
             perks:
             - key: ""
@@ -35445,6 +37714,7 @@ components:
             data:
               key: ""
             kind: kind
+          id: id
           perks:
           - help: help
             note: note
@@ -35464,7 +37734,7 @@ components:
             type: type
             grantedAt: grantedAt
             status: status
-          value: 5.637376656633329
+          value: 2.3021358869347655
           graceUntil: graceUntil
         clubId: clubId
         description: description
@@ -35526,9 +37796,10 @@ components:
             perks:
             - key: ""
             - key: ""
-          progressPct: 9.301444243932576
-          toNext: 7.061401241503109
+          progressPct: 3.616076749251911
+          toNext: 9.301444243932576
         standing:
+          balance: 5.637376656633329
           orders: 1.4658129805029452
           spendCents: 6.027456183070403
           points: 5.962133916683182
@@ -35537,7 +37808,7 @@ components:
           color: color
           name: name
           description: description
-          threshold: 2.3021358869347655
+          threshold: 7.061401241503109
           id: id
           perks:
           - key: ""
@@ -35552,6 +37823,7 @@ components:
           data:
             key: ""
           kind: kind
+        id: id
         perks:
         - help: help
           note: note
@@ -35571,7 +37843,7 @@ components:
           type: type
           grantedAt: grantedAt
           status: status
-        value: 5.637376656633329
+        value: 2.3021358869347655
         graceUntil: graceUntil
       nullable: true
       properties:
@@ -35596,6 +37868,9 @@ components:
           items:
             $ref: '#/components/schemas/GetBuyerSellerLoyaltyResponseDataMemberHistory'
           type: array
+        id:
+          nullable: true
+          type: string
       required:
       - history
       - joinedAt
@@ -35637,8 +37912,8 @@ components:
           perks:
           - key: ""
           - key: ""
-        progressPct: 9.301444243932576
-        toNext: 7.061401241503109
+        progressPct: 3.616076749251911
+        toNext: 9.301444243932576
       nullable: true
       properties:
         tier:
@@ -35737,6 +38012,7 @@ components:
     GetBuyerSellerLoyaltyResponseDataMemberStanding:
       additionalProperties: false
       example:
+        balance: 5.637376656633329
         orders: 1.4658129805029452
         spendCents: 6.027456183070403
         points: 5.962133916683182
@@ -35746,6 +38022,9 @@ components:
         orders:
           type: number
         points:
+          type: number
+        balance:
+          nullable: true
           type: number
       required:
       - orders
@@ -35759,7 +38038,7 @@ components:
         color: color
         name: name
         description: description
-        threshold: 2.3021358869347655
+        threshold: 7.061401241503109
         id: id
         perks:
         - key: ""
@@ -37187,7 +39466,7 @@ components:
             bidQtyMilli: 9.301444243932576
             underlyingName: underlyingName
             tradable: true
-            status: open
+            status: expired
           strikeCents: 5.637376656633329
           put:
             symbol: symbol
@@ -37215,7 +39494,7 @@ components:
             bidQtyMilli: 9.301444243932576
             underlyingName: underlyingName
             tradable: true
-            status: open
+            status: expired
         - call:
             symbol: symbol
             code: code
@@ -37242,7 +39521,7 @@ components:
             bidQtyMilli: 9.301444243932576
             underlyingName: underlyingName
             tradable: true
-            status: open
+            status: expired
           strikeCents: 5.637376656633329
           put:
             symbol: symbol
@@ -37270,7 +39549,7 @@ components:
             bidQtyMilli: 9.301444243932576
             underlyingName: underlyingName
             tradable: true
-            status: open
+            status: expired
         expiries:
         - contracts: 5.962133916683182
           day: day
@@ -37356,7 +39635,7 @@ components:
           bidQtyMilli: 9.301444243932576
           underlyingName: underlyingName
           tradable: true
-          status: open
+          status: expired
         strikeCents: 5.637376656633329
         put:
           symbol: symbol
@@ -37384,7 +39663,7 @@ components:
           bidQtyMilli: 9.301444243932576
           underlyingName: underlyingName
           tradable: true
-          status: open
+          status: expired
       properties:
         strikeCents:
           type: number
@@ -37423,7 +39702,7 @@ components:
         bidQtyMilli: 9.301444243932576
         underlyingName: underlyingName
         tradable: true
-        status: open
+        status: expired
       nullable: true
       properties:
         bidCents:
@@ -37475,8 +39754,8 @@ components:
           type: string
         status:
           enum:
-          - open
           - expired
+          - open
           - delisted
           - settled
           - frozen
@@ -37685,7 +39964,7 @@ components:
             lastPriceCents: 6.027456183070403
             id: id
             expiryDay: expiryDay
-            status: open
+            status: expired
           greeks:
             vegaPerPoint: 1.2315135367772556
             delta: 4.145608029883936
@@ -37720,7 +39999,7 @@ components:
             lastPriceCents: 6.027456183070403
             id: id
             expiryDay: expiryDay
-            status: open
+            status: expired
           greeks:
             vegaPerPoint: 1.2315135367772556
             delta: 4.145608029883936
@@ -37794,7 +40073,7 @@ components:
           lastPriceCents: 6.027456183070403
           id: id
           expiryDay: expiryDay
-          status: open
+          status: expired
         greeks:
           vegaPerPoint: 1.2315135367772556
           delta: 4.145608029883936
@@ -37878,7 +40157,7 @@ components:
         lastPriceCents: 6.027456183070403
         id: id
         expiryDay: expiryDay
-        status: open
+        status: expired
       properties:
         id:
           type: string
@@ -37902,8 +40181,8 @@ components:
           type: string
         status:
           enum:
-          - open
           - expired
+          - open
           - delisted
           - settled
           - frozen
@@ -38585,7 +40864,7 @@ components:
       example:
         venue: live
         note: note
-        period: week
+        period: all
         metric: pnl
         playMoney: true
         rows:
@@ -38608,9 +40887,9 @@ components:
       properties:
         period:
           enum:
+          - all
           - week
           - month
-          - all
           type: string
         metric:
           enum:
@@ -46504,9 +48783,10 @@ components:
               perks:
               - key: ""
               - key: ""
-            progressPct: 9.301444243932576
-            toNext: 7.061401241503109
+            progressPct: 3.616076749251911
+            toNext: 9.301444243932576
           standing:
+            balance: 5.637376656633329
             orders: 1.4658129805029452
             spendCents: 6.027456183070403
             points: 5.962133916683182
@@ -46515,7 +48795,7 @@ components:
             color: color
             name: name
             description: description
-            threshold: 2.3021358869347655
+            threshold: 7.061401241503109
             id: id
             perks:
             - key: ""
@@ -46530,6 +48810,7 @@ components:
             data:
               key: ""
             kind: kind
+          id: id
           perks:
           - help: help
             note: note
@@ -46549,7 +48830,7 @@ components:
             type: type
             grantedAt: grantedAt
             status: status
-          value: 5.637376656633329
+          value: 2.3021358869347655
           graceUntil: graceUntil
         clubId: clubId
         description: description
@@ -46594,6 +48875,71 @@ components:
       - sellerName
       - sellerUserId
       - tiers
+      type: object
+    ListBuyerLoyaltyPointsItem:
+      additionalProperties: false
+      example:
+        at: at
+        line: line
+        id: id
+        source: source
+        points: 0.8008281904610115
+      properties:
+        id:
+          type: string
+        source:
+          type: string
+        points:
+          type: number
+        line:
+          type: string
+        at:
+          type: string
+      required:
+      - at
+      - id
+      - line
+      - points
+      - source
+      type: object
+    ListBuyerLoyaltyPointsResponse:
+      description: The canonical collection envelope. The array is ALWAYS under `data`,
+        never under the noun — so one accessor works for every list endpoint.
+      example:
+        pagination:
+          total: 5
+          pages: 2
+          limit: 1
+          totalPages: 5
+          page: 1
+        data:
+        - at: at
+          line: line
+          id: id
+          source: source
+          points: 0.8008281904610115
+        - at: at
+          line: line
+          id: id
+          source: source
+          points: 0.8008281904610115
+        meta:
+          key: '{}'
+      properties:
+        data:
+          description: The rows.
+          items:
+            $ref: '#/components/schemas/ListBuyerLoyaltyPointsItem'
+          type: array
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+        meta:
+          additionalProperties: true
+          description: Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`,
+            `basis`. Omitted when empty.
+          type: object
+      required:
+      - data
       type: object
     ListBuyerLoyaltyResponse:
       description: The canonical collection envelope. The array is ALWAYS under `data`,
@@ -46642,9 +48988,10 @@ components:
                 perks:
                 - key: ""
                 - key: ""
-              progressPct: 9.301444243932576
-              toNext: 7.061401241503109
+              progressPct: 3.616076749251911
+              toNext: 9.301444243932576
             standing:
+              balance: 5.637376656633329
               orders: 1.4658129805029452
               spendCents: 6.027456183070403
               points: 5.962133916683182
@@ -46653,7 +49000,7 @@ components:
               color: color
               name: name
               description: description
-              threshold: 2.3021358869347655
+              threshold: 7.061401241503109
               id: id
               perks:
               - key: ""
@@ -46668,6 +49015,7 @@ components:
               data:
                 key: ""
               kind: kind
+            id: id
             perks:
             - help: help
               note: note
@@ -46687,7 +49035,7 @@ components:
               type: type
               grantedAt: grantedAt
               status: status
-            value: 5.637376656633329
+            value: 2.3021358869347655
             graceUntil: graceUntil
           clubId: clubId
           description: description
@@ -46730,9 +49078,10 @@ components:
                 perks:
                 - key: ""
                 - key: ""
-              progressPct: 9.301444243932576
-              toNext: 7.061401241503109
+              progressPct: 3.616076749251911
+              toNext: 9.301444243932576
             standing:
+              balance: 5.637376656633329
               orders: 1.4658129805029452
               spendCents: 6.027456183070403
               points: 5.962133916683182
@@ -46741,7 +49090,7 @@ components:
               color: color
               name: name
               description: description
-              threshold: 2.3021358869347655
+              threshold: 7.061401241503109
               id: id
               perks:
               - key: ""
@@ -46756,6 +49105,7 @@ components:
               data:
                 key: ""
               kind: kind
+            id: id
             perks:
             - help: help
               note: note
@@ -46775,7 +49125,7 @@ components:
               type: type
               grantedAt: grantedAt
               status: status
-            value: 5.637376656633329
+            value: 2.3021358869347655
             graceUntil: graceUntil
           clubId: clubId
           description: description
@@ -52974,6 +55324,28 @@ components:
       required:
       - data
       type: object
+    NsValue:
+      additionalProperties: false
+      description: A barcode the client decoded on-device. The fast, free, exact path.
+      example:
+        ns: discogs
+        value: value
+      properties:
+        ns:
+          enum:
+          - discogs
+          - tcgplayer
+          - gtin
+          - style_code
+          - lego_set
+          - asin
+          type: string
+        value:
+          type: string
+      required:
+      - ns
+      - value
+      type: object
     Pagination:
       description: Present only when the endpoint pages. Absent — not null — when
         it returns everything.
@@ -53006,6 +55378,105 @@ components:
       required:
       - limit
       - page
+      type: object
+    UpdateBuyerBoardLayoutRequest:
+      additionalProperties: false
+      example:
+        items:
+        - note: note
+          platformListingId: platformListingId
+          w: 1.4658129805029452
+          x: 0.8008281904610115
+          y: 6.027456183070403
+          z: 5.962133916683182
+        - note: note
+          platformListingId: platformListingId
+          w: 1.4658129805029452
+          x: 0.8008281904610115
+          y: 6.027456183070403
+          z: 5.962133916683182
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/UpdateBuyerBoardLayoutRequestItems'
+          type: array
+      required:
+      - items
+      type: object
+    UpdateBuyerBoardLayoutRequestItems:
+      additionalProperties: false
+      example:
+        note: note
+        platformListingId: platformListingId
+        w: 1.4658129805029452
+        x: 0.8008281904610115
+        y: 6.027456183070403
+        z: 5.962133916683182
+      properties:
+        platformListingId:
+          type: string
+        x:
+          type: number
+        y:
+          type: number
+        w:
+          type: number
+        z:
+          type: number
+        note:
+          type: string
+      required:
+      - platformListingId
+      - w
+      - x
+      - "y"
+      - z
+      type: object
+    UpdateBuyerBoardRequest:
+      additionalProperties: false
+      example:
+        description: description
+        isPublic: true
+        title: title
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        isPublic:
+          type: boolean
+      type: object
+    UpdateBuyerCheckoutControlRequest:
+      additionalProperties: false
+      example:
+        perOrderLimitCents: 6.027456183070403
+        maxUnitsPerListingPerDay: 1.4658129805029452
+        enabled: true
+        dailyLimitCents: 0.8008281904610115
+      properties:
+        enabled:
+          type: boolean
+        dailyLimitCents:
+          type: number
+        perOrderLimitCents:
+          type: number
+        maxUnitsPerListingPerDay:
+          type: number
+      required:
+      - dailyLimitCents
+      - enabled
+      - maxUnitsPerListingPerDay
+      - perOrderLimitCents
+      type: object
+    UpdateBuyerCollectionSetLeaderboardRequest:
+      additionalProperties: false
+      example:
+        optIn: true
+      properties:
+        optIn:
+          type: boolean
+      required:
+      - optIn
       type: object
     UpdateBuyerCollectionSetLeaderboardResponse:
       additionalProperties: false
@@ -53109,6 +55580,131 @@ components:
       required:
       - rating
       type: object
+    UpdateBuyerHomeBuilderRequest:
+      additionalProperties: false
+      example:
+        userIds:
+        - userIds
+        - userIds
+      properties:
+        userIds:
+          items:
+            type: string
+          type: array
+      required:
+      - userIds
+      type: object
+    UpdateBuyerHomeLayoutRequest:
+      additionalProperties: false
+      example:
+        layout:
+        - ""
+        - ""
+      properties:
+        layout:
+          items: {}
+          type: array
+      required:
+      - layout
+      type: object
+    UpdateBuyerHomePetActiveRequest:
+      additionalProperties: false
+      example:
+        kind: cat
+      properties:
+        kind:
+          enum:
+          - cat
+          - dog
+          - slab_bot
+          nullable: true
+          type: string
+      required:
+      - kind
+      type: object
+    UpdateBuyerHomePetActiveResponse:
+      additionalProperties: false
+      example:
+        data:
+          active: cat
+      properties:
+        data:
+          $ref: '#/components/schemas/UpdateBuyerHomePetActiveResponseData'
+      required:
+      - data
+      type: object
+    UpdateBuyerHomePetActiveResponseData:
+      additionalProperties: false
+      example:
+        active: cat
+      properties:
+        active:
+          enum:
+          - cat
+          - dog
+          - slab_bot
+          nullable: true
+          type: string
+      type: object
+    UpdateBuyerHomeRequest:
+      additionalProperties: false
+      example:
+        vaultWallValues: true
+        decor:
+          mood: mood
+          floor: floor
+          wall: wall
+        privacy: open
+        theme: studio
+      properties:
+        privacy:
+          enum:
+          - open
+          - friends
+          - locked
+          type: string
+        theme:
+          enum:
+          - studio
+          - noir
+          - daylight
+          - vitrine
+          - storybook
+          type: string
+        decor:
+          $ref: '#/components/schemas/UpdateBuyerHomeRequestDecor'
+        vaultWallValues:
+          type: boolean
+      type: object
+    UpdateBuyerHomeRequestDecor:
+      additionalProperties: false
+      example:
+        mood: mood
+        floor: floor
+        wall: wall
+      nullable: true
+      properties:
+        wall:
+          nullable: true
+          type: string
+        floor:
+          nullable: true
+          type: string
+        mood:
+          nullable: true
+          type: string
+      type: object
+    UpdateBuyerMonitorRequest:
+      additionalProperties: false
+      example:
+        name: name
+        active: true
+      properties:
+        name:
+          type: string
+        active:
+          type: boolean
+      type: object
     UpdateBuyerPaymentMethodDefaultResponse:
       additionalProperties: false
       example:
@@ -53134,6 +55730,16 @@ components:
       required:
       - id
       - isDefault
+      type: object
+    UpdateBuyerRegistryItemRequest:
+      additionalProperties: false
+      example:
+        desired: 0.8008281904610115
+      properties:
+        desired:
+          type: number
+      required:
+      - desired
       type: object
     UpdateBuyerRegistryItemResponse:
       additionalProperties: false
@@ -53257,6 +55863,8 @@ components:
       type: object
     CreateBuyerRentalExtensionResponseData:
       example:
+        note: note
+        freeDays: 6.027456183070403
         cents: 0.8008281904610115
         clientSecret: ""
         extensionId: extensionId
@@ -53268,11 +55876,16 @@ components:
           type: string
         cents:
           type: number
+        freeDays:
+          type: number
         clientSecret:
           nullable: true
+        note:
+          type: string
       required:
       - cents
       - extensionId
+      - freeDays
       - status
       type: object
     CreateBuyerRentalIdentityStartResponseData:

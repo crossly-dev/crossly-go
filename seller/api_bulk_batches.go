@@ -188,8 +188,13 @@ type ApiCreateBulkBatchIdentifyRequest struct {
 	ctx context.Context
 	ApiService *BulkBatchesApiService
 	id string
+	createBulkBatchIdentifyRequest *CreateBulkBatchIdentifyRequest
 }
 
+func (r ApiCreateBulkBatchIdentifyRequest) CreateBulkBatchIdentifyRequest(createBulkBatchIdentifyRequest CreateBulkBatchIdentifyRequest) ApiCreateBulkBatchIdentifyRequest {
+	r.createBulkBatchIdentifyRequest = &createBulkBatchIdentifyRequest
+	return r
+}
 
 func (r ApiCreateBulkBatchIdentifyRequest) Execute() (*CreateBulkBatchIdentifyResponse, *http.Response, error) {
 	return r.ApiService.CreateBulkBatchIdentifyExecute(r)
@@ -233,7 +238,7 @@ func (a *BulkBatchesApiService) CreateBulkBatchIdentifyExecute(r ApiCreateBulkBa
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -249,6 +254,8 @@ func (a *BulkBatchesApiService) CreateBulkBatchIdentifyExecute(r ApiCreateBulkBa
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBulkBatchIdentifyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -349,8 +356,13 @@ type ApiCreateBulkBatchItemRequest struct {
 	ctx context.Context
 	ApiService *BulkBatchesApiService
 	id string
+	createBulkBatchItemRequest *CreateBulkBatchItemRequest
 }
 
+func (r ApiCreateBulkBatchItemRequest) CreateBulkBatchItemRequest(createBulkBatchItemRequest CreateBulkBatchItemRequest) ApiCreateBulkBatchItemRequest {
+	r.createBulkBatchItemRequest = &createBulkBatchItemRequest
+	return r
+}
 
 func (r ApiCreateBulkBatchItemRequest) Execute() (*CreateBulkBatchItemResponse, *http.Response, error) {
 	return r.ApiService.CreateBulkBatchItemExecute(r)
@@ -392,9 +404,12 @@ func (a *BulkBatchesApiService) CreateBulkBatchItemExecute(r ApiCreateBulkBatchI
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createBulkBatchItemRequest == nil {
+		return localVarReturnValue, nil, reportError("createBulkBatchItemRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -410,6 +425,8 @@ func (a *BulkBatchesApiService) CreateBulkBatchItemExecute(r ApiCreateBulkBatchI
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBulkBatchItemRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -510,8 +527,13 @@ type ApiCreateBulkBatchItemBulkRequest struct {
 	ctx context.Context
 	ApiService *BulkBatchesApiService
 	id string
+	createBulkBatchItemBulkRequest *CreateBulkBatchItemBulkRequest
 }
 
+func (r ApiCreateBulkBatchItemBulkRequest) CreateBulkBatchItemBulkRequest(createBulkBatchItemBulkRequest CreateBulkBatchItemBulkRequest) ApiCreateBulkBatchItemBulkRequest {
+	r.createBulkBatchItemBulkRequest = &createBulkBatchItemBulkRequest
+	return r
+}
 
 func (r ApiCreateBulkBatchItemBulkRequest) Execute() (*UpdatedResponse, *http.Response, error) {
 	return r.ApiService.CreateBulkBatchItemBulkExecute(r)
@@ -553,9 +575,12 @@ func (a *BulkBatchesApiService) CreateBulkBatchItemBulkExecute(r ApiCreateBulkBa
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createBulkBatchItemBulkRequest == nil {
+		return localVarReturnValue, nil, reportError("createBulkBatchItemBulkRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -571,6 +596,8 @@ func (a *BulkBatchesApiService) CreateBulkBatchItemBulkExecute(r ApiCreateBulkBa
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBulkBatchItemBulkRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -671,8 +698,13 @@ type ApiCreateBulkBatchPublishRequest struct {
 	ctx context.Context
 	ApiService *BulkBatchesApiService
 	id string
+	createBulkBatchPublishRequest *CreateBulkBatchPublishRequest
 }
 
+func (r ApiCreateBulkBatchPublishRequest) CreateBulkBatchPublishRequest(createBulkBatchPublishRequest CreateBulkBatchPublishRequest) ApiCreateBulkBatchPublishRequest {
+	r.createBulkBatchPublishRequest = &createBulkBatchPublishRequest
+	return r
+}
 
 func (r ApiCreateBulkBatchPublishRequest) Execute() (*CreateBulkBatchPublishResponse, *http.Response, error) {
 	return r.ApiService.CreateBulkBatchPublishExecute(r)
@@ -716,7 +748,7 @@ func (a *BulkBatchesApiService) CreateBulkBatchPublishExecute(r ApiCreateBulkBat
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -732,6 +764,8 @@ func (a *BulkBatchesApiService) CreateBulkBatchPublishExecute(r ApiCreateBulkBat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBulkBatchPublishRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1480,8 +1514,13 @@ type ApiUpdateBulkBatchRequest struct {
 	ctx context.Context
 	ApiService *BulkBatchesApiService
 	id string
+	updateBulkBatchRequest *UpdateBulkBatchRequest
 }
 
+func (r ApiUpdateBulkBatchRequest) UpdateBulkBatchRequest(updateBulkBatchRequest UpdateBulkBatchRequest) ApiUpdateBulkBatchRequest {
+	r.updateBulkBatchRequest = &updateBulkBatchRequest
+	return r
+}
 
 func (r ApiUpdateBulkBatchRequest) Execute() (*ListBulkBatchesItem, *http.Response, error) {
 	return r.ApiService.UpdateBulkBatchExecute(r)
@@ -1523,9 +1562,12 @@ func (a *BulkBatchesApiService) UpdateBulkBatchExecute(r ApiUpdateBulkBatchReque
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateBulkBatchRequest == nil {
+		return localVarReturnValue, nil, reportError("updateBulkBatchRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1541,6 +1583,8 @@ func (a *BulkBatchesApiService) UpdateBulkBatchExecute(r ApiUpdateBulkBatchReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateBulkBatchRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1641,8 +1685,13 @@ type ApiUpdateBulkBatchItemRequest struct {
 	ctx context.Context
 	ApiService *BulkBatchesApiService
 	id string
+	updateBulkBatchItemRequest *UpdateBulkBatchItemRequest
 }
 
+func (r ApiUpdateBulkBatchItemRequest) UpdateBulkBatchItemRequest(updateBulkBatchItemRequest UpdateBulkBatchItemRequest) ApiUpdateBulkBatchItemRequest {
+	r.updateBulkBatchItemRequest = &updateBulkBatchItemRequest
+	return r
+}
 
 func (r ApiUpdateBulkBatchItemRequest) Execute() (*CreateBulkBatchItemResponse, *http.Response, error) {
 	return r.ApiService.UpdateBulkBatchItemExecute(r)
@@ -1684,9 +1733,12 @@ func (a *BulkBatchesApiService) UpdateBulkBatchItemExecute(r ApiUpdateBulkBatchI
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateBulkBatchItemRequest == nil {
+		return localVarReturnValue, nil, reportError("updateBulkBatchItemRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1702,6 +1754,8 @@ func (a *BulkBatchesApiService) UpdateBulkBatchItemExecute(r ApiUpdateBulkBatchI
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateBulkBatchItemRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

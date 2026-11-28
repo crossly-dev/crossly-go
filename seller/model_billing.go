@@ -12,12 +12,14 @@ package crossly
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // CreateBillingUpgradeRequest struct for CreateBillingUpgradeRequest
 type CreateBillingUpgradeRequest struct {
 	Tier string `json:"tier"`
 	Interval *string `json:"interval,omitempty"`
+	Separate *bool `json:"separate,omitempty"`
 }
 
 // NewCreateBillingUpgradeRequest instantiates a new CreateBillingUpgradeRequest object
@@ -29,6 +31,8 @@ func NewCreateBillingUpgradeRequest(tier string) *CreateBillingUpgradeRequest {
 	this.Tier = tier
 	var interval string = "monthly"
 	this.Interval = &interval
+	var separate bool = false
+	this.Separate = &separate
 	return &this
 }
 
@@ -39,6 +43,8 @@ func NewCreateBillingUpgradeRequestWithDefaults() *CreateBillingUpgradeRequest {
 	this := CreateBillingUpgradeRequest{}
 	var interval string = "monthly"
 	this.Interval = &interval
+	var separate bool = false
+	this.Separate = &separate
 	return &this
 }
 
@@ -98,6 +104,38 @@ func (o *CreateBillingUpgradeRequest) SetInterval(v string) {
 	o.Interval = &v
 }
 
+// GetSeparate returns the Separate field value if set, zero value otherwise.
+func (o *CreateBillingUpgradeRequest) GetSeparate() bool {
+	if o == nil || o.Separate == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Separate
+}
+
+// GetSeparateOk returns a tuple with the Separate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBillingUpgradeRequest) GetSeparateOk() (*bool, bool) {
+	if o == nil || o.Separate == nil {
+		return nil, false
+	}
+	return o.Separate, true
+}
+
+// HasSeparate returns a boolean if a field has been set.
+func (o *CreateBillingUpgradeRequest) HasSeparate() bool {
+	if o != nil && o.Separate != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSeparate gets a reference to the given bool and assigns it to the Separate field.
+func (o *CreateBillingUpgradeRequest) SetSeparate(v bool) {
+	o.Separate = &v
+}
+
 func (o CreateBillingUpgradeRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -105,6 +143,9 @@ func (o CreateBillingUpgradeRequest) MarshalJSON() ([]byte, error) {
 	}
 	if o.Interval != nil {
 		toSerialize["interval"] = o.Interval
+	}
+	if o.Separate != nil {
+		toSerialize["separate"] = o.Separate
 	}
 	return json.Marshal(toSerialize)
 }
@@ -431,6 +472,926 @@ func (v *NullableCreateBillingUpgradeResponseData) UnmarshalJSON(src []byte) err
 	return json.Unmarshal(src, &v.value)
 }
 
+// GetBillingUsageResponse struct for GetBillingUsageResponse
+type GetBillingUsageResponse struct {
+	Data *GetBillingUsageResponseData `json:"data,omitempty"`
+}
+
+// NewGetBillingUsageResponse instantiates a new GetBillingUsageResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetBillingUsageResponse() *GetBillingUsageResponse {
+	this := GetBillingUsageResponse{}
+	return &this
+}
+
+// NewGetBillingUsageResponseWithDefaults instantiates a new GetBillingUsageResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetBillingUsageResponseWithDefaults() *GetBillingUsageResponse {
+	this := GetBillingUsageResponse{}
+	return &this
+}
+
+// GetData returns the Data field value if set, zero value otherwise.
+func (o *GetBillingUsageResponse) GetData() GetBillingUsageResponseData {
+	if o == nil || o.Data == nil {
+		var ret GetBillingUsageResponseData
+		return ret
+	}
+	return *o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBillingUsageResponse) GetDataOk() (*GetBillingUsageResponseData, bool) {
+	if o == nil || o.Data == nil {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// HasData returns a boolean if a field has been set.
+func (o *GetBillingUsageResponse) HasData() bool {
+	if o != nil && o.Data != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetData gets a reference to the given GetBillingUsageResponseData and assigns it to the Data field.
+func (o *GetBillingUsageResponse) SetData(v GetBillingUsageResponseData) {
+	o.Data = &v
+}
+
+func (o GetBillingUsageResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Data != nil {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetBillingUsageResponse struct {
+	value *GetBillingUsageResponse
+	isSet bool
+}
+
+func (v NullableGetBillingUsageResponse) Get() *GetBillingUsageResponse {
+	return v.value
+}
+
+func (v *NullableGetBillingUsageResponse) Set(val *GetBillingUsageResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetBillingUsageResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetBillingUsageResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetBillingUsageResponse(val *GetBillingUsageResponse) *NullableGetBillingUsageResponse {
+	return &NullableGetBillingUsageResponse{value: val, isSet: true}
+}
+
+func (v NullableGetBillingUsageResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetBillingUsageResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetBillingUsageResponseData struct for GetBillingUsageResponseData
+type GetBillingUsageResponseData struct {
+	StorefrontId *string `json:"storefrontId,omitempty"`
+	Tier *string `json:"tier,omitempty"`
+	Status *string `json:"status,omitempty"`
+	Interval NullableString `json:"interval,omitempty"`
+	Grandfathered *bool `json:"grandfathered,omitempty"`
+	Pooled *bool `json:"pooled,omitempty"`
+	CoveredStoreCount *int32 `json:"coveredStoreCount,omitempty"`
+	CurrentPeriodEnd NullableTime `json:"currentPeriodEnd,omitempty"`
+	CancelAtPeriodEnd *bool `json:"cancelAtPeriodEnd,omitempty"`
+	Limits []GetBillingUsageResponseDataLimits `json:"limits,omitempty"`
+}
+
+// NewGetBillingUsageResponseData instantiates a new GetBillingUsageResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetBillingUsageResponseData() *GetBillingUsageResponseData {
+	this := GetBillingUsageResponseData{}
+	return &this
+}
+
+// NewGetBillingUsageResponseDataWithDefaults instantiates a new GetBillingUsageResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetBillingUsageResponseDataWithDefaults() *GetBillingUsageResponseData {
+	this := GetBillingUsageResponseData{}
+	return &this
+}
+
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise.
+func (o *GetBillingUsageResponseData) GetStorefrontId() string {
+	if o == nil || o.StorefrontId == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBillingUsageResponseData) GetStorefrontIdOk() (*string, bool) {
+	if o == nil || o.StorefrontId == nil {
+		return nil, false
+	}
+	return o.StorefrontId, true
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseData) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given string and assigns it to the StorefrontId field.
+func (o *GetBillingUsageResponseData) SetStorefrontId(v string) {
+	o.StorefrontId = &v
+}
+
+// GetTier returns the Tier field value if set, zero value otherwise.
+func (o *GetBillingUsageResponseData) GetTier() string {
+	if o == nil || o.Tier == nil {
+		var ret string
+		return ret
+	}
+	return *o.Tier
+}
+
+// GetTierOk returns a tuple with the Tier field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBillingUsageResponseData) GetTierOk() (*string, bool) {
+	if o == nil || o.Tier == nil {
+		return nil, false
+	}
+	return o.Tier, true
+}
+
+// HasTier returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseData) HasTier() bool {
+	if o != nil && o.Tier != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTier gets a reference to the given string and assigns it to the Tier field.
+func (o *GetBillingUsageResponseData) SetTier(v string) {
+	o.Tier = &v
+}
+
+// GetStatus returns the Status field value if set, zero value otherwise.
+func (o *GetBillingUsageResponseData) GetStatus() string {
+	if o == nil || o.Status == nil {
+		var ret string
+		return ret
+	}
+	return *o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBillingUsageResponseData) GetStatusOk() (*string, bool) {
+	if o == nil || o.Status == nil {
+		return nil, false
+	}
+	return o.Status, true
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseData) HasStatus() bool {
+	if o != nil && o.Status != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given string and assigns it to the Status field.
+func (o *GetBillingUsageResponseData) SetStatus(v string) {
+	o.Status = &v
+}
+
+// GetInterval returns the Interval field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetBillingUsageResponseData) GetInterval() string {
+	if o == nil || o.Interval.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Interval.Get()
+}
+
+// GetIntervalOk returns a tuple with the Interval field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetBillingUsageResponseData) GetIntervalOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Interval.Get(), o.Interval.IsSet()
+}
+
+// HasInterval returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseData) HasInterval() bool {
+	if o != nil && o.Interval.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInterval gets a reference to the given NullableString and assigns it to the Interval field.
+func (o *GetBillingUsageResponseData) SetInterval(v string) {
+	o.Interval.Set(&v)
+}
+// SetIntervalNil sets the value for Interval to be an explicit nil
+func (o *GetBillingUsageResponseData) SetIntervalNil() {
+	o.Interval.Set(nil)
+}
+
+// UnsetInterval ensures that no value is present for Interval, not even an explicit nil
+func (o *GetBillingUsageResponseData) UnsetInterval() {
+	o.Interval.Unset()
+}
+
+// GetGrandfathered returns the Grandfathered field value if set, zero value otherwise.
+func (o *GetBillingUsageResponseData) GetGrandfathered() bool {
+	if o == nil || o.Grandfathered == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Grandfathered
+}
+
+// GetGrandfatheredOk returns a tuple with the Grandfathered field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBillingUsageResponseData) GetGrandfatheredOk() (*bool, bool) {
+	if o == nil || o.Grandfathered == nil {
+		return nil, false
+	}
+	return o.Grandfathered, true
+}
+
+// HasGrandfathered returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseData) HasGrandfathered() bool {
+	if o != nil && o.Grandfathered != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetGrandfathered gets a reference to the given bool and assigns it to the Grandfathered field.
+func (o *GetBillingUsageResponseData) SetGrandfathered(v bool) {
+	o.Grandfathered = &v
+}
+
+// GetPooled returns the Pooled field value if set, zero value otherwise.
+func (o *GetBillingUsageResponseData) GetPooled() bool {
+	if o == nil || o.Pooled == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Pooled
+}
+
+// GetPooledOk returns a tuple with the Pooled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBillingUsageResponseData) GetPooledOk() (*bool, bool) {
+	if o == nil || o.Pooled == nil {
+		return nil, false
+	}
+	return o.Pooled, true
+}
+
+// HasPooled returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseData) HasPooled() bool {
+	if o != nil && o.Pooled != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPooled gets a reference to the given bool and assigns it to the Pooled field.
+func (o *GetBillingUsageResponseData) SetPooled(v bool) {
+	o.Pooled = &v
+}
+
+// GetCoveredStoreCount returns the CoveredStoreCount field value if set, zero value otherwise.
+func (o *GetBillingUsageResponseData) GetCoveredStoreCount() int32 {
+	if o == nil || o.CoveredStoreCount == nil {
+		var ret int32
+		return ret
+	}
+	return *o.CoveredStoreCount
+}
+
+// GetCoveredStoreCountOk returns a tuple with the CoveredStoreCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBillingUsageResponseData) GetCoveredStoreCountOk() (*int32, bool) {
+	if o == nil || o.CoveredStoreCount == nil {
+		return nil, false
+	}
+	return o.CoveredStoreCount, true
+}
+
+// HasCoveredStoreCount returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseData) HasCoveredStoreCount() bool {
+	if o != nil && o.CoveredStoreCount != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCoveredStoreCount gets a reference to the given int32 and assigns it to the CoveredStoreCount field.
+func (o *GetBillingUsageResponseData) SetCoveredStoreCount(v int32) {
+	o.CoveredStoreCount = &v
+}
+
+// GetCurrentPeriodEnd returns the CurrentPeriodEnd field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetBillingUsageResponseData) GetCurrentPeriodEnd() time.Time {
+	if o == nil || o.CurrentPeriodEnd.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.CurrentPeriodEnd.Get()
+}
+
+// GetCurrentPeriodEndOk returns a tuple with the CurrentPeriodEnd field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetBillingUsageResponseData) GetCurrentPeriodEndOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.CurrentPeriodEnd.Get(), o.CurrentPeriodEnd.IsSet()
+}
+
+// HasCurrentPeriodEnd returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseData) HasCurrentPeriodEnd() bool {
+	if o != nil && o.CurrentPeriodEnd.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCurrentPeriodEnd gets a reference to the given NullableTime and assigns it to the CurrentPeriodEnd field.
+func (o *GetBillingUsageResponseData) SetCurrentPeriodEnd(v time.Time) {
+	o.CurrentPeriodEnd.Set(&v)
+}
+// SetCurrentPeriodEndNil sets the value for CurrentPeriodEnd to be an explicit nil
+func (o *GetBillingUsageResponseData) SetCurrentPeriodEndNil() {
+	o.CurrentPeriodEnd.Set(nil)
+}
+
+// UnsetCurrentPeriodEnd ensures that no value is present for CurrentPeriodEnd, not even an explicit nil
+func (o *GetBillingUsageResponseData) UnsetCurrentPeriodEnd() {
+	o.CurrentPeriodEnd.Unset()
+}
+
+// GetCancelAtPeriodEnd returns the CancelAtPeriodEnd field value if set, zero value otherwise.
+func (o *GetBillingUsageResponseData) GetCancelAtPeriodEnd() bool {
+	if o == nil || o.CancelAtPeriodEnd == nil {
+		var ret bool
+		return ret
+	}
+	return *o.CancelAtPeriodEnd
+}
+
+// GetCancelAtPeriodEndOk returns a tuple with the CancelAtPeriodEnd field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBillingUsageResponseData) GetCancelAtPeriodEndOk() (*bool, bool) {
+	if o == nil || o.CancelAtPeriodEnd == nil {
+		return nil, false
+	}
+	return o.CancelAtPeriodEnd, true
+}
+
+// HasCancelAtPeriodEnd returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseData) HasCancelAtPeriodEnd() bool {
+	if o != nil && o.CancelAtPeriodEnd != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetCancelAtPeriodEnd gets a reference to the given bool and assigns it to the CancelAtPeriodEnd field.
+func (o *GetBillingUsageResponseData) SetCancelAtPeriodEnd(v bool) {
+	o.CancelAtPeriodEnd = &v
+}
+
+// GetLimits returns the Limits field value if set, zero value otherwise.
+func (o *GetBillingUsageResponseData) GetLimits() []GetBillingUsageResponseDataLimits {
+	if o == nil || o.Limits == nil {
+		var ret []GetBillingUsageResponseDataLimits
+		return ret
+	}
+	return o.Limits
+}
+
+// GetLimitsOk returns a tuple with the Limits field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBillingUsageResponseData) GetLimitsOk() ([]GetBillingUsageResponseDataLimits, bool) {
+	if o == nil || o.Limits == nil {
+		return nil, false
+	}
+	return o.Limits, true
+}
+
+// HasLimits returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseData) HasLimits() bool {
+	if o != nil && o.Limits != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLimits gets a reference to the given []GetBillingUsageResponseDataLimits and assigns it to the Limits field.
+func (o *GetBillingUsageResponseData) SetLimits(v []GetBillingUsageResponseDataLimits) {
+	o.Limits = v
+}
+
+func (o GetBillingUsageResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.StorefrontId != nil {
+		toSerialize["storefrontId"] = o.StorefrontId
+	}
+	if o.Tier != nil {
+		toSerialize["tier"] = o.Tier
+	}
+	if o.Status != nil {
+		toSerialize["status"] = o.Status
+	}
+	if o.Interval.IsSet() {
+		toSerialize["interval"] = o.Interval.Get()
+	}
+	if o.Grandfathered != nil {
+		toSerialize["grandfathered"] = o.Grandfathered
+	}
+	if o.Pooled != nil {
+		toSerialize["pooled"] = o.Pooled
+	}
+	if o.CoveredStoreCount != nil {
+		toSerialize["coveredStoreCount"] = o.CoveredStoreCount
+	}
+	if o.CurrentPeriodEnd.IsSet() {
+		toSerialize["currentPeriodEnd"] = o.CurrentPeriodEnd.Get()
+	}
+	if o.CancelAtPeriodEnd != nil {
+		toSerialize["cancelAtPeriodEnd"] = o.CancelAtPeriodEnd
+	}
+	if o.Limits != nil {
+		toSerialize["limits"] = o.Limits
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetBillingUsageResponseData struct {
+	value *GetBillingUsageResponseData
+	isSet bool
+}
+
+func (v NullableGetBillingUsageResponseData) Get() *GetBillingUsageResponseData {
+	return v.value
+}
+
+func (v *NullableGetBillingUsageResponseData) Set(val *GetBillingUsageResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetBillingUsageResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetBillingUsageResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetBillingUsageResponseData(val *GetBillingUsageResponseData) *NullableGetBillingUsageResponseData {
+	return &NullableGetBillingUsageResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetBillingUsageResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetBillingUsageResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetBillingUsageResponseDataLimits struct for GetBillingUsageResponseDataLimits
+type GetBillingUsageResponseDataLimits struct {
+	Key *string `json:"key,omitempty"`
+	Label *string `json:"label,omitempty"`
+	Used *int32 `json:"used,omitempty"`
+	Limit NullableInt32 `json:"limit,omitempty"`
+	AtLimit *bool `json:"atLimit,omitempty"`
+	OverLimit *bool `json:"overLimit,omitempty"`
+	UpgradeTier NullableString `json:"upgradeTier,omitempty"`
+	ResetsAt NullableTime `json:"resetsAt,omitempty"`
+}
+
+// NewGetBillingUsageResponseDataLimits instantiates a new GetBillingUsageResponseDataLimits object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetBillingUsageResponseDataLimits() *GetBillingUsageResponseDataLimits {
+	this := GetBillingUsageResponseDataLimits{}
+	return &this
+}
+
+// NewGetBillingUsageResponseDataLimitsWithDefaults instantiates a new GetBillingUsageResponseDataLimits object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetBillingUsageResponseDataLimitsWithDefaults() *GetBillingUsageResponseDataLimits {
+	this := GetBillingUsageResponseDataLimits{}
+	return &this
+}
+
+// GetKey returns the Key field value if set, zero value otherwise.
+func (o *GetBillingUsageResponseDataLimits) GetKey() string {
+	if o == nil || o.Key == nil {
+		var ret string
+		return ret
+	}
+	return *o.Key
+}
+
+// GetKeyOk returns a tuple with the Key field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBillingUsageResponseDataLimits) GetKeyOk() (*string, bool) {
+	if o == nil || o.Key == nil {
+		return nil, false
+	}
+	return o.Key, true
+}
+
+// HasKey returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseDataLimits) HasKey() bool {
+	if o != nil && o.Key != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetKey gets a reference to the given string and assigns it to the Key field.
+func (o *GetBillingUsageResponseDataLimits) SetKey(v string) {
+	o.Key = &v
+}
+
+// GetLabel returns the Label field value if set, zero value otherwise.
+func (o *GetBillingUsageResponseDataLimits) GetLabel() string {
+	if o == nil || o.Label == nil {
+		var ret string
+		return ret
+	}
+	return *o.Label
+}
+
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBillingUsageResponseDataLimits) GetLabelOk() (*string, bool) {
+	if o == nil || o.Label == nil {
+		return nil, false
+	}
+	return o.Label, true
+}
+
+// HasLabel returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseDataLimits) HasLabel() bool {
+	if o != nil && o.Label != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given string and assigns it to the Label field.
+func (o *GetBillingUsageResponseDataLimits) SetLabel(v string) {
+	o.Label = &v
+}
+
+// GetUsed returns the Used field value if set, zero value otherwise.
+func (o *GetBillingUsageResponseDataLimits) GetUsed() int32 {
+	if o == nil || o.Used == nil {
+		var ret int32
+		return ret
+	}
+	return *o.Used
+}
+
+// GetUsedOk returns a tuple with the Used field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBillingUsageResponseDataLimits) GetUsedOk() (*int32, bool) {
+	if o == nil || o.Used == nil {
+		return nil, false
+	}
+	return o.Used, true
+}
+
+// HasUsed returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseDataLimits) HasUsed() bool {
+	if o != nil && o.Used != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetUsed gets a reference to the given int32 and assigns it to the Used field.
+func (o *GetBillingUsageResponseDataLimits) SetUsed(v int32) {
+	o.Used = &v
+}
+
+// GetLimit returns the Limit field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetBillingUsageResponseDataLimits) GetLimit() int32 {
+	if o == nil || o.Limit.Get() == nil {
+		var ret int32
+		return ret
+	}
+	return *o.Limit.Get()
+}
+
+// GetLimitOk returns a tuple with the Limit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetBillingUsageResponseDataLimits) GetLimitOk() (*int32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Limit.Get(), o.Limit.IsSet()
+}
+
+// HasLimit returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseDataLimits) HasLimit() bool {
+	if o != nil && o.Limit.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLimit gets a reference to the given NullableInt32 and assigns it to the Limit field.
+func (o *GetBillingUsageResponseDataLimits) SetLimit(v int32) {
+	o.Limit.Set(&v)
+}
+// SetLimitNil sets the value for Limit to be an explicit nil
+func (o *GetBillingUsageResponseDataLimits) SetLimitNil() {
+	o.Limit.Set(nil)
+}
+
+// UnsetLimit ensures that no value is present for Limit, not even an explicit nil
+func (o *GetBillingUsageResponseDataLimits) UnsetLimit() {
+	o.Limit.Unset()
+}
+
+// GetAtLimit returns the AtLimit field value if set, zero value otherwise.
+func (o *GetBillingUsageResponseDataLimits) GetAtLimit() bool {
+	if o == nil || o.AtLimit == nil {
+		var ret bool
+		return ret
+	}
+	return *o.AtLimit
+}
+
+// GetAtLimitOk returns a tuple with the AtLimit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBillingUsageResponseDataLimits) GetAtLimitOk() (*bool, bool) {
+	if o == nil || o.AtLimit == nil {
+		return nil, false
+	}
+	return o.AtLimit, true
+}
+
+// HasAtLimit returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseDataLimits) HasAtLimit() bool {
+	if o != nil && o.AtLimit != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAtLimit gets a reference to the given bool and assigns it to the AtLimit field.
+func (o *GetBillingUsageResponseDataLimits) SetAtLimit(v bool) {
+	o.AtLimit = &v
+}
+
+// GetOverLimit returns the OverLimit field value if set, zero value otherwise.
+func (o *GetBillingUsageResponseDataLimits) GetOverLimit() bool {
+	if o == nil || o.OverLimit == nil {
+		var ret bool
+		return ret
+	}
+	return *o.OverLimit
+}
+
+// GetOverLimitOk returns a tuple with the OverLimit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBillingUsageResponseDataLimits) GetOverLimitOk() (*bool, bool) {
+	if o == nil || o.OverLimit == nil {
+		return nil, false
+	}
+	return o.OverLimit, true
+}
+
+// HasOverLimit returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseDataLimits) HasOverLimit() bool {
+	if o != nil && o.OverLimit != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetOverLimit gets a reference to the given bool and assigns it to the OverLimit field.
+func (o *GetBillingUsageResponseDataLimits) SetOverLimit(v bool) {
+	o.OverLimit = &v
+}
+
+// GetUpgradeTier returns the UpgradeTier field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetBillingUsageResponseDataLimits) GetUpgradeTier() string {
+	if o == nil || o.UpgradeTier.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.UpgradeTier.Get()
+}
+
+// GetUpgradeTierOk returns a tuple with the UpgradeTier field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetBillingUsageResponseDataLimits) GetUpgradeTierOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.UpgradeTier.Get(), o.UpgradeTier.IsSet()
+}
+
+// HasUpgradeTier returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseDataLimits) HasUpgradeTier() bool {
+	if o != nil && o.UpgradeTier.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUpgradeTier gets a reference to the given NullableString and assigns it to the UpgradeTier field.
+func (o *GetBillingUsageResponseDataLimits) SetUpgradeTier(v string) {
+	o.UpgradeTier.Set(&v)
+}
+// SetUpgradeTierNil sets the value for UpgradeTier to be an explicit nil
+func (o *GetBillingUsageResponseDataLimits) SetUpgradeTierNil() {
+	o.UpgradeTier.Set(nil)
+}
+
+// UnsetUpgradeTier ensures that no value is present for UpgradeTier, not even an explicit nil
+func (o *GetBillingUsageResponseDataLimits) UnsetUpgradeTier() {
+	o.UpgradeTier.Unset()
+}
+
+// GetResetsAt returns the ResetsAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetBillingUsageResponseDataLimits) GetResetsAt() time.Time {
+	if o == nil || o.ResetsAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.ResetsAt.Get()
+}
+
+// GetResetsAtOk returns a tuple with the ResetsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetBillingUsageResponseDataLimits) GetResetsAtOk() (*time.Time, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ResetsAt.Get(), o.ResetsAt.IsSet()
+}
+
+// HasResetsAt returns a boolean if a field has been set.
+func (o *GetBillingUsageResponseDataLimits) HasResetsAt() bool {
+	if o != nil && o.ResetsAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetResetsAt gets a reference to the given NullableTime and assigns it to the ResetsAt field.
+func (o *GetBillingUsageResponseDataLimits) SetResetsAt(v time.Time) {
+	o.ResetsAt.Set(&v)
+}
+// SetResetsAtNil sets the value for ResetsAt to be an explicit nil
+func (o *GetBillingUsageResponseDataLimits) SetResetsAtNil() {
+	o.ResetsAt.Set(nil)
+}
+
+// UnsetResetsAt ensures that no value is present for ResetsAt, not even an explicit nil
+func (o *GetBillingUsageResponseDataLimits) UnsetResetsAt() {
+	o.ResetsAt.Unset()
+}
+
+func (o GetBillingUsageResponseDataLimits) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Key != nil {
+		toSerialize["key"] = o.Key
+	}
+	if o.Label != nil {
+		toSerialize["label"] = o.Label
+	}
+	if o.Used != nil {
+		toSerialize["used"] = o.Used
+	}
+	if o.Limit.IsSet() {
+		toSerialize["limit"] = o.Limit.Get()
+	}
+	if o.AtLimit != nil {
+		toSerialize["atLimit"] = o.AtLimit
+	}
+	if o.OverLimit != nil {
+		toSerialize["overLimit"] = o.OverLimit
+	}
+	if o.UpgradeTier.IsSet() {
+		toSerialize["upgradeTier"] = o.UpgradeTier.Get()
+	}
+	if o.ResetsAt.IsSet() {
+		toSerialize["resetsAt"] = o.ResetsAt.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetBillingUsageResponseDataLimits struct {
+	value *GetBillingUsageResponseDataLimits
+	isSet bool
+}
+
+func (v NullableGetBillingUsageResponseDataLimits) Get() *GetBillingUsageResponseDataLimits {
+	return v.value
+}
+
+func (v *NullableGetBillingUsageResponseDataLimits) Set(val *GetBillingUsageResponseDataLimits) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetBillingUsageResponseDataLimits) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetBillingUsageResponseDataLimits) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetBillingUsageResponseDataLimits(val *GetBillingUsageResponseDataLimits) *NullableGetBillingUsageResponseDataLimits {
+	return &NullableGetBillingUsageResponseDataLimits{value: val, isSet: true}
+}
+
+func (v NullableGetBillingUsageResponseDataLimits) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetBillingUsageResponseDataLimits) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // ListBillingAppAllowancesItem struct for ListBillingAppAllowancesItem
 type ListBillingAppAllowancesItem struct {
 	// \"12 of 1,000 managed by Infinity (Crossly Shop)\", \"... this month via Infinity (resets Dec 1)\", or \"Counts toward your plan\".
@@ -445,6 +1406,8 @@ type ListBillingAppAllowancesItem struct {
 	LimitPeriod string `json:"limitPeriod"`
 	// Monthly period: ISO instant the count resets (the plan's month boundary); null otherwise.
 	ResetsAt NullableString `json:"resetsAt,omitempty"`
+	// Of `used`, the units in the asked store's plan pool (STORE-SCOPE-PLAN §4.1); null when no store was asked.
+	StoreUsed NullableFloat32 `json:"storeUsed,omitempty"`
 }
 
 // NewListBillingAppAllowancesItem instantiates a new ListBillingAppAllowancesItem object
@@ -731,6 +1694,48 @@ func (o *ListBillingAppAllowancesItem) UnsetResetsAt() {
 	o.ResetsAt.Unset()
 }
 
+// GetStoreUsed returns the StoreUsed field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListBillingAppAllowancesItem) GetStoreUsed() float32 {
+	if o == nil || o.StoreUsed.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.StoreUsed.Get()
+}
+
+// GetStoreUsedOk returns a tuple with the StoreUsed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListBillingAppAllowancesItem) GetStoreUsedOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StoreUsed.Get(), o.StoreUsed.IsSet()
+}
+
+// HasStoreUsed returns a boolean if a field has been set.
+func (o *ListBillingAppAllowancesItem) HasStoreUsed() bool {
+	if o != nil && o.StoreUsed.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStoreUsed gets a reference to the given NullableFloat32 and assigns it to the StoreUsed field.
+func (o *ListBillingAppAllowancesItem) SetStoreUsed(v float32) {
+	o.StoreUsed.Set(&v)
+}
+// SetStoreUsedNil sets the value for StoreUsed to be an explicit nil
+func (o *ListBillingAppAllowancesItem) SetStoreUsedNil() {
+	o.StoreUsed.Set(nil)
+}
+
+// UnsetStoreUsed ensures that no value is present for StoreUsed, not even an explicit nil
+func (o *ListBillingAppAllowancesItem) UnsetStoreUsed() {
+	o.StoreUsed.Unset()
+}
+
 func (o ListBillingAppAllowancesItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -762,6 +1767,9 @@ func (o ListBillingAppAllowancesItem) MarshalJSON() ([]byte, error) {
 	}
 	if o.ResetsAt.IsSet() {
 		toSerialize["resetsAt"] = o.ResetsAt.Get()
+	}
+	if o.StoreUsed.IsSet() {
+		toSerialize["storeUsed"] = o.StoreUsed.Get()
 	}
 	return json.Marshal(toSerialize)
 }
@@ -963,6 +1971,517 @@ func (v NullableListBillingAppAllowancesResponse) MarshalJSON() ([]byte, error) 
 }
 
 func (v *NullableListBillingAppAllowancesResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListBillingInvoicesItem struct for ListBillingInvoicesItem
+type ListBillingInvoicesItem struct {
+	Id string `json:"id"`
+	Number NullableString `json:"number,omitempty"`
+	Status string `json:"status"`
+	AmountCents float32 `json:"amountCents"`
+	Currency string `json:"currency"`
+	// ISO 8601.
+	Created string `json:"created"`
+	HostedUrl NullableString `json:"hostedUrl,omitempty"`
+	PdfUrl NullableString `json:"pdfUrl,omitempty"`
+}
+
+// NewListBillingInvoicesItem instantiates a new ListBillingInvoicesItem object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListBillingInvoicesItem(id string, status string, amountCents float32, currency string, created string) *ListBillingInvoicesItem {
+	this := ListBillingInvoicesItem{}
+	this.Id = id
+	this.Status = status
+	this.AmountCents = amountCents
+	this.Currency = currency
+	this.Created = created
+	return &this
+}
+
+// NewListBillingInvoicesItemWithDefaults instantiates a new ListBillingInvoicesItem object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListBillingInvoicesItemWithDefaults() *ListBillingInvoicesItem {
+	this := ListBillingInvoicesItem{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *ListBillingInvoicesItem) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *ListBillingInvoicesItem) GetIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *ListBillingInvoicesItem) SetId(v string) {
+	o.Id = v
+}
+
+// GetNumber returns the Number field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListBillingInvoicesItem) GetNumber() string {
+	if o == nil || o.Number.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Number.Get()
+}
+
+// GetNumberOk returns a tuple with the Number field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListBillingInvoicesItem) GetNumberOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Number.Get(), o.Number.IsSet()
+}
+
+// HasNumber returns a boolean if a field has been set.
+func (o *ListBillingInvoicesItem) HasNumber() bool {
+	if o != nil && o.Number.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNumber gets a reference to the given NullableString and assigns it to the Number field.
+func (o *ListBillingInvoicesItem) SetNumber(v string) {
+	o.Number.Set(&v)
+}
+// SetNumberNil sets the value for Number to be an explicit nil
+func (o *ListBillingInvoicesItem) SetNumberNil() {
+	o.Number.Set(nil)
+}
+
+// UnsetNumber ensures that no value is present for Number, not even an explicit nil
+func (o *ListBillingInvoicesItem) UnsetNumber() {
+	o.Number.Unset()
+}
+
+// GetStatus returns the Status field value
+func (o *ListBillingInvoicesItem) GetStatus() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *ListBillingInvoicesItem) GetStatusOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *ListBillingInvoicesItem) SetStatus(v string) {
+	o.Status = v
+}
+
+// GetAmountCents returns the AmountCents field value
+func (o *ListBillingInvoicesItem) GetAmountCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.AmountCents
+}
+
+// GetAmountCentsOk returns a tuple with the AmountCents field value
+// and a boolean to check if the value has been set.
+func (o *ListBillingInvoicesItem) GetAmountCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AmountCents, true
+}
+
+// SetAmountCents sets field value
+func (o *ListBillingInvoicesItem) SetAmountCents(v float32) {
+	o.AmountCents = v
+}
+
+// GetCurrency returns the Currency field value
+func (o *ListBillingInvoicesItem) GetCurrency() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Currency
+}
+
+// GetCurrencyOk returns a tuple with the Currency field value
+// and a boolean to check if the value has been set.
+func (o *ListBillingInvoicesItem) GetCurrencyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Currency, true
+}
+
+// SetCurrency sets field value
+func (o *ListBillingInvoicesItem) SetCurrency(v string) {
+	o.Currency = v
+}
+
+// GetCreated returns the Created field value
+func (o *ListBillingInvoicesItem) GetCreated() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Created
+}
+
+// GetCreatedOk returns a tuple with the Created field value
+// and a boolean to check if the value has been set.
+func (o *ListBillingInvoicesItem) GetCreatedOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Created, true
+}
+
+// SetCreated sets field value
+func (o *ListBillingInvoicesItem) SetCreated(v string) {
+	o.Created = v
+}
+
+// GetHostedUrl returns the HostedUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListBillingInvoicesItem) GetHostedUrl() string {
+	if o == nil || o.HostedUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.HostedUrl.Get()
+}
+
+// GetHostedUrlOk returns a tuple with the HostedUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListBillingInvoicesItem) GetHostedUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.HostedUrl.Get(), o.HostedUrl.IsSet()
+}
+
+// HasHostedUrl returns a boolean if a field has been set.
+func (o *ListBillingInvoicesItem) HasHostedUrl() bool {
+	if o != nil && o.HostedUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHostedUrl gets a reference to the given NullableString and assigns it to the HostedUrl field.
+func (o *ListBillingInvoicesItem) SetHostedUrl(v string) {
+	o.HostedUrl.Set(&v)
+}
+// SetHostedUrlNil sets the value for HostedUrl to be an explicit nil
+func (o *ListBillingInvoicesItem) SetHostedUrlNil() {
+	o.HostedUrl.Set(nil)
+}
+
+// UnsetHostedUrl ensures that no value is present for HostedUrl, not even an explicit nil
+func (o *ListBillingInvoicesItem) UnsetHostedUrl() {
+	o.HostedUrl.Unset()
+}
+
+// GetPdfUrl returns the PdfUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListBillingInvoicesItem) GetPdfUrl() string {
+	if o == nil || o.PdfUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.PdfUrl.Get()
+}
+
+// GetPdfUrlOk returns a tuple with the PdfUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListBillingInvoicesItem) GetPdfUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.PdfUrl.Get(), o.PdfUrl.IsSet()
+}
+
+// HasPdfUrl returns a boolean if a field has been set.
+func (o *ListBillingInvoicesItem) HasPdfUrl() bool {
+	if o != nil && o.PdfUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPdfUrl gets a reference to the given NullableString and assigns it to the PdfUrl field.
+func (o *ListBillingInvoicesItem) SetPdfUrl(v string) {
+	o.PdfUrl.Set(&v)
+}
+// SetPdfUrlNil sets the value for PdfUrl to be an explicit nil
+func (o *ListBillingInvoicesItem) SetPdfUrlNil() {
+	o.PdfUrl.Set(nil)
+}
+
+// UnsetPdfUrl ensures that no value is present for PdfUrl, not even an explicit nil
+func (o *ListBillingInvoicesItem) UnsetPdfUrl() {
+	o.PdfUrl.Unset()
+}
+
+func (o ListBillingInvoicesItem) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["id"] = o.Id
+	}
+	if o.Number.IsSet() {
+		toSerialize["number"] = o.Number.Get()
+	}
+	if true {
+		toSerialize["status"] = o.Status
+	}
+	if true {
+		toSerialize["amountCents"] = o.AmountCents
+	}
+	if true {
+		toSerialize["currency"] = o.Currency
+	}
+	if true {
+		toSerialize["created"] = o.Created
+	}
+	if o.HostedUrl.IsSet() {
+		toSerialize["hostedUrl"] = o.HostedUrl.Get()
+	}
+	if o.PdfUrl.IsSet() {
+		toSerialize["pdfUrl"] = o.PdfUrl.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListBillingInvoicesItem struct {
+	value *ListBillingInvoicesItem
+	isSet bool
+}
+
+func (v NullableListBillingInvoicesItem) Get() *ListBillingInvoicesItem {
+	return v.value
+}
+
+func (v *NullableListBillingInvoicesItem) Set(val *ListBillingInvoicesItem) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListBillingInvoicesItem) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListBillingInvoicesItem) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListBillingInvoicesItem(val *ListBillingInvoicesItem) *NullableListBillingInvoicesItem {
+	return &NullableListBillingInvoicesItem{value: val, isSet: true}
+}
+
+func (v NullableListBillingInvoicesItem) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListBillingInvoicesItem) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// ListBillingInvoicesResponse The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
+type ListBillingInvoicesResponse struct {
+	// The rows.
+	Data []ListBillingInvoicesItem `json:"data"`
+	Pagination *Pagination `json:"pagination,omitempty"`
+	// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
+	Meta map[string]map[string]interface{} `json:"meta,omitempty"`
+}
+
+// NewListBillingInvoicesResponse instantiates a new ListBillingInvoicesResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewListBillingInvoicesResponse(data []ListBillingInvoicesItem) *ListBillingInvoicesResponse {
+	this := ListBillingInvoicesResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewListBillingInvoicesResponseWithDefaults instantiates a new ListBillingInvoicesResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewListBillingInvoicesResponseWithDefaults() *ListBillingInvoicesResponse {
+	this := ListBillingInvoicesResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *ListBillingInvoicesResponse) GetData() []ListBillingInvoicesItem {
+	if o == nil {
+		var ret []ListBillingInvoicesItem
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *ListBillingInvoicesResponse) GetDataOk() ([]ListBillingInvoicesItem, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Data, true
+}
+
+// SetData sets field value
+func (o *ListBillingInvoicesResponse) SetData(v []ListBillingInvoicesItem) {
+	o.Data = v
+}
+
+// GetPagination returns the Pagination field value if set, zero value otherwise.
+func (o *ListBillingInvoicesResponse) GetPagination() Pagination {
+	if o == nil || o.Pagination == nil {
+		var ret Pagination
+		return ret
+	}
+	return *o.Pagination
+}
+
+// GetPaginationOk returns a tuple with the Pagination field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListBillingInvoicesResponse) GetPaginationOk() (*Pagination, bool) {
+	if o == nil || o.Pagination == nil {
+		return nil, false
+	}
+	return o.Pagination, true
+}
+
+// HasPagination returns a boolean if a field has been set.
+func (o *ListBillingInvoicesResponse) HasPagination() bool {
+	if o != nil && o.Pagination != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPagination gets a reference to the given Pagination and assigns it to the Pagination field.
+func (o *ListBillingInvoicesResponse) SetPagination(v Pagination) {
+	o.Pagination = &v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *ListBillingInvoicesResponse) GetMeta() map[string]map[string]interface{} {
+	if o == nil || o.Meta == nil {
+		var ret map[string]map[string]interface{}
+		return ret
+	}
+	return o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListBillingInvoicesResponse) GetMetaOk() (map[string]map[string]interface{}, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *ListBillingInvoicesResponse) HasMeta() bool {
+	if o != nil && o.Meta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given map[string]map[string]interface{} and assigns it to the Meta field.
+func (o *ListBillingInvoicesResponse) SetMeta(v map[string]map[string]interface{}) {
+	o.Meta = v
+}
+
+func (o ListBillingInvoicesResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	if o.Pagination != nil {
+		toSerialize["pagination"] = o.Pagination
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableListBillingInvoicesResponse struct {
+	value *ListBillingInvoicesResponse
+	isSet bool
+}
+
+func (v NullableListBillingInvoicesResponse) Get() *ListBillingInvoicesResponse {
+	return v.value
+}
+
+func (v *NullableListBillingInvoicesResponse) Set(val *ListBillingInvoicesResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableListBillingInvoicesResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableListBillingInvoicesResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableListBillingInvoicesResponse(val *ListBillingInvoicesResponse) *NullableListBillingInvoicesResponse {
+	return &NullableListBillingInvoicesResponse{value: val, isSet: true}
+}
+
+func (v NullableListBillingInvoicesResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableListBillingInvoicesResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1242,17 +2761,22 @@ type ListBillingPlansItemLimits struct {
 	AiEnhancements NullableFloat32 `json:"aiEnhancements,omitempty"`
 	BulkActions bool `json:"bulkActions"`
 	TeamMode bool `json:"teamMode"`
+	// Magic List photo identifications a month.
+	VisionCallsPerMonth NullableFloat32 `json:"visionCallsPerMonth,omitempty"`
+	// Connection addresses (region slots) included before the extra-account add-on.
+	IncludedAccounts float32 `json:"includedAccounts"`
 }
 
 // NewListBillingPlansItemLimits instantiates a new ListBillingPlansItemLimits object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListBillingPlansItemLimits(emailSaleDetection bool, bulkActions bool, teamMode bool) *ListBillingPlansItemLimits {
+func NewListBillingPlansItemLimits(emailSaleDetection bool, bulkActions bool, teamMode bool, includedAccounts float32) *ListBillingPlansItemLimits {
 	this := ListBillingPlansItemLimits{}
 	this.EmailSaleDetection = emailSaleDetection
 	this.BulkActions = bulkActions
 	this.TeamMode = teamMode
+	this.IncludedAccounts = includedAccounts
 	return &this
 }
 
@@ -1504,6 +3028,72 @@ func (o *ListBillingPlansItemLimits) SetTeamMode(v bool) {
 	o.TeamMode = v
 }
 
+// GetVisionCallsPerMonth returns the VisionCallsPerMonth field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ListBillingPlansItemLimits) GetVisionCallsPerMonth() float32 {
+	if o == nil || o.VisionCallsPerMonth.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.VisionCallsPerMonth.Get()
+}
+
+// GetVisionCallsPerMonthOk returns a tuple with the VisionCallsPerMonth field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ListBillingPlansItemLimits) GetVisionCallsPerMonthOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.VisionCallsPerMonth.Get(), o.VisionCallsPerMonth.IsSet()
+}
+
+// HasVisionCallsPerMonth returns a boolean if a field has been set.
+func (o *ListBillingPlansItemLimits) HasVisionCallsPerMonth() bool {
+	if o != nil && o.VisionCallsPerMonth.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVisionCallsPerMonth gets a reference to the given NullableFloat32 and assigns it to the VisionCallsPerMonth field.
+func (o *ListBillingPlansItemLimits) SetVisionCallsPerMonth(v float32) {
+	o.VisionCallsPerMonth.Set(&v)
+}
+// SetVisionCallsPerMonthNil sets the value for VisionCallsPerMonth to be an explicit nil
+func (o *ListBillingPlansItemLimits) SetVisionCallsPerMonthNil() {
+	o.VisionCallsPerMonth.Set(nil)
+}
+
+// UnsetVisionCallsPerMonth ensures that no value is present for VisionCallsPerMonth, not even an explicit nil
+func (o *ListBillingPlansItemLimits) UnsetVisionCallsPerMonth() {
+	o.VisionCallsPerMonth.Unset()
+}
+
+// GetIncludedAccounts returns the IncludedAccounts field value
+func (o *ListBillingPlansItemLimits) GetIncludedAccounts() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.IncludedAccounts
+}
+
+// GetIncludedAccountsOk returns a tuple with the IncludedAccounts field value
+// and a boolean to check if the value has been set.
+func (o *ListBillingPlansItemLimits) GetIncludedAccountsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.IncludedAccounts, true
+}
+
+// SetIncludedAccounts sets field value
+func (o *ListBillingPlansItemLimits) SetIncludedAccounts(v float32) {
+	o.IncludedAccounts = v
+}
+
 func (o ListBillingPlansItemLimits) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if o.ItemsPerMonth.IsSet() {
@@ -1526,6 +3116,12 @@ func (o ListBillingPlansItemLimits) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["teamMode"] = o.TeamMode
+	}
+	if o.VisionCallsPerMonth.IsSet() {
+		toSerialize["visionCallsPerMonth"] = o.VisionCallsPerMonth.Get()
+	}
+	if true {
+		toSerialize["includedAccounts"] = o.IncludedAccounts
 	}
 	return json.Marshal(toSerialize)
 }

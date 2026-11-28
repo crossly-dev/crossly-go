@@ -14,6 +14,133 @@ import (
 	"encoding/json"
 )
 
+// CreateBuyerVaultListRequest struct for CreateBuyerVaultListRequest
+type CreateBuyerVaultListRequest struct {
+	PriceCents float32 `json:"priceCents"`
+	ExpiresInDays *float32 `json:"expiresInDays,omitempty"`
+}
+
+// NewCreateBuyerVaultListRequest instantiates a new CreateBuyerVaultListRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerVaultListRequest(priceCents float32) *CreateBuyerVaultListRequest {
+	this := CreateBuyerVaultListRequest{}
+	this.PriceCents = priceCents
+	return &this
+}
+
+// NewCreateBuyerVaultListRequestWithDefaults instantiates a new CreateBuyerVaultListRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerVaultListRequestWithDefaults() *CreateBuyerVaultListRequest {
+	this := CreateBuyerVaultListRequest{}
+	return &this
+}
+
+// GetPriceCents returns the PriceCents field value
+func (o *CreateBuyerVaultListRequest) GetPriceCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.PriceCents
+}
+
+// GetPriceCentsOk returns a tuple with the PriceCents field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerVaultListRequest) GetPriceCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PriceCents, true
+}
+
+// SetPriceCents sets field value
+func (o *CreateBuyerVaultListRequest) SetPriceCents(v float32) {
+	o.PriceCents = v
+}
+
+// GetExpiresInDays returns the ExpiresInDays field value if set, zero value otherwise.
+func (o *CreateBuyerVaultListRequest) GetExpiresInDays() float32 {
+	if o == nil || o.ExpiresInDays == nil {
+		var ret float32
+		return ret
+	}
+	return *o.ExpiresInDays
+}
+
+// GetExpiresInDaysOk returns a tuple with the ExpiresInDays field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerVaultListRequest) GetExpiresInDaysOk() (*float32, bool) {
+	if o == nil || o.ExpiresInDays == nil {
+		return nil, false
+	}
+	return o.ExpiresInDays, true
+}
+
+// HasExpiresInDays returns a boolean if a field has been set.
+func (o *CreateBuyerVaultListRequest) HasExpiresInDays() bool {
+	if o != nil && o.ExpiresInDays != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExpiresInDays gets a reference to the given float32 and assigns it to the ExpiresInDays field.
+func (o *CreateBuyerVaultListRequest) SetExpiresInDays(v float32) {
+	o.ExpiresInDays = &v
+}
+
+func (o CreateBuyerVaultListRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["priceCents"] = o.PriceCents
+	}
+	if o.ExpiresInDays != nil {
+		toSerialize["expiresInDays"] = o.ExpiresInDays
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerVaultListRequest struct {
+	value *CreateBuyerVaultListRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerVaultListRequest) Get() *CreateBuyerVaultListRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerVaultListRequest) Set(val *CreateBuyerVaultListRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerVaultListRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerVaultListRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerVaultListRequest(val *CreateBuyerVaultListRequest) *NullableCreateBuyerVaultListRequest {
+	return &NullableCreateBuyerVaultListRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerVaultListRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerVaultListRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateBuyerVaultListResponse struct for CreateBuyerVaultListResponse
 type CreateBuyerVaultListResponse struct {
 	Data CreateBuyerVaultListResponseData `json:"data"`
@@ -221,6 +348,104 @@ func (v NullableCreateBuyerVaultListResponseData) MarshalJSON() ([]byte, error) 
 }
 
 func (v *NullableCreateBuyerVaultListResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateBuyerVaultWithdrawRequest struct for CreateBuyerVaultWithdrawRequest
+type CreateBuyerVaultWithdrawRequest struct {
+	Speed *string `json:"speed,omitempty"`
+}
+
+// NewCreateBuyerVaultWithdrawRequest instantiates a new CreateBuyerVaultWithdrawRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerVaultWithdrawRequest() *CreateBuyerVaultWithdrawRequest {
+	this := CreateBuyerVaultWithdrawRequest{}
+	return &this
+}
+
+// NewCreateBuyerVaultWithdrawRequestWithDefaults instantiates a new CreateBuyerVaultWithdrawRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerVaultWithdrawRequestWithDefaults() *CreateBuyerVaultWithdrawRequest {
+	this := CreateBuyerVaultWithdrawRequest{}
+	return &this
+}
+
+// GetSpeed returns the Speed field value if set, zero value otherwise.
+func (o *CreateBuyerVaultWithdrawRequest) GetSpeed() string {
+	if o == nil || o.Speed == nil {
+		var ret string
+		return ret
+	}
+	return *o.Speed
+}
+
+// GetSpeedOk returns a tuple with the Speed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerVaultWithdrawRequest) GetSpeedOk() (*string, bool) {
+	if o == nil || o.Speed == nil {
+		return nil, false
+	}
+	return o.Speed, true
+}
+
+// HasSpeed returns a boolean if a field has been set.
+func (o *CreateBuyerVaultWithdrawRequest) HasSpeed() bool {
+	if o != nil && o.Speed != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetSpeed gets a reference to the given string and assigns it to the Speed field.
+func (o *CreateBuyerVaultWithdrawRequest) SetSpeed(v string) {
+	o.Speed = &v
+}
+
+func (o CreateBuyerVaultWithdrawRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Speed != nil {
+		toSerialize["speed"] = o.Speed
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerVaultWithdrawRequest struct {
+	value *CreateBuyerVaultWithdrawRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerVaultWithdrawRequest) Get() *CreateBuyerVaultWithdrawRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerVaultWithdrawRequest) Set(val *CreateBuyerVaultWithdrawRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerVaultWithdrawRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerVaultWithdrawRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerVaultWithdrawRequest(val *CreateBuyerVaultWithdrawRequest) *NullableCreateBuyerVaultWithdrawRequest {
+	return &NullableCreateBuyerVaultWithdrawRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerVaultWithdrawRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerVaultWithdrawRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

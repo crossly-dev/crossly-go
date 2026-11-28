@@ -191,8 +191,13 @@ func (a *ReturnsApiService) CreatePolicyReturnReceivedExecute(r ApiCreatePolicyR
 type ApiCreateReturnRequest struct {
 	ctx context.Context
 	ApiService *ReturnsApiService
+	orderIdReasonRequest *OrderIdReasonRequest
 }
 
+func (r ApiCreateReturnRequest) OrderIdReasonRequest(orderIdReasonRequest OrderIdReasonRequest) ApiCreateReturnRequest {
+	r.orderIdReasonRequest = &orderIdReasonRequest
+	return r
+}
 
 func (r ApiCreateReturnRequest) Execute() (*GetReturnResponse, *http.Response, error) {
 	return r.ApiService.CreateReturnExecute(r)
@@ -231,9 +236,12 @@ func (a *ReturnsApiService) CreateReturnExecute(r ApiCreateReturnRequest) (*GetR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.orderIdReasonRequest == nil {
+		return localVarReturnValue, nil, reportError("orderIdReasonRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -249,6 +257,8 @@ func (a *ReturnsApiService) CreateReturnExecute(r ApiCreateReturnRequest) (*GetR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.orderIdReasonRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -349,8 +359,13 @@ type ApiCreateReturnAcceptRequest struct {
 	ctx context.Context
 	ApiService *ReturnsApiService
 	id string
+	createReturnAcceptRequest *CreateReturnAcceptRequest
 }
 
+func (r ApiCreateReturnAcceptRequest) CreateReturnAcceptRequest(createReturnAcceptRequest CreateReturnAcceptRequest) ApiCreateReturnAcceptRequest {
+	r.createReturnAcceptRequest = &createReturnAcceptRequest
+	return r
+}
 
 func (r ApiCreateReturnAcceptRequest) Execute() (*CreateReturnAcceptResponse, *http.Response, error) {
 	return r.ApiService.CreateReturnAcceptExecute(r)
@@ -394,7 +409,7 @@ func (a *ReturnsApiService) CreateReturnAcceptExecute(r ApiCreateReturnAcceptReq
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -410,6 +425,8 @@ func (a *ReturnsApiService) CreateReturnAcceptExecute(r ApiCreateReturnAcceptReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createReturnAcceptRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -841,8 +858,13 @@ func (a *ReturnsApiService) GetReturnExecute(r ApiGetReturnRequest) (*GetReturnR
 type ApiListPolicyReturnsRequest struct {
 	ctx context.Context
 	ApiService *ReturnsApiService
+	orderId *string
 }
 
+func (r ApiListPolicyReturnsRequest) OrderId(orderId string) ApiListPolicyReturnsRequest {
+	r.orderId = &orderId
+	return r
+}
 
 func (r ApiListPolicyReturnsRequest) Execute() (*ListPolicyReturnsResponse, *http.Response, error) {
 	return r.ApiService.ListPolicyReturnsExecute(r)
@@ -882,6 +904,9 @@ func (a *ReturnsApiService) ListPolicyReturnsExecute(r ApiListPolicyReturnsReque
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.orderId != nil {
+		localVarQueryParams.Add("orderId", parameterToString(*r.orderId, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -998,8 +1023,14 @@ func (a *ReturnsApiService) ListPolicyReturnsExecute(r ApiListPolicyReturnsReque
 type ApiListReturnsRequest struct {
 	ctx context.Context
 	ApiService *ReturnsApiService
+	assignee *string
 }
 
+// Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id.
+func (r ApiListReturnsRequest) Assignee(assignee string) ApiListReturnsRequest {
+	r.assignee = &assignee
+	return r
+}
 
 func (r ApiListReturnsRequest) Execute() (*ListReturnsResponse, *http.Response, error) {
 	return r.ApiService.ListReturnsExecute(r)
@@ -1039,6 +1070,9 @@ func (a *ReturnsApiService) ListReturnsExecute(r ApiListReturnsRequest) (*ListRe
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.assignee != nil {
+		localVarQueryParams.Add("assignee", parameterToString(*r.assignee, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1156,8 +1190,13 @@ type ApiUpdateReturnRequest struct {
 	ctx context.Context
 	ApiService *ReturnsApiService
 	id string
+	updateReturnRequest *UpdateReturnRequest
 }
 
+func (r ApiUpdateReturnRequest) UpdateReturnRequest(updateReturnRequest UpdateReturnRequest) ApiUpdateReturnRequest {
+	r.updateReturnRequest = &updateReturnRequest
+	return r
+}
 
 func (r ApiUpdateReturnRequest) Execute() (*GetReturnResponse, *http.Response, error) {
 	return r.ApiService.UpdateReturnExecute(r)
@@ -1194,6 +1233,329 @@ func (a *ReturnsApiService) UpdateReturnExecute(r ApiUpdateReturnRequest) (*GetR
 	}
 
 	localVarPath := localBasePath + "/v1/returns/{id}"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.updateReturnRequest == nil {
+		return localVarReturnValue, nil, reportError("updateReturnRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.updateReturnRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUpdateReturnAssigneeRequest struct {
+	ctx context.Context
+	ApiService *ReturnsApiService
+}
+
+
+func (r ApiUpdateReturnAssigneeRequest) Execute() (*UpdateOrderAssigneeResponse, *http.Response, error) {
+	return r.ApiService.UpdateReturnAssigneeExecute(r)
+}
+
+/*
+UpdateReturnAssignee Assign many returns to a teammate, round robin across several, or unassign them (null).
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiUpdateReturnAssigneeRequest
+*/
+func (a *ReturnsApiService) UpdateReturnAssignee(ctx context.Context) ApiUpdateReturnAssigneeRequest {
+	return ApiUpdateReturnAssigneeRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return UpdateOrderAssigneeResponse
+func (a *ReturnsApiService) UpdateReturnAssigneeExecute(r ApiUpdateReturnAssigneeRequest) (*UpdateOrderAssigneeResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *UpdateOrderAssigneeResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReturnsApiService.UpdateReturnAssignee")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/returns/assignee"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUpdateReturnAssigneeByIdRequest struct {
+	ctx context.Context
+	ApiService *ReturnsApiService
+	id string
+}
+
+
+func (r ApiUpdateReturnAssigneeByIdRequest) Execute() (*UpdateOrderAssigneeByIdResponse, *http.Response, error) {
+	return r.ApiService.UpdateReturnAssigneeByIdExecute(r)
+}
+
+/*
+UpdateReturnAssigneeById Assign one return to a teammate, or unassign it (null).
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @return ApiUpdateReturnAssigneeByIdRequest
+*/
+func (a *ReturnsApiService) UpdateReturnAssigneeById(ctx context.Context, id string) ApiUpdateReturnAssigneeByIdRequest {
+	return ApiUpdateReturnAssigneeByIdRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return UpdateOrderAssigneeByIdResponse
+func (a *ReturnsApiService) UpdateReturnAssigneeByIdExecute(r ApiUpdateReturnAssigneeByIdRequest) (*UpdateOrderAssigneeByIdResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *UpdateOrderAssigneeByIdResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ReturnsApiService.UpdateReturnAssigneeById")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/returns/{id}/assignee"
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
 
 	localVarHeaderParams := make(map[string]string)

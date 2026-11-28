@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 ## CreateWorldExperienceBadge
 
-> CreateWorldExperienceBadgeResponse CreateWorldExperienceBadge(ctx, experienceId).Execute()
+> CreateWorldExperienceBadgeResponse CreateWorldExperienceBadge(ctx, experienceId).CreateWorldExperienceBadgeRequest(createWorldExperienceBadgeRequest).Execute()
 
 Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 = the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
 
@@ -34,10 +34,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceBadgeRequest := *openapiclient.NewCreateWorldExperienceBadgeRequest("Name_example") // CreateWorldExperienceBadgeRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsBadgesApi.CreateWorldExperienceBadge(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsBadgesApi.CreateWorldExperienceBadge(context.Background(), experienceId).CreateWorldExperienceBadgeRequest(createWorldExperienceBadgeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsBadgesApi.CreateWorldExperienceBadge``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -63,6 +64,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceBadge
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceBadgeRequest** | **CreateWorldExperienceBadgeRequest** |  | 
 
 ### Return type
 
@@ -74,7 +76,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -342,7 +344,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldBadgeProfile
 
-> UpdateWorldBadgeProfileResponse UpdateWorldBadgeProfile(ctx).Execute()
+> UpdateWorldBadgeProfileResponse UpdateWorldBadgeProfile(ctx).UpdateWorldBadgeProfileRequest(updateWorldBadgeProfileRequest).Execute()
 
 Show (or hide) the game badges you hold on your person page. Off by default.
 
@@ -359,10 +361,11 @@ import (
 )
 
 func main() {
+    updateWorldBadgeProfileRequest := *openapiclient.NewUpdateWorldBadgeProfileRequest(false) // UpdateWorldBadgeProfileRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsBadgesApi.UpdateWorldBadgeProfile(context.Background()).Execute()
+    resp, r, err := apiClient.WorldsBadgesApi.UpdateWorldBadgeProfile(context.Background()).UpdateWorldBadgeProfileRequest(updateWorldBadgeProfileRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsBadgesApi.UpdateWorldBadgeProfile``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -374,12 +377,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateWorldBadgeProfileRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldBadgeProfileRequest** | **UpdateWorldBadgeProfileRequest** |  | 
 
 ### Return type
 
@@ -391,7 +398,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldBadgeProfileReq
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -400,7 +407,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldBadgeProfileReq
 
 ## UpdateWorldExperienceBadge
 
-> CreateWorldExperienceBadgeResponse UpdateWorldExperienceBadge(ctx, experienceId, badgeId).Execute()
+> CreateWorldExperienceBadgeResponse UpdateWorldExperienceBadge(ctx, experienceId, badgeId).UpdateWorldExperienceBadgeRequest(updateWorldExperienceBadgeRequest).Execute()
 
 Edit a badge: name, description, icon (null removes it), enabled. Badges are never deleted (players keep what they earned); turn one off to hide it and stop AwardBadge.
 
@@ -419,10 +426,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     badgeId := "badgeId_example" // string | 
+    updateWorldExperienceBadgeRequest := *openapiclient.NewUpdateWorldExperienceBadgeRequest() // UpdateWorldExperienceBadgeRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsBadgesApi.UpdateWorldExperienceBadge(context.Background(), experienceId, badgeId).Execute()
+    resp, r, err := apiClient.WorldsBadgesApi.UpdateWorldExperienceBadge(context.Background(), experienceId, badgeId).UpdateWorldExperienceBadgeRequest(updateWorldExperienceBadgeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsBadgesApi.UpdateWorldExperienceBadge``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -450,6 +458,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateWorldExperienceBadgeRequest** | **UpdateWorldExperienceBadgeRequest** |  | 
 
 ### Return type
 
@@ -461,7 +470,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

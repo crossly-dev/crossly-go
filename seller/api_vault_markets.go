@@ -2249,8 +2249,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketAutoBuyResumeExecute(r ApiCrea
 type ApiCreateVaultMarketBlockRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketBlockRequest *CreateVaultMarketBlockRequest
 }
 
+func (r ApiCreateVaultMarketBlockRequest) CreateVaultMarketBlockRequest(createVaultMarketBlockRequest CreateVaultMarketBlockRequest) ApiCreateVaultMarketBlockRequest {
+	r.createVaultMarketBlockRequest = &createVaultMarketBlockRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketBlockRequest) Execute() (*ListVaultMarketBlocksItem, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketBlockExecute(r)
@@ -2289,9 +2294,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketBlockExecute(r ApiCreateVaultM
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketBlockRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketBlockRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2307,6 +2315,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketBlockExecute(r ApiCreateVaultM
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketBlockRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3517,8 +3527,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketCreditRepayExecute(r ApiCreate
 type ApiCreateVaultMarketDcmLinkRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketDcmLinkRequest *CreateVaultMarketDcmLinkRequest
 }
 
+func (r ApiCreateVaultMarketDcmLinkRequest) CreateVaultMarketDcmLinkRequest(createVaultMarketDcmLinkRequest CreateVaultMarketDcmLinkRequest) ApiCreateVaultMarketDcmLinkRequest {
+	r.createVaultMarketDcmLinkRequest = &createVaultMarketDcmLinkRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketDcmLinkRequest) Execute() (*CreateVaultMarketDcmLinkResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketDcmLinkExecute(r)
@@ -3557,9 +3572,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketDcmLinkExecute(r ApiCreateVaul
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketDcmLinkRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketDcmLinkRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3575,6 +3593,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketDcmLinkExecute(r ApiCreateVaul
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketDcmLinkRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3674,8 +3694,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketDcmLinkExecute(r ApiCreateVaul
 type ApiCreateVaultMarketDcmUnlinkRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketDcmUnlinkRequest *CreateVaultMarketDcmUnlinkRequest
 }
 
+func (r ApiCreateVaultMarketDcmUnlinkRequest) CreateVaultMarketDcmUnlinkRequest(createVaultMarketDcmUnlinkRequest CreateVaultMarketDcmUnlinkRequest) ApiCreateVaultMarketDcmUnlinkRequest {
+	r.createVaultMarketDcmUnlinkRequest = &createVaultMarketDcmUnlinkRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketDcmUnlinkRequest) Execute() (*CreateVaultMarketDcmUnlinkResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketDcmUnlinkExecute(r)
@@ -3716,7 +3741,7 @@ func (a *VaultMarketsApiService) CreateVaultMarketDcmUnlinkExecute(r ApiCreateVa
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3732,6 +3757,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketDcmUnlinkExecute(r ApiCreateVa
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketDcmUnlinkRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4934,8 +4961,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketDonationExecute(r ApiCreateVau
 type ApiCreateVaultMarketEntityRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketEntityRequest *CreateVaultMarketEntityRequest
 }
 
+func (r ApiCreateVaultMarketEntityRequest) CreateVaultMarketEntityRequest(createVaultMarketEntityRequest CreateVaultMarketEntityRequest) ApiCreateVaultMarketEntityRequest {
+	r.createVaultMarketEntityRequest = &createVaultMarketEntityRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketEntityRequest) Execute() (*CreateVaultMarketEntityResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketEntityExecute(r)
@@ -4974,9 +5006,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketEntityExecute(r ApiCreateVault
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketEntityRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketEntityRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4992,6 +5027,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketEntityExecute(r ApiCreateVault
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketEntityRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5253,8 +5290,13 @@ type ApiCreateVaultMarketEntityHaltRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketEntityHaltRequest *CreateVaultMarketEntityHaltRequest
 }
 
+func (r ApiCreateVaultMarketEntityHaltRequest) CreateVaultMarketEntityHaltRequest(createVaultMarketEntityHaltRequest CreateVaultMarketEntityHaltRequest) ApiCreateVaultMarketEntityHaltRequest {
+	r.createVaultMarketEntityHaltRequest = &createVaultMarketEntityHaltRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketEntityHaltRequest) Execute() (*CreateVaultMarketEntityHaltResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketEntityHaltExecute(r)
@@ -5296,9 +5338,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketEntityHaltExecute(r ApiCreateV
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketEntityHaltRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketEntityHaltRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5314,6 +5359,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketEntityHaltExecute(r ApiCreateV
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketEntityHaltRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5579,8 +5626,13 @@ type ApiCreateVaultMarketEntityInvitationRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createWorldSpaceRequestByUserIdRequest *CreateWorldSpaceRequestByUserIdRequest
 }
 
+func (r ApiCreateVaultMarketEntityInvitationRequest) CreateWorldSpaceRequestByUserIdRequest(createWorldSpaceRequestByUserIdRequest CreateWorldSpaceRequestByUserIdRequest) ApiCreateVaultMarketEntityInvitationRequest {
+	r.createWorldSpaceRequestByUserIdRequest = &createWorldSpaceRequestByUserIdRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketEntityInvitationRequest) Execute() (*GetVaultMarketEntityResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketEntityInvitationExecute(r)
@@ -5622,9 +5674,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketEntityInvitationExecute(r ApiC
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createWorldSpaceRequestByUserIdRequest == nil {
+		return localVarReturnValue, nil, reportError("createWorldSpaceRequestByUserIdRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5640,6 +5695,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketEntityInvitationExecute(r ApiC
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createWorldSpaceRequestByUserIdRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5901,8 +5958,13 @@ type ApiCreateVaultMarketEntityMemberRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketEntityMemberRequest *CreateVaultMarketEntityMemberRequest
 }
 
+func (r ApiCreateVaultMarketEntityMemberRequest) CreateVaultMarketEntityMemberRequest(createVaultMarketEntityMemberRequest CreateVaultMarketEntityMemberRequest) ApiCreateVaultMarketEntityMemberRequest {
+	r.createVaultMarketEntityMemberRequest = &createVaultMarketEntityMemberRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketEntityMemberRequest) Execute() (*GetVaultMarketEntityByIdResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketEntityMemberExecute(r)
@@ -5944,9 +6006,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketEntityMemberExecute(r ApiCreat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketEntityMemberRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketEntityMemberRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5962,6 +6027,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketEntityMemberExecute(r ApiCreat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketEntityMemberRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -6062,8 +6129,13 @@ type ApiCreateVaultMarketEntitySubaccountRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketEntitySubaccountRequest *CreateVaultMarketEntitySubaccountRequest
 }
 
+func (r ApiCreateVaultMarketEntitySubaccountRequest) CreateVaultMarketEntitySubaccountRequest(createVaultMarketEntitySubaccountRequest CreateVaultMarketEntitySubaccountRequest) ApiCreateVaultMarketEntitySubaccountRequest {
+	r.createVaultMarketEntitySubaccountRequest = &createVaultMarketEntitySubaccountRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketEntitySubaccountRequest) Execute() (*GetVaultMarketEntityByIdResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketEntitySubaccountExecute(r)
@@ -6105,9 +6177,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketEntitySubaccountExecute(r ApiC
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketEntitySubaccountRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketEntitySubaccountRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -6123,6 +6198,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketEntitySubaccountExecute(r ApiC
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketEntitySubaccountRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -7184,8 +7261,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketGiftDeclineExecute(r ApiCreate
 type ApiCreateVaultMarketGradeToVaultRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketGradeToVaultRequest *CreateVaultMarketGradeToVaultRequest
 }
 
+func (r ApiCreateVaultMarketGradeToVaultRequest) CreateVaultMarketGradeToVaultRequest(createVaultMarketGradeToVaultRequest CreateVaultMarketGradeToVaultRequest) ApiCreateVaultMarketGradeToVaultRequest {
+	r.createVaultMarketGradeToVaultRequest = &createVaultMarketGradeToVaultRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketGradeToVaultRequest) Execute() (*ListVaultMarketGradeToVaultItem, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketGradeToVaultExecute(r)
@@ -7226,7 +7308,7 @@ func (a *VaultMarketsApiService) CreateVaultMarketGradeToVaultExecute(r ApiCreat
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -7242,6 +7324,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketGradeToVaultExecute(r ApiCreat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketGradeToVaultRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -7342,8 +7426,13 @@ type ApiCreateVaultMarketGradeToVaultBookRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketGradeToVaultBookRequest *CreateVaultMarketGradeToVaultBookRequest
 }
 
+func (r ApiCreateVaultMarketGradeToVaultBookRequest) CreateVaultMarketGradeToVaultBookRequest(createVaultMarketGradeToVaultBookRequest CreateVaultMarketGradeToVaultBookRequest) ApiCreateVaultMarketGradeToVaultBookRequest {
+	r.createVaultMarketGradeToVaultBookRequest = &createVaultMarketGradeToVaultBookRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketGradeToVaultBookRequest) Execute() (*ListVaultMarketGradeToVaultItem, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketGradeToVaultBookExecute(r)
@@ -7387,7 +7476,7 @@ func (a *VaultMarketsApiService) CreateVaultMarketGradeToVaultBookExecute(r ApiC
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -7403,6 +7492,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketGradeToVaultBookExecute(r ApiC
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketGradeToVaultBookRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -7825,8 +7916,13 @@ type ApiCreateVaultMarketGradeToVaultListRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketGradeToVaultListRequest *CreateVaultMarketGradeToVaultListRequest
 }
 
+func (r ApiCreateVaultMarketGradeToVaultListRequest) CreateVaultMarketGradeToVaultListRequest(createVaultMarketGradeToVaultListRequest CreateVaultMarketGradeToVaultListRequest) ApiCreateVaultMarketGradeToVaultListRequest {
+	r.createVaultMarketGradeToVaultListRequest = &createVaultMarketGradeToVaultListRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketGradeToVaultListRequest) Execute() (*ListVaultMarketGradeToVaultItem, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketGradeToVaultListExecute(r)
@@ -7870,7 +7966,7 @@ func (a *VaultMarketsApiService) CreateVaultMarketGradeToVaultListExecute(r ApiC
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -7886,6 +7982,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketGradeToVaultListExecute(r ApiC
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketGradeToVaultListRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -7986,8 +8084,13 @@ type ApiCreateVaultMarketGradeToVaultShippedRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createGradingSubmissionShippedRequest *CreateGradingSubmissionShippedRequest
 }
 
+func (r ApiCreateVaultMarketGradeToVaultShippedRequest) CreateGradingSubmissionShippedRequest(createGradingSubmissionShippedRequest CreateGradingSubmissionShippedRequest) ApiCreateVaultMarketGradeToVaultShippedRequest {
+	r.createGradingSubmissionShippedRequest = &createGradingSubmissionShippedRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketGradeToVaultShippedRequest) Execute() (*ListVaultMarketGradeToVaultItem, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketGradeToVaultShippedExecute(r)
@@ -8031,7 +8134,7 @@ func (a *VaultMarketsApiService) CreateVaultMarketGradeToVaultShippedExecute(r A
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -8047,6 +8150,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketGradeToVaultShippedExecute(r A
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createGradingSubmissionShippedRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -14546,8 +14651,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketOpeningWaitlistExecute(r ApiCr
 type ApiCreateVaultMarketOptionComboRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketOptionComboRequest *CreateVaultMarketOptionComboRequest
 }
 
+func (r ApiCreateVaultMarketOptionComboRequest) CreateVaultMarketOptionComboRequest(createVaultMarketOptionComboRequest CreateVaultMarketOptionComboRequest) ApiCreateVaultMarketOptionComboRequest {
+	r.createVaultMarketOptionComboRequest = &createVaultMarketOptionComboRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketOptionComboRequest) Execute() (*CreateVaultMarketOptionComboResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketOptionComboExecute(r)
@@ -14586,9 +14696,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketOptionComboExecute(r ApiCreate
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketOptionComboRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketOptionComboRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -14604,6 +14717,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketOptionComboExecute(r ApiCreate
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketOptionComboRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -15665,8 +15780,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketOptionComboRfqResponseWithdraw
 type ApiCreateVaultMarketOptionCoveredCallRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketOptionCoveredCallRequest *CreateVaultMarketOptionCoveredCallRequest
 }
 
+func (r ApiCreateVaultMarketOptionCoveredCallRequest) CreateVaultMarketOptionCoveredCallRequest(createVaultMarketOptionCoveredCallRequest CreateVaultMarketOptionCoveredCallRequest) ApiCreateVaultMarketOptionCoveredCallRequest {
+	r.createVaultMarketOptionCoveredCallRequest = &createVaultMarketOptionCoveredCallRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketOptionCoveredCallRequest) Execute() (*CreateVaultMarketOptionCoveredCallResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketOptionCoveredCallExecute(r)
@@ -15705,9 +15825,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketOptionCoveredCallExecute(r Api
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketOptionCoveredCallRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketOptionCoveredCallRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -15723,6 +15846,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketOptionCoveredCallExecute(r Api
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketOptionCoveredCallRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -16454,8 +16579,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketOptionMmQuotePullExecute(r Api
 type ApiCreateVaultMarketOptionOrderRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketOptionOrderRequest *CreateVaultMarketOptionOrderRequest
 }
 
+func (r ApiCreateVaultMarketOptionOrderRequest) CreateVaultMarketOptionOrderRequest(createVaultMarketOptionOrderRequest CreateVaultMarketOptionOrderRequest) ApiCreateVaultMarketOptionOrderRequest {
+	r.createVaultMarketOptionOrderRequest = &createVaultMarketOptionOrderRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketOptionOrderRequest) Execute() (*CreateVaultMarketOptionOrderResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketOptionOrderExecute(r)
@@ -16494,9 +16624,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketOptionOrderExecute(r ApiCreate
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketOptionOrderRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketOptionOrderRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -16512,6 +16645,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketOptionOrderExecute(r ApiCreate
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketOptionOrderRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -17404,8 +17539,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketOptionPracticeResetExecute(r A
 type ApiCreateVaultMarketOptionQuoteRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketOptionQuoteRequest *CreateVaultMarketOptionQuoteRequest
 }
 
+func (r ApiCreateVaultMarketOptionQuoteRequest) CreateVaultMarketOptionQuoteRequest(createVaultMarketOptionQuoteRequest CreateVaultMarketOptionQuoteRequest) ApiCreateVaultMarketOptionQuoteRequest {
+	r.createVaultMarketOptionQuoteRequest = &createVaultMarketOptionQuoteRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketOptionQuoteRequest) Execute() (*CreateVaultMarketOptionQuoteResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketOptionQuoteExecute(r)
@@ -17444,9 +17584,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketOptionQuoteExecute(r ApiCreate
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketOptionQuoteRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketOptionQuoteRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -17462,6 +17605,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketOptionQuoteExecute(r ApiCreate
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketOptionQuoteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -18362,8 +18507,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketOptionRfqResponseWithdrawExecu
 type ApiCreateVaultMarketOptionRollRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketOptionRollRequest *CreateVaultMarketOptionRollRequest
 }
 
+func (r ApiCreateVaultMarketOptionRollRequest) CreateVaultMarketOptionRollRequest(createVaultMarketOptionRollRequest CreateVaultMarketOptionRollRequest) ApiCreateVaultMarketOptionRollRequest {
+	r.createVaultMarketOptionRollRequest = &createVaultMarketOptionRollRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketOptionRollRequest) Execute() (*CreateVaultMarketOptionRollResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketOptionRollExecute(r)
@@ -18402,9 +18552,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketOptionRollExecute(r ApiCreateV
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketOptionRollRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketOptionRollRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -18420,6 +18573,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketOptionRollExecute(r ApiCreateV
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketOptionRollRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -18999,8 +19154,13 @@ type ApiCreateVaultMarketP2pLoanRefiAuctionRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketP2pLoanRefiAuctionRequest *CreateVaultMarketP2pLoanRefiAuctionRequest
 }
 
+func (r ApiCreateVaultMarketP2pLoanRefiAuctionRequest) CreateVaultMarketP2pLoanRefiAuctionRequest(createVaultMarketP2pLoanRefiAuctionRequest CreateVaultMarketP2pLoanRefiAuctionRequest) ApiCreateVaultMarketP2pLoanRefiAuctionRequest {
+	r.createVaultMarketP2pLoanRefiAuctionRequest = &createVaultMarketP2pLoanRefiAuctionRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketP2pLoanRefiAuctionRequest) Execute() (*GetVaultMarketP2pLoanResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketP2pLoanRefiAuctionExecute(r)
@@ -19044,7 +19204,7 @@ func (a *VaultMarketsApiService) CreateVaultMarketP2pLoanRefiAuctionExecute(r Ap
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -19060,6 +19220,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketP2pLoanRefiAuctionExecute(r Ap
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketP2pLoanRefiAuctionRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -19321,8 +19483,13 @@ type ApiCreateVaultMarketP2pLoanRefinanceRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketP2pLoanRefinanceRequest *CreateVaultMarketP2pLoanRefinanceRequest
 }
 
+func (r ApiCreateVaultMarketP2pLoanRefinanceRequest) CreateVaultMarketP2pLoanRefinanceRequest(createVaultMarketP2pLoanRefinanceRequest CreateVaultMarketP2pLoanRefinanceRequest) ApiCreateVaultMarketP2pLoanRefinanceRequest {
+	r.createVaultMarketP2pLoanRefinanceRequest = &createVaultMarketP2pLoanRefinanceRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketP2pLoanRefinanceRequest) Execute() (*GetVaultMarketP2pLoanResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketP2pLoanRefinanceExecute(r)
@@ -19366,7 +19533,7 @@ func (a *VaultMarketsApiService) CreateVaultMarketP2pLoanRefinanceExecute(r ApiC
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -19382,6 +19549,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketP2pLoanRefinanceExecute(r ApiC
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketP2pLoanRefinanceRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -19482,8 +19651,13 @@ type ApiCreateVaultMarketP2pLoanRepayRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketP2pLoanRepayRequest *CreateVaultMarketP2pLoanRepayRequest
 }
 
+func (r ApiCreateVaultMarketP2pLoanRepayRequest) CreateVaultMarketP2pLoanRepayRequest(createVaultMarketP2pLoanRepayRequest CreateVaultMarketP2pLoanRepayRequest) ApiCreateVaultMarketP2pLoanRepayRequest {
+	r.createVaultMarketP2pLoanRepayRequest = &createVaultMarketP2pLoanRepayRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketP2pLoanRepayRequest) Execute() (*GetVaultMarketP2pLoanResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketP2pLoanRepayExecute(r)
@@ -19527,7 +19701,7 @@ func (a *VaultMarketsApiService) CreateVaultMarketP2pLoanRepayExecute(r ApiCreat
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -19543,6 +19717,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketP2pLoanRepayExecute(r ApiCreat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketP2pLoanRepayRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -19642,8 +19818,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketP2pLoanRepayExecute(r ApiCreat
 type ApiCreateVaultMarketP2pOfferRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketP2pOfferRequest *CreateVaultMarketP2pOfferRequest
 }
 
+func (r ApiCreateVaultMarketP2pOfferRequest) CreateVaultMarketP2pOfferRequest(createVaultMarketP2pOfferRequest CreateVaultMarketP2pOfferRequest) ApiCreateVaultMarketP2pOfferRequest {
+	r.createVaultMarketP2pOfferRequest = &createVaultMarketP2pOfferRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketP2pOfferRequest) Execute() (*ListVaultMarketP2pOffersItem, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketP2pOfferExecute(r)
@@ -19682,9 +19863,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketP2pOfferExecute(r ApiCreateVau
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketP2pOfferRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketP2pOfferRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -19700,6 +19884,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketP2pOfferExecute(r ApiCreateVau
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketP2pOfferRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -19961,8 +20147,13 @@ type ApiCreateVaultMarketP2pOfferTakeRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketP2pOfferTakeRequest *CreateVaultMarketP2pOfferTakeRequest
 }
 
+func (r ApiCreateVaultMarketP2pOfferTakeRequest) CreateVaultMarketP2pOfferTakeRequest(createVaultMarketP2pOfferTakeRequest CreateVaultMarketP2pOfferTakeRequest) ApiCreateVaultMarketP2pOfferTakeRequest {
+	r.createVaultMarketP2pOfferTakeRequest = &createVaultMarketP2pOfferTakeRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketP2pOfferTakeRequest) Execute() (*GetVaultMarketP2pLoanResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketP2pOfferTakeExecute(r)
@@ -20004,9 +20195,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketP2pOfferTakeExecute(r ApiCreat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketP2pOfferTakeRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketP2pOfferTakeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -20022,6 +20216,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketP2pOfferTakeExecute(r ApiCreat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketP2pOfferTakeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -21385,8 +21581,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketPoolStakeUnstakeExecute(r ApiC
 type ApiCreateVaultMarketPortfolioMarginEnrollRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketPortfolioMarginLeaveRequest *CreateVaultMarketPortfolioMarginLeaveRequest
 }
 
+func (r ApiCreateVaultMarketPortfolioMarginEnrollRequest) CreateVaultMarketPortfolioMarginLeaveRequest(createVaultMarketPortfolioMarginLeaveRequest CreateVaultMarketPortfolioMarginLeaveRequest) ApiCreateVaultMarketPortfolioMarginEnrollRequest {
+	r.createVaultMarketPortfolioMarginLeaveRequest = &createVaultMarketPortfolioMarginLeaveRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketPortfolioMarginEnrollRequest) Execute() (*CreateVaultMarketPortfolioMarginEnrollResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketPortfolioMarginEnrollExecute(r)
@@ -21425,9 +21626,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketPortfolioMarginEnrollExecute(r
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketPortfolioMarginLeaveRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketPortfolioMarginLeaveRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -21443,6 +21647,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketPortfolioMarginEnrollExecute(r
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketPortfolioMarginLeaveRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -21542,8 +21748,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketPortfolioMarginEnrollExecute(r
 type ApiCreateVaultMarketPortfolioMarginLeaveRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketPortfolioMarginLeaveRequest *CreateVaultMarketPortfolioMarginLeaveRequest
 }
 
+func (r ApiCreateVaultMarketPortfolioMarginLeaveRequest) CreateVaultMarketPortfolioMarginLeaveRequest(createVaultMarketPortfolioMarginLeaveRequest CreateVaultMarketPortfolioMarginLeaveRequest) ApiCreateVaultMarketPortfolioMarginLeaveRequest {
+	r.createVaultMarketPortfolioMarginLeaveRequest = &createVaultMarketPortfolioMarginLeaveRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketPortfolioMarginLeaveRequest) Execute() (*CreateVaultMarketPortfolioMarginLeaveResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketPortfolioMarginLeaveExecute(r)
@@ -21582,9 +21793,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketPortfolioMarginLeaveExecute(r 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketPortfolioMarginLeaveRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketPortfolioMarginLeaveRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -21600,6 +21814,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketPortfolioMarginLeaveExecute(r 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketPortfolioMarginLeaveRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -27721,8 +27937,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketProOcoExecute(r ApiCreateVault
 type ApiCreateVaultMarketProOrderRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketProOrderRequest *CreateVaultMarketProOrderRequest
 }
 
+func (r ApiCreateVaultMarketProOrderRequest) CreateVaultMarketProOrderRequest(createVaultMarketProOrderRequest CreateVaultMarketProOrderRequest) ApiCreateVaultMarketProOrderRequest {
+	r.createVaultMarketProOrderRequest = &createVaultMarketProOrderRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketProOrderRequest) Execute() (*CreateVaultMarketProOrderResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketProOrderExecute(r)
@@ -27761,9 +27982,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketProOrderExecute(r ApiCreateVau
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketProOrderRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketProOrderRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -27779,6 +28003,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketProOrderExecute(r ApiCreateVau
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketProOrderRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -28039,8 +28265,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketProOrderCancelExecute(r ApiCre
 type ApiCreateVaultMarketProOrderCancelAllRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketProOrderCancelAllRequest *CreateVaultMarketProOrderCancelAllRequest
 }
 
+func (r ApiCreateVaultMarketProOrderCancelAllRequest) CreateVaultMarketProOrderCancelAllRequest(createVaultMarketProOrderCancelAllRequest CreateVaultMarketProOrderCancelAllRequest) ApiCreateVaultMarketProOrderCancelAllRequest {
+	r.createVaultMarketProOrderCancelAllRequest = &createVaultMarketProOrderCancelAllRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketProOrderCancelAllRequest) Execute() (*CreateVaultMarketProOrderCancelAllResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketProOrderCancelAllExecute(r)
@@ -28081,7 +28312,7 @@ func (a *VaultMarketsApiService) CreateVaultMarketProOrderCancelAllExecute(r Api
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -28097,6 +28328,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketProOrderCancelAllExecute(r Api
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketProOrderCancelAllRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -30426,8 +30659,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketSetGoalBasketCancelExecute(r A
 type ApiCreateVaultMarketShareAutoInvestRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketShareAutoInvestRequest *CreateVaultMarketShareAutoInvestRequest
 }
 
+func (r ApiCreateVaultMarketShareAutoInvestRequest) CreateVaultMarketShareAutoInvestRequest(createVaultMarketShareAutoInvestRequest CreateVaultMarketShareAutoInvestRequest) ApiCreateVaultMarketShareAutoInvestRequest {
+	r.createVaultMarketShareAutoInvestRequest = &createVaultMarketShareAutoInvestRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketShareAutoInvestRequest) Execute() (*ListVaultMarketShareAutoInvestItem, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketShareAutoInvestExecute(r)
@@ -30466,9 +30704,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareAutoInvestExecute(r ApiCr
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketShareAutoInvestRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketShareAutoInvestRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -30484,6 +30725,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareAutoInvestExecute(r ApiCr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketShareAutoInvestRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -30745,8 +30988,13 @@ type ApiCreateVaultMarketShareAutoInvestUpdateRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketShareAutoInvestUpdateRequest *CreateVaultMarketShareAutoInvestUpdateRequest
 }
 
+func (r ApiCreateVaultMarketShareAutoInvestUpdateRequest) CreateVaultMarketShareAutoInvestUpdateRequest(createVaultMarketShareAutoInvestUpdateRequest CreateVaultMarketShareAutoInvestUpdateRequest) ApiCreateVaultMarketShareAutoInvestUpdateRequest {
+	r.createVaultMarketShareAutoInvestUpdateRequest = &createVaultMarketShareAutoInvestUpdateRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketShareAutoInvestUpdateRequest) Execute() (*ListVaultMarketShareAutoInvestItem, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketShareAutoInvestUpdateExecute(r)
@@ -30788,9 +31036,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareAutoInvestUpdateExecute(r
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketShareAutoInvestUpdateRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketShareAutoInvestUpdateRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -30806,6 +31057,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareAutoInvestUpdateExecute(r
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketShareAutoInvestUpdateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -30906,8 +31159,13 @@ type ApiCreateVaultMarketShareBasketBuyRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketShareBasketBuyRequest *CreateVaultMarketShareBasketBuyRequest
 }
 
+func (r ApiCreateVaultMarketShareBasketBuyRequest) CreateVaultMarketShareBasketBuyRequest(createVaultMarketShareBasketBuyRequest CreateVaultMarketShareBasketBuyRequest) ApiCreateVaultMarketShareBasketBuyRequest {
+	r.createVaultMarketShareBasketBuyRequest = &createVaultMarketShareBasketBuyRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketShareBasketBuyRequest) Execute() (*CreateVaultMarketShareBasketBuyResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketShareBasketBuyExecute(r)
@@ -30949,9 +31207,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareBasketBuyExecute(r ApiCre
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketShareBasketBuyRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketShareBasketBuyRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -30967,6 +31228,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareBasketBuyExecute(r ApiCre
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketShareBasketBuyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -31228,8 +31491,13 @@ type ApiCreateVaultMarketShareBuyoutVoteRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketShareBuyoutVoteRequest *CreateVaultMarketShareBuyoutVoteRequest
 }
 
+func (r ApiCreateVaultMarketShareBuyoutVoteRequest) CreateVaultMarketShareBuyoutVoteRequest(createVaultMarketShareBuyoutVoteRequest CreateVaultMarketShareBuyoutVoteRequest) ApiCreateVaultMarketShareBuyoutVoteRequest {
+	r.createVaultMarketShareBuyoutVoteRequest = &createVaultMarketShareBuyoutVoteRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketShareBuyoutVoteRequest) Execute() (*CreateVaultMarketShareBuyoutFundResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketShareBuyoutVoteExecute(r)
@@ -31271,9 +31539,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareBuyoutVoteExecute(r ApiCr
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketShareBuyoutVoteRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketShareBuyoutVoteRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -31289,6 +31560,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareBuyoutVoteExecute(r ApiCr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketShareBuyoutVoteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -32189,8 +32462,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareGiftDeclineExecute(r ApiC
 type ApiCreateVaultMarketShareInvestorRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketShareInvestorRequest *CreateVaultMarketShareInvestorRequest
 }
 
+func (r ApiCreateVaultMarketShareInvestorRequest) CreateVaultMarketShareInvestorRequest(createVaultMarketShareInvestorRequest CreateVaultMarketShareInvestorRequest) ApiCreateVaultMarketShareInvestorRequest {
+	r.createVaultMarketShareInvestorRequest = &createVaultMarketShareInvestorRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketShareInvestorRequest) Execute() (*GetVaultMarketShareInvestorResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketShareInvestorExecute(r)
@@ -32229,9 +32507,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareInvestorExecute(r ApiCrea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketShareInvestorRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketShareInvestorRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -32247,6 +32528,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareInvestorExecute(r ApiCrea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketShareInvestorRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -32826,8 +33109,13 @@ type ApiCreateVaultMarketSharePaperSeryOrderRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketShareSeryOrderRequest *CreateVaultMarketShareSeryOrderRequest
 }
 
+func (r ApiCreateVaultMarketSharePaperSeryOrderRequest) CreateVaultMarketShareSeryOrderRequest(createVaultMarketShareSeryOrderRequest CreateVaultMarketShareSeryOrderRequest) ApiCreateVaultMarketSharePaperSeryOrderRequest {
+	r.createVaultMarketShareSeryOrderRequest = &createVaultMarketShareSeryOrderRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketSharePaperSeryOrderRequest) Execute() (*CreateVaultMarketSharePaperSeryOrderResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketSharePaperSeryOrderExecute(r)
@@ -32869,9 +33157,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketSharePaperSeryOrderExecute(r A
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketShareSeryOrderRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketShareSeryOrderRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -32887,6 +33178,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketSharePaperSeryOrderExecute(r A
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketShareSeryOrderRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -32987,8 +33280,13 @@ type ApiCreateVaultMarketSharePaperSerySubscribeRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketSharePaperSerySubscribeRequest *CreateVaultMarketSharePaperSerySubscribeRequest
 }
 
+func (r ApiCreateVaultMarketSharePaperSerySubscribeRequest) CreateVaultMarketSharePaperSerySubscribeRequest(createVaultMarketSharePaperSerySubscribeRequest CreateVaultMarketSharePaperSerySubscribeRequest) ApiCreateVaultMarketSharePaperSerySubscribeRequest {
+	r.createVaultMarketSharePaperSerySubscribeRequest = &createVaultMarketSharePaperSerySubscribeRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketSharePaperSerySubscribeRequest) Execute() (*GetVaultMarketSharePaperResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketSharePaperSerySubscribeExecute(r)
@@ -33030,9 +33328,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketSharePaperSerySubscribeExecute
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketSharePaperSerySubscribeRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketSharePaperSerySubscribeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -33048,6 +33349,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketSharePaperSerySubscribeExecute
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketSharePaperSerySubscribeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -33148,8 +33451,13 @@ type ApiCreateVaultMarketShareRoomHideRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	reasonRequest *ReasonRequest
 }
 
+func (r ApiCreateVaultMarketShareRoomHideRequest) ReasonRequest(reasonRequest ReasonRequest) ApiCreateVaultMarketShareRoomHideRequest {
+	r.reasonRequest = &reasonRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketShareRoomHideRequest) Execute() (*CreateVaultMarketShareRoomHideResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketShareRoomHideExecute(r)
@@ -33191,9 +33499,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareRoomHideExecute(r ApiCrea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.reasonRequest == nil {
+		return localVarReturnValue, nil, reportError("reasonRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -33209,6 +33520,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareRoomHideExecute(r ApiCrea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.reasonRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -33308,8 +33621,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareRoomHideExecute(r ApiCrea
 type ApiCreateVaultMarketShareSeryRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketShareSeryRequest *CreateVaultMarketShareSeryRequest
 }
 
+func (r ApiCreateVaultMarketShareSeryRequest) CreateVaultMarketShareSeryRequest(createVaultMarketShareSeryRequest CreateVaultMarketShareSeryRequest) ApiCreateVaultMarketShareSeryRequest {
+	r.createVaultMarketShareSeryRequest = &createVaultMarketShareSeryRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketShareSeryRequest) Execute() (*ListVaultMarketShareSeriesItem, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketShareSeryExecute(r)
@@ -33348,9 +33666,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryExecute(r ApiCreateVa
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketShareSeryRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketShareSeryRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -33366,6 +33687,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryExecute(r ApiCreateVa
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketShareSeryRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -33466,8 +33789,13 @@ type ApiCreateVaultMarketShareSeryBuyoutRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketShareSeryBuyoutRequest *CreateVaultMarketShareSeryBuyoutRequest
 }
 
+func (r ApiCreateVaultMarketShareSeryBuyoutRequest) CreateVaultMarketShareSeryBuyoutRequest(createVaultMarketShareSeryBuyoutRequest CreateVaultMarketShareSeryBuyoutRequest) ApiCreateVaultMarketShareSeryBuyoutRequest {
+	r.createVaultMarketShareSeryBuyoutRequest = &createVaultMarketShareSeryBuyoutRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketShareSeryBuyoutRequest) Execute() (*CreateVaultMarketShareBuyoutFundResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketShareSeryBuyoutExecute(r)
@@ -33509,9 +33837,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryBuyoutExecute(r ApiCr
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketShareSeryBuyoutRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketShareSeryBuyoutRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -33527,6 +33858,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryBuyoutExecute(r ApiCr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketShareSeryBuyoutRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -33627,8 +33960,13 @@ type ApiCreateVaultMarketShareSeryGiftRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketShareSeryGiftRequest *CreateVaultMarketShareSeryGiftRequest
 }
 
+func (r ApiCreateVaultMarketShareSeryGiftRequest) CreateVaultMarketShareSeryGiftRequest(createVaultMarketShareSeryGiftRequest CreateVaultMarketShareSeryGiftRequest) ApiCreateVaultMarketShareSeryGiftRequest {
+	r.createVaultMarketShareSeryGiftRequest = &createVaultMarketShareSeryGiftRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketShareSeryGiftRequest) Execute() (*ListVaultMarketShareGiftsItem, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketShareSeryGiftExecute(r)
@@ -33670,9 +34008,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryGiftExecute(r ApiCrea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketShareSeryGiftRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketShareSeryGiftRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -33688,6 +34029,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryGiftExecute(r ApiCrea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketShareSeryGiftRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -33788,8 +34131,13 @@ type ApiCreateVaultMarketShareSeryOrderRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketShareSeryOrderRequest *CreateVaultMarketShareSeryOrderRequest
 }
 
+func (r ApiCreateVaultMarketShareSeryOrderRequest) CreateVaultMarketShareSeryOrderRequest(createVaultMarketShareSeryOrderRequest CreateVaultMarketShareSeryOrderRequest) ApiCreateVaultMarketShareSeryOrderRequest {
+	r.createVaultMarketShareSeryOrderRequest = &createVaultMarketShareSeryOrderRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketShareSeryOrderRequest) Execute() (*ListVaultMarketShareOrdersItem, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketShareSeryOrderExecute(r)
@@ -33831,9 +34179,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryOrderExecute(r ApiCre
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketShareSeryOrderRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketShareSeryOrderRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -33849,6 +34200,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryOrderExecute(r ApiCre
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketShareSeryOrderRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -33949,8 +34302,13 @@ type ApiCreateVaultMarketShareSeryRecombineRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketShareSeryRecombineRequest *CreateVaultMarketShareSeryRecombineRequest
 }
 
+func (r ApiCreateVaultMarketShareSeryRecombineRequest) CreateVaultMarketShareSeryRecombineRequest(createVaultMarketShareSeryRecombineRequest CreateVaultMarketShareSeryRecombineRequest) ApiCreateVaultMarketShareSeryRecombineRequest {
+	r.createVaultMarketShareSeryRecombineRequest = &createVaultMarketShareSeryRecombineRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketShareSeryRecombineRequest) Execute() (*CreateVaultMarketShareSeryRecombineResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketShareSeryRecombineExecute(r)
@@ -33994,7 +34352,7 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryRecombineExecute(r Ap
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -34010,6 +34368,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryRecombineExecute(r Ap
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketShareSeryRecombineRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -34110,8 +34470,13 @@ type ApiCreateVaultMarketShareSeryRoomRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	bodyRequest *BodyRequest
 }
 
+func (r ApiCreateVaultMarketShareSeryRoomRequest) BodyRequest(bodyRequest BodyRequest) ApiCreateVaultMarketShareSeryRoomRequest {
+	r.bodyRequest = &bodyRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketShareSeryRoomRequest) Execute() (*CreateVaultMarketShareSeryRoomResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketShareSeryRoomExecute(r)
@@ -34153,9 +34518,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryRoomExecute(r ApiCrea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.bodyRequest == nil {
+		return localVarReturnValue, nil, reportError("bodyRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -34171,6 +34539,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryRoomExecute(r ApiCrea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.bodyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -34271,8 +34641,13 @@ type ApiCreateVaultMarketShareSerySubscribeRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketShareSerySubscribeRequest *CreateVaultMarketShareSerySubscribeRequest
 }
 
+func (r ApiCreateVaultMarketShareSerySubscribeRequest) CreateVaultMarketShareSerySubscribeRequest(createVaultMarketShareSerySubscribeRequest CreateVaultMarketShareSerySubscribeRequest) ApiCreateVaultMarketShareSerySubscribeRequest {
+	r.createVaultMarketShareSerySubscribeRequest = &createVaultMarketShareSerySubscribeRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketShareSerySubscribeRequest) Execute() (*ListVaultMarketShareSubscriptionsItem, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketShareSerySubscribeExecute(r)
@@ -34314,9 +34689,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSerySubscribeExecute(r Ap
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketShareSerySubscribeRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketShareSerySubscribeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -34332,6 +34710,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSerySubscribeExecute(r Ap
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketShareSerySubscribeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -34432,8 +34812,13 @@ type ApiCreateVaultMarketShareSeryUnwatchRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketShareSeryUnwatchRequest *CreateVaultMarketShareSeryUnwatchRequest
 }
 
+func (r ApiCreateVaultMarketShareSeryUnwatchRequest) CreateVaultMarketShareSeryUnwatchRequest(createVaultMarketShareSeryUnwatchRequest CreateVaultMarketShareSeryUnwatchRequest) ApiCreateVaultMarketShareSeryUnwatchRequest {
+	r.createVaultMarketShareSeryUnwatchRequest = &createVaultMarketShareSeryUnwatchRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketShareSeryUnwatchRequest) Execute() (*CreateVaultMarketShareSeryWatchResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketShareSeryUnwatchExecute(r)
@@ -34477,7 +34862,7 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryUnwatchExecute(r ApiC
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -34493,6 +34878,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryUnwatchExecute(r ApiC
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketShareSeryUnwatchRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -34593,8 +34980,13 @@ type ApiCreateVaultMarketShareSeryUpdateRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketShareSeryUpdateRequest *CreateVaultMarketShareSeryUpdateRequest
 }
 
+func (r ApiCreateVaultMarketShareSeryUpdateRequest) CreateVaultMarketShareSeryUpdateRequest(createVaultMarketShareSeryUpdateRequest CreateVaultMarketShareSeryUpdateRequest) ApiCreateVaultMarketShareSeryUpdateRequest {
+	r.createVaultMarketShareSeryUpdateRequest = &createVaultMarketShareSeryUpdateRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketShareSeryUpdateRequest) Execute() (*IdResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketShareSeryUpdateExecute(r)
@@ -34636,9 +35028,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryUpdateExecute(r ApiCr
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketShareSeryUpdateRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketShareSeryUpdateRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -34654,6 +35049,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryUpdateExecute(r ApiCr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketShareSeryUpdateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -34754,8 +35151,13 @@ type ApiCreateVaultMarketShareSeryWatchRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketShareSeryWatchRequest *CreateVaultMarketShareSeryWatchRequest
 }
 
+func (r ApiCreateVaultMarketShareSeryWatchRequest) CreateVaultMarketShareSeryWatchRequest(createVaultMarketShareSeryWatchRequest CreateVaultMarketShareSeryWatchRequest) ApiCreateVaultMarketShareSeryWatchRequest {
+	r.createVaultMarketShareSeryWatchRequest = &createVaultMarketShareSeryWatchRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketShareSeryWatchRequest) Execute() (*CreateVaultMarketShareSeryWatchResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketShareSeryWatchExecute(r)
@@ -34797,9 +35199,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryWatchExecute(r ApiCre
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketShareSeryWatchRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketShareSeryWatchRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -34815,6 +35220,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareSeryWatchExecute(r ApiCre
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketShareSeryWatchRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -35237,8 +35644,13 @@ type ApiCreateVaultMarketShareViewingBookRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketShareViewingBookRequest *CreateVaultMarketShareViewingBookRequest
 }
 
+func (r ApiCreateVaultMarketShareViewingBookRequest) CreateVaultMarketShareViewingBookRequest(createVaultMarketShareViewingBookRequest CreateVaultMarketShareViewingBookRequest) ApiCreateVaultMarketShareViewingBookRequest {
+	r.createVaultMarketShareViewingBookRequest = &createVaultMarketShareViewingBookRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketShareViewingBookRequest) Execute() (*CreateVaultMarketShareViewingBookResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketShareViewingBookExecute(r)
@@ -35282,7 +35694,7 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareViewingBookExecute(r ApiC
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -35298,6 +35710,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketShareViewingBookExecute(r ApiC
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketShareViewingBookRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -35716,8 +36130,13 @@ type ApiCreateVaultMarketSupplyBatchLabelRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultMarketSupplyBatchLabelRequest *CreateVaultMarketSupplyBatchLabelRequest
 }
 
+func (r ApiCreateVaultMarketSupplyBatchLabelRequest) CreateVaultMarketSupplyBatchLabelRequest(createVaultMarketSupplyBatchLabelRequest CreateVaultMarketSupplyBatchLabelRequest) ApiCreateVaultMarketSupplyBatchLabelRequest {
+	r.createVaultMarketSupplyBatchLabelRequest = &createVaultMarketSupplyBatchLabelRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketSupplyBatchLabelRequest) Execute() (*GetVaultMarketSupplyBatchResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketSupplyBatchLabelExecute(r)
@@ -35761,7 +36180,7 @@ func (a *VaultMarketsApiService) CreateVaultMarketSupplyBatchLabelExecute(r ApiC
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -35777,6 +36196,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketSupplyBatchLabelExecute(r ApiC
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketSupplyBatchLabelRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -36037,8 +36458,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketSupplyInviteExecute(r ApiCreat
 type ApiCreateVaultMarketSupplySendRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketSupplySendRequest *CreateVaultMarketSupplySendRequest
 }
 
+func (r ApiCreateVaultMarketSupplySendRequest) CreateVaultMarketSupplySendRequest(createVaultMarketSupplySendRequest CreateVaultMarketSupplySendRequest) ApiCreateVaultMarketSupplySendRequest {
+	r.createVaultMarketSupplySendRequest = &createVaultMarketSupplySendRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketSupplySendRequest) Execute() (*CreateVaultMarketSupplySendResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketSupplySendExecute(r)
@@ -36077,9 +36503,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketSupplySendExecute(r ApiCreateV
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketSupplySendRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketSupplySendRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -36095,6 +36524,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketSupplySendExecute(r ApiCreateV
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketSupplySendRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -36194,8 +36625,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketSupplySendExecute(r ApiCreateV
 type ApiCreateVaultMarketSupplySendInRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketSupplySendInRequest *CreateVaultMarketSupplySendInRequest
 }
 
+func (r ApiCreateVaultMarketSupplySendInRequest) CreateVaultMarketSupplySendInRequest(createVaultMarketSupplySendInRequest CreateVaultMarketSupplySendInRequest) ApiCreateVaultMarketSupplySendInRequest {
+	r.createVaultMarketSupplySendInRequest = &createVaultMarketSupplySendInRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketSupplySendInRequest) Execute() (*CreateVaultMarketSupplySendInResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketSupplySendInExecute(r)
@@ -36234,9 +36670,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketSupplySendInExecute(r ApiCreat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketSupplySendInRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketSupplySendInRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -36252,6 +36691,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketSupplySendInExecute(r ApiCreat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketSupplySendInRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -37788,8 +38229,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketUnitSellNowExecute(r ApiCreate
 type ApiCreateVaultMarketValuationStatementRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketValuationStatementRequest *CreateVaultMarketValuationStatementRequest
 }
 
+func (r ApiCreateVaultMarketValuationStatementRequest) CreateVaultMarketValuationStatementRequest(createVaultMarketValuationStatementRequest CreateVaultMarketValuationStatementRequest) ApiCreateVaultMarketValuationStatementRequest {
+	r.createVaultMarketValuationStatementRequest = &createVaultMarketValuationStatementRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketValuationStatementRequest) Execute() (*CreateVaultMarketValuationStatementResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketValuationStatementExecute(r)
@@ -37828,9 +38274,12 @@ func (a *VaultMarketsApiService) CreateVaultMarketValuationStatementExecute(r Ap
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultMarketValuationStatementRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultMarketValuationStatementRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -37846,6 +38295,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketValuationStatementExecute(r Ap
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketValuationStatementRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -38102,8 +38553,13 @@ func (a *VaultMarketsApiService) CreateVaultMarketWatchlistExecute(r ApiCreateVa
 type ApiCreateVaultMarketWidgetTokenRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultMarketWidgetTokenRequest *CreateVaultMarketWidgetTokenRequest
 }
 
+func (r ApiCreateVaultMarketWidgetTokenRequest) CreateVaultMarketWidgetTokenRequest(createVaultMarketWidgetTokenRequest CreateVaultMarketWidgetTokenRequest) ApiCreateVaultMarketWidgetTokenRequest {
+	r.createVaultMarketWidgetTokenRequest = &createVaultMarketWidgetTokenRequest
+	return r
+}
 
 func (r ApiCreateVaultMarketWidgetTokenRequest) Execute() (*CreateVaultMarketWidgetTokenResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultMarketWidgetTokenExecute(r)
@@ -38144,7 +38600,7 @@ func (a *VaultMarketsApiService) CreateVaultMarketWidgetTokenExecute(r ApiCreate
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -38160,6 +38616,8 @@ func (a *VaultMarketsApiService) CreateVaultMarketWidgetTokenExecute(r ApiCreate
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultMarketWidgetTokenRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -38260,8 +38718,13 @@ type ApiCreateVaultReceiptTokenConfirmRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultReceiptTokenConfirmRequest *CreateVaultReceiptTokenConfirmRequest
 }
 
+func (r ApiCreateVaultReceiptTokenConfirmRequest) CreateVaultReceiptTokenConfirmRequest(createVaultReceiptTokenConfirmRequest CreateVaultReceiptTokenConfirmRequest) ApiCreateVaultReceiptTokenConfirmRequest {
+	r.createVaultReceiptTokenConfirmRequest = &createVaultReceiptTokenConfirmRequest
+	return r
+}
 
 func (r ApiCreateVaultReceiptTokenConfirmRequest) Execute() (*CreateVaultReceiptTokenConfirmResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultReceiptTokenConfirmExecute(r)
@@ -38305,7 +38768,7 @@ func (a *VaultMarketsApiService) CreateVaultReceiptTokenConfirmExecute(r ApiCrea
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -38321,6 +38784,8 @@ func (a *VaultMarketsApiService) CreateVaultReceiptTokenConfirmExecute(r ApiCrea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultReceiptTokenConfirmRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -38420,8 +38885,13 @@ func (a *VaultMarketsApiService) CreateVaultReceiptTokenConfirmExecute(r ApiCrea
 type ApiCreateVaultReceiptTokenExportRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultReceiptTokenExportRequest *CreateVaultReceiptTokenExportRequest
 }
 
+func (r ApiCreateVaultReceiptTokenExportRequest) CreateVaultReceiptTokenExportRequest(createVaultReceiptTokenExportRequest CreateVaultReceiptTokenExportRequest) ApiCreateVaultReceiptTokenExportRequest {
+	r.createVaultReceiptTokenExportRequest = &createVaultReceiptTokenExportRequest
+	return r
+}
 
 func (r ApiCreateVaultReceiptTokenExportRequest) Execute() (*CreateVaultReceiptTokenExportResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultReceiptTokenExportExecute(r)
@@ -38460,9 +38930,12 @@ func (a *VaultMarketsApiService) CreateVaultReceiptTokenExportExecute(r ApiCreat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultReceiptTokenExportRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultReceiptTokenExportRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -38478,6 +38951,8 @@ func (a *VaultMarketsApiService) CreateVaultReceiptTokenExportExecute(r ApiCreat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultReceiptTokenExportRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -38578,8 +39053,13 @@ type ApiCreateVaultReceiptTokenRedeemRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultReceiptTokenRedeemRequest *CreateVaultReceiptTokenRedeemRequest
 }
 
+func (r ApiCreateVaultReceiptTokenRedeemRequest) CreateVaultReceiptTokenRedeemRequest(createVaultReceiptTokenRedeemRequest CreateVaultReceiptTokenRedeemRequest) ApiCreateVaultReceiptTokenRedeemRequest {
+	r.createVaultReceiptTokenRedeemRequest = &createVaultReceiptTokenRedeemRequest
+	return r
+}
 
 func (r ApiCreateVaultReceiptTokenRedeemRequest) Execute() (*CreateVaultReceiptTokenRedeemResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultReceiptTokenRedeemExecute(r)
@@ -38621,9 +39101,12 @@ func (a *VaultMarketsApiService) CreateVaultReceiptTokenRedeemExecute(r ApiCreat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultReceiptTokenRedeemRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultReceiptTokenRedeemRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -38639,6 +39122,8 @@ func (a *VaultMarketsApiService) CreateVaultReceiptTokenRedeemExecute(r ApiCreat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultReceiptTokenRedeemRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -38739,8 +39224,13 @@ type ApiCreateVaultReceiptTokenRedeemConfirmRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	createVaultReceiptTokenConfirmRequest *CreateVaultReceiptTokenConfirmRequest
 }
 
+func (r ApiCreateVaultReceiptTokenRedeemConfirmRequest) CreateVaultReceiptTokenConfirmRequest(createVaultReceiptTokenConfirmRequest CreateVaultReceiptTokenConfirmRequest) ApiCreateVaultReceiptTokenRedeemConfirmRequest {
+	r.createVaultReceiptTokenConfirmRequest = &createVaultReceiptTokenConfirmRequest
+	return r
+}
 
 func (r ApiCreateVaultReceiptTokenRedeemConfirmRequest) Execute() (*CreateVaultReceiptTokenRedeemConfirmResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultReceiptTokenRedeemConfirmExecute(r)
@@ -38784,7 +39274,7 @@ func (a *VaultMarketsApiService) CreateVaultReceiptTokenRedeemConfirmExecute(r A
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -38800,6 +39290,8 @@ func (a *VaultMarketsApiService) CreateVaultReceiptTokenRedeemConfirmExecute(r A
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultReceiptTokenConfirmRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -38899,8 +39391,13 @@ func (a *VaultMarketsApiService) CreateVaultReceiptTokenRedeemConfirmExecute(r A
 type ApiCreateVaultReceiptTokenWalletAllowRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	createVaultReceiptTokenRedeemRequest *CreateVaultReceiptTokenRedeemRequest
 }
 
+func (r ApiCreateVaultReceiptTokenWalletAllowRequest) CreateVaultReceiptTokenRedeemRequest(createVaultReceiptTokenRedeemRequest CreateVaultReceiptTokenRedeemRequest) ApiCreateVaultReceiptTokenWalletAllowRequest {
+	r.createVaultReceiptTokenRedeemRequest = &createVaultReceiptTokenRedeemRequest
+	return r
+}
 
 func (r ApiCreateVaultReceiptTokenWalletAllowRequest) Execute() (*CreateVaultReceiptTokenWalletAllowResponse, *http.Response, error) {
 	return r.ApiService.CreateVaultReceiptTokenWalletAllowExecute(r)
@@ -38939,9 +39436,12 @@ func (a *VaultMarketsApiService) CreateVaultReceiptTokenWalletAllowExecute(r Api
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createVaultReceiptTokenRedeemRequest == nil {
+		return localVarReturnValue, nil, reportError("createVaultReceiptTokenRedeemRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -38957,6 +39457,8 @@ func (a *VaultMarketsApiService) CreateVaultReceiptTokenWalletAllowExecute(r Api
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createVaultReceiptTokenRedeemRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -51974,8 +52476,18 @@ type ApiGetVaultMarketIndexFeedFundingRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	slug string
+	premiumBps *float32
+	interestBps *float32
 }
 
+func (r ApiGetVaultMarketIndexFeedFundingRequest) PremiumBps(premiumBps float32) ApiGetVaultMarketIndexFeedFundingRequest {
+	r.premiumBps = &premiumBps
+	return r
+}
+func (r ApiGetVaultMarketIndexFeedFundingRequest) InterestBps(interestBps float32) ApiGetVaultMarketIndexFeedFundingRequest {
+	r.interestBps = &interestBps
+	return r
+}
 
 func (r ApiGetVaultMarketIndexFeedFundingRequest) Execute() (*GetVaultMarketIndexFeedFundingResponse, *http.Response, error) {
 	return r.ApiService.GetVaultMarketIndexFeedFundingExecute(r)
@@ -52017,7 +52529,14 @@ func (a *VaultMarketsApiService) GetVaultMarketIndexFeedFundingExecute(r ApiGetV
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.premiumBps == nil {
+		return localVarReturnValue, nil, reportError("premiumBps is required and must be specified")
+	}
 
+	localVarQueryParams.Add("premiumBps", parameterToString(*r.premiumBps, ""))
+	if r.interestBps != nil {
+		localVarQueryParams.Add("interestBps", parameterToString(*r.interestBps, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -52135,8 +52654,13 @@ type ApiGetVaultMarketIndexFeedSettlementRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	slug string
+	days *float32
 }
 
+func (r ApiGetVaultMarketIndexFeedSettlementRequest) Days(days float32) ApiGetVaultMarketIndexFeedSettlementRequest {
+	r.days = &days
+	return r
+}
 
 func (r ApiGetVaultMarketIndexFeedSettlementRequest) Execute() (*GetVaultMarketIndexFeedSettlementResponse, *http.Response, error) {
 	return r.ApiService.GetVaultMarketIndexFeedSettlementExecute(r)
@@ -52179,6 +52703,9 @@ func (a *VaultMarketsApiService) GetVaultMarketIndexFeedSettlementExecute(r ApiG
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.days != nil {
+		localVarQueryParams.Add("days", parameterToString(*r.days, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -65158,8 +65685,13 @@ func (a *VaultMarketsApiService) GetVaultMarketPredictionRulebookExecute(r ApiGe
 type ApiGetVaultMarketPredictionStreamRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	markets *string
 }
 
+func (r ApiGetVaultMarketPredictionStreamRequest) Markets(markets string) ApiGetVaultMarketPredictionStreamRequest {
+	r.markets = &markets
+	return r
+}
 
 func (r ApiGetVaultMarketPredictionStreamRequest) Execute() (string, *http.Response, error) {
 	return r.ApiService.GetVaultMarketPredictionStreamExecute(r)
@@ -65198,7 +65730,11 @@ func (a *VaultMarketsApiService) GetVaultMarketPredictionStreamExecute(r ApiGetV
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.markets == nil {
+		return localVarReturnValue, nil, reportError("markets is required and must be specified")
+	}
 
+	localVarQueryParams.Add("markets", parameterToString(*r.markets, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -66579,8 +67115,13 @@ func (a *VaultMarketsApiService) GetVaultMarketProStatExecute(r ApiGetVaultMarke
 type ApiGetVaultMarketProStreamRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	bookKey *string
 }
 
+func (r ApiGetVaultMarketProStreamRequest) BookKey(bookKey string) ApiGetVaultMarketProStreamRequest {
+	r.bookKey = &bookKey
+	return r
+}
 
 func (r ApiGetVaultMarketProStreamRequest) Execute() (string, *http.Response, error) {
 	return r.ApiService.GetVaultMarketProStreamExecute(r)
@@ -66619,7 +67160,11 @@ func (a *VaultMarketsApiService) GetVaultMarketProStreamExecute(r ApiGetVaultMar
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.bookKey == nil {
+		return localVarReturnValue, nil, reportError("bookKey is required and must be specified")
+	}
 
+	localVarQueryParams.Add("bookKey", parameterToString(*r.bookKey, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -82270,8 +82815,13 @@ func (a *VaultMarketsApiService) ListVaultMarketGiftsExecute(r ApiListVaultMarke
 type ApiListVaultMarketGradeToVaultRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	live *string
 }
 
+func (r ApiListVaultMarketGradeToVaultRequest) Live(live string) ApiListVaultMarketGradeToVaultRequest {
+	r.live = &live
+	return r
+}
 
 func (r ApiListVaultMarketGradeToVaultRequest) Execute() (*ListVaultMarketGradeToVaultResponse, *http.Response, error) {
 	return r.ApiService.ListVaultMarketGradeToVaultExecute(r)
@@ -82311,6 +82861,9 @@ func (a *VaultMarketsApiService) ListVaultMarketGradeToVaultExecute(r ApiListVau
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.live != nil {
+		localVarQueryParams.Add("live", parameterToString(*r.live, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -90619,8 +91172,18 @@ func (a *VaultMarketsApiService) ListVaultMarketPartnerAccrualsExecute(r ApiList
 type ApiListVaultMarketPartnerFinderRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	postalCode *string
+	service *string
 }
 
+func (r ApiListVaultMarketPartnerFinderRequest) PostalCode(postalCode string) ApiListVaultMarketPartnerFinderRequest {
+	r.postalCode = &postalCode
+	return r
+}
+func (r ApiListVaultMarketPartnerFinderRequest) Service(service string) ApiListVaultMarketPartnerFinderRequest {
+	r.service = &service
+	return r
+}
 
 func (r ApiListVaultMarketPartnerFinderRequest) Execute() (*ListVaultMarketPartnerFinderResponse, *http.Response, error) {
 	return r.ApiService.ListVaultMarketPartnerFinderExecute(r)
@@ -90660,6 +91223,12 @@ func (a *VaultMarketsApiService) ListVaultMarketPartnerFinderExecute(r ApiListVa
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.postalCode != nil {
+		localVarQueryParams.Add("postalCode", parameterToString(*r.postalCode, ""))
+	}
+	if r.service != nil {
+		localVarQueryParams.Add("service", parameterToString(*r.service, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -98658,8 +99227,13 @@ func (a *VaultMarketsApiService) ListVaultMarketShareWorldExecute(r ApiListVault
 type ApiListVaultMarketSupplyDeclaredValuesRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	inventoryItemIds *string
 }
 
+func (r ApiListVaultMarketSupplyDeclaredValuesRequest) InventoryItemIds(inventoryItemIds string) ApiListVaultMarketSupplyDeclaredValuesRequest {
+	r.inventoryItemIds = &inventoryItemIds
+	return r
+}
 
 func (r ApiListVaultMarketSupplyDeclaredValuesRequest) Execute() (*ListVaultMarketSupplyDeclaredValuesResponse, *http.Response, error) {
 	return r.ApiService.ListVaultMarketSupplyDeclaredValuesExecute(r)
@@ -98699,6 +99273,9 @@ func (a *VaultMarketsApiService) ListVaultMarketSupplyDeclaredValuesExecute(r Ap
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.inventoryItemIds != nil {
+		localVarQueryParams.Add("inventoryItemIds", parameterToString(*r.inventoryItemIds, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -98815,8 +99392,13 @@ func (a *VaultMarketsApiService) ListVaultMarketSupplyDeclaredValuesExecute(r Ap
 type ApiListVaultMarketSupplyDepositsRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	inventoryItemIds *string
 }
 
+func (r ApiListVaultMarketSupplyDepositsRequest) InventoryItemIds(inventoryItemIds string) ApiListVaultMarketSupplyDepositsRequest {
+	r.inventoryItemIds = &inventoryItemIds
+	return r
+}
 
 func (r ApiListVaultMarketSupplyDepositsRequest) Execute() (*ListVaultMarketSupplyDepositsResponse, *http.Response, error) {
 	return r.ApiService.ListVaultMarketSupplyDepositsExecute(r)
@@ -98856,6 +99438,9 @@ func (a *VaultMarketsApiService) ListVaultMarketSupplyDepositsExecute(r ApiListV
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.inventoryItemIds != nil {
+		localVarQueryParams.Add("inventoryItemIds", parameterToString(*r.inventoryItemIds, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -98972,8 +99557,18 @@ func (a *VaultMarketsApiService) ListVaultMarketSupplyDepositsExecute(r ApiListV
 type ApiListVaultMarketSupplyEligibilityRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	inventoryItemIds *string
+	listingId *string
 }
 
+func (r ApiListVaultMarketSupplyEligibilityRequest) InventoryItemIds(inventoryItemIds string) ApiListVaultMarketSupplyEligibilityRequest {
+	r.inventoryItemIds = &inventoryItemIds
+	return r
+}
+func (r ApiListVaultMarketSupplyEligibilityRequest) ListingId(listingId string) ApiListVaultMarketSupplyEligibilityRequest {
+	r.listingId = &listingId
+	return r
+}
 
 func (r ApiListVaultMarketSupplyEligibilityRequest) Execute() (*ListVaultMarketSupplyEligibilityResponse, *http.Response, error) {
 	return r.ApiService.ListVaultMarketSupplyEligibilityExecute(r)
@@ -99013,6 +99608,12 @@ func (a *VaultMarketsApiService) ListVaultMarketSupplyEligibilityExecute(r ApiLi
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.inventoryItemIds != nil {
+		localVarQueryParams.Add("inventoryItemIds", parameterToString(*r.inventoryItemIds, ""))
+	}
+	if r.listingId != nil {
+		localVarQueryParams.Add("listingId", parameterToString(*r.listingId, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -101327,8 +101928,13 @@ func (a *VaultMarketsApiService) UpdateVaultMarketAlertPrefExecute(r ApiUpdateVa
 type ApiUpdateVaultMarketAutoBuyRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	updateVaultMarketAutoBuyRequest *UpdateVaultMarketAutoBuyRequest
 }
 
+func (r ApiUpdateVaultMarketAutoBuyRequest) UpdateVaultMarketAutoBuyRequest(updateVaultMarketAutoBuyRequest UpdateVaultMarketAutoBuyRequest) ApiUpdateVaultMarketAutoBuyRequest {
+	r.updateVaultMarketAutoBuyRequest = &updateVaultMarketAutoBuyRequest
+	return r
+}
 
 func (r ApiUpdateVaultMarketAutoBuyRequest) Execute() (*UpdateVaultMarketAutoBuyResponse, *http.Response, error) {
 	return r.ApiService.UpdateVaultMarketAutoBuyExecute(r)
@@ -101367,9 +101973,12 @@ func (a *VaultMarketsApiService) UpdateVaultMarketAutoBuyExecute(r ApiUpdateVaul
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateVaultMarketAutoBuyRequest == nil {
+		return localVarReturnValue, nil, reportError("updateVaultMarketAutoBuyRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -101385,6 +101994,8 @@ func (a *VaultMarketsApiService) UpdateVaultMarketAutoBuyExecute(r ApiUpdateVaul
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateVaultMarketAutoBuyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -101485,8 +102096,13 @@ type ApiUpdateVaultMarketBlockAllocationRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	orderId string
+	updateVaultMarketBlockAllocationRequest *UpdateVaultMarketBlockAllocationRequest
 }
 
+func (r ApiUpdateVaultMarketBlockAllocationRequest) UpdateVaultMarketBlockAllocationRequest(updateVaultMarketBlockAllocationRequest UpdateVaultMarketBlockAllocationRequest) ApiUpdateVaultMarketBlockAllocationRequest {
+	r.updateVaultMarketBlockAllocationRequest = &updateVaultMarketBlockAllocationRequest
+	return r
+}
 
 func (r ApiUpdateVaultMarketBlockAllocationRequest) Execute() (*ListVaultMarketBlocksItem, *http.Response, error) {
 	return r.ApiService.UpdateVaultMarketBlockAllocationExecute(r)
@@ -101528,9 +102144,12 @@ func (a *VaultMarketsApiService) UpdateVaultMarketBlockAllocationExecute(r ApiUp
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateVaultMarketBlockAllocationRequest == nil {
+		return localVarReturnValue, nil, reportError("updateVaultMarketBlockAllocationRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -101546,6 +102165,8 @@ func (a *VaultMarketsApiService) UpdateVaultMarketBlockAllocationExecute(r ApiUp
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateVaultMarketBlockAllocationRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -102122,8 +102743,13 @@ type ApiUpdateVaultMarketEntityMemberRequest struct {
 	ApiService *VaultMarketsApiService
 	id string
 	memberId string
+	updateVaultMarketEntityMemberRequest *UpdateVaultMarketEntityMemberRequest
 }
 
+func (r ApiUpdateVaultMarketEntityMemberRequest) UpdateVaultMarketEntityMemberRequest(updateVaultMarketEntityMemberRequest UpdateVaultMarketEntityMemberRequest) ApiUpdateVaultMarketEntityMemberRequest {
+	r.updateVaultMarketEntityMemberRequest = &updateVaultMarketEntityMemberRequest
+	return r
+}
 
 func (r ApiUpdateVaultMarketEntityMemberRequest) Execute() (*GetVaultMarketEntityByIdResponse, *http.Response, error) {
 	return r.ApiService.UpdateVaultMarketEntityMemberExecute(r)
@@ -102170,7 +102796,7 @@ func (a *VaultMarketsApiService) UpdateVaultMarketEntityMemberExecute(r ApiUpdat
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -102186,6 +102812,8 @@ func (a *VaultMarketsApiService) UpdateVaultMarketEntityMemberExecute(r ApiUpdat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateVaultMarketEntityMemberRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -102287,8 +102915,13 @@ type ApiUpdateVaultMarketEntitySubaccountLimitRequest struct {
 	ApiService *VaultMarketsApiService
 	id string
 	subId string
+	updateVaultMarketEntitySubaccountLimitRequest *UpdateVaultMarketEntitySubaccountLimitRequest
 }
 
+func (r ApiUpdateVaultMarketEntitySubaccountLimitRequest) UpdateVaultMarketEntitySubaccountLimitRequest(updateVaultMarketEntitySubaccountLimitRequest UpdateVaultMarketEntitySubaccountLimitRequest) ApiUpdateVaultMarketEntitySubaccountLimitRequest {
+	r.updateVaultMarketEntitySubaccountLimitRequest = &updateVaultMarketEntitySubaccountLimitRequest
+	return r
+}
 
 func (r ApiUpdateVaultMarketEntitySubaccountLimitRequest) Execute() (*GetVaultMarketEntityByIdResponse, *http.Response, error) {
 	return r.ApiService.UpdateVaultMarketEntitySubaccountLimitExecute(r)
@@ -102333,9 +102966,12 @@ func (a *VaultMarketsApiService) UpdateVaultMarketEntitySubaccountLimitExecute(r
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateVaultMarketEntitySubaccountLimitRequest == nil {
+		return localVarReturnValue, nil, reportError("updateVaultMarketEntitySubaccountLimitRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -102351,6 +102987,8 @@ func (a *VaultMarketsApiService) UpdateVaultMarketEntitySubaccountLimitExecute(r
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateVaultMarketEntitySubaccountLimitRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -102451,8 +103089,13 @@ type ApiUpdateVaultMarketEntityUsdElectionRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	updateVaultMarketEntityUsdElectionRequest *UpdateVaultMarketEntityUsdElectionRequest
 }
 
+func (r ApiUpdateVaultMarketEntityUsdElectionRequest) UpdateVaultMarketEntityUsdElectionRequest(updateVaultMarketEntityUsdElectionRequest UpdateVaultMarketEntityUsdElectionRequest) ApiUpdateVaultMarketEntityUsdElectionRequest {
+	r.updateVaultMarketEntityUsdElectionRequest = &updateVaultMarketEntityUsdElectionRequest
+	return r
+}
 
 func (r ApiUpdateVaultMarketEntityUsdElectionRequest) Execute() (*GetVaultMarketEntityByIdResponse, *http.Response, error) {
 	return r.ApiService.UpdateVaultMarketEntityUsdElectionExecute(r)
@@ -102494,9 +103137,12 @@ func (a *VaultMarketsApiService) UpdateVaultMarketEntityUsdElectionExecute(r Api
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateVaultMarketEntityUsdElectionRequest == nil {
+		return localVarReturnValue, nil, reportError("updateVaultMarketEntityUsdElectionRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -102512,6 +103158,8 @@ func (a *VaultMarketsApiService) UpdateVaultMarketEntityUsdElectionExecute(r Api
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateVaultMarketEntityUsdElectionRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -103248,8 +103896,13 @@ type ApiUpdateVaultMarketItemSellFromRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	inventoryItemId string
+	updateVaultMarketItemSellFromRequest *UpdateVaultMarketItemSellFromRequest
 }
 
+func (r ApiUpdateVaultMarketItemSellFromRequest) UpdateVaultMarketItemSellFromRequest(updateVaultMarketItemSellFromRequest UpdateVaultMarketItemSellFromRequest) ApiUpdateVaultMarketItemSellFromRequest {
+	r.updateVaultMarketItemSellFromRequest = &updateVaultMarketItemSellFromRequest
+	return r
+}
 
 func (r ApiUpdateVaultMarketItemSellFromRequest) Execute() (*GetVaultMarketItemLocationResponse, *http.Response, error) {
 	return r.ApiService.UpdateVaultMarketItemSellFromExecute(r)
@@ -103291,9 +103944,12 @@ func (a *VaultMarketsApiService) UpdateVaultMarketItemSellFromExecute(r ApiUpdat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateVaultMarketItemSellFromRequest == nil {
+		return localVarReturnValue, nil, reportError("updateVaultMarketItemSellFromRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -103309,6 +103965,8 @@ func (a *VaultMarketsApiService) UpdateVaultMarketItemSellFromExecute(r ApiUpdat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateVaultMarketItemSellFromRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -104350,8 +105008,13 @@ func (a *VaultMarketsApiService) UpdateVaultMarketPaperLeaderboardExecute(r ApiU
 type ApiUpdateVaultMarketPartnerMeRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	updateVaultMarketPartnerMeRequest *UpdateVaultMarketPartnerMeRequest
 }
 
+func (r ApiUpdateVaultMarketPartnerMeRequest) UpdateVaultMarketPartnerMeRequest(updateVaultMarketPartnerMeRequest UpdateVaultMarketPartnerMeRequest) ApiUpdateVaultMarketPartnerMeRequest {
+	r.updateVaultMarketPartnerMeRequest = &updateVaultMarketPartnerMeRequest
+	return r
+}
 
 func (r ApiUpdateVaultMarketPartnerMeRequest) Execute() (*UpdateVaultMarketPartnerMeResponse, *http.Response, error) {
 	return r.ApiService.UpdateVaultMarketPartnerMeExecute(r)
@@ -104392,7 +105055,7 @@ func (a *VaultMarketsApiService) UpdateVaultMarketPartnerMeExecute(r ApiUpdateVa
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -104408,6 +105071,8 @@ func (a *VaultMarketsApiService) UpdateVaultMarketPartnerMeExecute(r ApiUpdateVa
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateVaultMarketPartnerMeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -105783,8 +106448,13 @@ func (a *VaultMarketsApiService) UpdateVaultMarketSetGoalExecute(r ApiUpdateVaul
 type ApiUpdateVaultMarketSettingRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
+	updateVaultMarketSettingRequest *UpdateVaultMarketSettingRequest
 }
 
+func (r ApiUpdateVaultMarketSettingRequest) UpdateVaultMarketSettingRequest(updateVaultMarketSettingRequest UpdateVaultMarketSettingRequest) ApiUpdateVaultMarketSettingRequest {
+	r.updateVaultMarketSettingRequest = &updateVaultMarketSettingRequest
+	return r
+}
 
 func (r ApiUpdateVaultMarketSettingRequest) Execute() (*GetVaultMarketSettingResponse, *http.Response, error) {
 	return r.ApiService.UpdateVaultMarketSettingExecute(r)
@@ -105825,7 +106495,7 @@ func (a *VaultMarketsApiService) UpdateVaultMarketSettingExecute(r ApiUpdateVaul
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -105841,6 +106511,8 @@ func (a *VaultMarketsApiService) UpdateVaultMarketSettingExecute(r ApiUpdateVaul
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateVaultMarketSettingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -106102,8 +106774,13 @@ type ApiUpdateVaultMarketSupplyDepositRequest struct {
 	ctx context.Context
 	ApiService *VaultMarketsApiService
 	id string
+	updateVaultMarketSupplyDepositRequest *UpdateVaultMarketSupplyDepositRequest
 }
 
+func (r ApiUpdateVaultMarketSupplyDepositRequest) UpdateVaultMarketSupplyDepositRequest(updateVaultMarketSupplyDepositRequest UpdateVaultMarketSupplyDepositRequest) ApiUpdateVaultMarketSupplyDepositRequest {
+	r.updateVaultMarketSupplyDepositRequest = &updateVaultMarketSupplyDepositRequest
+	return r
+}
 
 func (r ApiUpdateVaultMarketSupplyDepositRequest) Execute() (*UpdateVaultMarketSupplyDepositResponse, *http.Response, error) {
 	return r.ApiService.UpdateVaultMarketSupplyDepositExecute(r)
@@ -106145,9 +106822,12 @@ func (a *VaultMarketsApiService) UpdateVaultMarketSupplyDepositExecute(r ApiUpda
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateVaultMarketSupplyDepositRequest == nil {
+		return localVarReturnValue, nil, reportError("updateVaultMarketSupplyDepositRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -106163,6 +106843,8 @@ func (a *VaultMarketsApiService) UpdateVaultMarketSupplyDepositExecute(r ApiUpda
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateVaultMarketSupplyDepositRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

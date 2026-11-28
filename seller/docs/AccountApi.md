@@ -9,16 +9,20 @@ Method | HTTP request | Description
 [**CreateAccountLogoutAll**](AccountApi.md#CreateAccountLogoutAll) | **Post** /v1/account/logout-all | Revoke every browser auth session for this user.
 [**CreateAccountReconfirmDeletion**](AccountApi.md#CreateAccountReconfirmDeletion) | **Post** /v1/account/reconfirm-deletion | Confirm again a deletion paused because the account was in use.
 [**CreateAccountRequestDeletion**](AccountApi.md#CreateAccountRequestDeletion) | **Post** /v1/account/request-deletion | Schedule account deletion after a grace period. Requires confirmEmail.
+[**CreateAuthSessionSignOut**](AccountApi.md#CreateAuthSessionSignOut) | **Post** /v1/auth/sessions/sign-out | Sign out several sessions at once.
 [**DeleteAuthSession**](AccountApi.md#DeleteAuthSession) | **Delete** /v1/auth/sessions | Revoke all active browser sessions.
 [**DeleteAuthSessionBySessionId**](AccountApi.md#DeleteAuthSessionBySessionId) | **Delete** /v1/auth/sessions/{sessionId} | Revoke a single browser session by id.
 [**DeleteConnectedApp**](AccountApi.md#DeleteConnectedApp) | **Delete** /v1/connected-apps/{grantId} | Disconnect a third-party app. Its tokens stop working immediately.
 [**GetAccountClosureChecklist**](AccountApi.md#GetAccountClosureChecklist) | **Get** /v1/account/closure-checklist | What closing the account will and will not do, before you request it.
 [**GetAccountDeletionStatus**](AccountApi.md#GetAccountDeletionStatus) | **Get** /v1/account/deletion-status | Get the currently-pending deletion request, if any.
 [**GetAccountIdentityVerification**](AccountApi.md#GetAccountIdentityVerification) | **Get** /v1/account/identity-verification | Your identity verification: one status for the whole account, read by every feature that needs ID.
+[**GetAccountNotificationPreference**](AccountApi.md#GetAccountNotificationPreference) | **Get** /v1/account/notification-preferences | Which notifications reach you, per event and channel (email, push, in-app).
+[**GetAccountSignInIdentity**](AccountApi.md#GetAccountSignInIdentity) | **Get** /v1/account/sign-in-identity | How you sign in (Atlas): linked providers, password, passkeys, two-step.
 [**GetMe**](AccountApi.md#GetMe) | **Get** /v1/me | Identity check — authenticated user + PAT scopes + account state.
 [**GetMembership**](AccountApi.md#GetMembership) | **Get** /v1/membership | The caller&#39;s Crossly One membership status and benefits.
-[**ListAuthSessions**](AccountApi.md#ListAuthSessions) | **Get** /v1/auth/sessions | List active browser auth sessions.
-[**ListConnectedApps**](AccountApi.md#ListConnectedApps) | **Get** /v1/connected-apps | List third-party OAuth apps with access to this account.
+[**ListAuthSessions**](AccountApi.md#ListAuthSessions) | **Get** /v1/auth/sessions | List, search and filter your sign-in sessions.
+[**ListConnectedApps**](AccountApi.md#ListConnectedApps) | **Get** /v1/connected-apps | List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
+[**UpdateAccountNotificationPreference**](AccountApi.md#UpdateAccountNotificationPreference) | **Put** /v1/account/notification-preferences | Turn notifications on or off per event and channel (email, push, in-app).
 
 
 
@@ -205,7 +209,7 @@ Other parameters are passed through a pointer to a apiCreateAccountLogoutAllRequ
 
 ## CreateAccountReconfirmDeletion
 
-> CreateAccountReconfirmDeletionResponse CreateAccountReconfirmDeletion(ctx).Execute()
+> CreateAccountReconfirmDeletionResponse CreateAccountReconfirmDeletion(ctx).CreateAccountReconfirmDeletionRequest(createAccountReconfirmDeletionRequest).Execute()
 
 Confirm again a deletion paused because the account was in use.
 
@@ -222,10 +226,11 @@ import (
 )
 
 func main() {
+    createAccountReconfirmDeletionRequest := *openapiclient.NewCreateAccountReconfirmDeletionRequest() // CreateAccountReconfirmDeletionRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccountApi.CreateAccountReconfirmDeletion(context.Background()).Execute()
+    resp, r, err := apiClient.AccountApi.CreateAccountReconfirmDeletion(context.Background()).CreateAccountReconfirmDeletionRequest(createAccountReconfirmDeletionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AccountApi.CreateAccountReconfirmDeletion``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -237,12 +242,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateAccountReconfirmDeletionRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAccountReconfirmDeletionRequest** | **CreateAccountReconfirmDeletionRequest** |  | 
 
 ### Return type
 
@@ -254,7 +263,7 @@ Other parameters are passed through a pointer to a apiCreateAccountReconfirmDele
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -263,7 +272,7 @@ Other parameters are passed through a pointer to a apiCreateAccountReconfirmDele
 
 ## CreateAccountRequestDeletion
 
-> CreateAccountRequestDeletionResponse CreateAccountRequestDeletion(ctx).Execute()
+> CreateAccountRequestDeletionResponse CreateAccountRequestDeletion(ctx).CreateAccountRequestDeletionRequest(createAccountRequestDeletionRequest).Execute()
 
 Schedule account deletion after a grace period. Requires confirmEmail.
 
@@ -280,10 +289,11 @@ import (
 )
 
 func main() {
+    createAccountRequestDeletionRequest := *openapiclient.NewCreateAccountRequestDeletionRequest() // CreateAccountRequestDeletionRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccountApi.CreateAccountRequestDeletion(context.Background()).Execute()
+    resp, r, err := apiClient.AccountApi.CreateAccountRequestDeletion(context.Background()).CreateAccountRequestDeletionRequest(createAccountRequestDeletionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AccountApi.CreateAccountRequestDeletion``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -295,12 +305,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateAccountRequestDeletionRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAccountRequestDeletionRequest** | **CreateAccountRequestDeletionRequest** |  | 
 
 ### Return type
 
@@ -312,7 +326,70 @@ Other parameters are passed through a pointer to a apiCreateAccountRequestDeleti
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## CreateAuthSessionSignOut
+
+> CreateAuthSessionSignOutResponse CreateAuthSessionSignOut(ctx).CreateAuthSessionSignOutRequest(createAuthSessionSignOutRequest).Execute()
+
+Sign out several sessions at once.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    createAuthSessionSignOutRequest := *openapiclient.NewCreateAuthSessionSignOutRequest([]string{"SessionIds_example"}) // CreateAuthSessionSignOutRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountApi.CreateAuthSessionSignOut(context.Background()).CreateAuthSessionSignOutRequest(createAuthSessionSignOutRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountApi.CreateAuthSessionSignOut``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateAuthSessionSignOut`: CreateAuthSessionSignOutResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountApi.CreateAuthSessionSignOut`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateAuthSessionSignOutRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAuthSessionSignOutRequest** | **CreateAuthSessionSignOutRequest** |  | 
+
+### Return type
+
+**CreateAuthSessionSignOutResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -687,6 +764,122 @@ Other parameters are passed through a pointer to a apiGetAccountIdentityVerifica
 [[Back to README]](../README.md)
 
 
+## GetAccountNotificationPreference
+
+> GetAccountNotificationPreferenceResponse GetAccountNotificationPreference(ctx).Execute()
+
+Which notifications reach you, per event and channel (email, push, in-app).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountApi.GetAccountNotificationPreference(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountApi.GetAccountNotificationPreference``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetAccountNotificationPreference`: GetAccountNotificationPreferenceResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountApi.GetAccountNotificationPreference`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetAccountNotificationPreferenceRequest struct via the builder pattern
+
+
+### Return type
+
+**GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetAccountSignInIdentity
+
+> GetAccountSignInIdentityResponse GetAccountSignInIdentity(ctx).Execute()
+
+How you sign in (Atlas): linked providers, password, passkeys, two-step.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountApi.GetAccountSignInIdentity(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountApi.GetAccountSignInIdentity``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetAccountSignInIdentity`: GetAccountSignInIdentityResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountApi.GetAccountSignInIdentity`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetAccountSignInIdentityRequest struct via the builder pattern
+
+
+### Return type
+
+**GetAccountSignInIdentityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## GetMe
 
 > GetMeResponse GetMe(ctx).Execute()
@@ -807,9 +1000,9 @@ Other parameters are passed through a pointer to a apiGetMembershipRequest struc
 
 ## ListAuthSessions
 
-> ListAuthSessionsResponse ListAuthSessions(ctx).Execute()
+> ListAuthSessionsResponse ListAuthSessions(ctx).Q(q).Status(status).DeviceType(deviceType).From(from).To(to).Page(page).Limit(limit).Execute()
 
-List active browser auth sessions.
+List, search and filter your sign-in sessions.
 
 ### Example
 
@@ -824,10 +1017,17 @@ import (
 )
 
 func main() {
+    q := "q_example" // string |  (optional)
+    status := "status_example" // string |  (optional)
+    deviceType := "deviceType_example" // string |  (optional)
+    from := "from_example" // string |  (optional)
+    to := "to_example" // string |  (optional)
+    page := int32(56) // int32 |  (optional)
+    limit := int32(56) // int32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccountApi.ListAuthSessions(context.Background()).Execute()
+    resp, r, err := apiClient.AccountApi.ListAuthSessions(context.Background()).Q(q).Status(status).DeviceType(deviceType).From(from).To(to).Page(page).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `AccountApi.ListAuthSessions``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -839,12 +1039,22 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListAuthSessionsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string** |  | 
+ **status** | **string** |  | 
+ **deviceType** | **string** |  | 
+ **from** | **string** |  | 
+ **to** | **string** |  | 
+ **page** | **int32** |  | 
+ **limit** | **int32** |  | 
 
 ### Return type
 
@@ -867,7 +1077,7 @@ Other parameters are passed through a pointer to a apiListAuthSessionsRequest st
 
 > ListConnectedAppsResponse ListConnectedApps(ctx).Execute()
 
-List third-party OAuth apps with access to this account.
+List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
 
 ### Example
 
@@ -915,6 +1125,69 @@ Other parameters are passed through a pointer to a apiListConnectedAppsRequest s
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateAccountNotificationPreference
+
+> GetAccountNotificationPreferenceResponse UpdateAccountNotificationPreference(ctx).UpdateAccountNotificationPreferenceRequest(updateAccountNotificationPreferenceRequest).Execute()
+
+Turn notifications on or off per event and channel (email, push, in-app).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    updateAccountNotificationPreferenceRequest := *openapiclient.NewUpdateAccountNotificationPreferenceRequest([]openapiclient.UpdateAccountNotificationPreferenceRequestChanges{*openapiclient.NewUpdateAccountNotificationPreferenceRequestChanges("EventId_example", "Channel_example", false)}) // UpdateAccountNotificationPreferenceRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.AccountApi.UpdateAccountNotificationPreference(context.Background()).UpdateAccountNotificationPreferenceRequest(updateAccountNotificationPreferenceRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `AccountApi.UpdateAccountNotificationPreference``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateAccountNotificationPreference`: GetAccountNotificationPreferenceResponse
+    fmt.Fprintf(os.Stdout, "Response from `AccountApi.UpdateAccountNotificationPreference`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateAccountNotificationPreferenceRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAccountNotificationPreferenceRequest** | **UpdateAccountNotificationPreferenceRequest** |  | 
+
+### Return type
+
+**GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

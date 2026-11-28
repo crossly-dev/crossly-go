@@ -30,8 +30,13 @@ type BrandDropsApiService service
 type ApiCreateBrandDropRequest struct {
 	ctx context.Context
 	ApiService *BrandDropsApiService
+	createBrandDropRequest *CreateBrandDropRequest
 }
 
+func (r ApiCreateBrandDropRequest) CreateBrandDropRequest(createBrandDropRequest CreateBrandDropRequest) ApiCreateBrandDropRequest {
+	r.createBrandDropRequest = &createBrandDropRequest
+	return r
+}
 
 func (r ApiCreateBrandDropRequest) Execute() (*BrandDropResponse, *http.Response, error) {
 	return r.ApiService.CreateBrandDropExecute(r)
@@ -70,9 +75,12 @@ func (a *BrandDropsApiService) CreateBrandDropExecute(r ApiCreateBrandDropReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createBrandDropRequest == nil {
+		return localVarReturnValue, nil, reportError("createBrandDropRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +96,8 @@ func (a *BrandDropsApiService) CreateBrandDropExecute(r ApiCreateBrandDropReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBrandDropRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -666,8 +676,18 @@ func (a *BrandDropsApiService) ListBrandDropListingsExecute(r ApiListBrandDropLi
 type ApiListBrandDropsRequest struct {
 	ctx context.Context
 	ApiService *BrandDropsApiService
+	status *string
+	limit *float32
 }
 
+func (r ApiListBrandDropsRequest) Status(status string) ApiListBrandDropsRequest {
+	r.status = &status
+	return r
+}
+func (r ApiListBrandDropsRequest) Limit(limit float32) ApiListBrandDropsRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListBrandDropsRequest) Execute() (*ListBrandDropsResponse, *http.Response, error) {
 	return r.ApiService.ListBrandDropsExecute(r)
@@ -707,6 +727,12 @@ func (a *BrandDropsApiService) ListBrandDropsExecute(r ApiListBrandDropsRequest)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.status != nil {
+		localVarQueryParams.Add("status", parameterToString(*r.status, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -824,8 +850,13 @@ type ApiUpdateBrandDropRequest struct {
 	ctx context.Context
 	ApiService *BrandDropsApiService
 	id string
+	updateBrandDropRequest *UpdateBrandDropRequest
 }
 
+func (r ApiUpdateBrandDropRequest) UpdateBrandDropRequest(updateBrandDropRequest UpdateBrandDropRequest) ApiUpdateBrandDropRequest {
+	r.updateBrandDropRequest = &updateBrandDropRequest
+	return r
+}
 
 func (r ApiUpdateBrandDropRequest) Execute() (*BrandDropResponse, *http.Response, error) {
 	return r.ApiService.UpdateBrandDropExecute(r)
@@ -869,7 +900,7 @@ func (a *BrandDropsApiService) UpdateBrandDropExecute(r ApiUpdateBrandDropReques
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -885,6 +916,8 @@ func (a *BrandDropsApiService) UpdateBrandDropExecute(r ApiUpdateBrandDropReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateBrandDropRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -985,8 +1018,13 @@ type ApiUpdateBrandDropListingRequest struct {
 	ctx context.Context
 	ApiService *BrandDropsApiService
 	id string
+	updateBrandDropListingRequest *UpdateBrandDropListingRequest
 }
 
+func (r ApiUpdateBrandDropListingRequest) UpdateBrandDropListingRequest(updateBrandDropListingRequest UpdateBrandDropListingRequest) ApiUpdateBrandDropListingRequest {
+	r.updateBrandDropListingRequest = &updateBrandDropListingRequest
+	return r
+}
 
 func (r ApiUpdateBrandDropListingRequest) Execute() (*ListBrandDropListingsResponse, *http.Response, error) {
 	return r.ApiService.UpdateBrandDropListingExecute(r)
@@ -1028,9 +1066,12 @@ func (a *BrandDropsApiService) UpdateBrandDropListingExecute(r ApiUpdateBrandDro
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateBrandDropListingRequest == nil {
+		return localVarReturnValue, nil, reportError("updateBrandDropListingRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1046,6 +1087,8 @@ func (a *BrandDropsApiService) UpdateBrandDropListingExecute(r ApiUpdateBrandDro
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateBrandDropListingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

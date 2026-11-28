@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 ## CreateWorldExperienceGallery
 
-> WorldExperienceGalleryResponse CreateWorldExperienceGallery(ctx, experienceId).Execute()
+> WorldExperienceGalleryResponse CreateWorldExperienceGallery(ctx, experienceId).CreateWorldExperienceGalleryRequest(createWorldExperienceGalleryRequest).Execute()
 
 Add an uploaded screenshot or video (your own upload's publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game's page once approved.
 
@@ -35,10 +35,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceGalleryRequest := *openapiclient.NewCreateWorldExperienceGalleryRequest("Kind_example", "Url_example") // CreateWorldExperienceGalleryRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsGalleryApi.CreateWorldExperienceGallery(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsGalleryApi.CreateWorldExperienceGallery(context.Background(), experienceId).CreateWorldExperienceGalleryRequest(createWorldExperienceGalleryRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsGalleryApi.CreateWorldExperienceGallery``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -64,6 +65,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceGalle
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceGalleryRequest** | **CreateWorldExperienceGalleryRequest** |  | 
 
 ### Return type
 
@@ -75,7 +77,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -84,7 +86,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperienceGalleryUploadUrl
 
-> CreateWorldExperienceGalleryUploadUrlResponse CreateWorldExperienceGalleryUploadUrl(ctx, experienceId).Execute()
+> CreateWorldExperienceGalleryUploadUrlResponse CreateWorldExperienceGalleryUploadUrl(ctx, experienceId).CreateWorldExperienceGalleryUploadUrlRequest(createWorldExperienceGalleryUploadUrlRequest).Execute()
 
 A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
 
@@ -102,10 +104,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceGalleryUploadUrlRequest := *openapiclient.NewCreateWorldExperienceGalleryUploadUrlRequest("Kind_example", "FileName_example", "ContentType_example", float32(123)) // CreateWorldExperienceGalleryUploadUrlRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsGalleryApi.CreateWorldExperienceGalleryUploadUrl(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsGalleryApi.CreateWorldExperienceGalleryUploadUrl(context.Background(), experienceId).CreateWorldExperienceGalleryUploadUrlRequest(createWorldExperienceGalleryUploadUrlRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsGalleryApi.CreateWorldExperienceGalleryUploadUrl``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -131,6 +134,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceGalle
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceGalleryUploadUrlRequest** | **CreateWorldExperienceGalleryUploadUrlRequest** |  | 
 
 ### Return type
 
@@ -142,7 +146,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -288,7 +292,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceGallery
 
-> WorldExperienceGalleryResponse UpdateWorldExperienceGallery(ctx, experienceId, mediaId).Execute()
+> WorldExperienceGalleryResponse UpdateWorldExperienceGallery(ctx, experienceId, mediaId).UpdateWorldExperienceGalleryRequest(updateWorldExperienceGalleryRequest).Execute()
 
 Change an item's caption (filtered; an approved item with a new caption goes back to review).
 
@@ -307,10 +311,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     mediaId := "mediaId_example" // string | 
+    updateWorldExperienceGalleryRequest := *openapiclient.NewUpdateWorldExperienceGalleryRequest() // UpdateWorldExperienceGalleryRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsGalleryApi.UpdateWorldExperienceGallery(context.Background(), experienceId, mediaId).Execute()
+    resp, r, err := apiClient.WorldsGalleryApi.UpdateWorldExperienceGallery(context.Background(), experienceId, mediaId).UpdateWorldExperienceGalleryRequest(updateWorldExperienceGalleryRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsGalleryApi.UpdateWorldExperienceGallery``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -338,6 +343,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateWorldExperienceGalleryRequest** | **UpdateWorldExperienceGalleryRequest** |  | 
 
 ### Return type
 
@@ -349,7 +355,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -358,7 +364,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceGalleryOrder
 
-> UpdateWorldExperienceGalleryRoleResponse UpdateWorldExperienceGalleryOrder(ctx, experienceId).Execute()
+> UpdateWorldExperienceGalleryRoleResponse UpdateWorldExperienceGalleryOrder(ctx, experienceId).CreateListingByIdRequest(createListingByIdRequest).Execute()
 
 Set the order on the game's page: the ids you list first, the rest after in their current order.
 
@@ -376,10 +382,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createListingByIdRequest := *openapiclient.NewCreateListingByIdRequest([]string{"Ids_example"}) // CreateListingByIdRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsGalleryApi.UpdateWorldExperienceGalleryOrder(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsGalleryApi.UpdateWorldExperienceGalleryOrder(context.Background(), experienceId).CreateListingByIdRequest(createListingByIdRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsGalleryApi.UpdateWorldExperienceGalleryOrder``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -405,6 +412,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldExperienceGalle
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createListingByIdRequest** | **CreateListingByIdRequest** |  | 
 
 ### Return type
 
@@ -416,7 +424,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -425,7 +433,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceGalleryRole
 
-> UpdateWorldExperienceGalleryRoleResponse UpdateWorldExperienceGalleryRole(ctx, experienceId, mediaId).Execute()
+> UpdateWorldExperienceGalleryRoleResponse UpdateWorldExperienceGalleryRole(ctx, experienceId, mediaId).UpdateWorldExperienceGalleryRoleRequest(updateWorldExperienceGalleryRoleRequest).Execute()
 
 Make an item the game's icon or thumbnail (an image), its trailer (a video), or put it back in the gallery. The previous holder of that role goes back to the gallery.
 
@@ -444,10 +452,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     mediaId := "mediaId_example" // string | 
+    updateWorldExperienceGalleryRoleRequest := *openapiclient.NewUpdateWorldExperienceGalleryRoleRequest("Role_example") // UpdateWorldExperienceGalleryRoleRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsGalleryApi.UpdateWorldExperienceGalleryRole(context.Background(), experienceId, mediaId).Execute()
+    resp, r, err := apiClient.WorldsGalleryApi.UpdateWorldExperienceGalleryRole(context.Background(), experienceId, mediaId).UpdateWorldExperienceGalleryRoleRequest(updateWorldExperienceGalleryRoleRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsGalleryApi.UpdateWorldExperienceGalleryRole``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -475,6 +484,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateWorldExperienceGalleryRoleRequest** | **UpdateWorldExperienceGalleryRoleRequest** |  | 
 
 ### Return type
 
@@ -486,7 +496,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -495,7 +505,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceGalleryTrailerUrl
 
-> WorldExperienceGalleryResponse UpdateWorldExperienceGalleryTrailerUrl(ctx, experienceId).Execute()
+> WorldExperienceGalleryResponse UpdateWorldExperienceGalleryTrailerUrl(ctx, experienceId).UpdateWorldExperienceGalleryTrailerUrlRequest(updateWorldExperienceGalleryTrailerUrlRequest).Execute()
 
 Set the game's trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
 
@@ -513,10 +523,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    updateWorldExperienceGalleryTrailerUrlRequest := *openapiclient.NewUpdateWorldExperienceGalleryTrailerUrlRequest("Url_example") // UpdateWorldExperienceGalleryTrailerUrlRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsGalleryApi.UpdateWorldExperienceGalleryTrailerUrl(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsGalleryApi.UpdateWorldExperienceGalleryTrailerUrl(context.Background(), experienceId).UpdateWorldExperienceGalleryTrailerUrlRequest(updateWorldExperienceGalleryTrailerUrlRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsGalleryApi.UpdateWorldExperienceGalleryTrailerUrl``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -542,6 +553,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldExperienceGalle
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldExperienceGalleryTrailerUrlRequest** | **UpdateWorldExperienceGalleryTrailerUrlRequest** |  | 
 
 ### Return type
 
@@ -553,7 +565,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 ## CreateBuyerMonitor
 
-> ListBuyerMonitorsItem CreateBuyerMonitor(ctx).Execute()
+> ListBuyerMonitorsItem CreateBuyerMonitor(ctx).CreateBuyerMonitorRequest(createBuyerMonitorRequest).Execute()
 
 Watch a search, and be told when it matches.
 
@@ -33,10 +33,11 @@ import (
 )
 
 func main() {
+    createBuyerMonitorRequest := *openapiclient.NewCreateBuyerMonitorRequest("Name_example", "Kind_example") // CreateBuyerMonitorRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerMonitorsApi.CreateBuyerMonitor(context.Background()).Execute()
+    resp, r, err := apiClient.BuyerMonitorsApi.CreateBuyerMonitor(context.Background()).CreateBuyerMonitorRequest(createBuyerMonitorRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerMonitorsApi.CreateBuyerMonitor``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -48,12 +49,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateBuyerMonitorRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerMonitorRequest** | **CreateBuyerMonitorRequest** |  | 
 
 ### Return type
 
@@ -65,7 +70,7 @@ Other parameters are passed through a pointer to a apiCreateBuyerMonitorRequest 
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -266,7 +271,7 @@ Other parameters are passed through a pointer to a apiListBuyerMonitorsRequest s
 
 ## UpdateBuyerMonitor
 
-> ListBuyerMonitorsItem UpdateBuyerMonitor(ctx, id).Execute()
+> ListBuyerMonitorsItem UpdateBuyerMonitor(ctx, id).UpdateBuyerMonitorRequest(updateBuyerMonitorRequest).Execute()
 
 Pause, resume or rename a monitor.
 
@@ -284,10 +289,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateBuyerMonitorRequest := *openapiclient.NewUpdateBuyerMonitorRequest() // UpdateBuyerMonitorRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerMonitorsApi.UpdateBuyerMonitor(context.Background(), id).Execute()
+    resp, r, err := apiClient.BuyerMonitorsApi.UpdateBuyerMonitor(context.Background(), id).UpdateBuyerMonitorRequest(updateBuyerMonitorRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerMonitorsApi.UpdateBuyerMonitor``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -313,6 +319,7 @@ Other parameters are passed through a pointer to a apiUpdateBuyerMonitorRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateBuyerMonitorRequest** | **UpdateBuyerMonitorRequest** |  | 
 
 ### Return type
 
@@ -324,7 +331,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

@@ -30,8 +30,13 @@ type FundingApiService service
 type ApiCreateFundingApplyRequest struct {
 	ctx context.Context
 	ApiService *FundingApiService
+	createFundingApplyRequest *CreateFundingApplyRequest
 }
 
+func (r ApiCreateFundingApplyRequest) CreateFundingApplyRequest(createFundingApplyRequest CreateFundingApplyRequest) ApiCreateFundingApplyRequest {
+	r.createFundingApplyRequest = &createFundingApplyRequest
+	return r
+}
 
 func (r ApiCreateFundingApplyRequest) Execute() (*CreateFundingApplyResponse, *http.Response, error) {
 	return r.ApiService.CreateFundingApplyExecute(r)
@@ -70,9 +75,12 @@ func (a *FundingApiService) CreateFundingApplyExecute(r ApiCreateFundingApplyReq
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createFundingApplyRequest == nil {
+		return localVarReturnValue, nil, reportError("createFundingApplyRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +96,8 @@ func (a *FundingApiService) CreateFundingApplyExecute(r ApiCreateFundingApplyReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createFundingApplyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -187,8 +197,13 @@ func (a *FundingApiService) CreateFundingApplyExecute(r ApiCreateFundingApplyReq
 type ApiCreateFundingDrawRequest struct {
 	ctx context.Context
 	ApiService *FundingApiService
+	createFundingDrawRequest *CreateFundingDrawRequest
 }
 
+func (r ApiCreateFundingDrawRequest) CreateFundingDrawRequest(createFundingDrawRequest CreateFundingDrawRequest) ApiCreateFundingDrawRequest {
+	r.createFundingDrawRequest = &createFundingDrawRequest
+	return r
+}
 
 func (r ApiCreateFundingDrawRequest) Execute() (*CreateFundingDrawResponse, *http.Response, error) {
 	return r.ApiService.CreateFundingDrawExecute(r)
@@ -227,9 +242,12 @@ func (a *FundingApiService) CreateFundingDrawExecute(r ApiCreateFundingDrawReque
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createFundingDrawRequest == nil {
+		return localVarReturnValue, nil, reportError("createFundingDrawRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -245,6 +263,8 @@ func (a *FundingApiService) CreateFundingDrawExecute(r ApiCreateFundingDrawReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createFundingDrawRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -345,8 +365,13 @@ type ApiCreateFundingDrawApproveRequest struct {
 	ctx context.Context
 	ApiService *FundingApiService
 	id string
+	noteRequest *NoteRequest
 }
 
+func (r ApiCreateFundingDrawApproveRequest) NoteRequest(noteRequest NoteRequest) ApiCreateFundingDrawApproveRequest {
+	r.noteRequest = &noteRequest
+	return r
+}
 
 func (r ApiCreateFundingDrawApproveRequest) Execute() (*CreateFundingDrawRejectResponse, *http.Response, error) {
 	return r.ApiService.CreateFundingDrawApproveExecute(r)
@@ -390,7 +415,7 @@ func (a *FundingApiService) CreateFundingDrawApproveExecute(r ApiCreateFundingDr
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -406,6 +431,8 @@ func (a *FundingApiService) CreateFundingDrawApproveExecute(r ApiCreateFundingDr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.noteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -505,8 +532,13 @@ func (a *FundingApiService) CreateFundingDrawApproveExecute(r ApiCreateFundingDr
 type ApiCreateFundingDrawQuoteRequest struct {
 	ctx context.Context
 	ApiService *FundingApiService
+	createFundingDrawQuoteRequest *CreateFundingDrawQuoteRequest
 }
 
+func (r ApiCreateFundingDrawQuoteRequest) CreateFundingDrawQuoteRequest(createFundingDrawQuoteRequest CreateFundingDrawQuoteRequest) ApiCreateFundingDrawQuoteRequest {
+	r.createFundingDrawQuoteRequest = &createFundingDrawQuoteRequest
+	return r
+}
 
 func (r ApiCreateFundingDrawQuoteRequest) Execute() (*CreateFundingDrawQuoteResponse, *http.Response, error) {
 	return r.ApiService.CreateFundingDrawQuoteExecute(r)
@@ -545,9 +577,12 @@ func (a *FundingApiService) CreateFundingDrawQuoteExecute(r ApiCreateFundingDraw
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createFundingDrawQuoteRequest == nil {
+		return localVarReturnValue, nil, reportError("createFundingDrawQuoteRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -563,6 +598,8 @@ func (a *FundingApiService) CreateFundingDrawQuoteExecute(r ApiCreateFundingDraw
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createFundingDrawQuoteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -663,8 +700,13 @@ type ApiCreateFundingDrawRejectRequest struct {
 	ctx context.Context
 	ApiService *FundingApiService
 	id string
+	noteRequest *NoteRequest
 }
 
+func (r ApiCreateFundingDrawRejectRequest) NoteRequest(noteRequest NoteRequest) ApiCreateFundingDrawRejectRequest {
+	r.noteRequest = &noteRequest
+	return r
+}
 
 func (r ApiCreateFundingDrawRejectRequest) Execute() (*CreateFundingDrawRejectResponse, *http.Response, error) {
 	return r.ApiService.CreateFundingDrawRejectExecute(r)
@@ -708,7 +750,7 @@ func (a *FundingApiService) CreateFundingDrawRejectExecute(r ApiCreateFundingDra
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -724,6 +766,8 @@ func (a *FundingApiService) CreateFundingDrawRejectExecute(r ApiCreateFundingDra
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.noteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -823,8 +867,13 @@ func (a *FundingApiService) CreateFundingDrawRejectExecute(r ApiCreateFundingDra
 type ApiCreateFundingDrawUseRequest struct {
 	ctx context.Context
 	ApiService *FundingApiService
+	createFundingDrawUseRequest *CreateFundingDrawUseRequest
 }
 
+func (r ApiCreateFundingDrawUseRequest) CreateFundingDrawUseRequest(createFundingDrawUseRequest CreateFundingDrawUseRequest) ApiCreateFundingDrawUseRequest {
+	r.createFundingDrawUseRequest = &createFundingDrawUseRequest
+	return r
+}
 
 func (r ApiCreateFundingDrawUseRequest) Execute() (*CreateFundingDrawUseResponse, *http.Response, error) {
 	return r.ApiService.CreateFundingDrawUseExecute(r)
@@ -863,9 +912,12 @@ func (a *FundingApiService) CreateFundingDrawUseExecute(r ApiCreateFundingDrawUs
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createFundingDrawUseRequest == nil {
+		return localVarReturnValue, nil, reportError("createFundingDrawUseRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -881,6 +933,8 @@ func (a *FundingApiService) CreateFundingDrawUseExecute(r ApiCreateFundingDrawUs
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createFundingDrawUseRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -980,8 +1034,13 @@ func (a *FundingApiService) CreateFundingDrawUseExecute(r ApiCreateFundingDrawUs
 type ApiCreateFundingInvoiceFileRequest struct {
 	ctx context.Context
 	ApiService *FundingApiService
+	createFundingInvoiceFileRequest *CreateFundingInvoiceFileRequest
 }
 
+func (r ApiCreateFundingInvoiceFileRequest) CreateFundingInvoiceFileRequest(createFundingInvoiceFileRequest CreateFundingInvoiceFileRequest) ApiCreateFundingInvoiceFileRequest {
+	r.createFundingInvoiceFileRequest = &createFundingInvoiceFileRequest
+	return r
+}
 
 func (r ApiCreateFundingInvoiceFileRequest) Execute() (*CreateFundingInvoiceFileResponse, *http.Response, error) {
 	return r.ApiService.CreateFundingInvoiceFileExecute(r)
@@ -1020,9 +1079,12 @@ func (a *FundingApiService) CreateFundingInvoiceFileExecute(r ApiCreateFundingIn
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createFundingInvoiceFileRequest == nil {
+		return localVarReturnValue, nil, reportError("createFundingInvoiceFileRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1038,6 +1100,8 @@ func (a *FundingApiService) CreateFundingInvoiceFileExecute(r ApiCreateFundingIn
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createFundingInvoiceFileRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1137,8 +1201,13 @@ func (a *FundingApiService) CreateFundingInvoiceFileExecute(r ApiCreateFundingIn
 type ApiCreateFundingPayCrosslyFeeRequest struct {
 	ctx context.Context
 	ApiService *FundingApiService
+	createFundingPayCrosslyFeeRequest *CreateFundingPayCrosslyFeeRequest
 }
 
+func (r ApiCreateFundingPayCrosslyFeeRequest) CreateFundingPayCrosslyFeeRequest(createFundingPayCrosslyFeeRequest CreateFundingPayCrosslyFeeRequest) ApiCreateFundingPayCrosslyFeeRequest {
+	r.createFundingPayCrosslyFeeRequest = &createFundingPayCrosslyFeeRequest
+	return r
+}
 
 func (r ApiCreateFundingPayCrosslyFeeRequest) Execute() (*CreateFundingPayCrosslyFeeResponse, *http.Response, error) {
 	return r.ApiService.CreateFundingPayCrosslyFeeExecute(r)
@@ -1177,9 +1246,12 @@ func (a *FundingApiService) CreateFundingPayCrosslyFeeExecute(r ApiCreateFunding
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createFundingPayCrosslyFeeRequest == nil {
+		return localVarReturnValue, nil, reportError("createFundingPayCrosslyFeeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1195,6 +1267,8 @@ func (a *FundingApiService) CreateFundingPayCrosslyFeeExecute(r ApiCreateFunding
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createFundingPayCrosslyFeeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1294,8 +1368,13 @@ func (a *FundingApiService) CreateFundingPayCrosslyFeeExecute(r ApiCreateFunding
 type ApiCreateFundingPayShippingLabelRequest struct {
 	ctx context.Context
 	ApiService *FundingApiService
+	createFundingPayShippingLabelRequest *CreateFundingPayShippingLabelRequest
 }
 
+func (r ApiCreateFundingPayShippingLabelRequest) CreateFundingPayShippingLabelRequest(createFundingPayShippingLabelRequest CreateFundingPayShippingLabelRequest) ApiCreateFundingPayShippingLabelRequest {
+	r.createFundingPayShippingLabelRequest = &createFundingPayShippingLabelRequest
+	return r
+}
 
 func (r ApiCreateFundingPayShippingLabelRequest) Execute() (*CreateFundingPayShippingLabelResponse, *http.Response, error) {
 	return r.ApiService.CreateFundingPayShippingLabelExecute(r)
@@ -1334,9 +1413,12 @@ func (a *FundingApiService) CreateFundingPayShippingLabelExecute(r ApiCreateFund
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createFundingPayShippingLabelRequest == nil {
+		return localVarReturnValue, nil, reportError("createFundingPayShippingLabelRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1352,6 +1434,8 @@ func (a *FundingApiService) CreateFundingPayShippingLabelExecute(r ApiCreateFund
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createFundingPayShippingLabelRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1451,8 +1535,13 @@ func (a *FundingApiService) CreateFundingPayShippingLabelExecute(r ApiCreateFund
 type ApiCreateFundingPayVaultFeeRequest struct {
 	ctx context.Context
 	ApiService *FundingApiService
+	createFundingPayVaultFeeRequest *CreateFundingPayVaultFeeRequest
 }
 
+func (r ApiCreateFundingPayVaultFeeRequest) CreateFundingPayVaultFeeRequest(createFundingPayVaultFeeRequest CreateFundingPayVaultFeeRequest) ApiCreateFundingPayVaultFeeRequest {
+	r.createFundingPayVaultFeeRequest = &createFundingPayVaultFeeRequest
+	return r
+}
 
 func (r ApiCreateFundingPayVaultFeeRequest) Execute() (*CreateFundingPayVaultFeeResponse, *http.Response, error) {
 	return r.ApiService.CreateFundingPayVaultFeeExecute(r)
@@ -1491,9 +1580,12 @@ func (a *FundingApiService) CreateFundingPayVaultFeeExecute(r ApiCreateFundingPa
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createFundingPayVaultFeeRequest == nil {
+		return localVarReturnValue, nil, reportError("createFundingPayVaultFeeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1509,6 +1601,8 @@ func (a *FundingApiService) CreateFundingPayVaultFeeExecute(r ApiCreateFundingPa
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createFundingPayVaultFeeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1608,8 +1702,13 @@ func (a *FundingApiService) CreateFundingPayVaultFeeExecute(r ApiCreateFundingPa
 type ApiCreateFundingPoolStakeRequest struct {
 	ctx context.Context
 	ApiService *FundingApiService
+	createFundingPoolStakeRequest *CreateFundingPoolStakeRequest
 }
 
+func (r ApiCreateFundingPoolStakeRequest) CreateFundingPoolStakeRequest(createFundingPoolStakeRequest CreateFundingPoolStakeRequest) ApiCreateFundingPoolStakeRequest {
+	r.createFundingPoolStakeRequest = &createFundingPoolStakeRequest
+	return r
+}
 
 func (r ApiCreateFundingPoolStakeRequest) Execute() (*CreateFundingPoolStakeResponse, *http.Response, error) {
 	return r.ApiService.CreateFundingPoolStakeExecute(r)
@@ -1648,9 +1747,12 @@ func (a *FundingApiService) CreateFundingPoolStakeExecute(r ApiCreateFundingPool
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createFundingPoolStakeRequest == nil {
+		return localVarReturnValue, nil, reportError("createFundingPoolStakeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1666,6 +1768,8 @@ func (a *FundingApiService) CreateFundingPoolStakeExecute(r ApiCreateFundingPool
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createFundingPoolStakeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1765,8 +1869,13 @@ func (a *FundingApiService) CreateFundingPoolStakeExecute(r ApiCreateFundingPool
 type ApiCreateFundingPoolUnstakeRequest struct {
 	ctx context.Context
 	ApiService *FundingApiService
+	createFundingPoolUnstakeRequest *CreateFundingPoolUnstakeRequest
 }
 
+func (r ApiCreateFundingPoolUnstakeRequest) CreateFundingPoolUnstakeRequest(createFundingPoolUnstakeRequest CreateFundingPoolUnstakeRequest) ApiCreateFundingPoolUnstakeRequest {
+	r.createFundingPoolUnstakeRequest = &createFundingPoolUnstakeRequest
+	return r
+}
 
 func (r ApiCreateFundingPoolUnstakeRequest) Execute() (*FundingPoolResponse, *http.Response, error) {
 	return r.ApiService.CreateFundingPoolUnstakeExecute(r)
@@ -1805,9 +1914,12 @@ func (a *FundingApiService) CreateFundingPoolUnstakeExecute(r ApiCreateFundingPo
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createFundingPoolUnstakeRequest == nil {
+		return localVarReturnValue, nil, reportError("createFundingPoolUnstakeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1823,6 +1935,8 @@ func (a *FundingApiService) CreateFundingPoolUnstakeExecute(r ApiCreateFundingPo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createFundingPoolUnstakeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2240,8 +2354,13 @@ func (a *FundingApiService) CreateFundingPoolWaitlistExecute(r ApiCreateFundingP
 type ApiCreateFundingRepayRequest struct {
 	ctx context.Context
 	ApiService *FundingApiService
+	createFundingRepayRequest *CreateFundingRepayRequest
 }
 
+func (r ApiCreateFundingRepayRequest) CreateFundingRepayRequest(createFundingRepayRequest CreateFundingRepayRequest) ApiCreateFundingRepayRequest {
+	r.createFundingRepayRequest = &createFundingRepayRequest
+	return r
+}
 
 func (r ApiCreateFundingRepayRequest) Execute() (*CreateFundingRepayResponse, *http.Response, error) {
 	return r.ApiService.CreateFundingRepayExecute(r)
@@ -2280,9 +2399,12 @@ func (a *FundingApiService) CreateFundingRepayExecute(r ApiCreateFundingRepayReq
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createFundingRepayRequest == nil {
+		return localVarReturnValue, nil, reportError("createFundingRepayRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2298,6 +2420,8 @@ func (a *FundingApiService) CreateFundingRepayExecute(r ApiCreateFundingRepayReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createFundingRepayRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2916,6 +3040,163 @@ func (a *FundingApiService) GetFundingDrawInvoiceExecute(r ApiGetFundingDrawInvo
 
 	localVarPath := localBasePath + "/v1/funding/draws/{id}/invoice"
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGetFundingInvoiceAdvanceEligibilityRequest struct {
+	ctx context.Context
+	ApiService *FundingApiService
+}
+
+
+func (r ApiGetFundingInvoiceAdvanceEligibilityRequest) Execute() (*GetFundingInvoiceAdvanceEligibilityResponse, *http.Response, error) {
+	return r.ApiService.GetFundingInvoiceAdvanceEligibilityExecute(r)
+}
+
+/*
+GetFundingInvoiceAdvanceEligibility What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGetFundingInvoiceAdvanceEligibilityRequest
+*/
+func (a *FundingApiService) GetFundingInvoiceAdvanceEligibility(ctx context.Context) ApiGetFundingInvoiceAdvanceEligibilityRequest {
+	return ApiGetFundingInvoiceAdvanceEligibilityRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return GetFundingInvoiceAdvanceEligibilityResponse
+func (a *FundingApiService) GetFundingInvoiceAdvanceEligibilityExecute(r ApiGetFundingInvoiceAdvanceEligibilityRequest) (*GetFundingInvoiceAdvanceEligibilityResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetFundingInvoiceAdvanceEligibilityResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FundingApiService.GetFundingInvoiceAdvanceEligibility")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/funding/invoice-advance-eligibility"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -4293,8 +4574,13 @@ func (a *FundingApiService) ListFundingDrawsExecute(r ApiListFundingDrawsRequest
 type ApiListFundingReceiptsRequest struct {
 	ctx context.Context
 	ApiService *FundingApiService
+	limit *float32
 }
 
+func (r ApiListFundingReceiptsRequest) Limit(limit float32) ApiListFundingReceiptsRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListFundingReceiptsRequest) Execute() (*ListFundingReceiptsResponse, *http.Response, error) {
 	return r.ApiService.ListFundingReceiptsExecute(r)
@@ -4334,6 +4620,9 @@ func (a *FundingApiService) ListFundingReceiptsExecute(r ApiListFundingReceiptsR
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4607,8 +4896,13 @@ func (a *FundingApiService) ListFundingRepaymentsExecute(r ApiListFundingRepayme
 type ApiUpdateFundingAutorepayRequest struct {
 	ctx context.Context
 	ApiService *FundingApiService
+	updateFundingAutorepayRequest *UpdateFundingAutorepayRequest
 }
 
+func (r ApiUpdateFundingAutorepayRequest) UpdateFundingAutorepayRequest(updateFundingAutorepayRequest UpdateFundingAutorepayRequest) ApiUpdateFundingAutorepayRequest {
+	r.updateFundingAutorepayRequest = &updateFundingAutorepayRequest
+	return r
+}
 
 func (r ApiUpdateFundingAutorepayRequest) Execute() (*UpdateFundingAutorepayResponse, *http.Response, error) {
 	return r.ApiService.UpdateFundingAutorepayExecute(r)
@@ -4647,9 +4941,12 @@ func (a *FundingApiService) UpdateFundingAutorepayExecute(r ApiUpdateFundingAuto
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateFundingAutorepayRequest == nil {
+		return localVarReturnValue, nil, reportError("updateFundingAutorepayRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4665,6 +4962,8 @@ func (a *FundingApiService) UpdateFundingAutorepayExecute(r ApiUpdateFundingAuto
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateFundingAutorepayRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4764,8 +5063,13 @@ func (a *FundingApiService) UpdateFundingAutorepayExecute(r ApiUpdateFundingAuto
 type ApiUpdateFundingControlRequest struct {
 	ctx context.Context
 	ApiService *FundingApiService
+	updateFundingControlRequest *UpdateFundingControlRequest
 }
 
+func (r ApiUpdateFundingControlRequest) UpdateFundingControlRequest(updateFundingControlRequest UpdateFundingControlRequest) ApiUpdateFundingControlRequest {
+	r.updateFundingControlRequest = &updateFundingControlRequest
+	return r
+}
 
 func (r ApiUpdateFundingControlRequest) Execute() (*UpdateFundingControlResponse, *http.Response, error) {
 	return r.ApiService.UpdateFundingControlExecute(r)
@@ -4804,9 +5108,12 @@ func (a *FundingApiService) UpdateFundingControlExecute(r ApiUpdateFundingContro
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateFundingControlRequest == nil {
+		return localVarReturnValue, nil, reportError("updateFundingControlRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4822,6 +5129,8 @@ func (a *FundingApiService) UpdateFundingControlExecute(r ApiUpdateFundingContro
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateFundingControlRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4922,8 +5231,13 @@ type ApiUpdateFundingMemberRequest struct {
 	ctx context.Context
 	ApiService *FundingApiService
 	memberUserId string
+	updateFundingMemberRequest *UpdateFundingMemberRequest
 }
 
+func (r ApiUpdateFundingMemberRequest) UpdateFundingMemberRequest(updateFundingMemberRequest UpdateFundingMemberRequest) ApiUpdateFundingMemberRequest {
+	r.updateFundingMemberRequest = &updateFundingMemberRequest
+	return r
+}
 
 func (r ApiUpdateFundingMemberRequest) Execute() (*UpdateFundingMemberResponse, *http.Response, error) {
 	return r.ApiService.UpdateFundingMemberExecute(r)
@@ -4965,9 +5279,12 @@ func (a *FundingApiService) UpdateFundingMemberExecute(r ApiUpdateFundingMemberR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateFundingMemberRequest == nil {
+		return localVarReturnValue, nil, reportError("updateFundingMemberRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4983,6 +5300,8 @@ func (a *FundingApiService) UpdateFundingMemberExecute(r ApiUpdateFundingMemberR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateFundingMemberRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

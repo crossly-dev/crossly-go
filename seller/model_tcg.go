@@ -603,6 +603,97 @@ func (v *NullableCreateTcgCreatorGamePackOpenResponseDataCards) UnmarshalJSON(sr
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateTcgCreatorGameRequest struct for CreateTcgCreatorGameRequest
+type CreateTcgCreatorGameRequest struct {
+	Files []PathBase64 `json:"files"`
+}
+
+// NewCreateTcgCreatorGameRequest instantiates a new CreateTcgCreatorGameRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTcgCreatorGameRequest(files []PathBase64) *CreateTcgCreatorGameRequest {
+	this := CreateTcgCreatorGameRequest{}
+	this.Files = files
+	return &this
+}
+
+// NewCreateTcgCreatorGameRequestWithDefaults instantiates a new CreateTcgCreatorGameRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTcgCreatorGameRequestWithDefaults() *CreateTcgCreatorGameRequest {
+	this := CreateTcgCreatorGameRequest{}
+	return &this
+}
+
+// GetFiles returns the Files field value
+func (o *CreateTcgCreatorGameRequest) GetFiles() []PathBase64 {
+	if o == nil {
+		var ret []PathBase64
+		return ret
+	}
+
+	return o.Files
+}
+
+// GetFilesOk returns a tuple with the Files field value
+// and a boolean to check if the value has been set.
+func (o *CreateTcgCreatorGameRequest) GetFilesOk() ([]PathBase64, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Files, true
+}
+
+// SetFiles sets field value
+func (o *CreateTcgCreatorGameRequest) SetFiles(v []PathBase64) {
+	o.Files = v
+}
+
+func (o CreateTcgCreatorGameRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["files"] = o.Files
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTcgCreatorGameRequest struct {
+	value *CreateTcgCreatorGameRequest
+	isSet bool
+}
+
+func (v NullableCreateTcgCreatorGameRequest) Get() *CreateTcgCreatorGameRequest {
+	return v.value
+}
+
+func (v *NullableCreateTcgCreatorGameRequest) Set(val *CreateTcgCreatorGameRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTcgCreatorGameRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTcgCreatorGameRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTcgCreatorGameRequest(val *CreateTcgCreatorGameRequest) *NullableCreateTcgCreatorGameRequest {
+	return &NullableCreateTcgCreatorGameRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateTcgCreatorGameRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTcgCreatorGameRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateTcgCreatorGameResponse struct for CreateTcgCreatorGameResponse
 type CreateTcgCreatorGameResponse struct {
 	Data CreateTcgCreatorGameResponseData `json:"data"`
@@ -897,6 +988,282 @@ func (v NullableCreateTcgCreatorGameResponseData) MarshalJSON() ([]byte, error) 
 }
 
 func (v *NullableCreateTcgCreatorGameResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateTcgCreatorGameStarterRequest struct for CreateTcgCreatorGameStarterRequest
+type CreateTcgCreatorGameStarterRequest struct {
+	Key string `json:"key"`
+}
+
+// NewCreateTcgCreatorGameStarterRequest instantiates a new CreateTcgCreatorGameStarterRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTcgCreatorGameStarterRequest(key string) *CreateTcgCreatorGameStarterRequest {
+	this := CreateTcgCreatorGameStarterRequest{}
+	this.Key = key
+	return &this
+}
+
+// NewCreateTcgCreatorGameStarterRequestWithDefaults instantiates a new CreateTcgCreatorGameStarterRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTcgCreatorGameStarterRequestWithDefaults() *CreateTcgCreatorGameStarterRequest {
+	this := CreateTcgCreatorGameStarterRequest{}
+	return &this
+}
+
+// GetKey returns the Key field value
+func (o *CreateTcgCreatorGameStarterRequest) GetKey() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Key
+}
+
+// GetKeyOk returns a tuple with the Key field value
+// and a boolean to check if the value has been set.
+func (o *CreateTcgCreatorGameStarterRequest) GetKeyOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Key, true
+}
+
+// SetKey sets field value
+func (o *CreateTcgCreatorGameStarterRequest) SetKey(v string) {
+	o.Key = v
+}
+
+func (o CreateTcgCreatorGameStarterRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["key"] = o.Key
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTcgCreatorGameStarterRequest struct {
+	value *CreateTcgCreatorGameStarterRequest
+	isSet bool
+}
+
+func (v NullableCreateTcgCreatorGameStarterRequest) Get() *CreateTcgCreatorGameStarterRequest {
+	return v.value
+}
+
+func (v *NullableCreateTcgCreatorGameStarterRequest) Set(val *CreateTcgCreatorGameStarterRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTcgCreatorGameStarterRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTcgCreatorGameStarterRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTcgCreatorGameStarterRequest(val *CreateTcgCreatorGameStarterRequest) *NullableCreateTcgCreatorGameStarterRequest {
+	return &NullableCreateTcgCreatorGameStarterRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateTcgCreatorGameStarterRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTcgCreatorGameStarterRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateTcgDeckRequest struct for CreateTcgDeckRequest
+type CreateTcgDeckRequest struct {
+	Name string `json:"name"`
+	Boss string `json:"boss"`
+	Cards []string `json:"cards"`
+	Id *string `json:"id,omitempty"`
+}
+
+// NewCreateTcgDeckRequest instantiates a new CreateTcgDeckRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTcgDeckRequest(name string, boss string, cards []string) *CreateTcgDeckRequest {
+	this := CreateTcgDeckRequest{}
+	this.Name = name
+	this.Boss = boss
+	this.Cards = cards
+	return &this
+}
+
+// NewCreateTcgDeckRequestWithDefaults instantiates a new CreateTcgDeckRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTcgDeckRequestWithDefaults() *CreateTcgDeckRequest {
+	this := CreateTcgDeckRequest{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateTcgDeckRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateTcgDeckRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateTcgDeckRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetBoss returns the Boss field value
+func (o *CreateTcgDeckRequest) GetBoss() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Boss
+}
+
+// GetBossOk returns a tuple with the Boss field value
+// and a boolean to check if the value has been set.
+func (o *CreateTcgDeckRequest) GetBossOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Boss, true
+}
+
+// SetBoss sets field value
+func (o *CreateTcgDeckRequest) SetBoss(v string) {
+	o.Boss = v
+}
+
+// GetCards returns the Cards field value
+func (o *CreateTcgDeckRequest) GetCards() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Cards
+}
+
+// GetCardsOk returns a tuple with the Cards field value
+// and a boolean to check if the value has been set.
+func (o *CreateTcgDeckRequest) GetCardsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Cards, true
+}
+
+// SetCards sets field value
+func (o *CreateTcgDeckRequest) SetCards(v []string) {
+	o.Cards = v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *CreateTcgDeckRequest) GetId() string {
+	if o == nil || o.Id == nil {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateTcgDeckRequest) GetIdOk() (*string, bool) {
+	if o == nil || o.Id == nil {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *CreateTcgDeckRequest) HasId() bool {
+	if o != nil && o.Id != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *CreateTcgDeckRequest) SetId(v string) {
+	o.Id = &v
+}
+
+func (o CreateTcgDeckRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["boss"] = o.Boss
+	}
+	if true {
+		toSerialize["cards"] = o.Cards
+	}
+	if o.Id != nil {
+		toSerialize["id"] = o.Id
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTcgDeckRequest struct {
+	value *CreateTcgDeckRequest
+	isSet bool
+}
+
+func (v NullableCreateTcgDeckRequest) Get() *CreateTcgDeckRequest {
+	return v.value
+}
+
+func (v *NullableCreateTcgDeckRequest) Set(val *CreateTcgDeckRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTcgDeckRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTcgDeckRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTcgDeckRequest(val *CreateTcgDeckRequest) *NullableCreateTcgDeckRequest {
+	return &NullableCreateTcgDeckRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateTcgDeckRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTcgDeckRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1282,6 +1649,188 @@ func (v NullableCreateTcgDeckResponseData) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableCreateTcgDeckResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateTcgMatchActRequest struct for CreateTcgMatchActRequest
+type CreateTcgMatchActRequest struct {
+	Action CreateTcgMatchActRequestAction `json:"action"`
+}
+
+// NewCreateTcgMatchActRequest instantiates a new CreateTcgMatchActRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTcgMatchActRequest(action CreateTcgMatchActRequestAction) *CreateTcgMatchActRequest {
+	this := CreateTcgMatchActRequest{}
+	this.Action = action
+	return &this
+}
+
+// NewCreateTcgMatchActRequestWithDefaults instantiates a new CreateTcgMatchActRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTcgMatchActRequestWithDefaults() *CreateTcgMatchActRequest {
+	this := CreateTcgMatchActRequest{}
+	return &this
+}
+
+// GetAction returns the Action field value
+func (o *CreateTcgMatchActRequest) GetAction() CreateTcgMatchActRequestAction {
+	if o == nil {
+		var ret CreateTcgMatchActRequestAction
+		return ret
+	}
+
+	return o.Action
+}
+
+// GetActionOk returns a tuple with the Action field value
+// and a boolean to check if the value has been set.
+func (o *CreateTcgMatchActRequest) GetActionOk() (*CreateTcgMatchActRequestAction, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Action, true
+}
+
+// SetAction sets field value
+func (o *CreateTcgMatchActRequest) SetAction(v CreateTcgMatchActRequestAction) {
+	o.Action = v
+}
+
+func (o CreateTcgMatchActRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["action"] = o.Action
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTcgMatchActRequest struct {
+	value *CreateTcgMatchActRequest
+	isSet bool
+}
+
+func (v NullableCreateTcgMatchActRequest) Get() *CreateTcgMatchActRequest {
+	return v.value
+}
+
+func (v *NullableCreateTcgMatchActRequest) Set(val *CreateTcgMatchActRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTcgMatchActRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTcgMatchActRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTcgMatchActRequest(val *CreateTcgMatchActRequest) *NullableCreateTcgMatchActRequest {
+	return &NullableCreateTcgMatchActRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateTcgMatchActRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTcgMatchActRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateTcgMatchActRequestAction struct for CreateTcgMatchActRequestAction
+type CreateTcgMatchActRequestAction struct {
+	T string `json:"t"`
+}
+
+// NewCreateTcgMatchActRequestAction instantiates a new CreateTcgMatchActRequestAction object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTcgMatchActRequestAction(t string) *CreateTcgMatchActRequestAction {
+	this := CreateTcgMatchActRequestAction{}
+	this.T = t
+	return &this
+}
+
+// NewCreateTcgMatchActRequestActionWithDefaults instantiates a new CreateTcgMatchActRequestAction object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTcgMatchActRequestActionWithDefaults() *CreateTcgMatchActRequestAction {
+	this := CreateTcgMatchActRequestAction{}
+	return &this
+}
+
+// GetT returns the T field value
+func (o *CreateTcgMatchActRequestAction) GetT() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.T
+}
+
+// GetTOk returns a tuple with the T field value
+// and a boolean to check if the value has been set.
+func (o *CreateTcgMatchActRequestAction) GetTOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.T, true
+}
+
+// SetT sets field value
+func (o *CreateTcgMatchActRequestAction) SetT(v string) {
+	o.T = v
+}
+
+func (o CreateTcgMatchActRequestAction) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["t"] = o.T
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTcgMatchActRequestAction struct {
+	value *CreateTcgMatchActRequestAction
+	isSet bool
+}
+
+func (v NullableCreateTcgMatchActRequestAction) Get() *CreateTcgMatchActRequestAction {
+	return v.value
+}
+
+func (v *NullableCreateTcgMatchActRequestAction) Set(val *CreateTcgMatchActRequestAction) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTcgMatchActRequestAction) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTcgMatchActRequestAction) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTcgMatchActRequestAction(val *CreateTcgMatchActRequestAction) *NullableCreateTcgMatchActRequestAction {
+	return &NullableCreateTcgMatchActRequestAction{value: val, isSet: true}
+}
+
+func (v NullableCreateTcgMatchActRequestAction) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTcgMatchActRequestAction) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1921,16 +2470,107 @@ func (v *NullableCreateTcgQueueResponseData) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateTcgStarterRequest struct for CreateTcgStarterRequest
+type CreateTcgStarterRequest struct {
+	Faction string `json:"faction"`
+}
+
+// NewCreateTcgStarterRequest instantiates a new CreateTcgStarterRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTcgStarterRequest(faction string) *CreateTcgStarterRequest {
+	this := CreateTcgStarterRequest{}
+	this.Faction = faction
+	return &this
+}
+
+// NewCreateTcgStarterRequestWithDefaults instantiates a new CreateTcgStarterRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTcgStarterRequestWithDefaults() *CreateTcgStarterRequest {
+	this := CreateTcgStarterRequest{}
+	return &this
+}
+
+// GetFaction returns the Faction field value
+func (o *CreateTcgStarterRequest) GetFaction() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Faction
+}
+
+// GetFactionOk returns a tuple with the Faction field value
+// and a boolean to check if the value has been set.
+func (o *CreateTcgStarterRequest) GetFactionOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Faction, true
+}
+
+// SetFaction sets field value
+func (o *CreateTcgStarterRequest) SetFaction(v string) {
+	o.Faction = v
+}
+
+func (o CreateTcgStarterRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["faction"] = o.Faction
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTcgStarterRequest struct {
+	value *CreateTcgStarterRequest
+	isSet bool
+}
+
+func (v NullableCreateTcgStarterRequest) Get() *CreateTcgStarterRequest {
+	return v.value
+}
+
+func (v *NullableCreateTcgStarterRequest) Set(val *CreateTcgStarterRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTcgStarterRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTcgStarterRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTcgStarterRequest(val *CreateTcgStarterRequest) *NullableCreateTcgStarterRequest {
+	return &NullableCreateTcgStarterRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateTcgStarterRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTcgStarterRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateTcgStarterResponse struct for CreateTcgStarterResponse
 type CreateTcgStarterResponse struct {
-	Data CreateTcgStarterResponseData `json:"data"`
+	Data DeckIdRequest `json:"data"`
 }
 
 // NewCreateTcgStarterResponse instantiates a new CreateTcgStarterResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateTcgStarterResponse(data CreateTcgStarterResponseData) *CreateTcgStarterResponse {
+func NewCreateTcgStarterResponse(data DeckIdRequest) *CreateTcgStarterResponse {
 	this := CreateTcgStarterResponse{}
 	this.Data = data
 	return &this
@@ -1945,9 +2585,9 @@ func NewCreateTcgStarterResponseWithDefaults() *CreateTcgStarterResponse {
 }
 
 // GetData returns the Data field value
-func (o *CreateTcgStarterResponse) GetData() CreateTcgStarterResponseData {
+func (o *CreateTcgStarterResponse) GetData() DeckIdRequest {
 	if o == nil {
-		var ret CreateTcgStarterResponseData
+		var ret DeckIdRequest
 		return ret
 	}
 
@@ -1956,7 +2596,7 @@ func (o *CreateTcgStarterResponse) GetData() CreateTcgStarterResponseData {
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *CreateTcgStarterResponse) GetDataOk() (*CreateTcgStarterResponseData, bool) {
+func (o *CreateTcgStarterResponse) GetDataOk() (*DeckIdRequest, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -1964,7 +2604,7 @@ func (o *CreateTcgStarterResponse) GetDataOk() (*CreateTcgStarterResponseData, b
 }
 
 // SetData sets field value
-func (o *CreateTcgStarterResponse) SetData(v CreateTcgStarterResponseData) {
+func (o *CreateTcgStarterResponse) SetData(v DeckIdRequest) {
 	o.Data = v
 }
 
@@ -2012,93 +2652,346 @@ func (v *NullableCreateTcgStarterResponse) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
-// CreateTcgStarterResponseData struct for CreateTcgStarterResponseData
-type CreateTcgStarterResponseData struct {
-	DeckId string `json:"deckId"`
+// CreateTcgTableRequest struct for CreateTcgTableRequest
+type CreateTcgTableRequest struct {
+	Starter *string `json:"starter,omitempty"`
 }
 
-// NewCreateTcgStarterResponseData instantiates a new CreateTcgStarterResponseData object
+// NewCreateTcgTableRequest instantiates a new CreateTcgTableRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateTcgStarterResponseData(deckId string) *CreateTcgStarterResponseData {
-	this := CreateTcgStarterResponseData{}
-	this.DeckId = deckId
+func NewCreateTcgTableRequest() *CreateTcgTableRequest {
+	this := CreateTcgTableRequest{}
 	return &this
 }
 
-// NewCreateTcgStarterResponseDataWithDefaults instantiates a new CreateTcgStarterResponseData object
+// NewCreateTcgTableRequestWithDefaults instantiates a new CreateTcgTableRequest object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewCreateTcgStarterResponseDataWithDefaults() *CreateTcgStarterResponseData {
-	this := CreateTcgStarterResponseData{}
+func NewCreateTcgTableRequestWithDefaults() *CreateTcgTableRequest {
+	this := CreateTcgTableRequest{}
 	return &this
 }
 
-// GetDeckId returns the DeckId field value
-func (o *CreateTcgStarterResponseData) GetDeckId() string {
+// GetStarter returns the Starter field value if set, zero value otherwise.
+func (o *CreateTcgTableRequest) GetStarter() string {
+	if o == nil || o.Starter == nil {
+		var ret string
+		return ret
+	}
+	return *o.Starter
+}
+
+// GetStarterOk returns a tuple with the Starter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateTcgTableRequest) GetStarterOk() (*string, bool) {
+	if o == nil || o.Starter == nil {
+		return nil, false
+	}
+	return o.Starter, true
+}
+
+// HasStarter returns a boolean if a field has been set.
+func (o *CreateTcgTableRequest) HasStarter() bool {
+	if o != nil && o.Starter != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStarter gets a reference to the given string and assigns it to the Starter field.
+func (o *CreateTcgTableRequest) SetStarter(v string) {
+	o.Starter = &v
+}
+
+func (o CreateTcgTableRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Starter != nil {
+		toSerialize["starter"] = o.Starter
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateTcgTableRequest struct {
+	value *CreateTcgTableRequest
+	isSet bool
+}
+
+func (v NullableCreateTcgTableRequest) Get() *CreateTcgTableRequest {
+	return v.value
+}
+
+func (v *NullableCreateTcgTableRequest) Set(val *CreateTcgTableRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateTcgTableRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateTcgTableRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateTcgTableRequest(val *CreateTcgTableRequest) *NullableCreateTcgTableRequest {
+	return &NullableCreateTcgTableRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateTcgTableRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateTcgTableRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateTcgTournamentRequest struct for CreateTcgTournamentRequest
+type CreateTcgTournamentRequest struct {
+	Name string `json:"name"`
+	TopCut interface{} `json:"topCut,omitempty"`
+	RoundMinutes *float32 `json:"roundMinutes,omitempty"`
+	MaxPlayers *float32 `json:"maxPlayers,omitempty"`
+	StartsAt NullableString `json:"startsAt,omitempty"`
+}
+
+// NewCreateTcgTournamentRequest instantiates a new CreateTcgTournamentRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateTcgTournamentRequest(name string) *CreateTcgTournamentRequest {
+	this := CreateTcgTournamentRequest{}
+	this.Name = name
+	return &this
+}
+
+// NewCreateTcgTournamentRequestWithDefaults instantiates a new CreateTcgTournamentRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateTcgTournamentRequestWithDefaults() *CreateTcgTournamentRequest {
+	this := CreateTcgTournamentRequest{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateTcgTournamentRequest) GetName() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.DeckId
+	return o.Name
 }
 
-// GetDeckIdOk returns a tuple with the DeckId field value
+// GetNameOk returns a tuple with the Name field value
 // and a boolean to check if the value has been set.
-func (o *CreateTcgStarterResponseData) GetDeckIdOk() (*string, bool) {
+func (o *CreateTcgTournamentRequest) GetNameOk() (*string, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return &o.DeckId, true
+	return &o.Name, true
 }
 
-// SetDeckId sets field value
-func (o *CreateTcgStarterResponseData) SetDeckId(v string) {
-	o.DeckId = v
+// SetName sets field value
+func (o *CreateTcgTournamentRequest) SetName(v string) {
+	o.Name = v
 }
 
-func (o CreateTcgStarterResponseData) MarshalJSON() ([]byte, error) {
+// GetTopCut returns the TopCut field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTcgTournamentRequest) GetTopCut() interface{} {
+	if o == nil  {
+		var ret interface{}
+		return ret
+	}
+	return o.TopCut
+}
+
+// GetTopCutOk returns a tuple with the TopCut field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTcgTournamentRequest) GetTopCutOk() (*interface{}, bool) {
+	if o == nil || o.TopCut == nil {
+		return nil, false
+	}
+	return &o.TopCut, true
+}
+
+// HasTopCut returns a boolean if a field has been set.
+func (o *CreateTcgTournamentRequest) HasTopCut() bool {
+	if o != nil && o.TopCut != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTopCut gets a reference to the given interface{} and assigns it to the TopCut field.
+func (o *CreateTcgTournamentRequest) SetTopCut(v interface{}) {
+	o.TopCut = v
+}
+
+// GetRoundMinutes returns the RoundMinutes field value if set, zero value otherwise.
+func (o *CreateTcgTournamentRequest) GetRoundMinutes() float32 {
+	if o == nil || o.RoundMinutes == nil {
+		var ret float32
+		return ret
+	}
+	return *o.RoundMinutes
+}
+
+// GetRoundMinutesOk returns a tuple with the RoundMinutes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateTcgTournamentRequest) GetRoundMinutesOk() (*float32, bool) {
+	if o == nil || o.RoundMinutes == nil {
+		return nil, false
+	}
+	return o.RoundMinutes, true
+}
+
+// HasRoundMinutes returns a boolean if a field has been set.
+func (o *CreateTcgTournamentRequest) HasRoundMinutes() bool {
+	if o != nil && o.RoundMinutes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRoundMinutes gets a reference to the given float32 and assigns it to the RoundMinutes field.
+func (o *CreateTcgTournamentRequest) SetRoundMinutes(v float32) {
+	o.RoundMinutes = &v
+}
+
+// GetMaxPlayers returns the MaxPlayers field value if set, zero value otherwise.
+func (o *CreateTcgTournamentRequest) GetMaxPlayers() float32 {
+	if o == nil || o.MaxPlayers == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MaxPlayers
+}
+
+// GetMaxPlayersOk returns a tuple with the MaxPlayers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateTcgTournamentRequest) GetMaxPlayersOk() (*float32, bool) {
+	if o == nil || o.MaxPlayers == nil {
+		return nil, false
+	}
+	return o.MaxPlayers, true
+}
+
+// HasMaxPlayers returns a boolean if a field has been set.
+func (o *CreateTcgTournamentRequest) HasMaxPlayers() bool {
+	if o != nil && o.MaxPlayers != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxPlayers gets a reference to the given float32 and assigns it to the MaxPlayers field.
+func (o *CreateTcgTournamentRequest) SetMaxPlayers(v float32) {
+	o.MaxPlayers = &v
+}
+
+// GetStartsAt returns the StartsAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTcgTournamentRequest) GetStartsAt() string {
+	if o == nil || o.StartsAt.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StartsAt.Get()
+}
+
+// GetStartsAtOk returns a tuple with the StartsAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTcgTournamentRequest) GetStartsAtOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StartsAt.Get(), o.StartsAt.IsSet()
+}
+
+// HasStartsAt returns a boolean if a field has been set.
+func (o *CreateTcgTournamentRequest) HasStartsAt() bool {
+	if o != nil && o.StartsAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStartsAt gets a reference to the given NullableString and assigns it to the StartsAt field.
+func (o *CreateTcgTournamentRequest) SetStartsAt(v string) {
+	o.StartsAt.Set(&v)
+}
+// SetStartsAtNil sets the value for StartsAt to be an explicit nil
+func (o *CreateTcgTournamentRequest) SetStartsAtNil() {
+	o.StartsAt.Set(nil)
+}
+
+// UnsetStartsAt ensures that no value is present for StartsAt, not even an explicit nil
+func (o *CreateTcgTournamentRequest) UnsetStartsAt() {
+	o.StartsAt.Unset()
+}
+
+func (o CreateTcgTournamentRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
-		toSerialize["deckId"] = o.DeckId
+		toSerialize["name"] = o.Name
+	}
+	if o.TopCut != nil {
+		toSerialize["topCut"] = o.TopCut
+	}
+	if o.RoundMinutes != nil {
+		toSerialize["roundMinutes"] = o.RoundMinutes
+	}
+	if o.MaxPlayers != nil {
+		toSerialize["maxPlayers"] = o.MaxPlayers
+	}
+	if o.StartsAt.IsSet() {
+		toSerialize["startsAt"] = o.StartsAt.Get()
 	}
 	return json.Marshal(toSerialize)
 }
 
-type NullableCreateTcgStarterResponseData struct {
-	value *CreateTcgStarterResponseData
+type NullableCreateTcgTournamentRequest struct {
+	value *CreateTcgTournamentRequest
 	isSet bool
 }
 
-func (v NullableCreateTcgStarterResponseData) Get() *CreateTcgStarterResponseData {
+func (v NullableCreateTcgTournamentRequest) Get() *CreateTcgTournamentRequest {
 	return v.value
 }
 
-func (v *NullableCreateTcgStarterResponseData) Set(val *CreateTcgStarterResponseData) {
+func (v *NullableCreateTcgTournamentRequest) Set(val *CreateTcgTournamentRequest) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableCreateTcgStarterResponseData) IsSet() bool {
+func (v NullableCreateTcgTournamentRequest) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableCreateTcgStarterResponseData) Unset() {
+func (v *NullableCreateTcgTournamentRequest) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableCreateTcgStarterResponseData(val *CreateTcgStarterResponseData) *NullableCreateTcgStarterResponseData {
-	return &NullableCreateTcgStarterResponseData{value: val, isSet: true}
+func NewNullableCreateTcgTournamentRequest(val *CreateTcgTournamentRequest) *NullableCreateTcgTournamentRequest {
+	return &NullableCreateTcgTournamentRequest{value: val, isSet: true}
 }
 
-func (v NullableCreateTcgStarterResponseData) MarshalJSON() ([]byte, error) {
+func (v NullableCreateTcgTournamentRequest) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableCreateTcgStarterResponseData) UnmarshalJSON(src []byte) error {
+func (v *NullableCreateTcgTournamentRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

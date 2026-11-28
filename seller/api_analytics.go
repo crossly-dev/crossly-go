@@ -670,8 +670,13 @@ func (a *AnalyticsApiService) DeleteAnalyticExperimentExecute(r ApiDeleteAnalyti
 type ApiGetAnalyticBookkeepingRequest struct {
 	ctx context.Context
 	ApiService *AnalyticsApiService
+	year *float32
 }
 
+func (r ApiGetAnalyticBookkeepingRequest) Year(year float32) ApiGetAnalyticBookkeepingRequest {
+	r.year = &year
+	return r
+}
 
 func (r ApiGetAnalyticBookkeepingRequest) Execute() (*GetAnalyticBookkeepingResponse, *http.Response, error) {
 	return r.ApiService.GetAnalyticBookkeepingExecute(r)
@@ -711,6 +716,9 @@ func (a *AnalyticsApiService) GetAnalyticBookkeepingExecute(r ApiGetAnalyticBook
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.year != nil {
+		localVarQueryParams.Add("year", parameterToString(*r.year, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1196,8 +1204,33 @@ func (a *AnalyticsApiService) GetAnalyticCompareExecute(r ApiGetAnalyticCompareR
 type ApiGetAnalyticDashboardRequest struct {
 	ctx context.Context
 	ApiService *AnalyticsApiService
+	range_ *string
+	startDate *string
+	endDate *string
+	labels *string
+	tz *string
 }
 
+func (r ApiGetAnalyticDashboardRequest) Range_(range_ string) ApiGetAnalyticDashboardRequest {
+	r.range_ = &range_
+	return r
+}
+func (r ApiGetAnalyticDashboardRequest) StartDate(startDate string) ApiGetAnalyticDashboardRequest {
+	r.startDate = &startDate
+	return r
+}
+func (r ApiGetAnalyticDashboardRequest) EndDate(endDate string) ApiGetAnalyticDashboardRequest {
+	r.endDate = &endDate
+	return r
+}
+func (r ApiGetAnalyticDashboardRequest) Labels(labels string) ApiGetAnalyticDashboardRequest {
+	r.labels = &labels
+	return r
+}
+func (r ApiGetAnalyticDashboardRequest) Tz(tz string) ApiGetAnalyticDashboardRequest {
+	r.tz = &tz
+	return r
+}
 
 func (r ApiGetAnalyticDashboardRequest) Execute() (*GetAnalyticDashboardResponse, *http.Response, error) {
 	return r.ApiService.GetAnalyticDashboardExecute(r)
@@ -1237,6 +1270,21 @@ func (a *AnalyticsApiService) GetAnalyticDashboardExecute(r ApiGetAnalyticDashbo
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.range_ != nil {
+		localVarQueryParams.Add("range", parameterToString(*r.range_, ""))
+	}
+	if r.startDate != nil {
+		localVarQueryParams.Add("startDate", parameterToString(*r.startDate, ""))
+	}
+	if r.endDate != nil {
+		localVarQueryParams.Add("endDate", parameterToString(*r.endDate, ""))
+	}
+	if r.labels != nil {
+		localVarQueryParams.Add("labels", parameterToString(*r.labels, ""))
+	}
+	if r.tz != nil {
+		localVarQueryParams.Add("tz", parameterToString(*r.tz, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1963,8 +2011,28 @@ func (a *AnalyticsApiService) GetAnalyticInventoryExecute(r ApiGetAnalyticInvent
 type ApiGetAnalyticItemRequest struct {
 	ctx context.Context
 	ApiService *AnalyticsApiService
+	page *float32
+	limit *float32
+	sortBy *string
+	sortOrder *string
 }
 
+func (r ApiGetAnalyticItemRequest) Page(page float32) ApiGetAnalyticItemRequest {
+	r.page = &page
+	return r
+}
+func (r ApiGetAnalyticItemRequest) Limit(limit float32) ApiGetAnalyticItemRequest {
+	r.limit = &limit
+	return r
+}
+func (r ApiGetAnalyticItemRequest) SortBy(sortBy string) ApiGetAnalyticItemRequest {
+	r.sortBy = &sortBy
+	return r
+}
+func (r ApiGetAnalyticItemRequest) SortOrder(sortOrder string) ApiGetAnalyticItemRequest {
+	r.sortOrder = &sortOrder
+	return r
+}
 
 func (r ApiGetAnalyticItemRequest) Execute() (*GetAnalyticItemResponse, *http.Response, error) {
 	return r.ApiService.GetAnalyticItemExecute(r)
@@ -2004,6 +2072,18 @@ func (a *AnalyticsApiService) GetAnalyticItemExecute(r ApiGetAnalyticItemRequest
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		localVarQueryParams.Add("page", parameterToString(*r.page, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
+	if r.sortBy != nil {
+		localVarQueryParams.Add("sortBy", parameterToString(*r.sortBy, ""))
+	}
+	if r.sortOrder != nil {
+		localVarQueryParams.Add("sortOrder", parameterToString(*r.sortOrder, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

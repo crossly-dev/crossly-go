@@ -14,6 +14,97 @@ import (
 	"encoding/json"
 )
 
+// CreateGamePackBreakPickRequest struct for CreateGamePackBreakPickRequest
+type CreateGamePackBreakPickRequest struct {
+	Index float32 `json:"index"`
+}
+
+// NewCreateGamePackBreakPickRequest instantiates a new CreateGamePackBreakPickRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateGamePackBreakPickRequest(index float32) *CreateGamePackBreakPickRequest {
+	this := CreateGamePackBreakPickRequest{}
+	this.Index = index
+	return &this
+}
+
+// NewCreateGamePackBreakPickRequestWithDefaults instantiates a new CreateGamePackBreakPickRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateGamePackBreakPickRequestWithDefaults() *CreateGamePackBreakPickRequest {
+	this := CreateGamePackBreakPickRequest{}
+	return &this
+}
+
+// GetIndex returns the Index field value
+func (o *CreateGamePackBreakPickRequest) GetIndex() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Index
+}
+
+// GetIndexOk returns a tuple with the Index field value
+// and a boolean to check if the value has been set.
+func (o *CreateGamePackBreakPickRequest) GetIndexOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Index, true
+}
+
+// SetIndex sets field value
+func (o *CreateGamePackBreakPickRequest) SetIndex(v float32) {
+	o.Index = v
+}
+
+func (o CreateGamePackBreakPickRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["index"] = o.Index
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateGamePackBreakPickRequest struct {
+	value *CreateGamePackBreakPickRequest
+	isSet bool
+}
+
+func (v NullableCreateGamePackBreakPickRequest) Get() *CreateGamePackBreakPickRequest {
+	return v.value
+}
+
+func (v *NullableCreateGamePackBreakPickRequest) Set(val *CreateGamePackBreakPickRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateGamePackBreakPickRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateGamePackBreakPickRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateGamePackBreakPickRequest(val *CreateGamePackBreakPickRequest) *NullableCreateGamePackBreakPickRequest {
+	return &NullableCreateGamePackBreakPickRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateGamePackBreakPickRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateGamePackBreakPickRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateGamePackBreakPickResponse struct for CreateGamePackBreakPickResponse
 type CreateGamePackBreakPickResponse struct {
 	Data CreateGamePackBreakPickResponseData `json:"data"`

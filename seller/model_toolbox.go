@@ -14,6 +14,628 @@ import (
 	"encoding/json"
 )
 
+// CreateToolboxAssetRequest struct for CreateToolboxAssetRequest
+type CreateToolboxAssetRequest struct {
+	Kind string `json:"kind"`
+	Name string `json:"name"`
+	Payload CreateToolboxAssetRequestPayload `json:"payload"`
+	Description *string `json:"description,omitempty"`
+	Tags []string `json:"tags,omitempty"`
+	PriceCents *float32 `json:"priceCents,omitempty"`
+	Notes *string `json:"notes,omitempty"`
+	ThumbnailUrl NullableString `json:"thumbnailUrl,omitempty"`
+}
+
+// NewCreateToolboxAssetRequest instantiates a new CreateToolboxAssetRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateToolboxAssetRequest(kind string, name string, payload CreateToolboxAssetRequestPayload) *CreateToolboxAssetRequest {
+	this := CreateToolboxAssetRequest{}
+	this.Kind = kind
+	this.Name = name
+	this.Payload = payload
+	return &this
+}
+
+// NewCreateToolboxAssetRequestWithDefaults instantiates a new CreateToolboxAssetRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateToolboxAssetRequestWithDefaults() *CreateToolboxAssetRequest {
+	this := CreateToolboxAssetRequest{}
+	return &this
+}
+
+// GetKind returns the Kind field value
+func (o *CreateToolboxAssetRequest) GetKind() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *CreateToolboxAssetRequest) GetKindOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *CreateToolboxAssetRequest) SetKind(v string) {
+	o.Kind = v
+}
+
+// GetName returns the Name field value
+func (o *CreateToolboxAssetRequest) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateToolboxAssetRequest) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateToolboxAssetRequest) SetName(v string) {
+	o.Name = v
+}
+
+// GetPayload returns the Payload field value
+func (o *CreateToolboxAssetRequest) GetPayload() CreateToolboxAssetRequestPayload {
+	if o == nil {
+		var ret CreateToolboxAssetRequestPayload
+		return ret
+	}
+
+	return o.Payload
+}
+
+// GetPayloadOk returns a tuple with the Payload field value
+// and a boolean to check if the value has been set.
+func (o *CreateToolboxAssetRequest) GetPayloadOk() (*CreateToolboxAssetRequestPayload, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Payload, true
+}
+
+// SetPayload sets field value
+func (o *CreateToolboxAssetRequest) SetPayload(v CreateToolboxAssetRequestPayload) {
+	o.Payload = v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise.
+func (o *CreateToolboxAssetRequest) GetDescription() string {
+	if o == nil || o.Description == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateToolboxAssetRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil || o.Description == nil {
+		return nil, false
+	}
+	return o.Description, true
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateToolboxAssetRequest) HasDescription() bool {
+	if o != nil && o.Description != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given string and assigns it to the Description field.
+func (o *CreateToolboxAssetRequest) SetDescription(v string) {
+	o.Description = &v
+}
+
+// GetTags returns the Tags field value if set, zero value otherwise.
+func (o *CreateToolboxAssetRequest) GetTags() []string {
+	if o == nil || o.Tags == nil {
+		var ret []string
+		return ret
+	}
+	return o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateToolboxAssetRequest) GetTagsOk() ([]string, bool) {
+	if o == nil || o.Tags == nil {
+		return nil, false
+	}
+	return o.Tags, true
+}
+
+// HasTags returns a boolean if a field has been set.
+func (o *CreateToolboxAssetRequest) HasTags() bool {
+	if o != nil && o.Tags != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTags gets a reference to the given []string and assigns it to the Tags field.
+func (o *CreateToolboxAssetRequest) SetTags(v []string) {
+	o.Tags = v
+}
+
+// GetPriceCents returns the PriceCents field value if set, zero value otherwise.
+func (o *CreateToolboxAssetRequest) GetPriceCents() float32 {
+	if o == nil || o.PriceCents == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PriceCents
+}
+
+// GetPriceCentsOk returns a tuple with the PriceCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateToolboxAssetRequest) GetPriceCentsOk() (*float32, bool) {
+	if o == nil || o.PriceCents == nil {
+		return nil, false
+	}
+	return o.PriceCents, true
+}
+
+// HasPriceCents returns a boolean if a field has been set.
+func (o *CreateToolboxAssetRequest) HasPriceCents() bool {
+	if o != nil && o.PriceCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPriceCents gets a reference to the given float32 and assigns it to the PriceCents field.
+func (o *CreateToolboxAssetRequest) SetPriceCents(v float32) {
+	o.PriceCents = &v
+}
+
+// GetNotes returns the Notes field value if set, zero value otherwise.
+func (o *CreateToolboxAssetRequest) GetNotes() string {
+	if o == nil || o.Notes == nil {
+		var ret string
+		return ret
+	}
+	return *o.Notes
+}
+
+// GetNotesOk returns a tuple with the Notes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateToolboxAssetRequest) GetNotesOk() (*string, bool) {
+	if o == nil || o.Notes == nil {
+		return nil, false
+	}
+	return o.Notes, true
+}
+
+// HasNotes returns a boolean if a field has been set.
+func (o *CreateToolboxAssetRequest) HasNotes() bool {
+	if o != nil && o.Notes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetNotes gets a reference to the given string and assigns it to the Notes field.
+func (o *CreateToolboxAssetRequest) SetNotes(v string) {
+	o.Notes = &v
+}
+
+// GetThumbnailUrl returns the ThumbnailUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateToolboxAssetRequest) GetThumbnailUrl() string {
+	if o == nil || o.ThumbnailUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ThumbnailUrl.Get()
+}
+
+// GetThumbnailUrlOk returns a tuple with the ThumbnailUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateToolboxAssetRequest) GetThumbnailUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ThumbnailUrl.Get(), o.ThumbnailUrl.IsSet()
+}
+
+// HasThumbnailUrl returns a boolean if a field has been set.
+func (o *CreateToolboxAssetRequest) HasThumbnailUrl() bool {
+	if o != nil && o.ThumbnailUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetThumbnailUrl gets a reference to the given NullableString and assigns it to the ThumbnailUrl field.
+func (o *CreateToolboxAssetRequest) SetThumbnailUrl(v string) {
+	o.ThumbnailUrl.Set(&v)
+}
+// SetThumbnailUrlNil sets the value for ThumbnailUrl to be an explicit nil
+func (o *CreateToolboxAssetRequest) SetThumbnailUrlNil() {
+	o.ThumbnailUrl.Set(nil)
+}
+
+// UnsetThumbnailUrl ensures that no value is present for ThumbnailUrl, not even an explicit nil
+func (o *CreateToolboxAssetRequest) UnsetThumbnailUrl() {
+	o.ThumbnailUrl.Unset()
+}
+
+func (o CreateToolboxAssetRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["kind"] = o.Kind
+	}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["payload"] = o.Payload
+	}
+	if o.Description != nil {
+		toSerialize["description"] = o.Description
+	}
+	if o.Tags != nil {
+		toSerialize["tags"] = o.Tags
+	}
+	if o.PriceCents != nil {
+		toSerialize["priceCents"] = o.PriceCents
+	}
+	if o.Notes != nil {
+		toSerialize["notes"] = o.Notes
+	}
+	if o.ThumbnailUrl.IsSet() {
+		toSerialize["thumbnailUrl"] = o.ThumbnailUrl.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateToolboxAssetRequest struct {
+	value *CreateToolboxAssetRequest
+	isSet bool
+}
+
+func (v NullableCreateToolboxAssetRequest) Get() *CreateToolboxAssetRequest {
+	return v.value
+}
+
+func (v *NullableCreateToolboxAssetRequest) Set(val *CreateToolboxAssetRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateToolboxAssetRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateToolboxAssetRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateToolboxAssetRequest(val *CreateToolboxAssetRequest) *NullableCreateToolboxAssetRequest {
+	return &NullableCreateToolboxAssetRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateToolboxAssetRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateToolboxAssetRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateToolboxAssetRequestPayload struct for CreateToolboxAssetRequestPayload
+type CreateToolboxAssetRequestPayload struct {
+	Nodes []interface{} `json:"nodes"`
+}
+
+// NewCreateToolboxAssetRequestPayload instantiates a new CreateToolboxAssetRequestPayload object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateToolboxAssetRequestPayload(nodes []interface{}) *CreateToolboxAssetRequestPayload {
+	this := CreateToolboxAssetRequestPayload{}
+	this.Nodes = nodes
+	return &this
+}
+
+// NewCreateToolboxAssetRequestPayloadWithDefaults instantiates a new CreateToolboxAssetRequestPayload object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateToolboxAssetRequestPayloadWithDefaults() *CreateToolboxAssetRequestPayload {
+	this := CreateToolboxAssetRequestPayload{}
+	return &this
+}
+
+// GetNodes returns the Nodes field value
+func (o *CreateToolboxAssetRequestPayload) GetNodes() []interface{} {
+	if o == nil {
+		var ret []interface{}
+		return ret
+	}
+
+	return o.Nodes
+}
+
+// GetNodesOk returns a tuple with the Nodes field value
+// and a boolean to check if the value has been set.
+func (o *CreateToolboxAssetRequestPayload) GetNodesOk() ([]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Nodes, true
+}
+
+// SetNodes sets field value
+func (o *CreateToolboxAssetRequestPayload) SetNodes(v []interface{}) {
+	o.Nodes = v
+}
+
+func (o CreateToolboxAssetRequestPayload) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["nodes"] = o.Nodes
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateToolboxAssetRequestPayload struct {
+	value *CreateToolboxAssetRequestPayload
+	isSet bool
+}
+
+func (v NullableCreateToolboxAssetRequestPayload) Get() *CreateToolboxAssetRequestPayload {
+	return v.value
+}
+
+func (v *NullableCreateToolboxAssetRequestPayload) Set(val *CreateToolboxAssetRequestPayload) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateToolboxAssetRequestPayload) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateToolboxAssetRequestPayload) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateToolboxAssetRequestPayload(val *CreateToolboxAssetRequestPayload) *NullableCreateToolboxAssetRequestPayload {
+	return &NullableCreateToolboxAssetRequestPayload{value: val, isSet: true}
+}
+
+func (v NullableCreateToolboxAssetRequestPayload) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateToolboxAssetRequestPayload) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateToolboxAssetUseRequest struct for CreateToolboxAssetUseRequest
+type CreateToolboxAssetUseRequest struct {
+	ExperienceId string `json:"experienceId"`
+	PlaceId string `json:"placeId"`
+	ParentId *string `json:"parentId,omitempty"`
+	Insert *bool `json:"insert,omitempty"`
+}
+
+// NewCreateToolboxAssetUseRequest instantiates a new CreateToolboxAssetUseRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateToolboxAssetUseRequest(experienceId string, placeId string) *CreateToolboxAssetUseRequest {
+	this := CreateToolboxAssetUseRequest{}
+	this.ExperienceId = experienceId
+	this.PlaceId = placeId
+	return &this
+}
+
+// NewCreateToolboxAssetUseRequestWithDefaults instantiates a new CreateToolboxAssetUseRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateToolboxAssetUseRequestWithDefaults() *CreateToolboxAssetUseRequest {
+	this := CreateToolboxAssetUseRequest{}
+	return &this
+}
+
+// GetExperienceId returns the ExperienceId field value
+func (o *CreateToolboxAssetUseRequest) GetExperienceId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ExperienceId
+}
+
+// GetExperienceIdOk returns a tuple with the ExperienceId field value
+// and a boolean to check if the value has been set.
+func (o *CreateToolboxAssetUseRequest) GetExperienceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ExperienceId, true
+}
+
+// SetExperienceId sets field value
+func (o *CreateToolboxAssetUseRequest) SetExperienceId(v string) {
+	o.ExperienceId = v
+}
+
+// GetPlaceId returns the PlaceId field value
+func (o *CreateToolboxAssetUseRequest) GetPlaceId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PlaceId
+}
+
+// GetPlaceIdOk returns a tuple with the PlaceId field value
+// and a boolean to check if the value has been set.
+func (o *CreateToolboxAssetUseRequest) GetPlaceIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.PlaceId, true
+}
+
+// SetPlaceId sets field value
+func (o *CreateToolboxAssetUseRequest) SetPlaceId(v string) {
+	o.PlaceId = v
+}
+
+// GetParentId returns the ParentId field value if set, zero value otherwise.
+func (o *CreateToolboxAssetUseRequest) GetParentId() string {
+	if o == nil || o.ParentId == nil {
+		var ret string
+		return ret
+	}
+	return *o.ParentId
+}
+
+// GetParentIdOk returns a tuple with the ParentId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateToolboxAssetUseRequest) GetParentIdOk() (*string, bool) {
+	if o == nil || o.ParentId == nil {
+		return nil, false
+	}
+	return o.ParentId, true
+}
+
+// HasParentId returns a boolean if a field has been set.
+func (o *CreateToolboxAssetUseRequest) HasParentId() bool {
+	if o != nil && o.ParentId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetParentId gets a reference to the given string and assigns it to the ParentId field.
+func (o *CreateToolboxAssetUseRequest) SetParentId(v string) {
+	o.ParentId = &v
+}
+
+// GetInsert returns the Insert field value if set, zero value otherwise.
+func (o *CreateToolboxAssetUseRequest) GetInsert() bool {
+	if o == nil || o.Insert == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Insert
+}
+
+// GetInsertOk returns a tuple with the Insert field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateToolboxAssetUseRequest) GetInsertOk() (*bool, bool) {
+	if o == nil || o.Insert == nil {
+		return nil, false
+	}
+	return o.Insert, true
+}
+
+// HasInsert returns a boolean if a field has been set.
+func (o *CreateToolboxAssetUseRequest) HasInsert() bool {
+	if o != nil && o.Insert != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetInsert gets a reference to the given bool and assigns it to the Insert field.
+func (o *CreateToolboxAssetUseRequest) SetInsert(v bool) {
+	o.Insert = &v
+}
+
+func (o CreateToolboxAssetUseRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["experienceId"] = o.ExperienceId
+	}
+	if true {
+		toSerialize["placeId"] = o.PlaceId
+	}
+	if o.ParentId != nil {
+		toSerialize["parentId"] = o.ParentId
+	}
+	if o.Insert != nil {
+		toSerialize["insert"] = o.Insert
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateToolboxAssetUseRequest struct {
+	value *CreateToolboxAssetUseRequest
+	isSet bool
+}
+
+func (v NullableCreateToolboxAssetUseRequest) Get() *CreateToolboxAssetUseRequest {
+	return v.value
+}
+
+func (v *NullableCreateToolboxAssetUseRequest) Set(val *CreateToolboxAssetUseRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateToolboxAssetUseRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateToolboxAssetUseRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateToolboxAssetUseRequest(val *CreateToolboxAssetUseRequest) *NullableCreateToolboxAssetUseRequest {
+	return &NullableCreateToolboxAssetUseRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateToolboxAssetUseRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateToolboxAssetUseRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateToolboxAssetUseResponse struct for CreateToolboxAssetUseResponse
 type CreateToolboxAssetUseResponse struct {
 	Data CreateToolboxAssetUseResponseData `json:"data"`
@@ -925,6 +1547,133 @@ func (v NullableCreateToolboxAssetUseResponseDataNodes) MarshalJSON() ([]byte, e
 }
 
 func (v *NullableCreateToolboxAssetUseResponseDataNodes) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateToolboxAssetVersionRequest struct for CreateToolboxAssetVersionRequest
+type CreateToolboxAssetVersionRequest struct {
+	Payload CreateToolboxAssetRequestPayload `json:"payload"`
+	Notes *string `json:"notes,omitempty"`
+}
+
+// NewCreateToolboxAssetVersionRequest instantiates a new CreateToolboxAssetVersionRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateToolboxAssetVersionRequest(payload CreateToolboxAssetRequestPayload) *CreateToolboxAssetVersionRequest {
+	this := CreateToolboxAssetVersionRequest{}
+	this.Payload = payload
+	return &this
+}
+
+// NewCreateToolboxAssetVersionRequestWithDefaults instantiates a new CreateToolboxAssetVersionRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateToolboxAssetVersionRequestWithDefaults() *CreateToolboxAssetVersionRequest {
+	this := CreateToolboxAssetVersionRequest{}
+	return &this
+}
+
+// GetPayload returns the Payload field value
+func (o *CreateToolboxAssetVersionRequest) GetPayload() CreateToolboxAssetRequestPayload {
+	if o == nil {
+		var ret CreateToolboxAssetRequestPayload
+		return ret
+	}
+
+	return o.Payload
+}
+
+// GetPayloadOk returns a tuple with the Payload field value
+// and a boolean to check if the value has been set.
+func (o *CreateToolboxAssetVersionRequest) GetPayloadOk() (*CreateToolboxAssetRequestPayload, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Payload, true
+}
+
+// SetPayload sets field value
+func (o *CreateToolboxAssetVersionRequest) SetPayload(v CreateToolboxAssetRequestPayload) {
+	o.Payload = v
+}
+
+// GetNotes returns the Notes field value if set, zero value otherwise.
+func (o *CreateToolboxAssetVersionRequest) GetNotes() string {
+	if o == nil || o.Notes == nil {
+		var ret string
+		return ret
+	}
+	return *o.Notes
+}
+
+// GetNotesOk returns a tuple with the Notes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateToolboxAssetVersionRequest) GetNotesOk() (*string, bool) {
+	if o == nil || o.Notes == nil {
+		return nil, false
+	}
+	return o.Notes, true
+}
+
+// HasNotes returns a boolean if a field has been set.
+func (o *CreateToolboxAssetVersionRequest) HasNotes() bool {
+	if o != nil && o.Notes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetNotes gets a reference to the given string and assigns it to the Notes field.
+func (o *CreateToolboxAssetVersionRequest) SetNotes(v string) {
+	o.Notes = &v
+}
+
+func (o CreateToolboxAssetVersionRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["payload"] = o.Payload
+	}
+	if o.Notes != nil {
+		toSerialize["notes"] = o.Notes
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateToolboxAssetVersionRequest struct {
+	value *CreateToolboxAssetVersionRequest
+	isSet bool
+}
+
+func (v NullableCreateToolboxAssetVersionRequest) Get() *CreateToolboxAssetVersionRequest {
+	return v.value
+}
+
+func (v *NullableCreateToolboxAssetVersionRequest) Set(val *CreateToolboxAssetVersionRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateToolboxAssetVersionRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateToolboxAssetVersionRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateToolboxAssetVersionRequest(val *CreateToolboxAssetVersionRequest) *NullableCreateToolboxAssetVersionRequest {
+	return &NullableCreateToolboxAssetVersionRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateToolboxAssetVersionRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateToolboxAssetVersionRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -6407,6 +7156,133 @@ func (v *NullableListToolboxSalesResponse) UnmarshalJSON(src []byte) error {
 	return json.Unmarshal(src, &v.value)
 }
 
+// UpdateToolboxAssetRatingMineRequest struct for UpdateToolboxAssetRatingMineRequest
+type UpdateToolboxAssetRatingMineRequest struct {
+	Stars float32 `json:"stars"`
+	Body *string `json:"body,omitempty"`
+}
+
+// NewUpdateToolboxAssetRatingMineRequest instantiates a new UpdateToolboxAssetRatingMineRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateToolboxAssetRatingMineRequest(stars float32) *UpdateToolboxAssetRatingMineRequest {
+	this := UpdateToolboxAssetRatingMineRequest{}
+	this.Stars = stars
+	return &this
+}
+
+// NewUpdateToolboxAssetRatingMineRequestWithDefaults instantiates a new UpdateToolboxAssetRatingMineRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateToolboxAssetRatingMineRequestWithDefaults() *UpdateToolboxAssetRatingMineRequest {
+	this := UpdateToolboxAssetRatingMineRequest{}
+	return &this
+}
+
+// GetStars returns the Stars field value
+func (o *UpdateToolboxAssetRatingMineRequest) GetStars() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.Stars
+}
+
+// GetStarsOk returns a tuple with the Stars field value
+// and a boolean to check if the value has been set.
+func (o *UpdateToolboxAssetRatingMineRequest) GetStarsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Stars, true
+}
+
+// SetStars sets field value
+func (o *UpdateToolboxAssetRatingMineRequest) SetStars(v float32) {
+	o.Stars = v
+}
+
+// GetBody returns the Body field value if set, zero value otherwise.
+func (o *UpdateToolboxAssetRatingMineRequest) GetBody() string {
+	if o == nil || o.Body == nil {
+		var ret string
+		return ret
+	}
+	return *o.Body
+}
+
+// GetBodyOk returns a tuple with the Body field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateToolboxAssetRatingMineRequest) GetBodyOk() (*string, bool) {
+	if o == nil || o.Body == nil {
+		return nil, false
+	}
+	return o.Body, true
+}
+
+// HasBody returns a boolean if a field has been set.
+func (o *UpdateToolboxAssetRatingMineRequest) HasBody() bool {
+	if o != nil && o.Body != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBody gets a reference to the given string and assigns it to the Body field.
+func (o *UpdateToolboxAssetRatingMineRequest) SetBody(v string) {
+	o.Body = &v
+}
+
+func (o UpdateToolboxAssetRatingMineRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["stars"] = o.Stars
+	}
+	if o.Body != nil {
+		toSerialize["body"] = o.Body
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateToolboxAssetRatingMineRequest struct {
+	value *UpdateToolboxAssetRatingMineRequest
+	isSet bool
+}
+
+func (v NullableUpdateToolboxAssetRatingMineRequest) Get() *UpdateToolboxAssetRatingMineRequest {
+	return v.value
+}
+
+func (v *NullableUpdateToolboxAssetRatingMineRequest) Set(val *UpdateToolboxAssetRatingMineRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateToolboxAssetRatingMineRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateToolboxAssetRatingMineRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateToolboxAssetRatingMineRequest(val *UpdateToolboxAssetRatingMineRequest) *NullableUpdateToolboxAssetRatingMineRequest {
+	return &NullableUpdateToolboxAssetRatingMineRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateToolboxAssetRatingMineRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateToolboxAssetRatingMineRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // UpdateToolboxAssetRatingMineResponse struct for UpdateToolboxAssetRatingMineResponse
 type UpdateToolboxAssetRatingMineResponse struct {
 	Data GetToolboxAssetRatingResponseDataItems `json:"data"`
@@ -6494,6 +7370,258 @@ func (v NullableUpdateToolboxAssetRatingMineResponse) MarshalJSON() ([]byte, err
 }
 
 func (v *NullableUpdateToolboxAssetRatingMineResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateToolboxAssetRequest struct for UpdateToolboxAssetRequest
+type UpdateToolboxAssetRequest struct {
+	Name *string `json:"name,omitempty"`
+	Description *string `json:"description,omitempty"`
+	Tags []string `json:"tags,omitempty"`
+	PriceCents *float32 `json:"priceCents,omitempty"`
+	ThumbnailUrl NullableString `json:"thumbnailUrl,omitempty"`
+}
+
+// NewUpdateToolboxAssetRequest instantiates a new UpdateToolboxAssetRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateToolboxAssetRequest() *UpdateToolboxAssetRequest {
+	this := UpdateToolboxAssetRequest{}
+	return &this
+}
+
+// NewUpdateToolboxAssetRequestWithDefaults instantiates a new UpdateToolboxAssetRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateToolboxAssetRequestWithDefaults() *UpdateToolboxAssetRequest {
+	this := UpdateToolboxAssetRequest{}
+	return &this
+}
+
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *UpdateToolboxAssetRequest) GetName() string {
+	if o == nil || o.Name == nil {
+		var ret string
+		return ret
+	}
+	return *o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateToolboxAssetRequest) GetNameOk() (*string, bool) {
+	if o == nil || o.Name == nil {
+		return nil, false
+	}
+	return o.Name, true
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *UpdateToolboxAssetRequest) HasName() bool {
+	if o != nil && o.Name != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *UpdateToolboxAssetRequest) SetName(v string) {
+	o.Name = &v
+}
+
+// GetDescription returns the Description field value if set, zero value otherwise.
+func (o *UpdateToolboxAssetRequest) GetDescription() string {
+	if o == nil || o.Description == nil {
+		var ret string
+		return ret
+	}
+	return *o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateToolboxAssetRequest) GetDescriptionOk() (*string, bool) {
+	if o == nil || o.Description == nil {
+		return nil, false
+	}
+	return o.Description, true
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *UpdateToolboxAssetRequest) HasDescription() bool {
+	if o != nil && o.Description != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given string and assigns it to the Description field.
+func (o *UpdateToolboxAssetRequest) SetDescription(v string) {
+	o.Description = &v
+}
+
+// GetTags returns the Tags field value if set, zero value otherwise.
+func (o *UpdateToolboxAssetRequest) GetTags() []string {
+	if o == nil || o.Tags == nil {
+		var ret []string
+		return ret
+	}
+	return o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateToolboxAssetRequest) GetTagsOk() ([]string, bool) {
+	if o == nil || o.Tags == nil {
+		return nil, false
+	}
+	return o.Tags, true
+}
+
+// HasTags returns a boolean if a field has been set.
+func (o *UpdateToolboxAssetRequest) HasTags() bool {
+	if o != nil && o.Tags != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTags gets a reference to the given []string and assigns it to the Tags field.
+func (o *UpdateToolboxAssetRequest) SetTags(v []string) {
+	o.Tags = v
+}
+
+// GetPriceCents returns the PriceCents field value if set, zero value otherwise.
+func (o *UpdateToolboxAssetRequest) GetPriceCents() float32 {
+	if o == nil || o.PriceCents == nil {
+		var ret float32
+		return ret
+	}
+	return *o.PriceCents
+}
+
+// GetPriceCentsOk returns a tuple with the PriceCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateToolboxAssetRequest) GetPriceCentsOk() (*float32, bool) {
+	if o == nil || o.PriceCents == nil {
+		return nil, false
+	}
+	return o.PriceCents, true
+}
+
+// HasPriceCents returns a boolean if a field has been set.
+func (o *UpdateToolboxAssetRequest) HasPriceCents() bool {
+	if o != nil && o.PriceCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPriceCents gets a reference to the given float32 and assigns it to the PriceCents field.
+func (o *UpdateToolboxAssetRequest) SetPriceCents(v float32) {
+	o.PriceCents = &v
+}
+
+// GetThumbnailUrl returns the ThumbnailUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateToolboxAssetRequest) GetThumbnailUrl() string {
+	if o == nil || o.ThumbnailUrl.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ThumbnailUrl.Get()
+}
+
+// GetThumbnailUrlOk returns a tuple with the ThumbnailUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateToolboxAssetRequest) GetThumbnailUrlOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ThumbnailUrl.Get(), o.ThumbnailUrl.IsSet()
+}
+
+// HasThumbnailUrl returns a boolean if a field has been set.
+func (o *UpdateToolboxAssetRequest) HasThumbnailUrl() bool {
+	if o != nil && o.ThumbnailUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetThumbnailUrl gets a reference to the given NullableString and assigns it to the ThumbnailUrl field.
+func (o *UpdateToolboxAssetRequest) SetThumbnailUrl(v string) {
+	o.ThumbnailUrl.Set(&v)
+}
+// SetThumbnailUrlNil sets the value for ThumbnailUrl to be an explicit nil
+func (o *UpdateToolboxAssetRequest) SetThumbnailUrlNil() {
+	o.ThumbnailUrl.Set(nil)
+}
+
+// UnsetThumbnailUrl ensures that no value is present for ThumbnailUrl, not even an explicit nil
+func (o *UpdateToolboxAssetRequest) UnsetThumbnailUrl() {
+	o.ThumbnailUrl.Unset()
+}
+
+func (o UpdateToolboxAssetRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Name != nil {
+		toSerialize["name"] = o.Name
+	}
+	if o.Description != nil {
+		toSerialize["description"] = o.Description
+	}
+	if o.Tags != nil {
+		toSerialize["tags"] = o.Tags
+	}
+	if o.PriceCents != nil {
+		toSerialize["priceCents"] = o.PriceCents
+	}
+	if o.ThumbnailUrl.IsSet() {
+		toSerialize["thumbnailUrl"] = o.ThumbnailUrl.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateToolboxAssetRequest struct {
+	value *UpdateToolboxAssetRequest
+	isSet bool
+}
+
+func (v NullableUpdateToolboxAssetRequest) Get() *UpdateToolboxAssetRequest {
+	return v.value
+}
+
+func (v *NullableUpdateToolboxAssetRequest) Set(val *UpdateToolboxAssetRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateToolboxAssetRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateToolboxAssetRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateToolboxAssetRequest(val *UpdateToolboxAssetRequest) *NullableUpdateToolboxAssetRequest {
+	return &NullableUpdateToolboxAssetRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateToolboxAssetRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateToolboxAssetRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

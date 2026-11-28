@@ -21,7 +21,7 @@ Method | HTTP request | Description
 
 ## CreateTcgCreatorGame
 
-> CreateTcgCreatorGameResponse CreateTcgCreatorGame(ctx).Execute()
+> CreateTcgCreatorGameResponse CreateTcgCreatorGame(ctx).CreateTcgCreatorGameRequest(createTcgCreatorGameRequest).Execute()
 
 Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/_*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.
 
@@ -38,10 +38,11 @@ import (
 )
 
 func main() {
+    createTcgCreatorGameRequest := *openapiclient.NewCreateTcgCreatorGameRequest([]openapiclient.PathBase64{*openapiclient.NewPathBase64("Path_example", "Base64_example")}) // CreateTcgCreatorGameRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TCGCreatorsApi.CreateTcgCreatorGame(context.Background()).Execute()
+    resp, r, err := apiClient.TCGCreatorsApi.CreateTcgCreatorGame(context.Background()).CreateTcgCreatorGameRequest(createTcgCreatorGameRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TCGCreatorsApi.CreateTcgCreatorGame``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -53,12 +54,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateTcgCreatorGameRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTcgCreatorGameRequest** | **CreateTcgCreatorGameRequest** |  | 
 
 ### Return type
 
@@ -70,7 +75,7 @@ Other parameters are passed through a pointer to a apiCreateTcgCreatorGameReques
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -79,7 +84,7 @@ Other parameters are passed through a pointer to a apiCreateTcgCreatorGameReques
 
 ## CreateTcgCreatorGameCheck
 
-> CreateTcgCreatorGameCheckResponse CreateTcgCreatorGameCheck(ctx).Execute()
+> CreateTcgCreatorGameCheckResponse CreateTcgCreatorGameCheck(ctx).CreateTcgCreatorGameRequest(createTcgCreatorGameRequest).Execute()
 
 Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.
 
@@ -96,10 +101,11 @@ import (
 )
 
 func main() {
+    createTcgCreatorGameRequest := *openapiclient.NewCreateTcgCreatorGameRequest([]openapiclient.PathBase64{*openapiclient.NewPathBase64("Path_example", "Base64_example")}) // CreateTcgCreatorGameRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TCGCreatorsApi.CreateTcgCreatorGameCheck(context.Background()).Execute()
+    resp, r, err := apiClient.TCGCreatorsApi.CreateTcgCreatorGameCheck(context.Background()).CreateTcgCreatorGameRequest(createTcgCreatorGameRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TCGCreatorsApi.CreateTcgCreatorGameCheck``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -111,12 +117,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateTcgCreatorGameCheckRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTcgCreatorGameRequest** | **CreateTcgCreatorGameRequest** |  | 
 
 ### Return type
 
@@ -128,7 +138,7 @@ Other parameters are passed through a pointer to a apiCreateTcgCreatorGameCheckR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -207,7 +217,7 @@ Name | Type | Description  | Notes
 
 ## CreateTcgCreatorGameStarter
 
-> CreateTcgStarterResponse CreateTcgCreatorGameStarter(ctx, id).Execute()
+> CreateTcgStarterResponse CreateTcgCreatorGameStarter(ctx, id).CreateTcgCreatorGameStarterRequest(createTcgCreatorGameStarterRequest).Execute()
 
 Claim a creator game's free starter deck by its key (once per account; account-bound, never tradeable).
 
@@ -225,10 +235,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createTcgCreatorGameStarterRequest := *openapiclient.NewCreateTcgCreatorGameStarterRequest("Key_example") // CreateTcgCreatorGameStarterRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.TCGCreatorsApi.CreateTcgCreatorGameStarter(context.Background(), id).Execute()
+    resp, r, err := apiClient.TCGCreatorsApi.CreateTcgCreatorGameStarter(context.Background(), id).CreateTcgCreatorGameStarterRequest(createTcgCreatorGameStarterRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `TCGCreatorsApi.CreateTcgCreatorGameStarter``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -254,6 +265,7 @@ Other parameters are passed through a pointer to a apiCreateTcgCreatorGameStarte
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createTcgCreatorGameStarterRequest** | **CreateTcgCreatorGameStarterRequest** |  | 
 
 ### Return type
 
@@ -265,7 +277,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

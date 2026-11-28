@@ -116,6 +116,7 @@ Method | HTTP request | Description
 [**ListWeb3Search**](Web3Api.md#ListWeb3Search) | **Get** /v1/web3/search | Find collections by contract address (every chain) or by name.
 [**ListWeb3SearchTokens**](Web3Api.md#ListWeb3SearchTokens) | **Get** /v1/web3/search/tokens | Find tokens by collection name and number: &#39;pudgy 42&#39;, &#39;Bored Ape #1234&#39;.
 [**ListWeb3StoreWalletBalances**](Web3Api.md#ListWeb3StoreWalletBalances) | **Get** /v1/web3/store-wallets/balances | The native-coin balance (SOL, ETH, POL, …) of each of the store&#39;s selling wallets, read on chain.
+[**ListWeb3StoreWalletMarketplaces**](Web3Api.md#ListWeb3StoreWalletMarketplaces) | **Get** /v1/web3/store-wallets/marketplaces | Each NFT marketplace&#39;s status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. &#x60;keyMode&#x60; is &#x60;crossly&#x60; (Crossly&#39;s key, nothing to set up) or &#x60;own_key&#x60; (connect your own key).
 [**ListWeb3StoreWallets**](Web3Api.md#ListWeb3StoreWallets) | **Get** /v1/web3/store-wallets | List the store&#39;s selling wallets (X-Storefront-Id; default store when omitted).
 [**ListWeb3Wallets**](Web3Api.md#ListWeb3Wallets) | **Get** /v1/web3/wallets | List your verified, linked wallets (EVM and Solana).
 [**ListWeb3Watchlist**](Web3Api.md#ListWeb3Watchlist) | **Get** /v1/web3/watchlist | Your favourited NFTs, with the cheapest open Crossly listing and the last sale of each.
@@ -126,13 +127,14 @@ Method | HTTP request | Description
 [**UpdateWeb3MarketplaceKey**](Web3Api.md#UpdateWeb3MarketplaceKey) | **Put** /v1/web3/marketplace-keys/{marketplace} | Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
 [**UpdateWeb3StoreWallet**](Web3Api.md#UpdateWeb3StoreWallet) | **Patch** /v1/web3/store-wallets/{walletId} | Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
 [**UpdateWeb3StoreWalletDefault**](Web3Api.md#UpdateWeb3StoreWalletDefault) | **Put** /v1/web3/store-wallets/{walletId}/default | Make a linked wallet the store&#39;s default selling wallet on its network (EVM or Solana).
+[**UpdateWeb3StoreWalletMarketplace**](Web3Api.md#UpdateWeb3StoreWalletMarketplace) | **Put** /v1/web3/store-wallets/{walletId}/marketplaces/{marketplace} | Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: &#x60;{ enabled }&#x60;.
 [**UpdateWeb3Wallet**](Web3Api.md#UpdateWeb3Wallet) | **Patch** /v1/web3/wallets/{id} | Change a linked wallet: &#x60;autoImport&#x60; (a sync adds new NFTs to inventory; off, it only refreshes the ones there) and &#x60;label&#x60;.
 
 
 
 ## CreateWeb3Alert
 
-> IdResponse CreateWeb3Alert(ctx).Execute()
+> IdResponse CreateWeb3Alert(ctx).CreateWeb3AlertRequest(createWeb3AlertRequest).Execute()
 
 Set a price alert on a token, or on a whole collection without tokenId: you are notified when one is listed at or below `price` (the chain's native coin). Setting it again moves the price.
 
@@ -149,10 +151,11 @@ import (
 )
 
 func main() {
+    createWeb3AlertRequest := *openapiclient.NewCreateWeb3AlertRequest("Chain_example", "Contract_example", "Price_example") // CreateWeb3AlertRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3Alert(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3Alert(context.Background()).CreateWeb3AlertRequest(createWeb3AlertRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3Alert``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -164,12 +167,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3AlertRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3AlertRequest** | **CreateWeb3AlertRequest** |  | 
 
 ### Return type
 
@@ -181,7 +188,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3AlertRequest str
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -190,7 +197,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3AlertRequest str
 
 ## CreateWeb3Auction
 
-> CreateWeb3AuctionResponse CreateWeb3Auction(ctx).Execute()
+> CreateWeb3AuctionResponse CreateWeb3Auction(ctx).CreateWeb3AuctionRequest(createWeb3AuctionRequest).Execute()
 
 Start an English auction on a token in your linked wallet: `reserve` is the opening bid in the chain's native coin, `hours` its length (1–720). Bids must rise 5%; a late bid extends the end by 10 minutes.
 
@@ -207,10 +214,11 @@ import (
 )
 
 func main() {
+    createWeb3AuctionRequest := *openapiclient.NewCreateWeb3AuctionRequest("Chain_example", "Contract_example", "TokenId_example", "Reserve_example", interface{}(123)) // CreateWeb3AuctionRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3Auction(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3Auction(context.Background()).CreateWeb3AuctionRequest(createWeb3AuctionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3Auction``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -222,12 +230,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3AuctionRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3AuctionRequest** | **CreateWeb3AuctionRequest** |  | 
 
 ### Return type
 
@@ -239,7 +251,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3AuctionRequest s
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -315,7 +327,7 @@ Name | Type | Description  | Notes
 
 ## CreateWeb3CreatorClaim
 
-> CreateWeb3CreatorClaimResponse CreateWeb3CreatorClaim(ctx).Execute()
+> CreateWeb3CreatorClaimResponse CreateWeb3CreatorClaim(ctx).CreateWeb3CreatorClaimRequest(createWeb3CreatorClaimRequest).Execute()
 
 Claim an EVM collection as its creator: its owner() must be one of your verified wallets. Returns `{ chain, contract }`.
 
@@ -332,10 +344,11 @@ import (
 )
 
 func main() {
+    createWeb3CreatorClaimRequest := *openapiclient.NewCreateWeb3CreatorClaimRequest("Chain_example", "Contract_example") // CreateWeb3CreatorClaimRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3CreatorClaim(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3CreatorClaim(context.Background()).CreateWeb3CreatorClaimRequest(createWeb3CreatorClaimRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3CreatorClaim``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -347,12 +360,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3CreatorClaimRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3CreatorClaimRequest** | **CreateWeb3CreatorClaimRequest** |  | 
 
 ### Return type
 
@@ -364,7 +381,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3CreatorClaimRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -373,7 +390,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3CreatorClaimRequ
 
 ## CreateWeb3Crosslist
 
-> CreateWeb3CrosslistResponse CreateWeb3Crosslist(ctx).Execute()
+> CreateWeb3CrosslistResponse CreateWeb3Crosslist(ctx).CreateWeb3CrosslistRequest(createWeb3CrosslistRequest).Execute()
 
 Submit signed Seaport listings for several marketplaces at once (crossly, opensea); results per marketplace.
 
@@ -390,10 +407,11 @@ import (
 )
 
 func main() {
+    createWeb3CrosslistRequest := *openapiclient.NewCreateWeb3CrosslistRequest("Chain_example", []openapiclient.CreateWeb3CrosslistRequestOrders{*openapiclient.NewCreateWeb3CrosslistRequestOrders("Marketplace_example", *openapiclient.NewCreateWeb3CrosslistRequestOrdersComponents("Offerer_example", "Zone_example", []map[string]interface{}{map[string]interface{}{"key": interface{}(123)}}, []map[string]interface{}{map[string]interface{}{"key": interface{}(123)}}, interface{}(123), "StartTime_example", "EndTime_example", "ZoneHash_example", "Salt_example", "ConduitKey_example", "Counter_example"), "Signature_example")}) // CreateWeb3CrosslistRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3Crosslist(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3Crosslist(context.Background()).CreateWeb3CrosslistRequest(createWeb3CrosslistRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3Crosslist``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -405,12 +423,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3CrosslistRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3CrosslistRequest** | **CreateWeb3CrosslistRequest** |  | 
 
 ### Return type
 
@@ -422,7 +444,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3CrosslistRequest
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -498,7 +520,7 @@ Name | Type | Description  | Notes
 
 ## CreateWeb3Favorite
 
-> CreateWeb3FavoriteResponse CreateWeb3Favorite(ctx).Execute()
+> CreateWeb3FavoriteResponse CreateWeb3Favorite(ctx).CreateWeb3FavoriteRequest(createWeb3FavoriteRequest).Execute()
 
 Favourite an NFT, or unfavourite it if it already is. Returns `{ favorited }`.
 
@@ -515,10 +537,11 @@ import (
 )
 
 func main() {
+    createWeb3FavoriteRequest := *openapiclient.NewCreateWeb3FavoriteRequest("Chain_example", "Contract_example", "TokenId_example") // CreateWeb3FavoriteRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3Favorite(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3Favorite(context.Background()).CreateWeb3FavoriteRequest(createWeb3FavoriteRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3Favorite``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -530,12 +553,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3FavoriteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3FavoriteRequest** | **CreateWeb3FavoriteRequest** |  | 
 
 ### Return type
 
@@ -547,7 +574,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3FavoriteRequest 
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -556,7 +583,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3FavoriteRequest 
 
 ## CreateWeb3Launch
 
-> ListWeb3LaunchesItem CreateWeb3Launch(ctx).Execute()
+> ListWeb3LaunchesItem CreateWeb3Launch(ctx).CreateWeb3LaunchRequest(createWeb3LaunchRequest).Execute()
 
 Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain’s native currency), schedule, optional holder phase and royalty. Crossly takes 5% of each mint inside the contract.
 
@@ -573,10 +600,11 @@ import (
 )
 
 func main() {
+    createWeb3LaunchRequest := *openapiclient.NewCreateWeb3LaunchRequest("Chain_example", "Name_example", "Symbol_example", float32(123), "PriceWei_example", "PublicStart_example") // CreateWeb3LaunchRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3Launch(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3Launch(context.Background()).CreateWeb3LaunchRequest(createWeb3LaunchRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3Launch``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -588,12 +616,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3LaunchRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3LaunchRequest** | **CreateWeb3LaunchRequest** |  | 
 
 ### Return type
 
@@ -605,7 +637,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3LaunchRequest st
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -949,7 +981,7 @@ Name | Type | Description  | Notes
 
 ## CreateWeb3Order
 
-> CreateWeb3OrderResponse CreateWeb3Order(ctx).Execute()
+> CreateWeb3OrderResponse CreateWeb3Order(ctx).CreateWeb3OrderRequest(createWeb3OrderRequest).Execute()
 
 Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Crossly book.
 
@@ -966,10 +998,11 @@ import (
 )
 
 func main() {
+    createWeb3OrderRequest := *openapiclient.NewCreateWeb3OrderRequest("Chain_example", "Signature_example", *openapiclient.NewCreateWeb3OrderRequestComponents("Offerer_example", "Zone_example", []openapiclient.CreateWeb3OrderRequestComponentsOffer{*openapiclient.NewCreateWeb3OrderRequestComponentsOffer(interface{}(123), "Token_example", "IdentifierOrCriteria_example", "StartAmount_example", "EndAmount_example")}, []openapiclient.CreateWeb3OrderRequestComponentsConsideration{*openapiclient.NewCreateWeb3OrderRequestComponentsConsideration(interface{}(123), "Token_example", "IdentifierOrCriteria_example", "StartAmount_example", "EndAmount_example", "Recipient_example")}, interface{}(123), "StartTime_example", "EndTime_example", "ZoneHash_example", "Salt_example", "ConduitKey_example", "Counter_example")) // CreateWeb3OrderRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3Order(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3Order(context.Background()).CreateWeb3OrderRequest(createWeb3OrderRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3Order``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -981,12 +1014,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3OrderRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3OrderRequest** | **CreateWeb3OrderRequest** |  | 
 
 ### Return type
 
@@ -998,7 +1035,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3OrderRequest str
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1077,7 +1114,7 @@ Name | Type | Description  | Notes
 
 ## CreateWeb3OrderFulfillmentBatch
 
-> CreateWeb3OrderFulfillmentBatchResponse CreateWeb3OrderFulfillmentBatch(ctx).Execute()
+> CreateWeb3OrderFulfillmentBatchResponse CreateWeb3OrderFulfillmentBatch(ctx).CreateWeb3OrderFulfillmentBatchRequest(createWeb3OrderFulfillmentBatchRequest).Execute()
 
 Fulfilments for sweeping several listings in one Seaport transaction; unfillable ones are skipped with a reason.
 
@@ -1094,10 +1131,11 @@ import (
 )
 
 func main() {
+    createWeb3OrderFulfillmentBatchRequest := *openapiclient.NewCreateWeb3OrderFulfillmentBatchRequest("Chain_example", []string{"OrderHashes_example"}) // CreateWeb3OrderFulfillmentBatchRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3OrderFulfillmentBatch(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3OrderFulfillmentBatch(context.Background()).CreateWeb3OrderFulfillmentBatchRequest(createWeb3OrderFulfillmentBatchRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3OrderFulfillmentBatch``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1109,12 +1147,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3OrderFulfillmentBatchRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3OrderFulfillmentBatchRequest** | **CreateWeb3OrderFulfillmentBatchRequest** |  | 
 
 ### Return type
 
@@ -1126,7 +1168,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3OrderFulfillment
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1135,7 +1177,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3OrderFulfillment
 
 ## CreateWeb3Phygital
 
-> CreateWeb3PhygitalResponse CreateWeb3Phygital(ctx).Execute()
+> CreateWeb3PhygitalResponse CreateWeb3Phygital(ctx).CreateWeb3PhygitalRequest(createWeb3PhygitalRequest).Execute()
 
 Make an NFT you hold redeemable for one of your physical inventory items.
 
@@ -1152,10 +1194,11 @@ import (
 )
 
 func main() {
+    createWeb3PhygitalRequest := *openapiclient.NewCreateWeb3PhygitalRequest("Chain_example", "Contract_example", "TokenId_example", "InventoryItemId_example", "Title_example") // CreateWeb3PhygitalRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3Phygital(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3Phygital(context.Background()).CreateWeb3PhygitalRequest(createWeb3PhygitalRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3Phygital``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1167,12 +1210,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3PhygitalRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3PhygitalRequest** | **CreateWeb3PhygitalRequest** |  | 
 
 ### Return type
 
@@ -1184,7 +1231,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3PhygitalRequest 
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1193,7 +1240,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3PhygitalRequest 
 
 ## CreateWeb3PhygitalRedeem
 
-> CreateWeb3PhygitalRedeemResponse CreateWeb3PhygitalRedeem(ctx, id).Execute()
+> CreateWeb3PhygitalRedeemResponse CreateWeb3PhygitalRedeem(ctx, id).CreateWeb3PhygitalRedeemRequest(createWeb3PhygitalRedeemRequest).Execute()
 
 Redeem a phygital you hold (checked on-chain) for its physical item, with a shipping address. Once per phygital.
 
@@ -1211,10 +1258,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWeb3PhygitalRedeemRequest := *openapiclient.NewCreateWeb3PhygitalRedeemRequest(*openapiclient.NewCreateWeb3PhygitalRedeemRequestShipTo("Name_example", "Line1_example", "City_example", "PostalCode_example", "Country_example")) // CreateWeb3PhygitalRedeemRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3PhygitalRedeem(context.Background(), id).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3PhygitalRedeem(context.Background(), id).CreateWeb3PhygitalRedeemRequest(createWeb3PhygitalRedeemRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3PhygitalRedeem``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1240,6 +1288,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3PhygitalRedeemRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWeb3PhygitalRedeemRequest** | **CreateWeb3PhygitalRedeemRequest** |  | 
 
 ### Return type
 
@@ -1251,7 +1300,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1260,7 +1309,7 @@ Name | Type | Description  | Notes
 
 ## CreateWeb3PhygitalRedemptionShip
 
-> OkResponse CreateWeb3PhygitalRedemptionShip(ctx, id).Execute()
+> OkResponse CreateWeb3PhygitalRedemptionShip(ctx, id).CreateWeb3PhygitalRedemptionShipRequest(createWeb3PhygitalRedemptionShipRequest).Execute()
 
 Mark a redemption shipped with its carrier and tracking number; the redeemer is notified.
 
@@ -1278,10 +1327,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createWeb3PhygitalRedemptionShipRequest := *openapiclient.NewCreateWeb3PhygitalRedemptionShipRequest("Carrier_example", "TrackingNumber_example") // CreateWeb3PhygitalRedemptionShipRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3PhygitalRedemptionShip(context.Background(), id).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3PhygitalRedemptionShip(context.Background(), id).CreateWeb3PhygitalRedemptionShipRequest(createWeb3PhygitalRedemptionShipRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3PhygitalRedemptionShip``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1307,6 +1357,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3PhygitalRedempti
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWeb3PhygitalRedemptionShipRequest** | **CreateWeb3PhygitalRedemptionShipRequest** |  | 
 
 ### Return type
 
@@ -1318,7 +1369,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1327,7 +1378,7 @@ Name | Type | Description  | Notes
 
 ## CreateWeb3RaribleDraft
 
-> CreateWeb3RaribleDraftResponse CreateWeb3RaribleDraft(ctx).Execute()
+> CreateWeb3RaribleDraftResponse CreateWeb3RaribleDraft(ctx).CreateWeb3RaribleDraftRequest(createWeb3RaribleDraftRequest).Execute()
 
 Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order to sign and whether Rarible's transfer proxy is approved.
 
@@ -1344,10 +1395,11 @@ import (
 )
 
 func main() {
+    createWeb3RaribleDraftRequest := *openapiclient.NewCreateWeb3RaribleDraftRequest("Chain_example", "Maker_example", "Contract_example", "TokenId_example", "Standard_example", "PriceWei_example", interface{}(123)) // CreateWeb3RaribleDraftRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3RaribleDraft(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3RaribleDraft(context.Background()).CreateWeb3RaribleDraftRequest(createWeb3RaribleDraftRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3RaribleDraft``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1359,12 +1411,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3RaribleDraftRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3RaribleDraftRequest** | **CreateWeb3RaribleDraftRequest** |  | 
 
 ### Return type
 
@@ -1376,7 +1432,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3RaribleDraftRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1385,7 +1441,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3RaribleDraftRequ
 
 ## CreateWeb3RaribleListing
 
-> OrderHashResponse CreateWeb3RaribleListing(ctx).Execute()
+> OrderHashResponse CreateWeb3RaribleListing(ctx).CreateWeb3RaribleListingRequest(createWeb3RaribleListingRequest).Execute()
 
 Submit a signed Rarible V2 listing: the signature is verified, then the order is posted to Rarible and recorded.
 
@@ -1402,10 +1458,11 @@ import (
 )
 
 func main() {
+    createWeb3RaribleListingRequest := *openapiclient.NewCreateWeb3RaribleListingRequest("TokenId_example", "Standard_example", "Chain_example", "Contract_example", "Maker_example", "PriceWei_example", "Salt_example", interface{}(123), interface{}(123), "Signature_example") // CreateWeb3RaribleListingRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3RaribleListing(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3RaribleListing(context.Background()).CreateWeb3RaribleListingRequest(createWeb3RaribleListingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3RaribleListing``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1417,12 +1474,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3RaribleListingRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3RaribleListingRequest** | **CreateWeb3RaribleListingRequest** |  | 
 
 ### Return type
 
@@ -1434,7 +1495,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3RaribleListingRe
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1443,7 +1504,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3RaribleListingRe
 
 ## CreateWeb3SolanaListTx
 
-> CreateWeb3SolanaListTxResponse CreateWeb3SolanaListTx(ctx, marketplace).Execute()
+> CreateWeb3SolanaListTxResponse CreateWeb3SolanaListTx(ctx, marketplace).CreateWeb3SolanaListTxRequest(createWeb3SolanaListTxRequest).Execute()
 
 Build an unsigned listing transaction on the Crossly book, Tensor or Magic Eden for a Solana NFT in your linked wallet.
 
@@ -1461,10 +1522,11 @@ import (
 
 func main() {
     marketplace := "marketplace_example" // string | 
+    createWeb3SolanaListTxRequest := *openapiclient.NewCreateWeb3SolanaListTxRequest("Mint_example", "Owner_example", "PriceSol_example", "Blockhash_example") // CreateWeb3SolanaListTxRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaListTx(context.Background(), marketplace).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaListTx(context.Background(), marketplace).CreateWeb3SolanaListTxRequest(createWeb3SolanaListTxRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3SolanaListTx``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1490,6 +1552,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3SolanaListTxRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWeb3SolanaListTxRequest** | **CreateWeb3SolanaListTxRequest** |  | 
 
 ### Return type
 
@@ -1501,7 +1564,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1510,7 +1573,7 @@ Name | Type | Description  | Notes
 
 ## CreateWeb3SolanaListing
 
-> OrderHashResponse CreateWeb3SolanaListing(ctx, marketplace).Execute()
+> OrderHashResponse CreateWeb3SolanaListing(ctx, marketplace).CreateWeb3SolanaListingRequest(createWeb3SolanaListingRequest).Execute()
 
 Record a Crossly-book, Tensor or Magic Eden listing your wallet sent (read back from the chain first).
 
@@ -1528,10 +1591,11 @@ import (
 
 func main() {
     marketplace := "marketplace_example" // string | 
+    createWeb3SolanaListingRequest := *openapiclient.NewCreateWeb3SolanaListingRequest("Owner_example", "Mint_example", "PriceSol_example", "Signature_example") // CreateWeb3SolanaListingRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaListing(context.Background(), marketplace).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaListing(context.Background(), marketplace).CreateWeb3SolanaListingRequest(createWeb3SolanaListingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3SolanaListing``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1557,6 +1621,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3SolanaListingReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWeb3SolanaListingRequest** | **CreateWeb3SolanaListingRequest** |  | 
 
 ### Return type
 
@@ -1568,7 +1633,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1577,7 +1642,7 @@ Name | Type | Description  | Notes
 
 ## CreateWeb3SolanaOffer
 
-> OrderHashResponse CreateWeb3SolanaOffer(ctx).Execute()
+> OrderHashResponse CreateWeb3SolanaOffer(ctx).CreateWeb3SolanaOfferRequest(createWeb3SolanaOfferRequest).Execute()
 
 Record a sent bid; it is recorded only once its trade state exists on chain.
 
@@ -1594,10 +1659,11 @@ import (
 )
 
 func main() {
+    createWeb3SolanaOfferRequest := *openapiclient.NewCreateWeb3SolanaOfferRequest("Mint_example", "Buyer_example", "PriceSol_example", "Signature_example") // CreateWeb3SolanaOfferRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaOffer(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaOffer(context.Background()).CreateWeb3SolanaOfferRequest(createWeb3SolanaOfferRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3SolanaOffer``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1609,12 +1675,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3SolanaOfferRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3SolanaOfferRequest** | **CreateWeb3SolanaOfferRequest** |  | 
 
 ### Return type
 
@@ -1626,7 +1696,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3SolanaOfferReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1635,7 +1705,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3SolanaOfferReque
 
 ## CreateWeb3SolanaOfferAcceptTx
 
-> CreateWeb3SolanaListTxResponse CreateWeb3SolanaOfferAcceptTx(ctx, hash).Execute()
+> CreateWeb3SolanaListTxResponse CreateWeb3SolanaOfferAcceptTx(ctx, hash).CreateWeb3SolanaOfferAcceptTxRequest(createWeb3SolanaOfferAcceptTxRequest).Execute()
 
 Build the sale into a bid from your linked wallet that holds the NFT (sell + execute_sale, one transaction).
 
@@ -1653,10 +1723,11 @@ import (
 
 func main() {
     hash := "hash_example" // string | 
+    createWeb3SolanaOfferAcceptTxRequest := *openapiclient.NewCreateWeb3SolanaOfferAcceptTxRequest("Seller_example", "Blockhash_example") // CreateWeb3SolanaOfferAcceptTxRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaOfferAcceptTx(context.Background(), hash).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaOfferAcceptTx(context.Background(), hash).CreateWeb3SolanaOfferAcceptTxRequest(createWeb3SolanaOfferAcceptTxRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3SolanaOfferAcceptTx``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1682,6 +1753,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3SolanaOfferAccep
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWeb3SolanaOfferAcceptTxRequest** | **CreateWeb3SolanaOfferAcceptTxRequest** |  | 
 
 ### Return type
 
@@ -1693,7 +1765,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1702,7 +1774,7 @@ Name | Type | Description  | Notes
 
 ## CreateWeb3SolanaOfferCancelTx
 
-> CreateWeb3SolanaListTxResponse CreateWeb3SolanaOfferCancelTx(ctx, hash).Execute()
+> CreateWeb3SolanaListTxResponse CreateWeb3SolanaOfferCancelTx(ctx, hash).CreateWeb3SolanaOfferCancelTxRequest(createWeb3SolanaOfferCancelTxRequest).Execute()
 
 Build the cancel of your bid: the SOL your other bids do not need comes back.
 
@@ -1720,10 +1792,11 @@ import (
 
 func main() {
     hash := "hash_example" // string | 
+    createWeb3SolanaOfferCancelTxRequest := *openapiclient.NewCreateWeb3SolanaOfferCancelTxRequest("Blockhash_example") // CreateWeb3SolanaOfferCancelTxRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaOfferCancelTx(context.Background(), hash).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaOfferCancelTx(context.Background(), hash).CreateWeb3SolanaOfferCancelTxRequest(createWeb3SolanaOfferCancelTxRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3SolanaOfferCancelTx``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1749,6 +1822,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3SolanaOfferCance
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWeb3SolanaOfferCancelTxRequest** | **CreateWeb3SolanaOfferCancelTxRequest** |  | 
 
 ### Return type
 
@@ -1760,7 +1834,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1769,7 +1843,7 @@ Name | Type | Description  | Notes
 
 ## CreateWeb3SolanaOfferConfirm
 
-> CreateWeb3SolanaOfferConfirmResponse CreateWeb3SolanaOfferConfirm(ctx, hash).Execute()
+> CreateWeb3SolanaOfferConfirmResponse CreateWeb3SolanaOfferConfirm(ctx, hash).CreateWeb3SolanaOfferConfirmRequest(createWeb3SolanaOfferConfirmRequest).Execute()
 
 Apply a sent accept or cancel once the chain shows the bid closed.
 
@@ -1787,10 +1861,11 @@ import (
 
 func main() {
     hash := "hash_example" // string | 
+    createWeb3SolanaOfferConfirmRequest := *openapiclient.NewCreateWeb3SolanaOfferConfirmRequest("Signature_example", "Action_example") // CreateWeb3SolanaOfferConfirmRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaOfferConfirm(context.Background(), hash).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaOfferConfirm(context.Background(), hash).CreateWeb3SolanaOfferConfirmRequest(createWeb3SolanaOfferConfirmRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3SolanaOfferConfirm``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1816,6 +1891,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3SolanaOfferConfi
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWeb3SolanaOfferConfirmRequest** | **CreateWeb3SolanaOfferConfirmRequest** |  | 
 
 ### Return type
 
@@ -1827,7 +1903,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1836,7 +1912,7 @@ Name | Type | Description  | Notes
 
 ## CreateWeb3SolanaOfferTx
 
-> CreateWeb3SolanaOfferTxResponse CreateWeb3SolanaOfferTx(ctx).Execute()
+> CreateWeb3SolanaOfferTxResponse CreateWeb3SolanaOfferTx(ctx).CreateWeb3SolanaOfferTxRequest(createWeb3SolanaOfferTxRequest).Execute()
 
 Build a bid on a Solana NFT on Crossly's book for your linked wallet to sign; the SOL goes into your Auction House escrow.
 
@@ -1853,10 +1929,11 @@ import (
 )
 
 func main() {
+    createWeb3SolanaOfferTxRequest := *openapiclient.NewCreateWeb3SolanaOfferTxRequest("Mint_example", "Buyer_example", "PriceSol_example", "Blockhash_example") // CreateWeb3SolanaOfferTxRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaOfferTx(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaOfferTx(context.Background()).CreateWeb3SolanaOfferTxRequest(createWeb3SolanaOfferTxRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3SolanaOfferTx``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1868,12 +1945,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3SolanaOfferTxRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3SolanaOfferTxRequest** | **CreateWeb3SolanaOfferTxRequest** |  | 
 
 ### Return type
 
@@ -1885,7 +1966,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3SolanaOfferTxReq
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1894,7 +1975,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3SolanaOfferTxReq
 
 ## CreateWeb3SolanaOrderBuyTx
 
-> CreateWeb3SolanaOrderBuyTxResponse CreateWeb3SolanaOrderBuyTx(ctx, hash).Execute()
+> CreateWeb3SolanaOrderBuyTxResponse CreateWeb3SolanaOrderBuyTx(ctx, hash).CreateWeb3SolanaOrderBuyTxRequest(createWeb3SolanaOrderBuyTxRequest).Execute()
 
 Build the unsigned transaction that buys a Solana listing (price capped at the listed price).
 
@@ -1912,10 +1993,11 @@ import (
 
 func main() {
     hash := "hash_example" // string | 
+    createWeb3SolanaOrderBuyTxRequest := *openapiclient.NewCreateWeb3SolanaOrderBuyTxRequest("Buyer_example", "Blockhash_example") // CreateWeb3SolanaOrderBuyTxRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaOrderBuyTx(context.Background(), hash).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaOrderBuyTx(context.Background(), hash).CreateWeb3SolanaOrderBuyTxRequest(createWeb3SolanaOrderBuyTxRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3SolanaOrderBuyTx``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1941,6 +2023,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3SolanaOrderBuyTx
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWeb3SolanaOrderBuyTxRequest** | **CreateWeb3SolanaOrderBuyTxRequest** |  | 
 
 ### Return type
 
@@ -1952,7 +2035,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1961,7 +2044,7 @@ Name | Type | Description  | Notes
 
 ## CreateWeb3SolanaOrderConfirm
 
-> CreateWeb3SolanaOfferConfirmResponse CreateWeb3SolanaOrderConfirm(ctx, hash).Execute()
+> CreateWeb3SolanaOfferConfirmResponse CreateWeb3SolanaOrderConfirm(ctx, hash).CreateWeb3SolanaOrderConfirmRequest(createWeb3SolanaOrderConfirmRequest).Execute()
 
 Apply a sent Solana buy or delist to the book (the transaction is read back from the chain).
 
@@ -1979,10 +2062,11 @@ import (
 
 func main() {
     hash := "hash_example" // string | 
+    createWeb3SolanaOrderConfirmRequest := *openapiclient.NewCreateWeb3SolanaOrderConfirmRequest("Signature_example", "Action_example") // CreateWeb3SolanaOrderConfirmRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaOrderConfirm(context.Background(), hash).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaOrderConfirm(context.Background(), hash).CreateWeb3SolanaOrderConfirmRequest(createWeb3SolanaOrderConfirmRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3SolanaOrderConfirm``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2008,6 +2092,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3SolanaOrderConfi
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWeb3SolanaOrderConfirmRequest** | **CreateWeb3SolanaOrderConfirmRequest** |  | 
 
 ### Return type
 
@@ -2019,7 +2104,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2028,7 +2113,7 @@ Name | Type | Description  | Notes
 
 ## CreateWeb3SolanaOrderDelistTx
 
-> CreateWeb3SolanaListTxResponse CreateWeb3SolanaOrderDelistTx(ctx, hash).Execute()
+> CreateWeb3SolanaListTxResponse CreateWeb3SolanaOrderDelistTx(ctx, hash).CreateWeb3SolanaOfferCancelTxRequest(createWeb3SolanaOfferCancelTxRequest).Execute()
 
 Build the unsigned transaction that takes your Solana listing down.
 
@@ -2046,10 +2131,11 @@ import (
 
 func main() {
     hash := "hash_example" // string | 
+    createWeb3SolanaOfferCancelTxRequest := *openapiclient.NewCreateWeb3SolanaOfferCancelTxRequest("Blockhash_example") // CreateWeb3SolanaOfferCancelTxRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaOrderDelistTx(context.Background(), hash).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3SolanaOrderDelistTx(context.Background(), hash).CreateWeb3SolanaOfferCancelTxRequest(createWeb3SolanaOfferCancelTxRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3SolanaOrderDelistTx``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2075,6 +2161,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3SolanaOrderDelis
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWeb3SolanaOfferCancelTxRequest** | **CreateWeb3SolanaOfferCancelTxRequest** |  | 
 
 ### Return type
 
@@ -2086,7 +2173,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2443,7 +2530,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3StakingUnstakeRe
 
 ## CreateWeb3StoreWallet
 
-> CreateWeb3StoreWalletResponse CreateWeb3StoreWallet(ctx).Execute()
+> CreateWeb3StoreWalletResponse CreateWeb3StoreWallet(ctx).CreateWeb3StoreWalletRequest(createWeb3StoreWalletRequest).Execute()
 
 Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.
 
@@ -2460,10 +2547,11 @@ import (
 )
 
 func main() {
+    createWeb3StoreWalletRequest := *openapiclient.NewCreateWeb3StoreWalletRequest("WalletId_example") // CreateWeb3StoreWalletRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3StoreWallet(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3StoreWallet(context.Background()).CreateWeb3StoreWalletRequest(createWeb3StoreWalletRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3StoreWallet``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2475,12 +2563,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3StoreWalletRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3StoreWalletRequest** | **CreateWeb3StoreWalletRequest** |  | 
 
 ### Return type
 
@@ -2492,7 +2584,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3StoreWalletReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2501,7 +2593,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3StoreWalletReque
 
 ## CreateWeb3StoreWalletChallenge
 
-> CreateWeb3WalletChallengeResponse CreateWeb3StoreWalletChallenge(ctx).Execute()
+> CreateWeb3WalletChallengeResponse CreateWeb3StoreWalletChallenge(ctx).CreateWeb3WalletChallengeRequest(createWeb3WalletChallengeRequest).Execute()
 
 Start adding a selling wallet to the store: the message the wallet signs.
 
@@ -2518,10 +2610,11 @@ import (
 )
 
 func main() {
+    createWeb3WalletChallengeRequest := *openapiclient.NewCreateWeb3WalletChallengeRequest("Family_example", "Address_example") // CreateWeb3WalletChallengeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3StoreWalletChallenge(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3StoreWalletChallenge(context.Background()).CreateWeb3WalletChallengeRequest(createWeb3WalletChallengeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3StoreWalletChallenge``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2533,12 +2626,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3StoreWalletChallengeRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3WalletChallengeRequest** | **CreateWeb3WalletChallengeRequest** |  | 
 
 ### Return type
 
@@ -2550,7 +2647,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3StoreWalletChall
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2559,7 +2656,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3StoreWalletChall
 
 ## CreateWeb3StoreWalletImport
 
-> CreateWeb3WalletImportResponse CreateWeb3StoreWalletImport(ctx, walletId).Execute()
+> CreateWeb3WalletImportResponse CreateWeb3StoreWalletImport(ctx, walletId).CreateWeb3StoreWalletImportRequest(createWeb3StoreWalletImportRequest).Execute()
 
 Add picked NFTs (`tokens: [{ chain, contract, tokenId }]`) from a store wallet to inventory.
 
@@ -2577,10 +2674,11 @@ import (
 
 func main() {
     walletId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createWeb3StoreWalletImportRequest := *openapiclient.NewCreateWeb3StoreWalletImportRequest([]openapiclient.CreateWeb3FavoriteRequest{*openapiclient.NewCreateWeb3FavoriteRequest("Chain_example", "Contract_example", "TokenId_example")}) // CreateWeb3StoreWalletImportRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3StoreWalletImport(context.Background(), walletId).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3StoreWalletImport(context.Background(), walletId).CreateWeb3StoreWalletImportRequest(createWeb3StoreWalletImportRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3StoreWalletImport``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2606,6 +2704,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3StoreWalletImpor
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWeb3StoreWalletImportRequest** | **CreateWeb3StoreWalletImportRequest** |  | 
 
 ### Return type
 
@@ -2617,7 +2716,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2693,7 +2792,7 @@ Name | Type | Description  | Notes
 
 ## CreateWeb3StoreWalletVerify
 
-> CreateWeb3StoreWalletResponse CreateWeb3StoreWalletVerify(ctx).Execute()
+> CreateWeb3StoreWalletResponse CreateWeb3StoreWalletVerify(ctx).CreateWeb3StoreWalletVerifyRequest(createWeb3StoreWalletVerifyRequest).Execute()
 
 Finish adding a selling wallet: verify its signature and link it to the store.
 
@@ -2710,10 +2809,11 @@ import (
 )
 
 func main() {
+    createWeb3StoreWalletVerifyRequest := *openapiclient.NewCreateWeb3StoreWalletVerifyRequest("WalletId_example") // CreateWeb3StoreWalletVerifyRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3StoreWalletVerify(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3StoreWalletVerify(context.Background()).CreateWeb3StoreWalletVerifyRequest(createWeb3StoreWalletVerifyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3StoreWalletVerify``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2725,12 +2825,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3StoreWalletVerifyRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3StoreWalletVerifyRequest** | **CreateWeb3StoreWalletVerifyRequest** |  | 
 
 ### Return type
 
@@ -2742,7 +2846,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3StoreWalletVerif
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2824,7 +2928,7 @@ Name | Type | Description  | Notes
 
 ## CreateWeb3Transaction
 
-> CreateWeb3TransactionResponse CreateWeb3Transaction(ctx).Execute()
+> CreateWeb3TransactionResponse CreateWeb3Transaction(ctx).CreateWeb3TransactionRequest(createWeb3TransactionRequest).Execute()
 
 Apply a Seaport transaction's fills and cancels to the Crossly book (read from the receipt).
 
@@ -2841,10 +2945,11 @@ import (
 )
 
 func main() {
+    createWeb3TransactionRequest := *openapiclient.NewCreateWeb3TransactionRequest("Chain_example", "TxHash_example") // CreateWeb3TransactionRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3Transaction(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3Transaction(context.Background()).CreateWeb3TransactionRequest(createWeb3TransactionRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3Transaction``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2856,12 +2961,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3TransactionRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3TransactionRequest** | **CreateWeb3TransactionRequest** |  | 
 
 ### Return type
 
@@ -2873,7 +2982,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3TransactionReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2882,7 +2991,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3TransactionReque
 
 ## CreateWeb3WalletChallenge
 
-> CreateWeb3WalletChallengeResponse CreateWeb3WalletChallenge(ctx).Execute()
+> CreateWeb3WalletChallengeResponse CreateWeb3WalletChallenge(ctx).CreateWeb3WalletChallengeRequest(createWeb3WalletChallengeRequest).Execute()
 
 Start linking a wallet: returns the message the wallet must sign.
 
@@ -2899,10 +3008,11 @@ import (
 )
 
 func main() {
+    createWeb3WalletChallengeRequest := *openapiclient.NewCreateWeb3WalletChallengeRequest("Family_example", "Address_example") // CreateWeb3WalletChallengeRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3WalletChallenge(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3WalletChallenge(context.Background()).CreateWeb3WalletChallengeRequest(createWeb3WalletChallengeRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3WalletChallenge``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2914,12 +3024,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3WalletChallengeRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3WalletChallengeRequest** | **CreateWeb3WalletChallengeRequest** |  | 
 
 ### Return type
 
@@ -2931,7 +3045,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3WalletChallengeR
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3074,7 +3188,7 @@ Name | Type | Description  | Notes
 
 ## CreateWeb3WalletVerify
 
-> CreateWeb3WalletVerifyResponse CreateWeb3WalletVerify(ctx).Execute()
+> CreateWeb3WalletVerifyResponse CreateWeb3WalletVerify(ctx).CreateWeb3WalletVerifyRequest(createWeb3WalletVerifyRequest).Execute()
 
 Finish linking a wallet with its signature over the challenge message.
 
@@ -3091,10 +3205,11 @@ import (
 )
 
 func main() {
+    createWeb3WalletVerifyRequest := *openapiclient.NewCreateWeb3WalletVerifyRequest("WalletId_example", "Signature_example") // CreateWeb3WalletVerifyRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.CreateWeb3WalletVerify(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.CreateWeb3WalletVerify(context.Background()).CreateWeb3WalletVerifyRequest(createWeb3WalletVerifyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.CreateWeb3WalletVerify``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3106,12 +3221,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateWeb3WalletVerifyRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3WalletVerifyRequest** | **CreateWeb3WalletVerifyRequest** |  | 
 
 ### Return type
 
@@ -3123,7 +3242,7 @@ Other parameters are passed through a pointer to a apiCreateWeb3WalletVerifyRequ
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3797,7 +3916,7 @@ Other parameters are passed through a pointer to a apiGetWeb3BalanceRequest stru
 
 ## GetWeb3Browse
 
-> GetWeb3BrowseResponse GetWeb3Browse(ctx).Execute()
+> GetWeb3BrowseResponse GetWeb3Browse(ctx).Chain(chain).Category(category).Execute()
 
 The Web3 directory's categories and chains, with how many collections each holds.
 
@@ -3814,10 +3933,12 @@ import (
 )
 
 func main() {
+    chain := "chain_example" // string |  (optional)
+    category := "category_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.GetWeb3Browse(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.GetWeb3Browse(context.Background()).Chain(chain).Category(category).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.GetWeb3Browse``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3829,12 +3950,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetWeb3BrowseRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string** |  | 
+ **category** | **string** |  | 
 
 ### Return type
 
@@ -4065,7 +4191,7 @@ Name | Type | Description  | Notes
 
 ## GetWeb3CollectionItem
 
-> GetWeb3CollectionItemResponse GetWeb3CollectionItem(ctx, chain, contract).Execute()
+> GetWeb3CollectionItemResponse GetWeb3CollectionItem(ctx, chain, contract).Offset(offset).Limit(limit).Q(q).Sort(sort).Trait(trait).Listed(listed).PageKey(pageKey).Execute()
 
 A collection's NFTs: filter by traits (repeat trait=Type:Value; OR within a type, AND across), search by name or token id, sort by id, rarity or Crossly price. Whole-collection once indexed.
 
@@ -4084,10 +4210,17 @@ import (
 func main() {
     chain := "chain_example" // string | 
     contract := "contract_example" // string | 
+    offset := float32(8.14) // float32 |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
+    q := "q_example" // string |  (optional)
+    sort := "sort_example" // string |  (optional)
+    trait := "trait_example" // string |  (optional)
+    listed := true // bool |  (optional)
+    pageKey := "pageKey_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.GetWeb3CollectionItem(context.Background(), chain, contract).Execute()
+    resp, r, err := apiClient.Web3Api.GetWeb3CollectionItem(context.Background(), chain, contract).Offset(offset).Limit(limit).Q(q).Sort(sort).Trait(trait).Listed(listed).PageKey(pageKey).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.GetWeb3CollectionItem``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4115,6 +4248,13 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **offset** | **float32** |  | 
+ **limit** | **float32** |  | 
+ **q** | **string** |  | 
+ **sort** | **string** |  | 
+ **trait** | **string** |  | 
+ **listed** | **bool** |  | 
+ **pageKey** | **string** |  | 
 
 ### Return type
 
@@ -4205,7 +4345,7 @@ Name | Type | Description  | Notes
 
 ## GetWeb3CollectionTraitToken
 
-> GetWeb3CollectionTraitTokenResponse GetWeb3CollectionTraitToken(ctx, chain, contract).Execute()
+> GetWeb3CollectionTraitTokenResponse GetWeb3CollectionTraitToken(ctx, chain, contract).Type_(type_).Value(value).Execute()
 
 Token ids in a collection with one trait — what a trait offer commits to.
 
@@ -4224,10 +4364,12 @@ import (
 func main() {
     chain := "chain_example" // string | 
     contract := "contract_example" // string | 
+    type_ := "type__example" // string | 
+    value := "value_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.GetWeb3CollectionTraitToken(context.Background(), chain, contract).Execute()
+    resp, r, err := apiClient.Web3Api.GetWeb3CollectionTraitToken(context.Background(), chain, contract).Type_(type_).Value(value).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.GetWeb3CollectionTraitToken``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4255,6 +4397,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **type_** | **string** |  | 
+ **value** | **string** |  | 
 
 ### Return type
 
@@ -4403,7 +4547,7 @@ Name | Type | Description  | Notes
 
 ## GetWeb3CrosslistQuote
 
-> GetWeb3CrosslistQuoteResponse GetWeb3CrosslistQuote(ctx).Execute()
+> GetWeb3CrosslistQuoteResponse GetWeb3CrosslistQuote(ctx).Chain(chain).Contract(contract).TokenId(tokenId).Execute()
 
 Each marketplace's terms for listing a token: Crossly fee, OpenSea required fees and zone, Tensor availability.
 
@@ -4420,10 +4564,13 @@ import (
 )
 
 func main() {
+    chain := "chain_example" // string | 
+    contract := "contract_example" // string | 
+    tokenId := "tokenId_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.GetWeb3CrosslistQuote(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.GetWeb3CrosslistQuote(context.Background()).Chain(chain).Contract(contract).TokenId(tokenId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.GetWeb3CrosslistQuote``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4435,12 +4582,18 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetWeb3CrosslistQuoteRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string** |  | 
+ **contract** | **string** |  | 
+ **tokenId** | **string** |  | 
 
 ### Return type
 
@@ -4854,7 +5007,7 @@ Name | Type | Description  | Notes
 
 ## GetWeb3OrderFulfillment
 
-> GetWeb3OrderFulfillmentResponse GetWeb3OrderFulfillment(ctx, chain, hash).Execute()
+> GetWeb3OrderFulfillmentResponse GetWeb3OrderFulfillment(ctx, chain, hash).TokenId(tokenId).Execute()
 
 The signed order a taker passes to Seaport, after re-checking it can still fill.
 
@@ -4873,10 +5026,11 @@ import (
 func main() {
     chain := "chain_example" // string | 
     hash := "hash_example" // string | 
+    tokenId := "tokenId_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.GetWeb3OrderFulfillment(context.Background(), chain, hash).Execute()
+    resp, r, err := apiClient.Web3Api.GetWeb3OrderFulfillment(context.Background(), chain, hash).TokenId(tokenId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.GetWeb3OrderFulfillment``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4904,6 +5058,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **tokenId** | **string** |  | 
 
 ### Return type
 
@@ -5113,7 +5268,7 @@ Other parameters are passed through a pointer to a apiGetWeb3PortfolioRequest st
 
 ## GetWeb3PortfolioTax
 
-> GetWeb3PortfolioTaxResponse GetWeb3PortfolioTax(ctx).Execute()
+> GetWeb3PortfolioTaxResponse GetWeb3PortfolioTax(ctx).Year(year).Execute()
 
 One calendar year of NFT disposals from your linked wallets as CSV text: acquired, sold, proceeds, cost basis, gain (coin and USD).
 
@@ -5130,10 +5285,11 @@ import (
 )
 
 func main() {
+    year := float32(8.14) // float32 | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.GetWeb3PortfolioTax(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.GetWeb3PortfolioTax(context.Background()).Year(year).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.GetWeb3PortfolioTax``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5145,12 +5301,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetWeb3PortfolioTaxRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **year** | **float32** |  | 
 
 ### Return type
 
@@ -5700,7 +5860,7 @@ Name | Type | Description  | Notes
 
 ## ListWeb3Activity
 
-> ListWeb3ActivityResponse ListWeb3Activity(ctx).Execute()
+> ListWeb3ActivityResponse ListWeb3Activity(ctx).Chain(chain).Contract(contract).TokenId(tokenId).Limit(limit).Execute()
 
 Listings, offers, sales and cancels in the Crossly book, newest first.
 
@@ -5717,10 +5877,14 @@ import (
 )
 
 func main() {
+    chain := "chain_example" // string |  (optional)
+    contract := "contract_example" // string |  (optional)
+    tokenId := "tokenId_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.ListWeb3Activity(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.ListWeb3Activity(context.Background()).Chain(chain).Contract(contract).TokenId(tokenId).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.ListWeb3Activity``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5732,12 +5896,19 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWeb3ActivityRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string** |  | 
+ **contract** | **string** |  | 
+ **tokenId** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -5874,7 +6045,7 @@ Other parameters are passed through a pointer to a apiListWeb3ApprovalsRequest s
 
 ## ListWeb3Auctions
 
-> ListWeb3AuctionsResponse ListWeb3Auctions(ctx).Execute()
+> ListWeb3AuctionsResponse ListWeb3Auctions(ctx).Chain(chain).Limit(limit).Execute()
 
 Live English auctions on the Crossly book, ending soonest first, each with its top bid and the least the next bid can be.
 
@@ -5891,10 +6062,12 @@ import (
 )
 
 func main() {
+    chain := "chain_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.ListWeb3Auctions(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.ListWeb3Auctions(context.Background()).Chain(chain).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.ListWeb3Auctions``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5906,12 +6079,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWeb3AuctionsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -5932,7 +6110,7 @@ Other parameters are passed through a pointer to a apiListWeb3AuctionsRequest st
 
 ## ListWeb3BrowseCollections
 
-> ListWeb3BrowseCollectionsResponse ListWeb3BrowseCollections(ctx).Execute()
+> ListWeb3BrowseCollectionsResponse ListWeb3BrowseCollections(ctx).Chain(chain).Category(category).Q(q).Sort(sort).Listed(listed).Verified(verified).FloorMin(floorMin).FloorMax(floorMax).Limit(limit).Offset(offset).Execute()
 
 Browse NFT collections by chain, category and name; sort hot (Crossly sales, listings, favourites), new, volume, floor or name.
 
@@ -5949,10 +6127,20 @@ import (
 )
 
 func main() {
+    chain := "chain_example" // string |  (optional)
+    category := "category_example" // string |  (optional)
+    q := "q_example" // string |  (optional)
+    sort := "sort_example" // string |  (optional)
+    listed := true // bool |  (optional)
+    verified := true // bool |  (optional)
+    floorMin := "floorMin_example" // string | Floor range in the chosen chain's native coin, e.g. 0.5 (ETH); ignored without a chain. (optional)
+    floorMax := "floorMax_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
+    offset := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.ListWeb3BrowseCollections(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.ListWeb3BrowseCollections(context.Background()).Chain(chain).Category(category).Q(q).Sort(sort).Listed(listed).Verified(verified).FloorMin(floorMin).FloorMax(floorMax).Limit(limit).Offset(offset).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.ListWeb3BrowseCollections``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5964,12 +6152,25 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWeb3BrowseCollectionsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string** |  | 
+ **category** | **string** |  | 
+ **q** | **string** |  | 
+ **sort** | **string** |  | 
+ **listed** | **bool** |  | 
+ **verified** | **bool** |  | 
+ **floorMin** | **string** | Floor range in the chosen chain&#39;s native coin, e.g. 0.5 (ETH); ignored without a chain. | 
+ **floorMax** | **string** |  | 
+ **limit** | **float32** |  | 
+ **offset** | **float32** |  | 
 
 ### Return type
 
@@ -5990,7 +6191,7 @@ Other parameters are passed through a pointer to a apiListWeb3BrowseCollectionsR
 
 ## ListWeb3BrowseTokens
 
-> ListWeb3BrowseTokensResponse ListWeb3BrowseTokens(ctx).Execute()
+> ListWeb3BrowseTokensResponse ListWeb3BrowseTokens(ctx).Chain(chain).Category(category).Limit(limit).Execute()
 
 Hot NFTs: what is for sale on Crossly first, then tokens from the hottest collections.
 
@@ -6007,10 +6208,13 @@ import (
 )
 
 func main() {
+    chain := "chain_example" // string |  (optional)
+    category := "category_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.ListWeb3BrowseTokens(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.ListWeb3BrowseTokens(context.Background()).Chain(chain).Category(category).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.ListWeb3BrowseTokens``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6022,12 +6226,18 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWeb3BrowseTokensRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string** |  | 
+ **category** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -6048,7 +6258,7 @@ Other parameters are passed through a pointer to a apiListWeb3BrowseTokensReques
 
 ## ListWeb3Bundles
 
-> ListWeb3BundlesResponse ListWeb3Bundles(ctx).Execute()
+> ListWeb3BundlesResponse ListWeb3Bundles(ctx).Chain(chain).Contract(contract).Limit(limit).Execute()
 
 Open bundle listings (2–30 NFTs for one price), newest first, by chain or by a contract any item is from.
 
@@ -6065,10 +6275,13 @@ import (
 )
 
 func main() {
+    chain := "chain_example" // string |  (optional)
+    contract := "contract_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.ListWeb3Bundles(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.ListWeb3Bundles(context.Background()).Chain(chain).Contract(contract).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.ListWeb3Bundles``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6080,12 +6293,18 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWeb3BundlesRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string** |  | 
+ **contract** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -6106,7 +6325,7 @@ Other parameters are passed through a pointer to a apiListWeb3BundlesRequest str
 
 ## ListWeb3CollectionHistory
 
-> ListWeb3CollectionHistoryResponse ListWeb3CollectionHistory(ctx, chain, contract).Execute()
+> ListWeb3CollectionHistoryResponse ListWeb3CollectionHistory(ctx, chain, contract).Days(days).Execute()
 
 Daily floor, sales, volume, holders and listed count for a collection, oldest first (up to 365 days).
 
@@ -6125,10 +6344,11 @@ import (
 func main() {
     chain := "chain_example" // string | 
     contract := "contract_example" // string | 
+    days := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.ListWeb3CollectionHistory(context.Background(), chain, contract).Execute()
+    resp, r, err := apiClient.Web3Api.ListWeb3CollectionHistory(context.Background(), chain, contract).Days(days).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.ListWeb3CollectionHistory``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6156,6 +6376,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **days** | **float32** |  | 
 
 ### Return type
 
@@ -6176,7 +6397,7 @@ Name | Type | Description  | Notes
 
 ## ListWeb3Collections
 
-> ListWeb3CollectionsResponse ListWeb3Collections(ctx).Execute()
+> ListWeb3CollectionsResponse ListWeb3Collections(ctx).Chain(chain).Limit(limit).Execute()
 
 Collections ranked by 30-day Crossly volume, with floor and listed count.
 
@@ -6193,10 +6414,12 @@ import (
 )
 
 func main() {
+    chain := "chain_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.ListWeb3Collections(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.ListWeb3Collections(context.Background()).Chain(chain).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.ListWeb3Collections``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6208,12 +6431,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWeb3CollectionsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -6533,7 +6761,7 @@ Other parameters are passed through a pointer to a apiListWeb3LaunchesRequest st
 
 ## ListWeb3Listings
 
-> ListWeb3ListingsResponse ListWeb3Listings(ctx).Execute()
+> ListWeb3ListingsResponse ListWeb3Listings(ctx).Chain(chain).Contract(contract).Sort(sort).Page(page).Limit(limit).Execute()
 
 Open NFT listings in the Crossly book — the cheapest per token.
 
@@ -6550,10 +6778,15 @@ import (
 )
 
 func main() {
+    chain := "chain_example" // string |  (optional)
+    contract := "contract_example" // string |  (optional)
+    sort := "sort_example" // string |  (optional)
+    page := float32(8.14) // float32 |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.ListWeb3Listings(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.ListWeb3Listings(context.Background()).Chain(chain).Contract(contract).Sort(sort).Page(page).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.ListWeb3Listings``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6565,12 +6798,20 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWeb3ListingsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string** |  | 
+ **contract** | **string** |  | 
+ **sort** | **string** |  | 
+ **page** | **float32** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -6834,7 +7075,7 @@ Other parameters are passed through a pointer to a apiListWeb3PurchasesRequest s
 
 ## ListWeb3Rankings
 
-> ListWeb3RankingsResponse ListWeb3Rankings(ctx).Execute()
+> ListWeb3RankingsResponse ListWeb3Rankings(ctx).Window(window).Chain(chain).Category(category).Limit(limit).Execute()
 
 Collections by sales volume over 24h, 7d or 30d, in one coin: the ETH chains together, or Polygon / Solana on their own.
 
@@ -6851,10 +7092,14 @@ import (
 )
 
 func main() {
+    window := "window_example" // string |  (optional)
+    chain := "chain_example" // string |  (optional)
+    category := "category_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.ListWeb3Rankings(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.ListWeb3Rankings(context.Background()).Window(window).Chain(chain).Category(category).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.ListWeb3Rankings``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6866,12 +7111,19 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWeb3RankingsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **window** | **string** |  | 
+ **chain** | **string** |  | 
+ **category** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -6950,7 +7202,7 @@ Other parameters are passed through a pointer to a apiListWeb3ReservedRequest st
 
 ## ListWeb3Sales
 
-> ListWeb3SalesResponse ListWeb3Sales(ctx).Execute()
+> ListWeb3SalesResponse ListWeb3Sales(ctx).Chain(chain).Category(category).Limit(limit).Before(before).Execute()
 
 The latest NFT sales across the directory, from the chain (Seaport and Blur) and the Crossly book, newest first; page with `before`.
 
@@ -6967,10 +7219,14 @@ import (
 )
 
 func main() {
+    chain := "chain_example" // string |  (optional)
+    category := "category_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
+    before := "before_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.ListWeb3Sales(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.ListWeb3Sales(context.Background()).Chain(chain).Category(category).Limit(limit).Before(before).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.ListWeb3Sales``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6982,12 +7238,19 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWeb3SalesRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string** |  | 
+ **category** | **string** |  | 
+ **limit** | **float32** |  | 
+ **before** | **string** |  | 
 
 ### Return type
 
@@ -7008,7 +7271,7 @@ Other parameters are passed through a pointer to a apiListWeb3SalesRequest struc
 
 ## ListWeb3Search
 
-> ListWeb3SearchResponse ListWeb3Search(ctx).Execute()
+> ListWeb3SearchResponse ListWeb3Search(ctx).Q(q).Execute()
 
 Find collections by contract address (every chain) or by name.
 
@@ -7025,10 +7288,11 @@ import (
 )
 
 func main() {
+    q := "q_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.ListWeb3Search(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.ListWeb3Search(context.Background()).Q(q).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.ListWeb3Search``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7040,12 +7304,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWeb3SearchRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string** |  | 
 
 ### Return type
 
@@ -7066,7 +7334,7 @@ Other parameters are passed through a pointer to a apiListWeb3SearchRequest stru
 
 ## ListWeb3SearchTokens
 
-> ListWeb3SearchTokensResponse ListWeb3SearchTokens(ctx).Execute()
+> ListWeb3SearchTokensResponse ListWeb3SearchTokens(ctx).Q(q).Execute()
 
 Find tokens by collection name and number: 'pudgy 42', 'Bored Ape #1234'.
 
@@ -7083,10 +7351,11 @@ import (
 )
 
 func main() {
+    q := "q_example" // string | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.ListWeb3SearchTokens(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.ListWeb3SearchTokens(context.Background()).Q(q).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.ListWeb3SearchTokens``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7098,12 +7367,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListWeb3SearchTokensRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string** |  | 
 
 ### Return type
 
@@ -7166,6 +7439,64 @@ Other parameters are passed through a pointer to a apiListWeb3StoreWalletBalance
 ### Return type
 
 **ListWeb3StoreWalletBalancesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListWeb3StoreWalletMarketplaces
+
+> ListWeb3StoreWalletMarketplacesResponse ListWeb3StoreWalletMarketplaces(ctx).Execute()
+
+Each NFT marketplace's status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. `keyMode` is `crossly` (Crossly's key, nothing to set up) or `own_key` (connect your own key).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.Web3Api.ListWeb3StoreWalletMarketplaces(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.ListWeb3StoreWalletMarketplaces``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListWeb3StoreWalletMarketplaces`: ListWeb3StoreWalletMarketplacesResponse
+    fmt.Fprintf(os.Stdout, "Response from `Web3Api.ListWeb3StoreWalletMarketplaces`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListWeb3StoreWalletMarketplacesRequest struct via the builder pattern
+
+
+### Return type
+
+**ListWeb3StoreWalletMarketplacesResponse**
 
 ### Authorization
 
@@ -7356,7 +7687,7 @@ Other parameters are passed through a pointer to a apiListWeb3WatchlistRequest s
 
 ## UpdateWeb3HolderPerk
 
-> UpdateWeb3HolderPerkResponse UpdateWeb3HolderPerk(ctx).Execute()
+> UpdateWeb3HolderPerkResponse UpdateWeb3HolderPerk(ctx).UpdateWeb3HolderPerkRequest(updateWeb3HolderPerkRequest).Execute()
 
 DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.
 
@@ -7373,10 +7704,11 @@ import (
 )
 
 func main() {
+    updateWeb3HolderPerkRequest := *openapiclient.NewUpdateWeb3HolderPerkRequest("Chain_example", "Contract_example", float32(123)) // UpdateWeb3HolderPerkRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.UpdateWeb3HolderPerk(context.Background()).Execute()
+    resp, r, err := apiClient.Web3Api.UpdateWeb3HolderPerk(context.Background()).UpdateWeb3HolderPerkRequest(updateWeb3HolderPerkRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.UpdateWeb3HolderPerk``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7388,12 +7720,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateWeb3HolderPerkRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWeb3HolderPerkRequest** | **UpdateWeb3HolderPerkRequest** |  | 
 
 ### Return type
 
@@ -7405,7 +7741,7 @@ Other parameters are passed through a pointer to a apiUpdateWeb3HolderPerkReques
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7615,7 +7951,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWeb3MarketplaceKey
 
-> ListWeb3MarketplaceKeysItem UpdateWeb3MarketplaceKey(ctx, marketplace).Execute()
+> ListWeb3MarketplaceKeysItem UpdateWeb3MarketplaceKey(ctx, marketplace).UpdateWeb3MarketplaceKeyRequest(updateWeb3MarketplaceKeyRequest).Execute()
 
 Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
 
@@ -7633,10 +7969,11 @@ import (
 
 func main() {
     marketplace := "marketplace_example" // string | 
+    updateWeb3MarketplaceKeyRequest := *openapiclient.NewUpdateWeb3MarketplaceKeyRequest("ApiKey_example") // UpdateWeb3MarketplaceKeyRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.UpdateWeb3MarketplaceKey(context.Background(), marketplace).Execute()
+    resp, r, err := apiClient.Web3Api.UpdateWeb3MarketplaceKey(context.Background(), marketplace).UpdateWeb3MarketplaceKeyRequest(updateWeb3MarketplaceKeyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.UpdateWeb3MarketplaceKey``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7662,6 +7999,7 @@ Other parameters are passed through a pointer to a apiUpdateWeb3MarketplaceKeyRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWeb3MarketplaceKeyRequest** | **UpdateWeb3MarketplaceKeyRequest** |  | 
 
 ### Return type
 
@@ -7673,7 +8011,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7682,7 +8020,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWeb3StoreWallet
 
-> UpdateWeb3StoreWalletResponse UpdateWeb3StoreWallet(ctx, walletId).Execute()
+> UpdateWeb3StoreWalletResponse UpdateWeb3StoreWallet(ctx, walletId).UpdateWeb3StoreWalletRequest(updateWeb3StoreWalletRequest).Execute()
 
 Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
 
@@ -7700,10 +8038,11 @@ import (
 
 func main() {
     walletId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateWeb3StoreWalletRequest := *openapiclient.NewUpdateWeb3StoreWalletRequest(false) // UpdateWeb3StoreWalletRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.Web3Api.UpdateWeb3StoreWallet(context.Background(), walletId).Execute()
+    resp, r, err := apiClient.Web3Api.UpdateWeb3StoreWallet(context.Background(), walletId).UpdateWeb3StoreWalletRequest(updateWeb3StoreWalletRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.UpdateWeb3StoreWallet``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7729,6 +8068,7 @@ Other parameters are passed through a pointer to a apiUpdateWeb3StoreWalletReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWeb3StoreWalletRequest** | **UpdateWeb3StoreWalletRequest** |  | 
 
 ### Return type
 
@@ -7740,7 +8080,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -7808,6 +8148,78 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## UpdateWeb3StoreWalletMarketplace
+
+> UpdateWeb3StoreWalletResponse UpdateWeb3StoreWalletMarketplace(ctx, walletId, marketplace).EnabledRequest(enabledRequest).Execute()
+
+Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: `{ enabled }`.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    walletId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    marketplace := "marketplace_example" // string | 
+    enabledRequest := *openapiclient.NewEnabledRequest(false) // EnabledRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.Web3Api.UpdateWeb3StoreWalletMarketplace(context.Background(), walletId, marketplace).EnabledRequest(enabledRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `Web3Api.UpdateWeb3StoreWalletMarketplace``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateWeb3StoreWalletMarketplace`: UpdateWeb3StoreWalletResponse
+    fmt.Fprintf(os.Stdout, "Response from `Web3Api.UpdateWeb3StoreWalletMarketplace`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**walletId** | **string** |  | 
+**marketplace** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateWeb3StoreWalletMarketplaceRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **enabledRequest** | **EnabledRequest** |  | 
+
+### Return type
+
+**UpdateWeb3StoreWalletResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

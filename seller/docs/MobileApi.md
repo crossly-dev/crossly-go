@@ -71,7 +71,7 @@ Other parameters are passed through a pointer to a apiCreateMobilePushTestReques
 
 ## CreateMobilePushToken
 
-> OkResponse CreateMobilePushToken(ctx).Execute()
+> OkResponse CreateMobilePushToken(ctx).CreateMobilePushTokenRequest(createMobilePushTokenRequest).Execute()
 
 Register an Expo push token for this user.
 
@@ -88,10 +88,11 @@ import (
 )
 
 func main() {
+    createMobilePushTokenRequest := *openapiclient.NewCreateMobilePushTokenRequest("Token_example", "Platform_example") // CreateMobilePushTokenRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.MobileApi.CreateMobilePushToken(context.Background()).Execute()
+    resp, r, err := apiClient.MobileApi.CreateMobilePushToken(context.Background()).CreateMobilePushTokenRequest(createMobilePushTokenRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `MobileApi.CreateMobilePushToken``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -103,12 +104,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateMobilePushTokenRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMobilePushTokenRequest** | **CreateMobilePushTokenRequest** |  | 
 
 ### Return type
 
@@ -120,7 +125,7 @@ Other parameters are passed through a pointer to a apiCreateMobilePushTokenReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

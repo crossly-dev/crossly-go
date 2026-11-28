@@ -30,8 +30,13 @@ type StorefrontApiService service
 type ApiCreateStorefrontHighlightRequest struct {
 	ctx context.Context
 	ApiService *StorefrontApiService
+	createStorefrontHighlightRequest *CreateStorefrontHighlightRequest
 }
 
+func (r ApiCreateStorefrontHighlightRequest) CreateStorefrontHighlightRequest(createStorefrontHighlightRequest CreateStorefrontHighlightRequest) ApiCreateStorefrontHighlightRequest {
+	r.createStorefrontHighlightRequest = &createStorefrontHighlightRequest
+	return r
+}
 
 func (r ApiCreateStorefrontHighlightRequest) Execute() (*CreateStorefrontHighlightResponse, *http.Response, error) {
 	return r.ApiService.CreateStorefrontHighlightExecute(r)
@@ -72,7 +77,7 @@ func (a *StorefrontApiService) CreateStorefrontHighlightExecute(r ApiCreateStore
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +93,8 @@ func (a *StorefrontApiService) CreateStorefrontHighlightExecute(r ApiCreateStore
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createStorefrontHighlightRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -188,8 +195,13 @@ type ApiCreateStorefrontHighlightItemRequest struct {
 	ctx context.Context
 	ApiService *StorefrontApiService
 	id string
+	createStorefrontHighlightItemRequest *CreateStorefrontHighlightItemRequest
 }
 
+func (r ApiCreateStorefrontHighlightItemRequest) CreateStorefrontHighlightItemRequest(createStorefrontHighlightItemRequest CreateStorefrontHighlightItemRequest) ApiCreateStorefrontHighlightItemRequest {
+	r.createStorefrontHighlightItemRequest = &createStorefrontHighlightItemRequest
+	return r
+}
 
 func (r ApiCreateStorefrontHighlightItemRequest) Execute() (*StorefrontHighlightResponse, *http.Response, error) {
 	return r.ApiService.CreateStorefrontHighlightItemExecute(r)
@@ -233,7 +245,7 @@ func (a *StorefrontApiService) CreateStorefrontHighlightItemExecute(r ApiCreateS
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -249,6 +261,8 @@ func (a *StorefrontApiService) CreateStorefrontHighlightItemExecute(r ApiCreateS
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createStorefrontHighlightItemRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -505,8 +519,13 @@ func (a *StorefrontApiService) CreateStorefrontProfileSuggestShelveExecute(r Api
 type ApiCreateStorefrontSectionRequest struct {
 	ctx context.Context
 	ApiService *StorefrontApiService
+	createStorefrontSectionRequest *CreateStorefrontSectionRequest
 }
 
+func (r ApiCreateStorefrontSectionRequest) CreateStorefrontSectionRequest(createStorefrontSectionRequest CreateStorefrontSectionRequest) ApiCreateStorefrontSectionRequest {
+	r.createStorefrontSectionRequest = &createStorefrontSectionRequest
+	return r
+}
 
 func (r ApiCreateStorefrontSectionRequest) Execute() (*StorefrontSectionResponse, *http.Response, error) {
 	return r.ApiService.CreateStorefrontSectionExecute(r)
@@ -547,7 +566,7 @@ func (a *StorefrontApiService) CreateStorefrontSectionExecute(r ApiCreateStorefr
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -563,6 +582,8 @@ func (a *StorefrontApiService) CreateStorefrontSectionExecute(r ApiCreateStorefr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createStorefrontSectionRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1608,8 +1629,13 @@ func (a *StorefrontApiService) CreateStorefrontSiteVersionRestoreExecute(r ApiCr
 type ApiCreateStorefrontTradeSitePublishRequest struct {
 	ctx context.Context
 	ApiService *StorefrontApiService
+	createStorefrontTradeSitePublishRequest *CreateStorefrontTradeSitePublishRequest
 }
 
+func (r ApiCreateStorefrontTradeSitePublishRequest) CreateStorefrontTradeSitePublishRequest(createStorefrontTradeSitePublishRequest CreateStorefrontTradeSitePublishRequest) ApiCreateStorefrontTradeSitePublishRequest {
+	r.createStorefrontTradeSitePublishRequest = &createStorefrontTradeSitePublishRequest
+	return r
+}
 
 func (r ApiCreateStorefrontTradeSitePublishRequest) Execute() (*StorefrontResponse2, *http.Response, error) {
 	return r.ApiService.CreateStorefrontTradeSitePublishExecute(r)
@@ -1650,7 +1676,7 @@ func (a *StorefrontApiService) CreateStorefrontTradeSitePublishExecute(r ApiCrea
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1666,6 +1692,8 @@ func (a *StorefrontApiService) CreateStorefrontTradeSitePublishExecute(r ApiCrea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createStorefrontTradeSitePublishRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1765,8 +1793,13 @@ func (a *StorefrontApiService) CreateStorefrontTradeSitePublishExecute(r ApiCrea
 type ApiCreateStorefrontTradeSiteResolveRequest struct {
 	ctx context.Context
 	ApiService *StorefrontApiService
+	createStorefrontTradeSiteResolveRequest *CreateStorefrontTradeSiteResolveRequest
 }
 
+func (r ApiCreateStorefrontTradeSiteResolveRequest) CreateStorefrontTradeSiteResolveRequest(createStorefrontTradeSiteResolveRequest CreateStorefrontTradeSiteResolveRequest) ApiCreateStorefrontTradeSiteResolveRequest {
+	r.createStorefrontTradeSiteResolveRequest = &createStorefrontTradeSiteResolveRequest
+	return r
+}
 
 func (r ApiCreateStorefrontTradeSiteResolveRequest) Execute() (*CreateStorefrontSiteResolveResponse, *http.Response, error) {
 	return r.ApiService.CreateStorefrontTradeSiteResolveExecute(r)
@@ -1807,7 +1840,7 @@ func (a *StorefrontApiService) CreateStorefrontTradeSiteResolveExecute(r ApiCrea
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1823,6 +1856,8 @@ func (a *StorefrontApiService) CreateStorefrontTradeSiteResolveExecute(r ApiCrea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createStorefrontTradeSiteResolveRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1922,8 +1957,13 @@ func (a *StorefrontApiService) CreateStorefrontTradeSiteResolveExecute(r ApiCrea
 type ApiCreateStorefrontTradeSiteStarterRequest struct {
 	ctx context.Context
 	ApiService *StorefrontApiService
+	createStorefrontTradeSiteStarterRequest *CreateStorefrontTradeSiteStarterRequest
 }
 
+func (r ApiCreateStorefrontTradeSiteStarterRequest) CreateStorefrontTradeSiteStarterRequest(createStorefrontTradeSiteStarterRequest CreateStorefrontTradeSiteStarterRequest) ApiCreateStorefrontTradeSiteStarterRequest {
+	r.createStorefrontTradeSiteStarterRequest = &createStorefrontTradeSiteStarterRequest
+	return r
+}
 
 func (r ApiCreateStorefrontTradeSiteStarterRequest) Execute() (*StorefrontResponse2, *http.Response, error) {
 	return r.ApiService.CreateStorefrontTradeSiteStarterExecute(r)
@@ -1964,7 +2004,7 @@ func (a *StorefrontApiService) CreateStorefrontTradeSiteStarterExecute(r ApiCrea
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1980,6 +2020,8 @@ func (a *StorefrontApiService) CreateStorefrontTradeSiteStarterExecute(r ApiCrea
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createStorefrontTradeSiteStarterRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3202,7 +3244,7 @@ func (r ApiGetStorefrontShippingRequest) Execute() (*GetStorefrontShippingRespon
 }
 
 /*
-GetStorefrontShipping Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
+GetStorefrontShipping Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGetStorefrontShippingRequest
@@ -4136,8 +4178,18 @@ func (a *StorefrontApiService) ListStorefrontSiteVersionsExecute(r ApiListStoref
 type ApiListStorefrontStoryArchiveRequest struct {
 	ctx context.Context
 	ApiService *StorefrontApiService
+	before *string
+	limit *float32
 }
 
+func (r ApiListStorefrontStoryArchiveRequest) Before(before string) ApiListStorefrontStoryArchiveRequest {
+	r.before = &before
+	return r
+}
+func (r ApiListStorefrontStoryArchiveRequest) Limit(limit float32) ApiListStorefrontStoryArchiveRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListStorefrontStoryArchiveRequest) Execute() (*ListStorefrontStoryArchiveResponse, *http.Response, error) {
 	return r.ApiService.ListStorefrontStoryArchiveExecute(r)
@@ -4177,6 +4229,12 @@ func (a *StorefrontApiService) ListStorefrontStoryArchiveExecute(r ApiListStoref
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.before != nil {
+		localVarQueryParams.Add("before", parameterToString(*r.before, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4293,8 +4351,13 @@ func (a *StorefrontApiService) ListStorefrontStoryArchiveExecute(r ApiListStoref
 type ApiUpdateStorefrontRequest struct {
 	ctx context.Context
 	ApiService *StorefrontApiService
+	updateStorefrontRequest *UpdateStorefrontRequest
 }
 
+func (r ApiUpdateStorefrontRequest) UpdateStorefrontRequest(updateStorefrontRequest UpdateStorefrontRequest) ApiUpdateStorefrontRequest {
+	r.updateStorefrontRequest = &updateStorefrontRequest
+	return r
+}
 
 func (r ApiUpdateStorefrontRequest) Execute() (*GetStorefrontResponse, *http.Response, error) {
 	return r.ApiService.UpdateStorefrontExecute(r)
@@ -4335,7 +4398,7 @@ func (a *StorefrontApiService) UpdateStorefrontExecute(r ApiUpdateStorefrontRequ
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4351,6 +4414,8 @@ func (a *StorefrontApiService) UpdateStorefrontExecute(r ApiUpdateStorefrontRequ
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateStorefrontRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4451,8 +4516,13 @@ type ApiUpdateStorefrontHighlightRequest struct {
 	ctx context.Context
 	ApiService *StorefrontApiService
 	id string
+	updateStorefrontHighlightRequest *UpdateStorefrontHighlightRequest
 }
 
+func (r ApiUpdateStorefrontHighlightRequest) UpdateStorefrontHighlightRequest(updateStorefrontHighlightRequest UpdateStorefrontHighlightRequest) ApiUpdateStorefrontHighlightRequest {
+	r.updateStorefrontHighlightRequest = &updateStorefrontHighlightRequest
+	return r
+}
 
 func (r ApiUpdateStorefrontHighlightRequest) Execute() (*StorefrontHighlightResponse, *http.Response, error) {
 	return r.ApiService.UpdateStorefrontHighlightExecute(r)
@@ -4496,7 +4566,7 @@ func (a *StorefrontApiService) UpdateStorefrontHighlightExecute(r ApiUpdateStore
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4512,6 +4582,8 @@ func (a *StorefrontApiService) UpdateStorefrontHighlightExecute(r ApiUpdateStore
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateStorefrontHighlightRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4612,8 +4684,13 @@ type ApiUpdateStorefrontHighlightItemOrderRequest struct {
 	ctx context.Context
 	ApiService *StorefrontApiService
 	id string
+	createListingByIdRequest *CreateListingByIdRequest
 }
 
+func (r ApiUpdateStorefrontHighlightItemOrderRequest) CreateListingByIdRequest(createListingByIdRequest CreateListingByIdRequest) ApiUpdateStorefrontHighlightItemOrderRequest {
+	r.createListingByIdRequest = &createListingByIdRequest
+	return r
+}
 
 func (r ApiUpdateStorefrontHighlightItemOrderRequest) Execute() (*StorefrontHighlightResponse, *http.Response, error) {
 	return r.ApiService.UpdateStorefrontHighlightItemOrderExecute(r)
@@ -4657,7 +4734,7 @@ func (a *StorefrontApiService) UpdateStorefrontHighlightItemOrderExecute(r ApiUp
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4673,6 +4750,8 @@ func (a *StorefrontApiService) UpdateStorefrontHighlightItemOrderExecute(r ApiUp
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createListingByIdRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4772,8 +4851,13 @@ func (a *StorefrontApiService) UpdateStorefrontHighlightItemOrderExecute(r ApiUp
 type ApiUpdateStorefrontHighlightOrderRequest struct {
 	ctx context.Context
 	ApiService *StorefrontApiService
+	createListingByIdRequest *CreateListingByIdRequest
 }
 
+func (r ApiUpdateStorefrontHighlightOrderRequest) CreateListingByIdRequest(createListingByIdRequest CreateListingByIdRequest) ApiUpdateStorefrontHighlightOrderRequest {
+	r.createListingByIdRequest = &createListingByIdRequest
+	return r
+}
 
 func (r ApiUpdateStorefrontHighlightOrderRequest) Execute() (*ListStorefrontHighlightsResponse, *http.Response, error) {
 	return r.ApiService.UpdateStorefrontHighlightOrderExecute(r)
@@ -4814,7 +4898,7 @@ func (a *StorefrontApiService) UpdateStorefrontHighlightOrderExecute(r ApiUpdate
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4830,6 +4914,8 @@ func (a *StorefrontApiService) UpdateStorefrontHighlightOrderExecute(r ApiUpdate
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createListingByIdRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5087,8 +5173,13 @@ type ApiUpdateStorefrontSectionRequest struct {
 	ctx context.Context
 	ApiService *StorefrontApiService
 	id string
+	updateStorefrontSectionRequest *UpdateStorefrontSectionRequest
 }
 
+func (r ApiUpdateStorefrontSectionRequest) UpdateStorefrontSectionRequest(updateStorefrontSectionRequest UpdateStorefrontSectionRequest) ApiUpdateStorefrontSectionRequest {
+	r.updateStorefrontSectionRequest = &updateStorefrontSectionRequest
+	return r
+}
 
 func (r ApiUpdateStorefrontSectionRequest) Execute() (*StorefrontSectionResponse, *http.Response, error) {
 	return r.ApiService.UpdateStorefrontSectionExecute(r)
@@ -5132,7 +5223,7 @@ func (a *StorefrontApiService) UpdateStorefrontSectionExecute(r ApiUpdateStorefr
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5148,6 +5239,8 @@ func (a *StorefrontApiService) UpdateStorefrontSectionExecute(r ApiUpdateStorefr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateStorefrontSectionRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5247,8 +5340,13 @@ func (a *StorefrontApiService) UpdateStorefrontSectionExecute(r ApiUpdateStorefr
 type ApiUpdateStorefrontSectionReorderRequest struct {
 	ctx context.Context
 	ApiService *StorefrontApiService
+	createListingByIdRequest *CreateListingByIdRequest
 }
 
+func (r ApiUpdateStorefrontSectionReorderRequest) CreateListingByIdRequest(createListingByIdRequest CreateListingByIdRequest) ApiUpdateStorefrontSectionReorderRequest {
+	r.createListingByIdRequest = &createListingByIdRequest
+	return r
+}
 
 func (r ApiUpdateStorefrontSectionReorderRequest) Execute() (*StorefrontResponse4, *http.Response, error) {
 	return r.ApiService.UpdateStorefrontSectionReorderExecute(r)
@@ -5287,9 +5385,12 @@ func (a *StorefrontApiService) UpdateStorefrontSectionReorderExecute(r ApiUpdate
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createListingByIdRequest == nil {
+		return localVarReturnValue, nil, reportError("createListingByIdRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5305,6 +5406,8 @@ func (a *StorefrontApiService) UpdateStorefrontSectionReorderExecute(r ApiUpdate
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createListingByIdRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5404,15 +5507,20 @@ func (a *StorefrontApiService) UpdateStorefrontSectionReorderExecute(r ApiUpdate
 type ApiUpdateStorefrontShippingRequest struct {
 	ctx context.Context
 	ApiService *StorefrontApiService
+	updateStorefrontShippingRequest *UpdateStorefrontShippingRequest
 }
 
+func (r ApiUpdateStorefrontShippingRequest) UpdateStorefrontShippingRequest(updateStorefrontShippingRequest UpdateStorefrontShippingRequest) ApiUpdateStorefrontShippingRequest {
+	r.updateStorefrontShippingRequest = &updateStorefrontShippingRequest
+	return r
+}
 
 func (r ApiUpdateStorefrontShippingRequest) Execute() (*GetStorefrontShippingResponse, *http.Response, error) {
 	return r.ApiService.UpdateStorefrontShippingExecute(r)
 }
 
 /*
-UpdateStorefrontShipping Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
+UpdateStorefrontShipping Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiUpdateStorefrontShippingRequest
@@ -5444,9 +5552,12 @@ func (a *StorefrontApiService) UpdateStorefrontShippingExecute(r ApiUpdateStoref
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateStorefrontShippingRequest == nil {
+		return localVarReturnValue, nil, reportError("updateStorefrontShippingRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5462,6 +5573,8 @@ func (a *StorefrontApiService) UpdateStorefrontShippingExecute(r ApiUpdateStoref
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateStorefrontShippingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5875,8 +5988,13 @@ func (a *StorefrontApiService) UpdateStorefrontSiteEnabledExecute(r ApiUpdateSto
 type ApiUpdateStorefrontTradeSiteDraftRequest struct {
 	ctx context.Context
 	ApiService *StorefrontApiService
+	updateStorefrontTradeSiteDraftRequest *UpdateStorefrontTradeSiteDraftRequest
 }
 
+func (r ApiUpdateStorefrontTradeSiteDraftRequest) UpdateStorefrontTradeSiteDraftRequest(updateStorefrontTradeSiteDraftRequest UpdateStorefrontTradeSiteDraftRequest) ApiUpdateStorefrontTradeSiteDraftRequest {
+	r.updateStorefrontTradeSiteDraftRequest = &updateStorefrontTradeSiteDraftRequest
+	return r
+}
 
 func (r ApiUpdateStorefrontTradeSiteDraftRequest) Execute() (*StorefrontResponse2, *http.Response, error) {
 	return r.ApiService.UpdateStorefrontTradeSiteDraftExecute(r)
@@ -5917,7 +6035,7 @@ func (a *StorefrontApiService) UpdateStorefrontTradeSiteDraftExecute(r ApiUpdate
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5933,6 +6051,8 @@ func (a *StorefrontApiService) UpdateStorefrontTradeSiteDraftExecute(r ApiUpdate
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateStorefrontTradeSiteDraftRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -6032,8 +6152,13 @@ func (a *StorefrontApiService) UpdateStorefrontTradeSiteDraftExecute(r ApiUpdate
 type ApiUpdateStorefrontTradeSiteEnabledRequest struct {
 	ctx context.Context
 	ApiService *StorefrontApiService
+	enabledRequest *EnabledRequest
 }
 
+func (r ApiUpdateStorefrontTradeSiteEnabledRequest) EnabledRequest(enabledRequest EnabledRequest) ApiUpdateStorefrontTradeSiteEnabledRequest {
+	r.enabledRequest = &enabledRequest
+	return r
+}
 
 func (r ApiUpdateStorefrontTradeSiteEnabledRequest) Execute() (*StorefrontResponse3, *http.Response, error) {
 	return r.ApiService.UpdateStorefrontTradeSiteEnabledExecute(r)
@@ -6074,7 +6199,7 @@ func (a *StorefrontApiService) UpdateStorefrontTradeSiteEnabledExecute(r ApiUpda
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -6090,6 +6215,8 @@ func (a *StorefrontApiService) UpdateStorefrontTradeSiteEnabledExecute(r ApiUpda
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.enabledRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -6189,8 +6316,13 @@ func (a *StorefrontApiService) UpdateStorefrontTradeSiteEnabledExecute(r ApiUpda
 type ApiUpdateStorefrontTradeSiteGatingRequest struct {
 	ctx context.Context
 	ApiService *StorefrontApiService
+	updateStorefrontTradeSiteGatingRequest *UpdateStorefrontTradeSiteGatingRequest
 }
 
+func (r ApiUpdateStorefrontTradeSiteGatingRequest) UpdateStorefrontTradeSiteGatingRequest(updateStorefrontTradeSiteGatingRequest UpdateStorefrontTradeSiteGatingRequest) ApiUpdateStorefrontTradeSiteGatingRequest {
+	r.updateStorefrontTradeSiteGatingRequest = &updateStorefrontTradeSiteGatingRequest
+	return r
+}
 
 func (r ApiUpdateStorefrontTradeSiteGatingRequest) Execute() (*StorefrontResponse3, *http.Response, error) {
 	return r.ApiService.UpdateStorefrontTradeSiteGatingExecute(r)
@@ -6231,7 +6363,7 @@ func (a *StorefrontApiService) UpdateStorefrontTradeSiteGatingExecute(r ApiUpdat
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -6247,6 +6379,8 @@ func (a *StorefrontApiService) UpdateStorefrontTradeSiteGatingExecute(r ApiUpdat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateStorefrontTradeSiteGatingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 ## CreateBrandDrop
 
-> BrandDropResponse CreateBrandDrop(ctx).Execute()
+> BrandDropResponse CreateBrandDrop(ctx).CreateBrandDropRequest(createBrandDropRequest).Execute()
 
 Create a brand drop as a draft (name, dropAt in the future, optional description, cover image and Crossly platform-listing ids). Approved partners only (403 drop_partner_required); counts against your monthly allowance (403 drop_quota_exhausted).
 
@@ -33,10 +33,11 @@ import (
 )
 
 func main() {
+    createBrandDropRequest := *openapiclient.NewCreateBrandDropRequest("Name_example", "DropAt_example") // CreateBrandDropRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BrandDropsApi.CreateBrandDrop(context.Background()).Execute()
+    resp, r, err := apiClient.BrandDropsApi.CreateBrandDrop(context.Background()).CreateBrandDropRequest(createBrandDropRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BrandDropsApi.CreateBrandDrop``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -48,12 +49,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateBrandDropRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBrandDropRequest** | **CreateBrandDropRequest** |  | 
 
 ### Return type
 
@@ -65,7 +70,7 @@ Other parameters are passed through a pointer to a apiCreateBrandDropRequest str
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -266,7 +271,7 @@ Name | Type | Description  | Notes
 
 ## ListBrandDrops
 
-> ListBrandDropsResponse ListBrandDrops(ctx).Execute()
+> ListBrandDropsResponse ListBrandDrops(ctx).Status(status).Limit(limit).Execute()
 
 Your brand drops, newest start time first. Filter with ?status=draft|pending_review|scheduled|live|sold_out|ended|cancelled. Empty when you are not a partner.
 
@@ -283,10 +288,12 @@ import (
 )
 
 func main() {
+    status := "status_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BrandDropsApi.ListBrandDrops(context.Background()).Execute()
+    resp, r, err := apiClient.BrandDropsApi.ListBrandDrops(context.Background()).Status(status).Limit(limit).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BrandDropsApi.ListBrandDrops``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -298,12 +305,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListBrandDropsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string** |  | 
+ **limit** | **float32** |  | 
 
 ### Return type
 
@@ -324,7 +336,7 @@ Other parameters are passed through a pointer to a apiListBrandDropsRequest stru
 
 ## UpdateBrandDrop
 
-> BrandDropResponse UpdateBrandDrop(ctx, id).Execute()
+> BrandDropResponse UpdateBrandDrop(ctx, id).UpdateBrandDropRequest(updateBrandDropRequest).Execute()
 
 Edit a brand drop and/or change its status: draft (withdraw / unschedule), pending_review (submit for review), scheduled (only with canSelfPublish — 403 drop_review_required otherwise), cancelled. Editing name, time or description of a reviewed drop sends it back to review. Live and finished drops cannot be changed.
 
@@ -342,10 +354,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateBrandDropRequest := *openapiclient.NewUpdateBrandDropRequest() // UpdateBrandDropRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BrandDropsApi.UpdateBrandDrop(context.Background(), id).Execute()
+    resp, r, err := apiClient.BrandDropsApi.UpdateBrandDrop(context.Background(), id).UpdateBrandDropRequest(updateBrandDropRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BrandDropsApi.UpdateBrandDrop``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -371,6 +384,7 @@ Other parameters are passed through a pointer to a apiUpdateBrandDropRequest str
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateBrandDropRequest** | **UpdateBrandDropRequest** |  | 
 
 ### Return type
 
@@ -382,7 +396,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -391,7 +405,7 @@ Name | Type | Description  | Notes
 
 ## UpdateBrandDropListing
 
-> ListBrandDropListingsResponse UpdateBrandDropListing(ctx, id).Execute()
+> ListBrandDropListingsResponse UpdateBrandDropListing(ctx, id).UpdateBrandDropListingRequest(updateBrandDropListingRequest).Execute()
 
 Replace the listings a brand drop releases, by master listing id (up to 100). Each must already be listed on Crossly — otherwise 400 listing_not_on_crossly naming them. Not allowed once the drop is live or finished.
 
@@ -409,10 +423,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateBrandDropListingRequest := *openapiclient.NewUpdateBrandDropListingRequest([]string{"ListingIds_example"}) // UpdateBrandDropListingRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BrandDropsApi.UpdateBrandDropListing(context.Background(), id).Execute()
+    resp, r, err := apiClient.BrandDropsApi.UpdateBrandDropListing(context.Background(), id).UpdateBrandDropListingRequest(updateBrandDropListingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BrandDropsApi.UpdateBrandDropListing``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -438,6 +453,7 @@ Other parameters are passed through a pointer to a apiUpdateBrandDropListingRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateBrandDropListingRequest** | **UpdateBrandDropListingRequest** |  | 
 
 ### Return type
 
@@ -449,7 +465,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

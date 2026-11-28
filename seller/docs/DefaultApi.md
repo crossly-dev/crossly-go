@@ -33,7 +33,7 @@ Method | HTTP request | Description
 
 ## CreateCosmDesignerChainAutoUnlock
 
-> CreateCosmDesignerChainAutoUnlockResponse CreateCosmDesignerChainAutoUnlock(ctx).RequestBody(requestBody).Execute()
+> CreateCosmDesignerChainAutoUnlockResponse CreateCosmDesignerChainAutoUnlock(ctx).CreateCosmDesignerChainAutoUnlockRequest(createCosmDesignerChainAutoUnlockRequest).Execute()
 
 
 
@@ -52,11 +52,11 @@ import (
 )
 
 func main() {
-    requestBody := map[string]interface{}{"key": interface{}(123)} // map[string]interface{} | 
+    createCosmDesignerChainAutoUnlockRequest := *openapiclient.NewCreateCosmDesignerChainAutoUnlockRequest("CosmeticId_example", "SubjectId_example", false) // CreateCosmDesignerChainAutoUnlockRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.DefaultApi.CreateCosmDesignerChainAutoUnlock(context.Background()).RequestBody(requestBody).Execute()
+    resp, r, err := apiClient.DefaultApi.CreateCosmDesignerChainAutoUnlock(context.Background()).CreateCosmDesignerChainAutoUnlockRequest(createCosmDesignerChainAutoUnlockRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `DefaultApi.CreateCosmDesignerChainAutoUnlock``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -77,7 +77,7 @@ Other parameters are passed through a pointer to a apiCreateCosmDesignerChainAut
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **map[string]interface{}** |  | 
+ **createCosmDesignerChainAutoUnlockRequest** | **CreateCosmDesignerChainAutoUnlockRequest** |  | 
 
 ### Return type
 
@@ -98,7 +98,7 @@ Name | Type | Description  | Notes
 
 ## CreateCosmDesignerChainUnlock
 
-> CreateCosmDesignerChainUnlockResponse CreateCosmDesignerChainUnlock(ctx).RequestBody(requestBody).Execute()
+> CreateCosmDesignerChainUnlockResponse CreateCosmDesignerChainUnlock(ctx).CreateCosmDesignerChainUnlockRequest(createCosmDesignerChainUnlockRequest).Execute()
 
 
 
@@ -117,11 +117,11 @@ import (
 )
 
 func main() {
-    requestBody := map[string]interface{}{"key": interface{}(123)} // map[string]interface{} | 
+    createCosmDesignerChainUnlockRequest := *openapiclient.NewCreateCosmDesignerChainUnlockRequest("SubjectId_example", "CosmeticId_example") // CreateCosmDesignerChainUnlockRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.DefaultApi.CreateCosmDesignerChainUnlock(context.Background()).RequestBody(requestBody).Execute()
+    resp, r, err := apiClient.DefaultApi.CreateCosmDesignerChainUnlock(context.Background()).CreateCosmDesignerChainUnlockRequest(createCosmDesignerChainUnlockRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `DefaultApi.CreateCosmDesignerChainUnlock``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -142,7 +142,7 @@ Other parameters are passed through a pointer to a apiCreateCosmDesignerChainUnl
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **map[string]interface{}** |  | 
+ **createCosmDesignerChainUnlockRequest** | **CreateCosmDesignerChainUnlockRequest** |  | 
 
 ### Return type
 
@@ -163,7 +163,7 @@ Name | Type | Description  | Notes
 
 ## CreateCosmDesignerMaterialise
 
-> CreateCosmDesignerMaterialiseResponse CreateCosmDesignerMaterialise(ctx).RequestBody(requestBody).Execute()
+> CreateCosmDesignerMaterialiseResponse CreateCosmDesignerMaterialise(ctx).CreateCosmDesignerMaterialiseRequest(createCosmDesignerMaterialiseRequest).Execute()
 
 
 
@@ -182,11 +182,11 @@ import (
 )
 
 func main() {
-    requestBody := map[string]interface{}{"key": interface{}(123)} // map[string]interface{} | 
+    createCosmDesignerMaterialiseRequest := *openapiclient.NewCreateCosmDesignerMaterialiseRequest("SubjectId_example", "OwnershipId_example", "DestinationOwner_example") // CreateCosmDesignerMaterialiseRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.DefaultApi.CreateCosmDesignerMaterialise(context.Background()).RequestBody(requestBody).Execute()
+    resp, r, err := apiClient.DefaultApi.CreateCosmDesignerMaterialise(context.Background()).CreateCosmDesignerMaterialiseRequest(createCosmDesignerMaterialiseRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `DefaultApi.CreateCosmDesignerMaterialise``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -207,7 +207,7 @@ Other parameters are passed through a pointer to a apiCreateCosmDesignerMaterial
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **map[string]interface{}** |  | 
+ **createCosmDesignerMaterialiseRequest** | **CreateCosmDesignerMaterialiseRequest** |  | 
 
 ### Return type
 
@@ -228,7 +228,7 @@ Name | Type | Description  | Notes
 
 ## CreateCosmDesignerMaterialiseConfirm
 
-> CreateCosmDesignerMaterialiseConfirmResponse CreateCosmDesignerMaterialiseConfirm(ctx).RequestBody(requestBody).Execute()
+> CreateCosmDesignerMaterialiseConfirmResponse CreateCosmDesignerMaterialiseConfirm(ctx).CreateCosmDesignerMaterialiseConfirmRequest(createCosmDesignerMaterialiseConfirmRequest).Execute()
 
 
 
@@ -247,11 +247,11 @@ import (
 )
 
 func main() {
-    requestBody := map[string]interface{}{"key": interface{}(123)} // map[string]interface{} | 
+    createCosmDesignerMaterialiseConfirmRequest := *openapiclient.NewCreateCosmDesignerMaterialiseConfirmRequest("MintRequestId_example", "MintAddress_example", "TxSig_example") // CreateCosmDesignerMaterialiseConfirmRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.DefaultApi.CreateCosmDesignerMaterialiseConfirm(context.Background()).RequestBody(requestBody).Execute()
+    resp, r, err := apiClient.DefaultApi.CreateCosmDesignerMaterialiseConfirm(context.Background()).CreateCosmDesignerMaterialiseConfirmRequest(createCosmDesignerMaterialiseConfirmRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `DefaultApi.CreateCosmDesignerMaterialiseConfirm``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -272,7 +272,7 @@ Other parameters are passed through a pointer to a apiCreateCosmDesignerMaterial
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **map[string]interface{}** |  | 
+ **createCosmDesignerMaterialiseConfirmRequest** | **CreateCosmDesignerMaterialiseConfirmRequest** |  | 
 
 ### Return type
 
@@ -293,7 +293,7 @@ Name | Type | Description  | Notes
 
 ## CreateCosmDesignerMaterialiseRelease
 
-> CreateWorldJobShiftReleaseResponse CreateCosmDesignerMaterialiseRelease(ctx).RequestBody(requestBody).Execute()
+> CreateWorldJobShiftReleaseResponse CreateCosmDesignerMaterialiseRelease(ctx).CreateCosmDesignerMaterialiseReleaseRequest(createCosmDesignerMaterialiseReleaseRequest).Execute()
 
 
 
@@ -312,11 +312,11 @@ import (
 )
 
 func main() {
-    requestBody := map[string]interface{}{"key": interface{}(123)} // map[string]interface{} | 
+    createCosmDesignerMaterialiseReleaseRequest := *openapiclient.NewCreateCosmDesignerMaterialiseReleaseRequest("MintRequestId_example", "Reason_example") // CreateCosmDesignerMaterialiseReleaseRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.DefaultApi.CreateCosmDesignerMaterialiseRelease(context.Background()).RequestBody(requestBody).Execute()
+    resp, r, err := apiClient.DefaultApi.CreateCosmDesignerMaterialiseRelease(context.Background()).CreateCosmDesignerMaterialiseReleaseRequest(createCosmDesignerMaterialiseReleaseRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `DefaultApi.CreateCosmDesignerMaterialiseRelease``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -337,7 +337,7 @@ Other parameters are passed through a pointer to a apiCreateCosmDesignerMaterial
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **map[string]interface{}** |  | 
+ **createCosmDesignerMaterialiseReleaseRequest** | **CreateCosmDesignerMaterialiseReleaseRequest** |  | 
 
 ### Return type
 
@@ -358,7 +358,7 @@ Name | Type | Description  | Notes
 
 ## CreateCosmDesignerSubmitForReview
 
-> CreateCosmDesignerSubmitForReviewResponse CreateCosmDesignerSubmitForReview(ctx).RequestBody(requestBody).Execute()
+> CreateCosmDesignerSubmitForReviewResponse CreateCosmDesignerSubmitForReview(ctx).CreateCosmDesignerChainUnlockRequest(createCosmDesignerChainUnlockRequest).Execute()
 
 
 
@@ -377,11 +377,11 @@ import (
 )
 
 func main() {
-    requestBody := map[string]interface{}{"key": interface{}(123)} // map[string]interface{} | 
+    createCosmDesignerChainUnlockRequest := *openapiclient.NewCreateCosmDesignerChainUnlockRequest("SubjectId_example", "CosmeticId_example") // CreateCosmDesignerChainUnlockRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.DefaultApi.CreateCosmDesignerSubmitForReview(context.Background()).RequestBody(requestBody).Execute()
+    resp, r, err := apiClient.DefaultApi.CreateCosmDesignerSubmitForReview(context.Background()).CreateCosmDesignerChainUnlockRequest(createCosmDesignerChainUnlockRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `DefaultApi.CreateCosmDesignerSubmitForReview``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -402,7 +402,7 @@ Other parameters are passed through a pointer to a apiCreateCosmDesignerSubmitFo
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **map[string]interface{}** |  | 
+ **createCosmDesignerChainUnlockRequest** | **CreateCosmDesignerChainUnlockRequest** |  | 
 
 ### Return type
 
@@ -423,7 +423,7 @@ Name | Type | Description  | Notes
 
 ## CreateCosmDesignerTerm
 
-> CreateCosmDesignerTermResponse CreateCosmDesignerTerm(ctx).RequestBody(requestBody).Execute()
+> CreateCosmDesignerTermResponse CreateCosmDesignerTerm(ctx).CreateCosmDesignerTermRequest(createCosmDesignerTermRequest).Execute()
 
 
 
@@ -442,11 +442,11 @@ import (
 )
 
 func main() {
-    requestBody := map[string]interface{}{"key": interface{}(123)} // map[string]interface{} | 
+    createCosmDesignerTermRequest := *openapiclient.NewCreateCosmDesignerTermRequest("SubjectId_example", "CosmeticId_example") // CreateCosmDesignerTermRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.DefaultApi.CreateCosmDesignerTerm(context.Background()).RequestBody(requestBody).Execute()
+    resp, r, err := apiClient.DefaultApi.CreateCosmDesignerTerm(context.Background()).CreateCosmDesignerTermRequest(createCosmDesignerTermRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `DefaultApi.CreateCosmDesignerTerm``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -467,7 +467,7 @@ Other parameters are passed through a pointer to a apiCreateCosmDesignerTermRequ
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **map[string]interface{}** |  | 
+ **createCosmDesignerTermRequest** | **CreateCosmDesignerTermRequest** |  | 
 
 ### Return type
 

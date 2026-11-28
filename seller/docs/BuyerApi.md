@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 ## CreateSpatialAuctionRoomBid
 
-> CreateSpatialAuctionRoomBidResponse CreateSpatialAuctionRoomBid(ctx, sceneId).Execute()
+> CreateSpatialAuctionRoomBidResponse CreateSpatialAuctionRoomBid(ctx, sceneId).CreateSpatialAuctionRoomBidRequest(createSpatialAuctionRoomBidRequest).Execute()
 
 Bid on the lot currently up in a room.
 
@@ -30,10 +30,11 @@ import (
 
 func main() {
     sceneId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createSpatialAuctionRoomBidRequest := *openapiclient.NewCreateSpatialAuctionRoomBidRequest(interface{}(123)) // CreateSpatialAuctionRoomBidRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BuyerApi.CreateSpatialAuctionRoomBid(context.Background(), sceneId).Execute()
+    resp, r, err := apiClient.BuyerApi.CreateSpatialAuctionRoomBid(context.Background(), sceneId).CreateSpatialAuctionRoomBidRequest(createSpatialAuctionRoomBidRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BuyerApi.CreateSpatialAuctionRoomBid``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -59,6 +60,7 @@ Other parameters are passed through a pointer to a apiCreateSpatialAuctionRoomBi
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createSpatialAuctionRoomBidRequest** | **CreateSpatialAuctionRoomBidRequest** |  | 
 
 ### Return type
 
@@ -70,7 +72,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

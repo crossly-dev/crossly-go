@@ -30,8 +30,13 @@ type TemplatesApiService service
 type ApiCreateMeTemplateRequest struct {
 	ctx context.Context
 	ApiService *TemplatesApiService
+	createMeTemplateRequest *CreateMeTemplateRequest
 }
 
+func (r ApiCreateMeTemplateRequest) CreateMeTemplateRequest(createMeTemplateRequest CreateMeTemplateRequest) ApiCreateMeTemplateRequest {
+	r.createMeTemplateRequest = &createMeTemplateRequest
+	return r
+}
 
 func (r ApiCreateMeTemplateRequest) Execute() (*ListMeTemplatesItem, *http.Response, error) {
 	return r.ApiService.CreateMeTemplateExecute(r)
@@ -70,9 +75,12 @@ func (a *TemplatesApiService) CreateMeTemplateExecute(r ApiCreateMeTemplateReque
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createMeTemplateRequest == nil {
+		return localVarReturnValue, nil, reportError("createMeTemplateRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +96,8 @@ func (a *TemplatesApiService) CreateMeTemplateExecute(r ApiCreateMeTemplateReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createMeTemplateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -347,8 +357,13 @@ type ApiCreateMeTemplateRenderRequest struct {
 	ctx context.Context
 	ApiService *TemplatesApiService
 	id string
+	createMeTemplateRenderRequest *CreateMeTemplateRenderRequest
 }
 
+func (r ApiCreateMeTemplateRenderRequest) CreateMeTemplateRenderRequest(createMeTemplateRenderRequest CreateMeTemplateRenderRequest) ApiCreateMeTemplateRenderRequest {
+	r.createMeTemplateRenderRequest = &createMeTemplateRenderRequest
+	return r
+}
 
 func (r ApiCreateMeTemplateRenderRequest) Execute() (*CreateMeTemplateRenderResponse, *http.Response, error) {
 	return r.ApiService.CreateMeTemplateRenderExecute(r)
@@ -392,7 +407,7 @@ func (a *TemplatesApiService) CreateMeTemplateRenderExecute(r ApiCreateMeTemplat
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -408,6 +423,8 @@ func (a *TemplatesApiService) CreateMeTemplateRenderExecute(r ApiCreateMeTemplat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createMeTemplateRenderRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -511,7 +528,7 @@ type ApiCreateMeTemplateShareRequest struct {
 }
 
 
-func (r ApiCreateMeTemplateShareRequest) Execute() (*CreateMeTemplateShareResponse, *http.Response, error) {
+func (r ApiCreateMeTemplateShareRequest) Execute() (*TokenObject, *http.Response, error) {
 	return r.ApiService.CreateMeTemplateShareExecute(r)
 }
 
@@ -531,13 +548,13 @@ func (a *TemplatesApiService) CreateMeTemplateShare(ctx context.Context, id stri
 }
 
 // Execute executes the request
-//  @return CreateMeTemplateShareResponse
-func (a *TemplatesApiService) CreateMeTemplateShareExecute(r ApiCreateMeTemplateShareRequest) (*CreateMeTemplateShareResponse, *http.Response, error) {
+//  @return TokenObject
+func (a *TemplatesApiService) CreateMeTemplateShareExecute(r ApiCreateMeTemplateShareRequest) (*TokenObject, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *CreateMeTemplateShareResponse
+		localVarReturnValue  *TokenObject
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TemplatesApiService.CreateMeTemplateShare")
@@ -1473,8 +1490,18 @@ func (a *TemplatesApiService) GetPublicTemplateExecute(r ApiGetPublicTemplateReq
 type ApiListMeTemplatesRequest struct {
 	ctx context.Context
 	ApiService *TemplatesApiService
+	scope *string
+	category *string
 }
 
+func (r ApiListMeTemplatesRequest) Scope(scope string) ApiListMeTemplatesRequest {
+	r.scope = &scope
+	return r
+}
+func (r ApiListMeTemplatesRequest) Category(category string) ApiListMeTemplatesRequest {
+	r.category = &category
+	return r
+}
 
 func (r ApiListMeTemplatesRequest) Execute() (*ListMeTemplatesResponse, *http.Response, error) {
 	return r.ApiService.ListMeTemplatesExecute(r)
@@ -1514,6 +1541,12 @@ func (a *TemplatesApiService) ListMeTemplatesExecute(r ApiListMeTemplatesRequest
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.scope != nil {
+		localVarQueryParams.Add("scope", parameterToString(*r.scope, ""))
+	}
+	if r.category != nil {
+		localVarQueryParams.Add("category", parameterToString(*r.category, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1631,8 +1664,13 @@ type ApiUpdateMeTemplateRequest struct {
 	ctx context.Context
 	ApiService *TemplatesApiService
 	id string
+	createMeTemplateRequest *CreateMeTemplateRequest
 }
 
+func (r ApiUpdateMeTemplateRequest) CreateMeTemplateRequest(createMeTemplateRequest CreateMeTemplateRequest) ApiUpdateMeTemplateRequest {
+	r.createMeTemplateRequest = &createMeTemplateRequest
+	return r
+}
 
 func (r ApiUpdateMeTemplateRequest) Execute() (*ListMeTemplatesItem, *http.Response, error) {
 	return r.ApiService.UpdateMeTemplateExecute(r)
@@ -1674,9 +1712,12 @@ func (a *TemplatesApiService) UpdateMeTemplateExecute(r ApiUpdateMeTemplateReque
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createMeTemplateRequest == nil {
+		return localVarReturnValue, nil, reportError("createMeTemplateRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1692,6 +1733,8 @@ func (a *TemplatesApiService) UpdateMeTemplateExecute(r ApiUpdateMeTemplateReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createMeTemplateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

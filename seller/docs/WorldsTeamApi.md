@@ -232,7 +232,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperienceCollaborator
 
-> CreateWorldExperienceCollaboratorResponse CreateWorldExperienceCollaborator(ctx, experienceId).Execute()
+> CreateWorldExperienceCollaboratorResponse CreateWorldExperienceCollaborator(ctx, experienceId).CreateWorldExperienceCollaboratorRequest(createWorldExperienceCollaboratorRequest).Execute()
 
 Invite a Crossly handle with a role. Owner or admin; only the owner makes admins. Counts against the owner's plan cap.
 
@@ -250,10 +250,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    createWorldExperienceCollaboratorRequest := *openapiclient.NewCreateWorldExperienceCollaboratorRequest("Handle_example", "Role_example") // CreateWorldExperienceCollaboratorRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsTeamApi.CreateWorldExperienceCollaborator(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsTeamApi.CreateWorldExperienceCollaborator(context.Background(), experienceId).CreateWorldExperienceCollaboratorRequest(createWorldExperienceCollaboratorRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsTeamApi.CreateWorldExperienceCollaborator``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -279,6 +280,7 @@ Other parameters are passed through a pointer to a apiCreateWorldExperienceColla
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createWorldExperienceCollaboratorRequest** | **CreateWorldExperienceCollaboratorRequest** |  | 
 
 ### Return type
 
@@ -290,7 +292,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -299,7 +301,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperiencePlaceCollabOp
 
-> CreateWorldExperiencePlaceCollabOpResponse CreateWorldExperiencePlaceCollabOp(ctx, experienceId, placeId).Execute()
+> CreateWorldExperiencePlaceCollabOpResponse CreateWorldExperiencePlaceCollabOp(ctx, experienceId, placeId).CreateWorldExperiencePlaceCollabOpRequest(createWorldExperiencePlaceCollabOpRequest).Execute()
 
 Apply a batch of ops (insert, delete, move, prop, attr, name, tags, world) in server order. Each op is checked against your role; a retried batch id is answered, not re-applied.
 
@@ -318,10 +320,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    createWorldExperiencePlaceCollabOpRequest := *openapiclient.NewCreateWorldExperiencePlaceCollabOpRequest([]interface{}{nil}) // CreateWorldExperiencePlaceCollabOpRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsTeamApi.CreateWorldExperiencePlaceCollabOp(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsTeamApi.CreateWorldExperiencePlaceCollabOp(context.Background(), experienceId, placeId).CreateWorldExperiencePlaceCollabOpRequest(createWorldExperiencePlaceCollabOpRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsTeamApi.CreateWorldExperiencePlaceCollabOp``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -349,6 +352,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createWorldExperiencePlaceCollabOpRequest** | **CreateWorldExperiencePlaceCollabOpRequest** |  | 
 
 ### Return type
 
@@ -360,7 +364,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -439,7 +443,7 @@ Name | Type | Description  | Notes
 
 ## CreateWorldExperiencePlaceCollabScriptCommit
 
-> CreateWorldExperiencePlaceCollabScriptCommitResponse CreateWorldExperiencePlaceCollabScriptCommit(ctx, experienceId, placeId, nodeId).Execute()
+> CreateWorldExperiencePlaceCollabScriptCommitResponse CreateWorldExperiencePlaceCollabScriptCommit(ctx, experienceId, placeId, nodeId).CreateWorldExperiencePlaceCollabScriptCommitRequest(createWorldExperiencePlaceCollabScriptCommitRequest).Execute()
 
 Commit your draft with a three-way merge. 409 merge_conflict carries the merged text with conflict blocks and the current source.
 
@@ -459,10 +463,11 @@ func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
     nodeId := "nodeId_example" // string | 
+    createWorldExperiencePlaceCollabScriptCommitRequest := *openapiclient.NewCreateWorldExperiencePlaceCollabScriptCommitRequest() // CreateWorldExperiencePlaceCollabScriptCommitRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsTeamApi.CreateWorldExperiencePlaceCollabScriptCommit(context.Background(), experienceId, placeId, nodeId).Execute()
+    resp, r, err := apiClient.WorldsTeamApi.CreateWorldExperiencePlaceCollabScriptCommit(context.Background(), experienceId, placeId, nodeId).CreateWorldExperiencePlaceCollabScriptCommitRequest(createWorldExperiencePlaceCollabScriptCommitRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsTeamApi.CreateWorldExperiencePlaceCollabScriptCommit``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -492,6 +497,7 @@ Name | Type | Description  | Notes
 
 
 
+ **createWorldExperiencePlaceCollabScriptCommitRequest** | **CreateWorldExperiencePlaceCollabScriptCommitRequest** |  | 
 
 ### Return type
 
@@ -503,7 +509,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -725,7 +731,7 @@ Name | Type | Description  | Notes
 
 ## GetWorldExperiencePlaceCollabOp
 
-> GetWorldExperiencePlaceCollabOpResponse GetWorldExperiencePlaceCollabOp(ctx, experienceId, placeId).Execute()
+> GetWorldExperiencePlaceCollabOpResponse GetWorldExperiencePlaceCollabOp(ctx, experienceId, placeId).Since(since).Execute()
 
 Ops after a sequence number, grouped by batch. 409 resync when they are no longer kept: reload the session.
 
@@ -744,10 +750,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
+    since := float32(8.14) // float32 | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsTeamApi.GetWorldExperiencePlaceCollabOp(context.Background(), experienceId, placeId).Execute()
+    resp, r, err := apiClient.WorldsTeamApi.GetWorldExperiencePlaceCollabOp(context.Background(), experienceId, placeId).Since(since).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsTeamApi.GetWorldExperiencePlaceCollabOp``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -775,6 +782,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **since** | **float32** |  | 
 
 ### Return type
 
@@ -987,7 +995,7 @@ Other parameters are passed through a pointer to a apiListWorldCollaborationsReq
 
 ## ListWorldExperienceActivity
 
-> ListWorldExperienceActivityResponse ListWorldExperienceActivity(ctx, experienceId).Execute()
+> ListWorldExperienceActivityResponse ListWorldExperienceActivity(ctx, experienceId).Cursor(cursor).Limit(limit).PlaceId(placeId).Execute()
 
 Activity history, newest first: who changed what, when, from where (studio, api, mcp, cli); instance changes are revertible.
 
@@ -1005,10 +1013,13 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    cursor := "cursor_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
+    placeId := "placeId_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsTeamApi.ListWorldExperienceActivity(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsTeamApi.ListWorldExperienceActivity(context.Background(), experienceId).Cursor(cursor).Limit(limit).PlaceId(placeId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsTeamApi.ListWorldExperienceActivity``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1034,6 +1045,9 @@ Other parameters are passed through a pointer to a apiListWorldExperienceActivit
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **cursor** | **string** |  | 
+ **limit** | **float32** |  | 
+ **placeId** | **string** |  | 
 
 ### Return type
 
@@ -1124,7 +1138,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceCollaborator
 
-> CreateWorldExperienceCollaboratorResponse UpdateWorldExperienceCollaborator(ctx, experienceId, userId).Execute()
+> CreateWorldExperienceCollaboratorResponse UpdateWorldExperienceCollaborator(ctx, experienceId, userId).UpdateWorldExperienceCollaboratorRequest(updateWorldExperienceCollaboratorRequest).Execute()
 
 Change a collaborator's role.
 
@@ -1143,10 +1157,11 @@ import (
 func main() {
     experienceId := "experienceId_example" // string | 
     userId := "userId_example" // string | 
+    updateWorldExperienceCollaboratorRequest := *openapiclient.NewUpdateWorldExperienceCollaboratorRequest("Role_example") // UpdateWorldExperienceCollaboratorRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsTeamApi.UpdateWorldExperienceCollaborator(context.Background(), experienceId, userId).Execute()
+    resp, r, err := apiClient.WorldsTeamApi.UpdateWorldExperienceCollaborator(context.Background(), experienceId, userId).UpdateWorldExperienceCollaboratorRequest(updateWorldExperienceCollaboratorRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsTeamApi.UpdateWorldExperienceCollaborator``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1174,6 +1189,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **updateWorldExperienceCollaboratorRequest** | **UpdateWorldExperienceCollaboratorRequest** |  | 
 
 ### Return type
 
@@ -1185,7 +1201,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1194,7 +1210,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperiencePlaceCollabScript
 
-> UpdateWorldExperiencePlaceCollabScriptResponse UpdateWorldExperiencePlaceCollabScript(ctx, experienceId, placeId, nodeId).Execute()
+> UpdateWorldExperiencePlaceCollabScriptResponse UpdateWorldExperiencePlaceCollabScript(ctx, experienceId, placeId, nodeId).UpdateWorldInteractiveDesignDraftRequest(updateWorldInteractiveDesignDraftRequest).Execute()
 
 Save your own draft of a script (needs edit scripts).
 
@@ -1214,10 +1230,11 @@ func main() {
     experienceId := "experienceId_example" // string | 
     placeId := "placeId_example" // string | 
     nodeId := "nodeId_example" // string | 
+    updateWorldInteractiveDesignDraftRequest := *openapiclient.NewUpdateWorldInteractiveDesignDraftRequest("Source_example") // UpdateWorldInteractiveDesignDraftRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsTeamApi.UpdateWorldExperiencePlaceCollabScript(context.Background(), experienceId, placeId, nodeId).Execute()
+    resp, r, err := apiClient.WorldsTeamApi.UpdateWorldExperiencePlaceCollabScript(context.Background(), experienceId, placeId, nodeId).UpdateWorldInteractiveDesignDraftRequest(updateWorldInteractiveDesignDraftRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsTeamApi.UpdateWorldExperiencePlaceCollabScript``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1247,6 +1264,7 @@ Name | Type | Description  | Notes
 
 
 
+ **updateWorldInteractiveDesignDraftRequest** | **UpdateWorldInteractiveDesignDraftRequest** |  | 
 
 ### Return type
 
@@ -1258,7 +1276,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1267,7 +1285,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceSplit
 
-> GetWorldExperienceSplitResponse UpdateWorldExperienceSplit(ctx, experienceId).Execute()
+> GetWorldExperienceSplitResponse UpdateWorldExperienceSplit(ctx, experienceId).UpdateWorldExperienceSplitRequest(updateWorldExperienceSplitRequest).Execute()
 
 Owner only: split the creator share (70% of net) in basis points summing to 10000. Takes effect the 1st of next month; every party is notified. The 70% total never changes.
 
@@ -1285,10 +1303,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    updateWorldExperienceSplitRequest := *openapiclient.NewUpdateWorldExperienceSplitRequest([]openapiclient.UpdateWorldExperienceSplitRequestShares{*openapiclient.NewUpdateWorldExperienceSplitRequestShares("UserId_example", float32(123))}) // UpdateWorldExperienceSplitRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsTeamApi.UpdateWorldExperienceSplit(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsTeamApi.UpdateWorldExperienceSplit(context.Background(), experienceId).UpdateWorldExperienceSplitRequest(updateWorldExperienceSplitRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsTeamApi.UpdateWorldExperienceSplit``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1314,6 +1333,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldExperienceSplit
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateWorldExperienceSplitRequest** | **UpdateWorldExperienceSplitRequest** |  | 
 
 ### Return type
 
@@ -1325,7 +1345,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

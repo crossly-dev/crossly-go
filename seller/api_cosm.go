@@ -31,8 +31,13 @@ type ApiCreateCosmAttestationAnchorRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
 	id string
+	createCosmAttestationAnchorRequest *CreateCosmAttestationAnchorRequest
 }
 
+func (r ApiCreateCosmAttestationAnchorRequest) CreateCosmAttestationAnchorRequest(createCosmAttestationAnchorRequest CreateCosmAttestationAnchorRequest) ApiCreateCosmAttestationAnchorRequest {
+	r.createCosmAttestationAnchorRequest = &createCosmAttestationAnchorRequest
+	return r
+}
 
 func (r ApiCreateCosmAttestationAnchorRequest) Execute() (*CreateCosmAttestationAnchorResponse, *http.Response, error) {
 	return r.ApiService.CreateCosmAttestationAnchorExecute(r)
@@ -76,9 +81,12 @@ func (a *COSMApiService) CreateCosmAttestationAnchorExecute(r ApiCreateCosmAttes
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCosmAttestationAnchorRequest == nil {
+		return localVarReturnValue, nil, reportError("createCosmAttestationAnchorRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -94,6 +102,8 @@ func (a *COSMApiService) CreateCosmAttestationAnchorExecute(r ApiCreateCosmAttes
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCosmAttestationAnchorRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -193,8 +203,13 @@ func (a *COSMApiService) CreateCosmAttestationAnchorExecute(r ApiCreateCosmAttes
 type ApiCreateCosmAuctionRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
+	createCosmAuctionRequest *CreateCosmAuctionRequest
 }
 
+func (r ApiCreateCosmAuctionRequest) CreateCosmAuctionRequest(createCosmAuctionRequest CreateCosmAuctionRequest) ApiCreateCosmAuctionRequest {
+	r.createCosmAuctionRequest = &createCosmAuctionRequest
+	return r
+}
 
 func (r ApiCreateCosmAuctionRequest) Execute() (*CreateCosmAuctionResponse, *http.Response, error) {
 	return r.ApiService.CreateCosmAuctionExecute(r)
@@ -235,9 +250,12 @@ func (a *COSMApiService) CreateCosmAuctionExecute(r ApiCreateCosmAuctionRequest)
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCosmAuctionRequest == nil {
+		return localVarReturnValue, nil, reportError("createCosmAuctionRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -253,6 +271,8 @@ func (a *COSMApiService) CreateCosmAuctionExecute(r ApiCreateCosmAuctionRequest)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCosmAuctionRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -353,8 +373,13 @@ type ApiCreateCosmAuctionBuyRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
 	id string
+	subjectIdRequest *SubjectIdRequest
 }
 
+func (r ApiCreateCosmAuctionBuyRequest) SubjectIdRequest(subjectIdRequest SubjectIdRequest) ApiCreateCosmAuctionBuyRequest {
+	r.subjectIdRequest = &subjectIdRequest
+	return r
+}
 
 func (r ApiCreateCosmAuctionBuyRequest) Execute() (*CreateCosmFusionResponse, *http.Response, error) {
 	return r.ApiService.CreateCosmAuctionBuyExecute(r)
@@ -398,9 +423,12 @@ func (a *COSMApiService) CreateCosmAuctionBuyExecute(r ApiCreateCosmAuctionBuyRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.subjectIdRequest == nil {
+		return localVarReturnValue, nil, reportError("subjectIdRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -416,6 +444,8 @@ func (a *COSMApiService) CreateCosmAuctionBuyExecute(r ApiCreateCosmAuctionBuyRe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.subjectIdRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -516,8 +546,13 @@ type ApiCreateCosmCosmeticBuyRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
 	id string
+	subjectIdRequest *SubjectIdRequest
 }
 
+func (r ApiCreateCosmCosmeticBuyRequest) SubjectIdRequest(subjectIdRequest SubjectIdRequest) ApiCreateCosmCosmeticBuyRequest {
+	r.subjectIdRequest = &subjectIdRequest
+	return r
+}
 
 func (r ApiCreateCosmCosmeticBuyRequest) Execute() (*CreateCosmCosmeticBuyResponse, *http.Response, error) {
 	return r.ApiService.CreateCosmCosmeticBuyExecute(r)
@@ -561,9 +596,12 @@ func (a *COSMApiService) CreateCosmCosmeticBuyExecute(r ApiCreateCosmCosmeticBuy
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.subjectIdRequest == nil {
+		return localVarReturnValue, nil, reportError("subjectIdRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -579,6 +617,8 @@ func (a *COSMApiService) CreateCosmCosmeticBuyExecute(r ApiCreateCosmCosmeticBuy
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.subjectIdRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -679,8 +719,13 @@ type ApiCreateCosmCosmeticBuyCbxRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
 	id string
+	createCosmCosmeticBuyCbxRequest *CreateCosmCosmeticBuyCbxRequest
 }
 
+func (r ApiCreateCosmCosmeticBuyCbxRequest) CreateCosmCosmeticBuyCbxRequest(createCosmCosmeticBuyCbxRequest CreateCosmCosmeticBuyCbxRequest) ApiCreateCosmCosmeticBuyCbxRequest {
+	r.createCosmCosmeticBuyCbxRequest = &createCosmCosmeticBuyCbxRequest
+	return r
+}
 
 func (r ApiCreateCosmCosmeticBuyCbxRequest) Execute() (*CreateCosmCosmeticBuyCbxResponse, *http.Response, error) {
 	return r.ApiService.CreateCosmCosmeticBuyCbxExecute(r)
@@ -724,9 +769,12 @@ func (a *COSMApiService) CreateCosmCosmeticBuyCbxExecute(r ApiCreateCosmCosmetic
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCosmCosmeticBuyCbxRequest == nil {
+		return localVarReturnValue, nil, reportError("createCosmCosmeticBuyCbxRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -742,6 +790,8 @@ func (a *COSMApiService) CreateCosmCosmeticBuyCbxExecute(r ApiCreateCosmCosmetic
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCosmCosmeticBuyCbxRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -842,8 +892,13 @@ type ApiCreateCosmCosmeticClaimRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
 	id string
+	subjectIdRequest *SubjectIdRequest
 }
 
+func (r ApiCreateCosmCosmeticClaimRequest) SubjectIdRequest(subjectIdRequest SubjectIdRequest) ApiCreateCosmCosmeticClaimRequest {
+	r.subjectIdRequest = &subjectIdRequest
+	return r
+}
 
 func (r ApiCreateCosmCosmeticClaimRequest) Execute() (*CreateCosmCosmeticClaimResponse, *http.Response, error) {
 	return r.ApiService.CreateCosmCosmeticClaimExecute(r)
@@ -887,9 +942,12 @@ func (a *COSMApiService) CreateCosmCosmeticClaimExecute(r ApiCreateCosmCosmeticC
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.subjectIdRequest == nil {
+		return localVarReturnValue, nil, reportError("subjectIdRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -905,6 +963,8 @@ func (a *COSMApiService) CreateCosmCosmeticClaimExecute(r ApiCreateCosmCosmeticC
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.subjectIdRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1005,8 +1065,13 @@ type ApiCreateCosmFusionRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
 	recipeId string
+	subjectIdRequest *SubjectIdRequest
 }
 
+func (r ApiCreateCosmFusionRequest) SubjectIdRequest(subjectIdRequest SubjectIdRequest) ApiCreateCosmFusionRequest {
+	r.subjectIdRequest = &subjectIdRequest
+	return r
+}
 
 func (r ApiCreateCosmFusionRequest) Execute() (*CreateCosmFusionResponse, *http.Response, error) {
 	return r.ApiService.CreateCosmFusionExecute(r)
@@ -1050,9 +1115,12 @@ func (a *COSMApiService) CreateCosmFusionExecute(r ApiCreateCosmFusionRequest) (
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.subjectIdRequest == nil {
+		return localVarReturnValue, nil, reportError("subjectIdRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1068,6 +1136,8 @@ func (a *COSMApiService) CreateCosmFusionExecute(r ApiCreateCosmFusionRequest) (
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.subjectIdRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1167,8 +1237,13 @@ func (a *COSMApiService) CreateCosmFusionExecute(r ApiCreateCosmFusionRequest) (
 type ApiCreateCosmHandleRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
+	createCosmHandleRequest *CreateCosmHandleRequest
 }
 
+func (r ApiCreateCosmHandleRequest) CreateCosmHandleRequest(createCosmHandleRequest CreateCosmHandleRequest) ApiCreateCosmHandleRequest {
+	r.createCosmHandleRequest = &createCosmHandleRequest
+	return r
+}
 
 func (r ApiCreateCosmHandleRequest) Execute() (*CreateCosmHandleResponse, *http.Response, error) {
 	return r.ApiService.CreateCosmHandleExecute(r)
@@ -1209,9 +1284,12 @@ func (a *COSMApiService) CreateCosmHandleExecute(r ApiCreateCosmHandleRequest) (
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCosmHandleRequest == nil {
+		return localVarReturnValue, nil, reportError("createCosmHandleRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1227,6 +1305,8 @@ func (a *COSMApiService) CreateCosmHandleExecute(r ApiCreateCosmHandleRequest) (
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCosmHandleRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1326,8 +1406,13 @@ func (a *COSMApiService) CreateCosmHandleExecute(r ApiCreateCosmHandleRequest) (
 type ApiCreateCosmWithdrawalRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
+	createCosmWithdrawalRequest *CreateCosmWithdrawalRequest
 }
 
+func (r ApiCreateCosmWithdrawalRequest) CreateCosmWithdrawalRequest(createCosmWithdrawalRequest CreateCosmWithdrawalRequest) ApiCreateCosmWithdrawalRequest {
+	r.createCosmWithdrawalRequest = &createCosmWithdrawalRequest
+	return r
+}
 
 func (r ApiCreateCosmWithdrawalRequest) Execute() (*CreateCosmWithdrawalResponse, *http.Response, error) {
 	return r.ApiService.CreateCosmWithdrawalExecute(r)
@@ -1368,9 +1453,12 @@ func (a *COSMApiService) CreateCosmWithdrawalExecute(r ApiCreateCosmWithdrawalRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createCosmWithdrawalRequest == nil {
+		return localVarReturnValue, nil, reportError("createCosmWithdrawalRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1386,6 +1474,8 @@ func (a *COSMApiService) CreateCosmWithdrawalExecute(r ApiCreateCosmWithdrawalRe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createCosmWithdrawalRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1485,8 +1575,13 @@ func (a *COSMApiService) CreateCosmWithdrawalExecute(r ApiCreateCosmWithdrawalRe
 type ApiDeleteCosmHandleRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
+	deleteCosmHandleRequest *DeleteCosmHandleRequest
 }
 
+func (r ApiDeleteCosmHandleRequest) DeleteCosmHandleRequest(deleteCosmHandleRequest DeleteCosmHandleRequest) ApiDeleteCosmHandleRequest {
+	r.deleteCosmHandleRequest = &deleteCosmHandleRequest
+	return r
+}
 
 func (r ApiDeleteCosmHandleRequest) Execute() (*DeleteCosmHandleResponse, *http.Response, error) {
 	return r.ApiService.DeleteCosmHandleExecute(r)
@@ -1529,7 +1624,7 @@ func (a *COSMApiService) DeleteCosmHandleExecute(r ApiDeleteCosmHandleRequest) (
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1545,6 +1640,8 @@ func (a *COSMApiService) DeleteCosmHandleExecute(r ApiDeleteCosmHandleRequest) (
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.deleteCosmHandleRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1645,8 +1742,13 @@ type ApiDeleteCosmPegRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
 	listingId string
+	deleteCosmPegRequest *DeleteCosmPegRequest
 }
 
+func (r ApiDeleteCosmPegRequest) DeleteCosmPegRequest(deleteCosmPegRequest DeleteCosmPegRequest) ApiDeleteCosmPegRequest {
+	r.deleteCosmPegRequest = &deleteCosmPegRequest
+	return r
+}
 
 func (r ApiDeleteCosmPegRequest) Execute() (*DeleteCosmPegResponse, *http.Response, error) {
 	return r.ApiService.DeleteCosmPegExecute(r)
@@ -1692,7 +1794,7 @@ func (a *COSMApiService) DeleteCosmPegExecute(r ApiDeleteCosmPegRequest) (*Delet
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1708,6 +1810,8 @@ func (a *COSMApiService) DeleteCosmPegExecute(r ApiDeleteCosmPegRequest) (*Delet
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.deleteCosmPegRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1808,8 +1912,13 @@ type ApiGetCosmAttestationProofRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
 	id string
+	subjectId *string
 }
 
+func (r ApiGetCosmAttestationProofRequest) SubjectId(subjectId string) ApiGetCosmAttestationProofRequest {
+	r.subjectId = &subjectId
+	return r
+}
 
 func (r ApiGetCosmAttestationProofRequest) Execute() (*GetCosmAttestationProofResponse, *http.Response, error) {
 	return r.ApiService.GetCosmAttestationProofExecute(r)
@@ -1853,7 +1962,11 @@ func (a *COSMApiService) GetCosmAttestationProofExecute(r ApiGetCosmAttestationP
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.subjectId == nil {
+		return localVarReturnValue, nil, reportError("subjectId is required and must be specified")
+	}
 
+	localVarQueryParams.Add("subjectId", parameterToString(*r.subjectId, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2129,8 +2242,13 @@ func (a *COSMApiService) GetCosmAuctionQuoteExecute(r ApiGetCosmAuctionQuoteRequ
 type ApiGetCosmBalanceRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
+	subjectId *string
 }
 
+func (r ApiGetCosmBalanceRequest) SubjectId(subjectId string) ApiGetCosmBalanceRequest {
+	r.subjectId = &subjectId
+	return r
+}
 
 func (r ApiGetCosmBalanceRequest) Execute() (*GetCosmBalanceResponse, *http.Response, error) {
 	return r.ApiService.GetCosmBalanceExecute(r)
@@ -2171,7 +2289,11 @@ func (a *COSMApiService) GetCosmBalanceExecute(r ApiGetCosmBalanceRequest) (*Get
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.subjectId == nil {
+		return localVarReturnValue, nil, reportError("subjectId is required and must be specified")
+	}
 
+	localVarQueryParams.Add("subjectId", parameterToString(*r.subjectId, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2288,8 +2410,13 @@ func (a *COSMApiService) GetCosmBalanceExecute(r ApiGetCosmBalanceRequest) (*Get
 type ApiGetCosmEmployeeFeeQuoteRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
+	totalCents *float32
 }
 
+func (r ApiGetCosmEmployeeFeeQuoteRequest) TotalCents(totalCents float32) ApiGetCosmEmployeeFeeQuoteRequest {
+	r.totalCents = &totalCents
+	return r
+}
 
 func (r ApiGetCosmEmployeeFeeQuoteRequest) Execute() (*GetCosmEmployeeFeeQuoteResponse, *http.Response, error) {
 	return r.ApiService.GetCosmEmployeeFeeQuoteExecute(r)
@@ -2330,7 +2457,11 @@ func (a *COSMApiService) GetCosmEmployeeFeeQuoteExecute(r ApiGetCosmEmployeeFeeQ
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.totalCents == nil {
+		return localVarReturnValue, nil, reportError("totalCents is required and must be specified")
+	}
 
+	localVarQueryParams.Add("totalCents", parameterToString(*r.totalCents, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2610,8 +2741,13 @@ func (a *COSMApiService) GetCosmHandleExecute(r ApiGetCosmHandleRequest) (*GetCo
 type ApiGetCosmStakeTenureRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
+	subjectId *string
 }
 
+func (r ApiGetCosmStakeTenureRequest) SubjectId(subjectId string) ApiGetCosmStakeTenureRequest {
+	r.subjectId = &subjectId
+	return r
+}
 
 func (r ApiGetCosmStakeTenureRequest) Execute() (*GetCosmStakeTenureResponse, *http.Response, error) {
 	return r.ApiService.GetCosmStakeTenureExecute(r)
@@ -2652,7 +2788,11 @@ func (a *COSMApiService) GetCosmStakeTenureExecute(r ApiGetCosmStakeTenureReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.subjectId == nil {
+		return localVarReturnValue, nil, reportError("subjectId is required and must be specified")
+	}
 
+	localVarQueryParams.Add("subjectId", parameterToString(*r.subjectId, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2928,8 +3068,18 @@ func (a *COSMApiService) GetCosmSupplyExecute(r ApiGetCosmSupplyRequest) (*GetCo
 type ApiListCosmAttestationsRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
+	kind *string
+	limit *float32
 }
 
+func (r ApiListCosmAttestationsRequest) Kind(kind string) ApiListCosmAttestationsRequest {
+	r.kind = &kind
+	return r
+}
+func (r ApiListCosmAttestationsRequest) Limit(limit float32) ApiListCosmAttestationsRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListCosmAttestationsRequest) Execute() (*ListCosmAttestationsResponse, *http.Response, error) {
 	return r.ApiService.ListCosmAttestationsExecute(r)
@@ -2971,6 +3121,12 @@ func (a *COSMApiService) ListCosmAttestationsExecute(r ApiListCosmAttestationsRe
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.kind != nil {
+		localVarQueryParams.Add("kind", parameterToString(*r.kind, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3087,8 +3243,13 @@ func (a *COSMApiService) ListCosmAttestationsExecute(r ApiListCosmAttestationsRe
 type ApiListCosmAuctionRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
+	cosmeticId *string
 }
 
+func (r ApiListCosmAuctionRequest) CosmeticId(cosmeticId string) ApiListCosmAuctionRequest {
+	r.cosmeticId = &cosmeticId
+	return r
+}
 
 func (r ApiListCosmAuctionRequest) Execute() (*ListCosmAuctionResponse, *http.Response, error) {
 	return r.ApiService.ListCosmAuctionExecute(r)
@@ -3130,6 +3291,9 @@ func (a *COSMApiService) ListCosmAuctionExecute(r ApiListCosmAuctionRequest) (*L
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.cosmeticId != nil {
+		localVarQueryParams.Add("cosmeticId", parameterToString(*r.cosmeticId, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3246,8 +3410,18 @@ func (a *COSMApiService) ListCosmAuctionExecute(r ApiListCosmAuctionRequest) (*L
 type ApiListCosmCosmeticsRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
+	tier *string
+	slot *string
 }
 
+func (r ApiListCosmCosmeticsRequest) Tier(tier string) ApiListCosmCosmeticsRequest {
+	r.tier = &tier
+	return r
+}
+func (r ApiListCosmCosmeticsRequest) Slot(slot string) ApiListCosmCosmeticsRequest {
+	r.slot = &slot
+	return r
+}
 
 func (r ApiListCosmCosmeticsRequest) Execute() (*ListCosmCosmeticsResponse, *http.Response, error) {
 	return r.ApiService.ListCosmCosmeticsExecute(r)
@@ -3289,6 +3463,12 @@ func (a *COSMApiService) ListCosmCosmeticsExecute(r ApiListCosmCosmeticsRequest)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.tier != nil {
+		localVarQueryParams.Add("tier", parameterToString(*r.tier, ""))
+	}
+	if r.slot != nil {
+		localVarQueryParams.Add("slot", parameterToString(*r.slot, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3564,8 +3744,13 @@ func (a *COSMApiService) ListCosmGoalsExecute(r ApiListCosmGoalsRequest) (*ListC
 type ApiListCosmInventoryRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
+	subjectId *string
 }
 
+func (r ApiListCosmInventoryRequest) SubjectId(subjectId string) ApiListCosmInventoryRequest {
+	r.subjectId = &subjectId
+	return r
+}
 
 func (r ApiListCosmInventoryRequest) Execute() (*ListCosmInventoryResponse, *http.Response, error) {
 	return r.ApiService.ListCosmInventoryExecute(r)
@@ -3606,7 +3791,11 @@ func (a *COSMApiService) ListCosmInventoryExecute(r ApiListCosmInventoryRequest)
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.subjectId == nil {
+		return localVarReturnValue, nil, reportError("subjectId is required and must be specified")
+	}
 
+	localVarQueryParams.Add("subjectId", parameterToString(*r.subjectId, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3723,8 +3912,13 @@ func (a *COSMApiService) ListCosmInventoryExecute(r ApiListCosmInventoryRequest)
 type ApiListCosmPegsRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
+	sellerUserId *string
 }
 
+func (r ApiListCosmPegsRequest) SellerUserId(sellerUserId string) ApiListCosmPegsRequest {
+	r.sellerUserId = &sellerUserId
+	return r
+}
 
 func (r ApiListCosmPegsRequest) Execute() (*ListCosmPegsResponse, *http.Response, error) {
 	return r.ApiService.ListCosmPegsExecute(r)
@@ -3765,7 +3959,11 @@ func (a *COSMApiService) ListCosmPegsExecute(r ApiListCosmPegsRequest) (*ListCos
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.sellerUserId == nil {
+		return localVarReturnValue, nil, reportError("sellerUserId is required and must be specified")
+	}
 
+	localVarQueryParams.Add("sellerUserId", parameterToString(*r.sellerUserId, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4200,8 +4398,13 @@ func (a *COSMApiService) ListCosmSupplyScheduleExecute(r ApiListCosmSupplySchedu
 type ApiListCosmUnlocksRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
+	subjectId *string
 }
 
+func (r ApiListCosmUnlocksRequest) SubjectId(subjectId string) ApiListCosmUnlocksRequest {
+	r.subjectId = &subjectId
+	return r
+}
 
 func (r ApiListCosmUnlocksRequest) Execute() (*ListCosmUnlocksResponse, *http.Response, error) {
 	return r.ApiService.ListCosmUnlocksExecute(r)
@@ -4242,7 +4445,11 @@ func (a *COSMApiService) ListCosmUnlocksExecute(r ApiListCosmUnlocksRequest) (*L
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.subjectId == nil {
+		return localVarReturnValue, nil, reportError("subjectId is required and must be specified")
+	}
 
+	localVarQueryParams.Add("subjectId", parameterToString(*r.subjectId, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4359,8 +4566,13 @@ func (a *COSMApiService) ListCosmUnlocksExecute(r ApiListCosmUnlocksRequest) (*L
 type ApiListCosmWithdrawalsRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
+	subjectId *string
 }
 
+func (r ApiListCosmWithdrawalsRequest) SubjectId(subjectId string) ApiListCosmWithdrawalsRequest {
+	r.subjectId = &subjectId
+	return r
+}
 
 func (r ApiListCosmWithdrawalsRequest) Execute() (*ListCosmWithdrawalsResponse, *http.Response, error) {
 	return r.ApiService.ListCosmWithdrawalsExecute(r)
@@ -4401,7 +4613,11 @@ func (a *COSMApiService) ListCosmWithdrawalsExecute(r ApiListCosmWithdrawalsRequ
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.subjectId == nil {
+		return localVarReturnValue, nil, reportError("subjectId is required and must be specified")
+	}
 
+	localVarQueryParams.Add("subjectId", parameterToString(*r.subjectId, ""))
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4519,8 +4735,13 @@ type ApiUpdateCosmCosmeticUnlockRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
 	id string
+	updateCosmCosmeticUnlockRequest *UpdateCosmCosmeticUnlockRequest
 }
 
+func (r ApiUpdateCosmCosmeticUnlockRequest) UpdateCosmCosmeticUnlockRequest(updateCosmCosmeticUnlockRequest UpdateCosmCosmeticUnlockRequest) ApiUpdateCosmCosmeticUnlockRequest {
+	r.updateCosmCosmeticUnlockRequest = &updateCosmCosmeticUnlockRequest
+	return r
+}
 
 func (r ApiUpdateCosmCosmeticUnlockRequest) Execute() (*UpdateCosmCosmeticUnlockResponse, *http.Response, error) {
 	return r.ApiService.UpdateCosmCosmeticUnlockExecute(r)
@@ -4564,9 +4785,12 @@ func (a *COSMApiService) UpdateCosmCosmeticUnlockExecute(r ApiUpdateCosmCosmetic
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateCosmCosmeticUnlockRequest == nil {
+		return localVarReturnValue, nil, reportError("updateCosmCosmeticUnlockRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4582,6 +4806,8 @@ func (a *COSMApiService) UpdateCosmCosmeticUnlockExecute(r ApiUpdateCosmCosmetic
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateCosmCosmeticUnlockRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4681,8 +4907,13 @@ func (a *COSMApiService) UpdateCosmCosmeticUnlockExecute(r ApiUpdateCosmCosmetic
 type ApiUpdateCosmPegRequest struct {
 	ctx context.Context
 	ApiService *COSMApiService
+	updateCosmPegRequest *UpdateCosmPegRequest
 }
 
+func (r ApiUpdateCosmPegRequest) UpdateCosmPegRequest(updateCosmPegRequest UpdateCosmPegRequest) ApiUpdateCosmPegRequest {
+	r.updateCosmPegRequest = &updateCosmPegRequest
+	return r
+}
 
 func (r ApiUpdateCosmPegRequest) Execute() (*UpdateCosmPegResponse, *http.Response, error) {
 	return r.ApiService.UpdateCosmPegExecute(r)
@@ -4723,9 +4954,12 @@ func (a *COSMApiService) UpdateCosmPegExecute(r ApiUpdateCosmPegRequest) (*Updat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateCosmPegRequest == nil {
+		return localVarReturnValue, nil, reportError("updateCosmPegRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4741,6 +4975,8 @@ func (a *COSMApiService) UpdateCosmPegExecute(r ApiUpdateCosmPegRequest) (*Updat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateCosmPegRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

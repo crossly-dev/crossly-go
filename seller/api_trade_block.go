@@ -191,8 +191,13 @@ func (a *TradeBlockApiService) CreateTradeBlockEvolutionClaimExecute(r ApiCreate
 type ApiCreateTradeBlockEvolutionRecipeRequest struct {
 	ctx context.Context
 	ApiService *TradeBlockApiService
+	createTradeBlockEvolutionRecipeRequest *CreateTradeBlockEvolutionRecipeRequest
 }
 
+func (r ApiCreateTradeBlockEvolutionRecipeRequest) CreateTradeBlockEvolutionRecipeRequest(createTradeBlockEvolutionRecipeRequest CreateTradeBlockEvolutionRecipeRequest) ApiCreateTradeBlockEvolutionRecipeRequest {
+	r.createTradeBlockEvolutionRecipeRequest = &createTradeBlockEvolutionRecipeRequest
+	return r
+}
 
 func (r ApiCreateTradeBlockEvolutionRecipeRequest) Execute() (*CreateTradeBlockEvolutionRecipeResponse, *http.Response, error) {
 	return r.ApiService.CreateTradeBlockEvolutionRecipeExecute(r)
@@ -231,9 +236,12 @@ func (a *TradeBlockApiService) CreateTradeBlockEvolutionRecipeExecute(r ApiCreat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createTradeBlockEvolutionRecipeRequest == nil {
+		return localVarReturnValue, nil, reportError("createTradeBlockEvolutionRecipeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -249,6 +257,8 @@ func (a *TradeBlockApiService) CreateTradeBlockEvolutionRecipeExecute(r ApiCreat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createTradeBlockEvolutionRecipeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -349,8 +359,13 @@ type ApiCreateTradeBlockOfferRespondRequest struct {
 	ctx context.Context
 	ApiService *TradeBlockApiService
 	id string
+	createTradeBlockOfferRespondRequest *CreateTradeBlockOfferRespondRequest
 }
 
+func (r ApiCreateTradeBlockOfferRespondRequest) CreateTradeBlockOfferRespondRequest(createTradeBlockOfferRespondRequest CreateTradeBlockOfferRespondRequest) ApiCreateTradeBlockOfferRespondRequest {
+	r.createTradeBlockOfferRespondRequest = &createTradeBlockOfferRespondRequest
+	return r
+}
 
 func (r ApiCreateTradeBlockOfferRespondRequest) Execute() (*CreateTradeBlockOfferRespondResponse, *http.Response, error) {
 	return r.ApiService.CreateTradeBlockOfferRespondExecute(r)
@@ -392,9 +407,12 @@ func (a *TradeBlockApiService) CreateTradeBlockOfferRespondExecute(r ApiCreateTr
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createTradeBlockOfferRespondRequest == nil {
+		return localVarReturnValue, nil, reportError("createTradeBlockOfferRespondRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -410,6 +428,8 @@ func (a *TradeBlockApiService) CreateTradeBlockOfferRespondExecute(r ApiCreateTr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createTradeBlockOfferRespondRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -671,8 +691,13 @@ type ApiCreateTradeBlockPostOfferRequest struct {
 	ctx context.Context
 	ApiService *TradeBlockApiService
 	id string
+	createTradeBlockPostOfferRequest *CreateTradeBlockPostOfferRequest
 }
 
+func (r ApiCreateTradeBlockPostOfferRequest) CreateTradeBlockPostOfferRequest(createTradeBlockPostOfferRequest CreateTradeBlockPostOfferRequest) ApiCreateTradeBlockPostOfferRequest {
+	r.createTradeBlockPostOfferRequest = &createTradeBlockPostOfferRequest
+	return r
+}
 
 func (r ApiCreateTradeBlockPostOfferRequest) Execute() (*IdResponse, *http.Response, error) {
 	return r.ApiService.CreateTradeBlockPostOfferExecute(r)
@@ -714,9 +739,12 @@ func (a *TradeBlockApiService) CreateTradeBlockPostOfferExecute(r ApiCreateTrade
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createTradeBlockPostOfferRequest == nil {
+		return localVarReturnValue, nil, reportError("createTradeBlockPostOfferRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -732,6 +760,8 @@ func (a *TradeBlockApiService) CreateTradeBlockPostOfferExecute(r ApiCreateTrade
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createTradeBlockPostOfferRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -831,8 +861,13 @@ func (a *TradeBlockApiService) CreateTradeBlockPostOfferExecute(r ApiCreateTrade
 type ApiCreateTradeBlockSetRecipeRequest struct {
 	ctx context.Context
 	ApiService *TradeBlockApiService
+	createTradeBlockSetRecipeRequest *CreateTradeBlockSetRecipeRequest
 }
 
+func (r ApiCreateTradeBlockSetRecipeRequest) CreateTradeBlockSetRecipeRequest(createTradeBlockSetRecipeRequest CreateTradeBlockSetRecipeRequest) ApiCreateTradeBlockSetRecipeRequest {
+	r.createTradeBlockSetRecipeRequest = &createTradeBlockSetRecipeRequest
+	return r
+}
 
 func (r ApiCreateTradeBlockSetRecipeRequest) Execute() (*CreateTradeBlockSetRecipeResponse, *http.Response, error) {
 	return r.ApiService.CreateTradeBlockSetRecipeExecute(r)
@@ -871,9 +906,12 @@ func (a *TradeBlockApiService) CreateTradeBlockSetRecipeExecute(r ApiCreateTrade
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createTradeBlockSetRecipeRequest == nil {
+		return localVarReturnValue, nil, reportError("createTradeBlockSetRecipeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -889,6 +927,8 @@ func (a *TradeBlockApiService) CreateTradeBlockSetRecipeExecute(r ApiCreateTrade
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createTradeBlockSetRecipeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

@@ -14,6 +14,579 @@ import (
 	"encoding/json"
 )
 
+// CreateVariationGroupGenerateMatrixRequest struct for CreateVariationGroupGenerateMatrixRequest
+type CreateVariationGroupGenerateMatrixRequest struct {
+	SourceListingId string `json:"sourceListingId"`
+	Axes []CreateVariationGroupGenerateMatrixRequestAxes `json:"axes"`
+	SourceOptions map[string]interface{} `json:"sourceOptions"`
+	Cells []CreateVariationGroupGenerateMatrixRequestCells `json:"cells"`
+}
+
+// NewCreateVariationGroupGenerateMatrixRequest instantiates a new CreateVariationGroupGenerateMatrixRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateVariationGroupGenerateMatrixRequest(sourceListingId string, axes []CreateVariationGroupGenerateMatrixRequestAxes, sourceOptions map[string]interface{}, cells []CreateVariationGroupGenerateMatrixRequestCells) *CreateVariationGroupGenerateMatrixRequest {
+	this := CreateVariationGroupGenerateMatrixRequest{}
+	this.SourceListingId = sourceListingId
+	this.Axes = axes
+	this.SourceOptions = sourceOptions
+	this.Cells = cells
+	return &this
+}
+
+// NewCreateVariationGroupGenerateMatrixRequestWithDefaults instantiates a new CreateVariationGroupGenerateMatrixRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateVariationGroupGenerateMatrixRequestWithDefaults() *CreateVariationGroupGenerateMatrixRequest {
+	this := CreateVariationGroupGenerateMatrixRequest{}
+	return &this
+}
+
+// GetSourceListingId returns the SourceListingId field value
+func (o *CreateVariationGroupGenerateMatrixRequest) GetSourceListingId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SourceListingId
+}
+
+// GetSourceListingIdOk returns a tuple with the SourceListingId field value
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupGenerateMatrixRequest) GetSourceListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SourceListingId, true
+}
+
+// SetSourceListingId sets field value
+func (o *CreateVariationGroupGenerateMatrixRequest) SetSourceListingId(v string) {
+	o.SourceListingId = v
+}
+
+// GetAxes returns the Axes field value
+func (o *CreateVariationGroupGenerateMatrixRequest) GetAxes() []CreateVariationGroupGenerateMatrixRequestAxes {
+	if o == nil {
+		var ret []CreateVariationGroupGenerateMatrixRequestAxes
+		return ret
+	}
+
+	return o.Axes
+}
+
+// GetAxesOk returns a tuple with the Axes field value
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupGenerateMatrixRequest) GetAxesOk() ([]CreateVariationGroupGenerateMatrixRequestAxes, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Axes, true
+}
+
+// SetAxes sets field value
+func (o *CreateVariationGroupGenerateMatrixRequest) SetAxes(v []CreateVariationGroupGenerateMatrixRequestAxes) {
+	o.Axes = v
+}
+
+// GetSourceOptions returns the SourceOptions field value
+func (o *CreateVariationGroupGenerateMatrixRequest) GetSourceOptions() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.SourceOptions
+}
+
+// GetSourceOptionsOk returns a tuple with the SourceOptions field value
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupGenerateMatrixRequest) GetSourceOptionsOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.SourceOptions, true
+}
+
+// SetSourceOptions sets field value
+func (o *CreateVariationGroupGenerateMatrixRequest) SetSourceOptions(v map[string]interface{}) {
+	o.SourceOptions = v
+}
+
+// GetCells returns the Cells field value
+func (o *CreateVariationGroupGenerateMatrixRequest) GetCells() []CreateVariationGroupGenerateMatrixRequestCells {
+	if o == nil {
+		var ret []CreateVariationGroupGenerateMatrixRequestCells
+		return ret
+	}
+
+	return o.Cells
+}
+
+// GetCellsOk returns a tuple with the Cells field value
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupGenerateMatrixRequest) GetCellsOk() ([]CreateVariationGroupGenerateMatrixRequestCells, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Cells, true
+}
+
+// SetCells sets field value
+func (o *CreateVariationGroupGenerateMatrixRequest) SetCells(v []CreateVariationGroupGenerateMatrixRequestCells) {
+	o.Cells = v
+}
+
+func (o CreateVariationGroupGenerateMatrixRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["sourceListingId"] = o.SourceListingId
+	}
+	if true {
+		toSerialize["axes"] = o.Axes
+	}
+	if true {
+		toSerialize["sourceOptions"] = o.SourceOptions
+	}
+	if true {
+		toSerialize["cells"] = o.Cells
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateVariationGroupGenerateMatrixRequest struct {
+	value *CreateVariationGroupGenerateMatrixRequest
+	isSet bool
+}
+
+func (v NullableCreateVariationGroupGenerateMatrixRequest) Get() *CreateVariationGroupGenerateMatrixRequest {
+	return v.value
+}
+
+func (v *NullableCreateVariationGroupGenerateMatrixRequest) Set(val *CreateVariationGroupGenerateMatrixRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateVariationGroupGenerateMatrixRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateVariationGroupGenerateMatrixRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateVariationGroupGenerateMatrixRequest(val *CreateVariationGroupGenerateMatrixRequest) *NullableCreateVariationGroupGenerateMatrixRequest {
+	return &NullableCreateVariationGroupGenerateMatrixRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateVariationGroupGenerateMatrixRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateVariationGroupGenerateMatrixRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateVariationGroupGenerateMatrixRequestAxes struct for CreateVariationGroupGenerateMatrixRequestAxes
+type CreateVariationGroupGenerateMatrixRequestAxes struct {
+	Name string `json:"name"`
+	Values []string `json:"values"`
+}
+
+// NewCreateVariationGroupGenerateMatrixRequestAxes instantiates a new CreateVariationGroupGenerateMatrixRequestAxes object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateVariationGroupGenerateMatrixRequestAxes(name string, values []string) *CreateVariationGroupGenerateMatrixRequestAxes {
+	this := CreateVariationGroupGenerateMatrixRequestAxes{}
+	this.Name = name
+	this.Values = values
+	return &this
+}
+
+// NewCreateVariationGroupGenerateMatrixRequestAxesWithDefaults instantiates a new CreateVariationGroupGenerateMatrixRequestAxes object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateVariationGroupGenerateMatrixRequestAxesWithDefaults() *CreateVariationGroupGenerateMatrixRequestAxes {
+	this := CreateVariationGroupGenerateMatrixRequestAxes{}
+	return &this
+}
+
+// GetName returns the Name field value
+func (o *CreateVariationGroupGenerateMatrixRequestAxes) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupGenerateMatrixRequestAxes) GetNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *CreateVariationGroupGenerateMatrixRequestAxes) SetName(v string) {
+	o.Name = v
+}
+
+// GetValues returns the Values field value
+func (o *CreateVariationGroupGenerateMatrixRequestAxes) GetValues() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Values
+}
+
+// GetValuesOk returns a tuple with the Values field value
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupGenerateMatrixRequestAxes) GetValuesOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Values, true
+}
+
+// SetValues sets field value
+func (o *CreateVariationGroupGenerateMatrixRequestAxes) SetValues(v []string) {
+	o.Values = v
+}
+
+func (o CreateVariationGroupGenerateMatrixRequestAxes) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["name"] = o.Name
+	}
+	if true {
+		toSerialize["values"] = o.Values
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateVariationGroupGenerateMatrixRequestAxes struct {
+	value *CreateVariationGroupGenerateMatrixRequestAxes
+	isSet bool
+}
+
+func (v NullableCreateVariationGroupGenerateMatrixRequestAxes) Get() *CreateVariationGroupGenerateMatrixRequestAxes {
+	return v.value
+}
+
+func (v *NullableCreateVariationGroupGenerateMatrixRequestAxes) Set(val *CreateVariationGroupGenerateMatrixRequestAxes) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateVariationGroupGenerateMatrixRequestAxes) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateVariationGroupGenerateMatrixRequestAxes) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateVariationGroupGenerateMatrixRequestAxes(val *CreateVariationGroupGenerateMatrixRequestAxes) *NullableCreateVariationGroupGenerateMatrixRequestAxes {
+	return &NullableCreateVariationGroupGenerateMatrixRequestAxes{value: val, isSet: true}
+}
+
+func (v NullableCreateVariationGroupGenerateMatrixRequestAxes) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateVariationGroupGenerateMatrixRequestAxes) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateVariationGroupGenerateMatrixRequestCells struct for CreateVariationGroupGenerateMatrixRequestCells
+type CreateVariationGroupGenerateMatrixRequestCells struct {
+	Options map[string]interface{} `json:"options"`
+	ListingId NullableString `json:"listingId,omitempty"`
+	Price NullableFloat32 `json:"price,omitempty"`
+	Quantity NullableFloat32 `json:"quantity,omitempty"`
+	Sku NullableString `json:"sku,omitempty"`
+}
+
+// NewCreateVariationGroupGenerateMatrixRequestCells instantiates a new CreateVariationGroupGenerateMatrixRequestCells object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateVariationGroupGenerateMatrixRequestCells(options map[string]interface{}) *CreateVariationGroupGenerateMatrixRequestCells {
+	this := CreateVariationGroupGenerateMatrixRequestCells{}
+	this.Options = options
+	return &this
+}
+
+// NewCreateVariationGroupGenerateMatrixRequestCellsWithDefaults instantiates a new CreateVariationGroupGenerateMatrixRequestCells object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateVariationGroupGenerateMatrixRequestCellsWithDefaults() *CreateVariationGroupGenerateMatrixRequestCells {
+	this := CreateVariationGroupGenerateMatrixRequestCells{}
+	return &this
+}
+
+// GetOptions returns the Options field value
+func (o *CreateVariationGroupGenerateMatrixRequestCells) GetOptions() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Options
+}
+
+// GetOptionsOk returns a tuple with the Options field value
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupGenerateMatrixRequestCells) GetOptionsOk() (map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Options, true
+}
+
+// SetOptions sets field value
+func (o *CreateVariationGroupGenerateMatrixRequestCells) SetOptions(v map[string]interface{}) {
+	o.Options = v
+}
+
+// GetListingId returns the ListingId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateVariationGroupGenerateMatrixRequestCells) GetListingId() string {
+	if o == nil || o.ListingId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ListingId.Get()
+}
+
+// GetListingIdOk returns a tuple with the ListingId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateVariationGroupGenerateMatrixRequestCells) GetListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ListingId.Get(), o.ListingId.IsSet()
+}
+
+// HasListingId returns a boolean if a field has been set.
+func (o *CreateVariationGroupGenerateMatrixRequestCells) HasListingId() bool {
+	if o != nil && o.ListingId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetListingId gets a reference to the given NullableString and assigns it to the ListingId field.
+func (o *CreateVariationGroupGenerateMatrixRequestCells) SetListingId(v string) {
+	o.ListingId.Set(&v)
+}
+// SetListingIdNil sets the value for ListingId to be an explicit nil
+func (o *CreateVariationGroupGenerateMatrixRequestCells) SetListingIdNil() {
+	o.ListingId.Set(nil)
+}
+
+// UnsetListingId ensures that no value is present for ListingId, not even an explicit nil
+func (o *CreateVariationGroupGenerateMatrixRequestCells) UnsetListingId() {
+	o.ListingId.Unset()
+}
+
+// GetPrice returns the Price field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateVariationGroupGenerateMatrixRequestCells) GetPrice() float32 {
+	if o == nil || o.Price.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Price.Get()
+}
+
+// GetPriceOk returns a tuple with the Price field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateVariationGroupGenerateMatrixRequestCells) GetPriceOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Price.Get(), o.Price.IsSet()
+}
+
+// HasPrice returns a boolean if a field has been set.
+func (o *CreateVariationGroupGenerateMatrixRequestCells) HasPrice() bool {
+	if o != nil && o.Price.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrice gets a reference to the given NullableFloat32 and assigns it to the Price field.
+func (o *CreateVariationGroupGenerateMatrixRequestCells) SetPrice(v float32) {
+	o.Price.Set(&v)
+}
+// SetPriceNil sets the value for Price to be an explicit nil
+func (o *CreateVariationGroupGenerateMatrixRequestCells) SetPriceNil() {
+	o.Price.Set(nil)
+}
+
+// UnsetPrice ensures that no value is present for Price, not even an explicit nil
+func (o *CreateVariationGroupGenerateMatrixRequestCells) UnsetPrice() {
+	o.Price.Unset()
+}
+
+// GetQuantity returns the Quantity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateVariationGroupGenerateMatrixRequestCells) GetQuantity() float32 {
+	if o == nil || o.Quantity.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Quantity.Get()
+}
+
+// GetQuantityOk returns a tuple with the Quantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateVariationGroupGenerateMatrixRequestCells) GetQuantityOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Quantity.Get(), o.Quantity.IsSet()
+}
+
+// HasQuantity returns a boolean if a field has been set.
+func (o *CreateVariationGroupGenerateMatrixRequestCells) HasQuantity() bool {
+	if o != nil && o.Quantity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetQuantity gets a reference to the given NullableFloat32 and assigns it to the Quantity field.
+func (o *CreateVariationGroupGenerateMatrixRequestCells) SetQuantity(v float32) {
+	o.Quantity.Set(&v)
+}
+// SetQuantityNil sets the value for Quantity to be an explicit nil
+func (o *CreateVariationGroupGenerateMatrixRequestCells) SetQuantityNil() {
+	o.Quantity.Set(nil)
+}
+
+// UnsetQuantity ensures that no value is present for Quantity, not even an explicit nil
+func (o *CreateVariationGroupGenerateMatrixRequestCells) UnsetQuantity() {
+	o.Quantity.Unset()
+}
+
+// GetSku returns the Sku field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateVariationGroupGenerateMatrixRequestCells) GetSku() string {
+	if o == nil || o.Sku.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Sku.Get()
+}
+
+// GetSkuOk returns a tuple with the Sku field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateVariationGroupGenerateMatrixRequestCells) GetSkuOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Sku.Get(), o.Sku.IsSet()
+}
+
+// HasSku returns a boolean if a field has been set.
+func (o *CreateVariationGroupGenerateMatrixRequestCells) HasSku() bool {
+	if o != nil && o.Sku.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSku gets a reference to the given NullableString and assigns it to the Sku field.
+func (o *CreateVariationGroupGenerateMatrixRequestCells) SetSku(v string) {
+	o.Sku.Set(&v)
+}
+// SetSkuNil sets the value for Sku to be an explicit nil
+func (o *CreateVariationGroupGenerateMatrixRequestCells) SetSkuNil() {
+	o.Sku.Set(nil)
+}
+
+// UnsetSku ensures that no value is present for Sku, not even an explicit nil
+func (o *CreateVariationGroupGenerateMatrixRequestCells) UnsetSku() {
+	o.Sku.Unset()
+}
+
+func (o CreateVariationGroupGenerateMatrixRequestCells) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["options"] = o.Options
+	}
+	if o.ListingId.IsSet() {
+		toSerialize["listingId"] = o.ListingId.Get()
+	}
+	if o.Price.IsSet() {
+		toSerialize["price"] = o.Price.Get()
+	}
+	if o.Quantity.IsSet() {
+		toSerialize["quantity"] = o.Quantity.Get()
+	}
+	if o.Sku.IsSet() {
+		toSerialize["sku"] = o.Sku.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateVariationGroupGenerateMatrixRequestCells struct {
+	value *CreateVariationGroupGenerateMatrixRequestCells
+	isSet bool
+}
+
+func (v NullableCreateVariationGroupGenerateMatrixRequestCells) Get() *CreateVariationGroupGenerateMatrixRequestCells {
+	return v.value
+}
+
+func (v *NullableCreateVariationGroupGenerateMatrixRequestCells) Set(val *CreateVariationGroupGenerateMatrixRequestCells) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateVariationGroupGenerateMatrixRequestCells) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateVariationGroupGenerateMatrixRequestCells) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateVariationGroupGenerateMatrixRequestCells(val *CreateVariationGroupGenerateMatrixRequestCells) *NullableCreateVariationGroupGenerateMatrixRequestCells {
+	return &NullableCreateVariationGroupGenerateMatrixRequestCells{value: val, isSet: true}
+}
+
+func (v NullableCreateVariationGroupGenerateMatrixRequestCells) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateVariationGroupGenerateMatrixRequestCells) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateVariationGroupGenerateMatrixResponse struct for CreateVariationGroupGenerateMatrixResponse
 type CreateVariationGroupGenerateMatrixResponse struct {
 	Data CreateVariationGroupGenerateMatrixResponseData `json:"data"`
@@ -312,6 +885,413 @@ func (v *NullableCreateVariationGroupGenerateMatrixResponseData) UnmarshalJSON(s
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateVariationGroupGenerateRequest struct for CreateVariationGroupGenerateRequest
+type CreateVariationGroupGenerateRequest struct {
+	SourceListingId string `json:"sourceListingId"`
+	AxisName string `json:"axisName"`
+	SourceValue string `json:"sourceValue"`
+	Options []CreateVariationGroupGenerateRequestOptions `json:"options"`
+}
+
+// NewCreateVariationGroupGenerateRequest instantiates a new CreateVariationGroupGenerateRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateVariationGroupGenerateRequest(sourceListingId string, axisName string, sourceValue string, options []CreateVariationGroupGenerateRequestOptions) *CreateVariationGroupGenerateRequest {
+	this := CreateVariationGroupGenerateRequest{}
+	this.SourceListingId = sourceListingId
+	this.AxisName = axisName
+	this.SourceValue = sourceValue
+	this.Options = options
+	return &this
+}
+
+// NewCreateVariationGroupGenerateRequestWithDefaults instantiates a new CreateVariationGroupGenerateRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateVariationGroupGenerateRequestWithDefaults() *CreateVariationGroupGenerateRequest {
+	this := CreateVariationGroupGenerateRequest{}
+	return &this
+}
+
+// GetSourceListingId returns the SourceListingId field value
+func (o *CreateVariationGroupGenerateRequest) GetSourceListingId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SourceListingId
+}
+
+// GetSourceListingIdOk returns a tuple with the SourceListingId field value
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupGenerateRequest) GetSourceListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SourceListingId, true
+}
+
+// SetSourceListingId sets field value
+func (o *CreateVariationGroupGenerateRequest) SetSourceListingId(v string) {
+	o.SourceListingId = v
+}
+
+// GetAxisName returns the AxisName field value
+func (o *CreateVariationGroupGenerateRequest) GetAxisName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AxisName
+}
+
+// GetAxisNameOk returns a tuple with the AxisName field value
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupGenerateRequest) GetAxisNameOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.AxisName, true
+}
+
+// SetAxisName sets field value
+func (o *CreateVariationGroupGenerateRequest) SetAxisName(v string) {
+	o.AxisName = v
+}
+
+// GetSourceValue returns the SourceValue field value
+func (o *CreateVariationGroupGenerateRequest) GetSourceValue() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SourceValue
+}
+
+// GetSourceValueOk returns a tuple with the SourceValue field value
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupGenerateRequest) GetSourceValueOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.SourceValue, true
+}
+
+// SetSourceValue sets field value
+func (o *CreateVariationGroupGenerateRequest) SetSourceValue(v string) {
+	o.SourceValue = v
+}
+
+// GetOptions returns the Options field value
+func (o *CreateVariationGroupGenerateRequest) GetOptions() []CreateVariationGroupGenerateRequestOptions {
+	if o == nil {
+		var ret []CreateVariationGroupGenerateRequestOptions
+		return ret
+	}
+
+	return o.Options
+}
+
+// GetOptionsOk returns a tuple with the Options field value
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupGenerateRequest) GetOptionsOk() ([]CreateVariationGroupGenerateRequestOptions, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Options, true
+}
+
+// SetOptions sets field value
+func (o *CreateVariationGroupGenerateRequest) SetOptions(v []CreateVariationGroupGenerateRequestOptions) {
+	o.Options = v
+}
+
+func (o CreateVariationGroupGenerateRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["sourceListingId"] = o.SourceListingId
+	}
+	if true {
+		toSerialize["axisName"] = o.AxisName
+	}
+	if true {
+		toSerialize["sourceValue"] = o.SourceValue
+	}
+	if true {
+		toSerialize["options"] = o.Options
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateVariationGroupGenerateRequest struct {
+	value *CreateVariationGroupGenerateRequest
+	isSet bool
+}
+
+func (v NullableCreateVariationGroupGenerateRequest) Get() *CreateVariationGroupGenerateRequest {
+	return v.value
+}
+
+func (v *NullableCreateVariationGroupGenerateRequest) Set(val *CreateVariationGroupGenerateRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateVariationGroupGenerateRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateVariationGroupGenerateRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateVariationGroupGenerateRequest(val *CreateVariationGroupGenerateRequest) *NullableCreateVariationGroupGenerateRequest {
+	return &NullableCreateVariationGroupGenerateRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateVariationGroupGenerateRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateVariationGroupGenerateRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateVariationGroupGenerateRequestOptions struct for CreateVariationGroupGenerateRequestOptions
+type CreateVariationGroupGenerateRequestOptions struct {
+	Value string `json:"value"`
+	Price NullableFloat32 `json:"price,omitempty"`
+	Quantity NullableFloat32 `json:"quantity,omitempty"`
+	Sku NullableString `json:"sku,omitempty"`
+}
+
+// NewCreateVariationGroupGenerateRequestOptions instantiates a new CreateVariationGroupGenerateRequestOptions object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateVariationGroupGenerateRequestOptions(value string) *CreateVariationGroupGenerateRequestOptions {
+	this := CreateVariationGroupGenerateRequestOptions{}
+	this.Value = value
+	return &this
+}
+
+// NewCreateVariationGroupGenerateRequestOptionsWithDefaults instantiates a new CreateVariationGroupGenerateRequestOptions object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateVariationGroupGenerateRequestOptionsWithDefaults() *CreateVariationGroupGenerateRequestOptions {
+	this := CreateVariationGroupGenerateRequestOptions{}
+	return &this
+}
+
+// GetValue returns the Value field value
+func (o *CreateVariationGroupGenerateRequestOptions) GetValue() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Value
+}
+
+// GetValueOk returns a tuple with the Value field value
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupGenerateRequestOptions) GetValueOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Value, true
+}
+
+// SetValue sets field value
+func (o *CreateVariationGroupGenerateRequestOptions) SetValue(v string) {
+	o.Value = v
+}
+
+// GetPrice returns the Price field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateVariationGroupGenerateRequestOptions) GetPrice() float32 {
+	if o == nil || o.Price.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Price.Get()
+}
+
+// GetPriceOk returns a tuple with the Price field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateVariationGroupGenerateRequestOptions) GetPriceOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Price.Get(), o.Price.IsSet()
+}
+
+// HasPrice returns a boolean if a field has been set.
+func (o *CreateVariationGroupGenerateRequestOptions) HasPrice() bool {
+	if o != nil && o.Price.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrice gets a reference to the given NullableFloat32 and assigns it to the Price field.
+func (o *CreateVariationGroupGenerateRequestOptions) SetPrice(v float32) {
+	o.Price.Set(&v)
+}
+// SetPriceNil sets the value for Price to be an explicit nil
+func (o *CreateVariationGroupGenerateRequestOptions) SetPriceNil() {
+	o.Price.Set(nil)
+}
+
+// UnsetPrice ensures that no value is present for Price, not even an explicit nil
+func (o *CreateVariationGroupGenerateRequestOptions) UnsetPrice() {
+	o.Price.Unset()
+}
+
+// GetQuantity returns the Quantity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateVariationGroupGenerateRequestOptions) GetQuantity() float32 {
+	if o == nil || o.Quantity.Get() == nil {
+		var ret float32
+		return ret
+	}
+	return *o.Quantity.Get()
+}
+
+// GetQuantityOk returns a tuple with the Quantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateVariationGroupGenerateRequestOptions) GetQuantityOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Quantity.Get(), o.Quantity.IsSet()
+}
+
+// HasQuantity returns a boolean if a field has been set.
+func (o *CreateVariationGroupGenerateRequestOptions) HasQuantity() bool {
+	if o != nil && o.Quantity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetQuantity gets a reference to the given NullableFloat32 and assigns it to the Quantity field.
+func (o *CreateVariationGroupGenerateRequestOptions) SetQuantity(v float32) {
+	o.Quantity.Set(&v)
+}
+// SetQuantityNil sets the value for Quantity to be an explicit nil
+func (o *CreateVariationGroupGenerateRequestOptions) SetQuantityNil() {
+	o.Quantity.Set(nil)
+}
+
+// UnsetQuantity ensures that no value is present for Quantity, not even an explicit nil
+func (o *CreateVariationGroupGenerateRequestOptions) UnsetQuantity() {
+	o.Quantity.Unset()
+}
+
+// GetSku returns the Sku field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateVariationGroupGenerateRequestOptions) GetSku() string {
+	if o == nil || o.Sku.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Sku.Get()
+}
+
+// GetSkuOk returns a tuple with the Sku field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateVariationGroupGenerateRequestOptions) GetSkuOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Sku.Get(), o.Sku.IsSet()
+}
+
+// HasSku returns a boolean if a field has been set.
+func (o *CreateVariationGroupGenerateRequestOptions) HasSku() bool {
+	if o != nil && o.Sku.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSku gets a reference to the given NullableString and assigns it to the Sku field.
+func (o *CreateVariationGroupGenerateRequestOptions) SetSku(v string) {
+	o.Sku.Set(&v)
+}
+// SetSkuNil sets the value for Sku to be an explicit nil
+func (o *CreateVariationGroupGenerateRequestOptions) SetSkuNil() {
+	o.Sku.Set(nil)
+}
+
+// UnsetSku ensures that no value is present for Sku, not even an explicit nil
+func (o *CreateVariationGroupGenerateRequestOptions) UnsetSku() {
+	o.Sku.Unset()
+}
+
+func (o CreateVariationGroupGenerateRequestOptions) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["value"] = o.Value
+	}
+	if o.Price.IsSet() {
+		toSerialize["price"] = o.Price.Get()
+	}
+	if o.Quantity.IsSet() {
+		toSerialize["quantity"] = o.Quantity.Get()
+	}
+	if o.Sku.IsSet() {
+		toSerialize["sku"] = o.Sku.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateVariationGroupGenerateRequestOptions struct {
+	value *CreateVariationGroupGenerateRequestOptions
+	isSet bool
+}
+
+func (v NullableCreateVariationGroupGenerateRequestOptions) Get() *CreateVariationGroupGenerateRequestOptions {
+	return v.value
+}
+
+func (v *NullableCreateVariationGroupGenerateRequestOptions) Set(val *CreateVariationGroupGenerateRequestOptions) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateVariationGroupGenerateRequestOptions) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateVariationGroupGenerateRequestOptions) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateVariationGroupGenerateRequestOptions(val *CreateVariationGroupGenerateRequestOptions) *NullableCreateVariationGroupGenerateRequestOptions {
+	return &NullableCreateVariationGroupGenerateRequestOptions{value: val, isSet: true}
+}
+
+func (v NullableCreateVariationGroupGenerateRequestOptions) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateVariationGroupGenerateRequestOptions) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateVariationGroupGenerateResponse struct for CreateVariationGroupGenerateResponse
 type CreateVariationGroupGenerateResponse struct {
 	Data CreateVariationGroupGenerateResponseData `json:"data"`
@@ -577,6 +1557,133 @@ func (v NullableCreateVariationGroupGenerateResponseData) MarshalJSON() ([]byte,
 }
 
 func (v *NullableCreateVariationGroupGenerateResponseData) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateVariationGroupPublishRequest struct for CreateVariationGroupPublishRequest
+type CreateVariationGroupPublishRequest struct {
+	Platforms []string `json:"platforms"`
+	AccountSlot *float32 `json:"accountSlot,omitempty"`
+}
+
+// NewCreateVariationGroupPublishRequest instantiates a new CreateVariationGroupPublishRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateVariationGroupPublishRequest(platforms []string) *CreateVariationGroupPublishRequest {
+	this := CreateVariationGroupPublishRequest{}
+	this.Platforms = platforms
+	return &this
+}
+
+// NewCreateVariationGroupPublishRequestWithDefaults instantiates a new CreateVariationGroupPublishRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateVariationGroupPublishRequestWithDefaults() *CreateVariationGroupPublishRequest {
+	this := CreateVariationGroupPublishRequest{}
+	return &this
+}
+
+// GetPlatforms returns the Platforms field value
+func (o *CreateVariationGroupPublishRequest) GetPlatforms() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Platforms
+}
+
+// GetPlatformsOk returns a tuple with the Platforms field value
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupPublishRequest) GetPlatformsOk() ([]string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Platforms, true
+}
+
+// SetPlatforms sets field value
+func (o *CreateVariationGroupPublishRequest) SetPlatforms(v []string) {
+	o.Platforms = v
+}
+
+// GetAccountSlot returns the AccountSlot field value if set, zero value otherwise.
+func (o *CreateVariationGroupPublishRequest) GetAccountSlot() float32 {
+	if o == nil || o.AccountSlot == nil {
+		var ret float32
+		return ret
+	}
+	return *o.AccountSlot
+}
+
+// GetAccountSlotOk returns a tuple with the AccountSlot field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupPublishRequest) GetAccountSlotOk() (*float32, bool) {
+	if o == nil || o.AccountSlot == nil {
+		return nil, false
+	}
+	return o.AccountSlot, true
+}
+
+// HasAccountSlot returns a boolean if a field has been set.
+func (o *CreateVariationGroupPublishRequest) HasAccountSlot() bool {
+	if o != nil && o.AccountSlot != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountSlot gets a reference to the given float32 and assigns it to the AccountSlot field.
+func (o *CreateVariationGroupPublishRequest) SetAccountSlot(v float32) {
+	o.AccountSlot = &v
+}
+
+func (o CreateVariationGroupPublishRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platforms"] = o.Platforms
+	}
+	if o.AccountSlot != nil {
+		toSerialize["accountSlot"] = o.AccountSlot
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateVariationGroupPublishRequest struct {
+	value *CreateVariationGroupPublishRequest
+	isSet bool
+}
+
+func (v NullableCreateVariationGroupPublishRequest) Get() *CreateVariationGroupPublishRequest {
+	return v.value
+}
+
+func (v *NullableCreateVariationGroupPublishRequest) Set(val *CreateVariationGroupPublishRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateVariationGroupPublishRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateVariationGroupPublishRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateVariationGroupPublishRequest(val *CreateVariationGroupPublishRequest) *NullableCreateVariationGroupPublishRequest {
+	return &NullableCreateVariationGroupPublishRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateVariationGroupPublishRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateVariationGroupPublishRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -1258,6 +2365,647 @@ func (v NullableCreateVariationGroupPublishResponseDataOutcomes) MarshalJSON() (
 }
 
 func (v *NullableCreateVariationGroupPublishResponseDataOutcomes) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateVariationGroupRequest struct for CreateVariationGroupRequest
+type CreateVariationGroupRequest struct {
+	Members []CreateVariationGroupRequestMembers `json:"members"`
+	Kind *string `json:"kind,omitempty"`
+	Title *string `json:"title,omitempty"`
+	AxisName *string `json:"axisName,omitempty"`
+	// Up to three axes (Size × Color) instead of axisName; each member then sends `options` ({ Size: 'M', Color: 'Black' }).
+	Axes []CreateVariationGroupGenerateMatrixRequestAxes `json:"axes,omitempty"`
+	Rule *CreateVariationGroupRequestRule `json:"rule,omitempty"`
+}
+
+// NewCreateVariationGroupRequest instantiates a new CreateVariationGroupRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateVariationGroupRequest(members []CreateVariationGroupRequestMembers) *CreateVariationGroupRequest {
+	this := CreateVariationGroupRequest{}
+	this.Members = members
+	return &this
+}
+
+// NewCreateVariationGroupRequestWithDefaults instantiates a new CreateVariationGroupRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateVariationGroupRequestWithDefaults() *CreateVariationGroupRequest {
+	this := CreateVariationGroupRequest{}
+	return &this
+}
+
+// GetMembers returns the Members field value
+func (o *CreateVariationGroupRequest) GetMembers() []CreateVariationGroupRequestMembers {
+	if o == nil {
+		var ret []CreateVariationGroupRequestMembers
+		return ret
+	}
+
+	return o.Members
+}
+
+// GetMembersOk returns a tuple with the Members field value
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupRequest) GetMembersOk() ([]CreateVariationGroupRequestMembers, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Members, true
+}
+
+// SetMembers sets field value
+func (o *CreateVariationGroupRequest) SetMembers(v []CreateVariationGroupRequestMembers) {
+	o.Members = v
+}
+
+// GetKind returns the Kind field value if set, zero value otherwise.
+func (o *CreateVariationGroupRequest) GetKind() string {
+	if o == nil || o.Kind == nil {
+		var ret string
+		return ret
+	}
+	return *o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupRequest) GetKindOk() (*string, bool) {
+	if o == nil || o.Kind == nil {
+		return nil, false
+	}
+	return o.Kind, true
+}
+
+// HasKind returns a boolean if a field has been set.
+func (o *CreateVariationGroupRequest) HasKind() bool {
+	if o != nil && o.Kind != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetKind gets a reference to the given string and assigns it to the Kind field.
+func (o *CreateVariationGroupRequest) SetKind(v string) {
+	o.Kind = &v
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise.
+func (o *CreateVariationGroupRequest) GetTitle() string {
+	if o == nil || o.Title == nil {
+		var ret string
+		return ret
+	}
+	return *o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupRequest) GetTitleOk() (*string, bool) {
+	if o == nil || o.Title == nil {
+		return nil, false
+	}
+	return o.Title, true
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *CreateVariationGroupRequest) HasTitle() bool {
+	if o != nil && o.Title != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given string and assigns it to the Title field.
+func (o *CreateVariationGroupRequest) SetTitle(v string) {
+	o.Title = &v
+}
+
+// GetAxisName returns the AxisName field value if set, zero value otherwise.
+func (o *CreateVariationGroupRequest) GetAxisName() string {
+	if o == nil || o.AxisName == nil {
+		var ret string
+		return ret
+	}
+	return *o.AxisName
+}
+
+// GetAxisNameOk returns a tuple with the AxisName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupRequest) GetAxisNameOk() (*string, bool) {
+	if o == nil || o.AxisName == nil {
+		return nil, false
+	}
+	return o.AxisName, true
+}
+
+// HasAxisName returns a boolean if a field has been set.
+func (o *CreateVariationGroupRequest) HasAxisName() bool {
+	if o != nil && o.AxisName != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAxisName gets a reference to the given string and assigns it to the AxisName field.
+func (o *CreateVariationGroupRequest) SetAxisName(v string) {
+	o.AxisName = &v
+}
+
+// GetAxes returns the Axes field value if set, zero value otherwise.
+func (o *CreateVariationGroupRequest) GetAxes() []CreateVariationGroupGenerateMatrixRequestAxes {
+	if o == nil || o.Axes == nil {
+		var ret []CreateVariationGroupGenerateMatrixRequestAxes
+		return ret
+	}
+	return o.Axes
+}
+
+// GetAxesOk returns a tuple with the Axes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupRequest) GetAxesOk() ([]CreateVariationGroupGenerateMatrixRequestAxes, bool) {
+	if o == nil || o.Axes == nil {
+		return nil, false
+	}
+	return o.Axes, true
+}
+
+// HasAxes returns a boolean if a field has been set.
+func (o *CreateVariationGroupRequest) HasAxes() bool {
+	if o != nil && o.Axes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAxes gets a reference to the given []CreateVariationGroupGenerateMatrixRequestAxes and assigns it to the Axes field.
+func (o *CreateVariationGroupRequest) SetAxes(v []CreateVariationGroupGenerateMatrixRequestAxes) {
+	o.Axes = v
+}
+
+// GetRule returns the Rule field value if set, zero value otherwise.
+func (o *CreateVariationGroupRequest) GetRule() CreateVariationGroupRequestRule {
+	if o == nil || o.Rule == nil {
+		var ret CreateVariationGroupRequestRule
+		return ret
+	}
+	return *o.Rule
+}
+
+// GetRuleOk returns a tuple with the Rule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupRequest) GetRuleOk() (*CreateVariationGroupRequestRule, bool) {
+	if o == nil || o.Rule == nil {
+		return nil, false
+	}
+	return o.Rule, true
+}
+
+// HasRule returns a boolean if a field has been set.
+func (o *CreateVariationGroupRequest) HasRule() bool {
+	if o != nil && o.Rule != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRule gets a reference to the given CreateVariationGroupRequestRule and assigns it to the Rule field.
+func (o *CreateVariationGroupRequest) SetRule(v CreateVariationGroupRequestRule) {
+	o.Rule = &v
+}
+
+func (o CreateVariationGroupRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["members"] = o.Members
+	}
+	if o.Kind != nil {
+		toSerialize["kind"] = o.Kind
+	}
+	if o.Title != nil {
+		toSerialize["title"] = o.Title
+	}
+	if o.AxisName != nil {
+		toSerialize["axisName"] = o.AxisName
+	}
+	if o.Axes != nil {
+		toSerialize["axes"] = o.Axes
+	}
+	if o.Rule != nil {
+		toSerialize["rule"] = o.Rule
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateVariationGroupRequest struct {
+	value *CreateVariationGroupRequest
+	isSet bool
+}
+
+func (v NullableCreateVariationGroupRequest) Get() *CreateVariationGroupRequest {
+	return v.value
+}
+
+func (v *NullableCreateVariationGroupRequest) Set(val *CreateVariationGroupRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateVariationGroupRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateVariationGroupRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateVariationGroupRequest(val *CreateVariationGroupRequest) *NullableCreateVariationGroupRequest {
+	return &NullableCreateVariationGroupRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateVariationGroupRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateVariationGroupRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateVariationGroupRequestMembers struct for CreateVariationGroupRequestMembers
+type CreateVariationGroupRequestMembers struct {
+	ListingId string `json:"listingId"`
+	AxisValue *string `json:"axisValue,omitempty"`
+	Options map[string]interface{} `json:"options,omitempty"`
+}
+
+// NewCreateVariationGroupRequestMembers instantiates a new CreateVariationGroupRequestMembers object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateVariationGroupRequestMembers(listingId string) *CreateVariationGroupRequestMembers {
+	this := CreateVariationGroupRequestMembers{}
+	this.ListingId = listingId
+	return &this
+}
+
+// NewCreateVariationGroupRequestMembersWithDefaults instantiates a new CreateVariationGroupRequestMembers object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateVariationGroupRequestMembersWithDefaults() *CreateVariationGroupRequestMembers {
+	this := CreateVariationGroupRequestMembers{}
+	return &this
+}
+
+// GetListingId returns the ListingId field value
+func (o *CreateVariationGroupRequestMembers) GetListingId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ListingId
+}
+
+// GetListingIdOk returns a tuple with the ListingId field value
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupRequestMembers) GetListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ListingId, true
+}
+
+// SetListingId sets field value
+func (o *CreateVariationGroupRequestMembers) SetListingId(v string) {
+	o.ListingId = v
+}
+
+// GetAxisValue returns the AxisValue field value if set, zero value otherwise.
+func (o *CreateVariationGroupRequestMembers) GetAxisValue() string {
+	if o == nil || o.AxisValue == nil {
+		var ret string
+		return ret
+	}
+	return *o.AxisValue
+}
+
+// GetAxisValueOk returns a tuple with the AxisValue field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupRequestMembers) GetAxisValueOk() (*string, bool) {
+	if o == nil || o.AxisValue == nil {
+		return nil, false
+	}
+	return o.AxisValue, true
+}
+
+// HasAxisValue returns a boolean if a field has been set.
+func (o *CreateVariationGroupRequestMembers) HasAxisValue() bool {
+	if o != nil && o.AxisValue != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAxisValue gets a reference to the given string and assigns it to the AxisValue field.
+func (o *CreateVariationGroupRequestMembers) SetAxisValue(v string) {
+	o.AxisValue = &v
+}
+
+// GetOptions returns the Options field value if set, zero value otherwise.
+func (o *CreateVariationGroupRequestMembers) GetOptions() map[string]interface{} {
+	if o == nil || o.Options == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Options
+}
+
+// GetOptionsOk returns a tuple with the Options field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupRequestMembers) GetOptionsOk() (map[string]interface{}, bool) {
+	if o == nil || o.Options == nil {
+		return nil, false
+	}
+	return o.Options, true
+}
+
+// HasOptions returns a boolean if a field has been set.
+func (o *CreateVariationGroupRequestMembers) HasOptions() bool {
+	if o != nil && o.Options != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetOptions gets a reference to the given map[string]interface{} and assigns it to the Options field.
+func (o *CreateVariationGroupRequestMembers) SetOptions(v map[string]interface{}) {
+	o.Options = v
+}
+
+func (o CreateVariationGroupRequestMembers) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["listingId"] = o.ListingId
+	}
+	if o.AxisValue != nil {
+		toSerialize["axisValue"] = o.AxisValue
+	}
+	if o.Options != nil {
+		toSerialize["options"] = o.Options
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateVariationGroupRequestMembers struct {
+	value *CreateVariationGroupRequestMembers
+	isSet bool
+}
+
+func (v NullableCreateVariationGroupRequestMembers) Get() *CreateVariationGroupRequestMembers {
+	return v.value
+}
+
+func (v *NullableCreateVariationGroupRequestMembers) Set(val *CreateVariationGroupRequestMembers) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateVariationGroupRequestMembers) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateVariationGroupRequestMembers) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateVariationGroupRequestMembers(val *CreateVariationGroupRequestMembers) *NullableCreateVariationGroupRequestMembers {
+	return &NullableCreateVariationGroupRequestMembers{value: val, isSet: true}
+}
+
+func (v NullableCreateVariationGroupRequestMembers) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateVariationGroupRequestMembers) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateVariationGroupRequestRule struct for CreateVariationGroupRequestRule
+type CreateVariationGroupRequestRule struct {
+	MinQty *float32 `json:"minQty,omitempty"`
+	MinSpendCents *float32 `json:"minSpendCents,omitempty"`
+	Note *string `json:"note,omitempty"`
+	AllowPairWithAnyItem *bool `json:"allowPairWithAnyItem,omitempty"`
+}
+
+// NewCreateVariationGroupRequestRule instantiates a new CreateVariationGroupRequestRule object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateVariationGroupRequestRule() *CreateVariationGroupRequestRule {
+	this := CreateVariationGroupRequestRule{}
+	return &this
+}
+
+// NewCreateVariationGroupRequestRuleWithDefaults instantiates a new CreateVariationGroupRequestRule object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateVariationGroupRequestRuleWithDefaults() *CreateVariationGroupRequestRule {
+	this := CreateVariationGroupRequestRule{}
+	return &this
+}
+
+// GetMinQty returns the MinQty field value if set, zero value otherwise.
+func (o *CreateVariationGroupRequestRule) GetMinQty() float32 {
+	if o == nil || o.MinQty == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MinQty
+}
+
+// GetMinQtyOk returns a tuple with the MinQty field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupRequestRule) GetMinQtyOk() (*float32, bool) {
+	if o == nil || o.MinQty == nil {
+		return nil, false
+	}
+	return o.MinQty, true
+}
+
+// HasMinQty returns a boolean if a field has been set.
+func (o *CreateVariationGroupRequestRule) HasMinQty() bool {
+	if o != nil && o.MinQty != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMinQty gets a reference to the given float32 and assigns it to the MinQty field.
+func (o *CreateVariationGroupRequestRule) SetMinQty(v float32) {
+	o.MinQty = &v
+}
+
+// GetMinSpendCents returns the MinSpendCents field value if set, zero value otherwise.
+func (o *CreateVariationGroupRequestRule) GetMinSpendCents() float32 {
+	if o == nil || o.MinSpendCents == nil {
+		var ret float32
+		return ret
+	}
+	return *o.MinSpendCents
+}
+
+// GetMinSpendCentsOk returns a tuple with the MinSpendCents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupRequestRule) GetMinSpendCentsOk() (*float32, bool) {
+	if o == nil || o.MinSpendCents == nil {
+		return nil, false
+	}
+	return o.MinSpendCents, true
+}
+
+// HasMinSpendCents returns a boolean if a field has been set.
+func (o *CreateVariationGroupRequestRule) HasMinSpendCents() bool {
+	if o != nil && o.MinSpendCents != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMinSpendCents gets a reference to the given float32 and assigns it to the MinSpendCents field.
+func (o *CreateVariationGroupRequestRule) SetMinSpendCents(v float32) {
+	o.MinSpendCents = &v
+}
+
+// GetNote returns the Note field value if set, zero value otherwise.
+func (o *CreateVariationGroupRequestRule) GetNote() string {
+	if o == nil || o.Note == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupRequestRule) GetNoteOk() (*string, bool) {
+	if o == nil || o.Note == nil {
+		return nil, false
+	}
+	return o.Note, true
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *CreateVariationGroupRequestRule) HasNote() bool {
+	if o != nil && o.Note != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given string and assigns it to the Note field.
+func (o *CreateVariationGroupRequestRule) SetNote(v string) {
+	o.Note = &v
+}
+
+// GetAllowPairWithAnyItem returns the AllowPairWithAnyItem field value if set, zero value otherwise.
+func (o *CreateVariationGroupRequestRule) GetAllowPairWithAnyItem() bool {
+	if o == nil || o.AllowPairWithAnyItem == nil {
+		var ret bool
+		return ret
+	}
+	return *o.AllowPairWithAnyItem
+}
+
+// GetAllowPairWithAnyItemOk returns a tuple with the AllowPairWithAnyItem field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateVariationGroupRequestRule) GetAllowPairWithAnyItemOk() (*bool, bool) {
+	if o == nil || o.AllowPairWithAnyItem == nil {
+		return nil, false
+	}
+	return o.AllowPairWithAnyItem, true
+}
+
+// HasAllowPairWithAnyItem returns a boolean if a field has been set.
+func (o *CreateVariationGroupRequestRule) HasAllowPairWithAnyItem() bool {
+	if o != nil && o.AllowPairWithAnyItem != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAllowPairWithAnyItem gets a reference to the given bool and assigns it to the AllowPairWithAnyItem field.
+func (o *CreateVariationGroupRequestRule) SetAllowPairWithAnyItem(v bool) {
+	o.AllowPairWithAnyItem = &v
+}
+
+func (o CreateVariationGroupRequestRule) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.MinQty != nil {
+		toSerialize["minQty"] = o.MinQty
+	}
+	if o.MinSpendCents != nil {
+		toSerialize["minSpendCents"] = o.MinSpendCents
+	}
+	if o.Note != nil {
+		toSerialize["note"] = o.Note
+	}
+	if o.AllowPairWithAnyItem != nil {
+		toSerialize["allowPairWithAnyItem"] = o.AllowPairWithAnyItem
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateVariationGroupRequestRule struct {
+	value *CreateVariationGroupRequestRule
+	isSet bool
+}
+
+func (v NullableCreateVariationGroupRequestRule) Get() *CreateVariationGroupRequestRule {
+	return v.value
+}
+
+func (v *NullableCreateVariationGroupRequestRule) Set(val *CreateVariationGroupRequestRule) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateVariationGroupRequestRule) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateVariationGroupRequestRule) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateVariationGroupRequestRule(val *CreateVariationGroupRequestRule) *NullableCreateVariationGroupRequestRule {
+	return &NullableCreateVariationGroupRequestRule{value: val, isSet: true}
+}
+
+func (v NullableCreateVariationGroupRequestRule) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateVariationGroupRequestRule) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -2923,6 +4671,176 @@ func (v NullableListVariationGroupsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListVariationGroupsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateVariationGroupRequest struct for UpdateVariationGroupRequest
+type UpdateVariationGroupRequest struct {
+	Title *string `json:"title,omitempty"`
+	AxisName *string `json:"axisName,omitempty"`
+	Rule *CreateVariationGroupRequestRule `json:"rule,omitempty"`
+}
+
+// NewUpdateVariationGroupRequest instantiates a new UpdateVariationGroupRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateVariationGroupRequest() *UpdateVariationGroupRequest {
+	this := UpdateVariationGroupRequest{}
+	return &this
+}
+
+// NewUpdateVariationGroupRequestWithDefaults instantiates a new UpdateVariationGroupRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateVariationGroupRequestWithDefaults() *UpdateVariationGroupRequest {
+	this := UpdateVariationGroupRequest{}
+	return &this
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise.
+func (o *UpdateVariationGroupRequest) GetTitle() string {
+	if o == nil || o.Title == nil {
+		var ret string
+		return ret
+	}
+	return *o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateVariationGroupRequest) GetTitleOk() (*string, bool) {
+	if o == nil || o.Title == nil {
+		return nil, false
+	}
+	return o.Title, true
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *UpdateVariationGroupRequest) HasTitle() bool {
+	if o != nil && o.Title != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given string and assigns it to the Title field.
+func (o *UpdateVariationGroupRequest) SetTitle(v string) {
+	o.Title = &v
+}
+
+// GetAxisName returns the AxisName field value if set, zero value otherwise.
+func (o *UpdateVariationGroupRequest) GetAxisName() string {
+	if o == nil || o.AxisName == nil {
+		var ret string
+		return ret
+	}
+	return *o.AxisName
+}
+
+// GetAxisNameOk returns a tuple with the AxisName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateVariationGroupRequest) GetAxisNameOk() (*string, bool) {
+	if o == nil || o.AxisName == nil {
+		return nil, false
+	}
+	return o.AxisName, true
+}
+
+// HasAxisName returns a boolean if a field has been set.
+func (o *UpdateVariationGroupRequest) HasAxisName() bool {
+	if o != nil && o.AxisName != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAxisName gets a reference to the given string and assigns it to the AxisName field.
+func (o *UpdateVariationGroupRequest) SetAxisName(v string) {
+	o.AxisName = &v
+}
+
+// GetRule returns the Rule field value if set, zero value otherwise.
+func (o *UpdateVariationGroupRequest) GetRule() CreateVariationGroupRequestRule {
+	if o == nil || o.Rule == nil {
+		var ret CreateVariationGroupRequestRule
+		return ret
+	}
+	return *o.Rule
+}
+
+// GetRuleOk returns a tuple with the Rule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateVariationGroupRequest) GetRuleOk() (*CreateVariationGroupRequestRule, bool) {
+	if o == nil || o.Rule == nil {
+		return nil, false
+	}
+	return o.Rule, true
+}
+
+// HasRule returns a boolean if a field has been set.
+func (o *UpdateVariationGroupRequest) HasRule() bool {
+	if o != nil && o.Rule != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetRule gets a reference to the given CreateVariationGroupRequestRule and assigns it to the Rule field.
+func (o *UpdateVariationGroupRequest) SetRule(v CreateVariationGroupRequestRule) {
+	o.Rule = &v
+}
+
+func (o UpdateVariationGroupRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Title != nil {
+		toSerialize["title"] = o.Title
+	}
+	if o.AxisName != nil {
+		toSerialize["axisName"] = o.AxisName
+	}
+	if o.Rule != nil {
+		toSerialize["rule"] = o.Rule
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateVariationGroupRequest struct {
+	value *UpdateVariationGroupRequest
+	isSet bool
+}
+
+func (v NullableUpdateVariationGroupRequest) Get() *UpdateVariationGroupRequest {
+	return v.value
+}
+
+func (v *NullableUpdateVariationGroupRequest) Set(val *UpdateVariationGroupRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateVariationGroupRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateVariationGroupRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateVariationGroupRequest(val *UpdateVariationGroupRequest) *NullableUpdateVariationGroupRequest {
+	return &NullableUpdateVariationGroupRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateVariationGroupRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateVariationGroupRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

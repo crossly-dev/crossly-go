@@ -19,16 +19,20 @@ import (
 type GetAppEarningResponse struct {
 	Summary GetAppEarningResponseSummary `json:"summary"`
 	Ledger []GetAppEarningResponseLedger `json:"ledger"`
+	Store NullableIdName2 `json:"store,omitempty"`
+	// True while the app has no store: earnings keep accruing and wait here, never lost.
+	Held bool `json:"held"`
 }
 
 // NewGetAppEarningResponse instantiates a new GetAppEarningResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetAppEarningResponse(summary GetAppEarningResponseSummary, ledger []GetAppEarningResponseLedger) *GetAppEarningResponse {
+func NewGetAppEarningResponse(summary GetAppEarningResponseSummary, ledger []GetAppEarningResponseLedger, held bool) *GetAppEarningResponse {
 	this := GetAppEarningResponse{}
 	this.Summary = summary
 	this.Ledger = ledger
+	this.Held = held
 	return &this
 }
 
@@ -88,6 +92,72 @@ func (o *GetAppEarningResponse) SetLedger(v []GetAppEarningResponseLedger) {
 	o.Ledger = v
 }
 
+// GetStore returns the Store field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAppEarningResponse) GetStore() IdName2 {
+	if o == nil || o.Store.Get() == nil {
+		var ret IdName2
+		return ret
+	}
+	return *o.Store.Get()
+}
+
+// GetStoreOk returns a tuple with the Store field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAppEarningResponse) GetStoreOk() (*IdName2, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Store.Get(), o.Store.IsSet()
+}
+
+// HasStore returns a boolean if a field has been set.
+func (o *GetAppEarningResponse) HasStore() bool {
+	if o != nil && o.Store.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStore gets a reference to the given NullableIdName2 and assigns it to the Store field.
+func (o *GetAppEarningResponse) SetStore(v IdName2) {
+	o.Store.Set(&v)
+}
+// SetStoreNil sets the value for Store to be an explicit nil
+func (o *GetAppEarningResponse) SetStoreNil() {
+	o.Store.Set(nil)
+}
+
+// UnsetStore ensures that no value is present for Store, not even an explicit nil
+func (o *GetAppEarningResponse) UnsetStore() {
+	o.Store.Unset()
+}
+
+// GetHeld returns the Held field value
+func (o *GetAppEarningResponse) GetHeld() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Held
+}
+
+// GetHeldOk returns a tuple with the Held field value
+// and a boolean to check if the value has been set.
+func (o *GetAppEarningResponse) GetHeldOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Held, true
+}
+
+// SetHeld sets field value
+func (o *GetAppEarningResponse) SetHeld(v bool) {
+	o.Held = v
+}
+
 func (o GetAppEarningResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -95,6 +165,12 @@ func (o GetAppEarningResponse) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["ledger"] = o.Ledger
+	}
+	if o.Store.IsSet() {
+		toSerialize["store"] = o.Store.Get()
+	}
+	if true {
+		toSerialize["held"] = o.Held
 	}
 	return json.Marshal(toSerialize)
 }
@@ -144,6 +220,8 @@ type GetAppEarningResponseLedger struct {
 	Bps NullableFloat32 `json:"bps,omitempty"`
 	Status string `json:"status"`
 	SaleId NullableString `json:"saleId,omitempty"`
+	// The store the row belongs to (drizzle/1320); null while the app waits for a store.
+	StorefrontId NullableString `json:"storefrontId,omitempty"`
 	CreatedAt time.Time `json:"createdAt"`
 }
 
@@ -391,6 +469,48 @@ func (o *GetAppEarningResponseLedger) UnsetSaleId() {
 	o.SaleId.Unset()
 }
 
+// GetStorefrontId returns the StorefrontId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetAppEarningResponseLedger) GetStorefrontId() string {
+	if o == nil || o.StorefrontId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.StorefrontId.Get()
+}
+
+// GetStorefrontIdOk returns a tuple with the StorefrontId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetAppEarningResponseLedger) GetStorefrontIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.StorefrontId.Get(), o.StorefrontId.IsSet()
+}
+
+// HasStorefrontId returns a boolean if a field has been set.
+func (o *GetAppEarningResponseLedger) HasStorefrontId() bool {
+	if o != nil && o.StorefrontId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStorefrontId gets a reference to the given NullableString and assigns it to the StorefrontId field.
+func (o *GetAppEarningResponseLedger) SetStorefrontId(v string) {
+	o.StorefrontId.Set(&v)
+}
+// SetStorefrontIdNil sets the value for StorefrontId to be an explicit nil
+func (o *GetAppEarningResponseLedger) SetStorefrontIdNil() {
+	o.StorefrontId.Set(nil)
+}
+
+// UnsetStorefrontId ensures that no value is present for StorefrontId, not even an explicit nil
+func (o *GetAppEarningResponseLedger) UnsetStorefrontId() {
+	o.StorefrontId.Unset()
+}
+
 // GetCreatedAt returns the CreatedAt field value
 func (o *GetAppEarningResponseLedger) GetCreatedAt() time.Time {
 	if o == nil {
@@ -437,6 +557,9 @@ func (o GetAppEarningResponseLedger) MarshalJSON() ([]byte, error) {
 	}
 	if o.SaleId.IsSet() {
 		toSerialize["saleId"] = o.SaleId.Get()
+	}
+	if o.StorefrontId.IsSet() {
+		toSerialize["storefrontId"] = o.StorefrontId.Get()
 	}
 	if true {
 		toSerialize["createdAt"] = o.CreatedAt
@@ -1099,7 +1222,7 @@ type ListAppsItem struct {
 	SupportUrl NullableString `json:"supportUrl,omitempty"`
 	PrivacyUrl NullableString `json:"privacyUrl,omitempty"`
 	TermsUrl NullableString `json:"termsUrl,omitempty"`
-	DocsLinks []ListAppsItemDocsLinks `json:"docsLinks"`
+	DocsLinks []LabelUrl `json:"docsLinks"`
 	// Live connections (grants not revoked).
 	InstallCount float32 `json:"installCount"`
 	ListedAt NullableString `json:"listedAt,omitempty"`
@@ -1111,7 +1234,7 @@ type ListAppsItem struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListAppsItem(clientId string, name string, audience string, screenshots []string, verified bool, featured bool, scopes []string, capabilities []ListAppsItemCapabilities, monetization string, docsLinks []ListAppsItemDocsLinks, installCount float32, profilePath string) *ListAppsItem {
+func NewListAppsItem(clientId string, name string, audience string, screenshots []string, verified bool, featured bool, scopes []string, capabilities []ListAppsItemCapabilities, monetization string, docsLinks []LabelUrl, installCount float32, profilePath string) *ListAppsItem {
 	this := ListAppsItem{}
 	this.ClientId = clientId
 	this.Name = name
@@ -2193,9 +2316,9 @@ func (o *ListAppsItem) UnsetTermsUrl() {
 }
 
 // GetDocsLinks returns the DocsLinks field value
-func (o *ListAppsItem) GetDocsLinks() []ListAppsItemDocsLinks {
+func (o *ListAppsItem) GetDocsLinks() []LabelUrl {
 	if o == nil {
-		var ret []ListAppsItemDocsLinks
+		var ret []LabelUrl
 		return ret
 	}
 
@@ -2204,7 +2327,7 @@ func (o *ListAppsItem) GetDocsLinks() []ListAppsItemDocsLinks {
 
 // GetDocsLinksOk returns a tuple with the DocsLinks field value
 // and a boolean to check if the value has been set.
-func (o *ListAppsItem) GetDocsLinksOk() ([]ListAppsItemDocsLinks, bool) {
+func (o *ListAppsItem) GetDocsLinksOk() ([]LabelUrl, bool) {
 	if o == nil  {
 		return nil, false
 	}
@@ -2212,7 +2335,7 @@ func (o *ListAppsItem) GetDocsLinksOk() ([]ListAppsItemDocsLinks, bool) {
 }
 
 // SetDocsLinks sets field value
-func (o *ListAppsItem) SetDocsLinks(v []ListAppsItemDocsLinks) {
+func (o *ListAppsItem) SetDocsLinks(v []LabelUrl) {
 	o.DocsLinks = v
 }
 
@@ -2591,126 +2714,6 @@ func (v NullableListAppsItemCapabilities) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListAppsItemCapabilities) UnmarshalJSON(src []byte) error {
-	v.isSet = true
-	return json.Unmarshal(src, &v.value)
-}
-
-// ListAppsItemDocsLinks struct for ListAppsItemDocsLinks
-type ListAppsItemDocsLinks struct {
-	Label string `json:"label"`
-	Url string `json:"url"`
-}
-
-// NewListAppsItemDocsLinks instantiates a new ListAppsItemDocsLinks object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewListAppsItemDocsLinks(label string, url string) *ListAppsItemDocsLinks {
-	this := ListAppsItemDocsLinks{}
-	this.Label = label
-	this.Url = url
-	return &this
-}
-
-// NewListAppsItemDocsLinksWithDefaults instantiates a new ListAppsItemDocsLinks object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewListAppsItemDocsLinksWithDefaults() *ListAppsItemDocsLinks {
-	this := ListAppsItemDocsLinks{}
-	return &this
-}
-
-// GetLabel returns the Label field value
-func (o *ListAppsItemDocsLinks) GetLabel() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Label
-}
-
-// GetLabelOk returns a tuple with the Label field value
-// and a boolean to check if the value has been set.
-func (o *ListAppsItemDocsLinks) GetLabelOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Label, true
-}
-
-// SetLabel sets field value
-func (o *ListAppsItemDocsLinks) SetLabel(v string) {
-	o.Label = v
-}
-
-// GetUrl returns the Url field value
-func (o *ListAppsItemDocsLinks) GetUrl() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Url
-}
-
-// GetUrlOk returns a tuple with the Url field value
-// and a boolean to check if the value has been set.
-func (o *ListAppsItemDocsLinks) GetUrlOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return &o.Url, true
-}
-
-// SetUrl sets field value
-func (o *ListAppsItemDocsLinks) SetUrl(v string) {
-	o.Url = v
-}
-
-func (o ListAppsItemDocsLinks) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if true {
-		toSerialize["label"] = o.Label
-	}
-	if true {
-		toSerialize["url"] = o.Url
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableListAppsItemDocsLinks struct {
-	value *ListAppsItemDocsLinks
-	isSet bool
-}
-
-func (v NullableListAppsItemDocsLinks) Get() *ListAppsItemDocsLinks {
-	return v.value
-}
-
-func (v *NullableListAppsItemDocsLinks) Set(val *ListAppsItemDocsLinks) {
-	v.value = val
-	v.isSet = true
-}
-
-func (v NullableListAppsItemDocsLinks) IsSet() bool {
-	return v.isSet
-}
-
-func (v *NullableListAppsItemDocsLinks) Unset() {
-	v.value = nil
-	v.isSet = false
-}
-
-func NewNullableListAppsItemDocsLinks(val *ListAppsItemDocsLinks) *NullableListAppsItemDocsLinks {
-	return &NullableListAppsItemDocsLinks{value: val, isSet: true}
-}
-
-func (v NullableListAppsItemDocsLinks) MarshalJSON() ([]byte, error) {
-	return json.Marshal(v.value)
-}
-
-func (v *NullableListAppsItemDocsLinks) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

@@ -14,6 +14,241 @@ import (
 	"encoding/json"
 )
 
+// CreateBuyerPackFairnessRotateRequest struct for CreateBuyerPackFairnessRotateRequest
+type CreateBuyerPackFairnessRotateRequest struct {
+	ClientSeed NullableString `json:"clientSeed,omitempty"`
+}
+
+// NewCreateBuyerPackFairnessRotateRequest instantiates a new CreateBuyerPackFairnessRotateRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerPackFairnessRotateRequest() *CreateBuyerPackFairnessRotateRequest {
+	this := CreateBuyerPackFairnessRotateRequest{}
+	return &this
+}
+
+// NewCreateBuyerPackFairnessRotateRequestWithDefaults instantiates a new CreateBuyerPackFairnessRotateRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerPackFairnessRotateRequestWithDefaults() *CreateBuyerPackFairnessRotateRequest {
+	this := CreateBuyerPackFairnessRotateRequest{}
+	return &this
+}
+
+// GetClientSeed returns the ClientSeed field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBuyerPackFairnessRotateRequest) GetClientSeed() string {
+	if o == nil || o.ClientSeed.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.ClientSeed.Get()
+}
+
+// GetClientSeedOk returns a tuple with the ClientSeed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBuyerPackFairnessRotateRequest) GetClientSeedOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.ClientSeed.Get(), o.ClientSeed.IsSet()
+}
+
+// HasClientSeed returns a boolean if a field has been set.
+func (o *CreateBuyerPackFairnessRotateRequest) HasClientSeed() bool {
+	if o != nil && o.ClientSeed.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetClientSeed gets a reference to the given NullableString and assigns it to the ClientSeed field.
+func (o *CreateBuyerPackFairnessRotateRequest) SetClientSeed(v string) {
+	o.ClientSeed.Set(&v)
+}
+// SetClientSeedNil sets the value for ClientSeed to be an explicit nil
+func (o *CreateBuyerPackFairnessRotateRequest) SetClientSeedNil() {
+	o.ClientSeed.Set(nil)
+}
+
+// UnsetClientSeed ensures that no value is present for ClientSeed, not even an explicit nil
+func (o *CreateBuyerPackFairnessRotateRequest) UnsetClientSeed() {
+	o.ClientSeed.Unset()
+}
+
+func (o CreateBuyerPackFairnessRotateRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.ClientSeed.IsSet() {
+		toSerialize["clientSeed"] = o.ClientSeed.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerPackFairnessRotateRequest struct {
+	value *CreateBuyerPackFairnessRotateRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerPackFairnessRotateRequest) Get() *CreateBuyerPackFairnessRotateRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerPackFairnessRotateRequest) Set(val *CreateBuyerPackFairnessRotateRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerPackFairnessRotateRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerPackFairnessRotateRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerPackFairnessRotateRequest(val *CreateBuyerPackFairnessRotateRequest) *NullableCreateBuyerPackFairnessRotateRequest {
+	return &NullableCreateBuyerPackFairnessRotateRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerPackFairnessRotateRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerPackFairnessRotateRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateBuyerPackOpenRequest struct for CreateBuyerPackOpenRequest
+type CreateBuyerPackOpenRequest struct {
+	ConfirmAdult bool `json:"confirmAdult"`
+	PaymentMethodId *string `json:"paymentMethodId,omitempty"`
+}
+
+// NewCreateBuyerPackOpenRequest instantiates a new CreateBuyerPackOpenRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerPackOpenRequest(confirmAdult bool) *CreateBuyerPackOpenRequest {
+	this := CreateBuyerPackOpenRequest{}
+	this.ConfirmAdult = confirmAdult
+	return &this
+}
+
+// NewCreateBuyerPackOpenRequestWithDefaults instantiates a new CreateBuyerPackOpenRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerPackOpenRequestWithDefaults() *CreateBuyerPackOpenRequest {
+	this := CreateBuyerPackOpenRequest{}
+	return &this
+}
+
+// GetConfirmAdult returns the ConfirmAdult field value
+func (o *CreateBuyerPackOpenRequest) GetConfirmAdult() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ConfirmAdult
+}
+
+// GetConfirmAdultOk returns a tuple with the ConfirmAdult field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerPackOpenRequest) GetConfirmAdultOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ConfirmAdult, true
+}
+
+// SetConfirmAdult sets field value
+func (o *CreateBuyerPackOpenRequest) SetConfirmAdult(v bool) {
+	o.ConfirmAdult = v
+}
+
+// GetPaymentMethodId returns the PaymentMethodId field value if set, zero value otherwise.
+func (o *CreateBuyerPackOpenRequest) GetPaymentMethodId() string {
+	if o == nil || o.PaymentMethodId == nil {
+		var ret string
+		return ret
+	}
+	return *o.PaymentMethodId
+}
+
+// GetPaymentMethodIdOk returns a tuple with the PaymentMethodId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerPackOpenRequest) GetPaymentMethodIdOk() (*string, bool) {
+	if o == nil || o.PaymentMethodId == nil {
+		return nil, false
+	}
+	return o.PaymentMethodId, true
+}
+
+// HasPaymentMethodId returns a boolean if a field has been set.
+func (o *CreateBuyerPackOpenRequest) HasPaymentMethodId() bool {
+	if o != nil && o.PaymentMethodId != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPaymentMethodId gets a reference to the given string and assigns it to the PaymentMethodId field.
+func (o *CreateBuyerPackOpenRequest) SetPaymentMethodId(v string) {
+	o.PaymentMethodId = &v
+}
+
+func (o CreateBuyerPackOpenRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["confirmAdult"] = o.ConfirmAdult
+	}
+	if o.PaymentMethodId != nil {
+		toSerialize["paymentMethodId"] = o.PaymentMethodId
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerPackOpenRequest struct {
+	value *CreateBuyerPackOpenRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerPackOpenRequest) Get() *CreateBuyerPackOpenRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerPackOpenRequest) Set(val *CreateBuyerPackOpenRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerPackOpenRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerPackOpenRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerPackOpenRequest(val *CreateBuyerPackOpenRequest) *NullableCreateBuyerPackOpenRequest {
+	return &NullableCreateBuyerPackOpenRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerPackOpenRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerPackOpenRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateBuyerPackOpenResponse struct for CreateBuyerPackOpenResponse
 type CreateBuyerPackOpenResponse struct {
 	Data CreateBuyerPackOpenResponseData `json:"data"`

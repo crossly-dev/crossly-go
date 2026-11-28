@@ -295,9 +295,9 @@ type CreateBuyerWholesaleFreightRequestResponseData struct {
 	CreatedAt time.Time `json:"createdAt"`
 	UpdatedAt time.Time `json:"updatedAt"`
 	Status string `json:"status"`
+	Note NullableString `json:"note,omitempty"`
 	BuyerUserId string `json:"buyerUserId"`
 	SellerUserId string `json:"sellerUserId"`
-	Note NullableString `json:"note,omitempty"`
 	Lines []CreateBuyerWholesaleFreightRequestResponseDataLines `json:"lines"`
 	ShipTo map[string]interface{} `json:"shipTo,omitempty"`
 	SellerNote NullableString `json:"sellerNote,omitempty"`
@@ -425,6 +425,48 @@ func (o *CreateBuyerWholesaleFreightRequestResponseData) SetStatus(v string) {
 	o.Status = v
 }
 
+// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateBuyerWholesaleFreightRequestResponseData) GetNote() string {
+	if o == nil || o.Note.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Note.Get()
+}
+
+// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateBuyerWholesaleFreightRequestResponseData) GetNoteOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Note.Get(), o.Note.IsSet()
+}
+
+// HasNote returns a boolean if a field has been set.
+func (o *CreateBuyerWholesaleFreightRequestResponseData) HasNote() bool {
+	if o != nil && o.Note.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNote gets a reference to the given NullableString and assigns it to the Note field.
+func (o *CreateBuyerWholesaleFreightRequestResponseData) SetNote(v string) {
+	o.Note.Set(&v)
+}
+// SetNoteNil sets the value for Note to be an explicit nil
+func (o *CreateBuyerWholesaleFreightRequestResponseData) SetNoteNil() {
+	o.Note.Set(nil)
+}
+
+// UnsetNote ensures that no value is present for Note, not even an explicit nil
+func (o *CreateBuyerWholesaleFreightRequestResponseData) UnsetNote() {
+	o.Note.Unset()
+}
+
 // GetBuyerUserId returns the BuyerUserId field value
 func (o *CreateBuyerWholesaleFreightRequestResponseData) GetBuyerUserId() string {
 	if o == nil {
@@ -471,48 +513,6 @@ func (o *CreateBuyerWholesaleFreightRequestResponseData) GetSellerUserIdOk() (*s
 // SetSellerUserId sets field value
 func (o *CreateBuyerWholesaleFreightRequestResponseData) SetSellerUserId(v string) {
 	o.SellerUserId = v
-}
-
-// GetNote returns the Note field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CreateBuyerWholesaleFreightRequestResponseData) GetNote() string {
-	if o == nil || o.Note.Get() == nil {
-		var ret string
-		return ret
-	}
-	return *o.Note.Get()
-}
-
-// GetNoteOk returns a tuple with the Note field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CreateBuyerWholesaleFreightRequestResponseData) GetNoteOk() (*string, bool) {
-	if o == nil  {
-		return nil, false
-	}
-	return o.Note.Get(), o.Note.IsSet()
-}
-
-// HasNote returns a boolean if a field has been set.
-func (o *CreateBuyerWholesaleFreightRequestResponseData) HasNote() bool {
-	if o != nil && o.Note.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetNote gets a reference to the given NullableString and assigns it to the Note field.
-func (o *CreateBuyerWholesaleFreightRequestResponseData) SetNote(v string) {
-	o.Note.Set(&v)
-}
-// SetNoteNil sets the value for Note to be an explicit nil
-func (o *CreateBuyerWholesaleFreightRequestResponseData) SetNoteNil() {
-	o.Note.Set(nil)
-}
-
-// UnsetNote ensures that no value is present for Note, not even an explicit nil
-func (o *CreateBuyerWholesaleFreightRequestResponseData) UnsetNote() {
-	o.Note.Unset()
 }
 
 // GetLines returns the Lines field value
@@ -712,14 +712,14 @@ func (o CreateBuyerWholesaleFreightRequestResponseData) MarshalJSON() ([]byte, e
 	if true {
 		toSerialize["status"] = o.Status
 	}
+	if o.Note.IsSet() {
+		toSerialize["note"] = o.Note.Get()
+	}
 	if true {
 		toSerialize["buyerUserId"] = o.BuyerUserId
 	}
 	if true {
 		toSerialize["sellerUserId"] = o.SellerUserId
-	}
-	if o.Note.IsSet() {
-		toSerialize["note"] = o.Note.Get()
 	}
 	if true {
 		toSerialize["lines"] = o.Lines

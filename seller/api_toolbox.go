@@ -30,8 +30,13 @@ type ToolboxApiService service
 type ApiCreateToolboxAssetRequest struct {
 	ctx context.Context
 	ApiService *ToolboxApiService
+	createToolboxAssetRequest *CreateToolboxAssetRequest
 }
 
+func (r ApiCreateToolboxAssetRequest) CreateToolboxAssetRequest(createToolboxAssetRequest CreateToolboxAssetRequest) ApiCreateToolboxAssetRequest {
+	r.createToolboxAssetRequest = &createToolboxAssetRequest
+	return r
+}
 
 func (r ApiCreateToolboxAssetRequest) Execute() (*ToolboxAssetResponse, *http.Response, error) {
 	return r.ApiService.CreateToolboxAssetExecute(r)
@@ -72,7 +77,7 @@ func (a *ToolboxApiService) CreateToolboxAssetExecute(r ApiCreateToolboxAssetReq
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +93,8 @@ func (a *ToolboxApiService) CreateToolboxAssetExecute(r ApiCreateToolboxAssetReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createToolboxAssetRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -510,8 +517,13 @@ type ApiCreateToolboxAssetUseRequest struct {
 	ctx context.Context
 	ApiService *ToolboxApiService
 	assetId string
+	createToolboxAssetUseRequest *CreateToolboxAssetUseRequest
 }
 
+func (r ApiCreateToolboxAssetUseRequest) CreateToolboxAssetUseRequest(createToolboxAssetUseRequest CreateToolboxAssetUseRequest) ApiCreateToolboxAssetUseRequest {
+	r.createToolboxAssetUseRequest = &createToolboxAssetUseRequest
+	return r
+}
 
 func (r ApiCreateToolboxAssetUseRequest) Execute() (*CreateToolboxAssetUseResponse, *http.Response, error) {
 	return r.ApiService.CreateToolboxAssetUseExecute(r)
@@ -555,7 +567,7 @@ func (a *ToolboxApiService) CreateToolboxAssetUseExecute(r ApiCreateToolboxAsset
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -571,6 +583,8 @@ func (a *ToolboxApiService) CreateToolboxAssetUseExecute(r ApiCreateToolboxAsset
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createToolboxAssetUseRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -671,8 +685,13 @@ type ApiCreateToolboxAssetVersionRequest struct {
 	ctx context.Context
 	ApiService *ToolboxApiService
 	assetId string
+	createToolboxAssetVersionRequest *CreateToolboxAssetVersionRequest
 }
 
+func (r ApiCreateToolboxAssetVersionRequest) CreateToolboxAssetVersionRequest(createToolboxAssetVersionRequest CreateToolboxAssetVersionRequest) ApiCreateToolboxAssetVersionRequest {
+	r.createToolboxAssetVersionRequest = &createToolboxAssetVersionRequest
+	return r
+}
 
 func (r ApiCreateToolboxAssetVersionRequest) Execute() (*ToolboxAssetResponse, *http.Response, error) {
 	return r.ApiService.CreateToolboxAssetVersionExecute(r)
@@ -716,7 +735,7 @@ func (a *ToolboxApiService) CreateToolboxAssetVersionExecute(r ApiCreateToolboxA
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -732,6 +751,8 @@ func (a *ToolboxApiService) CreateToolboxAssetVersionExecute(r ApiCreateToolboxA
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createToolboxAssetVersionRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -832,8 +853,13 @@ type ApiCreateToolboxPurchaseRefundRequest struct {
 	ctx context.Context
 	ApiService *ToolboxApiService
 	purchaseId string
+	reasonRequest2 *ReasonRequest2
 }
 
+func (r ApiCreateToolboxPurchaseRefundRequest) ReasonRequest2(reasonRequest2 ReasonRequest2) ApiCreateToolboxPurchaseRefundRequest {
+	r.reasonRequest2 = &reasonRequest2
+	return r
+}
 
 func (r ApiCreateToolboxPurchaseRefundRequest) Execute() (*CreateWorldMeReceiptRefundResponse, *http.Response, error) {
 	return r.ApiService.CreateToolboxPurchaseRefundExecute(r)
@@ -877,7 +903,7 @@ func (a *ToolboxApiService) CreateToolboxPurchaseRefundExecute(r ApiCreateToolbo
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -893,6 +919,8 @@ func (a *ToolboxApiService) CreateToolboxPurchaseRefundExecute(r ApiCreateToolbo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.reasonRequest2
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1636,8 +1664,43 @@ func (a *ToolboxApiService) GetToolboxPurchaseExecute(r ApiGetToolboxPurchaseReq
 type ApiListToolboxAssetsRequest struct {
 	ctx context.Context
 	ApiService *ToolboxApiService
+	q *string
+	kind *string
+	price *string
+	sort *string
+	minRating *float32
+	cursor *string
+	limit *float32
 }
 
+func (r ApiListToolboxAssetsRequest) Q(q string) ApiListToolboxAssetsRequest {
+	r.q = &q
+	return r
+}
+func (r ApiListToolboxAssetsRequest) Kind(kind string) ApiListToolboxAssetsRequest {
+	r.kind = &kind
+	return r
+}
+func (r ApiListToolboxAssetsRequest) Price(price string) ApiListToolboxAssetsRequest {
+	r.price = &price
+	return r
+}
+func (r ApiListToolboxAssetsRequest) Sort(sort string) ApiListToolboxAssetsRequest {
+	r.sort = &sort
+	return r
+}
+func (r ApiListToolboxAssetsRequest) MinRating(minRating float32) ApiListToolboxAssetsRequest {
+	r.minRating = &minRating
+	return r
+}
+func (r ApiListToolboxAssetsRequest) Cursor(cursor string) ApiListToolboxAssetsRequest {
+	r.cursor = &cursor
+	return r
+}
+func (r ApiListToolboxAssetsRequest) Limit(limit float32) ApiListToolboxAssetsRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListToolboxAssetsRequest) Execute() (*ListToolboxAssetsResponse, *http.Response, error) {
 	return r.ApiService.ListToolboxAssetsExecute(r)
@@ -1677,6 +1740,27 @@ func (a *ToolboxApiService) ListToolboxAssetsExecute(r ApiListToolboxAssetsReque
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.q != nil {
+		localVarQueryParams.Add("q", parameterToString(*r.q, ""))
+	}
+	if r.kind != nil {
+		localVarQueryParams.Add("kind", parameterToString(*r.kind, ""))
+	}
+	if r.price != nil {
+		localVarQueryParams.Add("price", parameterToString(*r.price, ""))
+	}
+	if r.sort != nil {
+		localVarQueryParams.Add("sort", parameterToString(*r.sort, ""))
+	}
+	if r.minRating != nil {
+		localVarQueryParams.Add("minRating", parameterToString(*r.minRating, ""))
+	}
+	if r.cursor != nil {
+		localVarQueryParams.Add("cursor", parameterToString(*r.cursor, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2107,8 +2191,18 @@ func (a *ToolboxApiService) ListToolboxMineExecute(r ApiListToolboxMineRequest) 
 type ApiListToolboxSalesRequest struct {
 	ctx context.Context
 	ApiService *ToolboxApiService
+	cursor *string
+	limit *float32
 }
 
+func (r ApiListToolboxSalesRequest) Cursor(cursor string) ApiListToolboxSalesRequest {
+	r.cursor = &cursor
+	return r
+}
+func (r ApiListToolboxSalesRequest) Limit(limit float32) ApiListToolboxSalesRequest {
+	r.limit = &limit
+	return r
+}
 
 func (r ApiListToolboxSalesRequest) Execute() (*ListToolboxSalesResponse, *http.Response, error) {
 	return r.ApiService.ListToolboxSalesExecute(r)
@@ -2148,6 +2242,12 @@ func (a *ToolboxApiService) ListToolboxSalesExecute(r ApiListToolboxSalesRequest
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.cursor != nil {
+		localVarQueryParams.Add("cursor", parameterToString(*r.cursor, ""))
+	}
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2265,8 +2365,13 @@ type ApiUpdateToolboxAssetRequest struct {
 	ctx context.Context
 	ApiService *ToolboxApiService
 	assetId string
+	updateToolboxAssetRequest *UpdateToolboxAssetRequest
 }
 
+func (r ApiUpdateToolboxAssetRequest) UpdateToolboxAssetRequest(updateToolboxAssetRequest UpdateToolboxAssetRequest) ApiUpdateToolboxAssetRequest {
+	r.updateToolboxAssetRequest = &updateToolboxAssetRequest
+	return r
+}
 
 func (r ApiUpdateToolboxAssetRequest) Execute() (*ToolboxAssetResponse, *http.Response, error) {
 	return r.ApiService.UpdateToolboxAssetExecute(r)
@@ -2310,7 +2415,7 @@ func (a *ToolboxApiService) UpdateToolboxAssetExecute(r ApiUpdateToolboxAssetReq
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2326,6 +2431,8 @@ func (a *ToolboxApiService) UpdateToolboxAssetExecute(r ApiUpdateToolboxAssetReq
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateToolboxAssetRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2426,8 +2533,13 @@ type ApiUpdateToolboxAssetRatingMineRequest struct {
 	ctx context.Context
 	ApiService *ToolboxApiService
 	assetId string
+	updateToolboxAssetRatingMineRequest *UpdateToolboxAssetRatingMineRequest
 }
 
+func (r ApiUpdateToolboxAssetRatingMineRequest) UpdateToolboxAssetRatingMineRequest(updateToolboxAssetRatingMineRequest UpdateToolboxAssetRatingMineRequest) ApiUpdateToolboxAssetRatingMineRequest {
+	r.updateToolboxAssetRatingMineRequest = &updateToolboxAssetRatingMineRequest
+	return r
+}
 
 func (r ApiUpdateToolboxAssetRatingMineRequest) Execute() (*UpdateToolboxAssetRatingMineResponse, *http.Response, error) {
 	return r.ApiService.UpdateToolboxAssetRatingMineExecute(r)
@@ -2471,7 +2583,7 @@ func (a *ToolboxApiService) UpdateToolboxAssetRatingMineExecute(r ApiUpdateToolb
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2487,6 +2599,8 @@ func (a *ToolboxApiService) UpdateToolboxAssetRatingMineExecute(r ApiUpdateToolb
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateToolboxAssetRatingMineRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

@@ -14,6 +14,525 @@ import (
 	"encoding/json"
 )
 
+// CreateGradingRunReserveRequest struct for CreateGradingRunReserveRequest
+type CreateGradingRunReserveRequest struct {
+	DeclaredValueCents float32 `json:"declaredValueCents"`
+	InventoryItemId NullableString `json:"inventoryItemId,omitempty"`
+	Title NullableString `json:"title,omitempty"`
+	Prescreen *bool `json:"prescreen,omitempty"`
+	MissMode *string `json:"missMode,omitempty"`
+	ReturnMode *string `json:"returnMode,omitempty"`
+}
+
+// NewCreateGradingRunReserveRequest instantiates a new CreateGradingRunReserveRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateGradingRunReserveRequest(declaredValueCents float32) *CreateGradingRunReserveRequest {
+	this := CreateGradingRunReserveRequest{}
+	this.DeclaredValueCents = declaredValueCents
+	return &this
+}
+
+// NewCreateGradingRunReserveRequestWithDefaults instantiates a new CreateGradingRunReserveRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateGradingRunReserveRequestWithDefaults() *CreateGradingRunReserveRequest {
+	this := CreateGradingRunReserveRequest{}
+	return &this
+}
+
+// GetDeclaredValueCents returns the DeclaredValueCents field value
+func (o *CreateGradingRunReserveRequest) GetDeclaredValueCents() float32 {
+	if o == nil {
+		var ret float32
+		return ret
+	}
+
+	return o.DeclaredValueCents
+}
+
+// GetDeclaredValueCentsOk returns a tuple with the DeclaredValueCents field value
+// and a boolean to check if the value has been set.
+func (o *CreateGradingRunReserveRequest) GetDeclaredValueCentsOk() (*float32, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DeclaredValueCents, true
+}
+
+// SetDeclaredValueCents sets field value
+func (o *CreateGradingRunReserveRequest) SetDeclaredValueCents(v float32) {
+	o.DeclaredValueCents = v
+}
+
+// GetInventoryItemId returns the InventoryItemId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateGradingRunReserveRequest) GetInventoryItemId() string {
+	if o == nil || o.InventoryItemId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.InventoryItemId.Get()
+}
+
+// GetInventoryItemIdOk returns a tuple with the InventoryItemId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateGradingRunReserveRequest) GetInventoryItemIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.InventoryItemId.Get(), o.InventoryItemId.IsSet()
+}
+
+// HasInventoryItemId returns a boolean if a field has been set.
+func (o *CreateGradingRunReserveRequest) HasInventoryItemId() bool {
+	if o != nil && o.InventoryItemId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInventoryItemId gets a reference to the given NullableString and assigns it to the InventoryItemId field.
+func (o *CreateGradingRunReserveRequest) SetInventoryItemId(v string) {
+	o.InventoryItemId.Set(&v)
+}
+// SetInventoryItemIdNil sets the value for InventoryItemId to be an explicit nil
+func (o *CreateGradingRunReserveRequest) SetInventoryItemIdNil() {
+	o.InventoryItemId.Set(nil)
+}
+
+// UnsetInventoryItemId ensures that no value is present for InventoryItemId, not even an explicit nil
+func (o *CreateGradingRunReserveRequest) UnsetInventoryItemId() {
+	o.InventoryItemId.Unset()
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateGradingRunReserveRequest) GetTitle() string {
+	if o == nil || o.Title.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Title.Get()
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateGradingRunReserveRequest) GetTitleOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Title.Get(), o.Title.IsSet()
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *CreateGradingRunReserveRequest) HasTitle() bool {
+	if o != nil && o.Title.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given NullableString and assigns it to the Title field.
+func (o *CreateGradingRunReserveRequest) SetTitle(v string) {
+	o.Title.Set(&v)
+}
+// SetTitleNil sets the value for Title to be an explicit nil
+func (o *CreateGradingRunReserveRequest) SetTitleNil() {
+	o.Title.Set(nil)
+}
+
+// UnsetTitle ensures that no value is present for Title, not even an explicit nil
+func (o *CreateGradingRunReserveRequest) UnsetTitle() {
+	o.Title.Unset()
+}
+
+// GetPrescreen returns the Prescreen field value if set, zero value otherwise.
+func (o *CreateGradingRunReserveRequest) GetPrescreen() bool {
+	if o == nil || o.Prescreen == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Prescreen
+}
+
+// GetPrescreenOk returns a tuple with the Prescreen field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateGradingRunReserveRequest) GetPrescreenOk() (*bool, bool) {
+	if o == nil || o.Prescreen == nil {
+		return nil, false
+	}
+	return o.Prescreen, true
+}
+
+// HasPrescreen returns a boolean if a field has been set.
+func (o *CreateGradingRunReserveRequest) HasPrescreen() bool {
+	if o != nil && o.Prescreen != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPrescreen gets a reference to the given bool and assigns it to the Prescreen field.
+func (o *CreateGradingRunReserveRequest) SetPrescreen(v bool) {
+	o.Prescreen = &v
+}
+
+// GetMissMode returns the MissMode field value if set, zero value otherwise.
+func (o *CreateGradingRunReserveRequest) GetMissMode() string {
+	if o == nil || o.MissMode == nil {
+		var ret string
+		return ret
+	}
+	return *o.MissMode
+}
+
+// GetMissModeOk returns a tuple with the MissMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateGradingRunReserveRequest) GetMissModeOk() (*string, bool) {
+	if o == nil || o.MissMode == nil {
+		return nil, false
+	}
+	return o.MissMode, true
+}
+
+// HasMissMode returns a boolean if a field has been set.
+func (o *CreateGradingRunReserveRequest) HasMissMode() bool {
+	if o != nil && o.MissMode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetMissMode gets a reference to the given string and assigns it to the MissMode field.
+func (o *CreateGradingRunReserveRequest) SetMissMode(v string) {
+	o.MissMode = &v
+}
+
+// GetReturnMode returns the ReturnMode field value if set, zero value otherwise.
+func (o *CreateGradingRunReserveRequest) GetReturnMode() string {
+	if o == nil || o.ReturnMode == nil {
+		var ret string
+		return ret
+	}
+	return *o.ReturnMode
+}
+
+// GetReturnModeOk returns a tuple with the ReturnMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateGradingRunReserveRequest) GetReturnModeOk() (*string, bool) {
+	if o == nil || o.ReturnMode == nil {
+		return nil, false
+	}
+	return o.ReturnMode, true
+}
+
+// HasReturnMode returns a boolean if a field has been set.
+func (o *CreateGradingRunReserveRequest) HasReturnMode() bool {
+	if o != nil && o.ReturnMode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReturnMode gets a reference to the given string and assigns it to the ReturnMode field.
+func (o *CreateGradingRunReserveRequest) SetReturnMode(v string) {
+	o.ReturnMode = &v
+}
+
+func (o CreateGradingRunReserveRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["declaredValueCents"] = o.DeclaredValueCents
+	}
+	if o.InventoryItemId.IsSet() {
+		toSerialize["inventoryItemId"] = o.InventoryItemId.Get()
+	}
+	if o.Title.IsSet() {
+		toSerialize["title"] = o.Title.Get()
+	}
+	if o.Prescreen != nil {
+		toSerialize["prescreen"] = o.Prescreen
+	}
+	if o.MissMode != nil {
+		toSerialize["missMode"] = o.MissMode
+	}
+	if o.ReturnMode != nil {
+		toSerialize["returnMode"] = o.ReturnMode
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateGradingRunReserveRequest struct {
+	value *CreateGradingRunReserveRequest
+	isSet bool
+}
+
+func (v NullableCreateGradingRunReserveRequest) Get() *CreateGradingRunReserveRequest {
+	return v.value
+}
+
+func (v *NullableCreateGradingRunReserveRequest) Set(val *CreateGradingRunReserveRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateGradingRunReserveRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateGradingRunReserveRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateGradingRunReserveRequest(val *CreateGradingRunReserveRequest) *NullableCreateGradingRunReserveRequest {
+	return &NullableCreateGradingRunReserveRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateGradingRunReserveRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateGradingRunReserveRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateGradingSubmissionShippedRequest struct for CreateGradingSubmissionShippedRequest
+type CreateGradingSubmissionShippedRequest struct {
+	Tracking NullableString `json:"tracking,omitempty"`
+}
+
+// NewCreateGradingSubmissionShippedRequest instantiates a new CreateGradingSubmissionShippedRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateGradingSubmissionShippedRequest() *CreateGradingSubmissionShippedRequest {
+	this := CreateGradingSubmissionShippedRequest{}
+	return &this
+}
+
+// NewCreateGradingSubmissionShippedRequestWithDefaults instantiates a new CreateGradingSubmissionShippedRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateGradingSubmissionShippedRequestWithDefaults() *CreateGradingSubmissionShippedRequest {
+	this := CreateGradingSubmissionShippedRequest{}
+	return &this
+}
+
+// GetTracking returns the Tracking field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateGradingSubmissionShippedRequest) GetTracking() string {
+	if o == nil || o.Tracking.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Tracking.Get()
+}
+
+// GetTrackingOk returns a tuple with the Tracking field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateGradingSubmissionShippedRequest) GetTrackingOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Tracking.Get(), o.Tracking.IsSet()
+}
+
+// HasTracking returns a boolean if a field has been set.
+func (o *CreateGradingSubmissionShippedRequest) HasTracking() bool {
+	if o != nil && o.Tracking.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTracking gets a reference to the given NullableString and assigns it to the Tracking field.
+func (o *CreateGradingSubmissionShippedRequest) SetTracking(v string) {
+	o.Tracking.Set(&v)
+}
+// SetTrackingNil sets the value for Tracking to be an explicit nil
+func (o *CreateGradingSubmissionShippedRequest) SetTrackingNil() {
+	o.Tracking.Set(nil)
+}
+
+// UnsetTracking ensures that no value is present for Tracking, not even an explicit nil
+func (o *CreateGradingSubmissionShippedRequest) UnsetTracking() {
+	o.Tracking.Unset()
+}
+
+func (o CreateGradingSubmissionShippedRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Tracking.IsSet() {
+		toSerialize["tracking"] = o.Tracking.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateGradingSubmissionShippedRequest struct {
+	value *CreateGradingSubmissionShippedRequest
+	isSet bool
+}
+
+func (v NullableCreateGradingSubmissionShippedRequest) Get() *CreateGradingSubmissionShippedRequest {
+	return v.value
+}
+
+func (v *NullableCreateGradingSubmissionShippedRequest) Set(val *CreateGradingSubmissionShippedRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateGradingSubmissionShippedRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateGradingSubmissionShippedRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateGradingSubmissionShippedRequest(val *CreateGradingSubmissionShippedRequest) *NullableCreateGradingSubmissionShippedRequest {
+	return &NullableCreateGradingSubmissionShippedRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateGradingSubmissionShippedRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateGradingSubmissionShippedRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// CreateGradingVerifyCertRequest struct for CreateGradingVerifyCertRequest
+type CreateGradingVerifyCertRequest struct {
+	GraderSlug string `json:"graderSlug"`
+	CertNumber string `json:"certNumber"`
+}
+
+// NewCreateGradingVerifyCertRequest instantiates a new CreateGradingVerifyCertRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateGradingVerifyCertRequest(graderSlug string, certNumber string) *CreateGradingVerifyCertRequest {
+	this := CreateGradingVerifyCertRequest{}
+	this.GraderSlug = graderSlug
+	this.CertNumber = certNumber
+	return &this
+}
+
+// NewCreateGradingVerifyCertRequestWithDefaults instantiates a new CreateGradingVerifyCertRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateGradingVerifyCertRequestWithDefaults() *CreateGradingVerifyCertRequest {
+	this := CreateGradingVerifyCertRequest{}
+	return &this
+}
+
+// GetGraderSlug returns the GraderSlug field value
+func (o *CreateGradingVerifyCertRequest) GetGraderSlug() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.GraderSlug
+}
+
+// GetGraderSlugOk returns a tuple with the GraderSlug field value
+// and a boolean to check if the value has been set.
+func (o *CreateGradingVerifyCertRequest) GetGraderSlugOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.GraderSlug, true
+}
+
+// SetGraderSlug sets field value
+func (o *CreateGradingVerifyCertRequest) SetGraderSlug(v string) {
+	o.GraderSlug = v
+}
+
+// GetCertNumber returns the CertNumber field value
+func (o *CreateGradingVerifyCertRequest) GetCertNumber() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CertNumber
+}
+
+// GetCertNumberOk returns a tuple with the CertNumber field value
+// and a boolean to check if the value has been set.
+func (o *CreateGradingVerifyCertRequest) GetCertNumberOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.CertNumber, true
+}
+
+// SetCertNumber sets field value
+func (o *CreateGradingVerifyCertRequest) SetCertNumber(v string) {
+	o.CertNumber = v
+}
+
+func (o CreateGradingVerifyCertRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["graderSlug"] = o.GraderSlug
+	}
+	if true {
+		toSerialize["certNumber"] = o.CertNumber
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateGradingVerifyCertRequest struct {
+	value *CreateGradingVerifyCertRequest
+	isSet bool
+}
+
+func (v NullableCreateGradingVerifyCertRequest) Get() *CreateGradingVerifyCertRequest {
+	return v.value
+}
+
+func (v *NullableCreateGradingVerifyCertRequest) Set(val *CreateGradingVerifyCertRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateGradingVerifyCertRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateGradingVerifyCertRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateGradingVerifyCertRequest(val *CreateGradingVerifyCertRequest) *NullableCreateGradingVerifyCertRequest {
+	return &NullableCreateGradingVerifyCertRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateGradingVerifyCertRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateGradingVerifyCertRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateGradingVerifyCertResponse struct for CreateGradingVerifyCertResponse
 type CreateGradingVerifyCertResponse struct {
 	GraderSlug *string `json:"graderSlug,omitempty"`
@@ -737,6 +1256,293 @@ func (v NullableGetGradingPriceBookResponseGraders) MarshalJSON() ([]byte, error
 }
 
 func (v *NullableGetGradingPriceBookResponseGraders) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetGradingSettingResponse struct for GetGradingSettingResponse
+type GetGradingSettingResponse struct {
+	Data GetGradingSettingResponseData `json:"data"`
+}
+
+// NewGetGradingSettingResponse instantiates a new GetGradingSettingResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetGradingSettingResponse(data GetGradingSettingResponseData) *GetGradingSettingResponse {
+	this := GetGradingSettingResponse{}
+	this.Data = data
+	return &this
+}
+
+// NewGetGradingSettingResponseWithDefaults instantiates a new GetGradingSettingResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetGradingSettingResponseWithDefaults() *GetGradingSettingResponse {
+	this := GetGradingSettingResponse{}
+	return &this
+}
+
+// GetData returns the Data field value
+func (o *GetGradingSettingResponse) GetData() GetGradingSettingResponseData {
+	if o == nil {
+		var ret GetGradingSettingResponseData
+		return ret
+	}
+
+	return o.Data
+}
+
+// GetDataOk returns a tuple with the Data field value
+// and a boolean to check if the value has been set.
+func (o *GetGradingSettingResponse) GetDataOk() (*GetGradingSettingResponseData, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Data, true
+}
+
+// SetData sets field value
+func (o *GetGradingSettingResponse) SetData(v GetGradingSettingResponseData) {
+	o.Data = v
+}
+
+func (o GetGradingSettingResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["data"] = o.Data
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetGradingSettingResponse struct {
+	value *GetGradingSettingResponse
+	isSet bool
+}
+
+func (v NullableGetGradingSettingResponse) Get() *GetGradingSettingResponse {
+	return v.value
+}
+
+func (v *NullableGetGradingSettingResponse) Set(val *GetGradingSettingResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetGradingSettingResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetGradingSettingResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetGradingSettingResponse(val *GetGradingSettingResponse) *NullableGetGradingSettingResponse {
+	return &NullableGetGradingSettingResponse{value: val, isSet: true}
+}
+
+func (v NullableGetGradingSettingResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetGradingSettingResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// GetGradingSettingResponseData struct for GetGradingSettingResponseData
+type GetGradingSettingResponseData struct {
+	DefaultGrader NullableString `json:"defaultGrader,omitempty"`
+	// Always 'vault': a graded card goes into the vault (p5-23 / p5-70). Kept in the shape for old clients.
+	DefaultReturnMode string `json:"defaultReturnMode"`
+	DefaultMissMode string `json:"defaultMissMode"`
+	DefaultPrescreen bool `json:"defaultPrescreen"`
+}
+
+// NewGetGradingSettingResponseData instantiates a new GetGradingSettingResponseData object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetGradingSettingResponseData(defaultReturnMode string, defaultMissMode string, defaultPrescreen bool) *GetGradingSettingResponseData {
+	this := GetGradingSettingResponseData{}
+	this.DefaultReturnMode = defaultReturnMode
+	this.DefaultMissMode = defaultMissMode
+	this.DefaultPrescreen = defaultPrescreen
+	return &this
+}
+
+// NewGetGradingSettingResponseDataWithDefaults instantiates a new GetGradingSettingResponseData object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetGradingSettingResponseDataWithDefaults() *GetGradingSettingResponseData {
+	this := GetGradingSettingResponseData{}
+	return &this
+}
+
+// GetDefaultGrader returns the DefaultGrader field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetGradingSettingResponseData) GetDefaultGrader() string {
+	if o == nil || o.DefaultGrader.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DefaultGrader.Get()
+}
+
+// GetDefaultGraderOk returns a tuple with the DefaultGrader field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetGradingSettingResponseData) GetDefaultGraderOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DefaultGrader.Get(), o.DefaultGrader.IsSet()
+}
+
+// HasDefaultGrader returns a boolean if a field has been set.
+func (o *GetGradingSettingResponseData) HasDefaultGrader() bool {
+	if o != nil && o.DefaultGrader.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultGrader gets a reference to the given NullableString and assigns it to the DefaultGrader field.
+func (o *GetGradingSettingResponseData) SetDefaultGrader(v string) {
+	o.DefaultGrader.Set(&v)
+}
+// SetDefaultGraderNil sets the value for DefaultGrader to be an explicit nil
+func (o *GetGradingSettingResponseData) SetDefaultGraderNil() {
+	o.DefaultGrader.Set(nil)
+}
+
+// UnsetDefaultGrader ensures that no value is present for DefaultGrader, not even an explicit nil
+func (o *GetGradingSettingResponseData) UnsetDefaultGrader() {
+	o.DefaultGrader.Unset()
+}
+
+// GetDefaultReturnMode returns the DefaultReturnMode field value
+func (o *GetGradingSettingResponseData) GetDefaultReturnMode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.DefaultReturnMode
+}
+
+// GetDefaultReturnModeOk returns a tuple with the DefaultReturnMode field value
+// and a boolean to check if the value has been set.
+func (o *GetGradingSettingResponseData) GetDefaultReturnModeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DefaultReturnMode, true
+}
+
+// SetDefaultReturnMode sets field value
+func (o *GetGradingSettingResponseData) SetDefaultReturnMode(v string) {
+	o.DefaultReturnMode = v
+}
+
+// GetDefaultMissMode returns the DefaultMissMode field value
+func (o *GetGradingSettingResponseData) GetDefaultMissMode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.DefaultMissMode
+}
+
+// GetDefaultMissModeOk returns a tuple with the DefaultMissMode field value
+// and a boolean to check if the value has been set.
+func (o *GetGradingSettingResponseData) GetDefaultMissModeOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DefaultMissMode, true
+}
+
+// SetDefaultMissMode sets field value
+func (o *GetGradingSettingResponseData) SetDefaultMissMode(v string) {
+	o.DefaultMissMode = v
+}
+
+// GetDefaultPrescreen returns the DefaultPrescreen field value
+func (o *GetGradingSettingResponseData) GetDefaultPrescreen() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.DefaultPrescreen
+}
+
+// GetDefaultPrescreenOk returns a tuple with the DefaultPrescreen field value
+// and a boolean to check if the value has been set.
+func (o *GetGradingSettingResponseData) GetDefaultPrescreenOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.DefaultPrescreen, true
+}
+
+// SetDefaultPrescreen sets field value
+func (o *GetGradingSettingResponseData) SetDefaultPrescreen(v bool) {
+	o.DefaultPrescreen = v
+}
+
+func (o GetGradingSettingResponseData) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.DefaultGrader.IsSet() {
+		toSerialize["defaultGrader"] = o.DefaultGrader.Get()
+	}
+	if true {
+		toSerialize["defaultReturnMode"] = o.DefaultReturnMode
+	}
+	if true {
+		toSerialize["defaultMissMode"] = o.DefaultMissMode
+	}
+	if true {
+		toSerialize["defaultPrescreen"] = o.DefaultPrescreen
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetGradingSettingResponseData struct {
+	value *GetGradingSettingResponseData
+	isSet bool
+}
+
+func (v NullableGetGradingSettingResponseData) Get() *GetGradingSettingResponseData {
+	return v.value
+}
+
+func (v *NullableGetGradingSettingResponseData) Set(val *GetGradingSettingResponseData) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetGradingSettingResponseData) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetGradingSettingResponseData) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetGradingSettingResponseData(val *GetGradingSettingResponseData) *NullableGetGradingSettingResponseData {
+	return &NullableGetGradingSettingResponseData{value: val, isSet: true}
+}
+
+func (v NullableGetGradingSettingResponseData) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetGradingSettingResponseData) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
@@ -3728,6 +4534,222 @@ func (v NullableListGradingSubmissionsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (v *NullableListGradingSubmissionsResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
+// UpdateGradingSettingRequest struct for UpdateGradingSettingRequest
+type UpdateGradingSettingRequest struct {
+	DefaultGrader NullableString `json:"defaultGrader,omitempty"`
+	DefaultReturnMode *string `json:"defaultReturnMode,omitempty"`
+	DefaultMissMode *string `json:"defaultMissMode,omitempty"`
+	DefaultPrescreen *bool `json:"defaultPrescreen,omitempty"`
+}
+
+// NewUpdateGradingSettingRequest instantiates a new UpdateGradingSettingRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewUpdateGradingSettingRequest() *UpdateGradingSettingRequest {
+	this := UpdateGradingSettingRequest{}
+	return &this
+}
+
+// NewUpdateGradingSettingRequestWithDefaults instantiates a new UpdateGradingSettingRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewUpdateGradingSettingRequestWithDefaults() *UpdateGradingSettingRequest {
+	this := UpdateGradingSettingRequest{}
+	return &this
+}
+
+// GetDefaultGrader returns the DefaultGrader field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateGradingSettingRequest) GetDefaultGrader() string {
+	if o == nil || o.DefaultGrader.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.DefaultGrader.Get()
+}
+
+// GetDefaultGraderOk returns a tuple with the DefaultGrader field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateGradingSettingRequest) GetDefaultGraderOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.DefaultGrader.Get(), o.DefaultGrader.IsSet()
+}
+
+// HasDefaultGrader returns a boolean if a field has been set.
+func (o *UpdateGradingSettingRequest) HasDefaultGrader() bool {
+	if o != nil && o.DefaultGrader.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultGrader gets a reference to the given NullableString and assigns it to the DefaultGrader field.
+func (o *UpdateGradingSettingRequest) SetDefaultGrader(v string) {
+	o.DefaultGrader.Set(&v)
+}
+// SetDefaultGraderNil sets the value for DefaultGrader to be an explicit nil
+func (o *UpdateGradingSettingRequest) SetDefaultGraderNil() {
+	o.DefaultGrader.Set(nil)
+}
+
+// UnsetDefaultGrader ensures that no value is present for DefaultGrader, not even an explicit nil
+func (o *UpdateGradingSettingRequest) UnsetDefaultGrader() {
+	o.DefaultGrader.Unset()
+}
+
+// GetDefaultReturnMode returns the DefaultReturnMode field value if set, zero value otherwise.
+func (o *UpdateGradingSettingRequest) GetDefaultReturnMode() string {
+	if o == nil || o.DefaultReturnMode == nil {
+		var ret string
+		return ret
+	}
+	return *o.DefaultReturnMode
+}
+
+// GetDefaultReturnModeOk returns a tuple with the DefaultReturnMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateGradingSettingRequest) GetDefaultReturnModeOk() (*string, bool) {
+	if o == nil || o.DefaultReturnMode == nil {
+		return nil, false
+	}
+	return o.DefaultReturnMode, true
+}
+
+// HasDefaultReturnMode returns a boolean if a field has been set.
+func (o *UpdateGradingSettingRequest) HasDefaultReturnMode() bool {
+	if o != nil && o.DefaultReturnMode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultReturnMode gets a reference to the given string and assigns it to the DefaultReturnMode field.
+func (o *UpdateGradingSettingRequest) SetDefaultReturnMode(v string) {
+	o.DefaultReturnMode = &v
+}
+
+// GetDefaultMissMode returns the DefaultMissMode field value if set, zero value otherwise.
+func (o *UpdateGradingSettingRequest) GetDefaultMissMode() string {
+	if o == nil || o.DefaultMissMode == nil {
+		var ret string
+		return ret
+	}
+	return *o.DefaultMissMode
+}
+
+// GetDefaultMissModeOk returns a tuple with the DefaultMissMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateGradingSettingRequest) GetDefaultMissModeOk() (*string, bool) {
+	if o == nil || o.DefaultMissMode == nil {
+		return nil, false
+	}
+	return o.DefaultMissMode, true
+}
+
+// HasDefaultMissMode returns a boolean if a field has been set.
+func (o *UpdateGradingSettingRequest) HasDefaultMissMode() bool {
+	if o != nil && o.DefaultMissMode != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultMissMode gets a reference to the given string and assigns it to the DefaultMissMode field.
+func (o *UpdateGradingSettingRequest) SetDefaultMissMode(v string) {
+	o.DefaultMissMode = &v
+}
+
+// GetDefaultPrescreen returns the DefaultPrescreen field value if set, zero value otherwise.
+func (o *UpdateGradingSettingRequest) GetDefaultPrescreen() bool {
+	if o == nil || o.DefaultPrescreen == nil {
+		var ret bool
+		return ret
+	}
+	return *o.DefaultPrescreen
+}
+
+// GetDefaultPrescreenOk returns a tuple with the DefaultPrescreen field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateGradingSettingRequest) GetDefaultPrescreenOk() (*bool, bool) {
+	if o == nil || o.DefaultPrescreen == nil {
+		return nil, false
+	}
+	return o.DefaultPrescreen, true
+}
+
+// HasDefaultPrescreen returns a boolean if a field has been set.
+func (o *UpdateGradingSettingRequest) HasDefaultPrescreen() bool {
+	if o != nil && o.DefaultPrescreen != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultPrescreen gets a reference to the given bool and assigns it to the DefaultPrescreen field.
+func (o *UpdateGradingSettingRequest) SetDefaultPrescreen(v bool) {
+	o.DefaultPrescreen = &v
+}
+
+func (o UpdateGradingSettingRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.DefaultGrader.IsSet() {
+		toSerialize["defaultGrader"] = o.DefaultGrader.Get()
+	}
+	if o.DefaultReturnMode != nil {
+		toSerialize["defaultReturnMode"] = o.DefaultReturnMode
+	}
+	if o.DefaultMissMode != nil {
+		toSerialize["defaultMissMode"] = o.DefaultMissMode
+	}
+	if o.DefaultPrescreen != nil {
+		toSerialize["defaultPrescreen"] = o.DefaultPrescreen
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableUpdateGradingSettingRequest struct {
+	value *UpdateGradingSettingRequest
+	isSet bool
+}
+
+func (v NullableUpdateGradingSettingRequest) Get() *UpdateGradingSettingRequest {
+	return v.value
+}
+
+func (v *NullableUpdateGradingSettingRequest) Set(val *UpdateGradingSettingRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableUpdateGradingSettingRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableUpdateGradingSettingRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableUpdateGradingSettingRequest(val *UpdateGradingSettingRequest) *NullableUpdateGradingSettingRequest {
+	return &NullableUpdateGradingSettingRequest{value: val, isSet: true}
+}
+
+func (v NullableUpdateGradingSettingRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableUpdateGradingSettingRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

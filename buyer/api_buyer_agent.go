@@ -188,8 +188,13 @@ type ApiCreateBuyerAgentSessionActRequest struct {
 	ctx context.Context
 	ApiService *BuyerAgentApiService
 	id string
+	createBuyerAgentSessionActRequest *CreateBuyerAgentSessionActRequest
 }
 
+func (r ApiCreateBuyerAgentSessionActRequest) CreateBuyerAgentSessionActRequest(createBuyerAgentSessionActRequest CreateBuyerAgentSessionActRequest) ApiCreateBuyerAgentSessionActRequest {
+	r.createBuyerAgentSessionActRequest = &createBuyerAgentSessionActRequest
+	return r
+}
 
 func (r ApiCreateBuyerAgentSessionActRequest) Execute() (*CreateBuyerAgentSessionActResponse, *http.Response, error) {
 	return r.ApiService.CreateBuyerAgentSessionActExecute(r)
@@ -231,9 +236,12 @@ func (a *BuyerAgentApiService) CreateBuyerAgentSessionActExecute(r ApiCreateBuye
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createBuyerAgentSessionActRequest == nil {
+		return localVarReturnValue, nil, reportError("createBuyerAgentSessionActRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -249,6 +257,8 @@ func (a *BuyerAgentApiService) CreateBuyerAgentSessionActExecute(r ApiCreateBuye
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBuyerAgentSessionActRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -349,8 +359,13 @@ type ApiCreateBuyerAgentSessionReactRequest struct {
 	ctx context.Context
 	ApiService *BuyerAgentApiService
 	id string
+	createBuyerAgentSessionReactRequest *CreateBuyerAgentSessionReactRequest
 }
 
+func (r ApiCreateBuyerAgentSessionReactRequest) CreateBuyerAgentSessionReactRequest(createBuyerAgentSessionReactRequest CreateBuyerAgentSessionReactRequest) ApiCreateBuyerAgentSessionReactRequest {
+	r.createBuyerAgentSessionReactRequest = &createBuyerAgentSessionReactRequest
+	return r
+}
 
 func (r ApiCreateBuyerAgentSessionReactRequest) Execute() (*DeleteBuyerAgentSessionResponse, *http.Response, error) {
 	return r.ApiService.CreateBuyerAgentSessionReactExecute(r)
@@ -392,9 +407,12 @@ func (a *BuyerAgentApiService) CreateBuyerAgentSessionReactExecute(r ApiCreateBu
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createBuyerAgentSessionReactRequest == nil {
+		return localVarReturnValue, nil, reportError("createBuyerAgentSessionReactRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -410,6 +428,8 @@ func (a *BuyerAgentApiService) CreateBuyerAgentSessionReactExecute(r ApiCreateBu
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBuyerAgentSessionReactRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -510,8 +530,13 @@ type ApiCreateBuyerAgentSessionTurnRequest struct {
 	ctx context.Context
 	ApiService *BuyerAgentApiService
 	id string
+	createBuyerAgentSessionTurnRequest *CreateBuyerAgentSessionTurnRequest
 }
 
+func (r ApiCreateBuyerAgentSessionTurnRequest) CreateBuyerAgentSessionTurnRequest(createBuyerAgentSessionTurnRequest CreateBuyerAgentSessionTurnRequest) ApiCreateBuyerAgentSessionTurnRequest {
+	r.createBuyerAgentSessionTurnRequest = &createBuyerAgentSessionTurnRequest
+	return r
+}
 
 func (r ApiCreateBuyerAgentSessionTurnRequest) Execute() (*CreateBuyerAgentSessionTurnResponse, *http.Response, error) {
 	return r.ApiService.CreateBuyerAgentSessionTurnExecute(r)
@@ -553,9 +578,12 @@ func (a *BuyerAgentApiService) CreateBuyerAgentSessionTurnExecute(r ApiCreateBuy
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createBuyerAgentSessionTurnRequest == nil {
+		return localVarReturnValue, nil, reportError("createBuyerAgentSessionTurnRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -571,6 +599,8 @@ func (a *BuyerAgentApiService) CreateBuyerAgentSessionTurnExecute(r ApiCreateBuy
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createBuyerAgentSessionTurnRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

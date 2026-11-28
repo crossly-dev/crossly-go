@@ -30,8 +30,13 @@ type DiscountsApiService service
 type ApiCreateAutomaticDiscountRequest struct {
 	ctx context.Context
 	ApiService *DiscountsApiService
+	createAutomaticDiscountRequest *CreateAutomaticDiscountRequest
 }
 
+func (r ApiCreateAutomaticDiscountRequest) CreateAutomaticDiscountRequest(createAutomaticDiscountRequest CreateAutomaticDiscountRequest) ApiCreateAutomaticDiscountRequest {
+	r.createAutomaticDiscountRequest = &createAutomaticDiscountRequest
+	return r
+}
 
 func (r ApiCreateAutomaticDiscountRequest) Execute() (*CreateAutomaticDiscountResponse, *http.Response, error) {
 	return r.ApiService.CreateAutomaticDiscountExecute(r)
@@ -70,9 +75,12 @@ func (a *DiscountsApiService) CreateAutomaticDiscountExecute(r ApiCreateAutomati
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createAutomaticDiscountRequest == nil {
+		return localVarReturnValue, nil, reportError("createAutomaticDiscountRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -88,6 +96,8 @@ func (a *DiscountsApiService) CreateAutomaticDiscountExecute(r ApiCreateAutomati
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createAutomaticDiscountRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -187,8 +197,13 @@ func (a *DiscountsApiService) CreateAutomaticDiscountExecute(r ApiCreateAutomati
 type ApiCreateAutomaticDiscountPreviewRequest struct {
 	ctx context.Context
 	ApiService *DiscountsApiService
+	createAutomaticDiscountPreviewRequest *CreateAutomaticDiscountPreviewRequest
 }
 
+func (r ApiCreateAutomaticDiscountPreviewRequest) CreateAutomaticDiscountPreviewRequest(createAutomaticDiscountPreviewRequest CreateAutomaticDiscountPreviewRequest) ApiCreateAutomaticDiscountPreviewRequest {
+	r.createAutomaticDiscountPreviewRequest = &createAutomaticDiscountPreviewRequest
+	return r
+}
 
 func (r ApiCreateAutomaticDiscountPreviewRequest) Execute() (*CreateAutomaticDiscountPreviewResponse, *http.Response, error) {
 	return r.ApiService.CreateAutomaticDiscountPreviewExecute(r)
@@ -227,9 +242,12 @@ func (a *DiscountsApiService) CreateAutomaticDiscountPreviewExecute(r ApiCreateA
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createAutomaticDiscountPreviewRequest == nil {
+		return localVarReturnValue, nil, reportError("createAutomaticDiscountPreviewRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -245,6 +263,8 @@ func (a *DiscountsApiService) CreateAutomaticDiscountPreviewExecute(r ApiCreateA
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createAutomaticDiscountPreviewRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -344,8 +364,13 @@ func (a *DiscountsApiService) CreateAutomaticDiscountPreviewExecute(r ApiCreateA
 type ApiCreateDiscountCodeRequest struct {
 	ctx context.Context
 	ApiService *DiscountsApiService
+	createDiscountCodeRequest *CreateDiscountCodeRequest
 }
 
+func (r ApiCreateDiscountCodeRequest) CreateDiscountCodeRequest(createDiscountCodeRequest CreateDiscountCodeRequest) ApiCreateDiscountCodeRequest {
+	r.createDiscountCodeRequest = &createDiscountCodeRequest
+	return r
+}
 
 func (r ApiCreateDiscountCodeRequest) Execute() (*DiscountCodeResponse, *http.Response, error) {
 	return r.ApiService.CreateDiscountCodeExecute(r)
@@ -384,9 +409,12 @@ func (a *DiscountsApiService) CreateDiscountCodeExecute(r ApiCreateDiscountCodeR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createDiscountCodeRequest == nil {
+		return localVarReturnValue, nil, reportError("createDiscountCodeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -402,6 +430,8 @@ func (a *DiscountsApiService) CreateDiscountCodeExecute(r ApiCreateDiscountCodeR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createDiscountCodeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -502,8 +532,13 @@ type ApiCreateDiscountCodeGenerateRequest struct {
 	ctx context.Context
 	ApiService *DiscountsApiService
 	id string
+	createDiscountCodeGenerateRequest *CreateDiscountCodeGenerateRequest
 }
 
+func (r ApiCreateDiscountCodeGenerateRequest) CreateDiscountCodeGenerateRequest(createDiscountCodeGenerateRequest CreateDiscountCodeGenerateRequest) ApiCreateDiscountCodeGenerateRequest {
+	r.createDiscountCodeGenerateRequest = &createDiscountCodeGenerateRequest
+	return r
+}
 
 func (r ApiCreateDiscountCodeGenerateRequest) Execute() (*CreateDiscountCodeGenerateResponse, *http.Response, error) {
 	return r.ApiService.CreateDiscountCodeGenerateExecute(r)
@@ -545,9 +580,12 @@ func (a *DiscountsApiService) CreateDiscountCodeGenerateExecute(r ApiCreateDisco
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createDiscountCodeGenerateRequest == nil {
+		return localVarReturnValue, nil, reportError("createDiscountCodeGenerateRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -563,6 +601,175 @@ func (a *DiscountsApiService) CreateDiscountCodeGenerateExecute(r ApiCreateDisco
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createDiscountCodeGenerateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = ioutil.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v Error
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiCreateDiscountCodePauseAllRequest struct {
+	ctx context.Context
+	ApiService *DiscountsApiService
+	createDiscountCodePauseAllRequest *CreateDiscountCodePauseAllRequest
+}
+
+func (r ApiCreateDiscountCodePauseAllRequest) CreateDiscountCodePauseAllRequest(createDiscountCodePauseAllRequest CreateDiscountCodePauseAllRequest) ApiCreateDiscountCodePauseAllRequest {
+	r.createDiscountCodePauseAllRequest = &createDiscountCodePauseAllRequest
+	return r
+}
+
+func (r ApiCreateDiscountCodePauseAllRequest) Execute() (*CreateDiscountCodePauseAllResponse, *http.Response, error) {
+	return r.ApiService.CreateDiscountCodePauseAllExecute(r)
+}
+
+/*
+CreateDiscountCodePauseAll Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiCreateDiscountCodePauseAllRequest
+*/
+func (a *DiscountsApiService) CreateDiscountCodePauseAll(ctx context.Context) ApiCreateDiscountCodePauseAllRequest {
+	return ApiCreateDiscountCodePauseAllRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return CreateDiscountCodePauseAllResponse
+func (a *DiscountsApiService) CreateDiscountCodePauseAllExecute(r ApiCreateDiscountCodePauseAllRequest) (*CreateDiscountCodePauseAllResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CreateDiscountCodePauseAllResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DiscountsApiService.CreateDiscountCodePauseAll")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/discount-codes/pause-all"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.createDiscountCodePauseAllRequest == nil {
+		return localVarReturnValue, nil, reportError("createDiscountCodePauseAllRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.createDiscountCodePauseAllRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -663,8 +870,13 @@ type ApiCreateDiscountCodeStatusRequest struct {
 	ctx context.Context
 	ApiService *DiscountsApiService
 	id string
+	createDiscountCodeStatusRequest *CreateDiscountCodeStatusRequest
 }
 
+func (r ApiCreateDiscountCodeStatusRequest) CreateDiscountCodeStatusRequest(createDiscountCodeStatusRequest CreateDiscountCodeStatusRequest) ApiCreateDiscountCodeStatusRequest {
+	r.createDiscountCodeStatusRequest = &createDiscountCodeStatusRequest
+	return r
+}
 
 func (r ApiCreateDiscountCodeStatusRequest) Execute() (*DiscountCodeResponse, *http.Response, error) {
 	return r.ApiService.CreateDiscountCodeStatusExecute(r)
@@ -706,9 +918,12 @@ func (a *DiscountsApiService) CreateDiscountCodeStatusExecute(r ApiCreateDiscoun
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createDiscountCodeStatusRequest == nil {
+		return localVarReturnValue, nil, reportError("createDiscountCodeStatusRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -724,6 +939,8 @@ func (a *DiscountsApiService) CreateDiscountCodeStatusExecute(r ApiCreateDiscoun
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createDiscountCodeStatusRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1943,8 +2160,18 @@ type ApiListDiscountCodeRedemptionsRequest struct {
 	ctx context.Context
 	ApiService *DiscountsApiService
 	id string
+	limit *float32
+	offset *float32
 }
 
+func (r ApiListDiscountCodeRedemptionsRequest) Limit(limit float32) ApiListDiscountCodeRedemptionsRequest {
+	r.limit = &limit
+	return r
+}
+func (r ApiListDiscountCodeRedemptionsRequest) Offset(offset float32) ApiListDiscountCodeRedemptionsRequest {
+	r.offset = &offset
+	return r
+}
 
 func (r ApiListDiscountCodeRedemptionsRequest) Execute() (*ListDiscountCodeRedemptionsResponse, *http.Response, error) {
 	return r.ApiService.ListDiscountCodeRedemptionsExecute(r)
@@ -1987,6 +2214,12 @@ func (a *DiscountsApiService) ListDiscountCodeRedemptionsExecute(r ApiListDiscou
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
+	if r.offset != nil {
+		localVarQueryParams.Add("offset", parameterToString(*r.offset, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2103,8 +2336,13 @@ func (a *DiscountsApiService) ListDiscountCodeRedemptionsExecute(r ApiListDiscou
 type ApiListDiscountCodesRequest struct {
 	ctx context.Context
 	ApiService *DiscountsApiService
+	archived *string
 }
 
+func (r ApiListDiscountCodesRequest) Archived(archived string) ApiListDiscountCodesRequest {
+	r.archived = &archived
+	return r
+}
 
 func (r ApiListDiscountCodesRequest) Execute() (*ListDiscountCodesResponse, *http.Response, error) {
 	return r.ApiService.ListDiscountCodesExecute(r)
@@ -2144,6 +2382,9 @@ func (a *DiscountsApiService) ListDiscountCodesExecute(r ApiListDiscountCodesReq
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.archived != nil {
+		localVarQueryParams.Add("archived", parameterToString(*r.archived, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2418,8 +2659,13 @@ type ApiUpdateAutomaticDiscountRequest struct {
 	ctx context.Context
 	ApiService *DiscountsApiService
 	id string
+	createAutomaticDiscountRequest *CreateAutomaticDiscountRequest
 }
 
+func (r ApiUpdateAutomaticDiscountRequest) CreateAutomaticDiscountRequest(createAutomaticDiscountRequest CreateAutomaticDiscountRequest) ApiUpdateAutomaticDiscountRequest {
+	r.createAutomaticDiscountRequest = &createAutomaticDiscountRequest
+	return r
+}
 
 func (r ApiUpdateAutomaticDiscountRequest) Execute() (*CreateAutomaticDiscountResponse, *http.Response, error) {
 	return r.ApiService.UpdateAutomaticDiscountExecute(r)
@@ -2461,9 +2707,12 @@ func (a *DiscountsApiService) UpdateAutomaticDiscountExecute(r ApiUpdateAutomati
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.createAutomaticDiscountRequest == nil {
+		return localVarReturnValue, nil, reportError("createAutomaticDiscountRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2479,6 +2728,8 @@ func (a *DiscountsApiService) UpdateAutomaticDiscountExecute(r ApiUpdateAutomati
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.createAutomaticDiscountRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2579,8 +2830,13 @@ type ApiUpdateDiscountCodeRequest struct {
 	ctx context.Context
 	ApiService *DiscountsApiService
 	id string
+	updateDiscountCodeRequest *UpdateDiscountCodeRequest
 }
 
+func (r ApiUpdateDiscountCodeRequest) UpdateDiscountCodeRequest(updateDiscountCodeRequest UpdateDiscountCodeRequest) ApiUpdateDiscountCodeRequest {
+	r.updateDiscountCodeRequest = &updateDiscountCodeRequest
+	return r
+}
 
 func (r ApiUpdateDiscountCodeRequest) Execute() (*DiscountCodeResponse, *http.Response, error) {
 	return r.ApiService.UpdateDiscountCodeExecute(r)
@@ -2622,9 +2878,12 @@ func (a *DiscountsApiService) UpdateDiscountCodeExecute(r ApiUpdateDiscountCodeR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.updateDiscountCodeRequest == nil {
+		return localVarReturnValue, nil, reportError("updateDiscountCodeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2640,6 +2899,8 @@ func (a *DiscountsApiService) UpdateDiscountCodeExecute(r ApiUpdateDiscountCodeR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.updateDiscountCodeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

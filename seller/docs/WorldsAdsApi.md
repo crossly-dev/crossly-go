@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## GetWorldExperienceAd
 
-> GetWorldExperienceAdResponse GetWorldExperienceAd(ctx, experienceId).Execute()
+> GetWorldExperienceAdResponse GetWorldExperienceAd(ctx, experienceId).Slots(slots).Execute()
 
 The ads for a game's in-world ad surfaces (parts tagged CrosslyAdSurface), for the token's owner: Sponsored Listings labelled \"Ad\", served only to signed-in adults where the game's creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
 
@@ -31,10 +31,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    slots := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsAdsApi.GetWorldExperienceAd(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsAdsApi.GetWorldExperienceAd(context.Background(), experienceId).Slots(slots).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsAdsApi.GetWorldExperienceAd``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -60,6 +61,7 @@ Other parameters are passed through a pointer to a apiGetWorldExperienceAdReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **slots** | **float32** |  | 
 
 ### Return type
 
@@ -80,7 +82,7 @@ Name | Type | Description  | Notes
 
 ## GetWorldExperienceAdReport
 
-> GetWorldExperienceAdReportResponse GetWorldExperienceAdReport(ctx, experienceId).Execute()
+> GetWorldExperienceAdReportResponse GetWorldExperienceAdReport(ctx, experienceId).Days(days).Execute()
 
 In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
 
@@ -98,10 +100,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    days := float32(8.14) // float32 |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsAdsApi.GetWorldExperienceAdReport(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsAdsApi.GetWorldExperienceAdReport(context.Background(), experienceId).Days(days).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsAdsApi.GetWorldExperienceAdReport``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -127,6 +130,7 @@ Other parameters are passed through a pointer to a apiGetWorldExperienceAdReport
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **days** | **float32** |  | 
 
 ### Return type
 
@@ -214,7 +218,7 @@ Name | Type | Description  | Notes
 
 ## UpdateWorldExperienceAdSetting
 
-> GetWorldExperienceAdSettingResponse UpdateWorldExperienceAdSetting(ctx, experienceId).Execute()
+> GetWorldExperienceAdSettingResponse UpdateWorldExperienceAdSetting(ctx, experienceId).EnabledRequest(enabledRequest).Execute()
 
 Turn in-game ads on or off for this game. Ads fill the game's ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
 
@@ -232,10 +236,11 @@ import (
 
 func main() {
     experienceId := "experienceId_example" // string | 
+    enabledRequest := *openapiclient.NewEnabledRequest(false) // EnabledRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.WorldsAdsApi.UpdateWorldExperienceAdSetting(context.Background(), experienceId).Execute()
+    resp, r, err := apiClient.WorldsAdsApi.UpdateWorldExperienceAdSetting(context.Background(), experienceId).EnabledRequest(enabledRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `WorldsAdsApi.UpdateWorldExperienceAdSetting``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -261,6 +266,7 @@ Other parameters are passed through a pointer to a apiUpdateWorldExperienceAdSet
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **enabledRequest** | **EnabledRequest** |  | 
 
 ### Return type
 
@@ -272,7 +278,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

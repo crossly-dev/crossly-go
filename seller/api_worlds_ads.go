@@ -31,8 +31,13 @@ type ApiGetWorldExperienceAdRequest struct {
 	ctx context.Context
 	ApiService *WorldsAdsApiService
 	experienceId string
+	slots *float32
 }
 
+func (r ApiGetWorldExperienceAdRequest) Slots(slots float32) ApiGetWorldExperienceAdRequest {
+	r.slots = &slots
+	return r
+}
 
 func (r ApiGetWorldExperienceAdRequest) Execute() (*GetWorldExperienceAdResponse, *http.Response, error) {
 	return r.ApiService.GetWorldExperienceAdExecute(r)
@@ -75,6 +80,9 @@ func (a *WorldsAdsApiService) GetWorldExperienceAdExecute(r ApiGetWorldExperienc
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.slots != nil {
+		localVarQueryParams.Add("slots", parameterToString(*r.slots, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -192,8 +200,13 @@ type ApiGetWorldExperienceAdReportRequest struct {
 	ctx context.Context
 	ApiService *WorldsAdsApiService
 	experienceId string
+	days *float32
 }
 
+func (r ApiGetWorldExperienceAdReportRequest) Days(days float32) ApiGetWorldExperienceAdReportRequest {
+	r.days = &days
+	return r
+}
 
 func (r ApiGetWorldExperienceAdReportRequest) Execute() (*GetWorldExperienceAdReportResponse, *http.Response, error) {
 	return r.ApiService.GetWorldExperienceAdReportExecute(r)
@@ -236,6 +249,9 @@ func (a *WorldsAdsApiService) GetWorldExperienceAdReportExecute(r ApiGetWorldExp
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.days != nil {
+		localVarQueryParams.Add("days", parameterToString(*r.days, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -514,8 +530,13 @@ type ApiUpdateWorldExperienceAdSettingRequest struct {
 	ctx context.Context
 	ApiService *WorldsAdsApiService
 	experienceId string
+	enabledRequest *EnabledRequest
 }
 
+func (r ApiUpdateWorldExperienceAdSettingRequest) EnabledRequest(enabledRequest EnabledRequest) ApiUpdateWorldExperienceAdSettingRequest {
+	r.enabledRequest = &enabledRequest
+	return r
+}
 
 func (r ApiUpdateWorldExperienceAdSettingRequest) Execute() (*GetWorldExperienceAdSettingResponse, *http.Response, error) {
 	return r.ApiService.UpdateWorldExperienceAdSettingExecute(r)
@@ -559,7 +580,7 @@ func (a *WorldsAdsApiService) UpdateWorldExperienceAdSettingExecute(r ApiUpdateW
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -575,6 +596,8 @@ func (a *WorldsAdsApiService) UpdateWorldExperienceAdSettingExecute(r ApiUpdateW
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.enabledRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

@@ -14,6 +14,104 @@ import (
 	"encoding/json"
 )
 
+// CreateBuyerEventRsvpRequest struct for CreateBuyerEventRsvpRequest
+type CreateBuyerEventRsvpRequest struct {
+	Status *string `json:"status,omitempty"`
+}
+
+// NewCreateBuyerEventRsvpRequest instantiates a new CreateBuyerEventRsvpRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerEventRsvpRequest() *CreateBuyerEventRsvpRequest {
+	this := CreateBuyerEventRsvpRequest{}
+	return &this
+}
+
+// NewCreateBuyerEventRsvpRequestWithDefaults instantiates a new CreateBuyerEventRsvpRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerEventRsvpRequestWithDefaults() *CreateBuyerEventRsvpRequest {
+	this := CreateBuyerEventRsvpRequest{}
+	return &this
+}
+
+// GetStatus returns the Status field value if set, zero value otherwise.
+func (o *CreateBuyerEventRsvpRequest) GetStatus() string {
+	if o == nil || o.Status == nil {
+		var ret string
+		return ret
+	}
+	return *o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerEventRsvpRequest) GetStatusOk() (*string, bool) {
+	if o == nil || o.Status == nil {
+		return nil, false
+	}
+	return o.Status, true
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *CreateBuyerEventRsvpRequest) HasStatus() bool {
+	if o != nil && o.Status != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given string and assigns it to the Status field.
+func (o *CreateBuyerEventRsvpRequest) SetStatus(v string) {
+	o.Status = &v
+}
+
+func (o CreateBuyerEventRsvpRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.Status != nil {
+		toSerialize["status"] = o.Status
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerEventRsvpRequest struct {
+	value *CreateBuyerEventRsvpRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerEventRsvpRequest) Get() *CreateBuyerEventRsvpRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerEventRsvpRequest) Set(val *CreateBuyerEventRsvpRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerEventRsvpRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerEventRsvpRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerEventRsvpRequest(val *CreateBuyerEventRsvpRequest) *NullableCreateBuyerEventRsvpRequest {
+	return &NullableCreateBuyerEventRsvpRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerEventRsvpRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerEventRsvpRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateBuyerEventRsvpResponse struct for CreateBuyerEventRsvpResponse
 type CreateBuyerEventRsvpResponse struct {
 	Data CreateBuyerEventRsvpResponseData `json:"data"`

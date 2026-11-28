@@ -403,6 +403,169 @@ func (v *NullableCreateBuyerListingSplitResponseDataShares) UnmarshalJSON(src []
 	return json.Unmarshal(src, &v.value)
 }
 
+// CreateBuyerListingTryOnRequest struct for CreateBuyerListingTryOnRequest
+type CreateBuyerListingTryOnRequest struct {
+	ConfirmSelfAdult bool `json:"confirmSelfAdult"`
+	Photo *string `json:"photo,omitempty"`
+	ReuseLastPhoto *bool `json:"reuseLastPhoto,omitempty"`
+}
+
+// NewCreateBuyerListingTryOnRequest instantiates a new CreateBuyerListingTryOnRequest object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewCreateBuyerListingTryOnRequest(confirmSelfAdult bool) *CreateBuyerListingTryOnRequest {
+	this := CreateBuyerListingTryOnRequest{}
+	this.ConfirmSelfAdult = confirmSelfAdult
+	return &this
+}
+
+// NewCreateBuyerListingTryOnRequestWithDefaults instantiates a new CreateBuyerListingTryOnRequest object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewCreateBuyerListingTryOnRequestWithDefaults() *CreateBuyerListingTryOnRequest {
+	this := CreateBuyerListingTryOnRequest{}
+	return &this
+}
+
+// GetConfirmSelfAdult returns the ConfirmSelfAdult field value
+func (o *CreateBuyerListingTryOnRequest) GetConfirmSelfAdult() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ConfirmSelfAdult
+}
+
+// GetConfirmSelfAdultOk returns a tuple with the ConfirmSelfAdult field value
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerListingTryOnRequest) GetConfirmSelfAdultOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ConfirmSelfAdult, true
+}
+
+// SetConfirmSelfAdult sets field value
+func (o *CreateBuyerListingTryOnRequest) SetConfirmSelfAdult(v bool) {
+	o.ConfirmSelfAdult = v
+}
+
+// GetPhoto returns the Photo field value if set, zero value otherwise.
+func (o *CreateBuyerListingTryOnRequest) GetPhoto() string {
+	if o == nil || o.Photo == nil {
+		var ret string
+		return ret
+	}
+	return *o.Photo
+}
+
+// GetPhotoOk returns a tuple with the Photo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerListingTryOnRequest) GetPhotoOk() (*string, bool) {
+	if o == nil || o.Photo == nil {
+		return nil, false
+	}
+	return o.Photo, true
+}
+
+// HasPhoto returns a boolean if a field has been set.
+func (o *CreateBuyerListingTryOnRequest) HasPhoto() bool {
+	if o != nil && o.Photo != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetPhoto gets a reference to the given string and assigns it to the Photo field.
+func (o *CreateBuyerListingTryOnRequest) SetPhoto(v string) {
+	o.Photo = &v
+}
+
+// GetReuseLastPhoto returns the ReuseLastPhoto field value if set, zero value otherwise.
+func (o *CreateBuyerListingTryOnRequest) GetReuseLastPhoto() bool {
+	if o == nil || o.ReuseLastPhoto == nil {
+		var ret bool
+		return ret
+	}
+	return *o.ReuseLastPhoto
+}
+
+// GetReuseLastPhotoOk returns a tuple with the ReuseLastPhoto field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateBuyerListingTryOnRequest) GetReuseLastPhotoOk() (*bool, bool) {
+	if o == nil || o.ReuseLastPhoto == nil {
+		return nil, false
+	}
+	return o.ReuseLastPhoto, true
+}
+
+// HasReuseLastPhoto returns a boolean if a field has been set.
+func (o *CreateBuyerListingTryOnRequest) HasReuseLastPhoto() bool {
+	if o != nil && o.ReuseLastPhoto != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetReuseLastPhoto gets a reference to the given bool and assigns it to the ReuseLastPhoto field.
+func (o *CreateBuyerListingTryOnRequest) SetReuseLastPhoto(v bool) {
+	o.ReuseLastPhoto = &v
+}
+
+func (o CreateBuyerListingTryOnRequest) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["confirmSelfAdult"] = o.ConfirmSelfAdult
+	}
+	if o.Photo != nil {
+		toSerialize["photo"] = o.Photo
+	}
+	if o.ReuseLastPhoto != nil {
+		toSerialize["reuseLastPhoto"] = o.ReuseLastPhoto
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableCreateBuyerListingTryOnRequest struct {
+	value *CreateBuyerListingTryOnRequest
+	isSet bool
+}
+
+func (v NullableCreateBuyerListingTryOnRequest) Get() *CreateBuyerListingTryOnRequest {
+	return v.value
+}
+
+func (v *NullableCreateBuyerListingTryOnRequest) Set(val *CreateBuyerListingTryOnRequest) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableCreateBuyerListingTryOnRequest) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableCreateBuyerListingTryOnRequest) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableCreateBuyerListingTryOnRequest(val *CreateBuyerListingTryOnRequest) *NullableCreateBuyerListingTryOnRequest {
+	return &NullableCreateBuyerListingTryOnRequest{value: val, isSet: true}
+}
+
+func (v NullableCreateBuyerListingTryOnRequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableCreateBuyerListingTryOnRequest) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // CreateBuyerListingTryOnResponse struct for CreateBuyerListingTryOnResponse
 type CreateBuyerListingTryOnResponse struct {
 	Data ListBuyerTryOnsItem `json:"data"`

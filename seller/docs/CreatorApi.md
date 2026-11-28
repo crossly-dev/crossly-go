@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 ## CreateCreatorExperienceKey
 
-> CreateCreatorExperienceKeyResponse CreateCreatorExperienceKey(ctx).Execute()
+> CreateCreatorExperienceKeyResponse CreateCreatorExperienceKey(ctx).CreateCreatorExperienceKeyRequest(createCreatorExperienceKeyRequest).Execute()
 
 Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
 
@@ -31,10 +31,11 @@ import (
 )
 
 func main() {
+    createCreatorExperienceKeyRequest := *openapiclient.NewCreateCreatorExperienceKeyRequest("Name_example", []string{"Scopes_example"}, []string{"IpAllowlist_example"}) // CreateCreatorExperienceKeyRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorApi.CreateCreatorExperienceKey(context.Background()).Execute()
+    resp, r, err := apiClient.CreatorApi.CreateCreatorExperienceKey(context.Background()).CreateCreatorExperienceKeyRequest(createCreatorExperienceKeyRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CreatorApi.CreateCreatorExperienceKey``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -46,12 +47,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateCreatorExperienceKeyRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorExperienceKeyRequest** | **CreateCreatorExperienceKeyRequest** |  | 
 
 ### Return type
 
@@ -63,7 +68,7 @@ Other parameters are passed through a pointer to a apiCreateCreatorExperienceKey
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -72,7 +77,7 @@ Other parameters are passed through a pointer to a apiCreateCreatorExperienceKey
 
 ## CreateCreatorExperienceKeyRotate
 
-> CreateCreatorExperienceKeyRotateResponse CreateCreatorExperienceKeyRotate(ctx, id).Execute()
+> CreateCreatorExperienceKeyRotateResponse CreateCreatorExperienceKeyRotate(ctx, id).CreateCreatorExperienceKeyRotateRequest(createCreatorExperienceKeyRotateRequest).Execute()
 
 Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 = revoke now, max 168).
 
@@ -90,10 +95,11 @@ import (
 
 func main() {
     id := "id_example" // string | 
+    createCreatorExperienceKeyRotateRequest := *openapiclient.NewCreateCreatorExperienceKeyRotateRequest() // CreateCreatorExperienceKeyRotateRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorApi.CreateCreatorExperienceKeyRotate(context.Background(), id).Execute()
+    resp, r, err := apiClient.CreatorApi.CreateCreatorExperienceKeyRotate(context.Background(), id).CreateCreatorExperienceKeyRotateRequest(createCreatorExperienceKeyRotateRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CreatorApi.CreateCreatorExperienceKeyRotate``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -119,6 +125,7 @@ Other parameters are passed through a pointer to a apiCreateCreatorExperienceKey
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createCreatorExperienceKeyRotateRequest** | **CreateCreatorExperienceKeyRotateRequest** |  | 
 
 ### Return type
 
@@ -130,7 +137,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -264,7 +271,7 @@ Other parameters are passed through a pointer to a apiGetCreatorEntitlementReque
 
 ## ListCreatorExperienceKeys
 
-> ListCreatorExperienceKeysResponse ListCreatorExperienceKeys(ctx).Execute()
+> ListCreatorExperienceKeysResponse ListCreatorExperienceKeys(ctx).IncludeRevoked(includeRevoked).ExperienceId(experienceId).Execute()
 
 Your experience API keys, newest first (never the secret). ?includeRevoked=true for the history; ?experienceId= for the keys that reach one game (a game's own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor=.
 
@@ -281,10 +288,12 @@ import (
 )
 
 func main() {
+    includeRevoked := "includeRevoked_example" // string |  (optional)
+    experienceId := "experienceId_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.CreatorApi.ListCreatorExperienceKeys(context.Background()).Execute()
+    resp, r, err := apiClient.CreatorApi.ListCreatorExperienceKeys(context.Background()).IncludeRevoked(includeRevoked).ExperienceId(experienceId).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `CreatorApi.ListCreatorExperienceKeys``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -296,12 +305,17 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListCreatorExperienceKeysRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **includeRevoked** | **string** |  | 
+ **experienceId** | **string** |  | 
 
 ### Return type
 

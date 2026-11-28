@@ -7,17 +7,23 @@ Method | HTTP request | Description
 [**CreateBrandingDrop**](BrandingApi.md#CreateBrandingDrop) | **Post** /v1/branding/drops | Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
 [**CreateBrandingDropControl**](BrandingApi.md#CreateBrandingDropControl) | **Post** /v1/branding/drops/{id}/controls/{control} | Live controls: pause, resume, extend (body endsAt), release-wave, end, draw (raffle).
 [**CreateBrandingDropPublish**](BrandingApi.md#CreateBrandingDropPublish) | **Post** /v1/branding/drops/{id}/publish | Publish: scheduled, or pending_review for a brand partner without self-publish. Brand partners need a verified business on Stripe (403 business_verification_required).
+[**CreateBrandingDropRestockRun**](BrandingApi.md#CreateBrandingDropRestockRun) | **Post** /v1/branding/drops/{id}/restock-run | Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).
 [**CreateBrandingEventCancel**](BrandingApi.md#CreateBrandingEventCancel) | **Post** /v1/branding/events/{id}/cancel | Cancel a published event with the reason attendees see.
 [**CreateBrandingEventCheckIn**](BrandingApi.md#CreateBrandingEventCheckIn) | **Post** /v1/branding/events/{id}/check-in | Check a ticket in at the door by its QR token.
 [**CreateBrandingEventMessage**](BrandingApi.md#CreateBrandingEventMessage) | **Post** /v1/branding/events/{id}/messages | Message the event&#39;s attendees: all, going, or ticketed.
 [**DeleteBrandingDrop**](BrandingApi.md#DeleteBrandingDrop) | **Delete** /v1/branding/drops/{id} | Delete a draft, or cancel a scheduled drop. A live drop is ended with the end control.
 [**GetBrandingBrand**](BrandingApi.md#GetBrandingBrand) | **Get** /v1/branding/brand | Your brand profile (approved brand partners).
+[**GetBrandingBrandTerm**](BrandingApi.md#GetBrandingBrandTerm) | **Get** /v1/branding/brand/terms | Your partner terms (fee, drops per month, units per drop, self-publish, pre-bids, promotion tier), this month&#39;s drop usage and the terms history.
 [**GetBrandingBusinessVerification**](BrandingApi.md#GetBrandingBusinessVerification) | **Get** /v1/branding/business-verification | Whether your Stripe account is a verified business (company, EIN/tax id verified, payouts on), with reasons and the page to fix it.
 [**GetBrandingDrop**](BrandingApi.md#GetBrandingDrop) | **Get** /v1/branding/drops/{id} | One of your drops.
 [**GetBrandingEvent**](BrandingApi.md#GetBrandingEvent) | **Get** /v1/branding/events | Your events: upcoming grouped by date (today, this_week, later), or past.
 [**GetBrandingSetting**](BrandingApi.md#GetBrandingSetting) | **Get** /v1/branding/settings | The store’s Branding defaults new drops start from: timezone, notifyFollowers, botQueue, botCaptcha, cartHoldMinutes, leftovers.
+[**ListBrandingBrandSellerSearch**](BrandingApi.md#ListBrandingBrandSellerSearch) | **Get** /v1/branding/brand/sellers/search | Find a store to authorise by its name or slug (?q&#x3D;, at least 2 characters).
+[**ListBrandingBrandSellers**](BrandingApi.md#ListBrandingBrandSellers) | **Get** /v1/branding/brand/sellers | Your authorised sellers (approved brand partners), each with its store name and status.
+[**ListBrandingDropBuyers**](BrandingApi.md#ListBrandingDropBuyers) | **Get** /v1/branding/drops/{id}/buyers | A drop&#39;s buyers: public username, units claimed, order id and when, oldest first.
 [**ListBrandingDrops**](BrandingApi.md#ListBrandingDrops) | **Get** /v1/branding/drops | Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope&#x3D;upcoming|live|past|drafts|all.
 [**UpdateBrandingBrand**](BrandingApi.md#UpdateBrandingBrand) | **Patch** /v1/branding/brand | Edit your brand profile: logoUrl, bannerUrl, story, links.
+[**UpdateBrandingBrandSeller**](BrandingApi.md#UpdateBrandingBrandSeller) | **Put** /v1/branding/brand/sellers | Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.
 [**UpdateBrandingDrop**](BrandingApi.md#UpdateBrandingDrop) | **Patch** /v1/branding/drops/{id} | Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems).
 [**UpdateBrandingEventSetting**](BrandingApi.md#UpdateBrandingEventSetting) | **Put** /v1/branding/events/{id}/settings | Save an event&#39;s full settings (where, access, reminders, check-in, recording, linked drops) and ticket tiers.
 [**UpdateBrandingSetting**](BrandingApi.md#UpdateBrandingSetting) | **Patch** /v1/branding/settings | Change the store’s Branding defaults (any subset of the fields).
@@ -26,7 +32,7 @@ Method | HTTP request | Description
 
 ## CreateBrandingDrop
 
-> CreateBrandingDropResponse CreateBrandingDrop(ctx).Execute()
+> CreateBrandingDropResponse CreateBrandingDrop(ctx).CreateBrandingDropRequest(createBrandingDropRequest).Execute()
 
 Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
 
@@ -43,10 +49,11 @@ import (
 )
 
 func main() {
+    createBrandingDropRequest := *openapiclient.NewCreateBrandingDropRequest("Name_example", map[string]interface{}{"key": interface{}(123)}) // CreateBrandingDropRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BrandingApi.CreateBrandingDrop(context.Background()).Execute()
+    resp, r, err := apiClient.BrandingApi.CreateBrandingDrop(context.Background()).CreateBrandingDropRequest(createBrandingDropRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.CreateBrandingDrop``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -58,12 +65,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateBrandingDropRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBrandingDropRequest** | **CreateBrandingDropRequest** |  | 
 
 ### Return type
 
@@ -75,7 +86,7 @@ Other parameters are passed through a pointer to a apiCreateBrandingDropRequest 
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -84,7 +95,7 @@ Other parameters are passed through a pointer to a apiCreateBrandingDropRequest 
 
 ## CreateBrandingDropControl
 
-> GetBrandingDropResponse CreateBrandingDropControl(ctx, id, control).Execute()
+> GetBrandingDropResponse CreateBrandingDropControl(ctx, id, control).CreateBrandingDropControlRequest(createBrandingDropControlRequest).Execute()
 
 Live controls: pause, resume, extend (body endsAt), release-wave, end, draw (raffle).
 
@@ -103,10 +114,11 @@ import (
 func main() {
     id := "id_example" // string | 
     control := "control_example" // string | 
+    createBrandingDropControlRequest := *openapiclient.NewCreateBrandingDropControlRequest() // CreateBrandingDropControlRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BrandingApi.CreateBrandingDropControl(context.Background(), id, control).Execute()
+    resp, r, err := apiClient.BrandingApi.CreateBrandingDropControl(context.Background(), id, control).CreateBrandingDropControlRequest(createBrandingDropControlRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.CreateBrandingDropControl``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -134,6 +146,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **createBrandingDropControlRequest** | **CreateBrandingDropControlRequest** |  | 
 
 ### Return type
 
@@ -145,7 +158,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -219,9 +232,78 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CreateBrandingDropRestockRun
+
+> CreateBrandingDropRestockRunResponse CreateBrandingDropRestockRun(ctx, id).CreateBrandingDropRestockRunRequest(createBrandingDropRestockRunRequest).Execute()
+
+Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createBrandingDropRestockRunRequest := *openapiclient.NewCreateBrandingDropRestockRunRequest([]openapiclient.MinQtyPriceCents{*openapiclient.NewMinQtyPriceCents(float32(123), float32(123))}) // CreateBrandingDropRestockRunRequest |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.BrandingApi.CreateBrandingDropRestockRun(context.Background(), id).CreateBrandingDropRestockRunRequest(createBrandingDropRestockRunRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.CreateBrandingDropRestockRun``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `CreateBrandingDropRestockRun`: CreateBrandingDropRestockRunResponse
+    fmt.Fprintf(os.Stdout, "Response from `BrandingApi.CreateBrandingDropRestockRun`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateBrandingDropRestockRunRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **createBrandingDropRestockRunRequest** | **CreateBrandingDropRestockRunRequest** |  | 
+
+### Return type
+
+**CreateBrandingDropRestockRunResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## CreateBrandingEventCancel
 
-> CreateBrandingEventCancelResponse CreateBrandingEventCancel(ctx, id).Execute()
+> CreateBrandingEventCancelResponse CreateBrandingEventCancel(ctx, id).ReasonRequest(reasonRequest).Execute()
 
 Cancel a published event with the reason attendees see.
 
@@ -239,10 +321,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    reasonRequest := *openapiclient.NewReasonRequest("Reason_example") // ReasonRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BrandingApi.CreateBrandingEventCancel(context.Background(), id).Execute()
+    resp, r, err := apiClient.BrandingApi.CreateBrandingEventCancel(context.Background(), id).ReasonRequest(reasonRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.CreateBrandingEventCancel``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -268,6 +351,7 @@ Other parameters are passed through a pointer to a apiCreateBrandingEventCancelR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **reasonRequest** | **ReasonRequest** |  | 
 
 ### Return type
 
@@ -279,7 +363,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -288,7 +372,7 @@ Name | Type | Description  | Notes
 
 ## CreateBrandingEventCheckIn
 
-> CreateBrandingEventCheckInResponse CreateBrandingEventCheckIn(ctx, id).Execute()
+> CreateBrandingEventCheckInResponse CreateBrandingEventCheckIn(ctx, id).CreateBrandingEventCheckInRequest(createBrandingEventCheckInRequest).Execute()
 
 Check a ticket in at the door by its QR token.
 
@@ -306,10 +390,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createBrandingEventCheckInRequest := *openapiclient.NewCreateBrandingEventCheckInRequest("QrToken_example") // CreateBrandingEventCheckInRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BrandingApi.CreateBrandingEventCheckIn(context.Background(), id).Execute()
+    resp, r, err := apiClient.BrandingApi.CreateBrandingEventCheckIn(context.Background(), id).CreateBrandingEventCheckInRequest(createBrandingEventCheckInRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.CreateBrandingEventCheckIn``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -335,6 +420,7 @@ Other parameters are passed through a pointer to a apiCreateBrandingEventCheckIn
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBrandingEventCheckInRequest** | **CreateBrandingEventCheckInRequest** |  | 
 
 ### Return type
 
@@ -346,7 +432,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -355,7 +441,7 @@ Name | Type | Description  | Notes
 
 ## CreateBrandingEventMessage
 
-> CreateBrandingEventMessageResponse CreateBrandingEventMessage(ctx, id).Execute()
+> CreateBrandingEventMessageResponse CreateBrandingEventMessage(ctx, id).CreateBrandingEventMessageRequest(createBrandingEventMessageRequest).Execute()
 
 Message the event's attendees: all, going, or ticketed.
 
@@ -373,10 +459,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    createBrandingEventMessageRequest := *openapiclient.NewCreateBrandingEventMessageRequest("Body_example") // CreateBrandingEventMessageRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BrandingApi.CreateBrandingEventMessage(context.Background(), id).Execute()
+    resp, r, err := apiClient.BrandingApi.CreateBrandingEventMessage(context.Background(), id).CreateBrandingEventMessageRequest(createBrandingEventMessageRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.CreateBrandingEventMessage``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -402,6 +489,7 @@ Other parameters are passed through a pointer to a apiCreateBrandingEventMessage
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **createBrandingEventMessageRequest** | **CreateBrandingEventMessageRequest** |  | 
 
 ### Return type
 
@@ -413,7 +501,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -531,6 +619,64 @@ Other parameters are passed through a pointer to a apiGetBrandingBrandRequest st
 ### Return type
 
 **GetBrandingBrandResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetBrandingBrandTerm
+
+> GetBrandingBrandTermResponse GetBrandingBrandTerm(ctx).Execute()
+
+Your partner terms (fee, drops per month, units per drop, self-publish, pre-bids, promotion tier), this month's drop usage and the terms history.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.BrandingApi.GetBrandingBrandTerm(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.GetBrandingBrandTerm``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetBrandingBrandTerm`: GetBrandingBrandTermResponse
+    fmt.Fprintf(os.Stdout, "Response from `BrandingApi.GetBrandingBrandTerm`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetBrandingBrandTermRequest struct via the builder pattern
+
+
+### Return type
+
+**GetBrandingBrandTermResponse**
 
 ### Authorization
 
@@ -672,7 +818,7 @@ Name | Type | Description  | Notes
 
 ## GetBrandingEvent
 
-> GetBrandingEventResponse GetBrandingEvent(ctx).Execute()
+> GetBrandingEventResponse GetBrandingEvent(ctx).Scope(scope).Execute()
 
 Your events: upcoming grouped by date (today, this_week, later), or past.
 
@@ -689,10 +835,11 @@ import (
 )
 
 func main() {
+    scope := "scope_example" // string |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BrandingApi.GetBrandingEvent(context.Background()).Execute()
+    resp, r, err := apiClient.BrandingApi.GetBrandingEvent(context.Background()).Scope(scope).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.GetBrandingEvent``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -704,12 +851,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetBrandingEventRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **string** |  | 
 
 ### Return type
 
@@ -786,11 +937,74 @@ Other parameters are passed through a pointer to a apiGetBrandingSettingRequest 
 [[Back to README]](../README.md)
 
 
-## ListBrandingDrops
+## ListBrandingBrandSellerSearch
 
-> ListBrandingDropsResponse ListBrandingDrops(ctx).Execute()
+> ListBrandingBrandSellerSearchResponse ListBrandingBrandSellerSearch(ctx).Q(q).Execute()
 
-Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope=upcoming|live|past|drafts|all.
+Find a store to authorise by its name or slug (?q=, at least 2 characters).
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    q := "q_example" // string |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.BrandingApi.ListBrandingBrandSellerSearch(context.Background()).Q(q).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.ListBrandingBrandSellerSearch``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListBrandingBrandSellerSearch`: ListBrandingBrandSellerSearchResponse
+    fmt.Fprintf(os.Stdout, "Response from `BrandingApi.ListBrandingBrandSellerSearch`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListBrandingBrandSellerSearchRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string** |  | 
+
+### Return type
+
+**ListBrandingBrandSellerSearchResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListBrandingBrandSellers
+
+> ListBrandingBrandSellersResponse ListBrandingBrandSellers(ctx).Execute()
+
+Your authorised sellers (approved brand partners), each with its store name and status.
 
 ### Example
 
@@ -808,7 +1022,135 @@ func main() {
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BrandingApi.ListBrandingDrops(context.Background()).Execute()
+    resp, r, err := apiClient.BrandingApi.ListBrandingBrandSellers(context.Background()).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.ListBrandingBrandSellers``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListBrandingBrandSellers`: ListBrandingBrandSellersResponse
+    fmt.Fprintf(os.Stdout, "Response from `BrandingApi.ListBrandingBrandSellers`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListBrandingBrandSellersRequest struct via the builder pattern
+
+
+### Return type
+
+**ListBrandingBrandSellersResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListBrandingDropBuyers
+
+> ListBrandingDropBuyersResponse ListBrandingDropBuyers(ctx, id).Execute()
+
+A drop's buyers: public username, units claimed, order id and when, oldest first.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.BrandingApi.ListBrandingDropBuyers(context.Background(), id).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.ListBrandingDropBuyers``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `ListBrandingDropBuyers`: ListBrandingDropBuyersResponse
+    fmt.Fprintf(os.Stdout, "Response from `BrandingApi.ListBrandingDropBuyers`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListBrandingDropBuyersRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**ListBrandingDropBuyersResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## ListBrandingDrops
+
+> ListBrandingDropsResponse ListBrandingDrops(ctx).Scope(scope).Limit(limit).Cursor(cursor).Execute()
+
+Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope=upcoming|live|past|drafts|all.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    scope := "scope_example" // string |  (optional)
+    limit := float32(8.14) // float32 |  (optional)
+    cursor := "cursor_example" // string |  (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.BrandingApi.ListBrandingDrops(context.Background()).Scope(scope).Limit(limit).Cursor(cursor).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.ListBrandingDrops``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -820,12 +1162,18 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiListBrandingDropsRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **string** |  | 
+ **limit** | **float32** |  | 
+ **cursor** | **string** |  | 
 
 ### Return type
 
@@ -902,9 +1250,72 @@ Other parameters are passed through a pointer to a apiUpdateBrandingBrandRequest
 [[Back to README]](../README.md)
 
 
+## UpdateBrandingBrandSeller
+
+> UpdateBrandingBrandSellerResponse UpdateBrandingBrandSeller(ctx).UpdateBrandingBrandSellerRequest(updateBrandingBrandSellerRequest).Execute()
+
+Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    updateBrandingBrandSellerRequest := *openapiclient.NewUpdateBrandingBrandSellerRequest("SellerUserId_example", "Status_example") // UpdateBrandingBrandSellerRequest | 
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.BrandingApi.UpdateBrandingBrandSeller(context.Background()).UpdateBrandingBrandSellerRequest(updateBrandingBrandSellerRequest).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.UpdateBrandingBrandSeller``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `UpdateBrandingBrandSeller`: UpdateBrandingBrandSellerResponse
+    fmt.Fprintf(os.Stdout, "Response from `BrandingApi.UpdateBrandingBrandSeller`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateBrandingBrandSellerRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBrandingBrandSellerRequest** | **UpdateBrandingBrandSellerRequest** |  | 
+
+### Return type
+
+**UpdateBrandingBrandSellerResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
 ## UpdateBrandingDrop
 
-> CreateBrandingDropResponse UpdateBrandingDrop(ctx, id).Execute()
+> CreateBrandingDropResponse UpdateBrandingDrop(ctx, id).UpdateBrandingDropRequest(updateBrandingDropRequest).Execute()
 
 Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems).
 
@@ -922,10 +1333,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateBrandingDropRequest := *openapiclient.NewUpdateBrandingDropRequest() // UpdateBrandingDropRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BrandingApi.UpdateBrandingDrop(context.Background(), id).Execute()
+    resp, r, err := apiClient.BrandingApi.UpdateBrandingDrop(context.Background(), id).UpdateBrandingDropRequest(updateBrandingDropRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.UpdateBrandingDrop``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -951,6 +1363,7 @@ Other parameters are passed through a pointer to a apiUpdateBrandingDropRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateBrandingDropRequest** | **UpdateBrandingDropRequest** |  | 
 
 ### Return type
 
@@ -962,7 +1375,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -971,7 +1384,7 @@ Name | Type | Description  | Notes
 
 ## UpdateBrandingEventSetting
 
-> UpdateBrandingEventSettingResponse UpdateBrandingEventSetting(ctx, id).Execute()
+> UpdateBrandingEventSettingResponse UpdateBrandingEventSetting(ctx, id).UpdateBrandingEventSettingRequest(updateBrandingEventSettingRequest).Execute()
 
 Save an event's full settings (where, access, reminders, check-in, recording, linked drops) and ticket tiers.
 
@@ -989,10 +1402,11 @@ import (
 
 func main() {
     id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    updateBrandingEventSettingRequest := *openapiclient.NewUpdateBrandingEventSettingRequest(map[string]interface{}{"key": interface{}(123)}) // UpdateBrandingEventSettingRequest | 
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BrandingApi.UpdateBrandingEventSetting(context.Background(), id).Execute()
+    resp, r, err := apiClient.BrandingApi.UpdateBrandingEventSetting(context.Background(), id).UpdateBrandingEventSettingRequest(updateBrandingEventSettingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.UpdateBrandingEventSetting``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1018,6 +1432,7 @@ Other parameters are passed through a pointer to a apiUpdateBrandingEventSetting
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **updateBrandingEventSettingRequest** | **UpdateBrandingEventSettingRequest** |  | 
 
 ### Return type
 
@@ -1029,7 +1444,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1038,7 +1453,7 @@ Name | Type | Description  | Notes
 
 ## UpdateBrandingSetting
 
-> GetBrandingSettingResponse UpdateBrandingSetting(ctx).Execute()
+> GetBrandingSettingResponse UpdateBrandingSetting(ctx).UpdateBrandingSettingRequest(updateBrandingSettingRequest).Execute()
 
 Change the store’s Branding defaults (any subset of the fields).
 
@@ -1055,10 +1470,11 @@ import (
 )
 
 func main() {
+    updateBrandingSettingRequest := *openapiclient.NewUpdateBrandingSettingRequest() // UpdateBrandingSettingRequest |  (optional)
 
     configuration := openapiclient.NewConfiguration()
     apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.BrandingApi.UpdateBrandingSetting(context.Background()).Execute()
+    resp, r, err := apiClient.BrandingApi.UpdateBrandingSetting(context.Background()).UpdateBrandingSettingRequest(updateBrandingSettingRequest).Execute()
     if err != nil {
         fmt.Fprintf(os.Stderr, "Error when calling `BrandingApi.UpdateBrandingSetting``: %v\n", err)
         fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1070,12 +1486,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiUpdateBrandingSettingRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBrandingSettingRequest** | **UpdateBrandingSettingRequest** |  | 
 
 ### Return type
 
@@ -1087,7 +1507,7 @@ Other parameters are passed through a pointer to a apiUpdateBrandingSettingReque
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
