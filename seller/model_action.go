@@ -977,14 +977,14 @@ type GetActionLogExportDownloadResponse struct {
 	// The **`tee()`** method of the two-element array containing the two resulting branches as new ReadableStream instances.  [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableStream/tee)
 	Tee map[string]interface{} `json:"tee"`
 	Values map[string]interface{} `json:"values"`
-	AsyncIterator5986 map[string]interface{} `json:"__@asyncIterator@5986"`
+	AsyncIterator5980 map[string]interface{} `json:"__@asyncIterator@5980"`
 }
 
 // NewGetActionLogExportDownloadResponse instantiates a new GetActionLogExportDownloadResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetActionLogExportDownloadResponse(locked bool, cancel map[string]interface{}, getReader map[string]interface{}, pipeThrough map[string]interface{}, pipeTo map[string]interface{}, tee map[string]interface{}, values map[string]interface{}, asyncIterator5986 map[string]interface{}) *GetActionLogExportDownloadResponse {
+func NewGetActionLogExportDownloadResponse(locked bool, cancel map[string]interface{}, getReader map[string]interface{}, pipeThrough map[string]interface{}, pipeTo map[string]interface{}, tee map[string]interface{}, values map[string]interface{}, asyncIterator5980 map[string]interface{}) *GetActionLogExportDownloadResponse {
 	this := GetActionLogExportDownloadResponse{}
 	this.Locked = locked
 	this.Cancel = cancel
@@ -993,7 +993,7 @@ func NewGetActionLogExportDownloadResponse(locked bool, cancel map[string]interf
 	this.PipeTo = pipeTo
 	this.Tee = tee
 	this.Values = values
-	this.AsyncIterator5986 = asyncIterator5986
+	this.AsyncIterator5980 = asyncIterator5980
 	return &this
 }
 
@@ -1173,28 +1173,28 @@ func (o *GetActionLogExportDownloadResponse) SetValues(v map[string]interface{})
 	o.Values = v
 }
 
-// GetAsyncIterator5986 returns the AsyncIterator5986 field value
-func (o *GetActionLogExportDownloadResponse) GetAsyncIterator5986() map[string]interface{} {
+// GetAsyncIterator5980 returns the AsyncIterator5980 field value
+func (o *GetActionLogExportDownloadResponse) GetAsyncIterator5980() map[string]interface{} {
 	if o == nil {
 		var ret map[string]interface{}
 		return ret
 	}
 
-	return o.AsyncIterator5986
+	return o.AsyncIterator5980
 }
 
-// GetAsyncIterator5986Ok returns a tuple with the AsyncIterator5986 field value
+// GetAsyncIterator5980Ok returns a tuple with the AsyncIterator5980 field value
 // and a boolean to check if the value has been set.
-func (o *GetActionLogExportDownloadResponse) GetAsyncIterator5986Ok() (map[string]interface{}, bool) {
+func (o *GetActionLogExportDownloadResponse) GetAsyncIterator5980Ok() (map[string]interface{}, bool) {
 	if o == nil  {
 		return nil, false
 	}
-	return o.AsyncIterator5986, true
+	return o.AsyncIterator5980, true
 }
 
-// SetAsyncIterator5986 sets field value
-func (o *GetActionLogExportDownloadResponse) SetAsyncIterator5986(v map[string]interface{}) {
-	o.AsyncIterator5986 = v
+// SetAsyncIterator5980 sets field value
+func (o *GetActionLogExportDownloadResponse) SetAsyncIterator5980(v map[string]interface{}) {
+	o.AsyncIterator5980 = v
 }
 
 func (o GetActionLogExportDownloadResponse) MarshalJSON() ([]byte, error) {
@@ -1221,7 +1221,7 @@ func (o GetActionLogExportDownloadResponse) MarshalJSON() ([]byte, error) {
 		toSerialize["values"] = o.Values
 	}
 	if true {
-		toSerialize["__@asyncIterator@5986"] = o.AsyncIterator5986
+		toSerialize["__@asyncIterator@5980"] = o.AsyncIterator5980
 	}
 	return json.Marshal(toSerialize)
 }

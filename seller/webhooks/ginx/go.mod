@@ -3,7 +3,7 @@ module github.com/crossly-dev/crossly-go/seller/webhooks/ginx
 go 1.25.0
 
 require (
-	github.com/crossly-dev/crossly-go/seller v0.3.0
+	github.com/crossly-dev/crossly-go/seller v0.3.1
 	github.com/gin-gonic/gin v1.12.0
 )
 
@@ -40,5 +40,5 @@ require (
 )
 
 // Builds inside this repository against the seller module next to it. Ignored by
-// consumers (replace only applies in the main module), who get seller v0.3.0.
+// consumers (replace only applies in the main module), who get seller v0.3.1.
 replace github.com/crossly-dev/crossly-go/seller => ../..

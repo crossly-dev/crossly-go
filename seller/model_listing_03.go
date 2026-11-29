@@ -15,6 +15,250 @@ import (
 	"time"
 )
 
+// GetListingReadinessResponsePlatforms struct for GetListingReadinessResponsePlatforms
+type GetListingReadinessResponsePlatforms struct {
+	Platform string `json:"platform"`
+	Ready bool `json:"ready"`
+	// What the marketplace still needs ([] when ready).
+	Missing []map[string]interface{} `json:"missing"`
+	// \"Can't list on Mercari: missing shipping charge and ship-from ZIP.\" — null when ready. Seller-safe text.
+	Reason NullableString `json:"reason,omitempty"`
+	// Where the seller fixes it (the first missing kind's policy page), null when ready.
+	FixPath NullableString `json:"fixPath,omitempty"`
+}
+
+// NewGetListingReadinessResponsePlatforms instantiates a new GetListingReadinessResponsePlatforms object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetListingReadinessResponsePlatforms(platform string, ready bool, missing []map[string]interface{}) *GetListingReadinessResponsePlatforms {
+	this := GetListingReadinessResponsePlatforms{}
+	this.Platform = platform
+	this.Ready = ready
+	this.Missing = missing
+	return &this
+}
+
+// NewGetListingReadinessResponsePlatformsWithDefaults instantiates a new GetListingReadinessResponsePlatforms object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetListingReadinessResponsePlatformsWithDefaults() *GetListingReadinessResponsePlatforms {
+	this := GetListingReadinessResponsePlatforms{}
+	return &this
+}
+
+// GetPlatform returns the Platform field value
+func (o *GetListingReadinessResponsePlatforms) GetPlatform() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Platform
+}
+
+// GetPlatformOk returns a tuple with the Platform field value
+// and a boolean to check if the value has been set.
+func (o *GetListingReadinessResponsePlatforms) GetPlatformOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Platform, true
+}
+
+// SetPlatform sets field value
+func (o *GetListingReadinessResponsePlatforms) SetPlatform(v string) {
+	o.Platform = v
+}
+
+// GetReady returns the Ready field value
+func (o *GetListingReadinessResponsePlatforms) GetReady() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Ready
+}
+
+// GetReadyOk returns a tuple with the Ready field value
+// and a boolean to check if the value has been set.
+func (o *GetListingReadinessResponsePlatforms) GetReadyOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Ready, true
+}
+
+// SetReady sets field value
+func (o *GetListingReadinessResponsePlatforms) SetReady(v bool) {
+	o.Ready = v
+}
+
+// GetMissing returns the Missing field value
+func (o *GetListingReadinessResponsePlatforms) GetMissing() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+
+	return o.Missing
+}
+
+// GetMissingOk returns a tuple with the Missing field value
+// and a boolean to check if the value has been set.
+func (o *GetListingReadinessResponsePlatforms) GetMissingOk() ([]map[string]interface{}, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Missing, true
+}
+
+// SetMissing sets field value
+func (o *GetListingReadinessResponsePlatforms) SetMissing(v []map[string]interface{}) {
+	o.Missing = v
+}
+
+// GetReason returns the Reason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetListingReadinessResponsePlatforms) GetReason() string {
+	if o == nil || o.Reason.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.Reason.Get()
+}
+
+// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetListingReadinessResponsePlatforms) GetReasonOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Reason.Get(), o.Reason.IsSet()
+}
+
+// HasReason returns a boolean if a field has been set.
+func (o *GetListingReadinessResponsePlatforms) HasReason() bool {
+	if o != nil && o.Reason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReason gets a reference to the given NullableString and assigns it to the Reason field.
+func (o *GetListingReadinessResponsePlatforms) SetReason(v string) {
+	o.Reason.Set(&v)
+}
+// SetReasonNil sets the value for Reason to be an explicit nil
+func (o *GetListingReadinessResponsePlatforms) SetReasonNil() {
+	o.Reason.Set(nil)
+}
+
+// UnsetReason ensures that no value is present for Reason, not even an explicit nil
+func (o *GetListingReadinessResponsePlatforms) UnsetReason() {
+	o.Reason.Unset()
+}
+
+// GetFixPath returns the FixPath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetListingReadinessResponsePlatforms) GetFixPath() string {
+	if o == nil || o.FixPath.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.FixPath.Get()
+}
+
+// GetFixPathOk returns a tuple with the FixPath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetListingReadinessResponsePlatforms) GetFixPathOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.FixPath.Get(), o.FixPath.IsSet()
+}
+
+// HasFixPath returns a boolean if a field has been set.
+func (o *GetListingReadinessResponsePlatforms) HasFixPath() bool {
+	if o != nil && o.FixPath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFixPath gets a reference to the given NullableString and assigns it to the FixPath field.
+func (o *GetListingReadinessResponsePlatforms) SetFixPath(v string) {
+	o.FixPath.Set(&v)
+}
+// SetFixPathNil sets the value for FixPath to be an explicit nil
+func (o *GetListingReadinessResponsePlatforms) SetFixPathNil() {
+	o.FixPath.Set(nil)
+}
+
+// UnsetFixPath ensures that no value is present for FixPath, not even an explicit nil
+func (o *GetListingReadinessResponsePlatforms) UnsetFixPath() {
+	o.FixPath.Unset()
+}
+
+func (o GetListingReadinessResponsePlatforms) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["platform"] = o.Platform
+	}
+	if true {
+		toSerialize["ready"] = o.Ready
+	}
+	if true {
+		toSerialize["missing"] = o.Missing
+	}
+	if o.Reason.IsSet() {
+		toSerialize["reason"] = o.Reason.Get()
+	}
+	if o.FixPath.IsSet() {
+		toSerialize["fixPath"] = o.FixPath.Get()
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetListingReadinessResponsePlatforms struct {
+	value *GetListingReadinessResponsePlatforms
+	isSet bool
+}
+
+func (v NullableGetListingReadinessResponsePlatforms) Get() *GetListingReadinessResponsePlatforms {
+	return v.value
+}
+
+func (v *NullableGetListingReadinessResponsePlatforms) Set(val *GetListingReadinessResponsePlatforms) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetListingReadinessResponsePlatforms) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetListingReadinessResponsePlatforms) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetListingReadinessResponsePlatforms(val *GetListingReadinessResponsePlatforms) *NullableGetListingReadinessResponsePlatforms {
+	return &NullableGetListingReadinessResponsePlatforms{value: val, isSet: true}
+}
+
+func (v NullableGetListingReadinessResponsePlatforms) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetListingReadinessResponsePlatforms) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
+
 // GetListingResponse struct for GetListingResponse
 type GetListingResponse struct {
 	AiMedia bool `json:"aiMedia"`

@@ -59,6 +59,7 @@ Method | HTTP request | Description
 [**GetEventAnalytic**](ListingsApi.md#GetEventAnalytic) | **Get** /v1/events/{id}/analytics | Views, RSVPs, and what the linked listings sold on Crossly during the event (orders, units, revenue in cents).
 [**GetListing**](ListingsApi.md#GetListing) | **Get** /v1/listings/{id} | Get one listing with its platform rows.
 [**GetListingFacet**](ListingsApi.md#GetListingFacet) | **Get** /v1/listings/facets | Distinct brands + categories across listings + inventory.
+[**GetListingReadiness**](ListingsApi.md#GetListingReadiness) | **Get** /v1/listings/{id}/readiness | Check whether a listing has everything each marketplace requires before publishing.
 [**GetListingSkuExist**](ListingsApi.md#GetListingSkuExist) | **Get** /v1/listings/sku-exists | Check whether a SKU is already used by one of this user&#39;s items.
 [**GetLiveStreamRecap**](ListingsApi.md#GetLiveStreamRecap) | **Get** /v1/live-streams/{id}/recap | The show’s numbers: duration, peak viewers, items sold and gross, tips, chat messages, auctions run, lineup size and the replay URL.
 [**GetPassport**](ListingsApi.md#GetPassport) | **Get** /v1/passports/{id} | One passport: its item and every listing of it, the event history (created, printed, tag bound, transferred, claimed…), scans per day for 30 days, custody, grading.
@@ -3668,6 +3669,75 @@ Other parameters are passed through a pointer to a apiGetListingFacetRequest str
 ### Return type
 
 **GetListingFacetResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to README]](../README.md)
+
+
+## GetListingReadiness
+
+> GetListingReadinessResponse GetListingReadiness(ctx, id).Platforms(platforms).Execute()
+
+Check whether a listing has everything each marketplace requires before publishing.
+
+### Example
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+    openapiclient "./openapi"
+)
+
+func main() {
+    id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+    platforms := "platforms_example" // string | Comma-separated platform ids. (optional)
+
+    configuration := openapiclient.NewConfiguration()
+    apiClient := openapiclient.NewAPIClient(configuration)
+    resp, r, err := apiClient.ListingsApi.GetListingReadiness(context.Background(), id).Platforms(platforms).Execute()
+    if err != nil {
+        fmt.Fprintf(os.Stderr, "Error when calling `ListingsApi.GetListingReadiness``: %v\n", err)
+        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetListingReadiness`: GetListingReadinessResponse
+    fmt.Fprintf(os.Stdout, "Response from `ListingsApi.GetListingReadiness`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetListingReadinessRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **platforms** | **string** | Comma-separated platform ids. | 
+
+### Return type
+
+**GetListingReadinessResponse**
 
 ### Authorization
 

@@ -2980,6 +2980,73 @@ paths:
       summary: List detected marketplace-drift discrepancies for a listing.
       tags:
       - Listings
+  /v1/listings/{id}/readiness:
+    get:
+      operationId: getListingReadiness
+      parameters:
+      - description: Comma-separated platform ids.
+        explode: true
+        in: query
+        name: platforms
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetListingReadinessResponse'
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Error
+      summary: Check whether a listing has everything each marketplace requires before
+        publishing.
+      tags:
+      - Listings
   /v1/orders:
     get:
       description: 'Each order carries its sale exactly as the order.created webhook
@@ -243789,8 +243856,6 @@ components:
       example:
         cancel:
           key: ""
-        __@asyncIterator@5986:
-          key: ""
         pipeTo:
           key: ""
         pipeThrough:
@@ -243800,6 +243865,8 @@ components:
         tee:
           key: ""
         values:
+          key: ""
+        __@asyncIterator@5980:
           key: ""
         locked: true
       properties:
@@ -243847,11 +243914,11 @@ components:
         values:
           additionalProperties: {}
           type: object
-        __@asyncIterator@5986:
+        __@asyncIterator@5980:
           additionalProperties: {}
           type: object
       required:
-      - __@asyncIterator@5986
+      - __@asyncIterator@5980
       - cancel
       - getReader
       - locked
@@ -272301,6 +272368,76 @@ components:
       - platform
       - state
       - updatedAt
+      type: object
+    GetListingReadinessResponse:
+      additionalProperties: false
+      example:
+        ready: true
+        listingId: listingId
+        platforms:
+        - reason: reason
+          fixPath: fixPath
+          ready: true
+          missing:
+          - key: ""
+          - key: ""
+          platform: platform
+        - reason: reason
+          fixPath: fixPath
+          ready: true
+          missing:
+          - key: ""
+          - key: ""
+          platform: platform
+      properties:
+        ready:
+          type: boolean
+        platforms:
+          items:
+            $ref: '#/components/schemas/GetListingReadinessResponsePlatforms'
+          type: array
+        listingId:
+          type: string
+      required:
+      - listingId
+      - platforms
+      - ready
+      type: object
+    GetListingReadinessResponsePlatforms:
+      additionalProperties: false
+      example:
+        reason: reason
+        fixPath: fixPath
+        ready: true
+        missing:
+        - key: ""
+        - key: ""
+        platform: platform
+      properties:
+        platform:
+          type: string
+        ready:
+          type: boolean
+        missing:
+          description: What the marketplace still needs ([] when ready).
+          items:
+            additionalProperties: {}
+            type: object
+          type: array
+        reason:
+          description: '"Can''t list on Mercari: missing shipping charge and ship-from
+            ZIP." — null when ready. Seller-safe text.'
+          nullable: true
+          type: string
+        fixPath:
+          description: Where the seller fixes it (the first missing kind's policy
+            page), null when ready.
+          nullable: true
+          type: string
+      required:
+      - missing
+      - platform
+      - ready
       type: object
     GetListingResponse:
       additionalProperties: false

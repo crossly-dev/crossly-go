@@ -12569,3 +12569,152 @@ func (v *NullableGetListingPlatformRecloneResponseData) UnmarshalJSON(src []byte
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+// GetListingReadinessResponse struct for GetListingReadinessResponse
+type GetListingReadinessResponse struct {
+	Ready bool `json:"ready"`
+	Platforms []GetListingReadinessResponsePlatforms `json:"platforms"`
+	ListingId string `json:"listingId"`
+}
+
+// NewGetListingReadinessResponse instantiates a new GetListingReadinessResponse object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewGetListingReadinessResponse(ready bool, platforms []GetListingReadinessResponsePlatforms, listingId string) *GetListingReadinessResponse {
+	this := GetListingReadinessResponse{}
+	this.Ready = ready
+	this.Platforms = platforms
+	this.ListingId = listingId
+	return &this
+}
+
+// NewGetListingReadinessResponseWithDefaults instantiates a new GetListingReadinessResponse object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewGetListingReadinessResponseWithDefaults() *GetListingReadinessResponse {
+	this := GetListingReadinessResponse{}
+	return &this
+}
+
+// GetReady returns the Ready field value
+func (o *GetListingReadinessResponse) GetReady() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Ready
+}
+
+// GetReadyOk returns a tuple with the Ready field value
+// and a boolean to check if the value has been set.
+func (o *GetListingReadinessResponse) GetReadyOk() (*bool, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.Ready, true
+}
+
+// SetReady sets field value
+func (o *GetListingReadinessResponse) SetReady(v bool) {
+	o.Ready = v
+}
+
+// GetPlatforms returns the Platforms field value
+func (o *GetListingReadinessResponse) GetPlatforms() []GetListingReadinessResponsePlatforms {
+	if o == nil {
+		var ret []GetListingReadinessResponsePlatforms
+		return ret
+	}
+
+	return o.Platforms
+}
+
+// GetPlatformsOk returns a tuple with the Platforms field value
+// and a boolean to check if the value has been set.
+func (o *GetListingReadinessResponse) GetPlatformsOk() ([]GetListingReadinessResponsePlatforms, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return o.Platforms, true
+}
+
+// SetPlatforms sets field value
+func (o *GetListingReadinessResponse) SetPlatforms(v []GetListingReadinessResponsePlatforms) {
+	o.Platforms = v
+}
+
+// GetListingId returns the ListingId field value
+func (o *GetListingReadinessResponse) GetListingId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ListingId
+}
+
+// GetListingIdOk returns a tuple with the ListingId field value
+// and a boolean to check if the value has been set.
+func (o *GetListingReadinessResponse) GetListingIdOk() (*string, bool) {
+	if o == nil  {
+		return nil, false
+	}
+	return &o.ListingId, true
+}
+
+// SetListingId sets field value
+func (o *GetListingReadinessResponse) SetListingId(v string) {
+	o.ListingId = v
+}
+
+func (o GetListingReadinessResponse) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if true {
+		toSerialize["ready"] = o.Ready
+	}
+	if true {
+		toSerialize["platforms"] = o.Platforms
+	}
+	if true {
+		toSerialize["listingId"] = o.ListingId
+	}
+	return json.Marshal(toSerialize)
+}
+
+type NullableGetListingReadinessResponse struct {
+	value *GetListingReadinessResponse
+	isSet bool
+}
+
+func (v NullableGetListingReadinessResponse) Get() *GetListingReadinessResponse {
+	return v.value
+}
+
+func (v *NullableGetListingReadinessResponse) Set(val *GetListingReadinessResponse) {
+	v.value = val
+	v.isSet = true
+}
+
+func (v NullableGetListingReadinessResponse) IsSet() bool {
+	return v.isSet
+}
+
+func (v *NullableGetListingReadinessResponse) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+func NewNullableGetListingReadinessResponse(val *GetListingReadinessResponse) *NullableGetListingReadinessResponse {
+	return &NullableGetListingReadinessResponse{value: val, isSet: true}
+}
+
+func (v NullableGetListingReadinessResponse) MarshalJSON() ([]byte, error) {
+	return json.Marshal(v.value)
+}
+
+func (v *NullableGetListingReadinessResponse) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return json.Unmarshal(src, &v.value)
+}
